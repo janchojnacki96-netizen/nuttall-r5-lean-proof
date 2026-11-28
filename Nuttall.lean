@@ -95,6 +95,7 @@ import Nuttall.WronskianObstruction
 import Nuttall.KernelDerivativeVariation
 import Nuttall.PhiLowerBoundFromOscillation
 import Nuttall.PhiOscillationSeparation
+import Nuttall.PhiOscillationCoefficients
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
