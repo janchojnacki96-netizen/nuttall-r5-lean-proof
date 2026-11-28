@@ -4,10 +4,6 @@ namespace Nuttall
 
 open scoped BigOperators Matrix.Norms.L2Operator
 
-/-- The last active index uses the strict cutoff, including at a knot. -/
-noncomputable def lastActiveTheta (u : ℝ) : ℕ :=
-  ⌈Real.exp (2*u)⌉₊-1
-
 theorem activeThetaIndices_eq_Icc (u : ℝ) :
     activeThetaIndices u = Finset.Icc 1 (lastActiveTheta u) := by
   ext n
