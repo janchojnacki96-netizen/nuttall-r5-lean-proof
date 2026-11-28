@@ -53,16 +53,15 @@ theorem norm_scalarCorrected_coarse_le {M k : ℕ} (hM : 2*(k-1) ≤ M)
       rw [← hR]
       ring
 
-/-- The sharper norm estimate for the corrected signed term when a bound
-on the central entries of the reflection power is available. -/
-theorem norm_scalarCorrected_fine_le {M k : ℕ} (hk : 2*(k-1) ≤ M)
-    {u d t A : ℝ} (hu : 0 ≤ u) (hd : 0 < d) (hd₁ : d < 1) (hA : 0 ≤ A)
-    (he : ∀ i j : Fin k, (M:ℝ)/2-i.val ≤ t → (M:ℝ)/2-j.val ≤ t →
-      |shiftReflectionPower M k d i j| ≤ A) :
+/-- Add the weighted correction to a symmetric norm bound for the
+uncorrected signed term. -/
+theorem norm_scalarCorrected_of_base_le {M k : ℕ} (hk : 2*(k-1) ≤ M)
+    {u d A : ℝ} (hu : 0 ≤ u) (hd : 0 < d) (hd₁ : d < 1)
+    (hbase : ‖realMatrixSymmetricPart (shiftCore M k d * shiftSignMatrix k)‖ ≤ A) :
     let N := (M:ℝ)+1
     let s := shiftScale d
     ‖realMatrixSymmetricPart (correctedShiftCore M k u d * shiftSignMatrix k)‖ ≤
-      A/(1-s^4)+2*s^t+(2*u/N)*s^(M-2*(k-1))*
+      A+(2*u/N)*s^(M-2*(k-1))*
         Real.sqrt ((1-d)^2/(4*(1-s^2))+s^2/(1-s^2)^2) := by
   let N := (M:ℝ)+1
   let V := shiftCorrectionMatrix M k d
@@ -73,17 +72,44 @@ theorem norm_scalarCorrected_fine_le {M k : ℕ} (hk : 2*(k-1) ≤ M)
   let vw := Real.sqrt ((1-d)^2/(4*(1-s^2))+s^2/(1-s^2)^2)
   have hq : 0 ≤ q := by dsimp [q,N]; positivity
   change ‖realMatrixSymmetricPart ((C-q • (V*C+C*V.transpose))*J)‖ ≤
-    A/(1-s^4)+2*s^t+(2*u/N)*s^(M-2*(k-1))*vw
+    A+(2*u/N)*s^(M-2*(k-1))*vw
   rw [sub_mul, Matrix.smul_mul, realMatrixSymmetricPart_sub, realMatrixSymmetricPart_smul]
   apply (norm_sub_le _ _).trans
   rw [norm_smul, Real.norm_of_nonneg hq]
   calc
-    _ ≤ (A/(1-s^4)+2*s^t)+q*(2*s^(M-2*(k-1))*vw) := by
-      exact add_le_add (norm_realMatrixSymmetricPart_shiftCore_le hd hd₁ hk hA he)
+    _ ≤ (A)+q*(2*s^(M-2*(k-1))*vw) := by
+      exact add_le_add hbase
         (mul_le_mul_of_nonneg_left ((norm_scalarSym_of_signed_le _).trans
           (norm_shiftScalarCorrection_terms_le hk hd hd₁)) hq)
     _ = _ := by dsimp [q]; ring
 
+/-- The sharper norm estimate for the corrected signed term when a bound
+on the central entries of the reflection power is available. -/
+theorem norm_scalarCorrected_fine_le {M k : ℕ} (hk : 2*(k-1) ≤ M)
+    {u d t A : ℝ} (hu : 0 ≤ u) (hd : 0 < d) (hd₁ : d < 1) (hA : 0 ≤ A)
+    (he : ∀ i j : Fin k, (M:ℝ)/2-i.val ≤ t → (M:ℝ)/2-j.val ≤ t →
+      |shiftReflectionPower M k d i j| ≤ A) :
+    let N := (M:ℝ)+1
+    let s := shiftScale d
+    ‖realMatrixSymmetricPart (correctedShiftCore M k u d * shiftSignMatrix k)‖ ≤
+      A/(1-s^4)+2*s^t+(2*u/N)*s^(M-2*(k-1))*
+        Real.sqrt ((1-d)^2/(4*(1-s^2))+s^2/(1-s^2)^2) :=
+  norm_scalarCorrected_of_base_le hk hu hd hd₁
+    (norm_realMatrixSymmetricPart_shiftCore_le hd hd₁ hk hA he)
+
+/-- The uncorrected signed term is a contraction. -/
+theorem norm_scalarBase_le_one {M k : ℕ} (hk : 2*(k-1) ≤ M)
+    {d : ℝ} (hd : 0 ≤ d) (hd₁ : d < 1) :
+    ‖realMatrixSymmetricPart (shiftCore M k d * shiftSignMatrix k)‖ ≤ 1 := by
+  apply (norm_scalarSym_of_signed_le _).trans ((norm_shiftCore_le_pow hd hd₁ hk).trans ?_)
+  have hs : shiftScale d ≤ 1 := by
+    unfold shiftScale
+    apply (Real.sqrt_le_iff).2 ⟨zero_le_one, ?_⟩
+    rw [one_pow]
+    exact (div_le_one (by linarith)).2 (by linarith)
+  exact pow_le_one₀ (shiftScale_pos hd hd₁).le hs
+
+#print axioms norm_scalarCorrected_of_base_le
 #print axioms norm_scalarCorrected_coarse_le
 #print axioms norm_scalarCorrected_fine_le
 
