@@ -136,6 +136,10 @@ import Nuttall.PhiOscillationThetaIndexCount
 import Nuttall.PhiOscillationThetaTailSum
 import Nuttall.PhiOscillationThetaSumBound
 import Nuttall.PhiOscillationBandCoordinate
+import Nuttall.PhiOscillationCompetitorSum
+import Nuttall.PhiOscillationUniformCompetitors
+import Nuttall.PhiOscillationBandAsymptotic
+import Nuttall.PhiOscillationPhaseSamples
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
