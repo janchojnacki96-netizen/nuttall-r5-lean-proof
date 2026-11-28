@@ -67,7 +67,7 @@ private theorem continuous_correctedShiftCore_pair (M k : ℕ) :
   unfold correctedShiftCore shiftCorrectionMatrix
   fun_prop
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 2400000 in
 /-- The signs of the two finite limiting matrices yield the Wronskian
 signs throughout sufficiently small adjacent open intervals. -/
 theorem shiftedMomentWronskian_sign_change_of_firstKnot_limits {l : ℕ} (hl : 1 ≤ l)
@@ -89,20 +89,26 @@ theorem shiftedMomentWronskian_sign_change_of_firstKnot_limits {l : ℕ} (hl : 1
     unfold a thetaKnot
     exact div_pos (Real.log_pos (by norm_num)) (by norm_num)
   have hab : a < b := thetaKnot_two_lt_three
-  have hA := (continuous_correctedShiftCore_pair (2*l-1) (l+1)).continuousAt (x := (a,0))
-  have hfA : ContinuousAt (fun u => A u 0) a :=
-    hA.comp (continuousAt_id.prodMk continuousAt_const)
+  have hA : Continuous (fun x : ℝ × ℝ => A x.1 x.2) :=
+    continuous_correctedShiftCore_pair (2*l-1) (l+1)
+  have hfA : ContinuousAt (fun u => A u 0) a := hA.curry_left.continuousAt
   have hgArg : ContinuousAt (fun u : ℝ => (u,a/u)) a :=
     continuousAt_id.prodMk (continuousAt_const.div continuousAt_id ha.ne')
   have hgA : ContinuousAt (fun u => A u (a/u)) a :=
-    (continuous_correctedShiftCore_pair (2*l-1) (l+1)).continuousAt.comp hgArg
+    (hA.continuousAt (x := (a,a/a))).comp_of_eq hgArg rfl
   have hdet : Continuous (fun A : Matrix (Fin (l+1)) (Fin (l+1)) ℝ => A.det) :=
     continuous_id.matrix_det
-  have hf : ContinuousAt f a := continuousAt_const.mul (hdet.continuousAt.comp hfA)
+  have hf : ContinuousAt f a :=
+    continuousAt_const.mul ((hdet.continuousAt (x := A a 0)).comp_of_eq hfA rfl)
+  have hgMatrix : ContinuousAt (fun u => A u 0+(Real.sqrt 2)⁻¹ • A u (a/u)) a :=
+    hfA.add (continuousAt_const.smul hgA)
   have hg : ContinuousAt g a :=
-    continuousAt_const.mul (hdet.continuousAt.comp (hfA.add (continuousAt_const.smul hgA)))
+    continuousAt_const.mul ((hdet.continuousAt (x := _)).comp_of_eq hgMatrix rfl)
   have hf₀ : 0 < f a := hleft
-  have hg₀ : g a < 0 := by simpa [g, div_self ha.ne'] using hright
+  have hg₀ : g a < 0 := by
+    change ε * (A a 0+(Real.sqrt 2)⁻¹ • A a (a/a)).det < 0
+    rw [div_self ha.ne']
+    exact hright
   have hgood : ∀ᶠ u in 𝓝 a, 0 < f u ∧ g u < 0 :=
     (hf.eventually (eventually_gt_nhds hf₀)).and (hg.eventually (eventually_lt_nhds hg₀))
   obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.mp hgood
@@ -125,7 +131,7 @@ theorem shiftedMomentWronskian_sign_change_of_firstKnot_limits {l : ℕ} (hl : 1
     have h := (shiftedMomentWronskian_firstKnot_weighted_pos_iff hl hu₀ hne 1).2
     simp only [one_mul] at h
     apply h
-    simpa [f,A,ε,summedCorrectedShiftCore_left_of_firstKnot (2*l-1) (l+1) hu₀ hu₁] using hpos
+    simpa only [f,A,ε,summedCorrectedShiftCore_left_of_firstKnot (2*l-1) (l+1) hu₀ hu₁] using hpos
   · intro u hu
     change a < u ∧ u < a+δ at hu
     have hu₂ : a < u := hu.1

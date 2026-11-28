@@ -112,7 +112,7 @@ theorem iteratedDeriv_shiftedMoment_degree_succ (j : ℕ) {u : ℝ}
     HasDerivAt.fun_sum fun n _ =>
       (((hasDerivAt_id u).sub_const (thetaKnot n)).const_sub (1:ℝ)).div_const _
   rw [hd.deriv]
-  simp [neg_div]
+  simp [S, neg_div]
 
 /-- Reversing the columns of the order-k Wronskian of the first k shifted
 moments gives the Hankel matrix at index L+k-1 (paper indexing). -/
