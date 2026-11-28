@@ -120,7 +120,7 @@ theorem phiOscillation_band_lattice_sign {h η : ℝ}
       change (k:ℝ)*Θ x+(A 0).arg = (m:ℝ)*Real.pi at hphase
       have hp' := congrArg (fun y : ℝ => (y:ℂ)*I) hphase
       push_cast at hp' ⊢
-      linear_combination hp' 
+      linear_combination hp'
     rw [show U*((‖A 0‖:ℂ)*exp ((A 0).arg*I)) =
       (‖A 0‖:ℂ)*(U*exp ((A 0).arg*I)) by ring, he, exp_int_mul, exp_pi_mul_I]
     unfold σ b

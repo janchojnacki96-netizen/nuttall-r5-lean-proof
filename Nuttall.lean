@@ -147,6 +147,7 @@ import Nuttall.PhiOscillationHarmonicBands
 import Nuttall.PhiOscillationBandCounts
 import Nuttall.PhiOscillationJoinBands
 import Nuttall.PhiOscillationRate
+import Nuttall.IntegrationOrderAsymptotic
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
