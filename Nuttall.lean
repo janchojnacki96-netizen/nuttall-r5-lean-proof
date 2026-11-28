@@ -92,6 +92,7 @@ import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
 import Nuttall.WronskianObstruction
+import Nuttall.KernelDerivativeVariation
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
 import Nuttall.ZeroIntegrationOrder
