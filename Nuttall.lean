@@ -106,6 +106,13 @@ import Nuttall.PhiOscillationCubicError
 import Nuttall.PhiOscillationComplementGap
 import Nuttall.PhiOscillationGaussianScale
 import Nuttall.PhiOscillationGaussianLocal
+import Nuttall.PhiOscillationGaussianComparison
+import Nuttall.PhiOscillationGaussianRescale
+import Nuttall.PhiOscillationAmplitude
+import Nuttall.PhiOscillationGaussianAsymptotic
+import Nuttall.PhiOscillationSaddleWindow
+import Nuttall.PhiOscillationSaddleAsymptotic
+import Nuttall.PhiOscillationAngularFactor
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
