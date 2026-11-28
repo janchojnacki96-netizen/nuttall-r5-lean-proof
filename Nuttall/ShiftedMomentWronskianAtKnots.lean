@@ -1,5 +1,6 @@
 import Nuttall.ShiftedMomentKnotDerivative
 import Nuttall.ShiftCriticalMargin
+import Nuttall.ShiftSymmetricParity
 
 namespace Nuttall
 
@@ -28,21 +29,37 @@ theorem signed_shiftedMomentWronskian_eq_hankel_of_lt {L k : ℕ} (hk : k < L) (
   change (-1:ℝ)^(k*(k-1)/2)*A.det = _
   rw [← hmat, Matrix.det_permute', hsign]
 
-/-- The determinant margin gives the initial Wronskian sign also at a knot
-when the required derivatives exist continuously. -/
-theorem shiftedMomentWronskian_pos_at_knots_of_norm_margin {L k : ℕ} {u : ℝ}
+private theorem shiftedMomentWronskian_pos_at_knots_of_signed_det {L k : ℕ} {u : ℝ}
     (hL : k < L) (hdim : 2*(k-1) ≤ L+k-2) (hu : 0 < u)
-    (hlt : ‖summedCorrectedShiftCore (L+k-2) k u-shiftSignMatrix k‖ < 1) :
+    (hdet : 0 < (-1:ℝ)^(k*(k-1)/2)*(summedCorrectedShiftCore (L+k-2) k u).det) :
     0 < shiftedMomentWronskian L k u := by
   let M := L+k-2
   let ε := (-1:ℝ)^(k*(k-1)/2)
   have hε : ε*ε = 1 := by dsimp [ε]; rw [← mul_pow]; norm_num
   have hs : 0 < ε*(shiftedMomentHankel M k u).det :=
-    (shiftedMomentHankel_weighted_det_pos_iff hdim hu ε).2
-      (signed_det_pos_of_norm_sub_shiftSignMatrix_lt _ hlt)
+    (shiftedMomentHankel_weighted_det_pos_iff hdim hu ε).2 hdet
   rw [show (shiftedMomentHankel M k u).det = ε*shiftedMomentWronskian L k u from
     (signed_shiftedMomentWronskian_eq_hankel_of_lt hL u).symm, ← mul_assoc, hε, one_mul] at hs
   exact hs
+
+/-- The determinant margin gives the initial Wronskian sign also at a knot
+when the required derivatives exist continuously. -/
+theorem shiftedMomentWronskian_pos_at_knots_of_norm_margin {L k : ℕ} {u : ℝ}
+    (hL : k < L) (hdim : 2*(k-1) ≤ L+k-2) (hu : 0 < u)
+    (hlt : ‖summedCorrectedShiftCore (L+k-2) k u-shiftSignMatrix k‖ < 1) :
+    0 < shiftedMomentWronskian L k u :=
+  shiftedMomentWronskian_pos_at_knots_of_signed_det hL hdim hu
+    (signed_det_pos_of_norm_sub_shiftSignMatrix_lt _ hlt)
+
+/-- The symmetric margin gives the same sign at knots when the required
+moment derivatives are continuous. -/
+theorem shiftedMomentWronskian_pos_at_knots_of_symmetric_margin {L k : ℕ} {u : ℝ}
+    (hL : k < L) (hdim : 2*(k-1) ≤ L+k-2) (hu : 0 < u)
+    (hlt : ‖realMatrixSymmetricPart
+      (summedCorrectedShiftCore (L+k-2) k u * shiftSignMatrix k)-1‖ < 1) :
+    0 < shiftedMomentWronskian L k u :=
+  shiftedMomentWronskian_pos_at_knots_of_signed_det hL hdim hu
+    (signed_det_pos_of_shiftSymmetric_margin _ hlt)
 
 /-- When all entries needed by the Wronskian have positive moment indices,
 its strict sign holds on the entire central interval. -/
@@ -78,5 +95,6 @@ theorem eventually_initialShiftedMomentWronskian_pos :
 
 #print axioms signed_shiftedMomentWronskian_eq_hankel_of_lt
 #print axioms eventually_initialShiftedMomentWronskian_pos
+#print axioms shiftedMomentWronskian_pos_at_knots_of_symmetric_margin
 
 end Nuttall

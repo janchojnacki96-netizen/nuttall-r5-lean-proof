@@ -1,5 +1,6 @@
 import Nuttall.ShiftedMomentWronskianReduction
 import Nuttall.ShiftCoreNorm
+import Nuttall.ShiftSymmetricParity
 import Mathlib.Analysis.SpecificLimits.Normed
 
 namespace Nuttall
@@ -64,7 +65,18 @@ theorem shiftedMomentWronskian_pos_of_norm_margin {L k : ℕ} (hL : k ≤ L) {u 
   (shiftedMomentWronskian_pos_iff hL hu₀ hu).2
     (signed_det_pos_of_norm_sub_shiftSignMatrix_lt _ h)
 
+/-- The symmetric margin can be used directly in the shifted-Wronskian
+criterion off the knots. -/
+theorem shiftedMomentWronskian_pos_of_symmetric_margin {L k : ℕ} (hL : k ≤ L) {u : ℝ}
+    (hu₀ : 0 < u) (hu : ∀ n : ℕ, 0 < n → u ≠ thetaKnot n)
+    (h : ‖realMatrixSymmetricPart
+      (summedCorrectedShiftCore (L+k-2) k u * shiftSignMatrix k)-1‖ < 1) :
+    0 < shiftedMomentWronskian L k u :=
+  (shiftedMomentWronskian_pos_iff hL hu₀ hu).2
+    (signed_det_pos_of_shiftSymmetric_margin _ h)
+
 #print axioms det_pos_of_matrix_norm_sub_one_lt
 #print axioms shiftedMomentWronskian_pos_of_norm_margin
+#print axioms shiftedMomentWronskian_pos_of_symmetric_margin
 
 end Nuttall
