@@ -395,7 +395,7 @@ Proponowane liczniki wierszy dolnego trójkąta macierzy U w pierwszej komórce.
 | 33–649 | Warstwy parzystości dla h≥1. Dla centralnego p=k=r użyj podpisanego skalarnego dopełnienia Schura z §4.3. |
 | 650–1449 | Warstwy pokrywają wszystkie h≥0. Sprawdź granice warstw i przynależność przypadków brzegowych. |
 | 1450–10¹¹−1 | Odtwórz bloki rang i oszacowania aktywnych indeksów theta. Sprawdź nakładanie się bloków oraz powtórne sprawdzenie ostatniego przedziału indeksów K według lematu o pokryciu. Dane i kod: `upper/`, w tym `upper/kod/verify.py`. |
-| Od 10¹¹ | Wyprowadź oszacowania ilościowe z `upper/large.md`, wartości przy progu i monotoniczność dalej; rozróżnij K<2, u≤4 i u>4. |
+| Od 10¹¹ | Oszacowania odcięcia B sprawdzone lokalnie, oczekują na CI. Pozostają wartości przy progu i monotoniczność E, P, Q, D. Następnie rozróżnij K<2, u≤4 i u>4. |
 
 ## Wspólna weryfikacja danych i pozostałe wyniki
 
@@ -481,3 +481,5 @@ Punkt odniesienia (commit `824d9ca`): [pierwszy przebieg](https://github.com/jan
 **K — wniosek 6.1.** `kernelIntegrationOrder_ratio_bounds` dowodzi 1≤liminf m(r)/r≤limsup m(r)/r≤2. Dolna strona bierze twierdzenie 3.1 dla ε=1 i dzieli przez r>0. Górna strona używa nierówności m(r)≤2r dla dostatecznie dużych r z etapu U. Pełne [CI `f9b2426`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46181536951/job/141091974331) potwierdziło wniosek. Audyt wykazuje trzy standardowe aksjomaty Lean oraz wcześniej zadeklarowane wyniki Andréiefa i zmniejszania liczby zmian znaku.
 
 Następna deklaracja to `kernelIntegrationOrder_le_two_mul_of_large_rank` w etapie F, czyli zastąpienie niejawnego progu z etapu U progiem ilościowym zgodnym z `upper/large.md`. Oszacowanie względnej całki ogona ma już jawną granicę dla r≥4. Pierwszy brakujący rachunek ilościowy dotyczy centralnego marginesu macierzowego, w tym kontroli odcięcia B oraz monotoniczności E, P, Q, D od r=10¹¹.
+
+**F — ilościowa kontrola odcięcia.** `shiftCriticalCutoff_large_rank_bounds` dla rzeczywistego r≥10¹¹ dowodzi B(r)>7 oraz B′(r)=(1+1/log(384r))/(4r), skąd rB′(r)<13/50. `shiftCriticalCutoff_large_rank_start_le` daje B(10¹¹)<193/25. Obie deklaracje przeszły kompilację lokalną i audyt trzech standardowych aksjomatów Lean. Oczekuje na CI. Następny krok to wykazanie, że E z §4.2 maleje od progu 10¹¹ przy dokładnej formule B′.
