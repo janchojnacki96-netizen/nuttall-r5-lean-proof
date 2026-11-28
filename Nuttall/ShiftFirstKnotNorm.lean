@@ -17,7 +17,7 @@ private theorem firstKnot_choose_mono {l a b : ℕ} (hab : a ≤ b) (hb : b ≤ 
       exact (by
         simpa only [he] using (Nat.choose_symm (show b+1 ≤ 2*l-1 by omega)).le)
 
-private theorem firstKnot_shiftTriangular_bounds {l : ℕ} (hl : 1 ≤ l)
+theorem firstKnot_shiftTriangular_bounds {l : ℕ} (hl : 1 ≤ l)
     (i j : Fin (l+1)) : 0 ≤ shiftTriangular (2*l-1) (l+1) i j ∧
     shiftTriangular (2*l-1) (l+1) i j ≤ 1 := by
   by_cases hj : j ≤ i

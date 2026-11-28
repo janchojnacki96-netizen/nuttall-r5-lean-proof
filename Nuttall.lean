@@ -33,6 +33,8 @@ import Nuttall.ShiftGeometricPrefix
 import Nuttall.ShiftCorrection
 import Nuttall.ShiftFirstKnotCorrection
 import Nuttall.ShiftFirstKnotNorm
+import Nuttall.ShiftFirstKnotSign
+import Nuttall.ShiftFirstKnotLimits
 import Nuttall.ShiftHankelBasis
 import Nuttall.ShiftHankelPower
 import Nuttall.ShiftHankelTruncation

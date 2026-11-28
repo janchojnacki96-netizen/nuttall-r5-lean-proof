@@ -86,6 +86,34 @@ theorem iteratedDeriv_shiftedMoment {j k : ℕ} (hk : k ≤ j) {u : ℝ}
     rw [shiftedMoment_eq_sum_active, ← hv]
   rw [(heq.iteratedDeriv k).eq_of_nhds, iteratedDeriv_shifted_weight_sum hk, shiftedMoment_eq_sum_active]
 
+/-- Off the knots, the first derivative beyond the moment index is the
+negative reciprocal square-root mass of the active indices. -/
+theorem iteratedDeriv_shiftedMoment_degree_succ (j : ℕ) {u : ℝ}
+    (hu : ∀ n : ℕ, 0 < n → u ≠ thetaKnot n) :
+    iteratedDeriv (j+1) (shiftedMoment j) u =
+      -∑ n ∈ activeThetaIndices u, (1:ℝ) / Real.sqrt (n:ℝ) := by
+  let S := activeThetaIndices u
+  have heq : shiftedMoment j =ᶠ[𝓝 u] fun v =>
+      ∑ n ∈ S, tailMomentWeight j (v-thetaKnot n) / Real.sqrt (n:ℝ) := by
+    filter_upwards [eventuallyEq_activeThetaIndices hu] with v hv
+    rw [shiftedMoment_eq_sum_active, ← hv]
+  have hdeg := iteratedDeriv_shifted_weight_sum (j := j) (k := j) le_rfl S
+  simp only [Nat.sub_self] at hdeg
+  rw [(heq.iteratedDeriv (j+1)).eq_of_nhds, iteratedDeriv_succ, hdeg]
+  have hbase : (fun v : ℝ =>
+      ∑ n ∈ S, tailMomentWeight 0 (v-thetaKnot n) / Real.sqrt (n:ℝ)) =
+        fun v : ℝ => ∑ n ∈ S, (1-(v-thetaKnot n))/Real.sqrt (n:ℝ) := by
+    funext v
+    simp [tailMomentWeight]
+  rw [hbase]
+  have hd : HasDerivAt
+      (fun v : ℝ => ∑ n ∈ S, (1-(v-thetaKnot n))/Real.sqrt (n:ℝ))
+      (∑ n ∈ S, (-1:ℝ)/Real.sqrt (n:ℝ)) u :=
+    HasDerivAt.fun_sum fun n _ =>
+      (((hasDerivAt_id u).sub_const (thetaKnot n)).const_sub (1:ℝ)).div_const _
+  rw [hd.deriv]
+  simp [neg_div]
+
 /-- Reversing the columns of the order-k Wronskian of the first k shifted
 moments gives the Hankel matrix at index L+k-1 (paper indexing). -/
 theorem shiftedMoment_wronskian_reverse_columns {L k : ℕ} (hL : k ≤ L) {u : ℝ}
@@ -104,6 +132,7 @@ theorem shiftedMoment_wronskian_reverse_columns {L k : ℕ} (hL : k ≤ L) {u : 
   omega
 
 #print axioms iteratedDeriv_shiftedMoment
+#print axioms iteratedDeriv_shiftedMoment_degree_succ
 #print axioms shiftedMoment_wronskian_reverse_columns
 
 end Nuttall

@@ -19,7 +19,7 @@ private theorem norm_matrix_le_one_of_transpose_mul {m n : Type*}
 
 /-- Restricting an operator to the same subset of input and output coordinates
 does not enlarge the Euclidean operator norm. -/
-private theorem norm_submatrix_le {m n : Type*} [Fintype m] [Fintype n]
+theorem norm_submatrix_le {m n : Type*} [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] (A : Matrix n n ℝ) (f : m ↪ n) :
     ‖A.submatrix f f‖ ≤ ‖A‖ := by
   let E := (1 : Matrix n n ℝ).submatrix id f
@@ -107,7 +107,8 @@ theorem norm_shiftCore_le_pow {M k : ℕ} {d : ℝ}
   exact (Matrix.l2_opNorm_mul _ _).trans
     (mul_le_of_le_one_right (norm_nonneg _) hD |>.trans hDT)
 
-private theorem continuous_shiftCore (M k : ℕ) : Continuous (shiftCore M k) := by
+@[fun_prop]
+theorem continuous_shiftCore (M k : ℕ) : Continuous (shiftCore M k) := by
   let P (d : ℝ) := bilinearPolynomial (1-d) d d (-(1+d))
   have hP (i j : ℕ) : Continuous fun d => ((P d).coeff i).coeff j := by
     simp only [P, bilinearPolynomial, Polynomial.coeff_add,

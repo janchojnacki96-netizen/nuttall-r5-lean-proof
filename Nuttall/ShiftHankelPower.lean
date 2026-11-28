@@ -78,43 +78,69 @@ private theorem hankelForm_pow (M : ℕ) (u s : ℝ) :
 noncomputable def hankelPowerMatrix (M k : ℕ) (s : ℝ) : Matrix (Fin k) (Fin k) ℝ :=
   Matrix.of fun a b => s^(M-(a.val+b.val)) / ((M-(a.val+b.val)).factorial : ℝ)
 
-private theorem hankelForm_pow_coeff_cropped {M k : ℕ} (hk : 2*(k-1) ≤ M)
+/-- The power matrix with zero in entries whose power would have negative degree. -/
+noncomputable def hankelPowerMatrixTruncated (M k : ℕ) (s : ℝ) : Matrix (Fin k) (Fin k) ℝ :=
+  Matrix.of fun a b =>
+    if a.val+b.val ≤ M then s^(M-(a.val+b.val)) / ((M-(a.val+b.val)).factorial : ℝ)
+    else 0
+
+theorem hankelPowerMatrixTruncated_eq {M k : ℕ} (hk : 2*(k-1) ≤ M) (s : ℝ) :
+    hankelPowerMatrixTruncated M k s = hankelPowerMatrix M k s := by
+  ext a b
+  have ha := a.isLt
+  have hb := b.isLt
+  simp [hankelPowerMatrixTruncated, hankelPowerMatrix, show a.val+b.val ≤ M by omega]
+
+private theorem hankelForm_pow_coeff_cropped {M k : ℕ} (hk : k ≤ M+1)
     (u s : ℝ) (i j : Fin k) :
     (((hankelForm u s)^M).coeff i.val).coeff j.val =
-      (M.factorial : ℝ) * ((shiftHankelPolynomial M k u (hankelPowerMatrix M k s)).coeff i.val).coeff j.val := by
+      (M.factorial : ℝ) *
+        ((shiftHankelPolynomial M k u (hankelPowerMatrixTruncated M k s)).coeff i.val).coeff j.val := by
   have hi := i.isLt
   have hj := j.isLt
-  have hk' : k ≤ M+1 := by omega
   rw [hankelForm_pow]
   simp only [shiftHankelPolynomial, finsetSum_coeff, coeff_C_mul, coeff_separatedProduct,
-    hankelPowerMatrix, Matrix.of_apply, Finset.mul_sum]
+    hankelPowerMatrixTruncated, Matrix.of_apply, Finset.mul_sum]
   rw [Fin.sum_univ_eq_sum_range (fun a => ∑ b : Fin k,
-    (M.factorial : ℝ) * (s^(M-(a+b.val)) / ((M-(a+b.val)).factorial : ℝ) *
+    (M.factorial : ℝ) * ((if a+b.val ≤ M then s^(M-(a+b.val)) / ((M-(a+b.val)).factorial : ℝ)
+      else 0) *
       ((shiftHankelBasisTerm M a u).coeff i.val * (shiftHankelBasisTerm M b.val u).coeff j.val)))]
-  rw [← Finset.sum_subset (Finset.range_mono hk')]
+  rw [← Finset.sum_subset (Finset.range_mono hk)]
   · apply Finset.sum_congr rfl
     intro a ha
     have ha' := Finset.mem_range.mp ha
-    rw [← Finset.sum_subset (Finset.range_mono (show k ≤ M-a+1 by omega))]
-    · rw [Fin.sum_univ_eq_sum_range (fun b =>
-        (M.factorial : ℝ) * (s^(M-(a+b)) / ((M-(a+b)).factorial : ℝ) *
-          ((shiftHankelBasisTerm M a u).coeff i.val * (shiftHankelBasisTerm M b u).coeff j.val)))]
-      apply Finset.sum_congr rfl
-      intro b _
-      rw [show M-a-b = M-(a+b) by omega]
-      ring
-    · intro b _ hbn
-      have hb' := Nat.le_of_not_lt (fun h => hbn (Finset.mem_range.mpr h))
-      rw [shiftHankelBasisTerm_coeff_eq_zero _ (hj.trans_le hb')]
-      ring
+    let f (b : ℕ) :=
+      (M.factorial : ℝ) * ((if a+b ≤ M then s^(M-(a+b)) / ((M-(a+b)).factorial : ℝ) else 0) *
+        ((shiftHankelBasisTerm M a u).coeff i.val * (shiftHankelBasisTerm M b u).coeff j.val))
+    change _ = ∑ b : Fin k, f b.val
+    rw [Fin.sum_univ_eq_sum_range f]
+    calc
+      _ = ∑ b ∈ Finset.range (M-a+1), f b := by
+        apply Finset.sum_congr rfl
+        intro b hb
+        have hb' := Finset.mem_range.mp hb
+        simp only [f, ite_eq_left (show a+b ≤ M by omega), show M-a-b = M-(a+b) by omega]
+        ring
+      _ = ∑ b ∈ Finset.range (max (M-a+1) k), f b := by
+        apply Finset.sum_subset (Finset.range_mono (le_max_left _ _))
+        intro b _ hb
+        have hb' : M-a+1 ≤ b := Nat.le_of_not_lt
+          (fun h => hb (Finset.mem_range.mpr h))
+        simp [f, show ¬ a+b ≤ M by omega]
+      _ = ∑ b ∈ Finset.range k, f b := by
+        symm
+        apply Finset.sum_subset (Finset.range_mono (le_max_right _ _))
+        intro b _ hb
+        have hb' : k ≤ b := Nat.le_of_not_lt (fun h => hb (Finset.mem_range.mpr h))
+        simp [f, shiftHankelBasisTerm_coeff_eq_zero _ (hj.trans_le hb')]
   · intro a _ han
     have ha' := Nat.le_of_not_lt (fun h => han (Finset.mem_range.mpr h))
     simp [shiftHankelBasisTerm_coeff_eq_zero _ (hi.trans_le ha')]
 
-/-- The power-(M) generating transformation agrees on the complete (k)-by-(k) block. -/
-theorem hankelPowerMatrix_coeff {M k : ℕ} (hk : 2*(k-1) ≤ M)
+/-- The generating transformation for the zero-truncated power matrix. -/
+theorem hankelPowerMatrixTruncated_coeff {M k : ℕ} (hk : k ≤ M+1)
     (u d : ℝ) (i j : Fin k) :
-    ((shiftHankelPolynomial M k u (hankelPowerMatrix M k (u*(1-d)))).coeff i.val).coeff j.val =
+    ((shiftHankelPolynomial M k u (hankelPowerMatrixTruncated M k (u*(1-d)))).coeff i.val).coeff j.val =
       (u^M / (M.factorial : ℝ)) *
         bilinearCoeff M (1-d) d d (-(1+d)) i.val j.val := by
   have h := hankelForm_pow_coeff_cropped hk u (u*(1-d)) i j
@@ -123,6 +149,16 @@ theorem hankelPowerMatrix_coeff {M k : ℕ} (hk : 2*(k-1) ≤ M)
   unfold bilinearCoeff
   linarith only [h]
 
+/-- The power-(M) generating transformation agrees on the complete (k)-by-(k) block. -/
+theorem hankelPowerMatrix_coeff {M k : ℕ} (hk : 2*(k-1) ≤ M)
+    (u d : ℝ) (i j : Fin k) :
+    ((shiftHankelPolynomial M k u (hankelPowerMatrix M k (u*(1-d)))).coeff i.val).coeff j.val =
+      (u^M / (M.factorial : ℝ)) *
+        bilinearCoeff M (1-d) d d (-(1+d)) i.val j.val := by
+  rw [← hankelPowerMatrixTruncated_eq hk]
+  exact hankelPowerMatrixTruncated_coeff (by omega) u d i j
+
+#print axioms hankelPowerMatrixTruncated_coeff
 #print axioms hankelPowerMatrix_coeff
 
 end Nuttall
