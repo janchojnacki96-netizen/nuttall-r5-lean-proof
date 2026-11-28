@@ -1,5 +1,5 @@
 import Nuttall.ShiftOperatorBound
-import Nuttall.ShiftedThetaAlgebra
+import Nuttall.ThetaKnot
 
 namespace Nuttall
 
@@ -65,7 +65,8 @@ theorem shiftCentral_denominator_split {d : ℝ} (hd : 0 < d) (hd₁ : d < 1) :
       _ ≤ Real.sqrt (1-d)/3*(3/2) :=
         mul_le_mul_of_nonneg_left hs (by positivity)
       _ = (1/2)*Real.sqrt (1-d) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right hs' (Real.sqrt_nonneg _)
+      _ ≤ (2*d^2)*Real.sqrt (1-d) := mul_le_mul_of_nonneg_right hs' (Real.sqrt_nonneg _)
+      _ = _ := by ring
 
 /-- The version of eq:shift used for the sum of earlier positive shifts. -/
 theorem norm_shiftCore_le_earlierTerms {M k : ℕ} {d : ℝ}

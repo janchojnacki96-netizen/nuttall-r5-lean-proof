@@ -219,7 +219,7 @@ theorem norm_earlier_shift_sum_le_quantitative {M k : ℕ} {r u b : ℝ}
         div_le_div_of_nonneg_left (by norm_num) (by positivity) hden
       have hv := mul_le_mul_of_nonneg_left (hbase.trans (add_le_add hc htail))
         (show 0 ≤ v n by dsimp [v]; positivity)
-      simpa only [mul_add, mul_comm (v n)] using hv
+      exact hv.trans_eq (by ring)
     · rw [if_neg hlow]
       have hgap := shiftKnot_gap_lower hu hub (show 0 < n by omega) hnK.le hK
       let q := Real.sqrt (2*b)*Real.exp b
@@ -247,7 +247,7 @@ theorem norm_earlier_shift_sum_le_quantitative {M k : ℕ} {r u b : ℝ}
         change _ ≤ (6*q/Real.sqrt (r-1))/Real.sqrt ((K:ℝ)-n)
         rw [div_div]
         apply (div_le_div_iff₀ (by positivity) (by positivity)).2
-        linarith only [hden]
+        linear_combination 2*hden
       have hv := mul_le_mul_of_nonneg_left (hbase.trans (add_le_add hc htail))
         (show 0 ≤ v n by dsimp [v]; positivity)
       apply hv.trans_eq
@@ -296,7 +296,8 @@ theorem norm_earlier_shift_sum_le_quantitative {M k : ℕ} {r u b : ℝ}
         (mul_le_mul_of_nonneg_left hhigh hH)) (mul_le_mul_of_nonneg_left hV hT)
     _ = _ := by
       unfold shiftEarlierP shiftEarlierQ shiftEarlierD L H T a
-      ring
+      field_simp [thetaKnot_two_pos.ne', hb.ne', hsr.ne']
+      <;> ring
 
 #print axioms norm_earlier_shift_sum_le_quantitative
 

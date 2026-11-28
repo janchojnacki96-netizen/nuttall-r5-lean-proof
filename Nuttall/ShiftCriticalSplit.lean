@@ -120,6 +120,7 @@ theorem norm_summedCorrectedShiftCore_sub_le_split {M k : ℕ} (hk : 2*(k-1) ≤
   let W (n : ℕ) := (Real.sqrt (n:ℝ))⁻¹ * ‖shiftCore M k (thetaKnot n/u)‖
   change E+(1+E)*(if 2 ≤ K then 1/Real.sqrt (K:ℝ)+∑ n ∈ Finset.Ico 2 K, W n else 0)
     ≤ E+(1+E)*(1/Real.sqrt 2+∑ n ∈ Finset.Ico 2 K, W n)
+  have hB : 0 ≤ B := hu.le.trans huB
   have hE : 0 ≤ 1+E := by dsimp [E]; positivity
   apply add_le_add le_rfl
   apply mul_le_mul_of_nonneg_left _ hE
