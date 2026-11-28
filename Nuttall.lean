@@ -103,6 +103,7 @@ import Nuttall.PhiOscillationSaddlePhase
 import Nuttall.PhiOscillationCriticalSaddle
 import Nuttall.PhiOscillationSaddleCurvature
 import Nuttall.PhiOscillationCubicError
+import Nuttall.PhiOscillationComplementGap
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
