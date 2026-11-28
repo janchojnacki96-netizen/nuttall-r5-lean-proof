@@ -14,7 +14,8 @@ private theorem lastActiveTheta_large_of_four_lt {u : ℝ} (hu : 4 < u) :
       simpa only [Nat.cast_ofNat, mul_one] using Real.exp_nat_mul 1 8]
     exact (show (2800:ℝ) < (27/10:ℝ)^8 by norm_num).trans_le
       (pow_le_pow_left₀ (by norm_num) (by linarith only [Real.exp_one_gt_d9]) 8)
-  have h := Nat.lt_ceil.2 (h₈.trans_le (Real.exp_le_exp.2 (by linarith : 8 ≤ 2*u)))
+  have h : (2800:ℕ) < ⌈Real.exp (2*u)⌉₊ := Nat.lt_ceil.2 (by
+    exact_mod_cast h₈.trans_le (Real.exp_le_exp.2 (by linarith : 8 ≤ 2*u)))
   unfold lastActiveTheta
   omega
 

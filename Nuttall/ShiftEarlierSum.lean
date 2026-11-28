@@ -48,7 +48,10 @@ private theorem sum_earlier_inv_sqrt_le {K : ℕ} {B : ℝ}
         omega
       · intro m hm
         obtain ⟨n, hn, rfl⟩ := Finset.mem_image.mp hm
-        exact Finset.mem_range.mpr (by have := (Finset.mem_Ico.mp hn).2; omega)
+        apply Finset.mem_range.mpr
+        change n-1 < K-1
+        obtain ⟨hn₂, hnK⟩ := Finset.mem_Ico.mp hn
+        omega
       · intro n hn
         have h : ((n-1:ℕ):ℝ)+1 = n := by
           rw [Nat.cast_sub (show 1 ≤ n by have := (Finset.mem_Ico.mp hn).1; omega),
@@ -258,9 +261,9 @@ theorem norm_earlier_shift_sum_le_quantitative {M k : ℕ} {r u b : ℝ}
     let J := ⌊Real.exp u⌋₊ + 1
     have hJ : ((J-1:ℕ):ℝ) ≤ Real.exp (2*(b/2)) := by
       dsimp [J]
-      rw [Nat.add_sub_cancel, show 2*(b/2) = b by ring]
+      rw [show 2*(b/2) = b by ring]
       exact (Nat.floor_le (Real.exp_nonneg _)).trans (Real.exp_le_exp.2 hub)
-    apply (Finset.sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => by dsimp [v]; positivity)).trans
+    apply (Finset.sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => by positivity)).trans
       (sum_earlier_inv_sqrt_le hJ)
     intro n hn
     obtain ⟨hn, hn'⟩ := Finset.mem_filter.mp hn
@@ -273,18 +276,19 @@ theorem norm_earlier_shift_sum_le_quantitative {M k : ℕ} {r u b : ℝ}
     have hnJ := Nat.le_floor ((Real.log_le_iff_le_exp hn₁).1 hkn)
     exact Finset.mem_Ico.mpr ⟨(Finset.mem_Ico.mp hn).1, Nat.lt_succ_of_le hnJ⟩
   have hhigh : (∑ n ∈ high, w n) ≤ 4 := by
-    apply (Finset.sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => by dsimp [w]; positivity)).trans
+    apply (Finset.sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => by positivity)).trans
       (sum_cross_inv_sqrt_le_four K)
     intro n hn
     obtain ⟨hn₂, hnK⟩ := Finset.mem_Ico.mp (Finset.mem_filter.mp hn).1
     exact Finset.mem_Ico.mpr ⟨by omega, hnK⟩
   have hV := sum_earlier_inv_sqrt_le hKb
+  simp_rw [← one_div]
   change (∑ n ∈ I, v n * ‖shiftCore M k (d n)‖) ≤ _
   calc
     _ ≤ ∑ n ∈ I, ((if d n ≤ 1/2 then L*v n else H*w n) + T*v n) :=
       Finset.sum_le_sum hpoint
     _ = L*(∑ n ∈ low, v n)+H*(∑ n ∈ high, w n)+T*(∑ n ∈ I, v n) := by
-      rw [Finset.sum_add_distrib, Finset.mul_sum T, Finset.mul_sum L, Finset.mul_sum H]
+      simp only [Finset.sum_add_distrib, Finset.mul_sum]
       dsimp only [low, high]
       rw [Finset.sum_filter, Finset.sum_filter, ← Finset.sum_add_distrib]
       congr 1
