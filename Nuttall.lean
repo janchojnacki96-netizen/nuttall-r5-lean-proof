@@ -93,6 +93,9 @@ import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
 import Nuttall.WronskianObstruction
 import Nuttall.KernelDerivativeVariation
+import Nuttall.PhiLowerBoundFromOscillation
+import Nuttall.PhiOscillationSeparation
+import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
 import Nuttall.ZeroIntegrationOrder
