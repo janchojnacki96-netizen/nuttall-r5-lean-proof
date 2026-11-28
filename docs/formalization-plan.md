@@ -405,6 +405,9 @@ Proponowane liczniki wierszy dolnego trójkąta macierzy U w pierwszej komórce.
 
 **L — §3.** Zdefiniuj liczbę zmian znaku i udowodnij ograniczenie zmian znaku pochodnych z własności zmniejszania wahań. Dla wysokich pochodnych Φ wyprowadź wzór współczynnikowy, jednostajną asymptotykę pary punktów siodłowych i separację składników theta na rozłącznych przedziałach. Zsumuj dolne ograniczenia i uzyskaj współczynnik 2/π² z lematu 3.2. Dopiero potem wprowadź część całkowitą k i przenieś wynik przez słabe RR na tw. 3.1. Warunek odbioru: dokładna nierówność dla każdego ε>0, łącznie z zależnością progu od ε.
 
+**L — przejście do granicy na skończonej próbce.** W [FiniteSignVariationLimit.lean](../Nuttall/FiniteSignVariationLimit.lean) dowód `signVariations_le_of_tendsto` przenosi górne ograniczenie liczby zmian znaku przez punktową zbieżność na liście, gdy wartości graniczne w próbie są niezerowe. Sprawdzono lokalnie `lake build Nuttall.FiniteSignVariationLimit` i audyt wykazał trzy standardowe aksjomaty Lean. Pełny build oczekuje na CI po integracji. Następny cel to powiązanie słabego RR z ograniczeniem liczby zmian znaku w skończonych różnicach.
+
+
 **H — §5.** Sformalizuj przedziały momentów z kwadratury Fouriera, reszty i błędy arytmetyki stałoprzecinkowej. Wspólny checker macierzy otrzymuje: r=500, m=767, t=15/8192 oraz r=142, m=196, t=0. Odtwórz wzory znaków, porównania na sąsiednich poziomach jak w pracy i uwzględnij ciągłość w zerze. A i F dają odpowiednio 768≤m(500)≤1000 oraz 197≤m(142)≤284. Siatka 742 punktów ma status obliczenia pomocniczego.
 
 **D — §6.1 i dodatek C.** Ustal normalizację β_j (zero dla ujemnych indeksów), D(n,r), F, a₀ i D_a. Udowodnij osobno każdy wiersz tw. 6.2:
