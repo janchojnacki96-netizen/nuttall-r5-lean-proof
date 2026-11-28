@@ -35,12 +35,13 @@ theorem activeTheta_shiftFraction {u : ℝ} (hu : 0 < u) {n : ℕ}
 
 /-- Isolate the zero shift and the last active shift. Only the earlier
 positive shifts need the sharper asymptotic bound. -/
-theorem norm_summedCorrectedShiftCore_sub_le_split {M k : ℕ} (hk : 2*(k-1) ≤ M)
+theorem norm_summedCorrectedShiftCore_sub_le_last {M k : ℕ} (hk : 2*(k-1) ≤ M)
     {r B u : ℝ} (hr : 0 < r) (hrM : r ≤ (M:ℝ)+1) (hu : 0 < u) (huB : u ≤ B) :
     let E := B*(1/r+Real.sqrt (Real.pi/r))
+    let K := lastActiveTheta u
     ‖summedCorrectedShiftCore M k u - shiftSignMatrix k‖ ≤
-      E+(1+E)*(1/Real.sqrt 2+∑ n ∈ Finset.Ico 2 (lastActiveTheta u),
-        (Real.sqrt (n:ℝ))⁻¹ * ‖shiftCore M k (thetaKnot n/u)‖) := by
+      E+(1+E)*(if 2 ≤ K then 1/Real.sqrt (K:ℝ)+∑ n ∈ Finset.Ico 2 K,
+        (Real.sqrt (n:ℝ))⁻¹ * ‖shiftCore M k (thetaKnot n/u)‖ else 0) := by
   classical
   let E := B*(1/r+Real.sqrt (Real.pi/r))
   let K := lastActiveTheta u
@@ -65,12 +66,13 @@ theorem norm_summedCorrectedShiftCore_sub_le_split {M k : ℕ} (hk : 2*(k-1) ≤
     have h := norm_correctedShiftCore_le_uniform hk hr hrM hu.le huB hd.1 hd.2.le
     simp only [A, norm_smul, Real.norm_of_nonneg hw, W]
     exact (mul_le_mul_of_nonneg_left h hw).trans_eq (by ring)
-  change ‖summedCorrectedShiftCore M k u-J‖ ≤ E+(1+E)*(1/Real.sqrt 2+∑ n ∈ Finset.Ico 2 K, W n)
+  change ‖summedCorrectedShiftCore M k u-J‖ ≤ E+(1+E)*(if 2 ≤ K then 1/Real.sqrt (K:ℝ)+∑ n ∈ Finset.Ico 2 K, W n else 0)
   change ‖(∑ n ∈ activeThetaIndices u, A n)-J‖ ≤ _
   rw [activeThetaIndices_eq_Icc]
   change ‖(∑ n ∈ Finset.Icc 1 K, A n)-J‖ ≤ _
   by_cases hK₂ : 2 ≤ K
-  · have hset : Finset.Icc 1 K = insert 1 (insert K (Finset.Ico 2 K)) := by
+  · rw [if_pos hK₂]
+    have hset : Finset.Icc 1 K = insert 1 (insert K (Finset.Ico 2 K)) := by
       ext n
       simp only [Finset.mem_Icc, Finset.mem_insert, Finset.mem_Ico]
       omega
@@ -80,14 +82,10 @@ theorem norm_summedCorrectedShiftCore_sub_le_split {M k : ℕ} (hk : 2*(k-1) ≤
     have hnK : K ∈ activeThetaIndices u := by
       rw [activeThetaIndices_eq_Icc]
       exact Finset.mem_Icc.mpr ⟨hK, le_rfl⟩
-    have hlast : W K ≤ 1/Real.sqrt 2 := by
+    have hlast : W K ≤ 1/Real.sqrt (K:ℝ) := by
       have hd := activeTheta_shiftFraction hu hnK
-      have hroot : Real.sqrt 2 ≤ Real.sqrt (K:ℝ) :=
-        Real.sqrt_le_sqrt (by exact_mod_cast hK₂)
-      calc
-        _ ≤ (Real.sqrt (K:ℝ))⁻¹ := mul_le_of_le_one_right (by positivity)
-          (norm_shiftCore_le_one hd.1 hd.2.le hk)
-        _ ≤ _ := by rw [← one_div]; exact one_div_le_one_div_of_le (by positivity) hroot
+      rw [one_div]
+      exact mul_le_of_le_one_right (by positivity) (norm_shiftCore_le_one hd.1 hd.2.le hk)
     have hsum : ‖∑ n ∈ Finset.Ico 2 K, A n‖ ≤ (1+E)*∑ n ∈ Finset.Ico 2 K, W n := by
       rw [Finset.mul_sum]
       apply (norm_sum_le _ _).trans
@@ -97,21 +95,43 @@ theorem norm_summedCorrectedShiftCore_sub_le_split {M k : ℕ} (hk : 2*(k-1) ≤
       apply hterm
       rw [activeThetaIndices_eq_Icc]
       exact Finset.mem_Icc.mpr ⟨by omega, hlt.le⟩
-    have hl : ‖A K‖ ≤ (1+E)*(1/Real.sqrt 2) :=
+    have hl : ‖A K‖ ≤ (1+E)*(1/Real.sqrt (K:ℝ)) :=
       (hterm K hnK).trans (mul_le_mul_of_nonneg_left hlast h1E)
     calc
       _ ≤ ‖A 1-J‖+(‖A K‖+‖∑ n ∈ Finset.Ico 2 K, A n‖) :=
         (norm_add_le _ _).trans (add_le_add (le_refl _) (norm_add_le _ _))
-      _ ≤ E+((1+E)*(1/Real.sqrt 2)+(1+E)*∑ n ∈ Finset.Ico 2 K, W n) :=
+      _ ≤ E+((1+E)*(1/Real.sqrt (K:ℝ))+(1+E)*∑ n ∈ Finset.Ico 2 K, W n) :=
         add_le_add hzero (add_le_add hl hsum)
       _ = _ := by rw [mul_add]
   · have heq : K = 1 := by omega
-    rw [heq, Finset.Icc_self, Finset.sum_singleton]
-    exact hzero.trans (le_add_of_nonneg_right (mul_nonneg h1E (by
-      apply add_nonneg (by positivity)
-      exact Finset.sum_nonneg (fun _ _ => mul_nonneg (by positivity) (norm_nonneg _)))))
+    rw [if_neg hK₂, heq, Finset.Icc_self, Finset.sum_singleton, mul_zero, add_zero]
+    exact hzero
+
+theorem norm_summedCorrectedShiftCore_sub_le_split {M k : ℕ} (hk : 2*(k-1) ≤ M)
+    {r B u : ℝ} (hr : 0 < r) (hrM : r ≤ (M:ℝ)+1) (hu : 0 < u) (huB : u ≤ B) :
+    let E := B*(1/r+Real.sqrt (Real.pi/r))
+    ‖summedCorrectedShiftCore M k u - shiftSignMatrix k‖ ≤
+      E+(1+E)*(1/Real.sqrt 2+∑ n ∈ Finset.Ico 2 (lastActiveTheta u),
+        (Real.sqrt (n:ℝ))⁻¹ * ‖shiftCore M k (thetaKnot n/u)‖) := by
+  dsimp only
+  apply (norm_summedCorrectedShiftCore_sub_le_last hk hr hrM hu huB).trans
+  let K := lastActiveTheta u
+  let E := B*(1/r+Real.sqrt (Real.pi/r))
+  let W (n : ℕ) := (Real.sqrt (n:ℝ))⁻¹ * ‖shiftCore M k (thetaKnot n/u)‖
+  change E+(1+E)*(if 2 ≤ K then 1/Real.sqrt (K:ℝ)+∑ n ∈ Finset.Ico 2 K, W n else 0)
+    ≤ E+(1+E)*(1/Real.sqrt 2+∑ n ∈ Finset.Ico 2 K, W n)
+  have hE : 0 ≤ 1+E := by dsimp [E]; positivity
+  apply add_le_add le_rfl
+  apply mul_le_mul_of_nonneg_left _ hE
+  by_cases hK : 2 ≤ K
+  · rw [if_pos hK]
+    exact add_le_add (one_div_le_one_div_of_le (by positivity)
+      (Real.sqrt_le_sqrt (by exact_mod_cast hK))) le_rfl
+  · rw [if_neg hK]
+    exact add_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => by dsimp [W]; positivity)
 
 #print axioms activeThetaIndices_eq_Icc
+#print axioms norm_summedCorrectedShiftCore_sub_le_last
 #print axioms norm_summedCorrectedShiftCore_sub_le_split
 
 end Nuttall

@@ -60,14 +60,13 @@ theorem shiftSlice_relative_tail_le {r n : ℕ} (hr : 2 ≤ r) (hp : n+1 ≤ r)
       rw [← ha', ← hb']
       exact hD
 
-/-- The analytic eventual signed-Wronskian bound at level (2r).
-It combines the central sign with the explicit relative estimate on the
-complement and uses the existing Andréief identity. -/
-theorem eventually_signRegularWronskians_two_mul :
-    ∀ᶠ r : ℕ in atTop, signRegularWronskians (2*r) r := by
-  apply eventually_signRegularWronskians_two_mul_of_shiftRelativeTailRatio
-  filter_upwards [(tendsto_natCast_atTop_atTop (R := ℝ)).eventually
-    eventually_shiftCriticalCutoff_bounds, eventually_ge_atTop (2:ℕ)] with r hcut hr p hp hpr t ht
+/-- Relative mass of the complement of the central cube at any admissible rank. -/
+theorem shiftedOrthant_relative_tail_le {r p : ℕ} (hr : 2 ≤ r) (hp : 1 ≤ p)
+    (hpr : p ≤ r) {t : ℝ} (ht : 0 ≤ t) (hB : 0 < shiftCriticalCutoff r) :
+    let F := shiftedOrthantIntegrand (thetaScale t) (fun i _ : Fin p =>
+      shiftedMoment (2*r-p+i.val-1))
+    (∫ u in (thetaCentralCube p (shiftCriticalCutoff r))ᶜ, |F u| ∂positiveOrthant p) ≤
+      ((p:ℝ) * shiftRelativeTailRatio r p (thetaScale t)) * ∫ u, |F u| ∂positiveOrthant p := by
   cases p with
   | zero => omega
   | succ n =>
@@ -78,7 +77,7 @@ theorem eventually_signRegularWronskians_two_mul :
         unfold X thetaScale
         exact le_mul_of_one_le_right Real.pi_pos.le (Real.one_le_exp (by linarith))
       linarith only [hscale, Real.pi_gt_three]
-    apply integral_shiftedOrthant_compl_le_of_slices hcut.2.1 (by linarith : 0 < X)
+    apply integral_shiftedOrthant_compl_le_of_slices hB (by linarith : 0 < X)
     intro i
     have hvPos : ∀ᵐ v ∂positiveOrthant n, ∀ j, v j ∈ Ioi (0:ℝ) := by
       rw [ae_all_iff]
@@ -97,10 +96,20 @@ theorem eventually_signRegularWronskians_two_mul :
     change (∫ x in Ioi (shiftCriticalCutoff r), A x) ≤
       shiftRelativeTailRatio r (n+1) X * ∫ x in Ioi (0:ℝ), A x
     rw [hA, integral_const_mul, integral_const_mul, mul_left_comm (shiftRelativeTailRatio r (n+1) X)]
-    refine mul_le_mul_of_nonneg_left (shiftSlice_relative_tail_le hr hpr hX hcut.2.1.le _ _ ?_) ?_
+    refine mul_le_mul_of_nonneg_left (shiftSlice_relative_tail_le hr hpr hX hB.le _ _ ?_) ?_
     · exact fun j => (mem_Ioi.mp (hv j)).le
     · unfold C thetaOrthantWeight
       positivity
+
+/-- The analytic eventual signed-Wronskian bound at level (2r).
+It combines the central sign with the explicit relative estimate on the
+complement and uses the existing Andréief identity. -/
+theorem eventually_signRegularWronskians_two_mul :
+    ∀ᶠ r : ℕ in atTop, signRegularWronskians (2*r) r := by
+  apply eventually_signRegularWronskians_two_mul_of_shiftRelativeTailRatio
+  filter_upwards [(tendsto_natCast_atTop_atTop (R := ℝ)).eventually
+    eventually_shiftCriticalCutoff_bounds, eventually_ge_atTop (2:ℕ)] with r hcut hr p hp hpr t ht
+  exact shiftedOrthant_relative_tail_le hr hp hpr ht hcut.2.1
 
 /-- For every positive prescribed rank some integration level has all of
 the required strict Wronskian signs on the nonnegative half-line. -/

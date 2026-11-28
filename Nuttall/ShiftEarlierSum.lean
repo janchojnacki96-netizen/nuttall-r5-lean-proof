@@ -1,6 +1,7 @@
 import Nuttall.ShiftEarlierTerms
 import Nuttall.ShiftCriticalSplit
 import Nuttall.ShiftWeightSum
+import Nuttall.ShiftEarlierQuantitative
 
 namespace Nuttall
 
@@ -34,10 +35,11 @@ noncomputable def shiftEarlierError (M k : ℕ) (B : ℝ) : ℝ :=
   4*(2*Real.sqrt (2*B)*Real.exp B/((thetaKnot 2/B)^2*Real.sqrt M)) +
     2*Real.exp B*((k:ℝ)*Real.exp (-(thetaKnot 2/B)*Real.sqrt M/16))
 
-private theorem sum_earlier_inv_sqrt_le {K : ℕ} {B : ℝ} (hK : (K:ℝ) ≤ Real.exp (2*B)) :
+private theorem sum_earlier_inv_sqrt_le {K : ℕ} {B : ℝ}
+    (hK : ((K-1:ℕ):ℝ) ≤ Real.exp (2*B)) :
     (∑ n ∈ Finset.Ico 2 K, 1/Real.sqrt (n:ℝ)) ≤ 2*Real.exp B := by
   calc
-    _ ≤ ∑ m ∈ Finset.range K, 1/Real.sqrt ((m:ℝ)+1) := by
+    _ ≤ ∑ m ∈ Finset.range (K-1), 1/Real.sqrt ((m:ℝ)+1) := by
       apply Finset.sum_le_sum_of_injOn (fun n : ℕ => n-1)
       · intro x hx y hy he
         change x-1 = y-1 at he
@@ -54,7 +56,7 @@ private theorem sum_earlier_inv_sqrt_le {K : ℕ} {B : ℝ} (hK : (K:ℝ) ≤ Re
         exact le_of_eq (by rw [h])
       · intro m _ _
         positivity
-    _ ≤ 2*Real.sqrt K := sum_inv_sqrt_succ_le _
+    _ ≤ 2*Real.sqrt (K-1:ℕ) := sum_inv_sqrt_succ_le _
     _ ≤ _ := by
       apply mul_le_mul_of_nonneg_left _ (by norm_num)
       apply (Real.sqrt_le_iff).2 ⟨Real.exp_nonneg _, ?_⟩
@@ -125,7 +127,8 @@ theorem norm_earlier_shift_sum_le {M k : ℕ} (hM : 0 < M) (hk : 2*(k-1) ≤ M)
     intro n hn
     obtain ⟨hn₂, hnK⟩ := Finset.mem_Ico.mp hn
     exact Finset.mem_Ico.mpr ⟨by omega, hnK⟩
-  have hcount := sum_earlier_inv_sqrt_le (hK.trans (Real.exp_le_exp.2 (by linarith : 2*u ≤ 2*B)))
+  have hcount := sum_earlier_inv_sqrt_le ((show ((K-1:ℕ):ℝ) ≤ K by exact_mod_cast Nat.sub_le K 1).trans
+    (hK.trans (Real.exp_le_exp.2 (by linarith : 2*u ≤ 2*B))))
   change (∑ n ∈ Finset.Ico 2 K, _) ≤ _
   calc
     _ ≤ (∑ n ∈ Finset.Ico 2 K, (C*(1/Real.sqrt ((n:ℝ)*((K:ℝ)-n))) + P*(1/Real.sqrt (n:ℝ)))) :=
@@ -148,6 +151,154 @@ theorem norm_summedCorrectedShiftCore_sub_le_explicit {M k : ℕ}
   exact h.trans (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left (add_le_add le_rfl (norm_earlier_shift_sum_le hM hk hu huB))
       (by positivity)))
+
+/-- The split at d=1/2 retains the sharper numerical coefficients of §4.2. -/
+theorem norm_earlier_shift_sum_le_quantitative {M k : ℕ} {r u b : ℝ}
+    (hr : 1 < r) (hrM : r-1 ≤ (M:ℝ)) (hkr : (k:ℝ) ≤ 2*r)
+    (hk : 2*(k-1) ≤ M) (hu : 0 < u) (hub : u ≤ b) :
+    (∑ n ∈ Finset.Ico 2 (lastActiveTheta u),
+      (Real.sqrt (n:ℝ))⁻¹ * ‖shiftCore M k (thetaKnot n/u)‖) ≤
+      shiftEarlierP r b + shiftEarlierQ r b + shiftEarlierD r b := by
+  classical
+  let K := lastActiveTheta u
+  let I := Finset.Ico 2 K
+  let d (n : ℕ) := thetaKnot n/u
+  let low := I.filter fun n => d n ≤ 1/2
+  let high := I.filter fun n => ¬ d n ≤ 1/2
+  let v (n : ℕ) := 1/Real.sqrt (n:ℝ)
+  let w (n : ℕ) := 1/Real.sqrt ((n:ℝ)*((K:ℝ)-n))
+  let a := thetaKnot 2/b
+  let L := 2/(a^2*Real.sqrt (r-1))
+  let H := 6*(Real.sqrt (2*b)*Real.exp b)/Real.sqrt (r-1)
+  let T := (2*r)*Real.exp (-shiftEarlierLambda r b)
+  have hb := hu.trans_le hub
+  have ha : 0 < a := div_pos thetaKnot_two_pos hb
+  have hMr : 0 < (M:ℝ) := (sub_pos.2 hr).trans_le hrM
+  have hM : 0 < M := by exact_mod_cast hMr
+  have hs := Real.sqrt_le_sqrt hrM
+  have hsr : 0 < Real.sqrt (r-1) := Real.sqrt_pos.2 (sub_pos.2 hr)
+  have hK := (lastActiveTheta_lt_exp u).le
+  have hKb : ((K-1:ℕ):ℝ) ≤ Real.exp (2*b) :=
+    (show ((K-1:ℕ):ℝ) ≤ K by exact_mod_cast Nat.sub_le K 1).trans
+      (hK.trans (Real.exp_le_exp.2 (by linarith)))
+  have hL : 0 ≤ L := by dsimp [L]; positivity
+  have hH : 0 ≤ H := by dsimp [H]; positivity
+  have hT : 0 ≤ T := by dsimp [T]; positivity
+  have hpoint (n : ℕ) (hn : n ∈ I) :
+      v n * ‖shiftCore M k (d n)‖ ≤
+        (if d n ≤ 1/2 then L*v n else H*w n) + T*v n := by
+    obtain ⟨hn₂, hnK⟩ := Finset.mem_Ico.mp hn
+    have hn' : 0 < (n:ℝ) := by exact_mod_cast (show 0 < n by omega)
+    have hg : 0 < (K:ℝ)-n := sub_pos.2 (by exact_mod_cast hnK)
+    have hd := thetaKnot_two_div_le hu hub hn₂
+    have hdp := ha.trans_le hd
+    have hd₁ : d n < 1 := (activeTheta_shiftFraction hu (by
+      rw [activeThetaIndices_eq_Icc]
+      exact Finset.mem_Icc.mpr ⟨by omega, hnK.le⟩)).2
+    have hdiff : 0 < 1-d n := sub_pos.2 hd₁
+    let N := (1-(shiftScale (d n))^2)*shiftCosine (d n)*(d n)
+    have htail : (k:ℝ)*Real.exp (-(d n)*Real.sqrt M/16) ≤ T := by
+      apply mul_le_mul hkr _ (Real.exp_nonneg _) (by linarith)
+      apply Real.exp_le_exp.2
+      have hh := mul_le_mul hd hs hsr.le hdp.le
+      change _ ≤ -shiftEarlierLambda r b
+      unfold shiftEarlierLambda
+      change thetaKnot 2 / b * Real.sqrt (r-1) ≤ d n * Real.sqrt M at hh
+      calc
+        _ ≤ -(thetaKnot 2/b*Real.sqrt (r-1))/16 :=
+          div_le_div_of_nonneg_right (by linarith only [hh]) (by norm_num)
+        _ = _ := by ring
+    have hbase := norm_shiftCore_le_eq_shift hM hdp hd₁ hk
+    have hcases := shiftCentral_denominator_split hdp hd₁
+    by_cases hlow : d n ≤ 1/2
+    · rw [if_pos hlow]
+      have hden : a^2*Real.sqrt (r-1) ≤ N*Real.sqrt M :=
+        mul_le_mul ((pow_le_pow_left₀ ha.le hd 2).trans (hcases.1 hlow))
+          hs hsr.le ((sq_nonneg _).trans (hcases.1 hlow))
+      have hc : 2/(N*Real.sqrt M) ≤ L :=
+        div_le_div_of_nonneg_left (by norm_num) (by positivity) hden
+      have hv := mul_le_mul_of_nonneg_left (hbase.trans (add_le_add hc htail))
+        (show 0 ≤ v n by dsimp [v]; positivity)
+      simpa only [mul_add, mul_comm (v n)] using hv
+    · rw [if_neg hlow]
+      have hgap := shiftKnot_gap_lower hu hub (show 0 < n by omega) hnK.le hK
+      let q := Real.sqrt (2*b)*Real.exp b
+      have hq : 0 < q := by dsimp [q]; positivity
+      have hroot : Real.sqrt ((K:ℝ)-n)/q ≤ Real.sqrt (1-d n) := by
+        have h := Real.sqrt_le_sqrt hgap
+        rw [Real.sqrt_div hg.le, Real.sqrt_mul (by positivity),
+          show Real.exp (2*b) = (Real.exp b)^2 by rw [← Real.exp_nat_mul]; norm_num,
+          Real.sqrt_sq (Real.exp_nonneg _)] at h
+        exact h
+      have hl : Real.sqrt ((K:ℝ)-n) ≤ 3*N*q := by
+        apply ((div_le_iff₀ hq).1 hroot).trans
+        apply mul_le_mul_of_nonneg_right _ hq.le
+        have := hcases.2 (lt_of_not_ge hlow)
+        linarith only [this]
+      have hN : 0 < N := (by positivity : 0 < Real.sqrt (1-d n)/3).trans_le
+        (hcases.2 (lt_of_not_ge hlow))
+      have hden : Real.sqrt (r-1)*Real.sqrt ((K:ℝ)-n) ≤
+          3*q*(N*Real.sqrt M) := by
+        calc
+          _ ≤ Real.sqrt M*(3*N*q) :=
+            mul_le_mul hs hl (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+          _ = _ := by ring
+      have hc : 2/(N*Real.sqrt M) ≤ H/Real.sqrt ((K:ℝ)-n) := by
+        change _ ≤ (6*q/Real.sqrt (r-1))/Real.sqrt ((K:ℝ)-n)
+        rw [div_div]
+        apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+        linarith only [hden]
+      have hv := mul_le_mul_of_nonneg_left (hbase.trans (add_le_add hc htail))
+        (show 0 ≤ v n by dsimp [v]; positivity)
+      apply hv.trans_eq
+      dsimp [v, w]
+      rw [Real.sqrt_mul hn'.le]
+      ring
+  have hlow : (∑ n ∈ low, v n) ≤ 2*Real.exp (b/2) := by
+    let J := ⌊Real.exp u⌋₊ + 1
+    have hJ : ((J-1:ℕ):ℝ) ≤ Real.exp (2*(b/2)) := by
+      dsimp [J]
+      rw [Nat.add_sub_cancel, show 2*(b/2) = b by ring]
+      exact (Nat.floor_le (Real.exp_nonneg _)).trans (Real.exp_le_exp.2 hub)
+    apply (Finset.sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => by dsimp [v]; positivity)).trans
+      (sum_earlier_inv_sqrt_le hJ)
+    intro n hn
+    obtain ⟨hn, hn'⟩ := Finset.mem_filter.mp hn
+    have hkn : Real.log (n:ℝ) ≤ u := by
+      have h := (div_le_iff₀ hu).1 hn'
+      unfold thetaKnot at h
+      linarith only [h]
+    have hn₁ : (0:ℝ) < n := by
+      exact_mod_cast (show 0 < n by have := (Finset.mem_Ico.mp hn).1; omega)
+    have hnJ := Nat.le_floor ((Real.log_le_iff_le_exp hn₁).1 hkn)
+    exact Finset.mem_Ico.mpr ⟨(Finset.mem_Ico.mp hn).1, Nat.lt_succ_of_le hnJ⟩
+  have hhigh : (∑ n ∈ high, w n) ≤ 4 := by
+    apply (Finset.sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => by dsimp [w]; positivity)).trans
+      (sum_cross_inv_sqrt_le_four K)
+    intro n hn
+    obtain ⟨hn₂, hnK⟩ := Finset.mem_Ico.mp (Finset.mem_filter.mp hn).1
+    exact Finset.mem_Ico.mpr ⟨by omega, hnK⟩
+  have hV := sum_earlier_inv_sqrt_le hKb
+  change (∑ n ∈ I, v n * ‖shiftCore M k (d n)‖) ≤ _
+  calc
+    _ ≤ ∑ n ∈ I, ((if d n ≤ 1/2 then L*v n else H*w n) + T*v n) :=
+      Finset.sum_le_sum hpoint
+    _ = L*(∑ n ∈ low, v n)+H*(∑ n ∈ high, w n)+T*(∑ n ∈ I, v n) := by
+      rw [Finset.sum_add_distrib, Finset.mul_sum T, Finset.mul_sum L, Finset.mul_sum H]
+      dsimp only [low, high]
+      rw [Finset.sum_filter, Finset.sum_filter, ← Finset.sum_add_distrib]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro n _
+      by_cases h : d n ≤ 1/2 <;> simp [h]
+    _ ≤ L*(2*Real.exp (b/2))+H*4+T*(2*Real.exp b) :=
+      add_le_add (add_le_add (mul_le_mul_of_nonneg_left hlow hL)
+        (mul_le_mul_of_nonneg_left hhigh hH)) (mul_le_mul_of_nonneg_left hV hT)
+    _ = _ := by
+      unfold shiftEarlierP shiftEarlierQ shiftEarlierD L H T a
+      ring
+
+#print axioms norm_earlier_shift_sum_le_quantitative
 
 #print axioms norm_earlier_shift_sum_le
 #print axioms norm_summedCorrectedShiftCore_sub_le_explicit

@@ -91,6 +91,7 @@ import Nuttall.PsiSmoothness
 import Nuttall.SignedKernelCriterion
 import Nuttall.ReverseSignRegularity
 import Nuttall.AnalyticUpperBound
+import Nuttall.LargeRankUpperBound
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence

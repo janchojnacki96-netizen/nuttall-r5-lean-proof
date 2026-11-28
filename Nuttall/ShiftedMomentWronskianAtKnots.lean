@@ -28,6 +28,22 @@ theorem signed_shiftedMomentWronskian_eq_hankel_of_lt {L k : ℕ} (hk : k < L) (
   change (-1:ℝ)^(k*(k-1)/2)*A.det = _
   rw [← hmat, Matrix.det_permute', hsign]
 
+/-- The determinant margin gives the initial Wronskian sign also at a knot
+when the required derivatives exist continuously. -/
+theorem shiftedMomentWronskian_pos_at_knots_of_norm_margin {L k : ℕ} {u : ℝ}
+    (hL : k < L) (hdim : 2*(k-1) ≤ L+k-2) (hu : 0 < u)
+    (hlt : ‖summedCorrectedShiftCore (L+k-2) k u-shiftSignMatrix k‖ < 1) :
+    0 < shiftedMomentWronskian L k u := by
+  let M := L+k-2
+  let ε := (-1:ℝ)^(k*(k-1)/2)
+  have hε : ε*ε = 1 := by dsimp [ε]; rw [← mul_pow]; norm_num
+  have hs : 0 < ε*(shiftedMomentHankel M k u).det :=
+    (shiftedMomentHankel_weighted_det_pos_iff hdim hu ε).2
+      (signed_det_pos_of_norm_sub_shiftSignMatrix_lt _ hlt)
+  rw [show (shiftedMomentHankel M k u).det = ε*shiftedMomentWronskian L k u from
+    (signed_shiftedMomentWronskian_eq_hankel_of_lt hL u).symm, ← mul_assoc, hε, one_mul] at hs
+  exact hs
+
 /-- When all entries needed by the Wronskian have positive moment indices,
 its strict sign holds on the entire central interval. -/
 theorem eventually_shiftedMomentWronskian_pos_at_knots :
@@ -50,14 +66,7 @@ theorem eventually_shiftedMomentWronskian_pos_at_knots :
   have h := hr M k hMr (hkp.trans hpr) hdim u hu huB
   have hlt : ‖summedCorrectedShiftCore M k u-shiftSignMatrix k‖ < 1 := by
     linarith only [h, hroot]
-  let ε := (-1:ℝ)^(k*(k-1)/2)
-  have hε : ε*ε = 1 := by dsimp [ε]; rw [← mul_pow]; norm_num
-  have hs : 0 < ε*(shiftedMomentHankel M k u).det :=
-    (shiftedMomentHankel_weighted_det_pos_iff hdim hu ε).2
-      (signed_det_pos_of_norm_sub_shiftSignMatrix_lt _ hlt)
-  rw [show (shiftedMomentHankel M k u).det = ε*shiftedMomentWronskian L k u from
-    (signed_shiftedMomentWronskian_eq_hankel_of_lt hL u).symm, ← mul_assoc, hε, one_mul] at hs
-  exact hs
+  exact shiftedMomentWronskian_pos_at_knots_of_norm_margin hL hdim hu hlt
 
 /-- Every proper initial Wronskian has the strict sign also at knots. -/
 theorem eventually_initialShiftedMomentWronskian_pos :

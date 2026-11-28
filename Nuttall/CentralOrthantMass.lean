@@ -52,6 +52,33 @@ private theorem measure_support_pos_of_central_nodes {p : ℕ} {B : ℝ} (hB : 0
       exact (hju i).2.trans ((mul_le_mul_of_nonneg_right hij' hd.le).trans_lt (hju j).1)
   exact hTmass.trans_le (measure_mono hsub)
 
+/-- Central positivity and a relative bound on the complement suffice for the
+strict sign of the integrated Wronskian. -/
+theorem signed_wronskian_pos_of_relative_orthant_tail {r p : ℕ} (hp : 1 ≤ p) (hpr : p ≤ r)
+    {t : ℝ} (ht : 0 ≤ t) (hB : 0 < shiftCriticalCutoff r)
+    (hcentral : ∀ u : Fin p → ℝ, (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      let F := shiftedOrthantIntegrand (thetaScale t) (fun i _ => shiftedMoment (2*r-p+i.val-1))
+      0 ≤ F u ∧ (Function.Injective u → 0 < F u)) :
+    let F := shiftedOrthantIntegrand (thetaScale t) (fun i _ : Fin p => shiftedMoment (2*r-p+i.val-1))
+    (∃ η < (1/2:ℝ), (∫ u in (thetaCentralCube p (shiftCriticalCutoff r))ᶜ, |F u|
+      ∂positiveOrthant p) ≤ η * ∫ u, |F u| ∂positiveOrthant p) →
+    0 < (-1 : ℝ)^(p*(p-1)/2) * wronskian (psi (2*r)) p t := by
+  intro F htail
+  obtain ⟨η, hη, htail⟩ := htail
+  have hX : 0 < thetaScale t := mul_pos Real.pi_pos (Real.exp_pos _)
+  have hF : Integrable F (positiveOrthant p) := integrable_shiftedOrthant hX _
+  have hC := measurableSet_thetaCentralCube p (shiftCriticalCutoff r)
+  have hcube (u) (hu : u ∈ thetaCentralCube p (shiftCriticalCutoff r)) :=
+    hcentral u (fun i => hu i (mem_univ i))
+  have hmass : 0 < ∫ u, |F u| ∂positiveOrthant p := by
+    apply (integral_pos_iff_support_of_nonneg (fun u => abs_nonneg (F u)) hF.abs).2
+    apply measure_support_pos_of_central_nodes hB
+    intro u hu hs
+    exact abs_pos.2 ((hcube u hu).2 hs.injective).ne'
+  apply (signed_wronskian_pos_iff_shifted_orthant hp (by omega) t ht).2
+  exact integral_pos_of_relative_tail hC hF
+    ((ae_restrict_mem hC).mono (fun u hu => (hcube u hu).1)) hmass hη htail
+
 /-- Central positivity supplies positive absolute mass. Once the relative
 tail bound is given, the signed Wronskian is strictly positive. -/
 theorem eventually_signed_wronskian_pos_of_relative_orthant_tail :
@@ -64,21 +91,8 @@ theorem eventually_signed_wronskian_pos_of_relative_orthant_tail :
   filter_upwards [eventually_shiftedOrthantIntegrand_central_sign,
     (tendsto_natCast_atTop_atTop (R := ℝ)).eventually eventually_shiftCriticalCutoff_bounds] with
     r hr hcut p hp hpr t ht F htail
-  obtain ⟨η, hη, htail⟩ := htail
-  have hB : 0 < shiftCriticalCutoff r := hcut.2.1
-  have hX : 0 < thetaScale t := mul_pos Real.pi_pos (Real.exp_pos _)
-  have hF : Integrable F (positiveOrthant p) := integrable_shiftedOrthant hX _
-  have hC := measurableSet_thetaCentralCube p (shiftCriticalCutoff r)
-  have hcentral (u) (hu : u ∈ thetaCentralCube p (shiftCriticalCutoff r)) :=
-    hr p hp hpr (thetaScale t) u (fun i => hu i (mem_univ i))
-  have hmass : 0 < ∫ u, |F u| ∂positiveOrthant p := by
-    apply (integral_pos_iff_support_of_nonneg (fun u => abs_nonneg (F u)) hF.abs).2
-    apply measure_support_pos_of_central_nodes hB
-    intro u hu hs
-    exact abs_pos.2 ((hcentral u hu).2 hs.injective).ne'
-  apply (signed_wronskian_pos_iff_shifted_orthant hp (by omega) t ht).2
-  exact integral_pos_of_relative_tail hC hF
-    ((ae_restrict_mem hC).mono (fun u hu => (hcentral u hu).1)) hmass hη htail
+  exact signed_wronskian_pos_of_relative_orthant_tail hp hpr ht hcut.2.1
+    (hr p hp hpr (thetaScale t)) htail
 
 /-- For the eventual Wronskian bound it suffices to prove the relative mass
 estimate with the explicit slice ratio from §4.1. -/

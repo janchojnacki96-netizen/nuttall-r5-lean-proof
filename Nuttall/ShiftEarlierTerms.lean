@@ -5,9 +5,9 @@ namespace Nuttall
 
 open scoped Matrix.Norms.L2Operator
 
-/-- A simpler positive denominator for summing the central part of eq:shift. -/
-theorem shiftCentral_denominator_le {d : ℝ} (hd : 0 < d) (hd₁ : d < 1) :
-    d^2*Real.sqrt (1-d) ≤ (1-(shiftScale d)^2)*shiftCosine d*d := by
+private theorem shiftCentral_denominator_identity {d : ℝ} (hd : 0 < d) (hd₁ : d < 1) :
+    ((1-(shiftScale d)^2)*shiftCosine d*d)*Real.sqrt (1+d) =
+      2*(d^2*Real.sqrt (1-d)) := by
   have hp : 0 < 1+d := by linarith
   have hm : 0 < 1-d := by linarith
   have hs : 1-(shiftScale d)^2 = 2*d/(1+d) := by
@@ -18,20 +18,54 @@ theorem shiftCentral_denominator_le {d : ℝ} (hd : 0 < d) (hd₁ : d < 1) :
   have hc : shiftCosine d = Real.sqrt (1-d)*Real.sqrt (1+d) := by
     unfold shiftCosine
     rw [show 1-d^2 = (1-d)*(1+d) by ring, Real.sqrt_mul hm.le]
+  rw [hs, hc]
+  have hsqrt := Real.sq_sqrt hp.le
+  calc
+    _ = (2*d^2*Real.sqrt (1-d))*((Real.sqrt (1+d))^2/(1+d)) := by ring
+    _ = _ := by rw [hsqrt, div_self hp.ne', mul_one, mul_assoc]
+
+/-- A simpler positive denominator for summing the central part of eq:shift. -/
+theorem shiftCentral_denominator_le {d : ℝ} (hd : 0 < d) (hd₁ : d < 1) :
+    d^2*Real.sqrt (1-d) ≤ (1-(shiftScale d)^2)*shiftCosine d*d := by
+  have hp : 0 < 1+d := by linarith
   have hg : Real.sqrt (1+d) ≤ 2 := by
     apply (Real.sqrt_le_iff).2
     constructor <;> linarith
-  have hmul : ((1-(shiftScale d)^2)*shiftCosine d*d)*Real.sqrt (1+d) =
-      2*(d^2*Real.sqrt (1-d)) := by
-    rw [hs, hc]
-    have hsqrt := Real.sq_sqrt hp.le
-    calc
-      _ = (2*d^2*Real.sqrt (1-d))*((Real.sqrt (1+d))^2/(1+d)) := by ring
-      _ = _ := by rw [hsqrt, div_self hp.ne', mul_one, mul_assoc]
+  have hmul := shiftCentral_denominator_identity hd hd₁
   have hpos : 0 < Real.sqrt (1+d) := Real.sqrt_pos.2 hp
   apply (le_of_mul_le_mul_right _ hpos)
   rw [hmul]
   exact (mul_le_mul_of_nonneg_left hg (by positivity)).trans_eq (by ring)
+
+/-- The two denominator bounds used on opposite sides of the half-knot. -/
+theorem shiftCentral_denominator_split {d : ℝ} (hd : 0 < d) (hd₁ : d < 1) :
+    (d ≤ 1/2 → d^2 ≤ (1-(shiftScale d)^2)*shiftCosine d*d) ∧
+    (1/2 < d → Real.sqrt (1-d)/3 ≤ (1-(shiftScale d)^2)*shiftCosine d*d) := by
+  have hp : 0 < 1+d := by linarith
+  have hm : 0 < 1-d := by linarith
+  have hroot : 0 < Real.sqrt (1+d) := Real.sqrt_pos.2 hp
+  have hmul := shiftCentral_denominator_identity hd hd₁
+  constructor
+  · intro hh
+    have hs : Real.sqrt (1+d) ≤ 2*Real.sqrt (1-d) := by
+      apply (Real.sqrt_le_iff).2
+      refine ⟨by positivity, ?_⟩
+      rw [mul_pow, Real.sq_sqrt hm.le]
+      linarith
+    apply (le_of_mul_le_mul_right _ hroot)
+    rw [hmul]
+    exact (mul_le_mul_of_nonneg_left hs (sq_nonneg d)).trans_eq (by ring)
+  · intro hh
+    have hs : Real.sqrt (1+d) ≤ 3/2 :=
+      (Real.sqrt_le_iff).2 ⟨by norm_num, by nlinarith only [hd₁]⟩
+    have hs' : (1/2:ℝ) ≤ 2*d^2 := by nlinarith only [hh,sq_nonneg (d-1/2)]
+    apply (le_of_mul_le_mul_right _ hroot)
+    rw [hmul]
+    calc
+      _ ≤ Real.sqrt (1-d)/3*(3/2) :=
+        mul_le_mul_of_nonneg_left hs (by positivity)
+      _ = (1/2)*Real.sqrt (1-d) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right hs' (Real.sqrt_nonneg _)
 
 /-- The version of eq:shift used for the sum of earlier positive shifts. -/
 theorem norm_shiftCore_le_earlierTerms {M k : ℕ} {d : ℝ}
@@ -74,6 +108,7 @@ theorem shiftKnot_gap_lower {B u : ℝ} {n K : ℕ} (hu : 0 < u) (huB : u ≤ B)
   exact mul_le_mul (by linarith) (Real.exp_le_exp.2 (by linarith)) hx.le (by positivity)
 
 #print axioms shiftCentral_denominator_le
+#print axioms shiftCentral_denominator_split
 #print axioms norm_shiftCore_le_earlierTerms
 #print axioms shiftKnot_gap_lower
 

@@ -5,16 +5,17 @@ namespace Nuttall
 
 open Filter Set
 
-/-- For all sufficiently large parent ranks, the evaluation determinant of the
-shifted moments is positive for every smaller rank and every strictly ordered
-choice of central nodes, including nodes that coincide with theta knots. -/
-theorem eventually_shiftedMoment_evaluation_det_pos :
-    ∀ᶠ r : ℕ in atTop, ∀ p : ℕ, 1 ≤ p → p ≤ r →
-      ∀ u : Fin p → ℝ, StrictMono u → (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
-      0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (u i))).det := by
-  filter_upwards [eventually_shiftedMomentWronskian_pos_at_knots,
-    eventually_shiftedMomentWronskian_pos, eventually_ge_atTop (2:ℕ)] with
-    r hkn hoff hr p hp hpr u hu huJ
+/-- Pointwise Wronskian hypotheses suffice for the central evaluation determinant,
+including nodes at the theta knots. -/
+theorem shiftedMoment_evaluation_det_pos_of_wronskians {r : ℕ} (hr : 2 ≤ r)
+    (hkn : ∀ p k : ℕ, 1 ≤ k → k ≤ p → p ≤ r → k < 2*r-p →
+      ∀ u : ℝ, 0 < u → u ≤ shiftCriticalCutoff r → 0 < shiftedMomentWronskian (2*r-p) k u)
+    (hoff : ∀ p k : ℕ, 1 ≤ k → k ≤ p → p ≤ r →
+      ∀ u : ℝ, 0 < u → u ≤ shiftCriticalCutoff r →
+      (∀ n : ℕ, 0 < n → u ≠ thetaKnot n) → 0 < shiftedMomentWronskian (2*r-p) k u)
+    (p : ℕ) (hp : 1 ≤ p) (hpr : p ≤ r) (u : Fin p → ℝ) (hu : StrictMono u)
+    (huJ : ∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) :
+    0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (u i))).det := by
   cases p with
   | zero => omega
   | succ n =>
@@ -44,6 +45,18 @@ theorem eventually_shiftedMoment_evaluation_det_pos :
         · exact hoff (n+1) (k+1) (by omega) (by omega) hpr x hx.1 hx.2.le
             (fun l _ heq => hxS hke ⟨l, heq.symm⟩)
         · exact hkn (n+1) (k+1) (by omega) (by omega) hpr (by omega) x hx.1 hx.2.le
+
+/-- For all sufficiently large parent ranks, the evaluation determinant of the
+shifted moments is positive for every smaller rank and every strictly ordered
+choice of central nodes, including nodes that coincide with theta knots. -/
+theorem eventually_shiftedMoment_evaluation_det_pos :
+    ∀ᶠ r : ℕ in atTop, ∀ p : ℕ, 1 ≤ p → p ≤ r →
+      ∀ u : Fin p → ℝ, StrictMono u → (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (u i))).det := by
+  filter_upwards [eventually_shiftedMomentWronskian_pos_at_knots,
+    eventually_shiftedMomentWronskian_pos, eventually_ge_atTop (2:ℕ)] with
+    r hkn hoff hr p hp hpr u hu huJ
+  exact shiftedMoment_evaluation_det_pos_of_wronskians hr hkn hoff p hp hpr u hu huJ
 
 #print axioms eventually_shiftedMoment_evaluation_det_pos
 

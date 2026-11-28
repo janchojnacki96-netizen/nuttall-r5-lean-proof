@@ -52,21 +52,21 @@ private theorem shiftedOrthantIntegrand_pos_of_eval {p : ℕ} {X : ℝ} {k : Fin
     positivity
   exact mul_pos (mul_pos hA hV) hwt
 
-/-- The central orthant integrand has the same positive sign for every
-injective tuple of nodes, independent of its ordering. On collisions it vanishes. -/
-theorem eventually_shiftedOrthantIntegrand_central_sign :
-    ∀ᶠ r : ℕ in atTop, ∀ p : ℕ, 1 ≤ p → p ≤ r →
-      ∀ (X : ℝ) (u : Fin p → ℝ), (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
-        0 ≤ shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u ∧
-        (Function.Injective u →
-          0 < shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u) := by
-  filter_upwards [eventually_shiftedMoment_evaluation_det_pos] with r hr p hp hpr X u hu
+/-- The determinant signs in the central cube follow from the signs at strictly ordered nodes. -/
+theorem shiftedOrthantIntegrand_central_sign_of_evaluation {r p : ℕ}
+    (heval : ∀ v : Fin p → ℝ, StrictMono v →
+      (∀ i, v i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (v i))).det)
+    (X : ℝ) (u : Fin p → ℝ) (hu : ∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) :
+    0 ≤ shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u ∧
+    (Function.Injective u →
+      0 < shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u) := by
   by_cases hinj : Function.Injective u
   · let σ := Tuple.sort u
     have hstrict : StrictMono (u ∘ σ) :=
       (Tuple.monotone_sort u).strictMono_of_injective (hinj.comp σ.injective)
     have hpos := shiftedOrthantIntegrand_pos_of_eval (X := X) hstrict
-      (hr p hp hpr _ hstrict (fun i => hu (σ i)))
+      (heval _ hstrict (fun i => hu (σ i)))
     rw [shiftedOrthantIntegrand_perm] at hpos
     exact ⟨hpos.le, fun _ => hpos⟩
   · have hV : (Matrix.vandermonde (fun j => Real.exp (4*u j))).det = 0 := by
@@ -77,6 +77,17 @@ theorem eventually_shiftedOrthantIntegrand_central_sign :
     constructor
     · simp [shiftedOrthantIntegrand, hV]
     · exact fun h => (hinj h).elim
+
+/-- The central orthant integrand has the same positive sign for every
+injective tuple of nodes, independent of its ordering. On collisions it vanishes. -/
+theorem eventually_shiftedOrthantIntegrand_central_sign :
+    ∀ᶠ r : ℕ in atTop, ∀ p : ℕ, 1 ≤ p → p ≤ r →
+      ∀ (X : ℝ) (u : Fin p → ℝ), (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+        0 ≤ shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u ∧
+        (Function.Injective u →
+          0 < shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u) := by
+  filter_upwards [eventually_shiftedMoment_evaluation_det_pos] with r hr p hp hpr X u hu
+  exact shiftedOrthantIntegrand_central_sign_of_evaluation (hr p hp hpr) X u hu
 
 #print axioms eventually_shiftedOrthantIntegrand_central_sign
 
