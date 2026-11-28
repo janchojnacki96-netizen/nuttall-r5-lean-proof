@@ -47,6 +47,31 @@ theorem norm_phiOscillationCoefficient_le_of_circle_bound (k : ℕ)
   change _ ≤ M
   exact (mul_le_mul_of_nonneg_left hi (by positivity)).trans_eq (by field_simp)
 
+/-- On an interior circle the Cauchy bound includes explicit exponential
+decay in the positive real coordinate y. -/
+theorem norm_phiOscillationCoefficient_le_inner_circle (k : ℕ)
+    {y ρ : ℝ} (hy : 0 ≤ y) (hρ : 0 < ρ) (hR : ρ ≤ Real.pi/2) :
+    ‖phiOscillationCoefficient k (y:ℂ)‖ ≤
+      (2*y^2*Real.exp (9*ρ/4)+3*y*Real.exp (5*ρ/4)) *
+        Real.exp (-(y*(Real.exp (-ρ)*Real.cos ρ))) / ρ^k := by
+  rw [← mul_neg]
+  apply norm_phiOscillationCoefficient_le_of_circle_bound k hy hρ
+  intro θ
+  let w := circleMap 0 ρ θ
+  have hw : ‖w‖ = ρ := by simp [w, norm_circleMap_zero, abs_of_pos hρ]
+  have hre := (Complex.abs_re_le_norm w).trans_eq hw
+  have him := (Complex.abs_im_le_norm w).trans_eq hw
+  have hcos : Real.cos ρ ≤ Real.cos w.im := by
+    rw [← Real.cos_abs w.im]
+    exact Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg _) (by linarith [Real.pi_pos]) him
+  have hc : 0 ≤ Real.cos ρ := Real.cos_nonneg_of_mem_Icc ⟨by linarith [Real.pi_pos], hR⟩
+  have he : Real.exp (-ρ) ≤ Real.exp w.re :=
+    Real.exp_le_exp.mpr (abs_le.mp hre).1
+  change -(Complex.exp w).re ≤ -(Real.exp (-ρ)*Real.cos ρ)
+  rw [Complex.exp_re]
+  exact neg_le_neg (mul_le_mul he hcos hc (Real.exp_pos _).le)
+
 #print axioms norm_phiOscillationCoefficient_le_of_circle_bound
+#print axioms norm_phiOscillationCoefficient_le_inner_circle
 
 end Nuttall
