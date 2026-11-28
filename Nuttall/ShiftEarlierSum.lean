@@ -288,10 +288,10 @@ theorem norm_earlier_shift_sum_le_quantitative {M k : ℕ} {r u b : ℝ}
     _ ≤ ∑ n ∈ I, ((if d n ≤ 1/2 then L*v n else H*w n) + T*v n) :=
       Finset.sum_le_sum hpoint
     _ = L*(∑ n ∈ low, v n)+H*(∑ n ∈ high, w n)+T*(∑ n ∈ I, v n) := by
-      simp only [Finset.sum_add_distrib, Finset.mul_sum]
+      simp only [Finset.mul_sum]
       dsimp only [low, high]
-      rw [Finset.sum_filter, Finset.sum_filter, ← Finset.sum_add_distrib]
-      congr 1
+      rw [Finset.sum_filter, Finset.sum_filter, ← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro n _
       by_cases h : d n ≤ 1/2 <;> simp [h]
