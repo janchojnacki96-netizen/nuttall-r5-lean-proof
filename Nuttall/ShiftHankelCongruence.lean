@@ -7,12 +7,6 @@ namespace Nuttall
 open Polynomial
 open scoped Polynomial BigOperators
 
-/-- The matrix (A_d) of one summand with the correction included. -/
-noncomputable def correctedShiftCore (M k : ℕ) (u d : ℝ) : Matrix (Fin k) (Fin k) ℝ :=
-  shiftCore M k d - (u/(M+1)) •
-    (shiftCorrectionMatrix M k d * shiftCore M k d +
-      shiftCore M k d * (shiftCorrectionMatrix M k d).transpose)
-
 private theorem normalizedShiftCoefficients_const_mul (M k : ℕ) (q : ℝ) (P : (ℝ[X])[X]) :
     normalizedShiftCoefficients M k (C (C q) * P) = q • normalizedShiftCoefficients M k P := by
   ext i j

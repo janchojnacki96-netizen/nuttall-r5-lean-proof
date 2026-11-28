@@ -10,6 +10,36 @@ open scoped Matrix Matrix.Norms.L2Operator RealInnerProductSpace
 noncomputable def realMatrixSymmetricPart {ι : Type*} (A : Matrix ι ι ℝ) : Matrix ι ι ℝ :=
   (1/2:ℝ) • (A + A.transpose)
 
+theorem realMatrixSymmetricPart_add {ι : Type*} (A B : Matrix ι ι ℝ) :
+    realMatrixSymmetricPart (A+B) = realMatrixSymmetricPart A+realMatrixSymmetricPart B := by
+  ext i j
+  simp only [realMatrixSymmetricPart, Matrix.smul_apply, Matrix.add_apply,
+    Matrix.transpose_apply, smul_eq_mul]
+  ring
+
+theorem realMatrixSymmetricPart_sub {ι : Type*} (A B : Matrix ι ι ℝ) :
+    realMatrixSymmetricPart (A-B) = realMatrixSymmetricPart A-realMatrixSymmetricPart B := by
+  ext i j
+  simp only [realMatrixSymmetricPart, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+    Matrix.transpose_apply, smul_eq_mul]
+  ring
+
+theorem realMatrixSymmetricPart_smul {ι : Type*} (c : ℝ) (A : Matrix ι ι ℝ) :
+    realMatrixSymmetricPart (c • A) = c • realMatrixSymmetricPart A := by
+  ext i j
+  simp only [realMatrixSymmetricPart, Matrix.smul_apply, Matrix.add_apply,
+    Matrix.transpose_apply, smul_eq_mul]
+  ring
+
+theorem norm_realMatrixSymmetricPart_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (A : Matrix ι ι ℝ) : ‖realMatrixSymmetricPart A‖ ≤ ‖A‖ := by
+  have ht : ‖A.transpose‖ = ‖A‖ := by
+    rw [← Matrix.conjTranspose_eq_transpose_of_trivial, Matrix.l2_opNorm_conjTranspose]
+  rw [realMatrixSymmetricPart, norm_smul, Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
+  have h := norm_add_le A A.transpose
+  rw [ht] at h
+  linarith
+
 theorem dotProduct_mulVec_realMatrixSymmetricPart {ι : Type*} [Fintype ι]
     (A : Matrix ι ι ℝ) (x : ι → ℝ) :
     x ⬝ᵥ (realMatrixSymmetricPart A *ᵥ x) = x ⬝ᵥ (A *ᵥ x) := by
