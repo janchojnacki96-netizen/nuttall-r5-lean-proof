@@ -96,6 +96,11 @@ import Nuttall.KernelDerivativeVariation
 import Nuttall.PhiLowerBoundFromOscillation
 import Nuttall.PhiOscillationSeparation
 import Nuttall.PhiOscillationCoefficients
+import Nuttall.PhiOscillationSeries
+import Nuttall.PhiOscillationContourBound
+import Nuttall.PhiOscillationSaddleBranch
+import Nuttall.PhiOscillationSaddlePhase
+import Nuttall.PhiOscillationSaddleCurvature
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
