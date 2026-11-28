@@ -395,7 +395,7 @@ Proponowane liczniki wierszy dolnego trójkąta macierzy U w pierwszej komórce.
 | 33–649 | Warstwy parzystości dla h≥1. Dla centralnego p=k=r użyj podpisanego skalarnego dopełnienia Schura z §4.3. |
 | 650–1449 | Warstwy pokrywają wszystkie h≥0. Sprawdź granice warstw i przynależność przypadków brzegowych. |
 | 1450–10¹¹−1 | Odtwórz bloki rang i oszacowania aktywnych indeksów theta. Sprawdź nakładanie się bloków oraz powtórne sprawdzenie ostatniego przedziału indeksów K według lematu o pokryciu. Dane i kod: `upper/`, w tym `upper/kod/verify.py`. |
-| Od 10¹¹ | Oszacowania odcięcia B sprawdzone lokalnie, oczekują na CI. Pozostają wartości przy progu i monotoniczność E, P, Q, D. Następnie rozróżnij K<2, u≤4 i u>4. |
+| Od 10¹¹ | Oszacowania odcięcia B i poprawki E sprawdzone lokalnie, oczekują na CI. Pozostają wartości przy progu i monotoniczność P, Q, D. Następnie rozróżnij K<2, u≤4 i u>4. |
 
 ## Wspólna weryfikacja danych i pozostałe wyniki
 
@@ -482,4 +482,5 @@ Punkt odniesienia (commit `824d9ca`): [pierwszy przebieg](https://github.com/jan
 
 Następna deklaracja to `kernelIntegrationOrder_le_two_mul_of_large_rank` w etapie F, czyli zastąpienie niejawnego progu z etapu U progiem ilościowym zgodnym z `upper/large.md`. Oszacowanie względnej całki ogona ma już jawną granicę dla r≥4. Pierwszy brakujący rachunek ilościowy dotyczy centralnego marginesu macierzowego, w tym kontroli odcięcia B oraz monotoniczności E, P, Q, D od r=10¹¹.
 
-**F — ilościowa kontrola odcięcia.** `shiftCriticalCutoff_large_rank_bounds` dla rzeczywistego r≥10¹¹ dowodzi B(r)>7 oraz B′(r)=(1+1/log(384r))/(4r), skąd rB′(r)<13/50. `shiftCriticalCutoff_large_rank_start_le` daje B(10¹¹)<193/25. Obie deklaracje przeszły kompilację lokalną i audyt trzech standardowych aksjomatów Lean. Oczekuje na CI. Następny krok to wykazanie, że E z §4.2 maleje od progu 10¹¹ przy dokładnej formule B′.
+**F — ilościowa kontrola odcięcia.** `shiftCriticalCutoff_large_rank_bounds` dla rzeczywistego r≥10¹¹ dowodzi B(r)>7 oraz B′(r)=(1+1/log(384r))/(4r), skąd rB′(r)<13/50. `shiftCriticalCutoff_large_rank_start_le` daje B(10¹¹)<193/25. Obie deklaracje przeszły kompilację lokalną i audyt trzech standardowych aksjomatów Lean. Oczekuje na CI. 
+**F — ilościowa kontrola poprawki.** `shiftCriticalCorrection_strictAntiOn` dowodzi ścisłej monotoniczności malejącej E=B(1/r+√(π/r)) od rzeczywistego progu 10¹¹. `shiftCriticalCorrection_large_rank_lt` daje na tej półosi E<0,000044, na podstawie racjonalnej granicy w punkcie startowym. Obie deklaracje przeszły kompilację lokalną i audyt trzech standardowych aksjomatów Lean. Oczekuje na CI. Następny krok to monotoniczność P(B) i Q(B) z §4.2.
