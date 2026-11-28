@@ -394,7 +394,7 @@ Proponowane liczniki wierszy dolnego trójkąta macierzy U w pierwszej komórce.
 | 1–32 | Z `historical32/` odtwórz 459+1845+8615=10 919 komórek, w tym dodatkową zmianę skali dla 3017 komórek. Sprawdź złączenia przedziałów t i X, dwa końce każdego zakresu, ogon i osobne przypadki 1,2. |
 | 33–649 | Warstwy parzystości dla h≥1. Dla centralnego p=k=r użyj podpisanego skalarnego dopełnienia Schura z §4.3. |
 | 650–1449 | Warstwy pokrywają wszystkie h≥0. Sprawdź granice warstw i przynależność przypadków brzegowych. |
-| 1450–10¹¹−1 | Odtwórz bloki rang i oszacowania aktywnych indeksów theta. Sprawdź nakładanie się bloków oraz powtórne sprawdzenie ostatniego przedziału indeksów K według lematu o pokryciu. Dane i kod: `upper/`, w tym `upper/kod/verify.py`. |
+| 1450–10¹¹−1 | Pokrycie 116 bloków rang zweryfikowane w pełnym CI. Odtwórz oszacowania aktywnych indeksów theta. Sprawdź nakładanie się bloków oraz powtórne sprawdzenie ostatniego przedziału indeksów K według lematu o pokryciu. Dane i kod: `upper/`, w tym `upper/kod/verify.py`. |
 | Od 10¹¹ | Oszacowania odcięcia B i poprawki E zweryfikowane w pełnym CI. Monotoniczność i granice P, Q, D zweryfikowane w pełnym CI. Pozostaje zsumować rozdzielone składniki i rozróżnić K<2, u≤4 i u>4. |
 
 ## Wspólna weryfikacja danych i pozostałe wyniki
@@ -487,5 +487,6 @@ Następna deklaracja to `kernelIntegrationOrder_le_two_mul_of_large_rank` w etap
 
 **F — ilościowa kontrola P, Q, D.** Moduł `ShiftEarlierQuantitative` dowodzi ścisłego malenia każdego z tych wyrażeń od r=10¹¹ dla b=4 oraz dla b=B(r). `shiftEarlier_four_bounds` daje odpowiednio P<0,013, Q<0,013, D<0,001 zaś `shiftEarlier_cutoff_bounds` daje P<0,303, Q<0,672, D<0,001. Obie granice obowiązują od progu i pozostawiają ścisły margines po dodaniu ostatniego indeksu. Kompilacja lokalna i audyt trzech standardowych aksjomatów Lean zakończyły się powodzeniem. Pełne [CI `7408cad`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46183918828/job/141099452195) potwierdziło wynik. Następna deklaracja to `norm_earlier_shift_sum_le_quantitative`, która musi zsumować oddzielne oszacowania dla d≤1/2 i d>1/2.
 
+**F — pokrycie bloków 1450–10¹¹−1.** `preprintRankBlocks_cover` sprawdza inkluzywne końce 116 bloków z `upper/wyniki/1450.log` i dowodzi, że żaden rząd w docelowym zakresie nie jest pominięty. `exists_rankBlock_of_check` dowodzi poprawności sprawdzania pokrycia, a konkretne dane sprawdza `decide`. Moduł przeszedł kompilację lokalną i audyt. Pełne [CI `9ee92ad`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46184767958/job/141102088117) potwierdziło wynik. Pozostaje certyfikacja marginesu każdego bloku i pokrycia indeksów aktywnych wyrazów theta.
 
 **F — jawny próg analityczny.** Robocze deklaracje `norm_earlier_shift_sum_le_quantitative`, `norm_summedCorrectedShiftCore_sub_lt_of_large_rank` oraz `kernelIntegrationOrder_le_two_mul_of_large_rank` składają podział przy d=1/2, oba zakresy u i przypadek K<2 z kontrolą masy ogona. Wersja robocza oczekuje na pełną kompilację i audyt.

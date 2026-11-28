@@ -294,7 +294,8 @@ theorem norm_earlier_shift_sum_le_quantitative {M k : ℕ} {r u b : ℝ}
         ← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro n _
-      by_cases h : d n ≤ 1/2 <;> simp [h]
+      by_cases h : d n ≤ 1/2 <;>
+        simp only [h, not_true_eq_false, not_false_eq_true, if_true, if_false, add_zero, zero_add]
     _ ≤ L*(2*Real.exp (b/2))+H*4+T*(2*Real.exp b) :=
       add_le_add (add_le_add (mul_le_mul_of_nonneg_left hlow hL)
         (mul_le_mul_of_nonneg_left hhigh hH)) (mul_le_mul_of_nonneg_left hV hT)
