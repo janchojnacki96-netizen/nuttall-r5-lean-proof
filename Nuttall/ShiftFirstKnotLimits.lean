@@ -67,6 +67,41 @@ private theorem continuous_correctedShiftCore_pair (M k : ℕ) :
   unfold correctedShiftCore shiftCorrectionMatrix
   fun_prop
 
+private theorem eventually_signed_matrix_limits {k : ℕ}
+    (A : ℝ → ℝ → Matrix (Fin k) (Fin k) ℝ)
+    (hA : Continuous (fun x : ℝ × ℝ => A x.1 x.2)) {a ε : ℝ} (ha : a ≠ 0)
+    (hl : 0 < ε * (A a 0).det)
+    (hr : ε * (A a 0 + (Real.sqrt 2)⁻¹ • A a 1).det < 0) :
+    ∀ᶠ u in 𝓝 a, 0 < ε * (A u 0).det ∧
+      ε * (A u 0 + (Real.sqrt 2)⁻¹ • A u (a/u)).det < 0 := by
+  let f (u : ℝ) := ε * (A u 0).det
+  let g (u : ℝ) := ε * (A u 0+(Real.sqrt 2)⁻¹ • A u (a/u)).det
+  have hfA : Continuous (fun u : ℝ => A u 0) := hA.curry_left
+  have hf : Continuous f := hfA.matrix_det.const_mul ε
+  have hgArg : ContinuousAt (fun u : ℝ => (u,a/u)) a :=
+    continuousAt_id.prodMk (continuousAt_const.div continuousAt_id ha)
+  have hgA : ContinuousAt (fun u : ℝ => A u (a/u)) a :=
+    ContinuousAt.comp' (f := fun u : ℝ => (u,a/u)) (g := fun x : ℝ × ℝ => A x.1 x.2)
+      (x := a) hA.continuousAt hgArg
+  have hgMatrix : ContinuousAt (fun u : ℝ => A u 0+(Real.sqrt 2)⁻¹ • A u (a/u)) a :=
+    hfA.continuousAt.add (hgA.const_smul ((Real.sqrt 2)⁻¹))
+  have hdet : Continuous (fun H : Matrix (Fin k) (Fin k) ℝ => H.det) := continuous_id.matrix_det
+  have hgDet : ContinuousAt (fun u : ℝ =>
+      (A u 0+(Real.sqrt 2)⁻¹ • A u (a/u)).det) a :=
+    ContinuousAt.comp' (f := fun u : ℝ => A u 0+(Real.sqrt 2)⁻¹ • A u (a/u))
+      (g := fun H : Matrix (Fin k) (Fin k) ℝ => H.det) (x := a)
+      hdet.continuousAt hgMatrix
+  have hg : ContinuousAt g a := hgDet.const_mul ε
+  have hf₀ : 0 < f a := hl
+  have hg₀ : g a < 0 := by
+    change ε * (A a 0+(Real.sqrt 2)⁻¹ • A a (a/a)).det < 0
+    rw [div_self ha]
+    exact hr
+  have hfg : ∀ᶠ u in 𝓝 a, 0 < f u ∧ g u < 0 :=
+    (hf.continuousAt.eventually (eventually_gt_nhds hf₀)).and
+      (hg.eventually (eventually_lt_nhds hg₀))
+  exact hfg
+
 set_option maxHeartbeats 2400000 in
 /-- The signs of the two finite limiting matrices yield the Wronskian
 signs throughout sufficiently small adjacent open intervals. -/
@@ -89,28 +124,9 @@ theorem shiftedMomentWronskian_sign_change_of_firstKnot_limits {l : ℕ} (hl : 1
     unfold a thetaKnot
     exact div_pos (Real.log_pos (by norm_num)) (by norm_num)
   have hab : a < b := thetaKnot_two_lt_three
-  have hA : Continuous (fun x : ℝ × ℝ => A x.1 x.2) :=
-    continuous_correctedShiftCore_pair (2*l-1) (l+1)
-  have hfA : ContinuousAt (fun u => A u 0) a := hA.curry_left.continuousAt
-  have hgArg : ContinuousAt (fun u : ℝ => (u,a/u)) a :=
-    continuousAt_id.prodMk (continuousAt_const.div continuousAt_id ha.ne')
-  have hgA : ContinuousAt (fun u => A u (a/u)) a :=
-    (hA.continuousAt (x := (a,a/a))).comp_of_eq hgArg rfl
-  have hdet : Continuous (fun A : Matrix (Fin (l+1)) (Fin (l+1)) ℝ => A.det) :=
-    continuous_id.matrix_det
-  have hf : ContinuousAt f a :=
-    continuousAt_const.mul ((hdet.continuousAt (x := A a 0)).comp_of_eq hfA rfl)
-  have hgMatrix : ContinuousAt (fun u => A u 0+(Real.sqrt 2)⁻¹ • A u (a/u)) a :=
-    hfA.add (continuousAt_const.smul hgA)
-  have hg : ContinuousAt g a :=
-    continuousAt_const.mul ((hdet.continuousAt (x := _)).comp_of_eq hgMatrix rfl)
-  have hf₀ : 0 < f a := hleft
-  have hg₀ : g a < 0 := by
-    change ε * (A a 0+(Real.sqrt 2)⁻¹ • A a (a/a)).det < 0
-    rw [div_self ha.ne']
-    exact hright
   have hgood : ∀ᶠ u in 𝓝 a, 0 < f u ∧ g u < 0 :=
-    (hf.eventually (eventually_gt_nhds hf₀)).and (hg.eventually (eventually_lt_nhds hg₀))
+    eventually_signed_matrix_limits A (continuous_correctedShiftCore_pair (2*l-1) (l+1))
+      ha.ne' hleft hright
   obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.mp hgood
   let δ := min r (min a (b-a))
   have hδ : 0 < δ := lt_min hr (lt_min ha (sub_pos.2 hab))
