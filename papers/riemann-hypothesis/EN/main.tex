@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=29mm,includeheadfoot]{geometry}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{24,64,107}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title[Reciprocal-variable Mellin proof of RH]{A Reciprocal-Variable Mellin Proof\\of the Riemann Hypothesis\\from Two Arithmetic Lemmas}
+\author{Jan Chojnacki}
+\date{28 November 2026}
+\subjclass[2020]{Primary 11M26, 11M06. Secondary 11M20}
+\keywords{Riemann hypothesis, Mellin transform, quadratic twists, Pringsheim's theorem, prime powers}
+\hypersetup{
+  pdftitle={A Reciprocal-Variable Mellin Proof of the Riemann Hypothesis from Two Arithmetic Lemmas},
+  pdfauthor={Jan Chojnacki},
+  pdfsubject={Analytic number theory},
+  pdfkeywords={Riemann hypothesis, Mellin transform, quadratic twists, prime powers}
+}
+
+\begin{document}
+\begin{abstract}
+We derive the Riemann hypothesis from two intermediate results in the
+shortened Lean development of the Alp\"oge--Claude proof. The inputs are
+a one-sided estimate for a weighted sum over prime powers and a
+zero-avoidance result for an auxiliary family of quadratic twists in a
+fixed rectangle. The substitution $u=1/x$ and a positive integral
+operator turn the weighted sum into one with kernel $(1-nu)_+^2/n$.
+Its Mellin transform retains the relevant poles. A hypothetical zero
+of the Riemann zeta function to the right of the critical line would
+force a real singularity for a Taylor series with nonnegative
+coefficients. The sign of its principal part gives a contradiction.
+An application yields an explicit square-root bound for a smoothed
+prime-counting error after the contributions of low zeros are removed.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The Riemann hypothesis asserts that every nontrivial zero $\rho$ of
+$\zeta(s)$ satisfies $\RePart\rho=1/2$. Alp\"oge's announcement
+\cite{Alpoge} and the shorter development by Sernau and collaborators
+\cite{Sernau} provide the background for this note. Rubinstein
+\cite[Sects.~1--4]{Rubinstein} describes the analytic reduction of the
+shorter development, including its use of a one-sided estimate and
+quadratic twists. Here we write a reciprocal-variable version of that
+reduction. The added integral operator makes the connection to a
+squared ramp explicit, and the final sign argument is expressed
+through Pringsheim's theorem.
+
+We use the two intermediate results stated in Section~\ref{sec:inputs}.
+Both are cited at a fixed revision and are used in their theorem form.
+The analysis after these inputs is given in full. The statements about
+the locations of the zeros enter only as conclusions.
+The shorter development has been independently checked
+\cite{Sutherland}.
+
+\begin{theorem}[Riemann hypothesis]\label{thm:rh}
+Every nontrivial zero $\rho$ of the Riemann zeta function satisfies
+$\RePart\rho=\tfrac12$.
+\end{theorem}
+
+\section{Arithmetic inputs}\label{sec:inputs}
+
+Write $\Lambda$ for the von Mangoldt function. Set
+\[
+    Q=18480,\qquad A=\varphi(Q)^{-1}.
+\]
+For a prime $d\equiv 9239\pmod Q$, write
+$\chi_d(n)=(n/d)$ for the Legendre symbol and define
+\[
+    a_d(n)=\ind_{n\equiv 1\;(\mathrm{mod}\,Q)}
+           \Lambda(n)\bigl(1-\chi_d(n)\bigr).
+\]
+In particular, $0\le a_d(n)\le 2\log n$ for $n\ge2$.
+Orthogonality of Dirichlet characters and the Euler products give, for
+$\RePart s>1$,
+\begin{equation}\label{eq:euler}
+ D_d(s):=\sum_{n\ge1}a_d(n)n^{-s}
+  = A\sum_{\psi\bmod Q}\left(
+       \frac{L'}{L}(s,\psi\chi_d)-\frac{L'}{L}(s,\psi)\right).
+\end{equation}
+The sum runs over all Dirichlet characters modulo $Q$.
+We use the standard Euler products, continuation, and nonvanishing
+of nonprincipal Dirichlet $L$-functions at $s=1$ \cite{Davenport}.
+
+Because $\gcd(d,Q)=1$, every $\psi\chi_d$ is nonprincipal.
+Indeed, on residue classes equal to $1$ modulo $Q$, the value of
+$\psi$ is fixed while the Legendre symbol varies among units modulo
+$d$. The principal untwisted term in \eqref{eq:euler} contributes
+a pole of residue $A$ at $s=1$. Put
+\begin{equation}\label{eq:cd}
+ c_d=\lim_{s\to1}\left(D_d(s)-\frac{A}{s-1}\right)-A.
+\end{equation}
+The limit is real since the Dirichlet series is real on $(1,\infty)$.
+The subtraction of $A$ matches the Lean normalization, which
+subtracts $As/(s-1)$ from $D_d(s)$.
+
+\begin{lemma}[One-sided prime-power estimate]\label{lem:upper}
+For each prime $d\equiv9239\pmod Q$ and each $\varepsilon>0$,
+\begin{equation}\label{eq:boundR}
+ R_d(x):=\sum_{n\le x}a_d(n)\left(\frac1n-\frac1x\right)
+      -A\log x-c_d
+ \ \le\ x^{-1/2+\varepsilon}
+\end{equation}
+for all sufficiently large real $x$.
+\end{lemma}
+
+This is the specialization $q_0=Q$ of
+\texttt{eventually\_primeRemainder\_le\_rpow}.
+The constant used in \eqref{eq:cd} agrees with the definition of the
+remainder in the source \cite{LeanRemainder,LeanBound}.
+
+\begin{lemma}[Choice of an auxiliary prime]\label{lem:aux}
+Let $\sigma>\tfrac12$ and $H\ge0$. There exists a prime
+$d\equiv9239\pmod Q$ such that
+\[
+    L(s,\psi\chi_d)\ne0
+    \qquad(\RePart s\ge\sigma,\ |\ImPart s|\le H)
+\]
+for every Dirichlet character $\psi\bmod Q$.
+\end{lemma}
+
+This follows by specializing
+\texttt{exists\_entireL\_quadTwist\_ne\_zero} to the invertible class
+$9239\bmod Q$ \cite{LeanTwist}. Members of this class are $7$ modulo
+$8$ because $8\mid Q$. In this specialization the entire
+$L$-functions in the source are the usual $L(s,\psi\chi_d)$, since the
+twisted characters are nonprincipal. Lemma~\ref{lem:upper} holds for
+every eligible $d$, so it applies to the prime selected by
+Lemma~\ref{lem:aux}.
+
+\section{The reciprocal variable and the squared ramp}
+
+For $0<u\le1$ put $r_d(u)=R_d(1/u)$ and
+\[
+ b_d(u)=\frac A2-u\sum_{n\le1/u}a_d(n)(1-nu).
+\]
+The latter is the filtered version of the triangularly weighted
+prime-counting error. Define
+\begin{equation}\label{eq:positive}
+ g_d(u)=2u^2\int_u^1 \frac{r_d(v)}{v^3}\,dv.
+\end{equation}
+For each positive integer $n$,
+\[
+ 2u^2\int_u^1 (1/n-v)_+\frac{dv}{v^3}
+   =\frac{(1-nu)_+^2}{n}, \qquad t_+=\max(t,0).
+\]
+This follows by integrating up to $1/n$ when $u\le1/n$.
+Also,
+\[
+ 2u^2\int_u^1 \frac{\log v}{v^3}\,dv
+   =\log u+\tfrac12(1-u^2),\qquad
+ 2u^2\int_u^1 \frac{dv}{v^3}=1-u^2.
+\]
+Since $r_d(1)=-c_d$, the resulting kernel identity is
+\begin{align}
+ g_d(u)&=b_d(u)+r_d(u)-u^2\bigl(A/2+r_d(1)\bigr)\notag\\
+ &=\sum_{n\le1/u}\frac{a_d(n)}{n}(1-nu)^2
+    +A\left(\log u+\tfrac12(1-u^2)\right)-c_d(1-u^2).
+ \label{eq:ramp}
+\end{align}
+
+Fix $\tfrac12<\sigma<1$. By Lemma~\ref{lem:upper} with
+$\varepsilon=\sigma-\tfrac12$, there is $u_1\in(0,1)$ such that
+$r_d(v)\le v^{1-\sigma}$ for $0<v\le u_1$.
+The weight in \eqref{eq:positive} is positive. Splitting at $u_1$
+therefore gives
+\begin{equation}\label{eq:upperg}
+ g_d(u)\le \frac{2}{1+\sigma}u^{1-\sigma}+C_d u^2
+ \le K u^{1-\sigma}\qquad(0<u\le u_1),
+\end{equation}
+for suitable positive constants $C_d$ and $K$, which may also depend
+on $\sigma$. The first term follows from bounding
+$2u^2\int_u^{u_1}v^{-2-\sigma}\,dv$. The fixed remaining integral
+contributes at most $C_d u^2$.
+
+\section{Mellin transforms and pole signs}
+
+For a function $h$ on $(0,1]$ write
+\[
+ \widehat h(s)=\int_0^1 h(u)u^{s-2}\,du
+\]
+when the integral converges. In particular $\widehat r_d$ and
+$\widehat g_d$ converge absolutely for $\RePart s>1$. This follows
+from $a_d(n)\le 2\log n$ and the formulas above, which bound both
+functions by $O_d((1+\log(1/u))^2)$ in absolute value.
+
+\begin{proposition}[Mellin identities]\label{prop:mellin}
+For $\RePart s>1$,
+\begin{equation}\label{eq:trans}
+ \widehat r_d(s)=\frac{D_d(s)}{s(s-1)}
+                   -\frac{A}{(s-1)^2}-\frac{c_d}{s-1},
+ \qquad
+ \widehat g_d(s)=\frac{2}{s+1}\widehat r_d(s).
+\end{equation}
+These formulas extend the transforms meromorphically to
+$\RePart s>0$ with a removable singularity at $s=1$.
+If $s_0\ne1$ is in that half-plane, let $m(s_0)$ and $m_d(s_0)$
+be the sums of the zero multiplicities at $s_0$ of the untwisted
+$L(s,\psi)$ and twisted $L(s,\psi\chi_d)$, respectively. The
+only possible poles there are simple, with residue
+\begin{equation}\label{eq:res}
+ \Res_{s=s_0}\widehat g_d(s)
+    =\frac{2A\bigl(m(s_0)-m_d(s_0)\bigr)}
+            {s_0(1-s_0)(s_0+1)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each $n$,
+\[
+ \int_0^{1/n}(1/n-u)u^{s-2}\,du=\frac{n^{-s}}{s(s-1)}.
+\]
+Integrating $r_d$ term by term gives the first formula in
+\eqref{eq:trans}. Absolute convergence follows from
+$\sum a_d(n)n^{-\RePart s}<\infty$. To obtain the second formula,
+integrate \eqref{eq:positive} and exchange the order of integration.
+Indeed, at $\tau=\RePart s>1$, the iterated absolute integral is
+bounded by
+$2(\tau+1)^{-1}\int_0^1|r_d(v)|v^{\tau-2}\,dv$.
+The inner integral after the exchange is
+$\int_0^v u^s\,du=v^{s+1}/(s+1)$.
+
+By \eqref{eq:cd}, $D_d(s)=A/(s-1)+A+c_d+O(s-1)$, which cancels
+both singular terms at $s=1$ in \eqref{eq:trans}.
+At $s_0\ne1$, each logarithmic derivative in \eqref{eq:euler}
+has residue equal to the corresponding zero multiplicity.
+The minus sign on the untwisted terms and the factor
+$s_0(s_0-1)$ in the denominator give \eqref{eq:res}.
+\end{proof}
+
+In a rectangle supplied by Lemma~\ref{lem:aux} the twisted term
+$m_d(s_0)$ vanishes. On its real segment $\sigma<s_0<1$ any
+pole of $\widehat g_d$ consequently has a strictly positive residue.
+
+\section{Proof of the Riemann hypothesis}
+
+We recall the elementary positivity principle used in the proof
+\cite[Thm.~IV.6]{FlajoletSedgewick}.
+
+\begin{lemma}[Pringsheim's theorem]\label{lem:pringsheim}
+If $\sum_{k\ge0}p_k z^k$ has $p_k\ge0$ and finite positive radius
+of convergence $R$, then the function is singular at the real
+point $z=R$.
+\end{lemma}
+
+\begin{proof}
+If the function were holomorphic near $R$, choose a real $r<R$
+sufficiently close to $R$ so that the Taylor expansion about $r$
+converges at some $r+h>R$. Its $k$th coefficient is
+$\sum_{n\ge k}\binom nk p_n r^{n-k}\ge0$. Summing at $r+h$
+and interchanging nonnegative sums would give the finite sum
+$\sum_{n\ge0}p_n(r+h)^n$. This contradicts the radius of convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rh}]
+Suppose $\rho=\beta+i\gamma$ is a nontrivial zero of $\zeta$ with
+$\beta>\tfrac12$. Choose $\tfrac12<\sigma<\beta$ and select $d$
+by Lemma~\ref{lem:aux}, with $H=|\gamma|$. Then $m_d(\rho)=0$.
+For the principal character $\psi_0$ modulo $Q$,
+\[
+ L(s,\psi_0)=\zeta(s)\prod_{p\mid Q}(1-p^{-s}).
+\]
+The finite Euler product has no zeros in $\RePart s>0$, so
+$m(\rho)\ge1$. By \eqref{eq:res}, $\widehat g_d$ has a pole
+at $\rho$.
+
+Using \eqref{eq:upperg}, choose $u_0\in(0,1)$ and $K>0$ such that
+$f(u)=K u^{1-\sigma}-g_d(u)\ge0$ for $0<u\le u_0$.
+Take a real $a>2$ sufficiently large that
+\[
+      2a(\beta-\sigma)>|\rho|^2-\sigma^2.
+\]
+This inequality is equivalent to $|a-\rho|<a-\sigma$.
+For $z$ near zero define
+\begin{equation}\label{eq:tay}
+ \begin{split}
+ P(z)&=\int_0^{u_0}f(u)u^{a-z-2}\,du=\sum_{k\ge0}p_k z^k,\\
+ p_k&=\frac{1}{k!}\int_0^{u_0}f(u)u^{a-2}
+              \bigl(\log(1/u)\bigr)^k\,du\ \ge0.
+ \end{split}
+\end{equation}
+All these integrals are finite. The expansion follows by domination
+on a small disk from the elementary bound on $g_d$ and from $a>2$.
+With $s=a-z$, a meromorphic continuation is
+\begin{equation}\label{eq:P}
+ P(z)=\frac{K u_0^{s-\sigma}}{s-\sigma}
+      -\widehat g_d(s)+\int_{u_0}^1g_d(u)u^{s-2}\,du.
+\end{equation}
+The last integral is entire in $s$. A pole at $s=\rho$ therefore
+gives a pole at $z=a-\rho$. The Taylor series in \eqref{eq:tay}
+has radius $R$ satisfying $0<R\le |a-\rho|<a-\sigma$.
+
+Lemma~\ref{lem:pringsheim} forces a singularity at $z=R$.
+In \eqref{eq:P} this point corresponds to a real
+$\lambda=a-R>\sigma$. The first and last terms in \eqref{eq:P}
+are regular there, so $\widehat g_d$ has a simple pole at $\lambda$.
+It follows from Proposition~\ref{prop:mellin} that $\lambda<1$,
+since the transform is holomorphic at $1$ and in $\RePart s>1$.
+Lemma~\ref{lem:aux} applies on the real segment $(\sigma,1)$ as
+well as at $\rho$. Thus the residue of $\widehat g_d$ at
+$\lambda$ is strictly positive by \eqref{eq:res}. As real $z$
+increases to $R$, $s-\lambda=R-z$ decreases to zero from above,
+and \eqref{eq:P} gives $P(z)\to-\infty$. This contradicts the
+nonnegativity of \eqref{eq:tay} on $0\le z<R$.
+
+This excludes every zero with real part larger than $1/2$.
+The functional equation gives the symmetry $\rho\mapsto1-\rho$ in
+the critical strip and hence excludes real parts smaller than $1/2$.
+\end{proof}
+
+\section{An explicit square-root bound}
+
+For $U\ge3\cdot10^{12}$ and $0<u\le1$, define
+\[
+ B_U(u)=\frac12-u\sum_{n\le 1/u}\Lambda(n)(1-nu)
+       -\sum_{|\ImPart\rho|\le U}\frac{u^{1-\rho}}{\rho(\rho+1)}.
+\]
+Sums over $\rho$ count nontrivial zeros with multiplicity.
+
+\begin{corollary}\label{cor:bound}
+For every $U\ge3\cdot10^{12}$ and $0<u\le10^{-28}$,
+\[
+                |B_U(u)|<2.978\cdot10^{-12}\sqrt u.
+\]
+\end{corollary}
+
+\begin{proof}
+The integrated explicit formula \cite[Thm.~4.1]{AveragedFormula}
+gives
+\begin{equation}\label{eq:explicit}
+ B_U(u)=\sum_{|\ImPart\rho|>U}\frac{u^{1-\rho}}{\rho(\rho+1)}
+     +u\log(2\pi)-\frac{\zeta'(-1)}{\zeta(-1)}u^2
+     +\sum_{j\ge1}\frac{u^{2j+1}}{2j(2j-1)}.
+\end{equation}
+One obtains this normalization by setting $x=1/u$ in the
+explicit formula for $\int_1^x\sum_{n\le t}\Lambda(n)\,dt$ and
+multiplying by $x^{-2}$. By Theorem~\ref{thm:rh}, the zero
+sum in \eqref{eq:explicit} is bounded in absolute value by
+$\sqrt u\,S_U$, where $S_U=2\sum_{\gamma>U}\gamma^{-2}$.
+
+Set $U_0=3\cdot10^{12}$. For $t\ge U_0$, the second estimate of
+Bellotti and Wong \cite[Thm.~1.1]{BellottiWong} gives
+\[
+  |N(t)-M(t)|\le 7.42+0.12\log(t/U_0),
+  \qquad M(t)=\frac{t}{2\pi}\left(\log\frac{t}{2\pi}-1\right).
+\]
+Here $N(t)$ counts the nontrivial zeros with $0<\ImPart\rho\le t$.
+The displayed bound follows by substituting $U_0$ in their
+error estimate and bounding its derivative with respect to
+$\log t$ by $0.12$. Summation by parts gives
+$S_U=4\int_U^\infty(N(t)-N(U))t^{-3}\,dt$. Substituting $M$
+and bounding the two count errors yields
+\[
+ S_U \le
+ \frac{\log(U/(2\pi))+1}{\pi U}
+    +\frac{29.8+0.48\log(U/U_0)}{U^2}.
+\]
+Both terms decrease for $U\ge U_0$. At $U=U_0$ the right-hand
+side is below $2.959408\cdot10^{-12}$.
+
+The functional equation gives
+$\zeta'(-1)/\zeta(-1)=\log(2\pi)-1+\gamma_{\mathrm E}
+-\zeta'(2)/\zeta(2)$, where $\gamma_{\mathrm E}$ is Euler's
+constant. The Euler product and comparison with an integral
+give $-\zeta'(2)/\zeta(2)\le\sum_{n\ge2}(\log n)/n^2<2$.
+In particular $|\zeta'(-1)/\zeta(-1)|<4$.
+Dividing the last three terms in \eqref{eq:explicit} by $\sqrt u$
+bounds their combined absolute value by
+\[
+    1.838\sqrt u+4u^{3/2}+\frac{u^{5/2}}{1-u^2}
+                  <1.839\cdot10^{-14}
+       \quad(0<u\le10^{-28}).
+\]
+Adding the two bounds proves the corollary.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Alpoge}
+L.~Alp\"oge,
+\emph{Announcement of the Lean proof of the Riemann hypothesis and
+Dirichlet GRH}, 20 November 2026.
+\href{https://alpo.ge/remark.pdf}{Announcement and archive information}.
+
+\bibitem{BellottiWong}
+C.~Bellotti and P.-J.~Wong, with an appendix by A.~Fiori,
+\emph{Improved estimates for the argument and zero-counting function
+of the Riemann zeta-function},
+\emph{Mathematics of Computation}.
+\href{https://doi.org/10.1090/mcom/4133}{DOI: 10.1090/mcom/4133}.
+
+\bibitem{Davenport}
+H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed.,
+revised by H.~L.~Montgomery, Springer, 2000.
+
+\bibitem{FlajoletSedgewick}
+P.~Flajolet and R.~Sedgewick, \emph{Analytic Combinatorics},
+Cambridge University Press, 2009.
+
+\bibitem{AveragedFormula}
+OpenMaths, \emph{Perron's formula and the explicit formula for prime
+counting}, Theorem~4.1.
+\href{https://openmaths.org/courses/AG-LTF/support/NT-ZETA--NT-ZETA-11.html}{Course notes}.
+
+\bibitem{Rubinstein}
+M.~O.~Rubinstein,
+\emph{An Outline of the Shortened Proof of the Riemann Hypothesis},
+version 1.5, 27 November 2026.
+\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{Manuscript}.
+
+\bibitem{Sernau}
+L.~Sernau and collaborators,
+\emph{A short Lean 4 proof of the generalized Riemann hypothesis},
+2026. Readable edition, revision \texttt{72fead10}.
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}{Source repository}.
+
+\bibitem{LeanBound}
+L.~Sernau and collaborators, \emph{ibid.},
+\texttt{New/Reduction/OneSidedBound.lean},
+\texttt{eventually\_primeRemainder\_le\_rpow}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L197-L235}{Pinned Lean declaration}.
+
+\bibitem{LeanRemainder}
+L.~Sernau and collaborators, \emph{ibid.},
+\texttt{New/Reduction/Zeros/PrimeError.lean},
+\texttt{logDerivMean} and \texttt{primeRemainder}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L53-L66}{Pinned definitions}.
+
+\bibitem{LeanTwist}
+L.~Sernau and collaborators, \emph{ibid.},
+\texttt{Lib/Analytic/QuadraticTwist.lean},
+\texttt{exists\_entireL\_quadTwist\_ne\_zero}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L789-L820}{Pinned Lean declaration}.
+
+\bibitem{Sutherland}
+A.~V.~Sutherland,
+\emph{Shorter Lean proof of RH and GRH for Dirichlet L-functions:
+verification files}, 2026.
+\href{https://math.mit.edu/~drew/shortgrh/}{Verification report and logs}.
+
+\end{thebibliography}
+
+\end{document}
