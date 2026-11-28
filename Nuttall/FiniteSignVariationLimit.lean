@@ -1,11 +1,12 @@
+import Nuttall.ForwardDifferenceLimit
 import Mathlib.Data.List.SignVariations
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Order.OrderClosed
 
 namespace Nuttall
 
-open Filter SignType
-open scoped Topology
+open Filter SignType Set
+open scoped Topology ContDiff
 
 /-- Strict signs survive pointwise convergence on a fixed finite list. The
 sample is assumed to consist of nonzero limiting values. -/
@@ -46,6 +47,31 @@ theorem signVariations_le_of_tendsto {α : Type*} {l : Filter α} [NeBot l]
   obtain ⟨a, ha, hp⟩ := ((eventually_signVariations_eq_of_tendsto ts ht hnz).and hb).exists
   exact ha ▸ hp
 
+/-- On points where the derivative is nonzero, a variation bound for
+forward differences passes to the corresponding derivative. -/
+theorem derivative_signVariations_le_of_forwardDifference {f : ℝ → ℝ} {n p : ℕ}
+    (hf : ContDiff ℝ n f) (ts : List ℝ)
+    (hnz : ∀ t ∈ ts, iteratedDeriv n f t ≠ 0)
+    (hb : ∀ᶠ h : ℝ in 𝓝[>] 0,
+      (ts.map ((fwdDiff h)^[n] f)).signVariations ≤ p) :
+    (ts.map (iteratedDeriv n f)).signVariations ≤ p := by
+  apply signVariations_le_of_tendsto ts (fun t _ => tendsto_normalized_fwdDiff hf t) hnz
+  filter_upwards [self_mem_nhdsWithin, hb] with h hh hb'
+  have h₀ : 0 < h := hh
+  have hs : ∀ x : ℝ, sign (x/h^n) = sign x := by
+    intro x
+    rcases lt_trichotomy x 0 with hneg | heq | hpos
+    · rw [sign_eq_neg_one_iff.2 (div_neg_of_neg_of_pos hneg (pow_pos h₀ _)),
+        sign_eq_neg_one_iff.2 hneg]
+    · simp [heq]
+    · rw [sign_eq_one_iff.2 (div_pos hpos (pow_pos h₀ _)), sign_eq_one_iff.2 hpos]
+  change (ts.map (fun t => (fwdDiff h)^[n] f t / h^n)).signVariations ≤ p
+  rw [show ts.map (fun t => (fwdDiff h)^[n] f t / h^n) =
+      (ts.map ((fwdDiff h)^[n] f)).map (fun x => x/h^n) by rw [List.map_map]; rfl,
+    List.signVariations_map hs]
+  exact hb'
+
 #print axioms signVariations_le_of_tendsto
+#print axioms derivative_signVariations_le_of_forwardDifference
 
 end Nuttall
