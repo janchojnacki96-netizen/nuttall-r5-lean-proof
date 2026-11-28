@@ -106,13 +106,18 @@ theorem firstScalarCell_score :
     scalarNormScore (2^20) 57542 97 firstScalarWeight firstScalarNormBound = 1037025 := by
   decide +kernel
 
+def firstScalarBinLo (n : ℕ) : ℕ :=
+  4096*firstScalarLog n/(firstScalarNextLog+1)
+
+def firstScalarBinHi (n : ℕ) : ℕ :=
+  min 4096 (4096*(firstScalarLog n+1)/firstScalarLog 97)
+
 /-- The integers used to choose the interval of norm-table entries in the
 first row's K=97 cell contain the actual geometric bin. -/
 theorem firstScalarCell_lookup_bounds {u : ℝ} (hu : 0 < u) (hK : lastActiveTheta u = 97)
     {n : ℕ} (hn : 2 ≤ n) (hn' : n ≤ 97) :
     let bin := ⌊(4096:ℝ)*(thetaKnot n/u)⌋₊
-    4096*firstScalarLog n/(firstScalarNextLog+1) ≤ bin ∧
-      bin ≤ min 4096 (4096*(firstScalarLog n+1)/firstScalarLog 97) := by
+    firstScalarBinLo n ≤ bin ∧ bin ≤ firstScalarBinHi n := by
   have hN := firstScalarLog_bounds hn hn'
   have hF := firstScalarLog_bounds (n := 97) (by decide) le_rfl
   have hL := scalarLogBin_bounds (J := 2^32) (n := 98) (L := firstScalarNextLog)
@@ -124,6 +129,30 @@ theorem firstScalarCell_lookup_bounds {u : ℝ} (hu : 0 < u) (hK : lastActiveThe
   · simpa only [Nat.cast_pow, Nat.cast_ofNat] using hN.2
   · simpa only [Nat.cast_pow, Nat.cast_ofNat] using hF.1
   · simpa only [Nat.cast_ofNat, Nat.cast_pow, show (97:ℝ)+1 = 98 by norm_num] using hL.2
+
+/-- The cutoff of the first row lies strictly before knot 98, and a
+point with K=97 lies strictly after knot 97. -/
+theorem firstScalarCell_off_knots {u : ℝ} (hub : u ≤ 229/100)
+    (hK : lastActiveTheta u = 97) (n : ℕ) (hn : 0 < n) : u ≠ thetaKnot n := by
+  have h97 : Real.log 97 < 2*u := (scalarIndexWindow (first := 97) (last := 97)
+    (by decide) hK.ge hK.le).1
+  have h98 := (scalarLogBin_bounds (J := 2^32) (n := 98) (L := firstScalarNextLog)
+    (by decide +kernel)).1
+  have hcut : (2:ℝ)*(229/100) < Real.log 98 := by
+    have hscaled : (2:ℝ)^32*(2*(229/100)) < (firstScalarNextLog:ℝ) := by
+      norm_num [firstScalarNextLog]
+    have h := hscaled.trans_le (by simpa only [Nat.cast_pow,Nat.cast_ofNat] using h98)
+    exact (mul_lt_mul_iff_right₀ (by positivity : 0 < (2:ℝ)^32)).1 (by simpa only [mul_comm] using h)
+  have hn' : 0 < (n:ℝ) := by exact_mod_cast hn
+  unfold thetaKnot
+  by_cases h : n ≤ 97
+  · have hlog := Real.log_le_log hn' (by exact_mod_cast h : (n:ℝ) ≤ 97)
+    intro he
+    linarith only [he,hlog,h97]
+  · have hlog := Real.log_le_log (by norm_num : (0:ℝ) < 98)
+      (by exact_mod_cast Nat.succ_le_of_lt (Nat.lt_of_not_ge h) : (98:ℝ) ≤ n)
+    intro he
+    linarith only [he,hlog,hcut,hub]
 
 theorem firstScalarCell_firstTerm_bound :
     (229/100:ℝ)*(1/1450+Real.sqrt (Real.pi/1450)/2) ≤ (57542:ℝ)/(2^20:ℝ) := by

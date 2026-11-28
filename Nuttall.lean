@@ -103,6 +103,8 @@ import Nuttall.FiniteScalarBlockCover
 import Nuttall.FiniteScalarGeometry
 import Nuttall.FiniteScalarFirstCell
 import Nuttall.FiniteScalarNormGeometry
+import Nuttall.FiniteScalarNormReplay
+import Nuttall.FiniteScalarFirstNormData
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
