@@ -119,6 +119,10 @@ import Nuttall.PhiOscillationTwoWindows
 import Nuttall.PhiOscillationComplementIntegral
 import Nuttall.PhiOscillationAngularCompactGap
 import Nuttall.PhiOscillationTwoSaddleDecomposition
+import Nuttall.PhiOscillationSaddleNormalization
+import Nuttall.PhiOscillationUniformContour
+import Nuttall.PhiOscillationNormalizedCoefficient
+import Nuttall.PhiOscillationTwoSaddleAsymptotic
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
