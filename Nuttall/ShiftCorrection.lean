@@ -78,6 +78,12 @@ theorem normalized_shifted_polynomial_with_correction {M k : ℕ} (hk : k ≤ M+
     smul_eq_mul, coeff_sub, coeff_C_mul, sub_div, mul_div_assoc]
   rfl
 
+/-- The matrix (A_d) of one summand with the correction included. -/
+noncomputable def correctedShiftCore (M k : ℕ) (u d : ℝ) : Matrix (Fin k) (Fin k) ℝ :=
+  shiftCore M k d - (u/(M+1)) •
+    (shiftCorrectionMatrix M k d * shiftCore M k d +
+      shiftCore M k d * (shiftCorrectionMatrix M k d).transpose)
+
 #print axioms shiftCorrectionMultiplier_clear
 #print axioms normalizedShiftCoefficients_correction
 #print axioms normalized_shifted_polynomial_with_correction

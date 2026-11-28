@@ -60,6 +60,8 @@ import Nuttall.ShiftSymmetricParity
 import Nuttall.ShiftParityEnvelope
 import Nuttall.ShiftScalarOuterParity
 import Nuttall.ShiftScalarCorrectionEnvelope
+import Nuttall.ShiftScalarFirstTerm
+import Nuttall.ShiftScalarPositiveTerm
 import Nuttall.ShiftWeightSum
 import Nuttall.ShiftEarlierSum
 import Nuttall.ShiftEarlierQuantitativeStart
@@ -100,6 +102,7 @@ import Nuttall.FiniteRankBlockCover
 import Nuttall.FiniteScalarBlockCover
 import Nuttall.FiniteScalarGeometry
 import Nuttall.FiniteScalarFirstCell
+import Nuttall.FiniteScalarNormGeometry
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
