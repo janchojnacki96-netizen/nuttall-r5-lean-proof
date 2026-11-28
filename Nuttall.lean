@@ -105,6 +105,7 @@ import Nuttall.FiniteScalarFirstCell
 import Nuttall.FiniteScalarNormGeometry
 import Nuttall.FiniteScalarNormReplay
 import Nuttall.FiniteScalarFirstNormData
+import Nuttall.FiniteScalarRangeMax
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
