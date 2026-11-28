@@ -127,6 +127,11 @@ import Nuttall.PhiOscillationRealProfile
 import Nuttall.PhiOscillationLeadingAmplitude
 import Nuttall.PhiOscillationLocalExpansion
 import Nuttall.PhiOscillationRadialEnvelope
+import Nuttall.PhiOscillationFixedContours
+import Nuttall.PhiOscillationNonlocalBound
+import Nuttall.PhiOscillationCompetitorGap
+import Nuttall.PhiOscillationCriticalHeight
+import Nuttall.PhiOscillationRelativeErrorRate
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
