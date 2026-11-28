@@ -1,6 +1,6 @@
 import Nuttall.ShiftCentralCircle
 import Nuttall.ShiftCircleCoefficient
-import Nuttall.ShiftAngularGaussian
+import Nuttall.ShiftAngularGaussianSharp
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
@@ -95,19 +95,21 @@ theorem shiftScalarCircleModuli_average_le {M j : ℕ} (hj : 2*j ≤ M) {x t : �
 open Complex Polynomial MeasureTheory intervalIntegral
 open scoped Polynomial Real
 
-/-- The Gaussian bound with constant 0.887 for the scalar norm-table
-coefficient. A positive layer size is required for this inverse-root bound. -/
-theorem norm_scalar_central_shift_coeff_le {M j : ℕ} (hj : 2*j ≤ M) {t c d : ℝ}
-    (ht : (M:ℝ)/2-j ≤ t) (hsize : 0 < (M:ℝ)-2*t-2*t^2)
-    (hc : 0 < c) (hd : 0 < d) (hunit : c^2+d^2 = 1) (i : ℕ) :
+/-- Transfer a bound for the angular Gaussian average to a polynomial coefficient. -/
+private theorem norm_scalar_central_shift_coeff_le_of_average {M j : ℕ}
+    (hj : 2*j ≤ M) {t c d C₀ : ℝ} (ht : (M:ℝ)/2-j ≤ t)
+    (hsize : 0 < (M:ℝ)-2*t-2*t^2) (hc : 0 < c) (hd : 0 < d)
+    (hunit : c^2+d^2 = 1)
+    (havg : let b := ((M:ℝ)-2*t-2*t^2)*(c*d)^2
+      (1/(2*π))*(∫ θ in (0:ℝ)..2*π, Real.exp (-b*(Real.cos θ)^2)) ≤ C₀/Real.sqrt b)
+    (i : ℕ) :
     ‖(((C (c:ℂ)+C (d:ℂ)*X)^(M-j)) * (C (d:ℂ)-C (c:ℂ)*X)^j).coeff i‖ ≤
-      (887/1000:ℝ)/(c*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) := by
+      C₀/(c*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) := by
   let P : ℂ[X] := (C (c:ℂ)+C (d:ℂ)*X)^(M-j) * (C (d:ℂ)-C (c:ℂ)*X)^j
   let a : ℝ := (M:ℝ)-2*t-2*t^2
   let b := a*(c*d)^2
   let F (θ : ℝ) := shiftScalarCircleModuli M j (2*c*d*Real.cos θ)
   let G (θ : ℝ) := Real.exp (-b*(Real.cos θ)^2)
-  have hb : 0 < b := mul_pos hsize (sq_pos_of_pos (mul_pos hc hd))
   have hf : Continuous F := by unfold F shiftScalarCircleModuli; fun_prop
   have hg : Continuous G := by unfold G; fun_prop
   have hfShift : Continuous (fun θ : ℝ => F (θ+π)) :=
@@ -153,9 +155,6 @@ theorem norm_scalar_central_shift_coeff_le {M j : ℕ} (hj : 2*j ≤ M) {t c d :
   have hroot : Real.sqrt b = Real.sqrt a*(c*d) := by
     dsimp only [b]
     rw [Real.sqrt_mul hsize.le, Real.sqrt_sq (by positivity)]
-  have hπ : Real.sqrt π ≤ (1774/1000:ℝ) := by
-    apply (Real.sqrt_le_iff).2
-    exact ⟨by norm_num, Real.pi_lt_d6.le.trans (by norm_num)⟩
   change ‖P.coeff i‖ ≤ _
   calc
     _ ≤ Real.circleAverage (fun z => ‖P.eval z‖) 0 1 := norm_polynomialCoeff_le_circleAverage P i
@@ -163,12 +162,39 @@ theorem norm_scalar_central_shift_coeff_le {M j : ℕ} (hj : 2*j ≤ M) {t c d :
       simp only [Real.circleAverage_def, one_div, smul_eq_mul, circleMap_zero, ofReal_one, one_mul, hmod]
     _ ≤ (1/(2*π)) * ∫ θ in (0:ℝ)..2*π, G θ :=
       mul_le_mul_of_nonneg_left hInt (by positivity)
-    _ ≤ Real.sqrt π/(2*Real.sqrt b) := shiftAngularGaussian_average hb
-    _ ≤ _ := by
-      rw [hroot, show 2*(Real.sqrt a*(c*d)) = 2*(c*d*Real.sqrt a) by ring, ← div_div]
-      exact div_le_div_of_nonneg_right (by linarith only [hπ]) (by positivity)
+    _ ≤ C₀/Real.sqrt b := havg
+    _ = _ := by rw [hroot, mul_comm (Real.sqrt a)]
+
+/-- The Gaussian bound with constant 0.887 for the scalar norm-table
+coefficient. A positive layer size is required for this inverse-root bound. -/
+theorem norm_scalar_central_shift_coeff_le {M j : ℕ} (hj : 2*j ≤ M) {t c d : ℝ}
+    (ht : (M:ℝ)/2-j ≤ t) (hsize : 0 < (M:ℝ)-2*t-2*t^2)
+    (hc : 0 < c) (hd : 0 < d) (hunit : c^2+d^2 = 1) (i : ℕ) :
+    ‖(((C (c:ℂ)+C (d:ℂ)*X)^(M-j)) * (C (d:ℂ)-C (c:ℂ)*X)^j).coeff i‖ ≤
+      (887/1000:ℝ)/(c*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) := by
+  apply norm_scalar_central_shift_coeff_le_of_average hj ht hsize hc hd hunit _ i
+  dsimp only
+  have hb : 0 < ((M:ℝ)-2*t-2*t^2)*(c*d)^2 :=
+    mul_pos hsize (sq_pos_of_pos (mul_pos hc hd))
+  have hπ : Real.sqrt π ≤ (1774/1000:ℝ) := by
+    apply (Real.sqrt_le_iff).2
+    exact ⟨by norm_num, Real.pi_lt_d6.le.trans (by norm_num)⟩
+  apply (shiftAngularGaussian_average hb).trans
+  rw [← div_div]
+  exact div_le_div_of_nonneg_right (by linarith only [hπ]) (by positivity)
+
+/-- The stronger coefficient estimate for the Gaussian parameters at least 16. -/
+theorem norm_scalar_central_shift_coeff_le_585 {M j : ℕ} (hj : 2*j ≤ M) {t c d : ℝ}
+    (ht : (M:ℝ)/2-j ≤ t) (hsize : 0 < (M:ℝ)-2*t-2*t^2)
+    (hc : 0 < c) (hd : 0 < d) (hunit : c^2+d^2 = 1)
+    (hlarge : 16 ≤ ((M:ℝ)-2*t-2*t^2)*(c*d)^2) (i : ℕ) :
+    ‖(((C (c:ℂ)+C (d:ℂ)*X)^(M-j)) * (C (d:ℂ)-C (c:ℂ)*X)^j).coeff i‖ ≤
+      (585/1000:ℝ)/(c*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) :=
+  norm_scalar_central_shift_coeff_le_of_average hj ht hsize hc hd hunit
+    (shiftAngularGaussian_average_le_585 hlarge) i
 
 #print axioms shiftScalarCircleModuli_average_le
 #print axioms norm_scalar_central_shift_coeff_le
+#print axioms norm_scalar_central_shift_coeff_le_585
 
 end Nuttall

@@ -139,34 +139,37 @@ theorem abs_shiftReflectionPower_entry_central {M k : ℕ} {d : ℝ}
   · rw [shiftReflectionPower_symm_entry]
     exact abs_shiftReflectionPower_entry_central_ordered hM hd hd₁ hk h hj
 
-private theorem abs_shiftReflectionPower_entry_scalar_ordered {M k : ℕ} {d t : ℝ}
-    (hd : 0 < d) (hd₁ : d < 1) (hk : 2*(k-1) ≤ M) {i j : Fin k} (hji : j ≤ i)
-    (hcenter : (M:ℝ)/2-j.val ≤ t) (hsize : 0 < (M:ℝ)-2*t-2*t^2) :
-    |shiftReflectionPower M k d j i| ≤
-      (887/1000:ℝ)/(shiftCosine d*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) := by
-  have hc : 0 < shiftCosine d := by
-    apply Real.sqrt_pos.2
-    nlinarith [mul_pos (sub_pos.2 hd₁) (show 0 < 1+d by linarith)]
-  have hi := i.isLt
-  have hj := j.isLt
-  have hihalf : i.val ≤ M/2 := by omega
-  have hjhalf : 2*j.val ≤ M := by omega
-  have hchoose := choose_monotone_to_half (show j.val ≤ i.val from hji) hihalf
-  have hden : (0:ℝ) < M.choose i.val := by exact_mod_cast Nat.choose_pos (show i.val ≤ M by omega)
-  have hratio : Real.sqrt ((M.choose j.val : ℝ)/(M.choose i.val : ℝ)) ≤ 1 :=
-    Real.sqrt_le_one.mpr ((div_le_one hden).2 (by exact_mod_cast hchoose))
-  let P : ℝ[X] := (C (shiftCosine d)+C d*X)^(M-j.val) * (C d-C (shiftCosine d)*X)^j.val
-  have hcauchy := norm_scalar_central_shift_coeff_le hjhalf hcenter hsize hc hd
-    (shiftCosine_sq_add_sq hd.le hd₁.le) i.val
-  have hmap : P.map Complex.ofRealHom =
-      (C (shiftCosine d:ℂ)+C (d:ℂ)*X)^(M-j.val) *
-        (C (d:ℂ)-C (shiftCosine d:ℂ)*X)^j.val := by
-    simp [P, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_add, Polynomial.map_sub]
-  rw [← hmap, coeff_map] at hcauchy
-  have hp : |P.coeff i.val| ≤
-      (887/1000:ℝ)/(shiftCosine d*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) := by simpa using hcauchy
-  rw [shiftReflectionPower_entry_formula (by omega), abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
-  exact (mul_le_of_le_one_left (abs_nonneg _) hratio).trans hp
+private theorem abs_shiftReflectionPower_entry_scalar_of_coeff {M k : ℕ} {d t B : ℝ}
+    (hk : 2*(k-1) ≤ M) (i j : Fin k)
+    (hi : (M:ℝ)/2-i.val ≤ t) (hj : (M:ℝ)/2-j.val ≤ t)
+    (hcoeff : ∀ {m : ℕ}, 2*m ≤ M → (M:ℝ)/2-m ≤ t → ∀ n : ℕ,
+      ‖(((C (shiftCosine d:ℂ)+C (d:ℂ)*X)^(M-m)) *
+        (C (d:ℂ)-C (shiftCosine d:ℂ)*X)^m).coeff n‖ ≤ B) :
+    |shiftReflectionPower M k d i j| ≤ B := by
+  have ordered {i j : Fin k} (hji : j ≤ i) (hcenter : (M:ℝ)/2-j.val ≤ t) :
+      |shiftReflectionPower M k d j i| ≤ B := by
+    have hi := i.isLt
+    have hj := j.isLt
+    have hihalf : i.val ≤ M/2 := by omega
+    have hjhalf : 2*j.val ≤ M := by omega
+    have hchoose := choose_monotone_to_half (show j.val ≤ i.val from hji) hihalf
+    have hden : (0:ℝ) < M.choose i.val := by exact_mod_cast Nat.choose_pos (show i.val ≤ M by omega)
+    have hratio : Real.sqrt ((M.choose j.val : ℝ)/(M.choose i.val : ℝ)) ≤ 1 :=
+      Real.sqrt_le_one.mpr ((div_le_one hden).2 (by exact_mod_cast hchoose))
+    let P : ℝ[X] := (C (shiftCosine d)+C d*X)^(M-j.val) * (C d-C (shiftCosine d)*X)^j.val
+    have hcauchy := hcoeff hjhalf hcenter i.val
+    have hmap : P.map Complex.ofRealHom =
+        (C (shiftCosine d:ℂ)+C (d:ℂ)*X)^(M-j.val) *
+          (C (d:ℂ)-C (shiftCosine d:ℂ)*X)^j.val := by
+      simp [P, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_add, Polynomial.map_sub]
+    rw [← hmap, coeff_map] at hcauchy
+    have hp : |P.coeff i.val| ≤ B := by simpa using hcauchy
+    rw [shiftReflectionPower_entry_formula (by omega), abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
+    exact (mul_le_of_le_one_left (abs_nonneg _) hratio).trans hp
+  rcases le_total i j with h | h
+  · exact ordered h hi
+  · rw [shiftReflectionPower_symm_entry]
+    exact ordered h hj
 
 /-- The central entry estimate used with 0.887 in the finite scalar table. -/
 theorem abs_shiftReflectionPower_entry_scalar_central {M k : ℕ} {d t : ℝ}
@@ -175,13 +178,31 @@ theorem abs_shiftReflectionPower_entry_scalar_central {M k : ℕ} {d t : ℝ}
     (hsize : 0 < (M:ℝ)-2*t-2*t^2) :
     |shiftReflectionPower M k d i j| ≤
       (887/1000:ℝ)/(shiftCosine d*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) := by
-  rcases le_total i j with h | h
-  · exact abs_shiftReflectionPower_entry_scalar_ordered hd hd₁ hk h hi hsize
-  · rw [shiftReflectionPower_symm_entry]
-    exact abs_shiftReflectionPower_entry_scalar_ordered hd hd₁ hk h hj hsize
+  have hc : 0 < shiftCosine d := by
+    apply Real.sqrt_pos.2
+    nlinarith [mul_pos (sub_pos.2 hd₁) (show 0 < 1+d by linarith)]
+  exact abs_shiftReflectionPower_entry_scalar_of_coeff hk i j hi hj
+    (fun {m} hm ht n => norm_scalar_central_shift_coeff_le hm ht hsize hc hd
+      (shiftCosine_sq_add_sq hd.le hd₁.le) n)
+
+/-- The central entry estimate used with 0.585 for a large Gaussian parameter. -/
+theorem abs_shiftReflectionPower_entry_scalar_central_le_585 {M k : ℕ} {d t : ℝ}
+    (hd : 0 < d) (hd₁ : d < 1) (hk : 2*(k-1) ≤ M) (i j : Fin k)
+    (hi : (M:ℝ)/2-i.val ≤ t) (hj : (M:ℝ)/2-j.val ≤ t)
+    (hsize : 0 < (M:ℝ)-2*t-2*t^2)
+    (hlarge : 16 ≤ ((M:ℝ)-2*t-2*t^2)*(shiftCosine d*d)^2) :
+    |shiftReflectionPower M k d i j| ≤
+      (585/1000:ℝ)/(shiftCosine d*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) := by
+  have hc : 0 < shiftCosine d := by
+    apply Real.sqrt_pos.2
+    nlinarith [mul_pos (sub_pos.2 hd₁) (show 0 < 1+d by linarith)]
+  exact abs_shiftReflectionPower_entry_scalar_of_coeff hk i j hi hj
+    (fun {m} hm ht n => norm_scalar_central_shift_coeff_le_585 hm ht hsize hc hd
+      (shiftCosine_sq_add_sq hd.le hd₁.le) hlarge n)
 
 #print axioms bilinearCoeff_symm
 #print axioms abs_shiftReflectionPower_entry_central
 #print axioms abs_shiftReflectionPower_entry_scalar_central
+#print axioms abs_shiftReflectionPower_entry_scalar_central_le_585
 
 end Nuttall
