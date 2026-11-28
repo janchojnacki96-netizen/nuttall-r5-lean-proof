@@ -132,6 +132,9 @@ import Nuttall.PhiOscillationNonlocalBound
 import Nuttall.PhiOscillationCompetitorGap
 import Nuttall.PhiOscillationCriticalHeight
 import Nuttall.PhiOscillationRelativeErrorRate
+import Nuttall.PhiOscillationThetaIndexCount
+import Nuttall.PhiOscillationThetaTailSum
+import Nuttall.PhiOscillationThetaSumBound
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
