@@ -95,6 +95,7 @@ import Nuttall.LargeRankUpperBound
 import Nuttall.FiniteRankBlockCover
 import Nuttall.FiniteScalarBlockCover
 import Nuttall.FiniteScalarGeometry
+import Nuttall.FiniteScalarFirstCell
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence

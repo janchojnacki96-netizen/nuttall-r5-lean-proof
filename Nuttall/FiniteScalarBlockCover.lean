@@ -1,5 +1,5 @@
 import Nuttall.FiniteRankBlockCover
-import Nuttall.ThetaKnot
+import Nuttall.FiniteScalarLog
 
 namespace Nuttall
 
@@ -18,72 +18,17 @@ structure ScalarRankBlock where
 noncomputable def ScalarRankBlock.cutoff (row : ScalarRankBlock) : ℝ :=
   (row.cutoffHundredths : ℝ) / 100
 
-private def cutoffExpTaylor (b : ℕ) : ℚ :=
-  ∑ j ∈ Finset.range 16, ((b:ℚ)/800)^j / (j.factorial : ℚ)
-
-private def cutoffExpLower (b : ℕ) : ℚ :=
-  max 0 (cutoffExpTaylor b - 1/10^12)
-
-private def cutoffExpUpper (b : ℕ) : ℚ :=
-  cutoffExpTaylor b + 1/10^12
-
-private theorem cutoffExpTaylor_bounds {b : ℕ} (hb : b ≤ 800) :
-    (cutoffExpLower b : ℝ) ≤ Real.exp ((b:ℝ)/800) ∧
-      Real.exp ((b:ℝ)/800) ≤ (cutoffExpUpper b : ℝ) := by
-  have hb' : (b:ℝ) ≤ 800 := by exact_mod_cast hb
-  have hx : |(b:ℝ)/800| ≤ 1 := by
-    rw [abs_of_nonneg (by positivity)]
-    linarith
-  have h := Real.exp_bound (n := 16) hx (by decide)
-  have hcast : (cutoffExpTaylor b : ℝ) =
-      ∑ j ∈ Finset.range 16, ((b:ℝ)/800)^j / (j.factorial : ℝ) := by
-    simp only [cutoffExpTaylor, Rat.cast_sum, Rat.cast_div, Rat.cast_pow,
-      Rat.cast_natCast, Rat.cast_ofNat]
-  rw [← hcast] at h
-  have hbound : |Real.exp ((b:ℝ)/800) - (cutoffExpTaylor b : ℝ)| ≤ (1:ℝ)/10^12 := by
-    refine h.trans ?_
-    calc
-      _ ≤ (1:ℝ)^16 * ((16:ℝ)+1) / ((Nat.factorial 16:ℝ)*16) := by
-        have hh := pow_le_pow_left₀ (abs_nonneg _) hx 16
-        have hm := mul_le_mul_of_nonneg_right hh
-          (by positivity : (0:ℝ) ≤ 17/((Nat.factorial 16:ℝ)*16))
-        norm_num only [Nat.cast_succ, Nat.cast_ofNat] at hm ⊢
-        simpa only [← mul_div_assoc, show (16:ℝ)+1 = 17 by norm_num] using hm
-      _ ≤ _ := by norm_num [Nat.factorial]
-  have hab := abs_le.mp hbound
-  constructor
-  · rw [cutoffExpLower, Rat.cast_mono.map_max]
-    push_cast
-    exact max_le (Real.exp_pos _).le (by linarith only [hab.1, hab.2])
-  · unfold cutoffExpUpper
-    push_cast
-    linarith only [hab.1, hab.2]
-
-/-- Integer cutoff-index verification with a rational enclosure of the
-exponential. All powers in this checker are exact rational powers. -/
+/-- Check the cutoff index using the same rational exponential enclosure
+as the fixed-point logarithm tests. -/
 def checkScalarCutoffIndex (b K : ℕ) : Bool :=
-  decide (b ≤ 800) &&
-  decide ((K:ℚ) ≤ cutoffExpLower b ^ 16) &&
-  decide (cutoffExpUpper b ^ 16 < (K:ℚ) + 1)
+  checkScalarExpFloor ((b:ℚ)/50) K
 
 theorem scalarCutoffIndex_bounds {b K : ℕ} (h : checkScalarCutoffIndex b K = true) :
     (K:ℝ) ≤ Real.exp (2*((b:ℝ)/100)) ∧ Real.exp (2*((b:ℝ)/100)) < (K:ℝ) + 1 := by
-  simp only [checkScalarCutoffIndex, Bool.and_eq_true, decide_eq_true_eq] at h
-  obtain ⟨⟨hb, hlo⟩, hhi⟩ := h
-  obtain ⟨hl, hh⟩ := cutoffExpTaylor_bounds hb
-  have hlo' : (K:ℝ) ≤ (cutoffExpLower b : ℝ)^16 := by exact_mod_cast hlo
-  have hhi' : (cutoffExpUpper b : ℝ)^16 < (K:ℝ) + 1 := by exact_mod_cast hhi
-  have hl₀ : 0 ≤ (cutoffExpLower b : ℝ) := by
-    rw [cutoffExpLower, Rat.cast_mono.map_max, Rat.cast_zero]
-    exact le_max_left _ _
-  have he : Real.exp (2*((b:ℝ)/100)) = Real.exp ((b:ℝ)/800)^16 := by
-    rw [← Real.exp_nat_mul]
-    congr 1
-    push_cast
-    ring
-  rw [he]
-  exact ⟨hlo'.trans (pow_le_pow_left₀ hl₀ hl 16),
-    (pow_le_pow_left₀ (Real.exp_pos _).le hh 16).trans_lt hhi'⟩
+  have hb := scalarExpFloor_bounds h
+  push_cast at hb
+  rw [show (b:ℝ)/50 = 2*((b:ℝ)/100) by ring] at hb
+  exact hb
 
 /-- Check the rank partition and require that each replay starts at the
 previous cutoff index, including that index. -/

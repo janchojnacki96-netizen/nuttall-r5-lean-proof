@@ -1,4 +1,6 @@
 import Nuttall.ShiftCorrectionError
+import Nuttall.ThetaKnot
+import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace Nuttall
 
@@ -127,8 +129,30 @@ theorem norm_summedCorrectedShiftCore_sub_le_split {M k : ℕ} (hk : 2*(k-1) ≤
   · rw [if_neg hK]
     exact add_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => by dsimp [W]; positivity)
 
+/-- The prefix with fewer than two active indices needs only the unshifted
+term. Its full norm bound is already strict for every rank used in the
+scalar certificate. -/
+theorem norm_summedCorrectedShiftCore_sub_lt_of_lastActiveTheta_lt_two
+    {M k : ℕ} (hk : 2*(k-1) ≤ M) {r u : ℝ} (hr : 16 ≤ r)
+    (hrM : r ≤ (M:ℝ)+1) (hu : 0 < u) (hK : lastActiveTheta u < 2) :
+    ‖summedCorrectedShiftCore M k u-shiftSignMatrix k‖ < 1 := by
+  have hr₀ : 0 < r := by linarith
+  have hu₁ : u ≤ 1 := by
+    apply le_cutoff_of_lastActiveTheta_lt hK
+    have h := Real.add_one_le_exp (2:ℝ)
+    norm_num at *
+    linarith
+  have h := norm_summedCorrectedShiftCore_sub_le_last hk hr₀ hrM hu hu₁
+  simp only [ite_eq_right (not_le_of_gt hK), mul_zero, add_zero, one_mul] at h
+  have hinv : 1/r ≤ 1/16 := one_div_le_one_div_of_le (by norm_num) hr
+  have hroot : Real.sqrt (Real.pi/r) ≤ 1/2 := by
+    refine (Real.sqrt_le_iff).2 ⟨by norm_num, (div_le_iff₀ hr₀).2 ?_⟩
+    linarith only [hr, Real.pi_lt_four]
+  linarith only [h, hinv, hroot]
+
 #print axioms activeThetaIndices_eq_Icc
 #print axioms norm_summedCorrectedShiftCore_sub_le_last
 #print axioms norm_summedCorrectedShiftCore_sub_le_split
+#print axioms norm_summedCorrectedShiftCore_sub_lt_of_lastActiveTheta_lt_two
 
 end Nuttall
