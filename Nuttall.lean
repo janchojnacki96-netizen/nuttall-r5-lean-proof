@@ -91,6 +91,7 @@ import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
 import Nuttall.WronskianObstruction
 import Nuttall.FiniteSignVariationLimit
+import Nuttall.ReverseKernelGridMinors
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
 import Nuttall.ZeroIntegrationOrder
