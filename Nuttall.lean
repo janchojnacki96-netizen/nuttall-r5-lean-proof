@@ -135,6 +135,7 @@ import Nuttall.PhiOscillationRelativeErrorRate
 import Nuttall.PhiOscillationThetaIndexCount
 import Nuttall.PhiOscillationThetaTailSum
 import Nuttall.PhiOscillationThetaSumBound
+import Nuttall.PhiOscillationBandCoordinate
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
