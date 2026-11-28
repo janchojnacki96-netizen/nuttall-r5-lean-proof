@@ -1,27 +1,13 @@
 import Nuttall.AuxiliaryVandermonde
+import Nuttall.ThetaKnot
 
 namespace Nuttall
 
 open scoped BigOperators
 
-/-- The knot associated with theta index `n` in Section 4.1. -/
-noncomputable def thetaKnot (n : ℕ) : ℝ := Real.log (n : ℝ) / 2
-
 noncomputable def thetaScale (t : ℝ) : ℝ := Real.pi * Real.exp (4*t)
 
 noncomputable def thetaOrthantWeight (X u : ℝ) : ℝ := Real.exp (5*u-X*Real.exp (4*u))
-
-theorem thetaKnot_lt_iff (n : ℕ) (hn : 0 < n) (u : ℝ) :
-    thetaKnot n < u ↔ (n : ℝ) < Real.exp (2*u) := by
-  unfold thetaKnot
-  rw [div_lt_iff₀ (by norm_num : 0 < (2 : ℝ)), mul_comm u 2,
-    Real.log_lt_iff_lt_exp (by exact_mod_cast hn)]
-
-theorem exp_thetaKnot (n : ℕ) (hn : 0 < n) :
-    Real.exp (thetaKnot n) = Real.sqrt (n : ℝ) := by
-  rw [thetaKnot, Real.sqrt_eq_rpow, Real.rpow_def_of_pos (by exact_mod_cast hn)]
-  congr 1
-  ring
 
 theorem auxiliaryCoordinate_shift (n : ℕ) (hn : 0 < n) (t s : ℝ) :
     auxiliaryCoordinate n (t+s) = thetaScale t * Real.exp (4*(s+thetaKnot n)) := by
