@@ -123,6 +123,10 @@ import Nuttall.PhiOscillationSaddleNormalization
 import Nuttall.PhiOscillationUniformContour
 import Nuttall.PhiOscillationNormalizedCoefficient
 import Nuttall.PhiOscillationTwoSaddleAsymptotic
+import Nuttall.PhiOscillationRealProfile
+import Nuttall.PhiOscillationLeadingAmplitude
+import Nuttall.PhiOscillationLocalExpansion
+import Nuttall.PhiOscillationRadialEnvelope
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder

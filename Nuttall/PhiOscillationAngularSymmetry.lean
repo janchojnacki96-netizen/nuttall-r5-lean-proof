@@ -39,6 +39,27 @@ theorem phiOscillation_angular_window_conj (k : ℕ) (y ρ l u : ℝ) :
   simp_rw [show ∀ θ : ℝ, f (-θ) = conj (f θ) from phiOscillation_angular_conj k y ρ]
   exact conjLIE.toLinearIsometry.intervalIntegral_comp_comm f
 
+/-- A real parameter produces a real Taylor coefficient. -/
+theorem phiOscillationCoefficient_im_eq_zero (k : ℕ) (y : ℝ) :
+    (phiOscillationCoefficient k (y:ℂ)).im = 0 := by
+  let f (θ : ℝ) := phiOscillationIntegrand (y:ℂ) (circleMap 0 1 θ) /
+    (circleMap 0 1 θ)^k
+  have hI := phiOscillation_angular_window_conj k y 1 (-Real.pi) Real.pi
+  rw [neg_neg] at hI
+  change (∫ θ in -Real.pi..Real.pi, f θ) = conj (∫ θ in -Real.pi..Real.pi, f θ) at hI
+  have hF := phiOscillationCoefficient_eq_shifted_angularIntegral k (y:ℂ)
+    (ρ := 1) zero_lt_one (-Real.pi)
+  rw [show -Real.pi+2*Real.pi = Real.pi by ring] at hF
+  change phiOscillationCoefficient k (y:ℂ) = (2*(Real.pi:ℂ))⁻¹ *
+    (∫ θ in -Real.pi..Real.pi, f θ) at hF
+  have hIim : (∫ θ in -Real.pi..Real.pi, f θ).im = 0 := by
+    have h := congrArg Complex.im hI
+    simp only [Complex.conj_im] at h
+    linarith
+  rw [hF, ← Complex.ofReal_ofNat, ← Complex.ofReal_mul, ← Complex.ofReal_inv,
+    Complex.mul_im, Complex.ofReal_im, zero_mul, add_zero, hIim, mul_zero]
+
+#print axioms phiOscillationCoefficient_im_eq_zero
 #print axioms phiOscillation_angular_conj
 #print axioms phiOscillationCoefficient_eq_shifted_angularIntegral
 #print axioms phiOscillation_angular_window_conj
