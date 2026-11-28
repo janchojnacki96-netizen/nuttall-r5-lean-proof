@@ -140,6 +140,13 @@ import Nuttall.PhiOscillationCompetitorSum
 import Nuttall.PhiOscillationUniformCompetitors
 import Nuttall.PhiOscillationBandAsymptotic
 import Nuttall.PhiOscillationPhaseSamples
+import Nuttall.PhiOscillationBandSign
+import Nuttall.PhiOscillationBandSamples
+import Nuttall.PhiOscillationBandGeometry
+import Nuttall.PhiOscillationHarmonicBands
+import Nuttall.PhiOscillationBandCounts
+import Nuttall.PhiOscillationJoinBands
+import Nuttall.PhiOscillationRate
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
