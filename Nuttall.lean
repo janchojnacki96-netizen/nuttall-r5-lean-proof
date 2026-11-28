@@ -113,6 +113,12 @@ import Nuttall.PhiOscillationGaussianAsymptotic
 import Nuttall.PhiOscillationSaddleWindow
 import Nuttall.PhiOscillationSaddleAsymptotic
 import Nuttall.PhiOscillationAngularFactor
+import Nuttall.PhiOscillationAngularSymmetry
+import Nuttall.PhiOscillationSaddleWindowFactor
+import Nuttall.PhiOscillationTwoWindows
+import Nuttall.PhiOscillationComplementIntegral
+import Nuttall.PhiOscillationAngularCompactGap
+import Nuttall.PhiOscillationTwoSaddleDecomposition
 import Nuttall.FiniteSignVariationCounting
 import Nuttall.FiveIntegrationOrder
 import Nuttall.FirstIntegrationOrder
