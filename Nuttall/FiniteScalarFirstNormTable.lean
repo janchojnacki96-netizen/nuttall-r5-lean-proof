@@ -72,6 +72,32 @@ private theorem firstScalarCentralCost_sound {j M k x : ℕ} {d : ℝ}
     exact scalarNormBin_base_of_check hD hH hj hjH hlo hhi hd₁ hk hv.1
       (hv.2.trans hM) (Nat.pos_of_ne_zero hr₀) hr
 
+private theorem scalarWindowMin_sound {D : ℕ} (hD : 0 < (D:ℝ))
+    {a : ℝ} (ha : a ≤ 1) (cost : ℕ → ℕ) (windows : List ℕ)
+    (hcost : ∀ x ∈ windows, a ≤ (cost x:ℝ)/(D:ℝ)) :
+    a ≤ (((windows.map cost).foldr min D:ℕ):ℝ)/(D:ℝ) := by
+  induction windows with
+  | nil => simpa only [List.map_nil,List.foldr_nil,div_self hD.ne'] using ha
+  | cons x l ih =>
+    simp only [List.map_cons,List.foldr_cons,Nat.cast_min]
+    rw [← min_div_div_right hD.le]
+    exact le_min (hcost x (by simp)) (ih (fun y hy => hcost y (List.mem_cons_of_mem x hy)))
+
+private theorem correctionSquare_of_ceil {num den : ℕ} (hden : 0 < den) :
+    num ≤ (Nat.sqrt (num ⌈/⌉ den)+1)^2*den := by
+  rw [Nat.mul_comm _ den]
+  exact ((ceilDiv_le_iff_le_mul hden).1 le_rfl).trans
+    (Nat.mul_le_mul_left den (Nat.lt_succ_sqrt' _).le)
+
+private theorem firstScalarCorrectionSquare (j : ℕ) (hj : 0 < j) :
+    correctionNum j*D^2 ≤ (correctionRoot j)^2*correctionDen j := by
+  unfold correctionRoot
+  exact correctionSquare_of_ceil (by unfold correctionDen; positivity)
+
+private theorem firstScalarCutoff_le_scaled :
+    (229/100:ℝ) ≤ (ub:ℝ)/(D:ℝ) := by
+  norm_num [ub, D]
+
 private theorem firstScalarSmall_sound {j M k : ℕ} {u d : ℝ}
     (hj : 0 < j) (hjH : j < H) (hlo : (j:ℝ)/(H:ℝ) ≤ d)
     (hhi : d ≤ ((j:ℝ)+1)/(H:ℝ)) (hd₁ : d < 1)
@@ -83,32 +109,16 @@ private theorem firstScalarSmall_sound {j M k : ℕ} {u d : ℝ}
   have hH : 0 < H := by decide
   have hD' : 0 < (D:ℝ) := by exact_mod_cast hD
   have hd : 0 ≤ d := (by positivity : 0 ≤ (j:ℝ)/(H:ℝ)).trans hlo
-  have hbase (l : List ℕ) (hl : ∀ x ∈ l, x ∈ windows) :
-      ‖realMatrixSymmetricPart (shiftCore M k d * shiftSignMatrix k)‖ ≤
-        (((l.map (centralCost j)).foldr min D:ℕ):ℝ)/(D:ℝ) := by
-    induction l with
-    | nil =>
-      simpa only [List.map_nil,List.foldr_nil,div_self hD'.ne'] using norm_scalarBase_le_one hk hd hd₁
-    | cons x l ih =>
-      simp only [List.map_cons,List.foldr_cons,Nat.cast_min]
-      rw [← min_div_div_right hD'.le]
-      apply le_min _ (ih (fun y hy => hl y (List.mem_cons_of_mem x hy)))
-      exact firstScalarCentralCost_sound hj hjH hlo hhi hd₁ hk hM (hl x (by simp))
-  have hc : correctionNum j*D^2 ≤ (correctionRoot j)^2*correctionDen j := by
-    have hp : 0 < correctionDen j := by unfold correctionDen; positivity
-    have hdiv : correctionNum j*D^2 ≤ correctionDen j*((correctionNum j*D^2) ⌈/⌉ correctionDen j) :=
-      (ceilDiv_le_iff_le_mul hp).1 le_rfl
-    unfold correctionRoot
-    rw [Nat.mul_comm _ (correctionDen j)]
-    exact hdiv.trans (Nat.mul_le_mul_left _ (Nat.lt_succ_sqrt' _).le)
+  have hbase := scalarWindowMin_sound hD' (norm_scalarBase_le_one hk hd hd₁)
+    (centralCost j) windows (fun x hx => firstScalarCentralCost_sound hj hjH hlo hhi hd₁ hk hM hx)
   have hcorr := scalarNormBin_correction_cost_of_check (k := k) (ub := ub) hD hH hj hjH hlo hd₁ hu
-    (hub.trans (by change (229/100:ℝ) ≤ 2401240/1048576; norm_num)) hM hc
+    (hub.trans firstScalarCutoff_le_scaled) hM (firstScalarCorrectionSquare j hj)
   have hd' : 0 < d := (by positivity : 0 < (j:ℝ)/(H:ℝ)).trans_le hlo
   rw [smallCost]
   exact scalarNormSmall_of_bounds (scale := D)
     (base := (windows.map (centralCost j)).foldr min D)
     (corr := scalarNormCorrection D M₀ ub (correctionRoot j))
-    hk hu hd' hd₁ (hbase windows (fun _ hx => hx)) hcorr
+    hk hu hd' hd₁ hbase hcorr
 
 private theorem firstScalarTable_sound {j M k : ℕ} {u d : ℝ}
     (hj : 0 < j) (hjH : j < H) (hlo : (j:ℝ)/(H:ℝ) ≤ d)
@@ -228,8 +238,8 @@ theorem firstScalarCell_certified_margin {r p k : ℕ} {u : ℝ} (hr : 1450 ≤ 
   rw [add_sub_right_comm]
   apply (norm_add_le _ _).trans_lt
   refine (add_le_add le_rfl (norm_sum_le S _)).trans_lt ?_
-  simp only [norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)),one_div]
-  exact firstScalarCell_certified_score hr hk hkp hpr hu hub hK
+  simp only [norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _))]
+  simpa only [one_div] using firstScalarCell_certified_score hr hk hkp hpr hu hub hK
 
 #print axioms firstScalarCell_certified_margin
 #print axioms firstScalarCell_certified_score
