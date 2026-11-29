@@ -75,7 +75,7 @@ private def firstScalarWeight (n : ℕ) : ℕ := (firstScalarEntry n).weight
 
 def firstScalarNormBound (n : ℕ) : ℕ := (firstScalarEntry n).normBound
 
-private def firstScalarNextLog : ℕ := 19692285374
+def firstScalarNextLog : ℕ := 19692285374
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
