@@ -9,9 +9,19 @@ interval in the proposition lets independent kernel checks be joined. -/
 def scalarCheckedInterval (P : ℕ → Prop) [DecidablePred P] (lo hi : ℕ) : Prop :=
   ∀ i ∈ Finset.Ico lo hi, P i
 
-instance (P : ℕ → Prop) [DecidablePred P] (lo hi : ℕ) :
-    Decidable (scalarCheckedInterval P lo hi) :=
-  inferInstanceAs (Decidable (∀ i ∈ Finset.Ico lo hi, P i))
+/-- Compute in Boolean arithmetic before recovering the proposition
+for individual indices. -/
+def scalarCheckInterval (P : ℕ → Prop) [DecidablePred P] (lo hi : ℕ) : Bool :=
+  (List.range' lo (hi-lo)).all fun i => decide (P i)
+
+theorem scalarCheckedInterval_of_check {P : ℕ → Prop} [DecidablePred P] {lo hi : ℕ}
+    (h : scalarCheckInterval P lo hi = true) : scalarCheckedInterval P lo hi := by
+  intro i hi'
+  obtain ⟨hlo, hhi⟩ := Finset.mem_Ico.mp hi'
+  have hmem : i ∈ List.range' lo (hi-lo) := by
+    rw [List.mem_range']
+    omega
+  exact of_decide_eq_true (List.all_eq_true.mp h i hmem)
 
 theorem scalarCheckedInterval_append {P : ℕ → Prop} [DecidablePred P] {lo mid hi : ℕ}
     (left : scalarCheckedInterval P lo mid) (right : scalarCheckedInterval P mid hi) :
@@ -101,168 +111,223 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000
 
 private theorem envelopeBins0 : scalarCheckedInterval envelopeBinCondition 619 683 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins1 : scalarCheckedInterval envelopeBinCondition 683 747 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins2 : scalarCheckedInterval envelopeBinCondition 747 811 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins3 : scalarCheckedInterval envelopeBinCondition 811 875 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins4 : scalarCheckedInterval envelopeBinCondition 875 939 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins5 : scalarCheckedInterval envelopeBinCondition 939 1003 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins6 : scalarCheckedInterval envelopeBinCondition 1003 1067 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins7 : scalarCheckedInterval envelopeBinCondition 1067 1131 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins8 : scalarCheckedInterval envelopeBinCondition 1131 1195 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins9 : scalarCheckedInterval envelopeBinCondition 1195 1259 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins10 : scalarCheckedInterval envelopeBinCondition 1259 1323 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins11 : scalarCheckedInterval envelopeBinCondition 1323 1387 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins12 : scalarCheckedInterval envelopeBinCondition 1387 1451 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins13 : scalarCheckedInterval envelopeBinCondition 1451 1515 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins14 : scalarCheckedInterval envelopeBinCondition 1515 1579 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins15 : scalarCheckedInterval envelopeBinCondition 1579 1643 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins16 : scalarCheckedInterval envelopeBinCondition 1643 1707 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins17 : scalarCheckedInterval envelopeBinCondition 1707 1771 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins18 : scalarCheckedInterval envelopeBinCondition 1771 1835 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins19 : scalarCheckedInterval envelopeBinCondition 1835 1899 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins20 : scalarCheckedInterval envelopeBinCondition 1899 1963 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins21 : scalarCheckedInterval envelopeBinCondition 1963 2027 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins22 : scalarCheckedInterval envelopeBinCondition 2027 2091 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins23 : scalarCheckedInterval envelopeBinCondition 2091 2155 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins24 : scalarCheckedInterval envelopeBinCondition 2155 2219 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins25 : scalarCheckedInterval envelopeBinCondition 2219 2283 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins26 : scalarCheckedInterval envelopeBinCondition 2283 2347 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins27 : scalarCheckedInterval envelopeBinCondition 2347 2411 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins28 : scalarCheckedInterval envelopeBinCondition 2411 2475 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins29 : scalarCheckedInterval envelopeBinCondition 2475 2539 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins30 : scalarCheckedInterval envelopeBinCondition 2539 2603 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins31 : scalarCheckedInterval envelopeBinCondition 2603 2667 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins32 : scalarCheckedInterval envelopeBinCondition 2667 2731 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins33 : scalarCheckedInterval envelopeBinCondition 2731 2795 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins34 : scalarCheckedInterval envelopeBinCondition 2795 2859 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins35 : scalarCheckedInterval envelopeBinCondition 2859 2923 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins36 : scalarCheckedInterval envelopeBinCondition 2923 2987 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins37 : scalarCheckedInterval envelopeBinCondition 2987 3051 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins38 : scalarCheckedInterval envelopeBinCondition 3051 3115 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins39 : scalarCheckedInterval envelopeBinCondition 3115 3179 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins40 : scalarCheckedInterval envelopeBinCondition 3179 3243 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins41 : scalarCheckedInterval envelopeBinCondition 3243 3307 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins42 : scalarCheckedInterval envelopeBinCondition 3307 3371 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins43 : scalarCheckedInterval envelopeBinCondition 3371 3435 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins44 : scalarCheckedInterval envelopeBinCondition 3435 3499 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins45 : scalarCheckedInterval envelopeBinCondition 3499 3563 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins46 : scalarCheckedInterval envelopeBinCondition 3563 3627 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins47 : scalarCheckedInterval envelopeBinCondition 3627 3691 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins48 : scalarCheckedInterval envelopeBinCondition 3691 3755 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins49 : scalarCheckedInterval envelopeBinCondition 3755 3819 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins50 : scalarCheckedInterval envelopeBinCondition 3819 3883 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins51 : scalarCheckedInterval envelopeBinCondition 3883 3947 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins52 : scalarCheckedInterval envelopeBinCondition 3947 4011 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins53 : scalarCheckedInterval envelopeBinCondition 4011 4075 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins54 : scalarCheckedInterval envelopeBinCondition 4075 4096 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeBins : scalarCheckedInterval envelopeBinCondition 619 4096 :=
@@ -285,33 +350,43 @@ private instance : DecidablePred envelopeStepCondition := fun i =>
      (592 ≤ i → firstScalarEnvelopeBucket i ≤ firstScalarEnvelopeBucket (i+1))))
 
 private theorem envelopeSteps0 : scalarCheckedInterval envelopeStepCondition 0 96 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps1 : scalarCheckedInterval envelopeStepCondition 96 192 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps2 : scalarCheckedInterval envelopeStepCondition 192 288 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps3 : scalarCheckedInterval envelopeStepCondition 288 384 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps4 : scalarCheckedInterval envelopeStepCondition 384 480 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps5 : scalarCheckedInterval envelopeStepCondition 480 576 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps6 : scalarCheckedInterval envelopeStepCondition 576 672 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps7 : scalarCheckedInterval envelopeStepCondition 672 768 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps8 : scalarCheckedInterval envelopeStepCondition 768 864 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps9 : scalarCheckedInterval envelopeStepCondition 864 869 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem envelopeSteps : scalarCheckedInterval envelopeStepCondition 0 869 :=

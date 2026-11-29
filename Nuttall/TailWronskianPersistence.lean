@@ -94,7 +94,7 @@ theorem psi_succ_signed_wronskian_pos_on_closed_tail (m n : ℕ) {a t : ℝ} (ht
       filter_upwards [self_mem_nhdsWithin] with δ hδ
       have hδ' : 0 < δ := hδ
       exact (signedPsiJet_eval_det_pos m n (fun p hp x hx => hW p hp x hx.le)
-        (fun i => u i+δ) (fun i j hij => add_lt_add_right (hu hij) _)
+        (fun i => u i+δ) (fun i j hij => add_lt_add_of_lt_of_le (hu hij) le_rfl)
         (fun i => (ht.trans (hu₀ i)).trans_lt (lt_add_of_pos_right _ hδ'))).le
     have hlim : Tendsto g (𝓝[>] (0:ℝ)) (𝓝 (g 0)) :=
       hcont.continuousAt.continuousWithinAt

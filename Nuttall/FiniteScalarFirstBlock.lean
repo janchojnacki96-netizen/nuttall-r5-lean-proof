@@ -24,75 +24,99 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000
 
 private theorem firstBlockScores0 : scalarCheckedInterval firstScalarBlockScoreCondition 3 7 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores1 : scalarCheckedInterval firstScalarBlockScoreCondition 7 11 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores2 : scalarCheckedInterval firstScalarBlockScoreCondition 11 15 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores3 : scalarCheckedInterval firstScalarBlockScoreCondition 15 19 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores4 : scalarCheckedInterval firstScalarBlockScoreCondition 19 23 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores5 : scalarCheckedInterval firstScalarBlockScoreCondition 23 27 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores6 : scalarCheckedInterval firstScalarBlockScoreCondition 27 31 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores7 : scalarCheckedInterval firstScalarBlockScoreCondition 31 35 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores8 : scalarCheckedInterval firstScalarBlockScoreCondition 35 39 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores9 : scalarCheckedInterval firstScalarBlockScoreCondition 39 43 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores10 : scalarCheckedInterval firstScalarBlockScoreCondition 43 47 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores11 : scalarCheckedInterval firstScalarBlockScoreCondition 47 51 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores12 : scalarCheckedInterval firstScalarBlockScoreCondition 51 55 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores13 : scalarCheckedInterval firstScalarBlockScoreCondition 55 59 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores14 : scalarCheckedInterval firstScalarBlockScoreCondition 59 63 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores15 : scalarCheckedInterval firstScalarBlockScoreCondition 63 67 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores16 : scalarCheckedInterval firstScalarBlockScoreCondition 67 71 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores17 : scalarCheckedInterval firstScalarBlockScoreCondition 71 75 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores18 : scalarCheckedInterval firstScalarBlockScoreCondition 75 79 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores19 : scalarCheckedInterval firstScalarBlockScoreCondition 79 83 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores20 : scalarCheckedInterval firstScalarBlockScoreCondition 83 87 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores21 : scalarCheckedInterval firstScalarBlockScoreCondition 87 91 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores22 : scalarCheckedInterval firstScalarBlockScoreCondition 91 95 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores23 : scalarCheckedInterval firstScalarBlockScoreCondition 95 97 := by
+  apply scalarCheckedInterval_of_check
   decide +kernel
 
 private theorem firstBlockScores : scalarCheckedInterval firstScalarBlockScoreCondition 3 97 :=
