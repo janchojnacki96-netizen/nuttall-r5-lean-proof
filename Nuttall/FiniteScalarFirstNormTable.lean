@@ -92,7 +92,10 @@ private theorem correctionSquare_of_ceil {num den : ℕ} (hden : 0 < den) :
 private theorem firstScalarCorrectionSquare (j : ℕ) (hj : 0 < j) :
     correctionNum j*D^2 ≤ (correctionRoot j)^2*correctionDen j := by
   unfold correctionRoot
-  exact correctionSquare_of_ceil (by unfold correctionDen; positivity)
+  have hH : 0 < H := by decide
+  have hden : 0 < correctionDen j :=
+    Nat.mul_pos (Nat.mul_pos (by decide : 0 < 8) (pow_pos hH 2)) (pow_pos hj 2)
+  exact correctionSquare_of_ceil hden
 
 private theorem firstScalarCutoff_le_scaled :
     (229/100:ℝ) ≤ (ub:ℝ)/(D:ℝ) := by
