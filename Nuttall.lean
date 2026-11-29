@@ -89,6 +89,7 @@ import Nuttall.ShiftSliceRootBound
 import Nuttall.ShiftSliceGeometry
 import Nuttall.ShiftSliceCentralLower
 import Nuttall.ShiftSliceLogDistance
+import Nuttall.ShiftSliceClippedFactors
 import Nuttall.ShiftSliceGamma
 import Nuttall.ShiftSliceMomentUpper
 import Nuttall.ShiftSliceTailUpper

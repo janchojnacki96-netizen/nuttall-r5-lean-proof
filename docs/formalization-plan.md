@@ -519,3 +519,6 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 
 **F — odcięcia ogonów i średnia logarytmiczna.** `preprintFiniteSliceCutoff_checked` sprawdza 116 odcięć z `upper/wyniki/1450.log`, a `finiteSliceCutoff_sound` dowodzi obu rzeczywistych nierówności z §4.3. `integral_log_clipped_distance_lower` i `exp_setAverage_log_le_setAverage` dają dolną granicę średniej logarytmicznej odległości i krok Jensena. `lake build Nuttall.FiniteSliceCutoffs Nuttall.ShiftSliceLogDistance` przeszedł lokalnie, a audyt wykazał trzy standardowe aksjomaty. Pełne CI w toku. Pozostaje powiązać te lematy z czynnikami w gęstości przekroju i oszacować masę zewnętrzną.
+
+
+**F — czynniki w przekroju centralnym.** Pełny [CI `3c77202`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46311837154) zweryfikował 116 odcięć i lematy logarytmiczne. `clippedDistance_mul_rootScale_le` i `clippedDistance_mul_vandermondeScale_le` łączą odległości obcięte w 1/3 z unormowanymi czynnikami pierwiastków i Vandermonde’a. Oba lematy przeszły kontrolę Lean z trzema standardowymi aksjomatami. Następny krok to złożenie iloczynów czynników i całkowanie logarytmu, aby uzyskać względną granicę masy ogona.
