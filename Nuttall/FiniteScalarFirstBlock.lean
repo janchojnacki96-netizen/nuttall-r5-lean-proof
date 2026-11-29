@@ -79,18 +79,23 @@ theorem firstScalarBlock_symmetric_margin {r p k : ℕ} {u : ℝ} (hr : 1450 ≤
   have hdim := scalarRankBlock_dimensions (R := 1450) (by decide) hr hk hkp hpr
   rw [summedCorrectedShiftCore, activeThetaIndices_eq_Icc]
   apply summedShiftCore_symmetric_margin_of_score (K := K) (by omega)
+  have hD : ((2^20:ℕ):ℝ) = (2^20:ℝ) := by norm_num
   refine scalarNormScore_lt_one (D := 2^20) (E := 57542) (last := K)
     (weights := firstScalarWeight) (norms := firstScalarEnvelopeNormBound K)
     (by decide) le_rfl ?_ ?_ ?_ (firstBlockScores K (Finset.mem_Ico.mpr ⟨hKlo,hKhi⟩))
   · dsimp only
-    simp only [thetaKnot, Nat.cast_one, Real.log_one, zero_div]
-    exact (norm_firstScalarCorrected_term_le hdim.2.1
+    simp only [thetaKnot, Nat.cast_one, Real.log_one, zero_div, hD]
+    exact (norm_firstScalarCorrected_term_le (r := 1450) hdim.2.1
       (by norm_num) (by exact_mod_cast hdim.1) hu.le hub).trans firstScalarCell_firstTerm_bound
   · intro n hn
     obtain ⟨hn₂, hnK⟩ := Finset.mem_Icc.mp hn
-    exact ⟨by positivity, firstScalarWeight_bound hn₂ (hnK.trans hKhi.le)⟩
+    refine ⟨by positivity, ?_⟩
+    rw [hD]
+    exact firstScalarWeight_bound hn₂ (hnK.trans hKhi.le)
   · intro n hn
-    exact ⟨norm_nonneg _, firstScalarEnvelope_termwise_norm hr hk hkp hpr hu hub rfl hK hn⟩
+    refine ⟨norm_nonneg _, ?_⟩
+    rw [hD]
+    exact firstScalarEnvelope_termwise_norm hr hk hkp hpr hu hub rfl hK hn
 
 private theorem firstScalarBlock_active_le {u : ℝ} (hub : u ≤ 229/100) :
     lastActiveTheta u ≤ 97 := by
