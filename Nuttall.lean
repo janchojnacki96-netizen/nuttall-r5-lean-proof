@@ -88,6 +88,8 @@ import Nuttall.ShiftedOrthantSliceBound
 import Nuttall.ShiftSliceRootBound
 import Nuttall.ShiftSliceGeometry
 import Nuttall.ShiftSliceCentralLower
+import Nuttall.ShiftSliceLogDistance
+import Nuttall.ShiftSliceClippedFactors
 import Nuttall.ShiftSliceGamma
 import Nuttall.ShiftSliceMomentUpper
 import Nuttall.ShiftSliceTailUpper
@@ -99,6 +101,7 @@ import Nuttall.ReverseSignRegularity
 import Nuttall.AnalyticUpperBound
 import Nuttall.LargeRankUpperBound
 import Nuttall.FiniteRankBlockCover
+import Nuttall.FiniteSliceCutoffs
 import Nuttall.FiniteScalarBlockCover
 import Nuttall.FiniteScalarGeometry
 import Nuttall.FiniteScalarFirstCell

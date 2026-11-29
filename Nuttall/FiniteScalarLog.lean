@@ -7,10 +7,10 @@ open scoped BigOperators
 private def scalarExpTaylor (q : ℚ) : ℚ :=
   ∑ j ∈ Finset.range 20, (q/16)^j / (j.factorial:ℚ)
 
-private def scalarExpLower (q : ℚ) : ℚ := (max 0 (scalarExpTaylor q - 1/10^18))^16
+def scalarExpLower (q : ℚ) : ℚ := (max 0 (scalarExpTaylor q - 1/10^18))^16
 private def scalarExpUpper (q : ℚ) : ℚ := (scalarExpTaylor q + 1/10^18)^16
 
-private theorem scalarExp_bounds {q : ℚ} (hq₀ : 0 ≤ q) (hq₁ : q ≤ 16) :
+theorem scalarExp_bounds {q : ℚ} (hq₀ : 0 ≤ q) (hq₁ : q ≤ 16) :
     (scalarExpLower q : ℝ) ≤ Real.exp (q:ℝ) ∧
       Real.exp (q:ℝ) ≤ (scalarExpUpper q : ℝ) := by
   have hq₀' : 0 ≤ (q:ℝ) := by exact_mod_cast hq₀

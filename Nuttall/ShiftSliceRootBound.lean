@@ -61,6 +61,49 @@ private theorem prod_root_norm_le (roots : Multiset ℂ) (x : ℂ) {d : ℝ} (hd
           (ih (fun z hz => h z (Multiset.mem_cons_of_mem hz)))
           (mul_nonneg (pow_nonneg hd _) (root_scale_prod_nonneg _)) (norm_nonneg _)
 
+private theorem prod_weighted_root_norm_le (roots : Multiset ℂ) (x : ℂ) (w : ℂ → ℝ)
+    (hw : ∀ z ∈ roots, 0 ≤ w z) (h : ∀ z ∈ roots, w z*(1+‖z‖) ≤ ‖x-z‖) :
+    (roots.map w).prod * (roots.map (fun z => 1+‖z‖)).prod ≤
+      (roots.map (fun z => ‖x-z‖)).prod := by
+  induction roots using Multiset.induction_on with
+  | empty => simp
+  | cons a roots ih =>
+    simp only [Multiset.map_cons, Multiset.prod_cons]
+    have hwa := hw a (Multiset.mem_cons_self _ _)
+    have hb := h a (Multiset.mem_cons_self _ _)
+    have hc := ih (fun z hz => hw z (Multiset.mem_cons_of_mem hz))
+      (fun z hz => h z (Multiset.mem_cons_of_mem hz))
+    have hprod : 0 ≤ (roots.map (fun z => ‖x-z‖)).prod := by
+      exact Multiset.prod_nonneg (fun z hz => by
+        obtain ⟨t,ht,rfl⟩ := Multiset.mem_map.mp hz
+        exact norm_nonneg _)
+    calc
+      _ = (w a*(1+‖a‖))*((roots.map w).prod*(roots.map (fun z => 1+‖z‖)).prod) := by ring
+      _ ≤ (w a*(1+‖a‖))*(roots.map (fun z => ‖x-z‖)).prod :=
+        mul_le_mul_of_nonneg_left hc (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_right hb hprod
+
+/-- Every root can have its own normalized lower bound when transferring
+a polynomial coefficient to a pointwise bound for the polynomial. -/
+theorem coeff_norm_mul_prod_le_eval_norm (P : ℂ[X]) (k : ℕ) (x : ℂ) (w : ℂ → ℝ)
+    (hw : ∀ z ∈ P.roots, 0 ≤ w z)
+    (h : ∀ z ∈ P.roots, w z*(1+‖z‖) ≤ ‖x-z‖) :
+    ‖P.coeff k‖*(P.roots.map w).prod ≤ ‖P.eval x‖ := by
+  have hs : P.Splits := IsAlgClosed.splits _
+  have hc : ‖P.coeff k‖ ≤ ‖P.leadingCoeff‖ * (P.roots.map (fun z => 1+‖z‖)).prod := by
+    conv_lhs => rw [hs.eq_prod_roots]
+    exact norm_coeff_product_linear_le _ _ _
+  have hprod : 0 ≤ (P.roots.map w).prod :=
+    Multiset.prod_nonneg (fun z hz => by obtain ⟨t,ht,rfl⟩ := Multiset.mem_map.mp hz; exact hw t ht)
+  have hev : ‖P.eval x‖ = ‖P.leadingCoeff‖ * (P.roots.map (fun z => ‖x-z‖)).prod := by
+    rw [hs.eval_eq_prod_roots, norm_mul, norm_multiset_prod_complex]
+    simp [Multiset.map_map]
+  calc
+    _ ≤ (‖P.leadingCoeff‖ * (P.roots.map (fun z => 1+‖z‖)).prod)*(P.roots.map w).prod :=
+      mul_le_mul_of_nonneg_right hc hprod
+    _ = ‖P.leadingCoeff‖ * ((P.roots.map w).prod * (P.roots.map (fun z => 1+‖z‖)).prod) := by ring
+    _ ≤ _ := hev ▸ mul_le_mul_of_nonneg_left (prod_weighted_root_norm_le _ x w hw h) (norm_nonneg _)
+
 /-- A coefficient controls the value of a polynomial away from its roots,
 with a bound depending only on the degree and the relative root separation. -/
 theorem coeff_norm_mul_pow_le_eval_norm (P : ℂ[X]) (k p : ℕ) (hp : P.natDegree ≤ p)
@@ -102,6 +145,7 @@ theorem relative_root_separation {u δ : ℝ} (hu : 0 ≤ u) (hu' : u ≤ 1/4)
       nlinarith only [h₁, h₃, h₄]
 
 #print axioms coeff_norm_mul_pow_le_eval_norm
+#print axioms coeff_norm_mul_prod_le_eval_norm
 #print axioms relative_root_separation
 
 end Nuttall
