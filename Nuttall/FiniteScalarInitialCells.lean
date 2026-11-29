@@ -47,7 +47,7 @@ theorem shiftedMomentWronskian_pos_of_lastActiveTheta_le_two {r p k : ℕ} {u : 
   have hdim := scalarRankBlock_dimensions (R := 256) (by decide) hr hk hkp hpr
   have hL : k ≤ 2*r-p := by omega
   apply shiftedMomentWronskian_pos_of_norm_margin hL hu hoff
-  exact norm_summedCorrectedShiftCore_sub_lt_of_lastActiveTheta_le_two hdim.2.1
+  exact norm_summedCorrectedShiftCore_sub_lt_of_lastActiveTheta_le_two (r := 256) hdim.2.1
     (by norm_num) (by exact_mod_cast hdim.1) hu hK
 
 /-- The same two cells also have positive Wronskians at theta knots
@@ -58,7 +58,7 @@ theorem shiftedMomentWronskian_pos_at_knots_of_lastActiveTheta_le_two
     0 < shiftedMomentWronskian (2*r-p) k u := by
   have hdim := scalarRankBlock_dimensions (R := 256) (by decide) hr hk hkp hpr
   apply shiftedMomentWronskian_pos_at_knots_of_norm_margin hL hdim.2.1 hu
-  exact norm_summedCorrectedShiftCore_sub_lt_of_lastActiveTheta_le_two hdim.2.1
+  exact norm_summedCorrectedShiftCore_sub_lt_of_lastActiveTheta_le_two (r := 256) hdim.2.1
     (by norm_num) (by exact_mod_cast hdim.1) hu hK
 
 #print axioms shiftedMomentWronskian_pos_at_knots_of_lastActiveTheta_le_two
