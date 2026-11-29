@@ -63,7 +63,7 @@ theorem shiftSlice_finite_relative_tail_le {r n : ℕ} (row : FiniteSliceCutoff)
     _ = (H/(12*(S:ℝ))) *
         ((24*(S:ℝ)^2*(2*(S:ℝ)+B))*B^(2*S)*Real.exp ((4*(S:ℝ)+2)*B-X*Real.exp (4*B))) := by
       dsimp only [A]
-      field_simp
+      field_simp <;> ring
     _ ≤ (H/(12*(S:ℝ)))*Real.exp (-9*(S:ℝ)-4*X) :=
       mul_le_mul_of_nonneg_left hP.le (by positivity)
     _ = (1/(4*(S:ℝ)))*(H*Real.exp (-9*(S:ℝ)-4*X)/3) := by ring
