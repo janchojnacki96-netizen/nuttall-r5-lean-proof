@@ -113,6 +113,7 @@ import Nuttall.FiniteScalarFirstWronskian
 import Nuttall.FiniteScalarInitialCells
 import Nuttall.FiniteScalarFirstBlock
 import Nuttall.FirstFiniteRankUpperBound
+import Nuttall.FiniteScalarUpperBound
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence

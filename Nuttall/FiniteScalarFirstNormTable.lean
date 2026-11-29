@@ -6,7 +6,7 @@ namespace Nuttall
 open scoped Matrix.Norms.L2Operator
 open FirstScalarNormData
 
-attribute [local irreducible] centralRoot correctionRoot centralCost centralSize windows firstScalarNormTable smallCost
+attribute [local irreducible] firstScalarNormTable
 
 private theorem firstScalarCoarse_bound :
     1+(229/100:ℝ)*(1/1450+Real.sqrt (Real.pi/1450)) ≤ (coarse:ℝ)/(D:ℝ) := by
@@ -37,92 +37,6 @@ private theorem firstScalarCoarse_of_dimensions {M : ℕ} {u : ℝ}
   change 1+u*a ≤ _
   exact (add_le_add_right hprod 1).trans firstScalarCoarse_bound
 
-private theorem scalarNormSmall_of_bounds {M k scale base corr : ℕ} {u d : ℝ}
-    (hk : 2*(k-1) ≤ M) (hu : 0 ≤ u) (hd : 0 < d) (hd₁ : d < 1)
-    (hb : ‖realMatrixSymmetricPart (shiftCore M k d * shiftSignMatrix k)‖ ≤ (base:ℝ)/scale)
-    (hc : let s := shiftScale d
-      (2*u/((M:ℝ)+1))*s^(M-2*(k-1))*
-        Real.sqrt ((1-d)^2/(4*(1-s^2))+s^2/(1-s^2)^2) ≤ (corr:ℝ)/scale) :
-    ‖realMatrixSymmetricPart (correctedShiftCore M k u d * shiftSignMatrix k)‖ ≤
-      ((base+corr:ℕ):ℝ)/scale := by
-  rw [Nat.cast_add,add_div]
-  exact (norm_scalarCorrected_of_base_le hk hu hd hd₁ hb).trans
-    (add_le_add_right hc ((base:ℝ)/scale))
-
-private theorem firstScalarCentralCost_sound {j M k x : ℕ} {d : ℝ}
-    (hj : 0 < j) (hjH : j < H) (hlo : (j:ℝ)/(H:ℝ) ≤ d)
-    (hhi : d ≤ ((j:ℝ)+1)/(H:ℝ)) (hd₁ : d < 1)
-    (hk : 2*(k-1) ≤ M) (hM : M₀ ≤ M) (hx : x ∈ windows) :
-    ‖realMatrixSymmetricPart (shiftCore M k d * shiftSignMatrix k)‖ ≤
-      (centralCost j x:ℝ)/(D:ℝ) := by
-  have hD : 0 < D := by decide
-  have hH : 0 < H := by decide
-  have hD' : 0 < (D:ℝ) := Nat.cast_pos.mpr hD
-  have hd : 0 ≤ d := (by positivity : 0 ≤ (j:ℝ)/(H:ℝ)).trans hlo
-  have hw : ∀ v ∈ windows, 0 < centralSize v ∧ centralSize v+4*v+8*v^2 ≤ M₀ := by decide +kernel
-  have hv := hw x hx
-  unfold centralCost
-  dsimp only
-  by_cases hr₀ : centralRoot j x = 0
-  · simpa only [ite_eq_left hr₀,div_self hD'.ne'] using norm_scalarBase_le_one hk hd hd₁
-  · rw [ite_eq_right hr₀]
-    have hr : (centralRoot j x)^2*H^4 ≤ scalarNormBinProduct H j*centralSize x*D^2 := by
-      unfold centralRoot
-      exact (Nat.le_div_iff_mul_le (pow_pos hH _)).1 (Nat.sqrt_le' _)
-    exact scalarNormBin_base_of_check hD hH hj hjH hlo hhi hd₁ hk hv.1
-      (hv.2.trans hM) (Nat.pos_of_ne_zero hr₀) hr
-
-private theorem scalarWindowMin_sound {D : ℕ} (hD : 0 < (D:ℝ))
-    {a : ℝ} (ha : a ≤ 1) (cost : ℕ → ℕ) (windows : List ℕ)
-    (hcost : ∀ x ∈ windows, a ≤ (cost x:ℝ)/(D:ℝ)) :
-    a ≤ (((windows.map cost).foldr min D:ℕ):ℝ)/(D:ℝ) := by
-  induction windows with
-  | nil => simpa only [List.map_nil,List.foldr_nil,div_self hD.ne'] using ha
-  | cons x l ih =>
-    simp only [List.map_cons,List.foldr_cons,Nat.cast_min]
-    rw [← min_div_div_right hD.le]
-    exact le_min (hcost x (by simp)) (ih (fun y hy => hcost y (List.mem_cons_of_mem x hy)))
-
-private theorem correctionSquare_of_ceil {num den : ℕ} (hden : 0 < den) :
-    num ≤ (Nat.sqrt (num ⌈/⌉ den)+1)^2*den := by
-  rw [Nat.mul_comm _ den]
-  exact ((ceilDiv_le_iff_le_mul hden).1 le_rfl).trans
-    (Nat.mul_le_mul_left den (Nat.lt_succ_sqrt' _).le)
-
-private theorem firstScalarCorrectionSquare (j : ℕ) (hj : 0 < j) :
-    correctionNum j*D^2 ≤ (correctionRoot j)^2*correctionDen j := by
-  unfold correctionRoot
-  have hH : 0 < H := by decide
-  have hden : 0 < correctionDen j :=
-    Nat.mul_pos (Nat.mul_pos (by decide : 0 < 8) (pow_pos hH 2)) (pow_pos hj 2)
-  exact correctionSquare_of_ceil hden
-
-private theorem firstScalarCutoff_le_scaled :
-    (229/100:ℝ) ≤ (ub:ℝ)/(D:ℝ) := by
-  norm_num [ub, D]
-
-private theorem firstScalarSmall_sound {j M k : ℕ} {u d : ℝ}
-    (hj : 0 < j) (hjH : j < H) (hlo : (j:ℝ)/(H:ℝ) ≤ d)
-    (hhi : d ≤ ((j:ℝ)+1)/(H:ℝ)) (hd₁ : d < 1)
-    (hu : 0 ≤ u) (hub : u ≤ 229/100)
-    (hk : 2*(k-1) ≤ M) (hM : M₀ ≤ M) :
-    ‖realMatrixSymmetricPart (correctedShiftCore M k u d * shiftSignMatrix k)‖ ≤
-      (smallCost j:ℝ)/(D:ℝ) := by
-  have hD : 0 < D := by decide
-  have hH : 0 < H := by decide
-  have hD' : 0 < (D:ℝ) := by exact_mod_cast hD
-  have hd : 0 ≤ d := (by positivity : 0 ≤ (j:ℝ)/(H:ℝ)).trans hlo
-  have hbase := scalarWindowMin_sound hD' (norm_scalarBase_le_one hk hd hd₁)
-    (centralCost j) windows (fun x hx => firstScalarCentralCost_sound hj hjH hlo hhi hd₁ hk hM hx)
-  have hcorr := scalarNormBin_correction_cost_of_check (k := k) (ub := ub) hD hH hj hjH hlo hd₁ hu
-    (hub.trans firstScalarCutoff_le_scaled) hM (firstScalarCorrectionSquare j hj)
-  have hd' : 0 < d := (by positivity : 0 < (j:ℝ)/(H:ℝ)).trans_le hlo
-  rw [smallCost]
-  exact scalarNormSmall_of_bounds (scale := D)
-    (base := (windows.map (centralCost j)).foldr min D)
-    (corr := scalarNormCorrection D M₀ ub (correctionRoot j))
-    hk hu hd' hd₁ hbase hcorr
-
 theorem firstScalarTable_sound {j M k : ℕ} {u d : ℝ}
     (hj : 0 < j) (hjH : j < H) (hlo : (j:ℝ)/(H:ℝ) ≤ d)
     (hhi : d ≤ ((j:ℝ)+1)/(H:ℝ)) (hd₁ : d < 1)
@@ -131,17 +45,15 @@ theorem firstScalarTable_sound {j M k : ℕ} {u d : ℝ}
     (hM : M-2*(k-1) < R/20 → M₀ ≤ M) :
     ‖realMatrixSymmetricPart (correctedShiftCore M k u d * shiftSignMatrix k)‖ ≤
       (firstScalarNormTable j:ℝ)/(D:ℝ) := by
-  have hD : 0 < D := by decide
-  have hH : 0 < H := by decide
-  have hD' : 0 ≤ (D:ℝ) := by exact_mod_cast hD.le
-  by_cases hs : M-2*(k-1) < R/20
-  · have ht : smallCost j ≤ firstScalarNormTable j := by unfold firstScalarNormTable; exact le_max_left _ _
-    exact (firstScalarSmall_sound hj hjH hlo hhi hd₁ hu hub hk (hM hs)).trans
-      (div_le_div_of_nonneg_right (Nat.cast_le.mpr ht) hD')
-  · have ht : scalarNormLarge D H j R coarse ≤ firstScalarNormTable j := by unfold firstScalarNormTable; exact le_max_right _ _
-    have hlarge := scalarNormBin_large_of_bound (coarse := coarse) hD hH hj hjH hlo hd₁ hu hk
-      (le_of_not_gt hs) (firstScalarCoarse_of_dimensions hR hub)
-    exact hlarge.trans (div_le_div_of_nonneg_right (Nat.cast_le.mpr ht) hD')
+  have hwindow : tableParameters.ValidWindows := by
+    change ∀ x ∈ windows, 0 < tableParameters.centralSize x ∧
+      tableParameters.centralSize x+4*x+8*x^2 ≤ M₀
+    decide +kernel
+  have hcutoff : (229/100:ℝ) ≤ (tableParameters.cutoffUnits:ℝ)/(D:ℝ) := by
+    norm_num [tableParameters, ub, D, ScalarNormParameters.D]
+  rw [firstScalarNormTable]
+  exact ScalarNormParameters.normTable_sound (T := tableParameters) hj hjH hlo hhi hd₁ hu
+    (hub.trans hcutoff) hk hwindow (firstScalarCoarse_of_dimensions hR hub) hM
 
 /-- The computed norm table bounds every positive shift in the K=97 cell,
 uniformly for ranks at least 1450 and up to the first cutoff in u. -/
