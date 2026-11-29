@@ -47,6 +47,11 @@ theorem scalarExp_bounds {q : ℚ} (hq₀ : 0 ≤ q) (hq₁ : q ≤ 16) :
   · exact max_le (Real.exp_pos _).le (by linarith)
   · linarith
 
+def scalarExpUpperBound (q : ℚ) : ℚ := scalarExpUpper q
+
+theorem scalarExpUpperBound_sound {q : ℚ} (hq₀ : 0 ≤ q) (hq₁ : q ≤ 16) :
+    Real.exp (q:ℝ) ≤ (scalarExpUpperBound q:ℝ) := (scalarExp_bounds hq₀ hq₁).2
+
 /-- A rational exponential enclosure certifies the integer part. -/
 def checkScalarExpFloor (q : ℚ) (n : ℕ) : Bool :=
   decide (0 ≤ q) && decide (q ≤ 16) &&

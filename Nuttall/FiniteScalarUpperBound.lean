@@ -11,7 +11,7 @@ private theorem preprintScalarRankBlocks_cutoffs :
       (preprintFiniteSliceCutoffs.take 99).map
         (fun row => (row.firstRank, row.lastRank, row.cutoffHundredths)) := by decide +kernel
 
-private def CentralWronskians (r : ℕ) (u : ℝ) : Prop :=
+def CentralWronskians (r : ℕ) (u : ℝ) : Prop :=
   (∀ p k : ℕ, 1 ≤ k → k ≤ p → p ≤ r → k < 2*r-p →
     0 < shiftedMomentWronskian (2*r-p) k u) ∧
   (∀ p k : ℕ, 1 ≤ k → k ≤ p → p ≤ r →
@@ -19,9 +19,11 @@ private def CentralWronskians (r : ℕ) (u : ℝ) : Prop :=
 
 private theorem preprintScalarRankBlock_coverage {r : ℕ} (hlo : 1450 ≤ r) (hhi : r < 16405453) :
     ∃ row ∈ preprintScalarRankBlocks, row.firstRank ≤ r ∧ r ≤ row.lastRank ∧
-      ∀ u > 0, u ≤ row.cutoff → CentralWronskians r u := by
-  refine scalarBlockCover_of_check preprintScalarRankBlocks_checked ?_ ?_ hlo hhi
-  · intro s hs u hu hK
+      ∀ u > 0, u ≤ row.cutoff → ∀ s ≥ r, CentralWronskians s u := by
+  refine scalarBlockCover_of_check (P := fun r u => ∀ s ≥ r, CentralWronskians s u)
+    preprintScalarRankBlocks_checked ?_ ?_ hlo hhi
+  · intro r' hr' u hu hK s hs
+    have hs' : 1450 ≤ s := by omega
     refine ⟨?_, ?_⟩
     · intro p k hk hkp hpr hL
       exact shiftedMomentWronskian_pos_at_knots_of_lastActiveTheta_le_two
@@ -29,10 +31,10 @@ private theorem preprintScalarRankBlock_coverage {r : ℕ} (hlo : 1450 ≤ r) (h
     · intro p k hk hkp hpr hoff
       exact shiftedMomentWronskian_pos_of_lastActiveTheta_le_two
         (by omega) hk hkp hpr hu (by omega) hoff
-  · intro row hrow s hs u hu hub hKlo hKhi
+  · intro row hrow r' hr' u hu hub hKlo hKhi s hs
     have hcheck := List.all_eq_true.mp preprintScalarRankCertificates_checked row hrow
     have hmargin {p k : ℕ} (hk : 1 ≤ k) (hkp : k ≤ p) (hpr : p ≤ s) :=
-      row.symmetric_margin_of_check hcheck hs hk hkp hpr hu hub hKlo hKhi
+      row.symmetric_margin_of_check hcheck (hr'.trans hs) hk hkp hpr hu hub hKlo hKhi
     refine ⟨?_, ?_⟩
     · intro p k hk hkp hpr hL
       exact shiftedMomentWronskian_pos_at_knots_of_symmetric_margin hL (by omega) hu
@@ -40,6 +42,24 @@ private theorem preprintScalarRankBlock_coverage {r : ℕ} (hlo : 1450 ≤ r) (h
     · intro p k hk hkp hpr hoff
       exact shiftedMomentWronskian_pos_of_symmetric_margin (by omega) hu hoff
         (hmargin hk hkp hpr)
+
+private theorem lastScalarRankBlock_cutoff :
+    ∀ row ∈ preprintScalarRankBlocks, 16405452 ≤ row.lastRank → row.cutoffHundredths = 473 := by
+  decide +kernel
+
+/-- The scalar prefix applies above its last rank as well. All scalar
+estimates use only the lower rank endpoint in the central interval. -/
+theorem preprintScalarRankBlock_completedPrefix {r : ℕ} {u : ℝ}
+    (hr : 16405453 ≤ r) (hu : 0 < u) (hK : lastActiveTheta u < 12835) :
+    CentralWronskians r u := by
+  obtain ⟨row, hrow, _, hrS, hcentral⟩ :=
+    preprintScalarRankBlock_coverage (r := 16405452) (by decide) (by decide)
+  have hcut := (scalarCutoffIndex_bounds (b := 473) (K := 12835) (by decide +kernel)).1
+  have huB : u ≤ row.cutoff := by
+    unfold ScalarRankBlock.cutoff
+    rw [lastScalarRankBlock_cutoff row hrow hrS]
+    exact le_cutoff_of_lastActiveTheta_lt hK hcut
+  exact hcentral u hu huB r (by omega)
 
 /-- Theorem 4.1 on the full range of the scalar certificates. -/
 theorem signRegularWronskians_two_mul_of_scalarRankBlocks {r : ℕ}
@@ -62,9 +82,9 @@ theorem signRegularWronskians_two_mul_of_scalarRankBlocks {r : ℕ}
   refine signRegularWronskians_two_mul_of_finiteSlice tail hchecked (by omega)
     (hS ▸ hrS) ?_ ?_
   · intro p k hk hkp hpr hL u hu hub
-    exact (hcentral u hu (hB ▸ hub)).1 p k hk hkp hpr hL
+    exact (hcentral u hu (hB ▸ hub) r le_rfl).1 p k hk hkp hpr hL
   · intro p k hk hkp hpr u hu hub hoff
-    exact (hcentral u hu (hB ▸ hub)).2 p k hk hkp hpr hoff
+    exact (hcentral u hu (hB ▸ hub) r le_rfl).2 p k hk hkp hpr hoff
 
 theorem kernelIntegrationOrder_le_two_mul_of_scalarRankBlocks {r : ℕ}
     (hlo : 1450 ≤ r) (hhi : r < 16405453) : kernelIntegrationOrder r ≤ ((2*r:ℕ):ℕ∞) :=
