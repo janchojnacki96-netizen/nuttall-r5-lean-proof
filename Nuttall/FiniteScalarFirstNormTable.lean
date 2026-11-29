@@ -123,7 +123,7 @@ private theorem firstScalarSmall_sound {j M k : ℕ} {u d : ℝ}
     (corr := scalarNormCorrection D M₀ ub (correctionRoot j))
     hk hu hd' hd₁ hbase hcorr
 
-private theorem firstScalarTable_sound {j M k : ℕ} {u d : ℝ}
+theorem firstScalarTable_sound {j M k : ℕ} {u d : ℝ}
     (hj : 0 < j) (hjH : j < H) (hlo : (j:ℝ)/(H:ℝ) ≤ d)
     (hhi : d ≤ ((j:ℝ)+1)/(H:ℝ)) (hd₁ : d < 1)
     (hu : 0 ≤ u) (hub : u ≤ 229/100)
@@ -204,21 +204,22 @@ theorem firstScalarCell_certified_score {r p k : ℕ} {u : ℝ} (hr : 1450 ≤ r
   · intro n hn
     exact ⟨norm_nonneg _, firstScalarCell_termwise_norm hr hk hkp hpr hu hub hK hn⟩
 
-/-- The certified score controls the unit perturbation of the full
-signed and symmetrized sum in the K=97 cell. -/
-theorem firstScalarCell_certified_margin {r p k : ℕ} {u : ℝ} (hr : 1450 ≤ r)
-    (hk : 1 ≤ k) (hkp : k ≤ p) (hpr : p ≤ r)
-    (hu : 0 < u) (hub : u ≤ 229/100) (hK : lastActiveTheta u = 97) :
-    let M := 2*r-p+k-2
+/-- The sum of the first-term error and the weighted norms of the
+remaining active terms controls the signed, symmetrized perturbation. -/
+theorem summedShiftCore_symmetric_margin_of_score {M k K : ℕ} {u : ℝ}
+    (hK : 1 ≤ K)
+    (hscore :
+      let A := fun n : ℕ => realMatrixSymmetricPart
+        (correctedShiftCore M k u (thetaKnot n/u) * shiftSignMatrix k)
+      ‖A 1-1‖ + (∑ n ∈ Finset.Icc (2:ℕ) K, 1/Real.sqrt (n:ℝ)*‖A n‖) < 1) :
     ‖realMatrixSymmetricPart
-      ((∑ n ∈ Finset.Icc (1:ℕ) 97,
+      ((∑ n ∈ Finset.Icc (1:ℕ) K,
         (Real.sqrt (n:ℝ))⁻¹ • correctedShiftCore M k u (thetaKnot n/u)) *
         shiftSignMatrix k)-1‖ < 1 := by
-  let M := 2*r-p+k-2
   let A := fun n : ℕ => correctedShiftCore M k u (thetaKnot n/u)
   let J := shiftSignMatrix k
   let B := fun n : ℕ => (Real.sqrt (n:ℝ))⁻¹ • A n
-  let S := Finset.Icc (2:ℕ) 97
+  let S := Finset.Icc (2:ℕ) K
   let X := fun n : ℕ => realMatrixSymmetricPart (A n*J)
   have hadd (s : Finset ℕ) :
       realMatrixSymmetricPart ((∑ n ∈ s, B n)*J) =
@@ -231,18 +232,31 @@ theorem firstScalarCell_certified_margin {r p k : ℕ} {u : ℝ} (hr : 1450 ≤ 
       rw [show B n*J = (Real.sqrt (n:ℝ))⁻¹ • (A n*J) from Matrix.smul_mul _ _ _,
         realMatrixSymmetricPart_smul]
   have hn : 1 ∉ S := by simp [S]
-  have hS : Finset.Icc (1:ℕ) 97 = insert 1 S := by
+  have hS : Finset.Icc (1:ℕ) K = insert 1 S := by
     ext n
     simp only [S,Finset.mem_insert,Finset.mem_Icc]
     omega
-  change ‖realMatrixSymmetricPart ((∑ n ∈ Finset.Icc (1:ℕ) 97, B n)*J)-1‖ < 1
+  change ‖realMatrixSymmetricPart ((∑ n ∈ Finset.Icc (1:ℕ) K, B n)*J)-1‖ < 1
   rw [hadd,hS,Finset.sum_insert hn]
   simp only [Nat.cast_one,Real.sqrt_one,inv_one,one_smul]
   rw [add_sub_right_comm]
   apply (norm_add_le _ _).trans_lt
   refine (add_le_add le_rfl (norm_sum_le S _)).trans_lt ?_
   simp only [norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _))]
-  simpa only [one_div] using firstScalarCell_certified_score hr hk hkp hpr hu hub hK
+  simpa only [one_div] using hscore
+
+/-- The certified score controls the unit perturbation of the full
+signed and symmetrized sum in the K=97 cell. -/
+theorem firstScalarCell_certified_margin {r p k : ℕ} {u : ℝ} (hr : 1450 ≤ r)
+    (hk : 1 ≤ k) (hkp : k ≤ p) (hpr : p ≤ r)
+    (hu : 0 < u) (hub : u ≤ 229/100) (hK : lastActiveTheta u = 97) :
+    let M := 2*r-p+k-2
+    ‖realMatrixSymmetricPart
+      ((∑ n ∈ Finset.Icc (1:ℕ) 97,
+        (Real.sqrt (n:ℝ))⁻¹ • correctedShiftCore M k u (thetaKnot n/u)) *
+        shiftSignMatrix k)-1‖ < 1 := by
+  exact summedShiftCore_symmetric_margin_of_score (by decide)
+    (firstScalarCell_certified_score hr hk hkp hpr hu hub hK)
 
 #print axioms firstScalarCell_certified_margin
 #print axioms firstScalarCell_certified_score

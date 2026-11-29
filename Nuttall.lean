@@ -111,6 +111,7 @@ import Nuttall.FiniteScalarSparseTable
 import Nuttall.FiniteScalarFirstNormTable
 import Nuttall.FiniteScalarFirstWronskian
 import Nuttall.FiniteScalarInitialCells
+import Nuttall.FiniteScalarFirstBlock
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
@@ -219,6 +220,7 @@ import Nuttall.PsiCompactCell59
 import Nuttall.PsiCompactCell52
 import Nuttall.PsiCompactReplayWithCutoff
 import Nuttall.SmallIntegrationOrders
+import Nuttall.TwoMulSmallRank
 import Nuttall.PsiTwoPanelAnchors
 import Nuttall.PsiTwoCompactCellSigns
 import Nuttall.PsiOneCompactGridReplay
