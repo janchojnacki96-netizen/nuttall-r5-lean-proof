@@ -79,12 +79,12 @@ private theorem termwise_norm (row : ScalarRankBlock) {r p k K g n : ℕ} {u : �
   have hjh' : d ≤ ((j:ℝ)+1)/(H:ℝ) :=
     (le_div_iff₀ hH).2 (by simpa only [mul_comm] using hceil.le)
   have hdim := scalarRankBlock_dimensions hR hr hk hkp hpr
-  have hM : M-2*(k-1) < row.normParameters.rank/20 → row.normParameters.minimumDimension ≤ M := by
+  have hM : M-2*(k-1) < row.normParameters.deficitScale/20 →
+      row.normParameters.minimumDimension ≤ M := by
     intro h
-    apply hdim.2.2.2.1
-    change M-2*(k-1) < row.firstRank/20 at h
     have hdif : M-2*(k-1) = 2*r-p-k := by dsimp [M]; omega
-    simpa only [hdif] using h
+    rw [hdif] at h
+    exact row.normParameters_minimumDimension hdim.2.2.1 h
   refine (ScalarNormParameters.normTable_sound (T := row.normParameters) (j := j) (M := M)
     hj hjH hjl' hjh' hd₁ hu.le (hub.trans row.cutoffUnits_bound) hdim.2.1
     row.normParameters_valid (row.coarse_bound hR hdim.1 hu.le hub) hM).trans ?_

@@ -13,16 +13,22 @@ private def scalarReciprocal (R : ℕ) : ℕ := D ⌈/⌉ R
 private def scalarPiRoot (R : ℕ) : ℕ :=
   Nat.sqrt ((3141593*D^2) ⌈/⌉ (1000000*R))+1
 
-private def scalarWindowSizes (M : ℕ) : List ℕ :=
-  (([12, 19, 26, 34, 42, 50, 56, 62] : List ℕ).map
-    (fun c => Nat.sqrt (M*c^2)/200)).filter (fun x => decide (4*x+8*x^2 < M))
+private def scalarDeficitScale (R : ℕ) : ℕ :=
+  if R < 1450 then min R 320 else R
+
+private def scalarWindowSizes (R M : ℕ) : List ℕ :=
+  let candidates := if R < 1450 then List.range' 1 (Nat.sqrt M)
+    else ([12, 19, 26, 34, 42, 50, 56, 62] : List ℕ).map
+      (fun c => Nat.sqrt (M*c^2)/200)
+  candidates.filter (fun x => decide (4*x+8*x^2 < M))
 
 def normParameters (row : ScalarRankBlock) : ScalarNormParameters :=
   let R := row.firstRank
-  let M := 2*R-2-R/20
+  let S := scalarDeficitScale R
+  let M := 2*R-2-S/20
   let b := row.cutoffHundredths
-  ⟨R, M, (b*D) ⌈/⌉ 100,
-    D+((b*(scalarReciprocal R+scalarPiRoot R)) ⌈/⌉ 100), scalarWindowSizes M⟩
+  ⟨S, M, (b*D) ⌈/⌉ 100,
+    D+((b*(scalarReciprocal R+scalarPiRoot R)) ⌈/⌉ 100), scalarWindowSizes R M⟩
 
 def firstTermUnits (row : ScalarRankBlock) : ℕ :=
   let R := row.firstRank
@@ -30,12 +36,19 @@ def firstTermUnits (row : ScalarRankBlock) : ℕ :=
 
 theorem normParameters_valid (row : ScalarRankBlock) : row.normParameters.ValidWindows := by
   intro x hx
-  change x ∈ scalarWindowSizes (2*row.firstRank-2-row.firstRank/20) at hx
+  change x ∈ scalarWindowSizes row.firstRank row.normParameters.minimumDimension at hx
   have h := (List.mem_filter.mp hx).2
   simp only [decide_eq_true_eq] at h
   change 0 < row.normParameters.centralSize x ∧
-    row.normParameters.centralSize x+4*x+8*x^2 ≤ 2*row.firstRank-2-row.firstRank/20
-  simp only [ScalarNormParameters.centralSize, normParameters, Nat.sub_sub]
+    row.normParameters.centralSize x+4*x+8*x^2 ≤ row.normParameters.minimumDimension
+  simp only [ScalarNormParameters.centralSize, Nat.sub_sub]
+  omega
+
+theorem normParameters_minimumDimension (row : ScalarRankBlock) {M h : ℕ}
+    (hMh : M+h ≥ 2*row.firstRank-2) (hh : h < row.normParameters.deficitScale/20) :
+    row.normParameters.minimumDimension ≤ M := by
+  change h < scalarDeficitScale row.firstRank/20 at hh
+  change 2*row.firstRank-2-scalarDeficitScale row.firstRank/20 ≤ M
   omega
 
 private theorem scalarCeilDiv_bound (n : ℕ) {d : ℕ} (hd : 0 < d) :

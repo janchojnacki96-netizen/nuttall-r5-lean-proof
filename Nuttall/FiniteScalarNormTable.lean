@@ -5,10 +5,10 @@ namespace Nuttall
 
 open scoped Matrix.Norms.L2Operator
 
-/-- The integer parameters for the scalar matrix-norm estimates at one
-lower rank endpoint and one cutoff. All table entries use scale D. -/
+/-- The integer parameters for the scalar matrix-norm estimates. The
+large-deficit estimate begins at deficitScale / 20. All entries use scale D. -/
 structure ScalarNormParameters where
-  rank : ℕ
+  deficitScale : ℕ
   minimumDimension : ℕ
   cutoffUnits : ℕ
   coarse : ℕ
@@ -43,7 +43,7 @@ def smallCost (T : ScalarNormParameters) (j : ℕ) : ℕ :=
   ((T.windows.map (T.centralCost j)).foldr min D)+scalarNormCorrection D T.minimumDimension T.cutoffUnits (correctionRoot j)
 
 def normTable (T : ScalarNormParameters) (j : ℕ) : ℕ :=
-  max (T.smallCost j) (scalarNormLarge D H j T.rank T.coarse)
+  max (T.smallCost j) (scalarNormLarge D H j T.deficitScale T.coarse)
 
 def ValidWindows (T : ScalarNormParameters) : Prop :=
   ∀ x ∈ T.windows, 0 < T.centralSize x ∧
@@ -139,17 +139,17 @@ theorem normTable_sound {T : ScalarNormParameters} {j M k : ℕ} {u d : ℝ}
     (hu : 0 ≤ u) (hub : u ≤ (T.cutoffUnits:ℝ)/(D:ℝ))
     (hk : 2*(k-1) ≤ M) (hw : T.ValidWindows)
     (hcoarse : 1+u*(1/((M:ℝ)+1)+Real.sqrt (Real.pi/((M:ℝ)+1))) ≤ (T.coarse:ℝ)/(D:ℝ))
-    (hM : M-2*(k-1) < T.rank/20 → T.minimumDimension ≤ M) :
+    (hM : M-2*(k-1) < T.deficitScale/20 → T.minimumDimension ≤ M) :
     ‖realMatrixSymmetricPart (correctedShiftCore M k u d * shiftSignMatrix k)‖ ≤
       (T.normTable j:ℝ)/(D:ℝ) := by
   have hD : 0 < D := by decide
   have hH : 0 < H := by decide
   have hD' : 0 ≤ (D:ℝ) := by exact_mod_cast hD.le
-  by_cases hs : M-2*(k-1) < T.rank/20
+  by_cases hs : M-2*(k-1) < T.deficitScale/20
   · have ht : T.smallCost j ≤ T.normTable j := by unfold normTable; exact le_max_left _ _
     exact (smallCost_sound hj hjH hlo hhi hd₁ hu hub hk (hM hs) hw).trans
       (div_le_div_of_nonneg_right (Nat.cast_le.mpr ht) hD')
-  · have ht : scalarNormLarge D H j T.rank T.coarse ≤ T.normTable j := by unfold normTable; exact le_max_right _ _
+  · have ht : scalarNormLarge D H j T.deficitScale T.coarse ≤ T.normTable j := by unfold normTable; exact le_max_right _ _
     have hlarge := scalarNormBin_large_of_bound (coarse := T.coarse) hD hH hj hjH hlo hd₁ hu hk
       (le_of_not_gt hs) hcoarse
     exact hlarge.trans (div_le_div_of_nonneg_right (Nat.cast_le.mpr ht) hD')

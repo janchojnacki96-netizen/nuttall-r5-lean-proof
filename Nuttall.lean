@@ -115,6 +115,7 @@ import Nuttall.FiniteScalarFirstBlock
 import Nuttall.FirstFiniteRankUpperBound
 import Nuttall.FiniteScalarUpperBound
 import Nuttall.FiniteAnalyticUpperBound
+import Nuttall.LowerScalarUpperBound
 import Nuttall.SmallRankFiniteCutoffs
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
