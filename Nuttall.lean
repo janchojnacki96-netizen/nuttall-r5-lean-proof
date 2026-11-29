@@ -110,6 +110,7 @@ import Nuttall.FiniteScalarRangeMax
 import Nuttall.FiniteScalarSparseTable
 import Nuttall.FiniteScalarFirstNormTable
 import Nuttall.FiniteScalarFirstWronskian
+import Nuttall.FiniteScalarInitialCells
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
