@@ -71,7 +71,7 @@ private def firstScalarEntry (n : ℕ) : FirstScalarEntry :=
 
 def firstScalarLog (n : ℕ) : ℕ := (firstScalarEntry n).log
 
-def firstScalarWeight (n : ℕ) : ℕ := (firstScalarEntry n).weight
+private def firstScalarWeight (n : ℕ) : ℕ := (firstScalarEntry n).weight
 
 def firstScalarNormBound (n : ℕ) : ℕ := (firstScalarEntry n).normBound
 
@@ -92,7 +92,7 @@ theorem firstScalarLog_bounds {n : ℕ} (hn : 2 ≤ n) (hK : n ≤ 97) :
   rw [he] at h
   simpa only [Nat.cast_pow, Nat.cast_ofNat] using scalarLogBin_bounds h
 
-theorem firstScalarWeight_bound {n : ℕ} (hn : 2 ≤ n) (hK : n ≤ 97) :
+private theorem firstScalarWeight_bound {n : ℕ} (hn : 2 ≤ n) (hK : n ≤ 97) :
     1/Real.sqrt (n:ℝ) ≤ (firstScalarWeight n:ℝ)/(2^20:ℝ) := by
   let i : Fin 96 := ⟨n-2, by omega⟩
   have he : i.val+2 = n := by dsimp [i]; omega

@@ -5,8 +5,8 @@ import Nuttall.SignedKernelCriterion
 
 namespace Nuttall
 
-open Filter Function MeasureTheory Set
-open scoped BigOperators ContDiff Topology
+open Function MeasureTheory Set
+open scoped BigOperators ContDiff
 
 private noncomputable def signedPsiJet (m j : ℕ) (s : ℝ) : ℝ :=
   (-1:ℝ)^j * iteratedDeriv j (psi m) s
@@ -62,10 +62,9 @@ private theorem signedPsiJet_eval_det_pos (m n : ℕ) {a : ℝ}
     rw [signedPsiJet_familyWronskian]
     exact hW (k+1) (by omega) s hs.1
 
-/-- Strict Wronskian signs survive one integration, including at the
-left endpoint of the interval. -/
-theorem psi_succ_signed_wronskian_pos_on_closed_tail (m n : ℕ) {a t : ℝ} (ht : a ≤ t)
-    (hW : ∀ p ≤ n+1, ∀ s ≥ a, 0 < kernelMinorSign p * wronskian (psi m) p s) :
+/-- Strict signs of the Wronskians on an open tail survive one integration. -/
+theorem psi_succ_signed_wronskian_pos_on_tail (m n : ℕ) {a t : ℝ} (ht : a < t)
+    (hW : ∀ p ≤ n+1, ∀ s > a, 0 < kernelMinorSign p * wronskian (psi m) p s) :
     0 < kernelMinorSign (n+1) * wronskian (psi (m+1)) (n+1) t := by
   let f (j : Fin (n+1)) := signedPsiJet m j.val
   let A : Matrix (Fin (n+1)) (Fin (n+1)) ℝ := Matrix.of fun i j =>
@@ -84,21 +83,7 @@ theorem psi_succ_signed_wronskian_pos_on_closed_tail (m n : ℕ) {a t : ℝ} (ht
     rw [hupdate]
     refine det_firstJets_lastValue_nonneg n f hf hs ?_
     intro u hu hu₀
-    let g (δ : ℝ) := (Matrix.of fun i j => f j (u i+δ)).det
-    have hcont : Continuous g := by
-      apply Continuous.matrix_det
-      apply continuous_matrix
-      intro i j
-      exact (hf j).continuous.comp (continuous_const.add continuous_id)
-    have hpos : ∀ᶠ δ : ℝ in 𝓝[>] (0:ℝ), 0 ≤ g δ := by
-      filter_upwards [self_mem_nhdsWithin] with δ hδ
-      have hδ' : 0 < δ := hδ
-      exact (signedPsiJet_eval_det_pos m n (fun p hp x hx => hW p hp x hx.le)
-        (fun i => u i+δ) (fun i j hij => add_lt_add_of_lt_of_le (hu hij) le_rfl)
-        (fun i => (ht.trans (hu₀ i)).trans_lt (lt_add_of_pos_right _ hδ'))).le
-    have hlim : Tendsto g (𝓝[>] (0:ℝ)) (𝓝 (g 0)) :=
-      hcont.continuousAt.continuousWithinAt
-    simpa only [g, add_zero] using ge_of_tendsto hlim hpos
+    exact (signedPsiJet_eval_det_pos m n hW u hu (fun i => ht.trans_le (hu₀ i))).le
   have hjet : iteratedDeriv n z t = kernelMinorSign (n+1) * wronskian (psi m) (n+1) t := by
     dsimp [z]
     rw [iteratedDeriv_det_updateRow A (Fin.last n) f hf, hupdate, ← signedPsiJet_familyWronskian,
@@ -135,36 +120,6 @@ theorem psi_succ_signed_wronskian_pos_on_closed_tail (m n : ℕ) {a t : ℝ} (ht
     exact iteratedDeriv_signedPsiJet (m+1) i.val j.val t
   rwa [familyWronskian, hC]
 
-/-- Strict signs of the Wronskians on an open tail survive one integration. -/
-theorem psi_succ_signed_wronskian_pos_on_tail (m n : ℕ) {a t : ℝ} (ht : a < t)
-    (hW : ∀ p ≤ n+1, ∀ s > a, 0 < kernelMinorSign p * wronskian (psi m) p s) :
-    0 < kernelMinorSign (n+1) * wronskian (psi (m+1)) (n+1) t :=
-  psi_succ_signed_wronskian_pos_on_closed_tail m n (a := t) le_rfl
-    (fun p hp s hs => hW p hp s (ht.trans_le hs))
-
-theorem signRegularWronskians.succ_level {m r : ℕ} (h : signRegularWronskians m r) :
-    signRegularWronskians (m+1) r := by
-  intro p hp hpr t ht
-  cases p with
-  | zero => omega
-  | succ n =>
-    exact psi_succ_signed_wronskian_pos_on_closed_tail m n ht fun q hq s hs => by
-      rcases Nat.eq_zero_or_pos q with rfl | hq₀
-      · simp [kernelMinorSign, wronskian]
-      · exact h q hq₀ (hq.trans hpr) s hs
-
-theorem signRegularWronskians.mono_level {m n r : ℕ}
-    (h : signRegularWronskians m r) (hmn : m ≤ n) : signRegularWronskians n r := by
-  induction n with
-  | zero =>
-    have hm : m = 0 := by omega
-    simpa only [hm] using h
-  | succ n ih =>
-    by_cases hm : m = n+1
-    · simpa only [hm] using h
-    · exact (ih (by omega)).succ_level
-
-#print axioms psi_succ_signed_wronskian_pos_on_closed_tail
 #print axioms psi_succ_signed_wronskian_pos_on_tail
 
 end Nuttall
