@@ -102,6 +102,7 @@ import Nuttall.FiniteRankBlockCover
 import Nuttall.FiniteScalarBlockCover
 import Nuttall.FiniteScalarGeometry
 import Nuttall.FiniteScalarFirstCell
+import Nuttall.FiniteScalarFirstBlockLookup
 import Nuttall.FiniteScalarNormGeometry
 import Nuttall.FiniteScalarNormReplay
 import Nuttall.FiniteScalarFirstNormData
