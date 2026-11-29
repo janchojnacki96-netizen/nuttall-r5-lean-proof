@@ -6,7 +6,7 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 namespace Nuttall
 
 open Filter MeasureTheory Set
-open scoped Interval
+open scoped Interval BigOperators
 
 private theorem intervalIntegrable_log_sub (a b z : ℝ) :
     IntervalIntegrable (fun x => Real.log (x-z)) volume a b := by
@@ -97,7 +97,69 @@ theorem exp_setAverage_log_le_setAverage {s : Set ℝ} {f : ℝ → ℝ}
     hs₀ hs_top (Eventually.of_forall (fun _ => mem_univ _)) hlog (hf.congr hexp.symm)
   exact h.trans_eq (average_congr hexp)
 
+/-- Lower bounds on the mean logarithms of the factors give a lower
+bound on the integral of their product. Individual roots are allowed
+in the interval since factor positivity is only required almost everywhere. -/
+theorem integral_prod_lower_of_log_integrals {ι : Type*} [Fintype ι]
+    {b : ℝ} (hb : 0 < b) (f : ι → ℝ → ℝ) (c : ι → ℝ)
+    (hpos : ∀ i, ∀ᵐ x ∂volume.restrict (Ioc 0 b), 0 < f i x)
+    (hf : IntegrableOn (fun x => ∏ i, f i x) (Ioc 0 b))
+    (hlog : ∀ i, IntegrableOn (fun x => Real.log (f i x)) (Ioc 0 b))
+    (hmean : ∀ i, b*c i ≤ ∫ x in Ioc 0 b, Real.log (f i x)) :
+    b*Real.exp (∑ i, c i) ≤ ∫ x in Ioc 0 b, ∏ i, f i x := by
+  classical
+  let s := Ioc (0:ℝ) b
+  let g (x : ℝ) := ∏ i, f i x
+  have hpos' : ∀ᵐ x ∂volume.restrict s, ∀ i, 0 < f i x := ae_all_iff.mpr hpos
+  have hgpos : ∀ᵐ x ∂volume.restrict s, 0 < g x :=
+    hpos'.mono (fun _ hx => Finset.prod_pos (fun i _ => hx i))
+  have hlog_eq : (fun x => Real.log (g x)) =ᵐ[volume.restrict s]
+      (fun x => ∑ i, Real.log (f i x)) :=
+    hpos'.mono (fun _ hx => Real.log_prod (fun i _ => (hx i).ne'))
+  have hlog_int : IntegrableOn (fun x => Real.log (g x)) s :=
+    (integrable_finsetSum Finset.univ (fun i _ => hlog i)).congr hlog_eq.symm
+  have hs : volume s = ENNReal.ofReal b := by simp [s, Real.volume_Ioc]
+  have hs₀ : volume s ≠ 0 := by rw [hs]; exact (ENNReal.ofReal_pos.mpr hb).ne'
+  have hs_top : volume s ≠ ⊤ := by rw [hs]; exact ENNReal.ofReal_ne_top
+  have hJ := exp_setAverage_log_le_setAverage hs₀ hs_top hgpos hf hlog_int
+  have hs' : volume.real s = b := by
+    rw [measureReal_def, hs, ENNReal.toReal_ofReal hb.le]
+  rw [setAverage_eq, setAverage_eq, hs', smul_eq_mul, smul_eq_mul] at hJ
+  have hsum : b*(∑ i, c i) ≤ ∫ x in s, Real.log (g x) := by
+    rw [Finset.mul_sum, integral_congr_ae hlog_eq, integral_finsetSum _ (fun i _ => hlog i)]
+    exact Finset.sum_le_sum (fun i _ => hmean i)
+  have hmean' : (∑ i, c i) ≤ b⁻¹ * ∫ x in s, Real.log (g x) := by
+    rw [inv_mul_eq_div]
+    exact (le_div_iff₀ hb).2 (by simpa only [mul_comm] using hsum)
+  calc
+    _ ≤ b*(b⁻¹ * ∫ x in s, g x) :=
+      mul_le_mul_of_nonneg_left ((Real.exp_le_exp.2 hmean').trans hJ) hb.le
+    _ = _ := by rw [← mul_assoc, mul_inv_cancel₀ hb.ne', one_mul]
+
+/-- A positive scale adds its logarithm to the clipped-distance
+average. The identity holds almost everywhere even at a real root. -/
+theorem log_scaled_clipped_distance {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (z : ℝ) :
+    IntegrableOn (fun x => Real.log (a*min |x-z| b)) (Ioc 0 b) ∧
+      b*(Real.log a+Real.log (b/2)-1) ≤
+        ∫ x in Ioc 0 b, Real.log (a*min |x-z| b) := by
+  let s := Ioc (0:ℝ) b
+  have hlog := (intervalIntegrable_log_clipped_distance hb z).1
+  have hconst := (intervalIntegrable_const
+    (c := Real.log a) (μ := volume) (a := 0) (b := b)).1
+  have heq : (fun x => Real.log (a*min |x-z| b)) =ᵐ[volume.restrict s]
+      (fun x => Real.log a+Real.log (min |x-z| b)) := by
+    filter_upwards [ae_mono (Measure.restrict_le_self (s := s)) (volume.ae_ne z)] with x hx
+    exact Real.log_mul ha.ne' (lt_min (abs_pos.mpr (sub_ne_zero.mpr hx)) hb).ne'
+  refine ⟨(hconst.add hlog).congr heq.symm, ?_⟩
+  change _ ≤ ∫ x in s, Real.log (a*min |x-z| b)
+  rw [integral_congr_ae heq, integral_add hconst hlog, setIntegral_const,
+    smul_eq_mul, Real.volume_real_Ioc_of_le hb.le, sub_zero]
+  have h := integral_log_clipped_distance_lower hb z
+  rw [intervalIntegral.integral_of_le hb.le] at h
+  linarith only [h]
+
 #print axioms integral_log_clipped_distance_lower
-#print axioms exp_setAverage_log_le_setAverage
+#print axioms integral_prod_lower_of_log_integrals
+#print axioms log_scaled_clipped_distance
 
 end Nuttall

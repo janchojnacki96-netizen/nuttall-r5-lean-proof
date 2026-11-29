@@ -114,6 +114,35 @@ theorem finiteSliceCutoff_sound {row : FiniteSliceCutoff}
   exact sub_neg.mpr (((add_le_add (add_le_add (add_le_add hleft le_rfl) hmul) le_rfl).trans_lt
     hscore').trans_le hright)
 
+/-- The checked logarithmic inequality controls the outer prefactor
+uniformly at every theta scale X at least π. -/
+theorem finiteTail_prefactor_lt {S : ℕ} (hS : 0 < S) {b X : ℝ} (hb : 1 ≤ b)
+    (hX : Real.pi ≤ X)
+    (hcut : Real.log (24*(S:ℝ)^2*(2*(S:ℝ)+b))+(4*(S:ℝ)+2)*b+
+      2*(S:ℝ)*Real.log b+9*(S:ℝ)-Real.pi*(Real.exp (4*b)-4) < 0) :
+    (24*(S:ℝ)^2*(2*(S:ℝ)+b))*b^(2*S)*
+      Real.exp ((4*(S:ℝ)+2)*b-X*Real.exp (4*b)) <
+      Real.exp (-9*(S:ℝ)-4*X) := by
+  let A := 24*(S:ℝ)^2*(2*(S:ℝ)+b)
+  have hS' : (0:ℝ) < S := Nat.cast_pos.mpr hS
+  have hb' : 0 < b := by linarith
+  have hA : 0 < A := by dsimp [A]; positivity
+  have hE : 4 ≤ Real.exp (4*b) := by linarith only [Real.add_one_le_exp (4*b),hb]
+  have hπ := mul_le_mul_of_nonneg_right hX (sub_nonneg.mpr hE)
+  have hcut' : Real.log A+(4*(S:ℝ)+2)*b+
+      2*(S:ℝ)*Real.log b+9*(S:ℝ)-Real.pi*(Real.exp (4*b)-4) < 0 := hcut
+  have hlog : Real.log A + ((2*S:ℕ):ℝ)*Real.log b +
+      ((4*(S:ℝ)+2)*b-X*Real.exp (4*b)) < -9*(S:ℝ)-4*X := by
+    push_cast
+    linarith only [hcut', hπ]
+  have hbpow : Real.exp (((2*S:ℕ):ℝ)*Real.log b) = b^(2*S) := by
+    rw [Real.exp_nat_mul, Real.exp_log hb']
+  calc
+    _ = Real.exp (Real.log A + ((2*S:ℕ):ℝ)*Real.log b +
+        ((4*(S:ℝ)+2)*b-X*Real.exp (4*b))) := by
+      rw [Real.exp_add, Real.exp_add, Real.exp_log hA, hbpow]
+    _ < _ := Real.exp_lt_exp.2 hlog
+
 /-- Cutoffs for all 116 intermediate rank blocks, in the order of the
 preprint's rank cover. Each row is checked below using exact rationals. -/
 def preprintFiniteSliceCutoffs : List FiniteSliceCutoff := [
@@ -248,7 +277,18 @@ theorem preprintFiniteSliceCutoff_checked {row : FiniteSliceCutoff}
     (hrow : row ∈ preprintFiniteSliceCutoffs) : checkFiniteSliceCutoff row = true :=
   List.all_eq_true.mp preprintFiniteSliceCutoffs_checked row hrow
 
+/-- Every rank in the intermediate range is covered by an archived
+cutoff whose two numeric tests have been checked. -/
+theorem exists_preprintFiniteSliceCutoff {r : ℕ} (hlo : 1450 ≤ r) (hhi : r < 10^11) :
+    ∃ row ∈ preprintFiniteSliceCutoffs,
+      row.firstRank ≤ r ∧ r ≤ row.lastRank ∧ checkFiniteSliceCutoff row = true := by
+  obtain ⟨p, hp, hp₁, hp₂⟩ := preprintRankBlocks_cover hlo hhi
+  rw [← preprintFiniteSliceCutoffs_ranks] at hp
+  obtain ⟨row, hrow, rfl⟩ := List.mem_map.mp hp
+  exact ⟨row, hrow, hp₁, hp₂, preprintFiniteSliceCutoff_checked hrow⟩
+
 #print axioms finiteSliceCutoff_sound
-#print axioms preprintFiniteSliceCutoff_checked
+#print axioms finiteTail_prefactor_lt
+#print axioms exists_preprintFiniteSliceCutoff
 
 end Nuttall
