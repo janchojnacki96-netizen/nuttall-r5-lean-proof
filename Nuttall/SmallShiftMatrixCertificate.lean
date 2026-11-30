@@ -109,7 +109,8 @@ private theorem weightedRows_contains {M k q n : ℕ} (hq : q ≤ M+1) (hk : k �
   have hv := SmallShiftInterval.sub_contains (SmallShiftInterval.add_contains hoi hoj)
     (SmallShiftInterval.mul_contains (SmallShiftInterval.add_contains hOne hd) hpij)
   have hstep : Contains (SmallShiftInterval.mul U (ratio 1 (M+1))) (u/((M:ℝ)+1)) := by
-    simpa only [div_eq_mul_one_div, Nat.cast_one, Nat.cast_add] using
+    rw [div_eq_mul_one_div u]
+    simpa only [Nat.cast_one, Nat.cast_add] using
       SmallShiftInterval.mul_contains hu (SmallShiftInterval.ratio_contains 1 (M+1))
   have hi := Nat.choose_pos (by have := i.isLt; omega : i.val ≤ M)
   have hj := Nat.choose_pos (by have := j.isLt; omega : j.val ≤ M)
@@ -222,7 +223,7 @@ theorem score_sound {M k q K : ℕ} (hq : q ≤ M+1) (hk : k ≤ q)
   have hsum (n : ℕ) : (∑ i : Fin n, ∑ j : Fin n, ((B i.val j.val:ℝ)/D₀)^2) =
       ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, ((B i j:ℝ)/D₀)^2 := by
     rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => ∑ j : Fin n, ((B i j.val:ℝ)/D₀)^2)]
-    exact Finset.sum_congr rfl (fun i _ => Fin.sum_univ_eq_sum_range (fun j => ((B i j:ℝ)/D₀)^2))
+    exact Finset.sum_congr rfl (fun i _ => Fin.sum_univ_eq_sum_range (fun j => ((B i j:ℝ)/D₀)^2) n)
   have hlarge : (∑ i : Fin k, ∑ j : Fin k, ((B i.val j.val:ℝ)/D₀)^2) ≤
       ∑ i : Fin q, ∑ j : Fin q, ((B i.val j.val:ℝ)/D₀)^2 := by
     rw [hsum k, hsum q]

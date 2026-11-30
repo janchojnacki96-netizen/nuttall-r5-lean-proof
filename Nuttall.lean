@@ -119,6 +119,7 @@ import Nuttall.FiniteAnalyticUpperBound
 import Nuttall.LowerScalarUpperBound
 import Nuttall.SmallRankFiniteCutoffs
 import Nuttall.SmallRankCentralGrid
+import Nuttall.SmallRankGridCertificates
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
