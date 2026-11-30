@@ -1,5 +1,5 @@
 #pragma once
-extern "C" long mpfr_get_exp(mpfr_srcptr);
+extern "C" long (mpfr_get_exp)(mpfr_srcptr);
 static size_t bitlen(const Z&x){return mpz_sizeinbase(x.get_mpz_t(),2);}
 static Z pack(const std::vector<Z>&a,size_t stride,bool flip=false){
     std::vector<unsigned long> pos(stride*a.size()),neg(pos.size());
