@@ -24,28 +24,55 @@ private theorem entry_rows {k i j : ℕ} (hi : i < k) (hj : j < k) (f : ℕ → 
     entry (rows k f) i j = f i j := by
   simp [entry, rows, hi, hj]
 
-private def powerTable (M : ℕ) (a : Box) : Array Box :=
-  Array.ofFn fun n : Fin (M+1) => SmallShiftInterval.pow a n.val
-
 private def powerAt (P : Array Box) (n : ℕ) : Box := P[n]?.getD (point 0)
+
+/-- Build all powers in order, with one multiplication per entry. -/
+private def powerTable : ℕ → Box → Array Box
+  | 0, _ => #[point 1]
+  | M+1, a =>
+    let P := powerTable M a
+    P.push (SmallShiftInterval.mul (powerAt P M) a)
+
+private theorem powerTable_size (M : ℕ) (a : Box) : (powerTable M a).size = M+1 := by
+  induction M with
+  | zero => rfl
+  | succ M ih => simp only [powerTable, Array.size_push, ih]
+
+private theorem powerTable_getElem? {M n : ℕ} (hn : n ≤ M) (a : Box) :
+    (powerTable M a)[n]? = some (SmallShiftInterval.pow a n) := by
+  induction M generalizing n with
+  | zero =>
+    have h : n=0 := by omega
+    subst n
+    rfl
+  | succ M ih =>
+    by_cases h : n ≤ M
+    · have hlt : n < (powerTable M a).size := by rw [powerTable_size]; omega
+      rw [powerTable, Array.getElem?_push_lt hlt]
+      simpa only [Array.getElem?_eq_getElem hlt] using ih h
+    · have hn' : n=M+1 := by omega
+      subst n
+      simp only [powerTable, Array.getElem?_push, powerTable_size, ite_true, powerAt]
+      rw [ih le_rfl]
+      rfl
 
 private theorem powerAt_contains {M n : ℕ} (hn : n ≤ M) {a : Box} {x : ℝ}
     (hx : Contains a x) : Contains (powerAt (powerTable M a) n) (x^n) := by
-  have hn' : n < M+1 := by omega
-  simpa [powerAt, powerTable, Array.getElem?_ofFn, hn'] using SmallShiftInterval.pow_contains hx n
+  rw [powerAt, powerTable_getElem? hn]
+  exact SmallShiftInterval.pow_contains hx n
 
 private def coefficients (M k : ℕ) (d : Box) : Rows :=
   let a := powerTable M ((point 1).sub d)
   let b := powerTable M d
   let e := powerTable M ((point 1).add d).neg
   rows k (fun i j =>
-    SmallShiftInterval.mul (point (M.choose i))
+    SmallShiftInterval.scaleNat
       (SmallShiftInterval.sum (Finset.HasAntidiagonal.antidiagonal j) (fun l : ℕ × ℕ =>
         SmallShiftInterval.mul
-          (SmallShiftInterval.mul (SmallShiftInterval.mul (powerAt b (i-l.1)) (powerAt e l.1))
-            (point (i.choose l.1)))
-          (SmallShiftInterval.mul (SmallShiftInterval.mul (powerAt a (M-i-l.2)) (powerAt b l.2))
-            (point ((M-i).choose l.2))))))
+          (SmallShiftInterval.scaleNat (SmallShiftInterval.mul (powerAt b (i-l.1)) (powerAt e l.1))
+            (i.choose l.1))
+          (SmallShiftInterval.scaleNat (SmallShiftInterval.mul (powerAt a (M-i-l.2)) (powerAt b l.2))
+            ((M-i).choose l.2)))) (M.choose i))
 
 private theorem coefficients_contains {M k i j : ℕ}
     (hk : k ≤ M+1) (hi : i < k) (hj : j < k)
@@ -57,22 +84,21 @@ private theorem coefficients_contains {M k i j : ℕ}
   unfold coefficients
   dsimp only
   rw [entry_rows hi hj, bilinearCoeff_eq_chooseSum]
-  apply SmallShiftInterval.mul_contains (SmallShiftInterval.point_nat_contains _)
+  rw [mul_comm (M.choose i:ℝ)]
+  apply SmallShiftInterval.scaleNat_contains
   apply SmallShiftInterval.sum_contains
   intro l hl
   have hl' : l.1+l.2 = j := Finset.HasAntidiagonal.mem_antidiagonal.mp hl
   exact SmallShiftInterval.mul_contains
-    (SmallShiftInterval.mul_contains
+    (SmallShiftInterval.scaleNat_contains
       (SmallShiftInterval.mul_contains
         (powerAt_contains (by omega) hd)
         (powerAt_contains (by omega) (SmallShiftInterval.neg_contains
-          (SmallShiftInterval.add_contains hone hd))))
-      (SmallShiftInterval.point_nat_contains _))
-    (SmallShiftInterval.mul_contains
+          (SmallShiftInterval.add_contains hone hd)))) (i.choose l.1))
+    (SmallShiftInterval.scaleNat_contains
       (SmallShiftInterval.mul_contains
         (powerAt_contains (by omega) (SmallShiftInterval.sub_contains hone hd))
-        (powerAt_contains (by omega) hd))
-      (SmallShiftInterval.point_nat_contains _))
+        (powerAt_contains (by omega) hd)) ((M-i).choose l.2))
 
 /-- Compute each polynomial coefficient once. Every entry of the corrected
 matrix uses two prefix sums of this table and the inverse square root of

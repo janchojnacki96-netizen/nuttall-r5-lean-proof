@@ -24,9 +24,6 @@ theorem point_contains (n : ℤ) : Contains (point n) n := by
   have h : (scale:ℚ) ≠ 0 := by exact_mod_cast scale_pos.ne'
   simp [Contains, point, FixedIntInterval.asQInterval, QInterval.ContainsReal, h]
 
-theorem point_nat_contains (n : ℕ) : Contains (point n) n := by
-  simpa only [Int.cast_natCast] using point_contains (n:ℤ)
-
 def round (I : QInterval) : Box := ⟨⌊I.lo*scale⌋, ⌈I.hi*scale⌉⟩
 
 theorem round_contains {I : QInterval} {x : ℝ} (hx : I.ContainsReal x) :
@@ -44,11 +41,38 @@ theorem ratio_contains (a b : ℕ) : Contains (ratio a b) ((a:ℝ)/b) := by
   apply round_contains
   simp [QInterval.ContainsReal]
 
-def mul (a b : Box) : Box := a.mul scale b
+/-- Share the endpoint products and divide by the dyadic scale by shifting. -/
+def mul (a b : Box) : Box :=
+  let ll := a.lo*b.lo
+  let lh := a.lo*b.hi
+  let hl := a.hi*b.lo
+  let hh := a.hi*b.hi
+  ⟨min (min ll lh) (min hl hh) >>> (40:ℕ),
+    -((-(max (max ll lh) (max hl hh))) >>> (40:ℕ))⟩
+
+private theorem mul_eq (a b : Box) : mul a b = a.mul scale b := by
+  simp only [mul, Int.shiftRight_eq_div_pow, FixedIntInterval.mul, FixedIntInterval.productMin,
+    FixedIntInterval.productMax, scale, Nat.cast_pow, Nat.cast_ofNat]
 
 theorem mul_contains {a b : Box} {x y : ℝ} (hx : Contains a x) (hy : Contains b y) :
-    Contains (mul a b) (x*y) :=
-  FixedIntInterval.mul_containsReal scale (by exact_mod_cast scale_pos) a b x y hx hy
+    Contains (mul a b) (x*y) := by
+  rw [mul_eq]
+  exact FixedIntInterval.mul_containsReal scale (by exact_mod_cast scale_pos) a b x y hx hy
+
+/-- Multiplication by an exact natural number needs no rounding. -/
+def scaleNat (a : Box) (n : ℕ) : Box := ⟨a.lo*n, a.hi*n⟩
+
+theorem scaleNat_contains {a : Box} {x : ℝ} (hx : Contains a x) (n : ℕ) :
+    Contains (scaleNat a n) (x*(n:ℝ)) := by
+  have hcast (z : ℤ) : ((((z*(n:ℤ):ℤ):ℚ)/((scale:ℤ):ℚ):ℚ):ℝ) =
+      (((z:ℚ)/((scale:ℤ):ℚ):ℚ):ℝ)*(n:ℝ) := by
+    push_cast
+    ring
+  change ((((a.lo*(n:ℤ):ℤ):ℚ)/((scale:ℤ):ℚ):ℚ):ℝ) ≤ x*(n:ℝ) ∧
+    x*(n:ℝ) ≤ ((((a.hi*(n:ℤ):ℤ):ℚ)/((scale:ℤ):ℚ):ℚ):ℝ)
+  rw [hcast, hcast]
+  exact ⟨mul_le_mul_of_nonneg_right hx.1 (Nat.cast_nonneg n),
+    mul_le_mul_of_nonneg_right hx.2 (Nat.cast_nonneg n)⟩
 
 theorem add_contains {a b : Box} {x y : ℝ} (hx : Contains a x) (hy : Contains b y) :
     Contains (a.add b) (x+y) := by

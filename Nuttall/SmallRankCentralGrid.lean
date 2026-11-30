@@ -43,7 +43,7 @@ private def gridCells (H b K : ℕ) : List ℕ :=
 
 def checkCell (r H b K j : ℕ) : Bool :=
   let I := clippedCell H b K j
-  decide (I.hi < I.lo) || (decide (0 < I.lo) && (List.range' 1 r).all (fun k =>
+  decide (I.hi < I.lo) || (decide (0 < I.lo) && (List.range' 1 r).reverse.all (fun k =>
     decide (SmallShiftMatrix.score (r+k-2) k K (round I) (cellShift I) < SmallShiftInterval.scale^2)))
 
 /-- Stop subdividing as soon as the enclosing matrix has a strict margin. -/
@@ -177,7 +177,7 @@ private theorem margin_of_cell {r H b K j p k : ℕ} {u : ℝ}
   have heq : r+q-2 = M := by dsimp only [q, M]; omega
   have hkq : k ≤ q := by dsimp only [q, M]; omega
   have hqM : q ≤ M+1 := by dsimp only [q]; omega
-  have hs := of_decide_eq_true (List.all_eq_true.mp hc q hq₁)
+  have hs := of_decide_eq_true (List.all_eq_true.mp hc q (List.mem_reverse.mpr hq₁))
   rw [heq] at hs
   exact SmallShiftMatrix.score_sound hqM hkq
     hK (SmallShiftInterval.round_contains hu')
