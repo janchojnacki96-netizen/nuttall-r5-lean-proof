@@ -32,6 +32,7 @@ import Nuttall.ShiftCoreNorm
 import Nuttall.ShiftGeometricPrefix
 import Nuttall.ShiftCorrection
 import Nuttall.ShiftCoefficientFormula
+import Nuttall.ShiftLegendreCentral
 import Nuttall.ShiftFirstKnotCorrection
 import Nuttall.ShiftFirstKnotNorm
 import Nuttall.ShiftFirstKnotSign
