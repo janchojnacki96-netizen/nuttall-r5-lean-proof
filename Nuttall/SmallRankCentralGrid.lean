@@ -130,24 +130,14 @@ private theorem gridCells_cover {H b : ℕ} {u : ℝ}
     ⌊(H:ℝ)*u⌋₊ ∈ gridCells H b (lastActiveTheta u) := by
   let K := lastActiveTheta u
   let j := ⌊(H:ℝ)*u⌋₊
-  have hA := knotInterval_sound (n := K) (by omega) (by omega)
-  have hB := knotInterval_sound (n := K+1) (by omega) (by omega)
-  have hK : thetaKnot K < u :=
-    (thetaKnot_lt_iff K (by omega) u).2 ((le_lastActiveTheta_iff (by omega) u).1 le_rfl)
-  have hnext : u ≤ thetaKnot (K+1) := by
-    by_contra! h
-    have h' := (le_lastActiveTheta_iff (show 0 < K+1 by omega) u).2
-      ((thetaKnot_lt_iff (K+1) (by omega) u).1 h)
-    omega
+  obtain ⟨hA, hB⟩ := knotWindow (K := K) rfl hK₀ hK₁
   have hg : 0 ≤ (H:ℝ) := Nat.cast_nonneg _
   have hB₁ : u ≤ (((logUnits (K+1)+1:ℕ):ℝ)/((2*logScale:ℕ):ℝ)) := by
-    apply hnext.trans
     simpa only [knotInterval, Rat.cast_div, Rat.cast_add, Rat.cast_natCast, Rat.cast_one,
-      Rat.cast_mul, Rat.cast_ofNat, Nat.cast_add, Nat.cast_one, Nat.cast_mul, Nat.cast_ofNat] using hB.2
+      Rat.cast_mul, Rat.cast_ofNat, Nat.cast_add, Nat.cast_one, Nat.cast_mul, Nat.cast_ofNat] using hB
   have hA₁ : (logUnits K:ℝ)/((2*logScale:ℕ):ℝ) ≤ u := by
-    apply le_trans _ hK.le
     simpa only [knotInterval, Rat.cast_div, Rat.cast_natCast, Rat.cast_mul, Rat.cast_ofNat,
-      Nat.cast_mul, Nat.cast_ofNat] using hA.1
+      Nat.cast_mul, Nat.cast_ofNat] using hA
   have hlo : ((H*logUnits K:ℕ):ℝ)/((2*logScale:ℕ):ℝ) ≤ (H:ℝ)*u := by
     rw [Nat.cast_mul, mul_div_assoc]
     exact mul_le_mul_of_nonneg_left hA₁ hg

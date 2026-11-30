@@ -22,7 +22,7 @@ private def entry (A : Rows) (i j : ℕ) : Box :=
 
 private theorem entry_rows {k i j : ℕ} (hi : i < k) (hj : j < k) (f : ℕ → ℕ → Box) :
     entry (rows k f) i j = f i j := by
-  simp [entry, rows, Array.getElem?_ofFn, hi, hj]
+  simp [entry, rows, hi, hj]
 
 private def powerTable (M : ℕ) (a : Box) : Array Box :=
   Array.ofFn fun n : Fin (M+1) => SmallShiftInterval.pow a n.val
@@ -60,7 +60,7 @@ private theorem coefficients_contains {M k i j : ℕ}
   apply SmallShiftInterval.mul_contains (SmallShiftInterval.point_nat_contains _)
   apply SmallShiftInterval.sum_contains
   intro l hl
-  have hl' : l.1+l.2 = j := Finset.mem_antidiagonal.mp hl
+  have hl' : l.1+l.2 = j := Finset.HasAntidiagonal.mem_antidiagonal.mp hl
   exact SmallShiftInterval.mul_contains
     (SmallShiftInterval.mul_contains
       (SmallShiftInterval.mul_contains
@@ -116,15 +116,18 @@ private theorem weightedRows_contains {M k q n : ℕ} (hq : q ≤ M+1) (hk : k �
   have h := SmallShiftInterval.mul_contains
     (SmallShiftInterval.sub_contains hpij (SmallShiftInterval.mul_contains hstep hv))
     (SmallShiftInterval.inverseSqrt_contains (Nat.mul_pos (Nat.mul_pos hn hi) hj))
+  have hnorm : Real.sqrt ((n*M.choose i.val*M.choose j.val:ℕ):ℝ) =
+      Real.sqrt (n:ℝ) * Real.sqrt ((M.choose i.val:ℝ)*M.choose j.val) := by
+    push_cast
+    rw [mul_assoc, Real.sqrt_mul (Nat.cast_nonneg n)]
   unfold weightedRows
   dsimp only
   rw [entry_rows hiq hjq, correctedShiftCore_apply_chooseSums (hk.trans hq)]
   dsimp only
   convert h using 1
-  push_cast
-  rw [mul_assoc (n:ℝ), Real.sqrt_mul (by positivity)]
-  simp only [div_eq_mul_inv, mul_inv_rev]
-  ring
+  rw [hnorm]
+  simp only [div_eq_mul_inv, mul_inv_rev, one_mul, P]
+  ac_rfl
 
 private def signedEntry (S : Rows) (i j : ℕ) : Box :=
   if j%2=0 then entry S i j else (entry S i j).neg
@@ -148,7 +151,7 @@ private theorem summedRows_contains {M k q K : ℕ} (hq : q ≤ M+1) (hk : k ≤
   intro n hn
   have hln := Finset.mem_Icc.mp hn
   have hn' : n < K+1 := by omega
-  simpa only [Array.getElem?_ofFn, dif_pos hn', Option.getD_some] using
+  simpa only [Array.getElem?_ofFn, dite_eq_left hn', Option.getD_some] using
     weightedRows_contains hq hk (by omega : 0 < n) i j hu (hd n hn)
 
 private theorem signedEntry_contains {k : ℕ} (S : Rows) (B : Matrix (Fin k) (Fin k) ℝ)
@@ -156,8 +159,8 @@ private theorem signedEntry_contains {k : ℕ} (S : Rows) (B : Matrix (Fin k) (F
     Contains (signedEntry S i.val j.val) ((B*shiftSignMatrix k) i j) := by
   simp only [shiftSignMatrix, Matrix.mul_diagonal, signedEntry, neg_one_pow_eq_ite, Nat.even_iff]
   by_cases h : j.val%2=0
-  · simpa only [if_pos h, mul_one] using hB
-  · simpa only [if_neg h, mul_neg_one] using SmallShiftInterval.neg_contains hB
+  · simpa only [ite_eq_left h, mul_one] using hB
+  · simpa only [ite_eq_right h, mul_neg_one] using SmallShiftInterval.neg_contains hB
 
 private def marginBox (S : Rows) (i j : ℕ) : Box :=
   (SmallShiftInterval.mul (ratio 1 2) ((signedEntry S i j).add (signedEntry S j i))).sub
@@ -180,10 +183,10 @@ private theorem marginBox_contains {M k q K : ℕ} (hq : q ≤ M+1) (hk : k ≤ 
       (signedEntry_contains _ _ j i (summedRows_contains hq hk j i hK hu hd)))
   · by_cases h : i=j
     · subst j
-      simp only [if_pos rfl]
+      simp only [ite_true]
       simpa only [Int.cast_one] using SmallShiftInterval.point_contains 1
     · have hn : i.val ≠ j.val := fun he => h (Fin.ext he)
-      simp only [if_neg h, if_neg hn]
+      simp only [ite_eq_right h, ite_eq_right hn]
       simpa only [Int.cast_zero] using SmallShiftInterval.point_contains 0
 
 /-- Numerator of the squared Frobenius bound, at denominator scale squared. -/
@@ -216,9 +219,13 @@ theorem score_sound {M k q K : ℕ} (hq : q ≤ M+1) (hk : k ≤ q)
     rw [← sq_abs]
     exact pow_le_pow_left₀ (abs_nonneg _)
       (SmallShiftInterval.absUnits_contains (marginBox_contains hq hk i j hK hu hd)) 2
+  have hsum (n : ℕ) : (∑ i : Fin n, ∑ j : Fin n, ((B i.val j.val:ℝ)/D₀)^2) =
+      ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, ((B i j:ℝ)/D₀)^2 := by
+    rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => ∑ j : Fin n, ((B i j.val:ℝ)/D₀)^2)]
+    exact Finset.sum_congr rfl (fun i _ => Fin.sum_univ_eq_sum_range (fun j => ((B i j:ℝ)/D₀)^2))
   have hlarge : (∑ i : Fin k, ∑ j : Fin k, ((B i.val j.val:ℝ)/D₀)^2) ≤
       ∑ i : Fin q, ∑ j : Fin q, ((B i.val j.val:ℝ)/D₀)^2 := by
-    simp only [Fin.sum_univ_eq_sum_range]
+    rw [hsum k, hsum q]
     refine (Finset.sum_le_sum fun i _ =>
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hk) (fun j _ _ => sq_nonneg _)).trans ?_
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hk)
@@ -227,7 +234,7 @@ theorem score_sound {M k q K : ℕ} (hq : q ≤ M+1) (hk : k ≤ q)
       (score M q K U D:ℝ)/D₀^2 := by
     simp only [score, Nat.cast_sum, Nat.cast_pow, Finset.sum_div, div_pow, B, S]
   exact (hsmall.trans (hlarge.trans_eq heq)).trans_lt
-    ((div_lt_one (sq_pos_of_pos hD₀)).2 (by exact_mod_cast hs))
+    ((div_lt_one (sq_pos_of_pos hD₀)).2 (by dsimp only [D₀]; exact_mod_cast hs))
 
 end SmallShiftMatrix
 

@@ -109,8 +109,12 @@ theorem inverseSqrt_contains {n : ℕ} (hn : 0 < n) :
   have hu : scale^2 ≤ n*(a+1)^2 := by
     have h := ((Nat.div_lt_iff_lt_mul hn).1 (Nat.lt_succ_sqrt' (scale^2/n))).le
     simpa only [mul_comm] using h
-  simp only [Contains, inverseSqrt, FixedIntInterval.asQInterval, QInterval.ContainsReal,
-    Rat.cast_div, Rat.cast_intCast, Int.cast_natCast, Int.cast_add, Int.cast_one]
+  have hcast (z : ℤ) : (((z:ℚ)/((scale:ℤ):ℚ):ℚ):ℝ) = (z:ℝ)/(scale:ℝ) := by
+    simp only [Rat.cast_div, Rat.cast_intCast, Int.cast_natCast]
+  change (((((a:ℤ):ℚ)/((scale:ℤ):ℚ)):ℚ):ℝ) ≤ 1/Real.sqrt (n:ℝ) ∧
+    1/Real.sqrt (n:ℝ) ≤ ((((((a:ℤ)+1:ℤ):ℚ)/((scale:ℤ):ℚ)):ℚ):ℝ)
+  rw [hcast, hcast]
+  simp only [Int.cast_add, Int.cast_natCast, Int.cast_one]
   change (a:ℝ)/(scale:ℝ) ≤ 1/Real.sqrt (n:ℝ) ∧
     1/Real.sqrt (n:ℝ) ≤ ((a:ℝ)+1)/(scale:ℝ)
   constructor
