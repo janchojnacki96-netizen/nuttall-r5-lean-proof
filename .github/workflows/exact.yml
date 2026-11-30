@@ -1,0 +1,39 @@
+name: Search exact minima to 10000
+on:
+  push:
+    branches: [research/exact-minima-10000]
+  workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Previous run ID with exact-search checkpoint
+        required: false
+      seconds:
+        description: Search budget in seconds (job limit 350 minutes)
+        default: '1800'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y libgmp-dev libmpfr-dev python3-matplotlib
+      - run: g++ -O3 -std=c++17 -fopenmp papers/exact-search/src/search.cpp -lgmpxx -lgmp -lmpfr -o verify
+      - uses: actions/download-artifact@v4
+        if: inputs.resume_run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.resume_run }}
+          name: exact-search
+          path: results
+      - env:
+          SECONDS_LIMIT: ${{ inputs.seconds || '19800' }}
+          OMP_NUM_THREADS: '2'
+        run: /usr/bin/python3 papers/exact-search/search.py --target 10000 --seconds "$SECONDS_LIMIT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-search
+          path: results/
