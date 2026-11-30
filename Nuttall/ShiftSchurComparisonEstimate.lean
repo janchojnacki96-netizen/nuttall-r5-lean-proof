@@ -1,4 +1,5 @@
 import Nuttall.ShiftSchurFirstColumn
+import Nuttall.ShiftCoefficientFormula
 import Nuttall.ShiftScalarCorrectionEnvelope
 import Nuttall.ShiftSymmetricParity
 
@@ -69,7 +70,21 @@ theorem shiftSchurComparison_cross_parity_zero (M k K : ℕ) (u : ℝ) (i j : Fi
   rw [realMatrixSymmetricPart_mul_shiftSignMatrix _ ((correctedShiftCore_isSymm M k u 0).add htail),
     ite_eq_right h]
 
+/-- Removing the central row and column leaves the comparison matrix at
+the same degree, with a smaller leading square. -/
+theorem shiftSchurComparison_leading_submatrix {M k q K : ℕ} (hq : q ≤ k) (hk : k ≤ M+1)
+    (u : ℝ) :
+    (shiftSchurComparison M k K u).submatrix (Fin.castLE hq) (Fin.castLE hq) =
+      shiftSchurComparison M q K u := by
+  ext i j
+  simp only [Matrix.submatrix_apply, shiftSchurComparison, realMatrixSymmetricPart,
+    shiftSignMatrix, Matrix.smul_apply, Matrix.add_apply, Matrix.transpose_apply,
+    Matrix.mul_diagonal, Matrix.sum_apply, smul_eq_mul,
+    correctedShiftCore_apply_chooseSums hk,
+    correctedShiftCore_apply_chooseSums (hq.trans hk), shiftCore, Matrix.of_apply, Fin.val_castLE]
+
 #print axioms norm_shiftSchurComparison_error_le_budget
 #print axioms shiftSchurComparison_cross_parity_zero
+#print axioms shiftSchurComparison_leading_submatrix
 
 end Nuttall
