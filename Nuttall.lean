@@ -35,6 +35,7 @@ import Nuttall.ShiftCoefficientFormula
 import Nuttall.ShiftLegendreCentral
 import Nuttall.ShiftScalarSchur
 import Nuttall.ShiftSchurFirstColumn
+import Nuttall.ShiftSchurComparisonEstimate
 import Nuttall.ShiftFirstKnotCorrection
 import Nuttall.ShiftFirstKnotNorm
 import Nuttall.ShiftFirstKnotSign
