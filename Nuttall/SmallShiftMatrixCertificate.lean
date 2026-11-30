@@ -1,7 +1,7 @@
 import Nuttall.SmallShiftInterval
 import Nuttall.ShiftCoefficientFormula
 import Nuttall.ShiftCriticalSplit
-import Nuttall.ShiftDeterminantMargin
+import Nuttall.RealMatrixSymmetricMargin
 import Nuttall.ShiftMatrixEnvelope
 
 namespace Nuttall

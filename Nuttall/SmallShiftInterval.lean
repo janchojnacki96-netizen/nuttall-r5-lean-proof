@@ -110,7 +110,7 @@ theorem inverseSqrt_contains {n : ℕ} (hn : 0 < n) :
     have h := ((Nat.div_lt_iff_lt_mul hn).1 (Nat.lt_succ_sqrt' (scale^2/n))).le
     simpa only [mul_comm] using h
   have hcast (z : ℤ) : (((z:ℚ)/((scale:ℤ):ℚ):ℚ):ℝ) = (z:ℝ)/(scale:ℝ) := by
-    simp only [Rat.cast_div, Rat.cast_intCast, Int.cast_natCast]
+    simp only [Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast, Int.cast_natCast]
   change (((((a:ℤ):ℚ)/((scale:ℤ):ℚ)):ℚ):ℝ) ≤ 1/Real.sqrt (n:ℝ) ∧
     1/Real.sqrt (n:ℝ) ≤ ((((((a:ℤ)+1:ℤ):ℚ)/((scale:ℤ):ℚ)):ℚ):ℝ)
   rw [hcast, hcast]

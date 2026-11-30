@@ -1,5 +1,6 @@
 import Nuttall.SmallShiftMatrixCertificate
 import Nuttall.SmallRankFiniteCutoffs
+import Nuttall.ShiftDeterminantMargin
 
 namespace Nuttall
 
