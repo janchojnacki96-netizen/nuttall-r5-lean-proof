@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!45!black}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Twierdzenie}
+\newtheorem{lemma}{Lemat}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\title{\textbf{Próba domknięcia dolnej granicy 2}\\[5pt]
+\large Tożsamość Schura--Jacobiego i konieczny wzrost współczynników}
+\author{Notatka badawcza do projektu Jana Chojnackiego}
+\date{1 grudnia 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nie uzyskano dowodu $m(r)/r\to2$ ani nowego bezwarunkowego dolnego ograniczenia
+na $m(r)$. Udowodniono dokładną reprezentację poprawki Schura przez potęgę
+macierzy trójdiagonalnej. W połączeniu z oszacowaniem całek ogonowych i
+dwuznakową amplitudą wysokich pochodnych theta daje ona warunek konieczny:
+przy hipotetycznym $RR_r$ na poziomie $m=\kappa r+O(1)$, $1<\kappa<2$,
+pewne współczynniki muszą osiągać skalę co najmniej
+$r/(\log r)^{\kappa/2}$. Nie wykazano górnego ograniczenia, które wykluczałoby
+ten wzrost. Wszystkie wnioski tej noty są bez założenia RH. Nie stawiamy
+roszczenia do pierwszeństwa w literaturze.
+\end{abstract}
+
+\section{Definicje i cel}
+Niech
+\[
+ X=\pi e^{4t},\qquad
+ \Phi_n(t)=e^t n^2X(2n^2X-3)e^{-n^2X},\qquad
+ \Phi(t)=\sum_{n\ge1}\Phi_n(t).
+\]
+Definiujemy $If(t)=\int_t^\infty f(v)\dd v$, $\Psi_m=I^m\Phi$ i
+\[
+ H_p(f;t)=[f^{(i+j)}(t)]_{i,j=0}^{p-1},\quad
+ D_p=\det H_p,\quad
+ P_{p,m}=\epsilon_pD_p(\Psi_m),\quad
+ \epsilon_p=(-1)^{p(p-1)/2},\quad P_{0,m}=1.
+\]
+Słabe $RR_r$ oznacza właściwy nieujemny znak wszystkich minorów jądra
+$\Psi_m(x+y)$ do rzędu $r$ na dodatniej półosi. Implikuje
+$P_{p,m}(t)\ge0$ dla $p\le r$. Poziom całkowania zachowuje tę własność po
+zwiększeniu. Ścisłe dodatnie znaki wrońskianów na całej półosi są warunkiem
+wystarczającym. Poprzedni preprint projektu podaje $m(r)\le2r$; niniejsza
+nota nie powtarza audytu tego dowodu.
+
+Do postulowanej granicy brakuje wykluczenia, dla każdego ustalonego
+$\kappa\in(1,2)$ i wszystkich dużych $r$, poziomu $m=\lfloor\kappa r\rfloor$.
+Poniżej ustalamy, jakie dodatkowe konsekwencje miałaby jego skuteczność.
+
+\section{Dokładna tożsamość Schura--Jacobiego}
+W tej części $f$ jest dowolną dostatecznie gładką funkcją, a $P_p$ oznacza
+jej podpisany wrońskian. Zakładamy $P_1,\ldots,P_{r-1}>0$ w otoczeniu
+badanego punktu. Nie zakładamy $P_r>0$.
+Połóżmy $N=r-1$ oraz
+\[
+ a_n=\frac{P_n}{P_{n-1}},\qquad
+ \lambda_n=\frac{a_{n+1}}{a_n}\quad(1\le n<N),\qquad
+ \beta_n=(\log a_{n+1})'\quad(0\le n<N).
+\]
+Niech $J_N$ będzie macierzą trójdiagonalną z przekątną $\beta_n$ i
+symetrycznymi wpisami $i\sqrt{\lambda_n}$ na sąsiednich przekątnych.
+Jest to macierz zespolona symetryczna; nie jest hermitowska.
+
+\begin{lemma}
+Jeżeli
+\[
+ A=H_N(f;t),\qquad
+ v=(f^{(N)},\ldots,f^{(2N-1)})^{\mathsf T},\qquad
+ T=v^{\mathsf T}A^{-1}v,
+\]
+to zachodzi dokładnie
+\[
+ \boxed{T=f(t)(J_N^{2N})_{00}.}
+\]
+W szczególności dla
+\[
+ L_r(t)=\max_{0\le n<N}|\beta_n(t)|
+       +2\max_{1\le n<N}\sqrt{\lambda_n(t)}
+\]
+otrzymujemy
+\[
+ \boxed{|T(t)|\le f(t)L_r(t)^{2r-2}.}
+\]
+Puste maksimum dla $r=2$ przyjmujemy równe zero.
+\end{lemma}
+
+\textbf{Dowód.}
+Stosujemy algebraiczną konstrukcję monicznych wielomianów ortogonalnych do
+funkcjonału $\mathcal L(x^k)=f^{(k)}(t)$. Nie jest to dodatni funkcjonał.
+Odwracalność kolejnych macierzy momentów zapewnia istnienie wielomianów
+$p_n$ do stopnia $N$. Ich normy dla $n<N$ wynoszą
+\[
+ h_n=\mathcal L(p_n^2)=\frac{D_{n+1}}{D_n}=(-1)^n a_{n+1}.
+\]
+Trójwyrazowa rekurencja ma współczynnik $h_n/h_{n-1}=-\lambda_n$.
+Różniczkując normę względem $t$ i używając ortogonalności oraz moniczności,
+dostajemy
+\[
+ h_n'=\mathcal L(xp_n^2),\qquad \frac{h_n'}{h_n}=\beta_n.
+\]
+Symetryczna normalizacja nad liczbami zespolonymi daje więc właśnie $J_N$.
+Jej pierwsza współrzędna odtwarza momenty:
+\[
+ f(t)(J_N^k)_{00}=\mathcal L(x^k),\qquad 0\le k\le2N-1.
+\]
+Można to zobaczyć z dróg w macierzy trójdiagonalnej: droga zamknięta z poziomu
+zero o długości mniejszej niż $2N$ nie dociera do pominiętego poziomu $N$.
+
+Wielomian $p_N$ jest wielomianem charakterystycznym $J_N$. Mamy
+$p_N(J_N)=0$, natomiast $p_N^2=x^{2N}+q$ z $\deg q\le2N-1$.
+Z odtworzonych momentów i z ortogonalnego rzutowania monomianu $x^N$ wynika
+\[
+ \mathcal L(p_N^2)
+ =f^{(2N)}-f(J_N^{2N})_{00}
+ =f^{(2N)}-v^{\mathsf T}A^{-1}v.
+\]
+Nie dzielimy tutaj przez $\mathcal L(p_N^2)$, więc argument obejmuje
+$P_r=0$. To dowodzi tożsamości. Norma sum wierszy spełnia
+$\|J_N\|_\infty\le L_r$, co daje wskazane oszacowanie potęgi.
+
+Zwykły wzór Schura, przy $\sigma=(-1)^{r-1}$, brzmi
+\[
+ f^{(2r-2)}-T=\frac{D_r}{D_{r-1}}
+ =\sigma\frac{P_r}{P_{r-1}}.
+\]
+Jeśli $P_r\ge0$, to $\sigma T\le\sigma f^{(2r-2)}$.
+
+\section{Jednostajne oszacowanie całki skalarnej}
+Istnieją bezwzględne $C,c>0$ takie, że
+\[
+ 0<\Phi(u)\le C\exp(-c e^{4u}),\qquad u\ge0.
+\]
+Wynika to z wchłonięcia czynników wielomianowych przez część wykładnika
+$e^{-\pi n^2 e^{4u}}$ i jednostajnej zbieżności pozostałej sumy.
+Dlatego dla $t\ge0$
+\[
+ \Psi_m(t)\le\frac C{\Gamma(m)}
+ \int_0^\infty u^{m-1}e^{-c e^{4u}}\dd u.
+\]
+Dzielimy całkę w $U=\log m$. Część początkowa jest najwyżej $U^m/m$.
+Na ogonie, dla dużych $m$, mamy
+$u^{m-1}\le e^{mu}\le e^{c e^{4u}/2}$, gdyż $u e^{-4u}$ tam maleje.
+Pozostałą całkę ogranicza
+\[
+ \int_U^\infty e^{-c e^{4u}/2}\dd u
+ \le\frac{e^{-cm^4/2}}{2cm^4}.
+\]
+Jest ona mniejsza od części początkowej. Z $m!\ge(m/e)^m$ otrzymujemy
+\[
+ \Psi_m(t)\le2C\left(\frac{e\log m}{m}\right)^m.
+\]
+W szczególności dla pewnego $C_0$ i wszystkich dużych $r$
+\[
+ \boxed{\Psi_m(t)\le e^{C_0r}\left(\frac{\log r}{r}\right)^m,
+ \qquad r\le m\le2r,\quad t\ge0.}
+\]
+
+\section{Obie fazy wysokiej pochodnej theta}
+\begin{lemma}
+Istnieją przedział zwarty $J\subset(0,\infty)$ i stała $c_*>0$ takie, że
+dla każdego dostatecznie dużego całkowitego $h$ funkcja $\Phi^{(h)}$
+przyjmuje w $J$ wartości obu znaków o module co najmniej
+\[
+ A_h=c_*h^{3/2}h!(8/\pi)^h.
+\]
+Po zmniejszeniu $c_*$ każdy znak zachodzi na niepustym otwartym przedziale.
+\end{lemma}
+
+\textbf{Dowód z kontrolą sąsiednich indeksów.}
+Niech $s=4t$, $R=\pi/2$, $a_*=1/R$. Dokładnie
+\[
+ \Phi^{(h)}(t)=4^h h!e^{s/4}\sum_{j\ge1}F_h(a_j),\qquad
+ a_j=\frac{\pi j^2e^s}{h},
+\]
+\[
+ F_h(a)=[w^h](2h^2a^2e^{9w/4}-3hae^{5w/4})e^{-hae^w}.
+\]
+Dla $a=a_*e^x$, $|x|\le\delta$, faza całki Cauchy'ego
+$-ae^w-\log w$ ma sprzężone siodła; górne $w(x)$ spełnia
+$w e^w=-1/a$ i $w(0)=iR$. Połóżmy
+\[
+ H(x)+i\Theta(x)=1/w(x)-\log w(x),\qquad
+ A(x)=\frac{2a^2e^{9w(x)/4}}{\sqrt{2\pi(1+w(x))}}.
+\]
+Bezpośrednie różniczkowanie daje
+\[
+ H(0)=-\log R,\quad H'(0)=0,\quad
+ H''(0)=-\frac1{1+R^2},\quad \Theta'(0)=-\frac1R.
+\]
+Na okręgu $|w|=R$ dla $x=0$ jedyne maksima części rzeczywistej fazy są
+w $\pm iR$: $\Re(e^w)\ge0$, z równością tylko tam.
+Krzywizna kątowa w siodle wynosi $-\Re(1+w)$ i jest ściśle ujemna.
+Dla $x\ne0$ wybieramy okrąg $|w|=|w(x)|$, przechodzący przez oba siodła.
+Zachowanie tej własności dla małego $\delta$, rozwinięcie kwadratowe
+w otoczeniach kątowych promienia $h^{-2/5}$ oraz wykładnicza strata poza
+nimi dają jednostajnie
+\[
+ F_h(a_*e^x)=2h^{3/2}e^{hH(x)}
+ \left[\Re\{A(x)e^{ih\Theta(x)}\}+\rho_h(x)\right],
+ \qquad \sup_{|x|\le\delta}|\rho_h(x)|\longrightarrow0.
+\]
+Na tych otoczeniach błąd sześcienny w wykładniku jest $O(h^{-1/5})$;
+na pozostałej części małego otoczenia strata wynosi $e^{-c h^{1/5}}$,
+a poza nim $e^{-ch}$. W szczególności dla pewnych $b,C_1>0$
+\[
+ |F_h(a_*e^x)|\le C_1h^{3/2}R^{-h}e^{-b h x^2},
+ \qquad |x|\le\delta.
+\]
+Istotny jest tu czynnik $h^{3/2}$, a nie słabsza granica $h^2$.
+
+Wybierzmy małą, stałą liczbę $\eta>0$ i
+\[
+ n_h=\lfloor\eta\sqrt h\rfloor,\qquad
+ s_h=\log\frac{2h}{\pi^2n_h^2},\qquad
+ t_h=s_h/4\longrightarrow
+ t_*:=\frac14\log\frac2{\pi^2\eta^2}>0.
+\]
+Dla składnika $n_h$ zmienna $x$ wynosi $4(t-t_h)$.
+Na odcinku $|x|\le C_2/h$ faza
+$h\Theta(x)+\arg A(x)$ osiąga wielokrotności $\pi$ obu parzystości,
+po odpowiednim stałym wyborze $C_2$. W tych punktach składnik dominujący
+ma oba znaki i moduł co najmniej $c_1h^{3/2}R^{-h}$.
+
+Dla składnika $j=n_h+\ell$ parametr wynosi
+$x_j=x+2\log(j/n_h)$. Jeśli $j\ne n_h$ i $|x_j|\le\delta$, to
+przy dużym $h$ mamy $|x_j|\ge c_2|\ell|/n_h$. Suma modułów tych składników
+jest więc najwyżej
+\[
+ C_3h^{3/2}R^{-h}
+ \sum_{\ell\ne0}\exp(-c_3\ell^2/\eta^2).
+\]
+Wybieramy $\eta$ tak małe, by ostatnia suma wraz ze stałą była mniejsza
+od $c_1/4$. Ten wybór jest niezależny od $h$.
+
+Dla pozostałych indeksów stosujemy okręgi o promieniach nieco większym
+i nieco mniejszym od $R$. Jeśli
+$B(\rho)=\max_{|w|=\rho}(-\Re e^w)$, to $B(R)=0$, $B'(R)=1$.
+Dla $a\le a_*e^{-\delta}$ promień $\rho_+>R$ daje stratę $e^{-\gamma h}$;
+dla $a\ge a_*e^{\delta}$ promień $\rho_-<R$ daje stratę
+$e^{-\gamma h-\beta h(a-a_*e^\delta)}$.
+Prefaktor Cauchy'ego jest najwyżej $C h^2(1+a)^2$.
+Suma po dolnych indeksach zawiera $O(\sqrt h)$ wyrazów;
+w górnym ogonie $a_j$ rośnie jak $j^2/h$, więc suma ma tylko dodatkowy
+czynnik wielomianowy. Obie części są $o(h^{3/2}R^{-h})$.
+
+Pełna suma zachowuje zatem oba znaki wybranego składnika z dodatnim
+marginesem. Po pomnożeniu przez $4^h h!e^{s/4}$ dostajemy żądaną amplitudę.
+Punkty leżą w jednym stałym otoczeniu $t_*$, a ciągłość daje otwarte
+przedziały ze ścisłym znakiem. To zamyka dowód.
+
+\section{Konieczna skala współczynników poniżej 2}
+\begin{theorem}
+Ustalmy $1<\kappa<2$ i parzyste poziomy $m_r=\kappa r+O(1)$.
+Jeżeli $\Psi_{m_r}$ spełnia słabe $RR_r$ na całej dodatniej półosi,
+to dla wszystkich dostatecznie dużych takich $r$ istnieje punkt $t_r>0$,
+w którym współczynniki z części 2 są określone i
+\[
+ \boxed{L_r(t_r)\ge c_\kappa
+              \frac{r}{(\log r)^{\kappa/2}}.}
+\]
+W szczególności ich stosunek do skali $r/\log r$ jest co najmniej
+$c_\kappa(\log r)^{1-\kappa/2}$ i rośnie bez ograniczenia.
+\end{theorem}
+
+\textbf{Dowód.}
+Niech $K=2r-2$ i $h=K-m_r$. Dla dużego $r$ liczba $h$ jest dodatnia,
+parzysta i $h/r\to2-\kappa$.
+Podpisane wrońskiany są nieujemne przez założenie $RR_r$.
+Są rzeczywiście analityczne i żaden z nich nie jest identycznie zerowy.
+Istotnie zerowy wrońskian analitycznej rodziny $f,f',\ldots,f^{(p-1)}$
+wymusza zależność liniową ze stałymi współczynnikami, a więc liniowe
+równanie różniczkowe o stałych współczynnikach. Niezerowa funkcja będąca
+skończoną sumą wielomianów razy funkcje wykładnicze nie może mieć
+nadwykładniczego zaniku dodatniej $\Psi_m$.
+Zbiory zer niższych $P_p$ są zatem dyskretne.
+
+W otwartym przedziale z poprzedniego lematu wybieramy punkt poza tymi
+zbiorami, w fazie $\sigma\Phi^{(h)}<-A_h$, gdzie $\sigma=(-1)^{r-1}$.
+Parzystość $m_r$ daje $f^{(K)}=\Phi^{(h)}$. Wzór Schura wymusza
+\[
+ \sigma T\le\sigma\Phi^{(h)}<-A_h,\qquad |T|\ge A_h.
+\]
+Tożsamość z części 2 i granica skalarna dają
+\[
+ L_r(t_r)\ge
+ \left[c_*h^{3/2}h!(8/\pi)^h e^{-C_0r}
+       (r/\log r)^{m_r}\right]^{1/(2r-2)}.
+\]
+Używając $h!\ge(h/e)^h$ oraz dokładnej równości $h+m_r=2r-2$, otrzymujemy
+\begin{align*}
+ \log L_r(t_r)\ge{}&\log r-\frac{m_r}{2r-2}\log\log r
+ +\frac h{2r-2}\log\frac{8h}{\pi e r}\\
+ &-\frac{C_0r}{2r-2}
+ +\frac{\log c_*+(3/2)\log h}{2r-2}.
+\end{align*}
+Ostatnie trzy wyrazy są ograniczone od dołu przez stałą zależną od
+$\kappa$, a $m_r/(2r-2)=\kappa/2+O(1/r)$. To dowodzi twierdzenia.
+
+Jeżeli $\lfloor\kappa r\rfloor$ jest nieparzyste, zwiększamy je o jeden.
+Zachowanie $RR_r$ przy całkowaniu pozwala zastosować twierdzenie na tym
+parzystym poziomie. Wniosek o współczynnikach dotyczy wówczas właśnie
+zwiększonego poziomu, nie pierwotnego nieparzystego.
+
+\section{Jaki krok dałby pełny dowód?}
+Wystarczyłoby wykazać, pod hipotezą $RR_r$, na przynajmniej jednym
+przedziale przeciwnej fazy z części 4, jednostajne oszacowanie
+\[
+ L_r(t)\le C_\kappa\frac r{\log r}.
+\]
+Powtarzając dowód poprzedniego twierdzenia w tym przedziale, otrzymalibyśmy
+sprzeczność dla każdego
+$\kappa\in(1,2)$, a wraz ze znaną górną granicą uzyskalibyśmy granicę 2.
+\textbf{Tej nierówności dla pełnego theta nie wykazano.}
+Nie jest ona konsekwencją samej dodatniości wrońskianów.
+
+Na przykład jet
+\[
+ (f,f',f'',f''',f'''')=(1,-1,1-\delta,-2,1),\qquad0<\delta<1,
+\]
+ma $P_1=1$, $P_2=\delta$,
+$P_3=1+2\delta+3\delta^2-\delta^3>0$, lecz
+\[
+ T=\delta^2-3\delta-1-\delta^{-1},\qquad
+ \beta_1=2+\delta^{-1}.
+\]
+Wielomian Taylora realizuje te dane i zachowuje ścisłe znaki w małym
+otoczeniu. Nie obala to oszacowania specyficznego dla theta na stałym
+przedziale, ale wyklucza wyprowadzenie go z samych znaków i ograniczonych
+wpisów macierzy.
+
+W modelu $f(t)=(U-t)^{m-1}/\Gamma(m)$, $U>t$, mamy dokładnie
+\[
+ \beta_n=-\frac{m-2n-1}{U-t},\qquad
+ \lambda_n=\frac{n(m-n)}{(U-t)^2}.
+\]
+Dla $m$ proporcjonalnego do $r$ i $U-t$ wielkości $\log r$ daje to
+$L_r\le C r/\log r$. Model spełnia więc potrzebną granicę, ale
+przeniesienie jej na pełne theta jest odrębnym, otwartym krokiem.
+
+\section{Ile składników potrzeba w metodzie dużych pochodnych?}
+Dla $\Phi_N=\sum_{n=1}^N\Phi_n$ i stałego $J=[a,b]$ każda suma jest całkowita
+w zmiennej zespolonej $t$. Na dysku $|z-t|\le R_0$, $t\in J$, połóżmy
+\[
+ A_0=\pi e^{4(b+R_0)},\qquad C_1=e^{b+R_0}(2A_0^2+3A_0).
+\]
+Bezpośrednio $|\Phi_N(z)|\le C_1N^5e^{A_0N^2}$, więc z nierówności Cauchy'ego
+\[
+ \sup_{t\in J}|\Phi_N^{(h)}(t)|
+ \le h!R_0^{-h}C_1N^5e^{A_0N^2}.
+\]
+Wybierając $R_0=\pi/4$ i porównując z amplitudą z części 4, dostajemy
+\[
+ \frac{|\Phi_N^{(h)}(t)|}{A_h}
+ \le\frac{C_1}{c_*}N^5h^{-3/2}
+        \exp(A_0N^2-h\log2).
+\]
+Jeżeli $N/\sqrt h\to0$, prawa strona maleje wykładniczo.
+W punktach dużej amplitudy pominięta reszta dostarcza więc niemal całej
+pochodnej. Również $N\le\alpha\sqrt h$ z dostatecznie małą ustaloną
+$\alpha$ nie wystarcza do odtworzenia tych wartości.
+
+Jest to ograniczenie \emph{metody przybliżania wskazanych dużych pochodnych}.
+Nie wynika z niego, że każdy możliwy dowód przez wyznaczniki wymaga
+takiej samej liczby składników. Dwuskładnikowy przykład $r=14$ nadal jest
+ważnym certyfikatem, lecz sam nie zastępuje analizy rosnących indeksów.
+
+\section{Dodatkowa dokładna redukcja: współczynnik Padégo}
+Niech $b_j=I^{j+1}\Phi(t)$ i
+\[
+ G_t(z)=\int_0^\infty\Phi(t+u)e^{zu}\dd u
+       =\sum_{j\ge0}b_jz^j.
+\]
+Ta funkcja jest całkowita. Dla $m=2q$ odwrócenie indeksów macierzy daje
+krytyczny blok
+\[
+ A_q=[b_{i+j+1}]_{i,j=0}^{q-1},\qquad v=(b_0,\ldots,b_{q-1})^{\mathsf T}.
+\]
+Gdy $A_q$ jest odwracalna, niech $c=A_q^{-1}v$ oraz
+\[
+ Q(z)=z^q-\sum_{j=0}^{q-1}c_jz^{q-1-j},\qquad
+ P(z)=[Q(z)G_t(z)]_{\deg\le q-1}.
+\]
+Równania $A_qc=v$ zerują współczynniki stopni $q,\ldots,2q-1$ w $QG_t$.
+Jest to para Padégo typu $[q-1/q]$, z dopuszczeniem skróceń stopni.
+Współczynnik $z^{q-1}$ w $P$ jest równy $-v^{\mathsf T}A_q^{-1}v$, zatem
+\[
+ \boxed{v^{\mathsf T}A_q^{-1}v
+       =-\lim_{z\to\infty}z\frac{P(z)}{Q(z)}.}
+\]
+Zbieżność aproksymantów na ustalonych zbiorach nie kontroluje automatycznie
+tego współczynnika w nieskończoności. Zbadana praca D. S. Lubinsky'ego
+\emph{Distribution of eigenvalues of Toeplitz matrices with smooth entries}
+(2021) dostarcza informacji o rozkładzie i największych wartościach własnych,
+ale nie daje potrzebnego tutaj oszacowania odwrotności:
+\url{https://lubinsky.math.gatech.edu/Research%20papers/EigenvalueDistbnSmoothMatricesAug262021.pdf}.
+
+W modelu $b_j=U^j/j!$ dokładnie
+\[
+ (A_q^{-1})_{0j}=(-1)^{q-1+j}
+ \frac{(q+j)!}{j!(q-1-j)!U^{j+1}},\qquad 0\le j<q.
+\]
+Tożsamość sprawdza się, mnożąc przez $A_q$: dla wiersza $i\ge1$ otrzymujemy
+różnicę skończoną rzędu $q-1$ wielomianu stopnia $q-i-1$, a dla $i=0$
+różnicę wielomianu monicznego stopnia $q-1$. W szczególności moduły dwóch
+pierwszych wpisów to $q/U$ i $q(q^2-1)/U^2$.
+Końcowy współczynnik Schura w tym modelu wynosi jednak tylko
+$(-1)^{q-1}q/U$. Kontrola sumy musi uwzględniać jej strukturę.
+
+\section*{Stan zakończenia tej próby}
+Tożsamość Schura--Jacobiego i wynik o koniecznym wzroście zostały sprawdzone
+niezależnie, wraz ze znakami, parzystością i przypadkiem słabego $RR$.
+Lemat amplitudy został uzupełniony o jednostajną kontrolę sąsiednich
+indeksów theta. Dołączony skrypt sprawdza dokładną algebrę na wymiernych
+przykładach; nie zastępuje powyższych dowodów i nie jest nowym certyfikatem
+znaku pełnego theta.
+
+\textbf{Nie uzyskano sprzeczności z hipotetycznym $RR_r$ poniżej nachylenia 2.}
+W szczególności nie wykazano nowego dolnego ograniczenia na $m(r)$,
+istnienia granicy ani jej wartości. Wymagane oszacowanie współczynników
+trójdiagonalnych, lub równoważna kontrola odpowiedniej poprawki Schura,
+pozostaje brakującym krokiem.
+\end{document}

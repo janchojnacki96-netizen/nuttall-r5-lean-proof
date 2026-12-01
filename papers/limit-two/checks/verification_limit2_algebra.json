@@ -1,0 +1,63 @@
+{
+  "method": "exact rational arithmetic",
+  "status": "passed",
+  "checks": [
+    {
+      "q": 1,
+      "geronimus": true,
+      "scalar_ratio": true,
+      "border_sign_convention": true,
+      "toda_polynomial_flow": true
+    },
+    {
+      "q": 2,
+      "geronimus": true,
+      "scalar_ratio": true,
+      "border_sign_convention": true,
+      "toda_polynomial_flow": true
+    },
+    {
+      "q": 3,
+      "geronimus": true,
+      "scalar_ratio": true,
+      "border_sign_convention": true,
+      "toda_polynomial_flow": true
+    },
+    {
+      "q": 4,
+      "geronimus": true,
+      "scalar_ratio": true,
+      "border_sign_convention": true,
+      "toda_polynomial_flow": true
+    },
+    {
+      "q": 5,
+      "geronimus": true,
+      "scalar_ratio": true,
+      "border_sign_convention": true,
+      "toda_polynomial_flow": true
+    },
+    {
+      "q": 6,
+      "geronimus": true,
+      "scalar_ratio": true,
+      "border_sign_convention": true,
+      "toda_polynomial_flow": true
+    },
+    {
+      "q": 7,
+      "geronimus": true,
+      "scalar_ratio": true,
+      "border_sign_convention": true,
+      "toda_polynomial_flow": true
+    },
+    {
+      "q": 8,
+      "geronimus": true,
+      "scalar_ratio": true,
+      "border_sign_convention": true,
+      "toda_polynomial_flow": true
+    }
+  ],
+  "limitation": "Finite algebra checks only; the accompanying proof project contains the analytic argument. These checks do not verify its asymptotic estimates."
+}

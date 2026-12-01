@@ -1,0 +1,982 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{polish}
+\usepackage{amsmath,amssymb,hyperref}
+\usepackage[margin=26mm]{geometry}
+\setlength{\emergencystretch}{3em}
+\title{Granica 2: projekt pełnego dowodu}
+\author{Notatka badawcza do projektu Jana Chojnackiego}
+\date{1 grudnia 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Przedstawiamy argument prowadzący do granicy \(\lim_{r\to\infty}m(r)/r=2\).
+Zamiast szacować odwrotność macierzy ponad poziomem krytycznym,
+stosujemy operator różniczkowy wyznaczony przez blok krytyczny
+i liczymy zera otrzymanej funkcji. Potrzebne oszacowania współczynników
+operatora oraz współczynników Toda wyprowadzamy z dodatnich całek,
+porównań krytycznych i dyskretnej wklęsłości. Końcowy krok stanowi
+analiza dokładnej całki Mellina z mnożnikiem zależnym od rzędu.
+RH nie jest założeniem. Jest to projekt dowodu do niezależnego audytu,
+a nie wynik po recenzji ani dowód sformalizowany. W przedstawionym
+łańcuchu nie pozostawiono postulatu o ograniczoności odwrotności
+ani nieudowodnionego oszacowania średniej Schura.
+\end{abstract}
+
+\section{Twierdzenie i układ argumentu}
+
+Niech \(If(t)=\int_t^\infty f(v)\,dv\), a dla \(t\ge0\)
+\[
+ X=\pi e^{4t},\qquad
+ \Phi_n(t)=e^t n^2X(2n^2X-3)e^{-n^2X},\qquad
+ \Phi=\sum_{n\ge1}\Phi_n,\qquad \Psi_m=I^m\Phi.
+\]
+Oznaczamy
+\[
+ H_p(f;t)=[f^{(i+j)}(t)]_{i,j=0}^{p-1},\quad
+ W_p=\det H_p,\quad
+ P_{p,m}=(-1)^{p(p-1)/2}W_p(\Psi_m),\quad P_{0,m}=1.
+\]
+Warunek \(RR_r\) oznacza nieujemność podpisanych minorów jądra
+\(\Psi_m(x+y)\) dla wszystkich rosnących dodatnich węzłów i rzędów
+do \(r\). Przez \(m(r)\) rozumiemy najmniejszy taki poziom całkowania.
+Całkowanie ogonowe zachowuje \(RR_r\), przez wzór Cauchy'ego--Bineta
+dla złożenia z jądrem \(\mathbf1_{\{v>t\}}\).
+
+\textbf{Twierdzenie będące przedmiotem projektu.}
+Dla wszystkich dostatecznie dużych \(r\),
+\[
+ 2r-\frac{3r}{\sqrt{\log\log r}}\le m(r)\le2r,
+ \qquad
+ \lim_{r\to\infty}\frac{m(r)}r=2.
+\]
+Stała 3 jest wygodnym zapasem. Nie wyznaczamy jawnego progu rzędów.
+W dowodzie dolnej granicy wybieramy
+\[
+ \ell=\log\log q,\qquad
+ a=\left\lfloor\frac q{\sqrt\ell}\right\rfloor,\qquad
+ r_q=q+a+2,\qquad m=2q.
+\]
+Zakładamy dla sprzeczności \(RR_{r_q}\) na poziomie \(2q\).
+Skonstruowana poniżej funkcja \(g_a\) ma wtedy najwyżej \(a\) zer
+na każdym przedziale. Analiza theta pokaże, że na jednym ustalonym
+przedziale dodatnim ma ich więcej.
+
+\section{Ścisłość niższych bloków i redukcja do zer}
+
+\subsection{Możliwe zero wyznacznika}
+
+Jeżeli dodatnia funkcja analityczna \(f\) daje globalne słabe \(RR_r\),
+a \(f\) nie spełnia niezerowego równania różniczkowego o stałych
+współczynnikach rzędu co najwyżej \(r-2\), to
+\[
+ (-1)^{p(p-1)/2}W_p(f;t)>0\qquad(1\le p<r,\ t>0).
+\]
+Dowodzimy tego indukcyjnie. Przy \(N=p-1\) i odwracalnym
+\(A=H_N(f;t_0)\), połóżmy
+\[
+ k(x)=(f(t_0+x),\ldots,f^{(N-1)}(t_0+x))^{\mathsf T},
+\]
+\[
+ S(x,y)=f(t_0+x+y)-k(x)^{\mathsf T}A^{-1}k(y),\qquad
+ G(x,y)=\frac{(-1)^NS(x,y)}{x^Ny^N}.
+\]
+Iloraz przedłuża się analitycznie przez osie. Minory z \(N\)
+zlewającymi się węzłami i jednym albo dwoma dodatkowymi węzłami
+dają \(G\ge0\) i \(RR_2\) dla \(G\). Ponadto
+\[
+ G(0,0)=\frac{P_p(t_0)}{(N!)^2P_{p-1}(t_0)}.
+\]
+Gdyby ta wartość była zerowa, minor z wierszami \(x,0\)
+i kolumnami \(0,y\), \(x<0<y\), dawałby
+\(G(x,0)G(0,y)\le0\). Nieujemność i analityczność wymuszają
+\(G(x,0)\equiv0\). Współczynnik przy \(y^N\) w \(S\) daje wtedy
+\(f^{(N)}=\sum_{j<N}b_jf^{(j)}\) ze stałymi \(b_j\),
+sprzecznie z założeniem.
+
+Dla \(f=\Psi_m\) wykluczenie takiego równania wynika z zaniku
+nadwykładniczego wszystkich ustalonych pochodnych. Niezerowy
+wektor rozwiązujący \(v'=Cv\) spełnia
+\(\|v(t)\|\ge e^{-\|C\|(t-T)}\|v(T)\|\), więc nie może
+tak zanikać.
+
+\subsection{Operator krytyczny}
+
+Dla \(f=\Psi_{2q}\) definiujemy moniczny operator rzędu \(q\)
+\[
+ \mathcal{L}_q[y]=
+ \frac{W(f,f',\ldots,f^{(q-1)},y)}
+ {W(f,f',\ldots,f^{(q-1)})},
+ \qquad g_j=\mathcal{L}_q[f^{(q+j)}].
+\]
+Dokładnie
+\[
+ W(g_0,\ldots,g_{k-1})=\frac{W_{q+k}(f)}{W_q(f)}.       \tag{2.1}
+\]
+W dużym wrońskianie zastępujemy ostatnie wiersze operatorami
+\(\mathcal{L}_q,D\mathcal{L}_q,\ldots,D^{k-1}\mathcal{L}_q\).
+Transformacja jest trójkątna z przekątną 1, lewy dolny blok
+znika, a pozostałe bloki mają wyznaczniki jak w (2.1).
+
+Pod \(RR_{q+a+2}\) prawa strona jest niezerowa dla \(k\le a+1\).
+Zatem \(g_0,\ldots,g_a\) stanowią rozszerzony zupełny układ
+Czebyszewa. Kolejne dzielenie przez pierwszą niezerową funkcję,
+różniczkowanie i twierdzenie Rolle'a pokazują, że każda niezerowa
+kombinacja ma najwyżej \(a\) zer z krotnościami. W szczególności
+\[
+                         g_a\ \text{ma\ najwyżej}\ a\ \text{zer}. \tag{2.2}
+\]
+
+\section{Porównania na poziomie krytycznym}
+
+Indeks \([1]\) oznacza pierwszy składnik theta. Potrzebne są
+porównania
+\[
+ e^{-C}\le\frac{P_{p,m}}{P^{[1]}_{p,m}}\le e^C
+             \quad(p\le m/2,\ m\ \text{duże},\ t\ge0),         \tag{3.1}
+\]
+oraz takie samo porównanie dla kofaktorów pierwszej kolumny
+\(A_q=[I^{i+j+2}\Phi]_{i,j<q}\).
+Ilorazy kofaktorów są dodatnie. Nie potrzebujemy \(1+o(1)\).
+
+\subsection{Andréief i normalizacja}
+
+Dla \(L=m-p\), \(a_n=\tfrac12\log n\), połóżmy
+\[
+ R_j(u)=\sum_{a_n<u}n^{-1/2}
+ \left(\frac{(u-a_n)^{j-1}}{(j-1)!}
+             -\frac{(u-a_n)^j}{j!}\right).
+\]
+Z \(2\Phi=-(D+1)\sum_n e^tn^2Xe^{-n^2X}\) i wzoru Andréiefa,
+po odwróceniu wierszy i zmianie zmiennych, dostajemy
+\[
+ P_{p,m}=
+ \frac{(Xe^t/2)^p(4X)^{p(p-1)/2}}{p!}
+ \int \det[R_{L+j}(u_i)]_{i,j=0}^{p-1}
+ \Delta(e^{4\mathbf u})\prod_i e^{5u_i-Xe^{4u_i}}\,d\mathbf u.
+                                                               \tag{3.2}
+\]
+Dla początkowych \(k\) funkcji połóżmy
+\[
+ N=L+k-1,\quad M=N-1,\quad
+ d=m-2p,\quad g=M-2(k-1)=d+p-k\ge0.
+\]
+Odwrócenie kolumn ich wrońskianu daje macierz pochodnych \(R_N\).
+W szeregu dwuzmiennym podstawiamy
+\(u+uw/(1-w)+uz/(1-z)\). Po dodatnich transformacjach
+trójkątnych i normalizacji dwumianowej pojedyncze przesunięcie
+\(b=a_n/u\) daje
+\[
+ C_b(i,j)=
+ \frac{[w^iz^j](1-wz-b(1-w)(1-z))^M}
+ {\sqrt{\binom{M}{i}\binom{M}{j}}},
+\]
+\[
+ A_b=C_b-\frac uN(V_bC_b+C_bV_b^{\mathsf T}),\quad
+ V_b=U-\frac{1+b}{2}I,\quad
+ U_{ij}=\mathbf1_{\{j\le i\}}\sqrt{\binom{M}{j}/\binom{M}{i}}.         \tag{3.3}
+\]
+Wzór na poprawkę wynika z dokładnego dzielenia wyrażenia
+dwuliniowego przez \((1-w)(1-z)\). Mamy \(C_0=J_k\),
+gdzie \(J_k=\operatorname{diag}((-1)^i)\).
+
+\subsection{Oszacowanie śladowe}
+
+Dla \(s=\sqrt{(1-b)/(1+b)}\) macierz o wierszach
+\((\sqrt{1-b^2},b),(b,-\sqrt{1-b^2})\) jest ortogonalna.
+Jej \(M\)-ta potęga symetryczna \(T\) daje
+\[
+ C_b(i,j)=s^{M-i-j}T_{ij},\quad
+ \|C_b\|\le s^g,\quad
+ \|C_b\|_*\le s^g/(1-s^2).
+\]
+Norma z gwiazdką to suma wartości singularnych.
+Ponadto \(U_{ij}\le e^{-(i-j)^2/N}\), więc
+\(2\|V_b\|\le1+\sqrt{\pi N}\).
+Na \(u\le B=O(\log m)\) poprawka kosztuje względnie
+\(1+O(B/\sqrt m)\).
+
+Wzmocnienie potrzebne do sumowania brzmi
+\[
+ \|C_b\|_*\le Cb^{-2}s^{g/2}
+ \left(e^{-b\sqrt M/32}
+       +\frac1{\sqrt{1-b^2}\,b\sqrt M}\right).                 \tag{3.4}
+\]
+Dla indeksów \(M/2-i,M/2-j\le\sqrt M/16\) oszacowanie
+współczynnika na okręgu jednostkowym daje
+\(|T_{ij}|\le C/(\sqrt{1-b^2}\,b\sqrt M)\).
+Logarytm modułu odpowiedniego wielomianu jest najwyżej
+\(\beta x-Mx^2/8\le4\beta^2/M-Mx^2/16\),
+\(x=2b\sqrt{1-b^2}\cos\theta\).
+Poza tym obszarem wyciągamy z \(s^{M-i-j}\) czynnik
+\(e^{-b\sqrt M/32}\). Suma pozostałych wag geometrycznych
+jest najwyżej \(Cb^{-2}s^{g/2}\), co dowodzi (3.4).
+
+Niech \(K=\lfloor e^{2u}\rfloor\). Ostatnie aktywne przesunięcie
+ma \(b\ge\log2/\log3\), zatem \(s\le\rho<1\).
+Suma norm śladowych wcześniejszych przesunięć jest najwyżej
+\[
+ \eta_m e^{-a_2g/(2B)},\qquad
+ \eta_m=C\left(\frac{B^{7/2}e^B}{\sqrt m}
+                  +B^2e^Be^{-c\sqrt m/B}\right).
+\]
+Dla \(B=\tfrac14\log(C_0m\log m)\), \(\eta_mB^2=o(1)\).
+Droga od \(A_0\) do pełnej sumy pozostaje w odległości
+operatorowej \(1/\sqrt2+o(1)\) od \(J_k\).
+Odwrotności wzdłuż drogi są ograniczone; całkowanie
+pochodnej logarytmu wyznacznika daje
+\[
+ \left|\log\frac{W_k(R)}{W_k(R^{[1]})}\right|
+ \le CK^{-1/2}\rho^{d+p-k}
+           +C\eta_m e^{-a_2(d+p-k)/(2B)}=:E_k.                \tag{3.5}
+\]
+Pierwszy składnik pomijamy, gdy \(K=1\).
+
+\subsection{Wszystkie potrzebne minory i ogon}
+
+Wagi kanoniczne to \(w_1=W_1\) i
+\(w_k=W_kW_{k-2}/W_{k-1}^2\).
+Pełna rodzina i pierwszy model są identyczne na \((0,a_2)\);
+ich niższe stałe całkowania przy końcu 0 są jednakowe i zerowe.
+Każdy minor dowolnego podzbioru kolumn ma dodatnią reprezentację
+przez iterowane całki. Waga \(w_k\) występuje najwyżej \(p-k+1\)
+razy; \(p\) oznacza tu rozmiar całej rodziny, nie wybranego minoru.
+W zastosowaniu do kofaktora cała rodzina ma rozmiar \(q\),
+a minor rozmiar \(q-1\).
+Logarytm ilorazu minorów jest więc ograniczony przez
+\[
+                   4\sum_{k=1}^p(p-k+1)E_k\le C.
+\]
+Niższe wrońskiany są ciągłe w węzłach \(a_n\);
+najwyższy potrzebny jest prawie wszędzie.
+Lokalna bezwzględna ciągłość wystarcza do iterowania całek.
+
+Po zamrożeniu innych węzłów część zależna od \(u\) jest sumą
+\(\sum_{a_n<u}n^{-1/2}Q(u-a_n)\) dla jednego wielomianu
+stopnia \(O(m)\). Na ustalonym przedziale
+\([b_0,b_1]\subset(0,a_2)\) pozostaje samo \(Q\).
+Faktoryzacja wielomianu i Jensen dla średnich logarytmów
+odległości od pierwiastków dają dodatnią dolną granicę
+odniesienia. Te same współczynniki i zamrożone węzły skracają
+się w oszacowaniu ogona. Jego iloraz względem odniesienia
+jest najwyżej
+\[
+ \exp\{Cm\log m-X(e^{4B}/2-e^{4b_1})\}\le e^{-cm\log m}
+\]
+po powiększeniu \(C_0\). Masa poza kostką jest najwyżej
+\(p\eta\) razy całkowita masa bezwzględna, zatem najwyżej
+\(p\eta/(1-p\eta)\) razy dodatnia masa centralna.
+Dowodzi to (3.1).
+
+W kofaktorze pierwszej kolumny, po usunięciu wiersza 0,
+pozostają kolejne wiersze. Po odwróceniu są kolejnymi
+pochodnymi \(e^tXe^{-X}\), których wyznacznik daje
+\(\Delta(e^{4\mathbf u})\). Występuje podzbiór kolumn
+\(R_q,\ldots,R_{2q-1}\), więc poprzedni argument obejmuje
+również porównanie kofaktorów.
+
+\section{Dodatni model i odwrotne momenty}
+
+Dla \(L=m-p>0\) dokładna całka pierwszego składnika to
+\[
+ P^{[1]}_{p,m}=C_{p,m}(t)\int
+ \prod_i u_i^{L-1}e^{5u_i-Xe^{4u_i}}
+ \Delta(\mathbf u)\Delta(e^{4\mathbf u})G_{p,m}(\mathbf u)
+ \,d\mathbf u,                                             \tag{4.1}
+\]
+\[
+ C_{p,m}=
+ \frac{4^{p(p-1)/2}e^{pt}X^{p+p(p-1)/2}}
+ {2^pp!\prod_{j=0}^{p-1}\Gamma(L+j)},\qquad
+ G_{p,m}=\mathbb E\prod_i(1-u_i/Y),\quad Y\sim\Gamma(m,1).
+\]
+Rozwinięcie wyznacznika \(u_i^j(1-u_i/(L+j))\) daje przy
+\((-1)^se_s(\mathbf u)\) współczynnik
+\(\Gamma(m-s)/\Gamma(m)\), co dowodzi wzoru.
+Na \(u_i\le B=O(\log m)\) część \(Y\ge m/2\) daje
+co najmniej \(\tfrac12(1-2B/m)^p\), a moduł części \(Y<B\)
+jest najwyżej \(B^m/((m-p)\Gamma(m))\).
+Stąd centralna gęstość jest dodatnia dla dużego \(m\), \(p<m\).
+Ogon jest względnie wykładniczo mały, więc wyznaczniki
+pierwszego modelu używane dalej są ściśle dodatnie.
+W tym jednoskładnikowym argumencie ogonowym potrzebujemy tylko
+stopnia wielomianu co najwyżej \(m-1\) oraz \(p<m\);
+po powiększeniu stałej odcięcia nie obowiązuje ograniczenie
+\(p\le m/2\) z porównania pełnej theta.
+
+Jeżeli liczba zmiennych jest \(O(q)\), \(\alpha\asymp q\),
+a gęstość jest proporcjonalna do
+\[
+ \prod_i u_i^\alpha e^{5u_i-Xe^{4u_i}}
+             |\Delta(\mathbf u)\Delta(e^{4\mathbf u})|,
+\]
+to, jednostajnie w zamrożonych węzłach,
+\[
+ \mathbb E[u_i^{-k}\mid\text{pozostałe\ zmienne}]
+            \le C_k/(\log q)^k,\qquad k=1,2.                 \tag{4.2}
+\]
+Stałe mogą zależeć od ustalonego zwartego przedziału \(t\).
+Dla dowodu połóżmy \(U=\tfrac14\log(q/X)\).
+Masę przy \(u<\delta U\), z dodatkowym \(u^{-k}\),
+porównujemy z masą na \([U/3,2U/3]\).
+Średnie logarytmów \(|u-v|/(U+v)\) oraz
+\(1-e^{-4|u-v|}\) są ograniczone od dołu jednostajnie w \(v\).
+Jensen daje dolną granicę mianownika z kosztem \(e^{-Cq}\),
+a czynnik \(u^\alpha\) daje
+\((3\delta)^{\alpha-k+1}\) w liczniku.
+Mała stała \(\delta\) czyni tę część wykładniczo małą.
+Na \(u\ge\delta U\) wystarcza bezpośrednia granica dla \(u^{-k}\).
+Argument działa też na centralnej kostce.
+
+Dołączenie \(G_{p,m}\), przy \(m\asymp q\), \(m-p\asymp q\),
+zachowuje (4.2). Po zamrożeniu innych współrzędnych
+\[
+ G_{p,m}(u,\mathbf v)=A(\mathbf v)-uH(\mathbf v),
+                    \qquad 0<H/A\le C/m.                    \tag{4.3}
+\]
+Rozcięcie całki gamma przy \(Y=m/2\) dowodzi tych nierówności.
+Na \(u\le B\) gęstość warunkowa zmienia się najwyżej
+o czynnik \((1-CB/m)^{-1}\).
+
+\section{Kształt kolumn odwrotności w pierwszym modelu}
+
+Dla \(A_q^{[1]}=[I^{i+j+2}\Phi_1]\) oznaczmy
+\(C_{q,j}^{[1]}=(A_q^{[1]})^{-1}_{j0}\) i
+\(b_q^{[1]}=|C_{q,0}^{[1]}|\).
+Zachodzi
+\[
+ \frac{|C_{q,j}^{[1]}|}{b_q^{[1]}}
+ \le q^C\frac{(Cq^2/\log q)^j}{j!},\qquad
+ \operatorname{sgn}C_{q,j}^{[1]}=(-1)^{q-1+j}.                 \tag{5.1}
+\]
+Dla innego wektora \(d=(A_q^{[1]})^{-1}
+(I\Phi_1,\ldots,I^q\Phi_1)^{\mathsf T}\) mamy
+\[
+ |d_j|\le q^C\frac{(Cq^2/\log q)^{j+1}}{(j+1)!},
+                 \qquad\operatorname{sgn}d_j=(-1)^j.         \tag{5.2}
+\]
+W szczególności \(d_0>0\). Nie oszacowujemy amplitudy
+\(b_q^{[1]}\), której nie będziemy potrzebowali.
+
+Niech \(R_j^{[1]}=u^{j-1}/\Gamma(j)-u^j/\Gamma(j+1)\),
+\(v_j=u^{L+j-1}/\Gamma(L+j)\).
+Dokładnie
+\[
+ \frac{W(R_L^{[1]},\ldots,R_{L+k-1}^{[1]})}
+ {W(v_0,\ldots,v_{k-1})}
+ =Q_k(u)=\mathbb E(1-u/Y)^k,\quad Y\sim\Gamma(L+k,1).          \tag{5.3}
+\]
+W rozwinięciu wieloliniowym przeżywają tylko końcowe ciągi
+kolumn, w których wybrano wyższy stopień; pozostałe mają
+powtórzony stopień. Daje to (5.3) wraz z czynnikiem
+\(\binom{k}{s}\Gamma(L+k-s)/\Gamma(L+k)\).
+
+Dodatnia część całki gamma, po podstawieniu \(Y=u+z\), wynosi
+\[
+ Q_k^+(u)=e^{-u}\sum_{j=0}^{L-1}
+ \binom{L-1}{j}u^j\frac{\Gamma(L+k-j)}{\Gamma(L+k)}.
+\]
+Wagi tej sumy mają malejące ilorazy
+\[
+ \lambda_j=\frac{(j+1)a_{j+1}}{a_j}
+       =u\frac{L-1-j}{L+k-1-j}\le u.
+\]
+Rozkład \(j\) jest zdominowany przez Poissona o średniej \(u\);
+ponadto \(\operatorname{Var}(j)=\mathbb Ej+
+\operatorname{Cov}(j,\lambda_j)\le u\).
+Dla \(F(k)=\log Q_k^+(u)\), traktując \(k\) jako rzeczywiste,
+różniczkowanie wag daje
+\[
+ |F'(k)|\le Cu/L+e^{-cL\log L},\qquad
+ 0\le F''(k)\le Cu/L^2+e^{-cL\log L}.                         \tag{5.4}
+\]
+Pochodna logarytmu wagi to
+\(-\sum_{s=1}^j(L+k-s)^{-1}\).
+Po stałym przedłużeniu jej wartości od \(j=\lfloor L/2\rfloor\)
+otrzymujemy funkcję \(2/L\)-Lipschitz; jej wariancję ogranicza
+\(4u/L^2\). Błąd usuniętego ogona jest \(e^{-cL\log L}\),
+co pozostaje prawdą po pomnożeniu przez potęgi \(\log L\).
+Część \(Y<u\) w (5.3) jest tak samo mała.
+
+Z (5.4) błędy pierwszej wagi kanonicznej są \(O(B/L)\),
+a następnych \(O(B/L^2)\).
+Przy \(L\asymp q\), \(B=O(\log q)\), porównanie wszystkich
+potrzebnych minorów z monomianami kosztuje więc \(e^{CB}=q^C\).
+Ogon kontrolujemy jak wcześniej.
+
+Wzory Cramera stają się ilorazami dodatnich całek. Dla kofaktora
+pomijającego kolumnę \(j\), względem kofaktora pomijającego
+kolumnę 0, iloraz monomianowy wynosi
+\[
+ \frac{\Gamma(q+j)}{\Gamma(q)}
+                  \mathbb E e_j(1/u_1,\ldots,1/u_{q-1}).
+\]
+Wielokrotne warunkowanie w (4.2) daje
+\(\mathbb E e_j(1/\mathbf u)\le\binom{q-1}{j}(C/\log q)^j\).
+To dowodzi (5.1), wraz ze znakiem z porządkowania kolumn.
+
+W (5.2) wstawiana kolumna to \(R_{q-1}^{[1]}\);
+używamy rozszerzonej rodziny
+\(R_{q-1}^{[1]},\ldots,R_{2q-1}^{[1]}\).
+Jej indeks bazowy nadal jest porównywalny z \(q\), więc ten sam
+dowód obowiązuje. Posortowanie nowej kolumny daje \((-1)^j\),
+a iloraz monomianowy to
+\[
+ \frac{\Gamma(q+j)}{\Gamma(q-1)}
+                   \mathbb E e_{j+1}(1/u_1,\ldots,1/u_q).
+\]
+Otrzymujemy (5.2), włącznie ze ścisłym znakiem.
+
+\section{Stały deficyt i dyskretna wklęsłość}
+
+Jeżeli \(\Psi_{2p-h}\) jest \(RR_{p+1}\), gdzie \(h=1\) albo \(2\),
+to na każdym ustalonym dodatnim przedziale
+\[
+                  P_{p,2p-h}\le C_hP^{[1]}_{p,2p-h}.         \tag{6.1}
+\]
+Wystarcza porównanie (3.1) przez stały czynnik.
+Tożsamość Desnanota--Jacobiego brzmi
+\[
+ P_{p,m}^2-P_{p,m-1}P_{p,m+1}
+                        =P_{p+1,m+1}P_{p-1,m-1}.
+\]
+Dla indeksów \(m=2p-h+1,\ldots,2p\) wszystkie czynniki
+w tej tożsamości leżą na poziomach co najmniej \(2p-h\)
+i są nieujemne. Są to dokładnie indeksy potrzebne do
+dyskretnej wklęsłości, która daje
+\[
+ \log P_{p,2p-h}
+       \le(h+1)\log P_{p,2p}-h\log P_{p,2p+1}.               \tag{6.2}
+\]
+Przy ewentualnych zerach dowodzimy nierówności poza izolowanymi
+zerami i przechodzimy przez ciągłość. Identyczne zerowanie
+wrońskianu wymusiłoby równanie o stałych współczynnikach,
+wykluczone w sekcji 2.
+
+Ekstrapolację pierwszego modelu kontroluje dodatnia miara.
+Połóżmy
+\[
+ F_p(m)=\log\Gamma(m)+
+                     \sum_{j=0}^{p-1}\log\Gamma(m-p+j).
+\]
+W (4.1) ograniczmy \(u_i<B\), \(Y>B\), z jednym wspólnym
+\(B=\tfrac14\log(C_0p\log p)\) dla wszystkich używanych \(m\).
+Błąd względny wynosi \(e^{-cp\log p}\).
+Po pomnożeniu przez \(e^{F_p(m)}\), z dokładnością do czynnika
+niezależnego od \(m\), pozostaje dodatni moment
+\[
+ Z_p(m)=\int\left(Y\prod_i u_i\right)^{m-p-1}\,d\nu,
+\]
+\[
+ d\nu=\mathbf1_{\{0<u_i<B,\ Y>B\}}e^{-Y}\prod_i(Y-u_i)
+ \prod_i e^{5u_i-Xe^{4u_i}}
+          \Delta(\mathbf u)\Delta(e^{4\mathbf u})\,d\mathbf u\,dY.
+\]
+Hölder daje wypukłość \(\log Z_p\). Dokładnie
+\[
+ F_p(m+1)-2F_p(m)+F_p(m-1)=\log\frac m{m-p-1}.
+\]
+Dla ustalonego \(h\) różnica ekstrapolacyjna jest więc ograniczona;
+wynosi \(\tfrac12h(h+1)\log2+O_h(1/p)\).
+Podstawienie do (6.2), z (3.1), dowodzi (6.1).
+Współczynnik przy ostatnim logarytmie wynosi \(h\).
+
+\section{Rzeczywiste współczynniki poprawki dla pełnej theta}
+
+Zapiszmy
+\[
+ h_i=I^{i+1}\Phi,\quad
+ A_q=[h_{i+j+1}]_{i,j<q},\quad
+ v=(h_0,\ldots,h_{q-1})^{\mathsf T},\quad c=A_q^{-1}v.
+\]
+Dla indeksów ujemnych przyjmujemy \(h_{-j}=(-D)^{j-1}\Phi\).
+Wtedy dokładnie
+\[
+ g_a=\Phi^{(a)}-(-1)^a\sum_{j=0}^{q-1}c_jh_{j-a},\qquad
+ p_q(z)=z^q+\sum_{j=0}^{q-1}(-1)^jc_jz^{q-j-1}.              \tag{7.1}
+\]
+Wielomian \(p_q\) jest symbolem \(\mathcal{L}_q\).
+Wektora \(c\) nie utożsamiamy z pierwszą kolumną \(A_q^{-1}\).
+
+Niech \(C_q(x)=\sum_{j<q}(A_q^{-1})_{j0}x^j\),
+\(D_q=C_{q+1}-C_q\), \(b_q=|C_q(0)|\). Dokładna tożsamość
+Geronimusa ma postać
+\[
+ Q_q(x):=1-\sum_{j<q}c_jx^{j+1}
+       =\frac{D_q(x)}{D_q(0)}-\gamma_qxC_q(x),               \tag{7.2}
+\]
+\[
+ \gamma_q=(-1)^q\frac{P_{q+1,2q+1}}{P_{q,2q+1}},
+ \qquad b_q=\frac{P_{q-1,2q}}{P_{q,2q}},
+ \qquad |D_q(0)|=b_q+b_{q+1}.                              \tag{7.3}
+\]
+Wielomian \(D_q/D_q(0)\) jest unormowanym wielomianem
+ortogonalnym dla funkcjonału \(x\mathcal L\), gdzie
+\(\mathcal L(x^i)=h_i\); odjęcie \(\gamma_qxC_q\) narzuca
+brakujący warunek ortogonalności dla \(\mathcal L\).
+To dowodzi (7.2). Znaki pierwszych kolumn dają ostatnią
+równość (7.3), więc nie ma odejmowania bliskich dodatnich liczb.
+Wzór determinantowy, czyli równoważnie reguła Cramera, daje
+\[
+ \gamma_q=\frac{\mathcal L[D_q]}{D_q(0)}
+ =\frac{\det[h_{i+j}]_{0\le i,j\le q}}
+        {\det[h_{i+j+2}]_{0\le i,j<q}},
+\]
+co po odwróceniu indeksów daje podpisany iloraz w (7.3).
+
+Porównania kofaktorów i (5.1) dają te same wielomianowe
+oszacowania znormalizowanych współczynników \(C_q,C_{q+1}\)
+dla pełnej theta. Przechodzą one też na \(D_q/D_q(0)\).
+Do opanowania drugiego składnika (7.2) potrzebny jest tylko
+jeden skalar \(|\gamma_q|b_q\).
+
+Przy \(RR_{q+a+2}\) możemy użyć (6.1) z \(p=q+1,h=1\),
+po dodatkowym całkowaniu. Z (7.3) i porównań krytycznych
+\[
+                    |\gamma_q|b_q
+                     \le C|\gamma_q^{[1]}|b_q^{[1]}.
+\]
+W pierwszym modelu \(c_0^{[1]}>0\) z (5.2).
+Dla \(d_1=[x]D_q^{[1]}/D_q^{[1]}(0)<0\) tożsamość (7.2)
+i przeciwne znaki \(\gamma_q^{[1]}\), \(C_q^{[1]}(0)\) dają
+\[
+             c_0^{[1]}=|d_1|-|\gamma_q^{[1]}|b_q^{[1]}>0.
+\]
+Zatem \(|\gamma_q^{[1]}|b_q^{[1]}<|d_1|\), a ten współczynnik
+kontroluje (5.1). W rezultacie
+\[
+ |c_{l-1}(t)|\le E_q\frac{K_q^l}{l!},\qquad
+ E_q\le q^C,\quad K_q=Cq^2/\log q,\quad 1\le l\le q.         \tag{7.4}
+\]
+Czynnik \(l\) powstały z \(1/(l-1)!\) wchłaniamy przez \(2K_q\).
+Nie użyto oszacowania \(b_q\) ani odwrotności większego bloku.
+
+\section{Krzywizny Toda z dodatniej całki}
+
+Dla \(f=\Psi_{2q}\) połóżmy
+\[
+ \lambda_j=\frac{P_{j+1,2q}P_{j-1,2q}}{P_{j,2q}^2},
+ \qquad
+ \beta_j=\left(\log\frac{P_{j+1,2q}}{P_{j,2q}}\right)'.
+\]
+Potrzebne jest
+\[
+              0\le\lambda_j(t)\le Cq^2/\log^2q
+                              \quad(1\le j\le q).           \tag{8.1}
+\]
+Nie postulujemy ograniczenia każdego \(\beta_j\).
+Najpierw rozpatrzmy pierwszy model. W (4.1) zmieniamy
+zmienne na \(s_i=t+u_i\). Wszystkie wykładnicze prefaktory
+zależne od \(t\) skracają się. Zależność podcałkowa od \(t\)
+zostaje tylko w \(\prod(s_i-t)^{L-1}G_{p,2q}(s_i-t)\).
+Ograniczamy \(s_i<S_q=\log q+C_J\), niezależnie od \(t\);
+otrzymujemy dodatnią całkę \(Z_c(t)\).
+Dolne wyrazy brzegowe znikają, bo \(L-1\ge q-2>2\).
+
+Dla \(D=\sum_i\partial_{u_i}\) oraz
+\(F=(L-1)\sum_i\log u_i+\log G\) zachodzi dokładnie
+\[
+ (\log Z_c)''=\mathbb E_cD^2F+\operatorname{Var}_c(DF).
+\]
+Wariancja jest nieujemna, stąd
+\[
+ -(\log Z_c)''
+ \le(L-1)\mathbb E_c\sum_i u_i^{-2}
+                       +\mathbb E_c|D^2\log G|
+ \le Cq^2/\log^2q.                                       \tag{8.2}
+\]
+Pierwszy składnik kontroluje (4.2)--(4.3).
+Drugi jest \(O(1)\): na \(Y\ge q\) usunięcie jednego lub
+dwóch czynników w całce gamma kosztuje \(O(q^{-1})\),
+\(O(q^{-2})\); liczby składników są \(O(q)\), \(O(q^2)\).
+Pozostała część jest wykładniczo mała względem dodatniej masy.
+
+Ogon przy \(s_i>S_q\) ma wagę \(e^{-cq^4}\).
+Jego pierwsze dwie pochodne kosztują najwyżej \(e^{Cq^2\log q}\).
+Masa centralna jest co najmniej \(e^{-Cq^2\log q}\):
+umieszczamy uporządkowane węzły w rozłącznych małych
+podprzedziałach ustalonego przedziału. W szczególności ilorazy
+dwóch pochodnych ogona przez \(Z_c\) są \(e^{-cq^4}\).
+Po przejściu do drugich pochodnych logarytmów błąd nadal
+jest tak mały. Toda daje
+\[
+ \lambda^{[1]}_{p,2q}=-(\log P^{[1]}_{p,2q})''
+                       \le Cq^2/\log^2q,\qquad p\le q+1.
+\]
+Dla \(j<q\) w (8.1) trzy wyznaczniki porównujemy przez (3.1).
+Dla \(j=q\) potrzebny \(P_{q+1,2q}\) kontroluje (6.1)
+z \(p=q+1,h=2\). Obejmuje to ważny współczynnik brzegowy
+\(\lambda_q\); stały czynnik w porównaniu wystarcza.
+
+\section{Pas dla pierwiastków zamiast normy odwrotności}
+
+Macierz Jacobiego dla funkcjonału pochodnych ma postać
+\[
+ J_q=\operatorname{diag}(\beta_0,\ldots,\beta_{q-1})+iB_q,
+ \qquad B_q(j-1,j)=B_q(j,j-1)=\sqrt{\lambda_j}.
+\]
+Jej wielomian charakterystyczny to \(p_q\).
+Nie jest to macierz hermitowska. Z (8.1), dla
+\(\mathcal R_q=Cq/\log q\), mamy jednak
+\[
+ |\Im\rho|\le2\mathcal R_q
+ \quad\text{dla\ każdego\ pierwiastka}\ \rho\ \text{wielomianu}\ p_q,
+\]
+\[
+ \|(zI-J_q)^{-1}\|_2
+ \le\frac1{|\Im z|-2\mathcal R_q}
+               \quad(|\Im z|>2\mathcal R_q).                 \tag{9.1}
+\]
+Dowód wykorzystuje część urojoną formy
+\(\langle(zI-J_q)v,v\rangle\), bez założenia normalności macierzy.
+
+Niech \(\psi_q(z)=p_q(z)/z^q=Q_q(-1/z)\).
+Z (7.4), \(|Q_q(w)|\le E_qe^{K_q|w|}\), \(Q_q(0)=1\).
+Jensen na okręgach o promieniach \(1/x,2/x\) daje
+\[
+ \#\{\rho:|\rho|\ge x\}\le C(\log E_q+K_q/x).
+\]
+Łącząc to z ograniczeniem liczby pierwiastków przez \(q\),
+i całkując po \(x\), dostajemy
+\[
+ M_q:=\sum_\rho\min(1,|\rho|/a)
+ \le C\left[\log E_q+\frac{K_q}{a}
+          \left(1+\log\frac{aq}{K_q}\right)\right]=o(a).       \tag{9.2}
+\]
+Na każdym ustalonym zwartym obszarze \(|\Im z|\ge c>0\)
+funkcja \(\psi_q(az;t)\) nie ma zer, a
+\[
+ |\partial_z^k\log\psi_q(az;t)|\le C_kM_q,\quad k\ge1.         \tag{9.3}
+\]
+Dla małych pierwiastków rozwijamy \(\log(1-\rho/(az))\);
+dla dużych stosujemy (9.1). Na \(z=iv\), \(v>0\) ustalonym,
+każdy czynnik ma dodatnią część rzeczywistą. Suma logarytmów
+głównych daje kanoniczną, ciągłą w \(t\) gałąź i
+\[
+ |\arg\psi_q(iav;t)|\le CM_q,\qquad
+ e^{-Cq\mathcal R_q/a}\le|\psi_q(iav;t)|
+                              \le E_qe^{K_q/(av)}.            \tag{9.4}
+\]
+Logarytmy obu granic są \(o(a)\).
+
+Kontrola zmienności względem \(t\) jest konieczna.
+Dokładny przepływ wielomianów ortogonalnych to
+\[
+                 \partial_t p_q(z;t)=\lambda_q(t)p_{q-1}(z;t).
+\]
+Różniczkujemy ortogonalność; jedyny pozostały składnik
+stopnia mniejszego od \(q\) to \(p_{q-1}\), ze współczynnikiem
+równym minus ilorazowi formalnych norm, czyli \(\lambda_q\).
+Z tożsamości kofaktorowej oraz (9.1),
+\[
+ \partial_t\log\psi_q(z;t)
+       =\lambda_q[(zI-J_q)^{-1}]_{q-1,q-1},
+\]
+\[
+ |\partial_t\partial_z^k\log\psi_q(az;t)|
+                      \le C_k\mathcal R_q^2/a=o(a).           \tag{9.5}
+\]
+Pochodne po \(z\) w ostatnim wzorze dotyczą zmiennej skalowanej.
+Nie różniczkujemy \(\lambda_q\) ani nie ograniczamy \(\beta_j\).
+
+\section{Całkowe i dalekie składniki poprawki}
+
+Niech \(r_0=\pi/8\), \(A_a=a^{3/2}a!r_0^{-a}\).
+Jednostajnie dla \(1\le k\le q\), \(t\ge0\),
+\[
+                       I^k\Phi(t)\le C(\log q)^k/k!.
+\]
+Rozcinamy całkę przy \(u=\log q\): na pierwszej części
+wystarcza ograniczoność \(\Phi\), na drugiej zanik \(e^{-ce^{4u}}\).
+Z (7.4) część całkowa w (7.1) jest najwyżej
+\[
+          C E_q\frac{K_q^a}{a!}\exp(2\sqrt{K_q\log q}).
+\]
+Logarytm jej ilorazu przez \(A_a\) jest najwyżej
+\[
+ Cq+a\log(CK_q/a^2)
+                  =-(1+o(1))q\sqrt{\log\log q}.               \tag{10.1}
+\]
+
+Połóżmy \(B=\lfloor a/\sqrt\ell\rfloor\).
+W części różniczkowej odrzucamy wyrazy o \(l>B\).
+Na dowolnym ustalonym okręgu promienia \(b<r_0\) suma modułów
+wszystkich modów theta jest ograniczona. Cauchy oraz
+\((a-l)!/a!\le(e/a)^l\) dają dla odrzucanej sumy
+\[
+ C E_q A_a e^{C_ba}
+               \sum_{l>B}(C_bK_q/a)^l/l!
+                         \le A_a e^{-(1+o(1))q}.             \tag{10.2}
+\]
+Użyliśmy \(B\log(Ba/(CK_q))=(1+o(1))q\).
+Granica obejmuje sumę modułów osobnych modów.
+
+Potrzebny elementarny fakt o pochodnych theta, jednostajny
+na każdym ustalonym zwartym \(J\subset(0,\infty)\), brzmi:
+jeśli \(a_*=2/\pi\) i \(|\log(X_n/(ha_*))|\ge\delta>0\),
+to suma modułów takich \(h\)-tych pochodnych wynosi najwyżej
+\[
+                     C h^C h!r_0^{-h}e^{-\gamma h}.          \tag{10.3}
+\]
+Dla dowodu z Cauchy'ego używamy zmiennej \(w=4z\).
+Na okręgu \(|w|=R=\pi/2\) minimum \(\Re e^w\) jest zerowe
+i występuje tylko przy \(w=\pm iR\). Pochodna tego minimum
+po promieniu w \(R\) wynosi \(-1\).
+Dla \(X_n/h<a_*e^{-\delta}\) nieznacznie zwiększamy promień,
+a dla \(X_n/h>a_*e^\delta\) zmniejszamy go.
+W obu przypadkach uzyskujemy stałą stratę wykładniczą
+względem \(R^{-h}\); w drugim pozostaje czynnik \(e^{-cX_n}\),
+pozwalający sumować duże \(n\). Prefaktory kosztują tylko potęgę \(h\).
+
+Jeżeli mod jest daleki dla rzędu \(a\), pozostaje daleki
+dla każdego \(h=a-l\), \(l\le B=o(a)\), z \(\delta/2\)
+zamiast \(\delta\). Z (10.3), po zsumowaniu współczynników,
+łączny wkład wynosi
+\[
+                             A_a e^{-\gamma a+o(a)},         \tag{10.4}
+\]
+bo \(\sum_l(CK_q/a)^l/l!\le e^{CK_q/a}=e^{o(a)}\).
+Obejmuje to także mody o naturalnych siodłach przy małych
+częstotliwościach. Nie zakładamy dla nich globalnej asymptotyki Mellina.
+
+\section{Dokładna całka Mellina i ruchome maksimum}
+
+Dla \(\Re\zeta=-u<-1\) mamy dokładnie
+\[
+ \Phi_n(t)=\frac1{2\pi i}\int M_n(\zeta)e^{\zeta t}\,d\zeta,
+\]
+\[
+ M_n(\zeta)=
+ -\frac{1+\zeta}{8}\Gamma\left(\frac{5-\zeta}{4}\right)
+                            (\pi n^2)^{(\zeta-1)/4}.
+\]
+Podstawienie \(y=\pi n^2e^{4t}\) dowodzi wzoru.
+Całkowanie ogonowe mnoży transformatę przez \(-1/\zeta\).
+Indywidualny przekształcony mod ma więc reprezentację
+\[
+ g_{a,n}(t)=\frac1{2\pi i}
+ \int\zeta^a\psi_q(\zeta;t)M_n(\zeta)e^{\zeta t}\,d\zeta.     \tag{11.1}
+\]
+Współczynniki operatora są zamrożone w rzeczywistym \(t\).
+
+Dla bliskich modów piszemy \(X_n=aa_*e^x\), \(|x|\le\delta\),
+i \(\zeta=az\). Stirling daje fazę
+\[
+ S(z,x)=\log z-\frac z4
+               \log\left(\frac{-z}{4a_*e^x}\right)+\frac z4.
+\]
+Przy \(x=0\) siodła to \(z_\pm=\pm i8/\pi\), a
+\[
+                  \Re S(iy,0)=\log|y|-\pi|y|/8.
+\]
+Są to dokładnie dwa ścisłe maksima. Dla górnego siodła połóżmy
+\[
+ S_q(z,x,t)=S(z,x)+
+ \frac{\log\psi_q(az;t)-\log\psi_q(az_+;t)}a.
+\]
+Z (9.3)--(9.5) jest to małe zaburzenie w każdej ustalonej
+liczbie pochodnych po \(z\), z małą pierwszą pochodną po \(t\).
+Twierdzenie o funkcji uwikłanej daje jedno siodło
+\(z_q(x,t)=z_{\mathrm{baz}}(x)+o(1)\).
+Niech \(F_q=S_q(z_q,x,t)\), \(H_q=\Re F_q\).
+Dokładnie
+\[
+ \partial_xF_q=z_q/4,\qquad
+ H_q''(0,t)\longrightarrow-\frac1{1+(\pi/2)^2}.
+\]
+Po zmniejszeniu \(\delta\) istnieje wspólne maksimum
+\[
+             x_*(t)=o(1),\qquad
+             x_*'(t)=O(\mathcal R_q^2/a^2)=o(1).              \tag{11.2}
+\]
+
+\subsection{Kontur i jednostajny błąd}
+
+Kontur z (11.1) przesuwamy na oś urojoną, obchodząc zero
+lewym półokręgiem promienia \(ba\), dla małej stałej \(b>0\).
+Nie przechodzimy przez biegun przy zerze. Na obejściu
+\[
+                  \Re S(z,x)\le\log b+O(b|\log b|+b\delta),
+\]
+co daje stałą lukę względem obu siodeł.
+Wszędzie na tym konturze \(|\zeta|\ge ba\); (7.4) ogranicza
+mnożnik przez \(e^{o(a)}\). Lokalne deformacje przy wysokościach
+urojonych porównywalnych z \(a\) nie przecinają biegunów gamma
+na osi rzeczywistej. Poza ustalonymi otoczeniami siodeł luka
+wykładnicza pozostaje.
+
+W otoczeniu siodła promienia \(a^{-2/5}\) rozwinięcie kwadratowe
+ma błąd sześcienny \(O(a^{-1/5})\).
+Na pozostałej części lokalnej drogi spadek jest \(e^{-ca^{1/5}}\).
+Pochodne fazy są jednostajnie ograniczone. Stirling ma błąd
+\(O(1/a)\), a jego amplituda jest niezerowa. Otrzymujemy
+\[
+ g_{a,n}(t)=
+ 2e^t a^{a+2}|\psi_q(az_+;t)|e^{aH_q(x,t)}
+ \left[|\mathcal A_q(x,t)|\cos\Theta_{a,n}(t)+o(1)\right].
+                                                               \tag{11.3}
+\]
+Moduł skalarnej amplitudy \(\mathcal A_q\) jest ograniczony
+z góry i od dołu przez dodatnie stałe. Pełną fazę modu definiujemy,
+z ciągłymi gałęziami argumentów, przez
+\[
+ \Theta_{a,n}(t)=a\Im F_q(x_n(t),t)
+ +\arg\psi_q(az_+;t)+\arg\mathcal A_q(x_n(t),t).
+\]
+Dolne siodło daje sprzężony wkład. Wszystkie błędy są jednostajne.
+
+Na fizycznym modzie \(x=x_n(t)\), \(x_n'=4\), pochodna
+pełnego wykładnika, z przywróconą normalizacją, wynosi
+\[
+                   az_q+\partial_t\log\psi_q(az_q;t).
+\]
+Na oknach, w których \(x=x_*+O(1/n)=o(1)\), faza ma zatem
+monotoniczną szybkość
+\[
+                       \Theta_{a,n}'(t)=(8/\pi+o(1))a.       \tag{11.4}
+\]
+Na całym stałym obszarze \(|x|\le\delta\) należałoby dopisać
+\(O(\delta)+o(1)\); w liczeniu zer używamy tylko małych okien.
+Pochodna amplitudy kosztuje \(O(1)+o(1)\), przez (9.3)--(9.5).
+W maksimum logarytm obwiedni (11.3), względem \(A_a\), jest
+\(o(a)\). Wnioski (10.1), (10.2), (10.4) pozostają małe
+również względem zaburzonej amplitudy.
+
+\section{Względna dominacja i nadmiar zmian znaku}
+
+Wybieramy \(\theta=1/2\) oraz okna
+\[
+                 \mathcal W_n=\{t:\ |x_n(t)-x_*(t)|\le\theta/n\}.
+\]
+W zmiennej \(4t-x_*(t)\) odległość kolejnych środków
+wynosi \(2\log(1+1/n)\), więc okna są rozłączne.
+Ich środki są przesunięte o \(o(1)\) względem
+\[
+                        t_n^0=\frac14\log\frac{2a}{\pi^2n^2}.
+\]
+Możemy wybrać \(\delta\) tak, by
+\(0<c_-\le-H_q''\le c_+\), \(c_+/c_-<2\).
+Jeżeli \(t\in\mathcal W_n\), to
+\(x_j-x_*=(x_n-x_*)+2\log(j/n)\).
+Taylor względem wspólnego maksimum daje dla bliskich modów
+\[
+                 H_q(x_j,t)-H_q(x_n,t)
+                            \le-c(j-n)^2/n^2,\qquad j\ne n. \tag{12.1}
+\]
+Wystarczy użyć \(|2\log(j/n)|\ge1.5|j-n|/n\) dla małego
+\(\delta\), wraz z \(|x_n-x_*|\le1/(2n)\) i \(c_+/c_-<2\).
+Jest to porównanie względne. Nie zastępujemy amplitudy głównego
+modu jej najgorszą dolną granicą na całym przedziale.
+Łączny iloraz obwiedni sąsiadów jest najwyżej
+\[
+                            C\sum_{k\ne0}e^{-ca k^2/n^2}.    \tag{12.2}
+\]
+Wybierzmy \(\eta_{\max}>0\) dostatecznie małe, \(L_0=10\)
+i \(\eta_{\min}=\eta_{\max}e^{-2L_0}\).
+Dla
+\[
+                 \eta_{\min}\sqrt a\le n\le\eta_{\max}\sqrt a
+\]
+suma (12.2) jest mniejsza od \(1/8\).
+Wszystkie okna mieszczą się w jednym ustalonym dodatnim
+przedziale \(J\), powiększonym o stały margines.
+Nie ma kołowego wyboru stałych: po wyjęciu wspólnego \(e^t\)
+graniczna amplituda zależy tylko od \(x\).
+Stałą w (12.2) można więc ustalić przed \(J\);
+od \(J\) zależy dopiero próg \(q\).
+
+Na tych oknach amplituda główna jest co najmniej
+\(e^{-C/\eta_{\min}^2}\) razy amplituda wspólnego maksimum.
+Jest to bardzo mała, lecz stała liczba. Jednostajny błąd
+siodłowy i wszystkie dalekie wkłady są zatem mniejsze niż
+kolejne \(1/8\) amplitudy głównej dla dużego \(q\).
+W punktach, w których główna faza jest całkowitą wielokrotnością
+\(\pi\), pełna funkcja \(g_a\) ma naprzemienne znaki.
+
+Długość całego okna wynosi \(\theta(1+o(1))/(2n)\).
+Z (11.4) liczba zmian znaku w oknie jest co najmniej
+\[
+                  \left(\frac{4\theta}{\pi^2}+o(1)\right)
+                               \frac an-O(1).
+\]
+Sumujemy po rozłącznych oknach.
+Mamy \(\sum1/n=2L_0+o(1)\) i \(O(\sqrt a)\) okien.
+Otrzymujemy przynajmniej
+\[
+ \left(\frac{8\theta L_0}{\pi^2}+o(1)\right)a-O(\sqrt a)
+                    =\left(\frac{40}{\pi^2}+o(1)\right)a
+\]
+różnych zer ze zmianą znaku. Jest ich więcej niż \(a\),
+sprzecznie z (2.2).
+
+\section{Przejście do granicy i status weryfikacji}
+
+Sprzeczność wyklucza \(RR_{r_q}\) dla \(\Psi_{2q}\),
+gdzie \(r_q=q+a+2\). Całkowanie zachowuje \(RR\), więc
+\[
+                                 m(r_q)>2q.
+\]
+Ciąg \(r_q/q\) dąży do 1. Dla dużego \(x\) pochodna
+\(x/\sqrt{\log\log x}\) leży między 0 a 1, więc
+\(a_{q+1}-a_q\in\{0,1\}\) oraz \(r_{q+1}-r_q\le2\).
+Dla największego \(q\) z \(r_q\le r\) mamy \(r<r_q+2\).
+Monotoniczność daje \(m(r)>2q=2r-2a_q-O(1)\), a
+\(a_q=(1+o(1))r/\sqrt{\log\log r}\).
+Stąd dla wszystkich dużych \(r\)
+\[
+                          m(r)\ge2r-\frac{3r}{\sqrt{\log\log r}}.
+\]
+Z drugiej strony (3.1), (4.1) i dodatniość pierwszego modelu
+dają \(P_{p,2r}>0\) dla wszystkich \(p\le r\), gdy \(r\)
+jest dostatecznie duże. Ścisłe wrońskiany implikują \(RR_r\):
+najpierw stosujemy kryterium Czebyszewa do kolejnych pochodnych
+w zmiennej kolumn, potem do funkcji przesuniętych w zmiennej
+wierszy. Znaki wyznacza granica zlewających się węzłów.
+Zatem \(m(r)\le2r\). Obie granice dają żądany limit.
+
+\subsection{Kontrole i znaczenie statusu projektu}
+
+Dokładne tożsamości Geronimusa, znak współczynników symbolu,
+iloraz determinantów w skalarze brzegowym oraz przepływ
+\(\partial_t p_q=\lambda_qp_{q-1}\) sprawdzono dodatkowo
+w arytmetyce wymiernej dla \(q=1,\ldots,8\).
+Wynik: 32 udane sprawdzenia. Są to kontrole indeksów i znaków;
+nie są dowodem asymptotyki.
+
+W argumentach analitycznych nie użyto wyników numerycznych.
+Sprawdzono osobno normalizację potęg symetrycznych,
+przejście przez węzły sklejenia, kofaktory z pominiętą kolumną,
+dodatniość miary przy ekstrapolacji, dwie pochodne odrzucanego
+ogona, współczynnik brzegowy Toda, kontur obchodzący zero
+i względne porównanie sąsiednich modów.
+
+Najbardziej wymagającą częścią do zewnętrznego audytu jest
+połączenie sekcji 9--12: jednostajna analiza zaburzonej
+całki Mellina i przejście do wielu rozłącznych okien.
+Dokument przedstawia tę część z oszacowaniami, zamiast
+pozostawiać ją jako przyszły lemat. Mimo to status tekstu
+pozostaje statusem nowego projektu dowodu.
+
+\section{Materiały i odniesienia}
+
+Podstawą porównań krytycznych jest wcześniejsza nota
+„Kompensacja przesunięć theta na poziomie \(m=2r\)”
+oraz reprezentacja Andréiefa i normalizacja w preprincie
+Jana Chojnackiego, \emph{Linear bounds for the integration order
+of the Riemann theta kernel}, wersja 7, 26 listopada 2026.
+\href{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/5630f672d20f595cc178eed5708ec485cab2788c/papers/linear-bounds/EN/main.tex}{Ustalona wersja źródłowa preprintu}.
+Potrzebne słabsze porównanie przez stały czynnik odtworzono
+w sekcji 3. Mocniejsza zbieżność ilorazu do 1 nie jest wejściem
+tego projektu.
+
+Archiwum towarzyszące zawiera źródło niniejszego tekstu,
+szczegółowe noty o kształcie kolumn pierwszego modelu,
+krzywiźnie Toda, tożsamości Geronimusa, perturbacji całki Mellina,
+audyt porównania krytycznego i skrypt 32 kontroli algebraicznych.
+Dołączono poprzednią notę o amplitudzie pochodnych i źródła
+porównań, aby cały łańcuch można było sprawdzić bez odtwarzania
+rozmowy.
+\end{document}

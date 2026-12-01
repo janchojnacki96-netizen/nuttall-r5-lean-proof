@@ -1,5 +1,7 @@
 # nuttall-r5-lean-proof
 
+[Limit 2: candidate proof and supplements](papers/limit-two/README.md) · [Polski PDF](papers/limit-two/PL/limit-two-preprint-PL.pdf) · [Complete package](papers/limit-two/limit-two-preprint-and-supplements.zip)
+
 [Preprint and computational supplement (PL / EN)](papers/linear-bounds/README.md) · [PDF po polsku](papers/linear-bounds/PL/Nuttall_preprint_PL.pdf) · [English PDF](papers/linear-bounds/EN/Nuttall_preprint_EN.pdf)
 
 [Riemann hypothesis paper (EN)](papers/riemann-hypothesis/README.md) · [PDF](papers/riemann-hypothesis/EN/riemann-hypothesis-reciprocal-mellin.pdf)
