@@ -5,6 +5,7 @@ import Nuttall.TailIteration
 import Nuttall.PsiDerivatives
 import Nuttall.SignedTailDeterminant
 import Nuttall.PointWitnessMixedJet
+import Nuttall.MomentDeterminantWedge
 import Nuttall.TailMoments
 import Nuttall.WeightedMomentDeterminant
 import Nuttall.MomentWeightCalculus
