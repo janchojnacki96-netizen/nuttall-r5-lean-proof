@@ -84,6 +84,7 @@ import Nuttall.MiddlePreciseSliceCutoffs
 import Nuttall.MiddleParityRowData
 import Nuttall.MiddleParityReplayChunks
 import Nuttall.MiddleFirstParityRow
+import Nuttall.MiddleParityReplayAll
 import Nuttall.ShiftGaussianBin
 import Nuttall.ShiftParityDeficitGeometry
 import Nuttall.ShiftParityLogWindows
