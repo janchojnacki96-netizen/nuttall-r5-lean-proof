@@ -73,9 +73,11 @@ import Nuttall.ShiftParityNormTable
 import Nuttall.ShiftParityCorrectedTable
 import Nuttall.ShiftParityCellCost
 import Nuttall.ShiftParityBinEnvelope
+import Nuttall.ShiftParityWindowScore
 import Nuttall.ShiftGaussianTaylor
 import Nuttall.PreciseFiniteSliceCutoff
 import Nuttall.MiddlePreciseSliceCutoffs
+import Nuttall.MiddleParityRowData
 import Nuttall.ShiftGaussianBin
 import Nuttall.ShiftParityDeficitGeometry
 import Nuttall.ShiftParityLogWindows
@@ -150,6 +152,7 @@ import Nuttall.SmallRankCentralGrid
 import Nuttall.SmallRankGridCertificates
 import Nuttall.CenteredIntegerPolynomial
 import Nuttall.CenteredShiftPolynomial
+import Nuttall.CenteredShiftInterval
 import Nuttall.WideReciprocalSqrt
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
