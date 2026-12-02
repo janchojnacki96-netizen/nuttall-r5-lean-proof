@@ -85,7 +85,51 @@ theorem abs_legendre_error_le_degree_bound {x ε η : ℝ}
     push_cast
     nlinarith only [H']
 
+/-- Certificate replay needs only the tested prefix, not an infinite
+bound on the values of the executable recurrence. -/
+theorem abs_legendre_error_le_degree_bound_prefix {x ε η : ℝ}
+    (hx : |x| ≤ 1) (hε : 0 ≤ ε) (hη : 0 ≤ η)
+    (e b δ : ℕ → ℝ) (he₀ : e 0 = 0) (he₁ : |e 1| ≤ ε)
+    (n : ℕ)
+    (hb : ∀ j, j+2 ≤ n → 0 ≤ b j ∧ b j ≤ 1) (hδ : ∀ j, j+2 ≤ n → |δ j| ≤ η)
+    (hrec : ∀ j, j+2 ≤ n → e (j+2) = x*e (j+1)+b j*(x*e (j+1)-e j)+δ j) :
+    |e n| ≤ (n:ℝ)*ε+(n:ℝ)*((n:ℝ)-1)/2*η := by
+  have hE (m : ℕ) (hm : m+1 ≤ n) : legendreErrorEnergy x (e (m+1)) (e m) ≤ (ε+(m:ℝ)*η)^2 := by
+    induction m with
+    | zero =>
+      have h := pow_le_pow_left₀ (abs_nonneg _) he₁ 2
+      simpa [legendreErrorEnergy,he₀,sq_abs] using h
+    | succ m ih =>
+      rw [show m.succ+1=m+2 by omega,hrec m (by omega)]
+      have hmn : m+2 ≤ n := by omega
+      have h := legendreErrorEnergy_step hx (hb m hmn).1 (hb m hmn).2
+        (show 0 ≤ ε+(m:ℝ)*η by positivity) hη (hδ m hmn) (ih (by omega))
+      convert h using 1
+      push_cast
+      ring
+  have hdiff (m : ℕ) (hm : m+1 ≤ n) : |e (m+1)-x*e m| ≤ ε+(m:ℝ)*η := by
+    apply (sq_le_sq₀ (abs_nonneg _) (by positivity)).mp
+    rw [sq_abs]
+    have H := hE m hm
+    unfold legendreErrorEnergy at H
+    exact (le_add_of_nonneg_right
+      (mul_nonneg (sub_nonneg.mpr (sq_real_le_one_of_abs_le_one hx)) (sq_nonneg _))).trans H
+  have H (m : ℕ) (hm : m ≤ n) : |e m| ≤ (m:ℝ)*ε+(m:ℝ)*((m:ℝ)-1)/2*η := by
+    induction m with
+    | zero => simp [he₀]
+    | succ m ih =>
+      have H : |x*e m| ≤ |e m| := by
+        rw [abs_mul]
+        exact mul_le_of_le_one_left (abs_nonneg _) hx
+      have H' := (abs_add_le (x*e m) (e (m+1)-x*e m)).trans
+        (add_le_add (H.trans (ih (by omega))) (hdiff m (by omega)))
+      rw [show x*e m+(e (m+1)-x*e m)=e (m+1) by ring] at H'
+      push_cast
+      nlinarith only [H']
+  exact H n le_rfl
+
 #print axioms legendreErrorEnergy_step
 #print axioms abs_legendre_error_le_degree_bound
+#print axioms abs_legendre_error_le_degree_bound_prefix
 
 end Nuttall

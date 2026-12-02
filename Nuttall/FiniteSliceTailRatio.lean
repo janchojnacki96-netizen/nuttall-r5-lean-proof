@@ -9,10 +9,18 @@ namespace Nuttall
 open Filter MeasureTheory Set
 open scoped BigOperators
 
+/-- The two analytic conditions certified by a finite slice cutoff. -/
+def FiniteSliceCutoff.Valid (row : FiniteSliceCutoff) : Prop :=
+  let S := row.lastRank
+  let b := row.cutoff
+  1 ≤ b ∧ 6*(S:ℝ)+4 < 4*Real.pi*Real.exp (4*b) ∧
+    Real.log (24*(S:ℝ)^2*(2*(S:ℝ)+b))+(4*(S:ℝ)+2)*b+
+      2*(S:ℝ)*Real.log b+9*(S:ℝ)-Real.pi*(Real.exp (4*b)-4) < 0
+
 /-- The finite cutoffs give a relative bound for every individual
 slice in the rank block. The bound is uniform in the other nodes. -/
-theorem shiftSlice_finite_relative_tail_le {r n : ℕ} (row : FiniteSliceCutoff)
-    (hrow : checkFiniteSliceCutoff row = true) (hr : 2 ≤ r) (hpr : n+1 ≤ r)
+theorem shiftSlice_finite_relative_tail_le_of_valid {r n : ℕ} (row : FiniteSliceCutoff)
+    (hrow : row.Valid) (hr : 2 ≤ r) (hpr : n+1 ≤ r)
     (hrS : r ≤ row.lastRank) {X : ℝ} (hX : Real.pi ≤ X)
     (c : Fin (n+1) → ℝ) (v : Fin n → ℝ) (hv : ∀ i, 0 ≤ v i) :
     let L := 2*r-(n+1)
@@ -34,7 +42,7 @@ theorem shiftSlice_finite_relative_tail_le {r n : ℕ} (row : FiniteSliceCutoff)
   have hS' : (0:ℝ) < S := Nat.cast_pos.mpr hS
   have hpS : (n:ℝ)+1 ≤ (S:ℝ) := by exact_mod_cast hpr.trans hrS
   have hX₂ : 2 ≤ X := by linarith only [hX, Real.pi_gt_three]
-  obtain ⟨hb, hslope, hcut⟩ := finiteSliceCutoff_sound hrow
+  obtain ⟨hb, hslope, hcut⟩ := hrow
   change 1 ≤ B at hb
   have hb₀ : 0 ≤ B := by linarith
   have hs : 3*((2*S:ℕ):ℝ)+4 ≤ 4*X*Real.exp (4*B) := by
@@ -69,10 +77,20 @@ theorem shiftSlice_finite_relative_tail_le {r n : ℕ} (row : FiniteSliceCutoff)
     _ = (1/(4*(S:ℝ)))*(H*Real.exp (-9*(S:ℝ)-4*X)/3) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hD (by positivity)
 
+theorem shiftSlice_finite_relative_tail_le {r n : ℕ} (row : FiniteSliceCutoff)
+    (hrow : checkFiniteSliceCutoff row = true) (hr : 2 ≤ r) (hpr : n+1 ≤ r)
+    (hrS : r ≤ row.lastRank) {X : ℝ} (hX : Real.pi ≤ X)
+    (c : Fin (n+1) → ℝ) (v : Fin n → ℝ) (hv : ∀ i, 0 ≤ v i) :
+    let L := 2*r-(n+1)
+    (∫ u in Ioi row.cutoff, shiftSliceDensity L c v X u) ≤
+      (1/(4*(row.lastRank:ℝ))) * ∫ u in Ioi (0:ℝ), shiftSliceDensity L c v X u :=
+  shiftSlice_finite_relative_tail_le_of_valid row (finiteSliceCutoff_sound hrow)
+    hr hpr hrS hX c v hv
+
 /-- Sum the slice estimate over p coordinates to bound the complement
 of the finite block's central cube. -/
-theorem shiftedOrthant_finite_relative_tail_le {r p : ℕ} (row : FiniteSliceCutoff)
-    (hrow : checkFiniteSliceCutoff row = true) (hr : 2 ≤ r) (hp : 1 ≤ p)
+theorem shiftedOrthant_finite_relative_tail_le_of_valid {r p : ℕ} (row : FiniteSliceCutoff)
+    (hrow : row.Valid) (hr : 2 ≤ r) (hp : 1 ≤ p)
     (hpr : p ≤ r) (hrS : r ≤ row.lastRank) {t : ℝ} (ht : 0 ≤ t) :
     let F := shiftedOrthantIntegrand (thetaScale t) (fun i _ : Fin p =>
       shiftedMoment (2*r-p+i.val-1))
@@ -86,7 +104,7 @@ theorem shiftedOrthant_finite_relative_tail_le {r p : ℕ} (row : FiniteSliceCut
     have hX : Real.pi ≤ X := by
       unfold X thetaScale
       exact le_mul_of_one_le_right Real.pi_pos.le (Real.one_le_exp (by linarith))
-    have hb := (finiteSliceCutoff_sound hrow).1
+    have hb := hrow.1
     have hb' : 0 < row.cutoff := by linarith
     rw [div_eq_mul_one_div]
     apply integral_shiftedOrthant_compl_le_of_slices hb' (Real.pi_pos.trans_le hX)
@@ -108,10 +126,19 @@ theorem shiftedOrthant_finite_relative_tail_le {r p : ℕ} (row : FiniteSliceCut
     change (∫ x in Ioi row.cutoff, A x) ≤
       (1/(4*(row.lastRank:ℝ))) * ∫ x in Ioi (0:ℝ), A x
     rw [hA, integral_const_mul, integral_const_mul, mul_left_comm (1/(4*(row.lastRank:ℝ)))]
-    refine mul_le_mul_of_nonneg_left (shiftSlice_finite_relative_tail_le row hrow hr hpr hrS hX _ _ ?_) ?_
+    refine mul_le_mul_of_nonneg_left (shiftSlice_finite_relative_tail_le_of_valid row hrow hr hpr hrS hX _ _ ?_) ?_
     · exact fun j => (mem_Ioi.mp (hv j)).le
     · unfold C thetaOrthantWeight
       positivity
+
+theorem shiftedOrthant_finite_relative_tail_le {r p : ℕ} (row : FiniteSliceCutoff)
+    (hrow : checkFiniteSliceCutoff row = true) (hr : 2 ≤ r) (hp : 1 ≤ p)
+    (hpr : p ≤ r) (hrS : r ≤ row.lastRank) {t : ℝ} (ht : 0 ≤ t) :
+    let F := shiftedOrthantIntegrand (thetaScale t) (fun i _ : Fin p =>
+      shiftedMoment (2*r-p+i.val-1))
+    (∫ u in (thetaCentralCube p row.cutoff)ᶜ, |F u| ∂positiveOrthant p) ≤
+      ((p:ℝ)/(4*(row.lastRank:ℝ))) * ∫ u, |F u| ∂positiveOrthant p :=
+  shiftedOrthant_finite_relative_tail_le_of_valid row (finiteSliceCutoff_sound hrow) hr hp hpr hrS ht
 
 #print axioms shiftedOrthant_finite_relative_tail_le
 
