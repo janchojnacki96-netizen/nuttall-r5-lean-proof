@@ -63,6 +63,8 @@ import Nuttall.ShiftCriticalSplit
 import Nuttall.ShiftDeterminantMargin
 import Nuttall.ShiftSymmetricParity
 import Nuttall.ShiftParityEnvelope
+import Nuttall.ShiftParityLayerWeights
+import Nuttall.ShiftParityLayerCore
 import Nuttall.ShiftScalarOuterParity
 import Nuttall.ShiftScalarCorrectionEnvelope
 import Nuttall.ShiftScalarFirstTerm
