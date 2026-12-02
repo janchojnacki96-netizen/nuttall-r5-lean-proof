@@ -1,4 +1,4 @@
-import W5.ThetaSignedFixedPointMultiplication
+import W5.FixedPointIntervalMultiplication
 import Mathlib.Data.Rat.Floor
 import Nuttall.FiniteScalarScore
 

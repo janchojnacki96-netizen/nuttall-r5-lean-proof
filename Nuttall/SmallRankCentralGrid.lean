@@ -1,4 +1,4 @@
-import Nuttall.SmallShiftMatrixCertificate
+import Nuttall.SmallRankCentralGridKernel
 import Nuttall.SmallRankFiniteCutoffs
 import Nuttall.ShiftDeterminantMargin
 
@@ -10,51 +10,9 @@ open SmallShiftInterval (Box Contains point round)
 
 namespace SmallRankCentralGrid
 
-private def logScale : ℕ := 2^32
-
-private def logUnits (n : ℕ) : ℕ :=
-  (#[0, 0, 2977044471, 4718503850, 5954088943, 6912483198, 7695548322,
-    8357620451, 8931133415, 9437007701, 9889527670, 10298881775,
-    10672592794, 11016373606][n]?).getD 0
-
 private theorem knotLogBins_checked :
     ∀ n ∈ Finset.Icc 2 13, checkScalarLogBin logScale n (logUnits n) = true := by
   decide +kernel
-
-private def cell (H j : ℕ) : QInterval :=
-  ⟨(j:ℚ)/H, ((j:ℚ)+1)/H⟩
-
-private def knotInterval (n : ℕ) : QInterval :=
-  ⟨(logUnits n:ℚ)/(2*logScale), ((logUnits n:ℚ)+1)/(2*logScale)⟩
-
-private def clippedCell (H b K j : ℕ) : QInterval :=
-  let I := cell H j
-  ⟨max I.lo (knotInterval K).lo, min I.hi (min (knotInterval (K+1)).hi ((b:ℚ)/100))⟩
-
-private def cellShift (I : QInterval) (n : ℕ) : Box :=
-  if n=1 then point 0 else round ((knotInterval n).mul I.inversePositive)
-
-private def firstCell (H K : ℕ) : ℕ := H*logUnits K/(2*logScale)
-private def lastCell (H b K : ℕ) : ℕ :=
-  min (H*b/100) (H*(logUnits (K+1)+1)/(2*logScale))
-
-private def gridCells (H b K : ℕ) : List ℕ :=
-  List.range' (firstCell H K) (lastCell H b K+1-firstCell H K)
-
-def checkCell (r H b K j : ℕ) : Bool :=
-  let I := clippedCell H b K j
-  decide (I.hi < I.lo) || (decide (0 < I.lo) && (List.range' 1 r).reverse.all (fun k =>
-    decide (SmallShiftMatrix.score (r+k-2) k K (round I) (cellShift I) < SmallShiftInterval.scale^2)))
-
-/-- Stop subdividing as soon as the enclosing matrix has a strict margin. -/
-private def checkTree (r b K : ℕ) : ℕ → ℕ → ℕ → Bool
-  | 0, H, j => checkCell r H b K j
-  | depth+1, H, j => checkCell r H b K j ||
-      (checkTree r b K depth (2*H) (2*j) && checkTree r b K depth (2*H) (2*j+1))
-
-/-- Check the initial grid with at most depth dyadic subdivisions per cell. -/
-def check (r H b Kmax depth : ℕ) : Bool :=
-  (List.range' 3 (Kmax-2)).all (fun K => (gridCells H b K).all (checkTree r b K depth H))
 
 private theorem cell_real (H j : ℕ) (u : ℝ) :
     (cell H j).ContainsReal u ↔ (j:ℝ)/H ≤ u ∧ u ≤ ((j:ℝ)+1)/H := by
@@ -108,6 +66,27 @@ private theorem cellShift_sound {I : QInterval} {n : ℕ} {u : ℝ} (hI : 0 < I.
     apply QInterval.mul_containsReal (knotInterval_sound (by omega) hN)
     exact QInterval.inversePositive_containsReal hu hI
 
+private theorem gridShift_sound (cap : Bool) {I : QInterval} {n : ℕ} {u : ℝ}
+    (hI : 0 < I.lo) (hn : 1 ≤ n) (hN : n ≤ 13) (hnK : n ≤ lastActiveTheta u)
+    (hu : I.ContainsReal u) : Contains (gridShift cap I n) (thetaKnot n/u) := by
+  have H := cellShift_sound hI hn hN hu
+  cases cap
+  · exact H
+  · have hs : 0 < (SmallShiftInterval.scale:ℝ) := by norm_num [SmallShiftInterval.scale]
+    have hpos : 0 < u := ((show (0:ℝ) < (I.lo:ℝ) by exact_mod_cast hI).trans_le hu.1)
+    have hle : thetaKnot n/u ≤ 1 := (div_le_one hpos).mpr
+      ((thetaKnot_lt_iff n (by omega) u).mpr ((le_lastActiveTheta_iff (by omega : 0 < n) u).mp hnK)).le
+    change Contains
+      (⟨(cellShift I n).lo, min (cellShift I n).hi (SmallShiftInterval.scale:ℤ)⟩ : Box)
+      (thetaKnot n/u)
+    simp only [Contains,FixedIntInterval.asQInterval,QInterval.ContainsReal,
+      Rat.cast_div,Rat.cast_intCast,Rat.cast_natCast,Int.cast_natCast] at H ⊢
+    refine ⟨H.1, ?_⟩
+    rcases le_total (cellShift I n).hi (SmallShiftInterval.scale:ℤ) with h | h
+    · simpa only [min_eq_left h] using H.2
+    · rw [min_eq_right h, Int.cast_natCast, div_self hs.ne']
+      exact hle
+
 private theorem knotWindow {K : ℕ} {u : ℝ} (hK : K = lastActiveTheta u) (hL : 3 ≤ K) (hM : K ≤ 12) :
     ((knotInterval K).lo:ℝ) ≤ u ∧ u ≤ ((knotInterval (K+1)).hi:ℝ) := by
   obtain ⟨hl, hh⟩ := scalarIndexWindow (first := K) (last := K) (by omega)
@@ -158,13 +137,13 @@ private theorem gridCells_cover {H b : ℕ} {u : ℝ}
   rw [gridCells, List.mem_range'_1]
   omega
 
-private theorem margin_of_cell {r H b K j p k : ℕ} {u : ℝ}
-    (hM : K ≤ 12) (hc : checkCell r H b K j = true)
+private theorem margin_of_cell (B : SmallShiftMatrix.Backend) (cap : Bool) {r H b K j p k : ℕ} {u : ℝ}
+    (hM : K ≤ 12) (hc : backendCheckCell B cap r H b K j = true)
     (hk : 1 ≤ k) (hkp : k ≤ p) (hp : p ≤ r) (hu' : (clippedCell H b K j).ContainsReal u)
     (hK : K = lastActiveTheta u) :
     ‖realMatrixSymmetricPart
       (summedCorrectedShiftCore (2*r-p+k-2) k u * shiftSignMatrix k)-1‖ < 1 := by
-  simp only [checkCell, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hc
+  simp only [backendCheckCell, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hc
   rcases hc with h | ⟨hpos, hc⟩
   · have h' : ((clippedCell H b K j).hi:ℝ) < ((clippedCell H b K j).lo:ℝ) := by exact_mod_cast h
     exact False.elim (h'.not_ge (hu'.1.trans hu'.2))
@@ -179,29 +158,30 @@ private theorem margin_of_cell {r H b K j p k : ℕ} {u : ℝ}
   have hqM : q ≤ M+1 := by dsimp only [q]; omega
   have hs := of_decide_eq_true (List.all_eq_true.mp hc q (List.mem_reverse.mpr hq₁))
   rw [heq] at hs
-  exact SmallShiftMatrix.score_sound hqM hkq
+  exact SmallShiftMatrix.backendScore_sound B hqM hkq
     hK (SmallShiftInterval.round_contains hu')
-    (fun n hn => cellShift_sound hpos (Finset.mem_Icc.mp hn).1
-      ((Finset.mem_Icc.mp hn).2.trans (hM.trans (by decide))) hu') hs
+    (fun n hn => gridShift_sound cap hpos (Finset.mem_Icc.mp hn).1
+      ((Finset.mem_Icc.mp hn).2.trans (hM.trans (by decide)))
+      (hK ▸ (Finset.mem_Icc.mp hn).2) hu') hs
 
-private theorem margin_of_tree {r H b K j depth p k : ℕ} {u : ℝ}
-    (hH : 0 < H) (hL : 3 ≤ K) (hM : K ≤ 12) (hc : checkTree r b K depth H j = true)
+private theorem margin_of_tree (B : SmallShiftMatrix.Backend) (cap : Bool) {r H b K j depth p k : ℕ} {u : ℝ}
+    (hH : 0 < H) (hL : 3 ≤ K) (hM : K ≤ 12) (hc : checkTree B cap r b K depth H j = true)
     (hk : 1 ≤ k) (hkp : k ≤ p) (hp : p ≤ r) (hub : u ≤ (b:ℝ)/100) (hu : (cell H j).ContainsReal u)
     (hK : K = lastActiveTheta u) :
     ‖realMatrixSymmetricPart
       (summedCorrectedShiftCore (2*r-p+k-2) k u * shiftSignMatrix k)-1‖ < 1 := by
   induction depth generalizing H j with
-  | zero => exact margin_of_cell hM hc hk hkp hp (clippedCell_sound hK hL hM hub hu) hK
+  | zero => exact margin_of_cell B cap hM hc hk hkp hp (clippedCell_sound hK hL hM hub hu) hK
   | succ depth ih =>
     simp only [checkTree, Bool.or_eq_true, Bool.and_eq_true] at hc
     rcases hc with h | ⟨hl, hr⟩
-    · exact margin_of_cell hM h hk hkp hp (clippedCell_sound hK hL hM hub hu) hK
+    · exact margin_of_cell B cap hM h hk hkp hp (clippedCell_sound hK hL hM hub hu) hK
     · rcases cell_children hH hu with h | h
       · exact ih (by omega) hl h
       · exact ih (by omega) hr h
 
-private theorem symmetric_margin {r H b Kmax depth p k : ℕ} {u : ℝ}
-    (hH : 0 < H) (hM : Kmax ≤ 12) (hcert : check r H b Kmax depth = true)
+private theorem symmetric_margin (B : SmallShiftMatrix.Backend) (cap : Bool) {r H b Kmax depth p k : ℕ} {u : ℝ}
+    (hH : 0 < H) (hM : Kmax ≤ 12) (hcert : backendCheck B cap r H b Kmax depth = true)
     (hk : 1 ≤ k) (hkp : k ≤ p) (hp : p ≤ r)
     (hu : 0 < u) (hub : u ≤ (b:ℝ)/100)
     (hK₀ : 3 ≤ lastActiveTheta u) (hK₁ : lastActiveTheta u ≤ Kmax) :
@@ -212,12 +192,12 @@ private theorem symmetric_margin {r H b Kmax depth p k : ℕ} {u : ℝ}
   have hK' : K ∈ List.range' 3 (Kmax-2) := by rw [List.mem_range'_1]; omega
   have hj := gridCells_cover (H := H) hub hK₀ (hK₁.trans hM)
   have hc := List.all_eq_true.mp (List.all_eq_true.mp hcert K hK') j hj
-  exact margin_of_tree hH hK₀ (hK₁.trans hM) hc hk hkp hp hub (cell_sound hH hu.le) rfl
+  exact margin_of_tree B cap hH hK₀ (hK₁.trans hM) hc hk hkp hp hub (cell_sound hH hu.le) rfl
 
-theorem signs_of_checked_grid {r H Kmax depth : ℕ} (hlo : 9 ≤ r) (hhi : r ≤ 32)
+theorem signs_of_backend_check (B : SmallShiftMatrix.Backend) (cap : Bool) {r H Kmax depth : ℕ} (hlo : 9 ≤ r) (hhi : r ≤ 32)
     (hH : 0 < H) (hM : Kmax ≤ 12)
     (hK : checkScalarCutoffIndex (smallRankFiniteSliceCutoff r).cutoffHundredths Kmax = true)
-    (hc : check r H (smallRankFiniteSliceCutoff r).cutoffHundredths Kmax depth = true) :
+    (hc : backendCheck B cap r H (smallRankFiniteSliceCutoff r).cutoffHundredths Kmax depth = true) :
     signRegularWronskians (2*r) r := by
   have hbound := (scalarCutoffIndex_bounds hK).2
   have hactive (u : ℝ) (hub : u ≤ (smallRankFiniteSliceCutoff r).cutoff) :
@@ -226,10 +206,20 @@ theorem signs_of_checked_grid {r H Kmax depth : ℕ} (hlo : 9 ≤ r) (hhi : r �
   apply signRegularWronskians_two_mul_of_smallRank_centralCells hlo hhi
   · intro p k hk hkp hp hL u hu hub hKn
     exact shiftedMomentWronskian_pos_at_knots_of_symmetric_margin hL (by omega) hu
-      (symmetric_margin hH hM hc hk hkp hp hu hub hKn (hactive u hub))
+      (symmetric_margin B cap hH hM hc hk hkp hp hu hub hKn (hactive u hub))
   · intro p k hk hkp hp u hu hub hKn hne
     exact shiftedMomentWronskian_pos_of_symmetric_margin (by omega) hu hne
-      (symmetric_margin hH hM hc hk hkp hp hu hub hKn (hactive u hub))
+      (symmetric_margin B cap hH hM hc hk hkp hp hu hub hKn (hactive u hub))
+
+/-- Original checker, using the original interval backend and boxes. -/
+def check := backendCheck SmallShiftMatrix.intervalBackend false
+
+theorem signs_of_checked_grid {r H Kmax depth : ℕ} (hlo : 9 ≤ r) (hhi : r ≤ 32)
+    (hH : 0 < H) (hM : Kmax ≤ 12)
+    (hK : checkScalarCutoffIndex (smallRankFiniteSliceCutoff r).cutoffHundredths Kmax = true)
+    (hc : check r H (smallRankFiniteSliceCutoff r).cutoffHundredths Kmax depth = true) :
+    signRegularWronskians (2*r) r :=
+  signs_of_backend_check SmallShiftMatrix.intervalBackend false hlo hhi hH hM hK hc
 
 end SmallRankCentralGrid
 
