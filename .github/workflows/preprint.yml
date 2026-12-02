@@ -61,7 +61,13 @@ jobs:
             ${{ steps.keys.outputs.prefix }}
       - name: Check the preprint module
         id: build
-        run: lake build Nuttall
+        # Let the build fail before the job limit so verified partial artifacts
+        # can still be saved for the next exact-checkout run.
+        run: |
+          timeout --signal=INT --kill-after=20s 35m bash -e -c '
+            lake build Nuttall.MiddleParityRows Nuttall.MiddleSchurCoarseReplayHigh
+            lake build Nuttall
+          '
       - name: Save compiled project outputs
         if: steps.project.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
