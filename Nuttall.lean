@@ -95,6 +95,7 @@ import Nuttall.MiddleSchurHighChecked
 import Nuttall.MiddleParityUpperChecked
 import Nuttall.MiddleSchurFineRank33Checked
 import Nuttall.MiddleSchurFineRank34Checked
+import Nuttall.MiddleSchurFineRank35Checked
 import Nuttall.UpperBoundRank312To1311
 import Nuttall.UpperBoundRank11To16
 import Nuttall.UpperBoundRank17
