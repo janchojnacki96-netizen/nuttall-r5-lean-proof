@@ -587,3 +587,6 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 
 **F — sprawdzony rdzeń tabeli norm dla warstw parzystości.** `ShiftParityGaussianReplay` i `ShiftParityNormTable` dowodzą ograniczeń Gaussa oraz przejścia od kwadratowego wyniku dla binu do normy. Moduły sprawdzono lokalnie z trzema standardowymi aksjomatami. Nadal brakuje końcowej tabeli i sprawdzenia znaków kolejnych rang. `MatrixPivotSign` dowodzi, jak wyznaczyć znak iloczynu z samych znaków pivotów, dla certyfikatów z §5; nie dowodzi ich wartości numerycznych.
+
+
+**F — korekta, koszty komórek i przedziały deficytu sprawdzone w Lean.** `ShiftParityCorrectedTable`, `ShiftParityCellCost` i `ShiftParityBinEnvelope` łączą zapas warstw z korektą i certyfikowanymi zaokrągleniami. `ShiftParityNormTable` używa krótszego pomocniczego lematu o pierwiastku, bez zmieniania sprawdzanych wyrażeń. Nadal nie ma certyfikatu znaku dla nowej rangi. Dla ogólnego lematu ogonowego §2.4 `MatrixQuadraticOperatorMargin` udowadnia przejście od normy euklidesowej perturbacji do znaku wyznacznika bez straty zależnej od wymiaru. Wszystkie te moduły przeszły kontrolę Lean z trzema standardowymi aksjomatami.

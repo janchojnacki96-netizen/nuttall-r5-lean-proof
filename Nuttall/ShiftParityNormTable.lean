@@ -111,30 +111,33 @@ rounding is performed after the exact rational square score. -/
 def parityLayerNormUnits (D H j L start m : ℕ) : ℕ :=
   (⌈(D:ℚ)^2*parityLayerSquaredNormScore H j L start m⌉₊ : ℕ).sqrt+1
 
-set_option maxHeartbeats 600000 in
+private theorem parityScore_cast_le_roundedSquare (D : ℕ) (R : ℚ) (hD : 0 < D) :
+    (R:ℝ) ≤ ((((⌈(D:ℚ)^2*R⌉₊ : ℕ).sqrt+1:ℕ):ℝ)/D)^2 := by
+  let z : ℕ := ⌈(D:ℚ)^2*R⌉₊
+  let N := z.sqrt+1
+  change (R:ℝ) ≤ ((N:ℝ)/D)^2
+  have hD' : 0 < (D:ℝ) := Nat.cast_pos.mpr hD
+  have hz : (D:ℝ)^2*(R:ℝ) ≤ (z:ℝ) := by
+    have hr : Rat.cast ((D:ℚ)^2*R) ≤ (z:ℝ) :=
+      (Rat.cast_le_natCast (K:=ℝ)).2 (Nat.le_ceil ((D:ℚ)^2*R))
+    simpa only [Rat.cast_mul,Rat.cast_pow,Rat.cast_natCast] using hr
+  have hzN : (z:ℝ) ≤ (N:ℝ)^2 := by
+    have ht : z ≤ N^2 := (Nat.lt_succ_sqrt' z).le
+    simpa only [Nat.cast_pow] using (Nat.cast_le (α:=ℝ)).2 ht
+  rw [div_pow]
+  apply (le_div_iff₀ (pow_pos hD' _)).2
+  rw [mul_comm]
+  exact hz.trans hzN
+
 theorem norm_shiftLayerParity_le_binUnits {D H j L M k p m : ℕ} {d : ℝ}
     (hD : 0 < D) (hj₀ : 0 < j) (hj : j < H)
     (hlo : (j:ℝ)/(H:ℝ) ≤ d) (hhi : d ≤ ((j:ℝ)+1)/(H:ℝ))
     (hd : 0 < d) (hd₁ : d < 1) (hk : 2*(k-1) ≤ M) (hL : L ≤ M) :
     ‖shiftLayerParity M k p d‖ ≤
       (parityLayerNormUnits D H j L (M-2*(k-1)+2*p) m:ℝ)/D := by
-  let R := parityLayerSquaredNormScore H j L (M-2*(k-1)+2*p) m
-  let z : ℕ := ⌈(D:ℚ)^2*R⌉₊
-  let N := z.sqrt+1
-  have hD' : 0 < (D:ℝ) := by exact_mod_cast hD
-  have hz : (D:ℝ)^2*(R:ℝ) ≤ (z:ℝ) := by
-    have hr : Rat.cast ((D:ℚ)^2*R) ≤ (z:ℝ) :=
-      (Rat.cast_le_natCast (K:=ℝ)).2 (Nat.le_ceil ((D:ℚ)^2*R))
-    simpa only [Rat.cast_mul,Rat.cast_pow,Rat.cast_natCast] using hr
-  have hzN : (z:ℝ) ≤ (N:ℝ)^2 := by
-    exact_mod_cast (Nat.lt_succ_sqrt' z).le
-  have hscore : (R:ℝ) ≤ ((N:ℝ)/D)^2 := by
-    rw [div_pow]
-    apply (le_div_iff₀ (pow_pos hD' _)).2
-    exact (by rw [mul_comm]; exact hz.trans hzN)
-  change ‖shiftLayerParity M k p d‖ ≤ (N:ℝ)/D
-  exact (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
-    ((norm_sq_shiftLayerParity_le_binScore (m := m) hj₀ hj hlo hhi hd hd₁ hk hL).trans hscore)
+  apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
+  have HS := norm_sq_shiftLayerParity_le_binScore (p := p) (m := m) hj₀ hj hlo hhi hd hd₁ hk hL
+  exact HS.trans (parityScore_cast_le_roundedSquare D _ hD)
 
 /-- All parity blocks in a deficit bucket are controlled by four table
 entries, regardless of the actual dimensions within the bucket. -/
