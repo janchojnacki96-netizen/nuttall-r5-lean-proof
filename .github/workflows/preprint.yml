@@ -30,6 +30,15 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify the exact checkout
+        env:
+          EXPECTED_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          checked_commit=$(git rev-parse HEAD)
+          echo "Checking Lean source commit $checked_commit"
+          test "$checked_commit" = "$EXPECTED_COMMIT"
       - name: Install elan
         run: |
           curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -66,6 +75,7 @@ jobs:
         run: |
           timeout --signal=INT --kill-after=20s 35m bash -e -c '
             lake build Nuttall.MiddleParityRows Nuttall.MiddleSchurCoarseReplayHigh
+            lake build Nuttall.UpperBoundRank312To1311 Nuttall.UpperBoundRank17 Nuttall.MiddleSchurFineRank34Checked
             lake build Nuttall
           '
       - name: Save compiled project outputs
