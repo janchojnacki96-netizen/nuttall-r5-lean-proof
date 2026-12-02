@@ -18,3 +18,5 @@ Lean zweryfikował ścisłe znaki i granicę `m(r) ≤ 2r` na całej półosi w 
 Dla rzędu 33 osobny dowód łączy test parzystości, zgrubny test Schura i testy podpisanej przekątnej Legendre’a: `kernelIntegrationOrder_le_66_at_rank_33`.
 
 W części jeszcze niezweryfikowanej pozostają inne małe rzędy i pasmo 34–311. Żadne z tych twierdzeń nie ustala dokładnego minimum dla rzędu 33.
+
+Twierdzenie zbiorcze `kernelIntegrationOrder_le_two_mul_of_rank_312_to_1311` łączy trzy pasma w jeden wynik dla 1000 kolejnych rzędów.
