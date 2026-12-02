@@ -72,6 +72,7 @@ import Nuttall.ShiftGaussianTaylor
 import Nuttall.PreciseFiniteSliceCutoff
 import Nuttall.MiddlePreciseSliceCutoffs
 import Nuttall.ShiftGaussianBin
+import Nuttall.ShiftParityDeficitGeometry
 import Nuttall.SchurInterpolationMargin
 import Nuttall.PolynomialUnitLipschitz
 import Nuttall.ShiftedLegendreRecurrence
@@ -136,6 +137,8 @@ import Nuttall.LowerScalarUpperBound
 import Nuttall.SmallRankFiniteCutoffs
 import Nuttall.SmallRankCentralGrid
 import Nuttall.SmallRankGridCertificates
+import Nuttall.CenteredIntegerPolynomial
+import Nuttall.CenteredShiftPolynomial
 import Nuttall.ForwardDifferenceKernel
 import Nuttall.ForwardDifferenceLimit
 import Nuttall.KernelTailPersistence
