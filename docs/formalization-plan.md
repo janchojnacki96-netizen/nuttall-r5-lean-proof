@@ -584,3 +584,6 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 
 **Lemat ogonowy §2.4 dla dowolnego rzędu: część skalarna zweryfikowana w Lean.** [`PhiGeneralTailEnvelope.lean`](../Nuttall/PhiGeneralTailEnvelope.lean) daje margines logarytmiczny dla q≥4, kontrolę spadku współczynnika Gaussa dla X≥p i sumowalne ograniczenie 27X∑ₙ≥₂ n⁴ exp(−n²X/12)<1 dla X≥144. Sprawdzenie modułu i audyt potwierdziły tylko trzy standardowe aksjomaty Lean. Pozostają ogólny szacunek normy macierzy współczynników i przeniesienie dowolnego wymiaru do wrońskianu. Nie jest to jeszcze pełny lemat ogonowy ani dowód twierdzenia 4.1.
+
+
+**F — sprawdzony rdzeń tabeli norm dla warstw parzystości.** `ShiftParityGaussianReplay` i `ShiftParityNormTable` dowodzą ograniczeń Gaussa oraz przejścia od kwadratowego wyniku dla binu do normy. Moduły sprawdzono lokalnie z trzema standardowymi aksjomatami. Nadal brakuje końcowej tabeli i sprawdzenia znaków kolejnych rang. `MatrixPivotSign` dowodzi, jak wyznaczyć znak iloczynu z samych znaków pivotów, dla certyfikatów z §5; nie dowodzi ich wartości numerycznych.

@@ -68,6 +68,8 @@ import Nuttall.ShiftParityLayerCore
 import Nuttall.ShiftParityLayerBucket
 import Nuttall.ShiftParityLayerScore
 import Nuttall.ShiftParityGaussian
+import Nuttall.ShiftParityGaussianReplay
+import Nuttall.ShiftParityNormTable
 import Nuttall.ShiftGaussianTaylor
 import Nuttall.PreciseFiniteSliceCutoff
 import Nuttall.MiddlePreciseSliceCutoffs
@@ -216,6 +218,7 @@ import Nuttall.PsiEightSchur
 import Nuttall.PsiEightReplay
 import Nuttall.MatrixCongruenceMargin
 import Nuttall.MatrixPointResidual
+import Nuttall.MatrixPivotSign
 import Nuttall.CompactTaylor
 import Nuttall.PhiComplexDisk
 import Nuttall.PhiComplexJets
