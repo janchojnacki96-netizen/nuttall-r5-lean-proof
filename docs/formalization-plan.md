@@ -614,3 +614,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **F — rząd 35.** [`MiddleSchurFineRank35Checked`](../Nuttall/MiddleSchurFineRank35Checked.lean) potwierdza w Lean ścisłe znaki na całej półprostej i m(35)≤70. Audyt zachowuje jawną zależność od Andréiefa i obliczeń `native_decide`.
 
 **F — rząd 36.** [`MiddleSchurFineRank36BatchedChecked`](../Nuttall/MiddleSchurFineRank36BatchedChecked.lean) daje ścisłe znaki na całej półprostej i m(36)≤72. Sprawdzony w Lean wariant dzieli obliczenia węzłów i rekurencji Legendre’a bez zmiany predykatu certyfikatu.
+
+**D — przypadki brzegowe §6.2.** [`MomentDeterminantBoundary`](../Nuttall/MomentDeterminantBoundary.lean) daje bezwarunkowo \(D(0,r)=\beta_0^r>0\) oraz \(D(n,1)=\beta_n>0\). Audyt celowanego sprawdzenia pokazuje tylko trzy standardowe aksjomaty Lean.
