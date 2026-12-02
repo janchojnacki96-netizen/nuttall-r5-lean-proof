@@ -70,6 +70,11 @@ import Nuttall.ShiftParityLayerScore
 import Nuttall.ShiftParityGaussian
 import Nuttall.ShiftGaussianTaylor
 import Nuttall.PreciseFiniteSliceCutoff
+import Nuttall.MiddlePreciseSliceCutoffs
+import Nuttall.ShiftGaussianBin
+import Nuttall.SchurInterpolationMargin
+import Nuttall.PolynomialUnitLipschitz
+import Nuttall.ShiftedLegendreRecurrence
 import Nuttall.ShiftScalarOuterParity
 import Nuttall.ShiftScalarCorrectionEnvelope
 import Nuttall.ShiftScalarFirstTerm
