@@ -78,7 +78,9 @@ import Nuttall.SchurInterpolationMargin
 import Nuttall.PolynomialUnitLipschitz
 import Nuttall.ShiftedLegendreRecurrence
 import Nuttall.LegendreRecurrenceError
+import Nuttall.ShiftedLegendreNodeError
 import Nuttall.PolynomialCosineLift
+import Nuttall.PolynomialCosineSecondDerivative
 import Nuttall.SchurCosineNodes
 import Nuttall.ShiftScalarOuterParity
 import Nuttall.ShiftScalarCorrectionEnvelope
