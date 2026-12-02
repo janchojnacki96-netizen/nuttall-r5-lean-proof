@@ -4,3 +4,7 @@
 - `MiddleParityRow.margin_of_check` jest sprawdzonym lematem, który przekształca test w ścisły margines macierzy, przy założeniu zgodności rzędu, odcięcia i deficytu.
 - `MiddleSchurCoarseReplayHigh` sprawdza cztery bloki arytmetyczne testu Schura: 568–589, 590–611, 612–635 i 636–649. Wynik obliczeniowy nie jest jeszcze twierdzeniem o znakach wrońskianów. Każdy blok używa własnego sprawdzenia `native_decide`.
 - Te deklaracje przeszły sprawdzenie lokalne. Pełny przebieg GitHub Actions dla tego zestawu nie został jeszcze potwierdzony.
+
+## Weryfikacja znaku w środkowym przedziale
+
+Lemat `shiftedMomentWronskian_pos_highMiddleSchur` w Lean dowodzi ścisłej dodatniości wrońskianu dla przypadku zerowego deficytu (p=k=r) i rzędów 568–649 w środkowym przedziale wybranym przez certyfikowane odcięcie, dla (u>0) poza węzłami theta. Składa testy Schura, weryfikację odcięć i analityczny lemat porównawczy. Nie jest to jeszcze globalne twierdzenie o wszystkich znakach w tych rzędach. Zależności poza standardowymi aksjomatami Lean pochodzą z dokładnych sprawdzeń `native_decide` tabel liczbowych i warunków odcięcia.

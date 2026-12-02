@@ -87,6 +87,7 @@ import Nuttall.MiddleFirstParityRow
 import Nuttall.MiddleParityReplayAll
 import Nuttall.MiddleParityRows
 import Nuttall.MiddleSchurCoarseReplayHigh
+import Nuttall.MiddleSchurHighCorners
 import Nuttall.ShiftGaussianBin
 import Nuttall.ShiftParityDeficitGeometry
 import Nuttall.ShiftParityLogWindows
