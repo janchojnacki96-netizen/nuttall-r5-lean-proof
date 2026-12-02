@@ -215,6 +215,7 @@ import Nuttall.PsiEightWitness
 import Nuttall.PsiEightSchur
 import Nuttall.PsiEightReplay
 import Nuttall.MatrixCongruenceMargin
+import Nuttall.MatrixPointResidual
 import Nuttall.CompactTaylor
 import Nuttall.PhiComplexDisk
 import Nuttall.PhiComplexJets
