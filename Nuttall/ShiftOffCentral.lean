@@ -47,7 +47,8 @@ theorem shiftScale_pow_le_exp_neg {d : ℝ} (hd₀ : 0 ≤ d) (hd₁ : d ≤ 1) 
   rw [show -d*(a:ℝ) = (a:ℝ)*(-d) by ring, Real.exp_nat_mul]
   exact pow_le_pow_left₀ (Real.sqrt_nonneg _) (shiftScale_le_exp_neg hd₀ hd₁) _
 
-private theorem abs_reflectionPower_entry_le_one {M k : ℕ} {d : ℝ} (hk : k ≤ M+1)
+/-- Each entry of the orthogonal reflection power has absolute value at most one. -/
+theorem abs_reflectionPower_entry_le_one {M k : ℕ} {d : ℝ} (hk : k ≤ M+1)
     (hd₀ : 0 ≤ d) (hd₁ : d ≤ 1) (i j : Fin k) :
     |shiftReflectionPower M k d i j| ≤ 1 := by
   let T := shiftReflectionPower M (M+1) d

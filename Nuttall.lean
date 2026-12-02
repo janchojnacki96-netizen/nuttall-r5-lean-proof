@@ -65,6 +65,11 @@ import Nuttall.ShiftSymmetricParity
 import Nuttall.ShiftParityEnvelope
 import Nuttall.ShiftParityLayerWeights
 import Nuttall.ShiftParityLayerCore
+import Nuttall.ShiftParityLayerBucket
+import Nuttall.ShiftParityLayerScore
+import Nuttall.ShiftParityGaussian
+import Nuttall.ShiftGaussianTaylor
+import Nuttall.PreciseFiniteSliceCutoff
 import Nuttall.ShiftScalarOuterParity
 import Nuttall.ShiftScalarCorrectionEnvelope
 import Nuttall.ShiftScalarFirstTerm
