@@ -8,3 +8,5 @@
 ## Weryfikacja znaku w środkowym przedziale
 
 Lemat `shiftedMomentWronskian_pos_highMiddleSchur` w Lean dowodzi ścisłej dodatniości wrońskianu dla przypadku zerowego deficytu (p=k=r) i rzędów 568–649 w środkowym przedziale wybranym przez certyfikowane odcięcie, dla (u>0) poza węzłami theta. Składa testy Schura, weryfikację odcięć i analityczny lemat porównawczy. Nie jest to jeszcze globalne twierdzenie o wszystkich znakach w tych rzędach. Zależności poza standardowymi aksjomatami Lean pochodzą z dokładnych sprawdzeń `native_decide` tabel liczbowych i warunków odcięcia.
+
+Lemat `shiftedMomentWronskian_pos_upperMiddleParity` dowodzi analogicznej ścisłej dodatniości dla rzędów 650–1311, poza węzłami theta i do odcięcia. W tej części wystarcza weryfikacja parzystości, również dla zerowego deficytu. Wspólny lemat `middleParityMargin_of_all_rows` wiąże 87 sprawdzonych wierszy z przedziałami używanymi w dowodzie. To nie jest jeszcze globalny wynik na całej półosi.
