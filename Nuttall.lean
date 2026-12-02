@@ -96,6 +96,7 @@ import Nuttall.MiddleSchurFineRank33Checked
 import Nuttall.MiddleSchurFineRank34Checked
 import Nuttall.UpperBoundRank312To1311
 import Nuttall.UpperBoundRank11To16
+import Nuttall.UpperBoundRank17
 import Nuttall.ShiftGaussianBin
 import Nuttall.ShiftParityDeficitGeometry
 import Nuttall.ShiftParityLogWindows
