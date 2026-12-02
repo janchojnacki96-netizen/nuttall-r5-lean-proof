@@ -245,6 +245,7 @@ import Nuttall.PsiCompactCertifiedGrid
 import Nuttall.PsiCompactCell60
 
 import Nuttall.PhiRankEightTailEnvelope
+import Nuttall.PhiGeneralTailEnvelope
 import Nuttall.PhiRankEightGaussianMatrix
 import Nuttall.MatrixQuadraticMargin
 import Nuttall.PhiRankEightNormalizedSign
