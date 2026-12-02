@@ -593,3 +593,6 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 
 **F — sprawdzono poprawność kontrolera okien, pokrycie blokami i przedziały scentrowane.** `ShiftParityWindowScore` przechodzi od sprawdzonej tabeli do ścisłej normy sumy w każdym oknie. `MiddleParityRowData` sprawdza samo pokrycie rang 33–1311 i zgodność odcięć, nie znaki. Oba wykorzystują jawnie oznaczone obliczenia `native_decide`. `CenteredShiftInterval` dowodzi zawierania współczynników dla translacji całkowitoliczbowej i mnożenia przez przedział odwrotności pierwiastka; opiera się tylko na standardowych aksjomatach Lean. Sprawdzanie konkretnych nowych znaków pozostaje otwarte.
+
+
+**F — ścisłe przyspieszenie checkera i lemat dla świadków.** `ShiftParityFastScore` oblicza przez rekurencję dokładnie ten sam wynik wymierny; `ShiftParityNormTable` używa nowego obliczenia bez zmiany tezy. Dla świadków z §5 `PointWitnessMixedJet` dowodzi tożsamości wrońskianu z macierzą mieszaną oraz zachowania znaku przy dodatnich skalowaniach. Ten lemat nie dowodzi jeszcze oszacowań wpisów ani znaku konkretnego świadka. Oba kroki przeszły sprawdzenie Lean z trzema standardowymi aksjomatami.

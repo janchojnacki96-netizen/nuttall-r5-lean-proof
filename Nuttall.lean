@@ -4,6 +4,7 @@ import Nuttall.ThetaAuxiliaryIntegral
 import Nuttall.TailIteration
 import Nuttall.PsiDerivatives
 import Nuttall.SignedTailDeterminant
+import Nuttall.PointWitnessMixedJet
 import Nuttall.TailMoments
 import Nuttall.WeightedMomentDeterminant
 import Nuttall.MomentWeightCalculus
@@ -69,6 +70,7 @@ import Nuttall.ShiftParityLayerBucket
 import Nuttall.ShiftParityLayerScore
 import Nuttall.ShiftParityGaussian
 import Nuttall.ShiftParityGaussianReplay
+import Nuttall.ShiftParityFastScore
 import Nuttall.ShiftParityNormTable
 import Nuttall.ShiftParityCorrectedTable
 import Nuttall.ShiftParityCellCost

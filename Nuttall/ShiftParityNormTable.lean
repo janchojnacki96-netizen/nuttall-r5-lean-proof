@@ -1,5 +1,5 @@
 import Nuttall.ShiftParityGaussianReplay
-import Nuttall.ShiftParityLayerScore
+import Nuttall.ShiftParityFastScore
 import Nuttall.ShiftParityLayerBucket
 
 namespace Nuttall
@@ -49,7 +49,7 @@ def parityLayerBinFactor (H j L start a : ℕ) : ℚ :=
 and the Gaussian factor. No intermediate square-root rounding is needed. -/
 def parityLayerSquaredNormScore (H j L start m : ℕ) : ℚ :=
   let v := parityLayerBinScale H j
-  v^start * parityLayerRatScore m (v^2) (parityLayerBinFactor H j L start)
+  v^start * parityLayerRatScoreFast m (v^2) (parityLayerBinFactor H j L start)
 
 /-- Soundness of a single rational bin score for one actual parity block. -/
 theorem norm_sq_shiftLayerParity_le_binScore {H j L M k p m : ℕ} {d : ℝ}
@@ -103,8 +103,8 @@ theorem norm_sq_shiftLayerParity_le_binScore {H j L M k p m : ℕ} {d : ℝ}
     _ ≤ v^start * parityLayerRealScore m (v^2) F :=
       mul_le_mul hvpow Hscore hsco (pow_nonneg hv₀ _)
     _ = _ := by
-      unfold parityLayerSquaredNormScore
-      rw [Rat.cast_mul, Rat.cast_pow, parityLayerRatScore_cast, Rat.cast_pow]
+      dsimp only [parityLayerSquaredNormScore]
+      rw [parityLayerRatScoreFast_eq,Rat.cast_mul,Rat.cast_pow,parityLayerRatScore_cast,Rat.cast_pow]
 
 /-- The conservative integer norm bound at scale D. A single square-root
 rounding is performed after the exact rational square score. -/
