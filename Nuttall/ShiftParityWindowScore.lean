@@ -23,22 +23,22 @@ private def parityWindowCellCheck (L b K part : ℕ) (levels : ℕ → ℕ) : Bo
     (List.range' 2 (K-1)).all (fun n => decide (0 < parityWindowBinLo K part n))) &&
   decide (scalarNormScore D (parityFirstTermUnits L b) K weightUnits (parityWindowNorm levels K part) < D)
 
-/-- Build a small norm table once per deficit class and reuse it for
-every active index and every logarithmic quarter. -/
-private def parityCachedLevel (R base b mode : ℕ) : ℕ → ℕ :=
-  let cache := Array.ofFn fun j : Fin H => parityBucketBinUnits R base b mode j.val
-  fun j => cache[j]?.getD 0
+/-- The cache is returned as an array, not as a partial application.
+The executable caller constructs it before creating the lookup closure. -/
+private def parityCachedLevel (R base b mode : ℕ) : Array ℕ :=
+  Array.ofFn fun j : Fin H => parityBucketBinUnits R base b mode j.val
 
 private theorem parityCachedLevel_eq {R base b mode j : ℕ} (hj : j < H) :
-    parityCachedLevel R base b mode j = parityBucketBinUnits R base b mode j := by
+    (parityCachedLevel R base b mode)[j]?.getD 0 = parityBucketBinUnits R base b mode j := by
   simp [parityCachedLevel,hj]
 
 def parityWindowCoverCheck (R base b Kmax : ℕ) : Bool :=
   (List.range 5).all fun mode =>
     let L := parityBucketDimension R base mode
-    let levels := parityCachedLevel R base b mode
+    let table := parityCachedLevel R base b mode
     (List.range' 2 (Kmax-1)).all fun K =>
-      (List.range 4).all fun part => parityWindowCellCheck L b K part levels
+      (List.range 4).all fun part =>
+        parityWindowCellCheck L b K part (fun j => table[j]?.getD 0)
 
 attribute [local irreducible] scalarLogBin ScalarRankBlock.scalarLogBins weightUnits
 
@@ -59,7 +59,8 @@ theorem symmetric_margin_of_parityWindowCover {R r p k base b Kmax : ℕ} {u : �
   let M := 2*r-p+k-2
   obtain ⟨mode,hm,hc⟩ := exists_parityBucketContains hbase
   let L := parityBucketDimension R base mode
-  let P := parityCachedLevel R base b mode
+  let table := parityCachedLevel R base b mode
+  let P : ℕ → ℕ := fun j => table[j]?.getD 0
   have hcM := List.all_eq_true.mp hcheck mode (List.mem_range.mpr hm)
   have hcK := List.all_eq_true.mp hcM K (by rw [List.mem_range'_1]; omega)
   have hL := (parityBucketDimension_sound hR hRr hk hkp hpr hc).1
@@ -109,7 +110,8 @@ theorem symmetric_margin_of_parityWindowCover {R r p k base b Kmax : ℕ} {u : �
       simpa only [mul_comm] using (Nat.lt_floor_add_one ((H:ℝ)*d)).le)
     refine ⟨norm_nonneg _, (norm_correctedShiftCore_le_parityBucketBin hR hRr hk hkp hpr hc
       hu.le hub hj hjH hjl hjh hd₁).trans ?_⟩
-    rw [← parityCachedLevel_eq hjH]
+    have hp : P j = parityBucketBinUnits R base b mode j := parityCachedLevel_eq hjH
+    rw [← hp]
     apply div_le_div_of_nonneg_right _ (by positivity)
     exact_mod_cast (Finset.le_sup (f:=P) hB)
 

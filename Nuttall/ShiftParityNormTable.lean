@@ -1,5 +1,7 @@
 import Nuttall.ShiftParityGaussianReplay
+import Nuttall.ShiftGaussianTaylorReplay
 import Nuttall.ShiftParityFastScore
+import Nuttall.ShiftParityIntegerScore
 import Nuttall.ShiftParityLayerBucket
 
 namespace Nuttall
@@ -28,18 +30,13 @@ theorem parityLayerBinScale_lt_one {H j : ℕ} (hj₀ : 0 < j) (hj : j < H) :
   apply (div_lt_one (by positivity)).2
   linarith only [hj']
 
-/-- The Taylor branch is the expensive branch. Cache all of its entries
-once for the executable score; the square-root branch stays on demand. -/
-private def parityGaussianTaylorUnits : Array ℕ :=
-  Array.ofFn fun i : Fin 1025 => parityGaussianBinUnits i.val
-
+/-- Use the checked literal values for the expensive Taylor branch. -/
 private def cachedParityGaussianBinUnits (i : ℕ) : ℕ :=
-  if i < 1025 then parityGaussianTaylorUnits[i]?.getD 0 else parityGaussianBinUnits i
+  parityGaussianCachedUnit i
 
 private theorem cachedParityGaussianBinUnits_eq (i : ℕ) :
-    cachedParityGaussianBinUnits i = parityGaussianBinUnits i := by
-  by_cases h : i < 1025 <;>
-    simp [cachedParityGaussianBinUnits,parityGaussianTaylorUnits,h]
+    cachedParityGaussianBinUnits i = parityGaussianBinUnits i :=
+  parityGaussianCachedUnit_eq i
 
 /-- Gaussian factor for the a-th layer of a candidate parity block. -/
 def parityLayerBinFactor (H j L start a : ℕ) : ℚ :=
@@ -49,7 +46,27 @@ def parityLayerBinFactor (H j L start a : ℕ) : ℚ :=
 and the Gaussian factor. No intermediate square-root rounding is needed. -/
 def parityLayerSquaredNormScore (H j L start m : ℕ) : ℚ :=
   let v := parityLayerBinScale H j
-  v^start * parityLayerRatScoreFast m (v^2) (parityLayerBinFactor H j L start)
+  v^start *
+    (if 0 < j ∧ j < H then
+      parityLayerIntegerScore ((H-j)^2) ((H+j)^2) parityGaussianScale m
+        (fun i => cachedParityGaussianBinUnits (parityLayerBinIndex H j L (start+4*i)))
+    else parityLayerRatScoreFast m (v^2) (parityLayerBinFactor H j L start))
+
+private theorem parityLayerSquaredNormScore_eq (H j L start m : ℕ) :
+    parityLayerSquaredNormScore H j L start m =
+      (parityLayerBinScale H j)^start *
+        parityLayerRatScore m ((parityLayerBinScale H j)^2) (parityLayerBinFactor H j L start) := by
+  dsimp only [parityLayerSquaredNormScore]
+  split
+  · rename_i hj
+    have hab : (H-j)^2 < (H+j)^2 :=
+      Nat.pow_lt_pow_left (by omega) (by decide)
+    have hQ : parityGaussianScale ≠ 0 := by decide
+    congr 1
+    have HA := parityLayerIntegerScore_eq ((H-j)^2) ((H+j)^2) parityGaussianScale m
+      (fun i => cachedParityGaussianBinUnits (parityLayerBinIndex H j L (start+4*i))) hab hQ
+    simpa only [parityLayerRatScore,parityLayerBinScale,parityLayerBinFactor,Nat.cast_pow,div_pow] using HA
+  · rw [parityLayerRatScoreFast_eq]
 
 /-- Soundness of a single rational bin score for one actual parity block. -/
 theorem norm_sq_shiftLayerParity_le_binScore {H j L M k p m : ℕ} {d : ℝ}
@@ -103,8 +120,7 @@ theorem norm_sq_shiftLayerParity_le_binScore {H j L M k p m : ℕ} {d : ℝ}
     _ ≤ v^start * parityLayerRealScore m (v^2) F :=
       mul_le_mul hvpow Hscore hsco (pow_nonneg hv₀ _)
     _ = _ := by
-      dsimp only [parityLayerSquaredNormScore]
-      rw [parityLayerRatScoreFast_eq,Rat.cast_mul,Rat.cast_pow,parityLayerRatScore_cast,Rat.cast_pow]
+      rw [parityLayerSquaredNormScore_eq,Rat.cast_mul,Rat.cast_pow,parityLayerRatScore_cast,Rat.cast_pow]
 
 /-- The conservative integer norm bound at scale D. A single square-root
 rounding is performed after the exact rational square score. -/

@@ -71,6 +71,8 @@ import Nuttall.ShiftParityLayerScore
 import Nuttall.ShiftParityGaussian
 import Nuttall.ShiftParityGaussianReplay
 import Nuttall.ShiftParityFastScore
+import Nuttall.ShiftParityIntegerScore
+import Nuttall.ShiftGaussianTaylorReplay
 import Nuttall.ShiftParityNormTable
 import Nuttall.ShiftParityCorrectedTable
 import Nuttall.ShiftParityCellCost
@@ -80,6 +82,8 @@ import Nuttall.ShiftGaussianTaylor
 import Nuttall.PreciseFiniteSliceCutoff
 import Nuttall.MiddlePreciseSliceCutoffs
 import Nuttall.MiddleParityRowData
+import Nuttall.MiddleParityReplayChunks
+import Nuttall.MiddleFirstParityRow
 import Nuttall.ShiftGaussianBin
 import Nuttall.ShiftParityDeficitGeometry
 import Nuttall.ShiftParityLogWindows
