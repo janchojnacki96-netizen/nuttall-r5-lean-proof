@@ -802,3 +802,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 17 rzędu 26.
 
 **§5, zapas w obu certyfikatach.** `WitnessFourierReplayHeadroom` sprawdza promienie po dodatkowym bicie dokładności i wykazuje, że pozostaje zapas na potwierdzoną różnicę między dwiema tablicami. Rzeczywiste błędy wejściowe nadal wymagają osobnego sprawdzenia.
+
+**§5, propagacja wartości i zmiana skali.** Sprawdzono indeksowanie par w tablicy FFT, obliczanie prefiksu rekurencji i błąd jednego kroku zwykłego zaokrąglenia w dół. `PointWitnessIndependentReplayScale` przenosi niezależne oszacowanie na przedział certyfikatu przy potwierdzonym zapasie. Odtworzono 470/500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
