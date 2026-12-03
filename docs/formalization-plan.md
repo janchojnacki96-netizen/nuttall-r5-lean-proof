@@ -700,3 +700,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **Audyt wersji 7.** [Osobna tabela](formalization-audit-v7.md) zestawia wszystkie 14 oznaczonych twierdzeń, lematów i wniosków oraz sześć przypadków dodatniości wyznaczników z §6.2. Oddziela wynik w tej samej postaci od redukcji warunkowej i podaje zaufane zależności.
 
 **§5, przesunięcie konturu.** Lean potwierdził tożsamość dla prostokąta, jawne oszacowanie boków i przejście do całki po prostej, gdy te oszacowania zanikają. Sprawdził także okresowość fazy dla całkowitych częstotliwości i tożsamość całki po jednym okresie z całką funkcji pierwotnej po całej prostej, przy założeniu całkowalności. Zastosowanie wszystkich hipotez do konkretnego wejścia kwadratury nadal trwa.
+
+**§5, oszacowanie transformaty i węzły FFT.** Lean potwierdził dla właściwej zespolonej funkcji momentowej oszacowanie transformaty po przesunięciu konturu, pod założeniem parzystości na osi rzeczywistej. Sprawdził także dokładną fazę w węzłach, wzór na promień zaniku geometrycznego, stałe wykładnika w obu okresach oraz całkowanie sumowalnego szeregu modów. Pozostaje połączyć składniki z rekonstruowanymi momentami i zaokrągleniami konkretnych danych.
+
+**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17 i q=18, łącznie 18 z 24. To nadal nie daje ścisłych znaków na całej półosi.
