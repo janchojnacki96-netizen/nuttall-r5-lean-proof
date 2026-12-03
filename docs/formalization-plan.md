@@ -705,9 +705,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17–23, łącznie 23 z 24. To nadal nie daje ścisłych znaków na całej półosi.
 
-**§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 430 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
+**§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 435 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
 
-**§4.1, rząd 25.** Lean potwierdził jedenaście pierwszych siatek całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
+**§4.1, rząd 25.** Lean potwierdził dwanaście pierwszych siatek całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
 
 **§5, współczynniki i mnożenie FFT.** `PointWitnessFourierCoefficient` oszacowuje właściwe znormalizowane współczynniki przy hipotezie parzystości na osi rzeczywistej. `FourierRoundedProduct` kontroluje błąd mnożenia na stałej siatce całkowitoliczbowej w obu wynikach kroku FFT. Nadal trzeba zweryfikować pełny algorytm i wejściowe przedziały danych.
 
@@ -742,3 +742,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, sprawdzanie pasm osobno.** `CenteredRankSharedBandSlices` pozwala rozdzielić test na kolejne pasma i potem złożyć ich wyniki bez powtarzania obliczeń.
 
 **§5, niezależne odtwarzanie środków.** `PointWitnessIndependentReplay` przenosi granicę błędu niezależnie wyliczonego środka na wcześniejszy certyfikat, jeśli dokładne porównanie całkowitoliczbowe potwierdza zapas. Nie stwierdza jeszcze, że dane obu świadków spełniają te warunki.
+
+**§5, całkowanie pełnego szeregu Fouriera.** `FourierInfiniteHalfQuadrature` uzasadnia całkowanie bezwzględnie sumowalnego szeregu po połowie okresu i ogranicza wkład wszystkich pominiętych częstotliwości. Nie zakłada, że pominięte współczynniki są zerowe.
