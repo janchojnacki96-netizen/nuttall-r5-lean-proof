@@ -1000,3 +1000,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, rząd 19.** Lean potwierdził ścisłe znaki dla całej półosi, wszystkich rzędów macierzy od 1 do 19 i dokładnie 38 całkowań. Dowód używa tożsamości Andréiefa oraz sprawdzenia całkowitoliczbowego przez native_decide. Osobna deklaracja o minimalnej liczbie całkowań jest w trakcie sprawdzania.
 
 **§4.1, rząd 27.** Lean potwierdził test całkowitoliczbowy parametru 26 i złożył komplet testów dla wszystkich 27 parametrów. Przejście do ścisłych znaków na całej półosi jest sprawdzane osobno.
+
+**Lemat ogonowy Φ, masa a współczynniki.** Lean potwierdził całkowanie skończonego porównania energii kątowej po dwóch promieniach oraz jednorodność wielomianu symetrycznego przy skalowaniu obu zmiennych. Nadal osobno sprawdzane jest połączenie z unormowaną masą i zastosowanie do ścisłych znaków na ogonie.
