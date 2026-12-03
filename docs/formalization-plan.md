@@ -894,3 +894,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze siatki.** Lean potwierdził parametr 12 rzędu 27 oraz parametry 1–3 rzędu 28. Te wyniki nie potwierdzają jeszcze znaków na pełnej półosi.
 
 **§6.2, czynnik z pary zer oraz stała kątowa.** Lean sprawdził zgodność dwóch współczynników czynnika kwadratowego z częścią rzeczywistą i kwadratem modułu zmiennej oraz przeniesienie jawną przesłanką kątową. Ten sam rachunek stałej końcowej ma krótszy ścisły certyfikat, z 80 zamiast 120 wyrazów wykładniczych. Nadal potrzebne są fakty o rzeczywistej liście zer i zbieżność jej unormowanego iloczynu.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 13 rzędu 27 i parametr 4 rzędu 28.
+
+**§5, rachunek przedziałowy.** Lean potwierdził schemat Hornera z zaokrągleniem na siatce oraz dowód przedziału dla rzeczywistej funkcji wykładniczej ze skracaniem argumentu. Oddzielny checker potwierdza odcięcie ogona z przedziałów podanych z większą precyzją. Nie są to jeszcze zweryfikowane rzeczywiste wartości dla danych obu świadków.
+
+**Lemat ogonowy, punkt brzegowy.** Lean potwierdził ścisłe znaki również w punkcie brzegowym, jeśli funkcja jest gładka w otwartym otoczeniu domkniętej półosi. Sama całkowalność i wyjściowe znaki są nadal potrzebne tylko na półosi. Nie dodano aksjomatów.
