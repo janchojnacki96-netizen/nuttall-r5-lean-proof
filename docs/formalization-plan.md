@@ -834,3 +834,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 21 rzędu 26. Nie domyka to jeszcze pełnej półosi dla tego rzędu.
 
 **§6.2, rekurencja wyznacznika.** Lean potwierdził rekurencję dla macierzy trójdiagonalnej. To składnik planowanego dowodu dodatniości minorów czynnika kwadratowego, a nie jeszcze dowód dodatniości ani wyniku z §6.2.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 24 rzędu 25; pozostaje parametr 25 i przeniesienie na pełną półoś.
+
+**§5, trzy początkowe etapy FFT.** `WitnessExactSmallRoots` identyfikuje dokładne początki ciągu pierwiastków, bez przybliżania π. Dalsze etapy nadal wymagają osobnych przedziałów.
+
+**§6.2, permutacje w minorach.** `MomentSectorPermutationBlocks` dowodzi, że para odwróconych sąsiadów z sąsiednimi obrazami zamienia dokładnie własne miejsca, jeśli wszystkie inwersje spełniają te warunki. To krok do rozbicia minorów, nie dowód ich dodatniości.
