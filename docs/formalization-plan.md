@@ -692,3 +692,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, szereg i parzystość.** `FourierInfiniteAliasError` ogranicza aliasy dla bezwzględnie zbieżnego szeregu przy geometrycznym oszacowaniu współczynników. `WitnessParity` dowodzi zaniku nieparzystych pochodnych funkcji parzystej w zerze, a `WitnessBarePhiGaussian` oszacowania ogona dla sumy określonej wzorem theta. Trwa formalne połączenie z właściwą funkcją theta oraz pozostałymi warunkami odtworzenia świadków.
 
 **§4.1 i §5, składanie sprawdzonych fragmentów.** `CenteredRankGridGeometry` potwierdza zgodność dyskretnych przedziałów oraz zaokrąglonych przesunięć przed użyciem dowodu analitycznego. `PointWitnessDyadicCoverage` składa sąsiednie grupy wierszy w pełny test arytmetyczny po dostarczeniu dowodu dla każdego wiersza. Żaden moduł nie zastępuje odpowiedniego oszacowania analitycznego.
+
+**§5, część zespolona kwadratury.** Lean potwierdził zbieżność szeregu theta na pasie `|Im z| ≤ 1/4`, jego analityczność wewnątrz pasa i oszacowanie sumy po stronie `Re z ≥ 0`. Sprawdził też zasadę przedłużania parzystości z osi rzeczywistej oraz osobne oszacowanie przesuniętych kopii funkcji z wykładniczym ogonem. Nadal trzeba połączyć te części z rzeczywistymi danymi świadków i oszacowaniem współczynników Fouriera.
+
+**§5, dane świadka rzędu 500.** Testy całkowitoliczbowe są zapisywane w osobnych modułach. Lean złożył wiersze 50–234 bez ponownego wykonywania obliczeń; odtworzenie pozostałych bloków i sprawdzenie rzeczywistych wpisów nadal trwają.
