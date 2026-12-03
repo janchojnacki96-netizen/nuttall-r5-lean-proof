@@ -782,3 +782,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, wspólny promień błędu.** `PointWitnessPositiveFourierBudget` składa kontrolę ogona i obrazów z kontrolą pominiętych częstotliwości. `WitnessFourierNodeRoundBudget` przelicza sumę błędów węzłowych na promienie dyadyczne obu siatek. Nadal trzeba sprawdzić, czy rzeczywiste wartości użyte w obu świadkach spełniają warunki tych lematów.
 
 **Kompilacja.** Przebieg `47047419122` dla `c56e225` zatrzymał się na starszym teście po limicie 65 minut i zapisał skompilowane zależności. Kolejny przebieg najpierw sprawdza nowe lematy, a starszy test uruchamia w ramach pełnego `lake build Nuttall`, zamiast blokować nim inne moduły.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 19 rzędu 25.
+
+**§5, dane na półosi.** `PointWitnessRank142ExactOddJets` sprawdza dokładną zgodność 43 nieparzystych pochodnych w zerze z zerami zapisanymi w certyfikacie. `WitnessNegativePolynomialArray` identyfikuje tablicową rekurencję współczynników z wielomianem formalnym. `FourierFiniteBandPairs` składa przeciwległe częstotliwości. Sprawdzono 460/500 wierszy całkowitoliczbowych; pełne oszacowania rzeczywistych wpisów nadal otwarte.
+
+**§6.2, przejście graniczne korelacji.** `MomentSchurCorrelationLimit` przenosi nierówność z warunkowanych przybliżeń na granicę, jeśli cztery sumy mają odpowiednie granice. Zbieżność dla konkretnego modelu pozostaje osobnym krokiem.
