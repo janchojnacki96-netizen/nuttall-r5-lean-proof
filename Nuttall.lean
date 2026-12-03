@@ -311,3 +311,5 @@ import Nuttall.MomentCauchyScalarBound
 import Nuttall.FourierFixedPointError
 import Nuttall.SignedRadixDyadic
 import Nuttall.MomentCauchyTail
+import Nuttall.FourierButterflyError
+import Nuttall.PointWitnessArithmeticDyadic

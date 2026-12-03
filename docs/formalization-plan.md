@@ -642,3 +642,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, propagacja błędu FFT.** Lean sprawdza akumulację błędu ze wskazanego modelu etapów oraz równoważność szybkiego pakowania i dekodowania dyadycznego z wersją opartą na dzieleniu. Konkretne ograniczenia błędów węzłów i prawdziwych momentów wymagają osobnych dowodów.
 
 **Dodatek C, ucięcie szeregu.** Lean sprawdza karę za pominięcie wyrazów od ustalonego stopnia oraz przejście jednostajnego błędu względnego do granicy. Jeśli czynnik porównawczy jest dodatni, błąd mniejszy od niego zachowuje dodatniość części rzeczywistej. Nie użyto tu jeszcze tożsamości Schura ani informacji o zerach.
+
+**§5, pojedynczy krok FFT i szybszy test reszt.** Lean sprawdza przenoszenie błędu przez operacje dodawania i odejmowania w pojedynczym kroku FFT. Sprawdza też, że szybsza wersja testu reszt, używająca przesunięć bitowych, daje dokładnie ten sam wynik co dotychczasowe obliczenie. To nadal nie zastępuje oszacowania rzeczywistych danych wejściowych.
