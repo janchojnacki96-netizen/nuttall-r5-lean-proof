@@ -930,3 +930,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 12 rzędu 28.
 
 **Lemat ogonowy Φ, margines bez straty zależnej od wymiaru.** Lean połączył ważone oszacowanie współczynników z właściwą normą Frobeniusa. Potwierdził też, że zaburzenie o normie Frobeniusa mniejszej niż dodatni margines formy kwadratowej zachowuje dodatni wyznacznik. Nadal trzeba uzasadnić ważone oszacowanie dla wykładnika w dwóch zmiennych i przyłożyć oba lematy do rzeczywistej macierzy ogona.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 18 rzędu 27.
+
+**Lemat ogonowy Φ, moment radialny.** Lean potwierdził całkę radialną Gaussa dającą silnię. W dowodzie z dwoma okręgami ten krok odpowiada za normalizację współczynników odpowiednimi silniami; reprezentacja współczynników i złożenie całki pozostają osobne.
