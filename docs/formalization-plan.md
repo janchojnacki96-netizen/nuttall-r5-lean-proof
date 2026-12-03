@@ -852,3 +852,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§6.2, porządek w paśmie.** Lean potwierdził, że inwersja podparta w paśmie trójdiagonalnym może obejmować tylko sąsiednie współrzędne. Nie domyka to jeszcze dodatniości minorów.
 
 **§4.1, komplet kontroli siatki rzędu 25.** Lean osobno sprawdził ostatni parametr 25. Agregacja tych kontroli oraz analityczne przejście na pełną półoś pozostają osobnymi krokami.
+
+**§5, rzeczywista całka na półosi.** Lean potwierdził identyfikację rzeczywistej wartości momentu z częścią rzeczywistą całki zespolonej. To nie jest jeszcze oszacowanie konkretnych próbek ani dowód znaku świadka.
+
+**§6.2, blok trójkątny i kontinuant.** Lean potwierdził rozkład wyznacznika przy zerowym narożniku oraz dodatniość znormalizowanej rekurencji pod warunkiem kąta `(n+1)θ<π`. Przypadek wybranych minorów i powiązanie z momentami pozostają osobne.
