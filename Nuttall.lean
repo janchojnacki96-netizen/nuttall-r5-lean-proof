@@ -7,6 +7,9 @@ import Nuttall.SignedTailDeterminant
 import Nuttall.PointWitnessMixedJet
 import Nuttall.PointWitnessInputFormula
 import Nuttall.MomentDeterminantWedge
+import Nuttall.SraOrderedSimplex
+import Nuttall.SraOrderedIntegrand
+import Nuttall.TripleDeterminantIntegrability
 import Nuttall.MomentDeterminantBoundary
 import Nuttall.TailMoments
 import Nuttall.WeightedMomentDeterminant
