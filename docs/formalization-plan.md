@@ -814,3 +814,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, dokładniejszy budżet zaokrągleń.** `WitnessNativeNodeRoundHeadroom` uzasadnia, że oszacowania sumy błędów węzłowych mieszczą się także w węższym budżecie pozostawiającym zapas na różnicę między odtworzoną i zapisaną tablicą. Konkretne dane węzłowe nadal czekają na sprawdzenie.
 
 **§5, wydajne odtworzenie całych wektorów.** `WitnessNativePositiveVector` sprawdza poprawność jednoprzebiegowego sumowania dla obu siatek. Samo odtworzenie na danych zewnętrznych nie dowodzi ich zgodności z rzeczywistym jądrem.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 19 rzędu 26.
+
+**§5, korzenie i pomijane próbki.** `WitnessRootAnalyticError` wiąże błąd kąta oraz współrzędnych z błędem korzenia i kontroluje zaburzenie współczynnika `2/π`. `PointWitnessZeroNodeTail` sprawdza, że odcięte próbki jądra mieszczą się poniżej jednostki siatki również przy 16000 bitach. Odtworzono 475/500 wierszy całkowitoliczbowych; pozostałe rzeczywiste wartości nadal wymagają osobnych przedziałów.
