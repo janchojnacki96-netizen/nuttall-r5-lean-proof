@@ -1016,3 +1016,17 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, wejścia na siatce.** Lean potwierdził, że z przedziałów wejściowych dla π i dwóch wartości wykładnika da się wyprowadzić przedziały dla wszystkich trzech wielkości na jednolitej siatce, przy jawnym warunku dla gałęzi Taylora. Nie jest to jeszcze certyfikat wpisów macierzy świadka.
 
 **Lemat ogonowy Φ, zaburzenie.** Lean potwierdził oszacowanie dla rzeczywistej części bloku Gaussa oraz zbieżność bezwzględną i normę sumy zaburzeń poniżej jedności, przy jawnych hipotezach o macierzach wejściowych. Pozostaje utożsamić blok z konkretnymi współczynnikami szeregu theta.
+
+**§4.1, rząd 24.** Lean potwierdził ścisłe znaki na całej półosi i `m(24) ≤ 48`. Pozostały rzędy 20–23, 25–26, 28–32 i 39–311.
+
+**§4.1, rząd 25.** Lean potwierdził ścisłe znaki na całej półosi i `m(25) ≤ 50`, składając analityczne przejście z kompletem siatek.
+
+**Lemat ogonowy Φ, identyfikacja bloku.** Lean potwierdził, że współczynniki otrzymane metodą Gaussa są dokładnie współczynnikami rzeczywistego bloku użytego w obliczeniu jetów. Składanie znaku wyznacznika i przejście do pełnego szeregu Φ są sprawdzane osobno.
+
+**§4.1, rzędy 20 i 26.** Lean potwierdził ścisłe znaki na całej półosi i `m(26) ≤ 52`. Dla rzędu 20 przeszła wspólna kontrola całkowitoliczbowa wszystkich siatek, a przejście do półosi jest sprawdzane osobno.
+
+**Lemat ogonowy Φ, wyznacznik bloku unormowanego.** Lean potwierdził dodatniość wyznacznika ze znakiem w normalizacji Gaussa przy ogólnym progu. Brakuje jeszcze utożsamienia tego bloku z pełną macierzą jetów funkcji Φ dla dowolnego rzędu.
+
+**§4.1, rząd 20.** Lean połączył wspólny certyfikat siatkowy z argumentem analitycznym i potwierdził ścisłe znaki na całej półosi oraz `m(20) ≤ 40`.
+
+**Lemat ogonowy Φ, formalne różniczkowanie.** Lean potwierdził równania różniczkowe formalnego szeregu współrzędnej i czynnika wykładniczego. To podstawa utożsamienia współczynników z jetami dowolnego rzędu, nie gotowa tożsamość dwóch zmiennych.

@@ -2,7 +2,7 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–19, 27, 33–38 i każdego rzędu od 312. Zakresy 20–26, 28–32 i 39–311 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–20, 24–27, 33–38 i każdego rzędu od 312. Zakresy 21–23, 28–32 i 39–311 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
@@ -11,6 +11,22 @@ Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie
 [Nuttall.CenteredRank19SharedSigns](../Nuttall/CenteredRank19SharedSigns.lean) eksportuje `signs_two_mul_rank19_shared_grid : signRegularWronskians (2*19) 19`. Celowany odczyt `#print axioms` wskazał `propext`, `Classical.choice`, `Quot.sound`, `Literature.andreief` i nazwany wynik sprawdzenia `centeredRank19_all_shared_grids_checked._native.native_decide.ax_1_1`. Pierwsze trzy to aksjomaty standardowe, następny jest jawnie importowaną tożsamością z literatury, a ostatni pochodzi z dokładnego uruchomienia certyfikatu. Nie stwierdzono `sorryAx`; nie jest to pełna kompilacja biblioteki ani dowód dla innych rzędów.
 
 W środowisku repozytorium moduł można odtworzyć poleceniem `lake build Nuttall.CenteredRank19SharedSigns`. Osobno zweryfikowano [deklarację `kernelIntegrationOrder_le_two_mul_rank_19_shared_grid`](../Nuttall/CenteredRank19SharedClosure.lean), czyli `m(19) ≤ 38`, z tą samą listą jawnych zależności. Nie wynika z niej dokładna wartość minimum.
+
+### Rząd 20
+
+[Osobna deklaracja](../Nuttall/CenteredRank20SharedClosure.lean) potwierdza ścisłe znaki i `m(20) ≤ 40`. Sprawdzenie aksjomatów wykazało standardowe aksjomaty Lean, tożsamość Andréiefa i jeden nazwany wynik sprawdzenia wspólnej siatki.
+
+### Rząd 24
+
+[Osobna deklaracja](../Nuttall/CenteredRank24OrderGridClosure.lean) potwierdza ścisłe znaki i `m(24) ≤ 48`. Używa standardowych aksjomatów Lean, tożsamości Andréiefa i wyników dokładnych sprawdzeń siatek.
+
+### Rząd 25
+
+[Osobna deklaracja](../Nuttall/CenteredRank25OrderGridClosure.lean) potwierdza ścisłe znaki i `m(25) ≤ 50`, z analogicznymi jawnymi zależnościami dla certyfikatu tego rzędu.
+
+### Rząd 26
+
+[Osobna deklaracja](../Nuttall/CenteredRank26OrderGridClosure.lean) potwierdza ścisłe znaki i `m(26) ≤ 52`, zależnie od analogicznych, jawnie sprawdzonych certyfikatów siatek dla tego rzędu.
 
 ### Rząd 27
 
