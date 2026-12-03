@@ -776,3 +776,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 14 rzędu 26.
 
 **§5, propagacja błędu w węźle.** `WitnessFourierSeedError` łączy błąd masy i wagi z rekurencją silniową oraz sumowaniem błędów po węzłach. Zakłada osobno sprawdzone wartości lokalne. Zweryfikowano 455 z 500 wierszy całkowitoliczbowych.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 18 rzędu 25 i parametr 15 rzędu 26.
+
+**§5, wspólny promień błędu.** `PointWitnessPositiveFourierBudget` składa kontrolę ogona i obrazów z kontrolą pominiętych częstotliwości. `WitnessFourierNodeRoundBudget` przelicza sumę błędów węzłowych na promienie dyadyczne obu siatek. Nadal trzeba sprawdzić, czy rzeczywiste wartości użyte w obu świadkach spełniają warunki tych lematów.
+
+**Kompilacja.** Przebieg `47047419122` dla `c56e225` zatrzymał się na starszym teście po limicie 65 minut i zapisał skompilowane zależności. Kolejny przebieg najpierw sprawdza nowe lematy, a starszy test uruchamia w ramach pełnego `lake build Nuttall`, zamiast blokować nim inne moduły.

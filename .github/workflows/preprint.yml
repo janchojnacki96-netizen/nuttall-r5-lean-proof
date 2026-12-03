@@ -70,8 +70,9 @@ jobs:
             ${{ steps.keys.outputs.prefix }}
       - name: Check the preprint module
         id: build
-        # Keep a time reserve after the slower legacy replay so verified partial artifacts
-        # can still be saved for the next exact-checkout run.
+        # Keep a time reserve to save partial artifacts. The full root target
+        # already imports the legacy small-rank replay; do not make that
+        # single expensive module a serial prerequisite for the other checks.
         run: |
           timeout --signal=INT --kill-after=20s 65m bash -e -c '
             lake build Nuttall.MiddleParityRows Nuttall.MiddleSchurCoarseReplayHigh
@@ -83,8 +84,8 @@ jobs:
             echo "Checking the newly verified Fourier and small-rank modules separately"
             lake build Nuttall.PointWitnessFourierCoefficient Nuttall.FourierRoundedProduct Nuttall.FourierRadixTwoExact
             lake build Nuttall.CenteredRank9Order9CompleteGrid Nuttall.CenteredRank10Order10CompleteGrid
-            echo "Checking the legacy small-rank replay separately"
-            lake build Nuttall.SmallRankGridCertificates
+            echo "Checking the new exact quadrature and Schur lemmas"
+            lake build Nuttall.PointWitnessPositiveFourierBudget Nuttall.PointWitnessComplexActual Nuttall.WitnessFourierSeedError Nuttall.WitnessFourierNodeRoundBudget Nuttall.MomentSchurPairVariance Nuttall.MomentSchurProductCorrelation
             echo "Checking the complete Nuttall library"
             lake build Nuttall
           '
