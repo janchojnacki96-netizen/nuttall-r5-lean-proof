@@ -5,6 +5,20 @@ Research draft for Jan Chojnacki's project · Version 1 · 1 December 2026
 
 [Polski preprint (PDF)](PL/limit-two-preprint-PL.pdf) · [Źródło LaTeX](PL/main.tex) · [Suplementy](supplements/README.md) · [Pełny pakiet ZIP](limit-two-preprint-and-supplements.zip)
 
+## Rosnący deficyt i równanie Toda · 3 grudnia 2026
+
+[PDF po polsku](PL/deficit-toda-PL.pdf) · [Źródło LaTeX](PL/deficit-toda-PL.tex)
+
+Projekt dowodu wymaga niezależnej weryfikacji. W nocie wykorzystano równanie Toda i porównanie z pierwszym składnikiem jądra theta, aby uzyskać dla pewnego $c>0$ i wszystkich dostatecznie dużych $r$ oszacowanie
+
+$$
+2r-m(r)\ge c\frac{\log r}{\log\log r}.
+$$
+
+Wynikałoby stąd, że deficyt dąży do nieskończoności. Dokładne tempo wzrostu pozostaje otwarte. Nota wskazuje kroki wymagające audytu w sekcji 10.
+
+This draft proposes a lower bound on the deficit. It awaits independent review. To rebuild the PDF, run `xelatex deficit-toda-PL.tex` twice in `PL/`.
+
 ## Suplement o tempie zbieżności · 3 grudnia 2026
 
 [PDF po polsku](PL/rate-PL.pdf) · [Źródło LaTeX](PL/rate-PL.tex)

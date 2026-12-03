@@ -1,0 +1,425 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. The document is independent of main.tex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{navy}{HTML}{173850}
+\hypersetup{pdftitle={Rosnący deficyt liczby całkowań},colorlinks=true,urlcolor=teal}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Jądro theta Riemanna}
+\fancyhead[R]{\small\sffamily Projekt do audytu}
+\fancyfoot[L]{\small 3 grudnia 2026}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{\par\medskip{\large\sffamily\bfseries\color{navy}#1}\par}
+\newcommand{\subh}[1]{\par{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\src}{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/3f716694b71f3f8810036bf8329b97d329221c2e/papers/limit-two}
+\newcommand{\trn}{\mathrm{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lq}{\ell}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{navy}Rosnący deficyt liczby całkowań\\[3pt] Iteracja równania Toda na małych kołach\par}
+\hd{1. Proponowany wynik}
+Dla \(X=\pi e^{4t}\), \(t\ge0\), bierzemy
+\[
+ \Phi(t)=\sum_{n\ge1} e^t n^2X(2n^2X-3)e^{-n^2X},
+ \quad If(t)=\int_t^\infty f(v)\,dv,\quad \Psi_m=I^m\Phi.
+\]
+Niech \(m(r)\) oznacza minimalny poziom całkowania dla słabego warunku
+znakowego Nuttalla do rzędu \(r\) na półosi, jak w [1].
+Poniżej proponujemy, przy wykorzystaniu wskazanych oszacowań z [1],
+\[
+ \boxed{\displaystyle \Delta(r)=2r-m(r)\ge c\frac{\log r}{\log\log r}}
+ \qquad(r\text{ dostatecznie duże})
+\]
+z pewnym \(c>0\). Wynikałoby stąd, że dla każdego ustalonego \(h\)
+ostatecznie wystarcza \(2r-h\) całkowań. Nie zakładamy RH.
+
+\textbf{Status.} Projekt dowodu do niezależnej kontroli. Nie jest to
+formalizacja ani ustalenie dokładnego tempa. Nie wyznaczamy progu
+liczbowego. Argument omija wcześniejszy projekt dotyczący skoków przy
+\(2r-1\) i nie korzysta z jego tezy.
+
+\hd{Plan}
+Ustalamy \(m=2q\) i zwiększamy rząd \(p\). Piszemy
+\[
+ P_p=(-1)^{p(p-1)/2}\det[\Psi_m^{(i+j)}]_{i,j=0}^{p-1},
+ \quad P_0=1,\quad \ell=\log q.
+\]
+Gwiazdka oznacza pozostawienie tylko \(n=1\). Na dwóch początkowych
+poziomach porównamy \(P_p/P_p^*\) z jedynką z błędem potęgowo małym
+także dla zespolonego argumentu. Osobno uzyskamy dolną granicę
+\(- (\log P_p^*)''\) w całym potrzebnym zakresie. Dzięki temu jeden
+krok Toda zwiększy błąd co najwyżej o potęgę logarytmu.
+\newpage
+\hd{2. Wspólna kostka i ogon}
+W §§2--4 wystarczy \(q-1\le p\le q+\lfloor\ell\rfloor\). Niech
+\(L=2q-p\), \(a_n=(\log n)/2\), \(c_n=n^{-1/2}\) i
+\[
+ R_j(u)=\sum_{a_n<u}c_n\left(\frac{(u-a_n)^{j-1}}{(j-1)!}
+                         -\frac{(u-a_n)^j}{j!}\right).
+\]
+Po usunięciu dodatniej stałej i wykładnika liniowego w \(t\),
+wzór [1, (3.2)] daje całkę po uporządkowanych dodatnich węzłach
+\[
+ \det[R_{L+j}(u_i)]_{1\le i\le p,\ 0\le j<p}
+ V(e^{4\mathbf u})\prod_i e^{5u_i-Xe^{4u_i}},                 \tag{1}
+\]
+gdzie \(V\) to Vandermonde. Wyprowadzenie wymaga tu tylko dodatnich
+indeksów po całkowaniu przez części, co zachodzi z zapasem.
+Wzór przedłuża się analitycznie dla \(\Re X>0\) lokalnie w \(t\).
+
+Ustalmy \(0<b_0<b_1<a_2/8\), \(b_1<b_*<a_2/2\).
+W środku badanego koła \(t_0\) piszemy \(X_0=\pi e^{4t_0}\).
+Jeśli \(X_0\le Dq\ell\), ustalamy
+\[
+ e^{4B}=e^{4b_*}+Aq\ell/X_0.
+\]
+Dla \(X_0>Dq\ell\) bierzemy \(B=b_*\). Stałe \(A,D\) są dostatecznie
+duże. Kostkę trzymamy stałą na całym kole. Dla rzeczywistego parametru
+\(x\in[X_0/2,2X_0]\) zamiast \(X\) ogon poza kostką kosztuje
+\(e^{-\Omega(q\ell)}\) razy całkę modułu na kostce, w obu modelach.
+
+Istotnie po zamrożeniu pozostałych zmiennych i symetryzacji wyznacznik
+jest sumą przesunięć wielomianu stopnia \(O(q)\). Dzielimy przez moduł
+wiodącego współczynnika, \(1+|\alpha|\) dla każdego pierwiastka i
+\(1+e^{4u_j}\) dla zamrożonych różnic wykładniczych. Wielomian zerowy
+pomijamy. Na \([b_0,b_1]\) Jensen daje całkę co najmniej
+\(e^{-Cq-xe^{4b_1}}\), bo średnie logarytmów znormalizowanych
+odległości są jednostajnie ograniczone od dołu. Na \(u>B\)
+całkujemy co najwyżej \(e^{Cq(1+u)-xe^{4u}}\), wliczając sumę wag.
+Różnica \(x(e^{4u}-e^{4b_1})\) pochłania koszt z zapasem rzędu
+\(q\ell\) i całkowalnym zanikiem. Sumujemy po współrzędnych i przenosimy
+małą wielokrotność całego modułu na lewą stronę.
+\newpage
+\hd{3. Dodatni model pomocniczy i zapas krzywizny}
+Na kostce pierwszy model, z pominięciem stałej, ma gęstość
+\[
+ V(\mathbf u)V(e^{4\mathbf u})\prod_i u_i^{L-1}e^{5u_i-xe^{4u_i}}
+ G(\mathbf u),\qquad G=\E\prod_i(1-u_i/Y),\quad Y\sim\Gamma(2q,1).
+\]
+Wynika to przez rozwinięcie wyznacznika po końcowych ciągach wyższych
+potęg [1, (4.1)]. Ograniczamy całkę gamma do \(Y>B\) bez renormalizacji,
+otrzymując \(G_+\). Jednostajnie \(G_+\ge e^{-O(B)}\) przez
+\(q<Y<3q\), a pominięta część jest \(e^{-\Omega(q\ell)}\) przez
+całkowanie \(Y^{2q-1-p}B^p/\Gamma(2q)\) do \(B\).
+Niech \(Z(t)\) będzie otrzymaną całką z \(x=\pi e^{4t}\), bez
+wykładnika liniowego. Stałe normalizujemy tak samo w (1).
+
+Dla gałęzi \(X_0\le Dq\ell\) oznaczmy \(S=\sum_i d_i\),
+\(d_i=xe^{4u_i}\), \(M=\E S\) w dodatnim rozkładzie. Mamy
+\(\max d_i\ll q\ell\). Wspólna gęstość w \((\mathbf u,Y)\)
+jest logarytmicznie wklęsła. Czynniki gamma to
+\(e^{-Y}Y^{L-1}\prod_i(Y-u_i)\). Logarytmy obu iloczynów różnic
+są wklęsłe, gdyż \(\log(e^{4v}-e^{4u})=4v+\log(1-e^{-4(v-u)})\).
+Hesjan ujemnego logarytmu dominuje macierz diagonalną o wpisach
+\(16d_i+b\), \(b=(L-1)/B^2\), oraz \((L-1)/Y^2\).
+Z nierówności wariancyjnej Brascampa i Lieba [2] na dziedzinie wypukłej
+\[
+ \Var S\le\E\sum_i\frac{16d_i^2}{16d_i+b},\qquad
+ -(\log Z)''=16(M-\Var S)\gg M/\ell^3.                   \tag{2}
+\]
+Wersję z brzegiem otrzymuje się też przez wyczerpanie zwartymi wypukłymi
+podobszarami wnętrza i wypukłe bariery przy brzegu.
+\newpage
+\hd{4. Dolna granica masy i koło zespolone}
+Mamy \(M\gg q^2/\ell\). Aby to zobaczyć, przesuńmy jednocześnie
+wszystkie \(u_i\) o 1 do powiększonej kostki. Porównujemy dokładne
+gęstości pierwszego modelu, z pełnym \(G\), dodatnim także na
+powiększonej kostce przez §3. Ich iloraz jest co najmniej
+\[
+ \exp\{p(L-1)\log(1+1/B)-O(1+B)-(e^4-1)S\}.
+\]
+Oba Vandermonde'y nie maleją. Całka na większej kostce jest najwyżej
+dwukrotnością pierwotnej przez §2. Zatem zbiór \(S<c_0q^2/\ell\)
+ma wykładniczo małą masę dla małej stałej \(c_0\), także po zmianie
+\(G\) na \(G_+\). W szczególności na osi
+\[
+ c q^2/\ell^4\le -(\log Z)''\le Cq^2\ell.                 \tag{3}
+\]
+
+Niech \(z=t-t_0\), \(a=(\log Z)'(t_0)=-4M(t_0)\) i
+\(F(z)=e^{-az} Z(t_0+z)/Z(t_0)\). Moduł całki ogranicza całka dla
+\[
+ t'=t_0+\Re z+\tfrac14\log\cos(4\Im z).
+\]
+Wklęsłość \(\log Z\) na osi daje
+\[
+ |F(z)|\le e^{-a\Re z} Z(t')/Z(t_0)
+          \le \exp(Cq^2\ell |z|^2).
+\]
+To samo ograniczenie z dodatkowym mnożnikiem \(e^{-\Omega(q\ell)}\)
+dotyczy znormalizowanej różnicy między dokładnym pierwszym modelem
+a \(Z\), przez §§2--3 zastosowane dla \(t'\), także gdy \(t'<0\).
+Usuwamy wszędzie wspólny prefaktor z (1).
+
+Na kole promienia \(R=1/(q\sqrt\ell)\) mamy więc stałe ograniczenie.
+Ponieważ \(F(0)=1\), na kole \(c_1R\) dokładny model po normalizacji
+jest blisko 1 dla małego \(c_1\), przez Cauchy'ego. Logarytm jest tam
+ograniczony. W środku błąd drugiej pochodnej logarytmu jest
+\(O(e^{-\Omega(q\ell)}R^{-2})\), a na połowie koła trzecia pochodna
+jest \(O(R^{-3})\). Ponieważ \(R^{-3}/(q\ell^6)=o(q^2/\ell^4)\),
+na całym kole \(|z|\le d=1/(q\ell^6)\) mamy
+\[
+ P_p^*\ne0,\qquad \Re\lambda_p^*\gg q^2/\ell^4,\qquad
+ \lambda_p^*=-(\log P_p^*)''.                              \tag{4}
+\]
+\newpage
+\hd{5. Dwa początkowe rzędy}
+Teraz \(p=q-1,q\). Dla \(x\in[X_0/2,2X_0]\) pokażemy, że całka
+modułu różnicy gęstości (1) na kostce jest co najwyżej
+\(O(q^{-1/32})\) razy całka pierwszego modelu. Podajemy szczegóły,
+gdyż samo porównanie wartości rzeczywistych bez tempa nie wystarcza.
+
+Niech \(W_k\) będą początkowymi wrońskianami kolumn z (1),
+\(g=2q-p-k\). Stosujemy [1, (3.3)--(3.5)] na naszej kostce.
+Oszacowania obowiązują dla dowolnej ustalonej stałej w
+\(e^{4B}\ll q\ell\). Po normalizacji iloraz \(W_k/W_k^*\) ma postać
+\(\det(I+A_0^{-1}\sum_{n\ge2}c_n A_{a_n/u})\), po aktywnych
+przesunięciach. Macierz \(A_0\) różni się w normie operatorowej
+od \(J=\mathrm{diag}((-1)^i)\) o \(O(B/\sqrt q)\).
+Łączna norma śladowa przesunięć przed ostatnim jest
+\(O(q^{-1/4}\ell^5 e^{-a_2g/(2B)})\).
+Dla ostatniego \(n\ge2\), \(b=a_n/u\ge\log2/\log3\),
+\(s=\sqrt{(1-b)/(1+b)}\le\rho<1\), mamy
+\[
+ \|A_b\|_*\ll\min\left(s^g,\ s^{g/2}
+ [e^{-c\sqrt q}+(s\sqrt q)^{-1}]\right).
+\]
+Pierwsza granica pochodzi z zapisu głównej macierzy jako
+\(s^g D T D\), gdzie \(D_{ii}=s^{k-1-i}\), a \(T\) jest kompresją
+macierzy ortogonalnej. Poprawka kosztuje względnie \(O(B/\sqrt q)\)
+w normie śladowej. Druga granica to [1, (3.4)].
+
+Dla \(g\ge1\) dzielimy przy \(s=q^{-1/4}\), uzyskując
+\(O(q^{-1/4}\rho^{(g-1)/2})\). Stąd suma
+\(\sum_{k:g\ge1}(p-k+1)\sup|\log(W_k/W_k^*)|\)
+jest \(O(q^{-1/4}\ell^7)\) przez sumowanie geometryczne.
+Wszystkie te ilorazy są dodatnie. Węzły skoków traktujemy jednostronnie.
+Przy \(p=q-1\) obejmuje to wszystkie rzędy.
+\newpage
+\hd{6. Jedyny czynnik krytyczny}
+Dla \(p=k=q\) mamy \(g=0\). Gdy \(s\ge q^{-1/4}\), cały ostatni
+wkład ma normę śladową \(O(q^{-1/4})\). Gdy \(s<q^{-1/4}\),
+w \(DTD\) można pozostawić tylko prawy dolny wpis z błędem
+\(O(s)\) w normie śladowej. Wynika to z rozbicia \(D\) na ostatnią
+projekcję i resztę o normie Frobeniusa \(O(s)\).
+Po pomnożeniu przez \(J\) wpis wynosi
+\({\cal P}_{q-1}(1-2b^2)\), gdzie \({\cal P}\) to wielomian Legendre'a.
+Istotnie dla \(l=q-1\) środkowy współczynnik po korekcie znaku wynosi
+\(\sum_{j=0}^l(-1)^j\binom lj^2 b^{2j}(1-b^2)^{l-j}\).
+Wyznacznik \(I+H\) jest jednostajnie lipschitzowski na ograniczonych
+kulach normy śladowej przez granicę \(\|\mathrm{adj}(I+H)\|
+\le e^{\|H\|_*}\). Zatem jedynym możliwym dużym błędem jest ten
+wpis razy \(c_n\), o module najwyżej 1. Poza oknami
+\[
+ [a_n,a_n+q^{-7/4}],\qquad 2\le n\le e^{2B},
+\]
+nierówność Bernsteina [3] daje dla wpisu
+\[
+ C q^{-1/2}(1-b)^{-1/4}\ll q^{-1/16}(1+B)^{1/4}.
+\]
+
+W redukcji przez odejmowanie sąsiednich wierszy [1, §3] wyznacznik
+węzłowy to całka po tablicy przeplatających się węzłów. Każdy poziom
+\(k\) z \(p-k+1\) węzłami ma wagę
+\(w_k=W_kW_{k-2}/W_{k-1}^2\), z \(W_0=1,w_1=W_1\).
+Niższe pochodne są lokalnie absolutnie ciągłe, najwyższa wystarcza
+prawie wszędzie. Z §5 iloczyn stosunków wag, po wydzieleniu
+\(W_q/W_q^*\) w ostatnim węźle \(v\) przy \(p=q\), jest jednostajnie
+\(1+O(q^{-1/4}\ell^7)\). Pozostaje ograniczyć prawdopodobieństwo okien
+dla \(v\) w dodatniej tablicy pierwszego modelu.
+\newpage
+\hd{7. Rozkład ostatniego węzła}
+Ustalmy zewnętrzne węzły \(\mathbf u\). W tablicy jednostajnej \(v\)
+jest pierwszym wpisem diagonalnym macierzy
+\(U\mathrm{diag}(\mathbf u)U^*\) dla \(U\) Haara. Widma kolejnych
+głównych bloków dają całą tablicę [4]. W pierwszym modelu gęstość
+rozkładu \(v\) względem tego prawa jest najwyżej 2 dla dużych \(q\).
+
+Oto uzasadnienie. Względem kolumn jednomianowych, dla których wagi
+wewnętrzne są stałe, wrońskian zmienia się przez czynnik [1, (5.3)]
+\[
+ Q_k(u)=\E(1-u/Y)^k,\quad Y\sim\Gamma(L+k,1),\qquad Q_0=1.
+\]
+Logarytm zmiany wagi na poziomie \(k\ge2\) to druga różnica
+\(\log Q_k\). Jego pochodna po \(u\) jest \(O((1+B)/q^2)\).
+Rzeczywiście
+\[
+ (\log Q_k)'=-\frac{k}{L+k-1}\frac{Q_{k-1}}{Q_k}.
+\]
+Z [1, (5.4)] iloraz jest ograniczony, a jego pierwsza różnica jest
+\(O(B/q^2+e^{-cq\ell})\). Część gamma poniżej \(u\) jest zaniedbywalna
+jak w §3. W (5.4) wystarczy rozwinąć dodatnią część po przesunięciu
+\(Y=u+y\), dokładnie jak w [1], także dla \(k=q\) i \(L=q\).
+Druga różnica ilorazu jest co najwyżej dwukrotnością granicy pierwszej.
+Stosujemy regułę iloczynu, przedłużając iloraz na indeks zero wartością
+z indeksu 1, bo mnożnik tam znika.
+
+Dwa rozkłady warunkowe macierzy Haara przy dwóch dowolnych ustalonych
+pierwszych wierszach sprzęgamy prawostronnym obrotem unitarnym w ich
+rozpiętości. Zmiana sprzężonej macierzy hermitowskiej ma rząd najwyżej 4
+i normę śladową \(O(B)\), również po kompresji. Suma zmian uporządkowanych
+wartości własnych w module jest zatem \(O(B)\) na każdym poziomie.
+Logarytm całej wagi zmienia się o \(O(B(1+B)/q)=o(1)\), bo zewnętrzne
+węzły są stałe. Po uśrednieniu i normalizacji dostajemy żądaną granicę,
+gdyż \(v\) zależy tylko od pierwszego wiersza.
+\newpage
+\hd{8. Koszt okien i start zespolony}
+Dla tablicy jednostajnej \(v=\sum u_i V_i\), gdzie \(V\) jest
+jednostajny na sympleksie (kwadraty modułów wiersza Haara).
+Warunkując na wagach poza skrajnymi, otrzymujemy rozkład jednostajny
+na odcinku długości \((V_1+V_p)(u_p-u_1)\).
+Ponieważ \(\E(1/(V_1+V_p))=p-1\), gęstość pierwszego modelu jest
+najwyżej \(2(p-1)/(u_p-u_1)\).
+Gdy rozpiętość przekracza \(q^{-1/32}\), koszt wszystkich okien wynosi
+\[
+ O(e^{2B}q^{-7/4}q^{1+1/32})=O(q^{-7/32}\ell^{1/2}).
+\]
+
+Dla mniejszej rozpiętości i \(v\ge a_2\) wszystkie węzły leżą w jednym
+z \(O(Bq^{1/32}+1)\) odcinków długości \(2q^{-1/32}\) o lewym końcu
+\(z\ge a_2/2\), przez pokrycie siatką. Symetryzujemy (1) pierwszego
+modelu i zamrażamy pozostałe węzły w odcinku. Porównujemy całkę po
+jednej współrzędnej z odcinkiem \([b_0,b_1]\) dla \(z<3\), a dla
+\(z\ge3\) z \([z-2,z-1]\). Oba leżą w kostce w odpowiednich przypadkach.
+Czynnik \(e^{-xe^{4u}}\) sprzyja odcinkowi porównawczemu. Iloraz potęg
+i pozostałych wag jednowymiarowych kosztuje \(e^{O(q)}\), a iloraz
+\(G\) kosztuje \(e^{O(1+B)}\). Każda para różnic z zamrożonym węzłem
+kosztuje najwyżej \(Cq^{-1/32}\), przez oddalenie odcinka porównawczego
+i skrócenie \(e^{4z}\). Masa wyjątku jest zatem zaniedbywalna.
+
+To kończy dowód oszacowania z §5 przez nierówność trójkąta wewnątrz
+tablicy. Ogon obu całek jest zaniedbywalny przez §2. Na kole z (4)
+moduł różnicy ograniczamy tą samą całką modułu dla \(t'\) z §4.
+Po normalizacji jest ona \(O(q^{-1/32})\), a mianownik jest oddzielony
+od zera. Ostatecznie
+\[
+ \sup_{|z|\le d}|P_p/P_p^*-1|\ll q^{-1/32},\qquad p=q-1,q.   \tag{5}
+\]
+\newpage
+\hd{9. Iteracja Toda}
+Niech \(H_p=P_p/P_p^*\). Tożsamość Desnanota i Jacobiego dla macierzy
+pochodnych daje \(P_{p+1}P_{p-1}=(P_p')^2-P_pP_p''\). Stąd dokładnie
+\[
+ H_{p+1}=\frac{H_p^2}{H_{p-1}}
+ \left(1-\frac{(\log H_p)''}{\lambda_p^*}\right).           \tag{6}
+\]
+Używamy jej tam, gdzie mianowniki są niezerowe, co zapewni indukcja.
+Ustalmy
+\[
+ K=\left\lfloor\frac{\ell}{4096\log\ell}\right\rfloor,
+ \qquad d_j=d(1-j/(2K)),\quad 0\le j\le K.
+\]
+Zakładamy \(K\ge1\). Niech \(E_j\) będzie większym z błędów
+\(\sup|H_p-1|\) na kole promienia \(d_j\) dla
+\(p=q+j-1,q+j\). Jeśli \(E_j<1/4\), logarytm bliski zeru jest
+ograniczony przez \(2E_j\). Na kole promienia \(d_{j+1}\) Cauchy daje
+\[
+ |(\log H_{q+j})''|\le 4E_j(2K/d)^2.
+\]
+Wstawiamy do (6) i korzystamy z (4). Ponieważ \(K\le\ell\),
+\[
+ E_{j+1}\le C(1+K^2\ell^{16})E_j\le\ell^{19}E_j
+\]
+dla dostatecznie dużych \(q\). Przez (5) nawet po \(K\) krokach
+granica jest najwyżej
+\[
+ Cq^{-1/32}\ell^{19K}\le Cq^{-1/32+19/4096}=o(1).
+\]
+To domyka indukcję. W środku każdego koła rzeczywiste ilorazy są dodatnie.
+Sam pierwszy model jest tam dodatni przez §§2--3.
+
+Gdy \(X_0>Dq\ell\), kostka z §2 kończy się przed pierwszym przesunięciem.
+Wtedy dla każdego rozważanego \(p\) oba modele są identyczne na kostce,
+pierwszy jest dodatni przez §3, a oba ogony są zaniedbywalne.
+W tej gałęzi nie potrzeba iteracji.
+\newpage
+\hd{10. Przejście do wszystkich rzędów}
+Dla \(1\le p\le q\) korzystamy z dodatniości na poziomie \(2q\)
+w [1, §§3--4, 13]. Powyższy argument rozszerza ścisłe znaki do
+\(q+K(q)\), jednostajnie na półosi. Dwukrotne kryterium Czebyszewa
+jak w [1] przeprowadza początkowe wrońskiany na znak wszystkich
+wyznaczników z rosnącymi węzłami. Dostajemy
+\[
+ m(q+K(q))\le2q.
+\]
+Dla dowolnego dużego \(r\) wybieramy
+\[
+ h=\left\lfloor\frac{\log r}{8192\log\log r}\right\rfloor,
+ \qquad q=r-h.
+\]
+Wówczas \(K(q)\ge h\), więc \(m(r)\le2r-2h\). W szczególności
+proponowany argument daje stałą \(c=1/5000\) w §1 dla dostatecznie
+dużych \(r\). Jest ona celowo ostrożna i nie ma znaczenia numerycznego.
+
+\hd{Granica metody i punkty do audytu}
+Wniosek daje dolne ograniczenie deficytu. Jest zgodny zarówno ze wzrostem
+logarytmicznym, jak i pierwiastkowym. W (6) płacimy za dwie pochodne
+przy każdym kroku. Przy \(K\) rzędu pierwiastka oszacowanie przez
+iloczyn tych kosztów nie wystarcza. Do dalszej poprawy warto szukać
+kontroli wielu kroków (6) łącznie.
+
+Szczególnej kontroli wymagają reprezentacja (1) powyżej rzędu \(q\),
+jednostajność obcięcia z §2, warunkowe porównanie tablic w §7 i
+przeniesienie błędu na koło w §8. Nie korzystamy z dolnej granicy
+na \(m(r)\) w preprincie. Nie wyprowadzamy konsekwencji dla liczb pierwszych.
+
+\hd{Odniesienia}
+[1] Projekt Jana Chojnackiego, \href{\src/PL/main.tex}{Projekt dowodu granicy 2},
+wersja repozytoryjna 3f716694, oraz
+\href{\src/supplements/research_source_0.txt}{porównanie krytyczne},
+zwłaszcza oszacowania (3)--(7) tego dodatku.
+
+[2] E. Carlen, D. Cordero-Erausquin, E. Lieb,
+\href{https://arxiv.org/abs/1106.0709}{Asymmetric Covariance Estimates of Brascamp--Lieb Type}.
+
+[3] G. Szegő, \emph{Orthogonal Polynomials}, oszacowania Bernsteina
+dla wielomianów Legendre'a.
+
+[4] G. Olshanski, \href{https://arxiv.org/abs/1302.7116}{Projections of orbital measures,
+Gelfand--Tsetlin polytopes, and splines}.
+\newpage
+\hd{Dodatek. Kontrola indeksów i znaków we wzorze (1)}
+Niech \(g(t)=e^t X e^{-X}\). Bezpośrednie różniczkowanie daje
+\[
+ 2\Phi(t)=-(\partial_t+1)\sum_{n\ge1}c_n g(t+a_n).
+\]
+W kolumnie numer \(j=0,\ldots,p-1\) wydzielamy \(j\) pochodnych
+\(\Psi_m\), a pozostałe pochodne wierszowe wykonamy na końcu.
+Z \(\partial_t I=-1\) w sensie operatorowym wynika
+\[
+ 2\Psi_m^{(j)}(t)=(-1)^j\sum_n c_n
+       (I^{m-j-1}-I^{m-j})g(t+a_n)
+ =(-1)^j\int_0^\infty R_{m-j-1}(u)g(t+u)\,du.
+\]
+Tu wystarcza \(m-p=L\ge1\). Zanik podwójnie wykładniczy pozwala
+różniczkować przy ustalonych \(m,p\). Znaki kolumn skracają podpis
+wyznacznika. We wzorze Andréiefa pozostaje wyznacznik pochodnych
+\(g(t+u_i)\). Po wyłączeniu tych funkcji dostajemy wielomiany zmiennej
+\(e^{4u_i}\) stopni \(j\) o współczynniku wiodącym \((-4X)^j\).
+Znak ich iloczynu skraca się dokładnie ze znakiem odwrócenia kolumn
+\(R\). Na komorze uporządkowanej mnożnik (1) jest zatem równy
+\[
+ (Xe^t/2)^p(4X)^{p(p-1)/2}.
+\]
+Jego logarytm ma zerową drugą pochodną. Nie trzeba różniczkować
+żadnej obciętej potęgi na nowych poziomach \(p>q\).
+
+\subh{Kontrola gamma}
+Po wyłączeniu \(u_i^{L-1}\) oraz stałych z pierwszego wyznacznika
+zostają kolumny \(u_i^j-u_i^{j+1}/(L+j)\). Wybór wyższej potęgi
+wymusza taki sam wybór we wszystkich dalszych kolumnach, inaczej
+wyznacznik znika. Dla końcowego ciągu długości \(s\) otrzymujemy
+po podzieleniu przez \(V(\mathbf u)\) wyraz
+\[
+ (-1)^s e_s(\mathbf u)\frac{\Gamma(L+p-s)}{\Gamma(L+p)},
+\]
+gdzie \(e_s\) jest elementarnym wielomianem symetrycznym (rozwijamy
+Vandermonde'a z dodatkową zmienną). Suma to dokładnie \(G\) z §3,
+bo \(L+p=2q\). Dla pierwszych \(k\) kolumn i zlewających się węzłów
+ten sam rachunek daje \(Q_k\) z §7, z parametrem \(L+k\).
+\end{document}
