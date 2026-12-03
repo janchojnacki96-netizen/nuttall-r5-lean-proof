@@ -2,7 +2,7 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–20, 24–27, 33–41 i każdego rzędu od 312. Zakresy 21–23, 28–32 i 42–311 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–21, 24–27, 33–41 i każdego rzędu od 312. Zakresy 22–23, 28–32 i 42–311 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
@@ -15,6 +15,10 @@ W środowisku repozytorium moduł można odtworzyć poleceniem `lake build Nutta
 ### Rząd 20
 
 [Osobna deklaracja](../Nuttall/CenteredRank20SharedClosure.lean) potwierdza ścisłe znaki i `m(20) ≤ 40`. Sprawdzenie aksjomatów wykazało standardowe aksjomaty Lean, tożsamość Andréiefa i jeden nazwany wynik sprawdzenia wspólnej siatki.
+
+### Rząd 21
+
+[Sprawdzony moduł](../Nuttall/CenteredRank21SharedSigns.lean) daje `signs_two_mul_rank21_shared_grid : signRegularWronskians (2*21) 21`, obejmujące całą półprostą, w tym węzły, odcinki między nimi oraz ogon. Sprawdzenie aksjomatów wykazało trzy standardowe aksjomaty Lean, istniejącą tożsamość Andréiefa oraz nazwany wynik sprawdzenia wspólnej siatki. Jest to wynik celowanego lokalnego przebiegu, nie pełnego `lake build Nuttall` ani stwierdzenie dokładnego minimum.
 
 ### Rząd 24
 

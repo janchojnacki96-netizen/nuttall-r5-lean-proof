@@ -1046,3 +1046,31 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, rzędy 39–41.** Lean potwierdził ścisłe znaki i granicę `m(r) ≤ 2r` na całej półosi dla wszystkich trzech rzędów. W dowodzie połączono sprawdzenia parzystości, pasma testu Schura i warunki odcięcia. To nie ustala dokładnych minimów ani znaków dla dalszych rzędów.
 
 **Lemat ogonowy Φ, mnożenie szeregów.** Lean potwierdził skończony splot z szeregiem wspartym na przekątnej oraz iloczyn współczynników dwóch niezależnych wykładników. Pozostaje złożyć te wyniki dla konkretnej funkcji Gaussa.
+
+**Lemat ogonowy Φ, współczynniki mieszane.** Lean potwierdził z jednej strony zależność nieskalowanego współczynnika dwóch zmiennych od wielomianu pochodnej rzędu `i+j`, z drugiej zaś skończony wzór na współczynniki wykładnika Gaussa. Pozostaje połączyć obie formy przez podstawienie logarytmów i normalizację macierzy.
+
+**Lemat ogonowy Φ, dwie współrzędne po podstawieniu.** Lean potwierdził, że wykładnik sumy dwóch formalnych kroków logarytmicznych daje iloczyn `(1+u)(1+v)`. Pozostaje złożyć tę tożsamość z czynnikami normalizującymi i przeniesieniem współczynników na rzeczywistą macierz.
+
+**Lemat ogonowy Φ, skrócenie wykładnika.** Lean potwierdził, że oba czynniki normalizujące usuwają składniki logarytmiczne z wykładnika. Pozostaje złożyć tę tożsamość z formalnym szeregiem pojedynczego składnika i odczytać z niego macierz.
+
+**Lemat ogonowy Φ, cztery przesunięcia.** Lean potwierdził wzór na współczynnik po pomnożeniu przez wielomianowy czynnik normalizacji. Obejmuje także zanik odpowiednich składników przy indeksie zerowym.
+
+### 2026-12-03 20:03 UTC: independent formal axis coefficients
+
+Lean checked arbitrary formal one-variable series embedded in separate variables: their mixed coefficient is the product of the individual coefficients, and embedding commutes with the gauge and every power. Only standard axioms are reported. This is an algebraic input to the all-rank single-term congruence, not yet that congruence or a new sign conclusion.
+
+### 2026-12-03 20:12 UTC: exact bivariate gauged kernel
+
+Lean verified the all-order bivariate logarithmic substitution with both exponential gauges, including its polynomial prefactor and mixed Gaussian exponent. The dependency audit reports only the three standard axioms. The finite triangular row congruence and the analytic sign transfer still need to be assembled against this identity.
+
+### 2026-12-03 20:20 UTC: exact finite rectangular substitution
+
+Lean checked that two independent gauged substitutions act on arbitrary formal bivariate coefficients through a finite rectangular convolution. Each gauge-times-power coefficient vanishes above its degree bound, and the proof uses a discrete formal-series expansion with no analytic sign assumption. Only standard axioms are reported. This supplies the triangular coefficient step; the exact jet congruence and actual theta sign transfer remain under verification.
+
+### 2026-12-03 20:20 UTC: whole-half-line strict signs, rank 21
+
+The native shared integer grid for rank 21 passed first. Lean subsequently checked the analytic bridge and exact declaration `signs_two_mul_rank21_shared_grid : signRegularWronskians (2*21) 21`, which covers knots, the intervals between them, and the unbounded tail. The trusted dependencies are the three standard axioms, the existing explicit Andréief identity, and the named exact shared-grid replay. The separate minimum-order bound declaration and exact public CI are still under verification.
+
+### 2026-12-03 20:33 UTC: formal composition of the two log steps
+
+Lean checked that each axis embedding carries the one-variable gauge to the corresponding bivariate gauge, and that independently substituting the two logarithmic steps into the mixed jet equals substitution at their sum. The axiom prints show only the three standard axioms. The finite row congruence and analytic sign conclusion are separate.
