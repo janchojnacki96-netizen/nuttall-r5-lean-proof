@@ -794,3 +794,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, porównanie dwóch tablic środków.** `PointWitnessIndependentReplayData` sprawdza dokładnie, że 196 i 767 środków z niezależnego obliczenia zakodowanych jako różnice od danych certyfikatu mieszczą się w dyadycznym limicie różnicy. To porównanie danych całkowitoliczbowych, nie dowód, że wprowadzone środki pochodzą ze zweryfikowanego FFT ani że odpowiadają rzeczywistym wpisom.
 
 **§5, model akumulatora całkowitoliczbowego.** `WitnessNativeNodeAccumulator` zapisuje dwie rekurencje z suplementu i sprawdza jednostkowe błędy zarówno przy zaokrągleniu w dół, jak i przy obcięciu do zera. To nie jest jeszcze odtworzenie całych danych z węzłów. Sprawdzono 465/500 wierszy całkowitoliczbowych.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 20 rzędu 25.
+
+**§5, powiązanie pary wag ze ścisłym FFT.** `FourierExactPackedNodePair` identyfikuje wkład przeciwległych nieparzystych częstotliwości w dokładnej kwadraturze z odpowiednią parą zapakowanej transformaty. Cała suma i dane wejściowe pozostają odrębnymi krokami.
