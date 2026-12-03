@@ -960,3 +960,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **Lemat ogonowy Φ, współczynniki i skala.** Lean potwierdził ciągły funkcjonał wybierający mod iloczynu dwóch okręgów oraz zasadę, że w zbieżnym szeregu wkład dają tylko wyrazy o właściwej parze częstotliwości. Sprawdził też specjalizację całki Gaussa do promienia 9/(10q). Nie zakończono jeszcze identyfikacji współczynników konkretnego iloczynu wykładników ani ogólnego dowodu znaków na ogonie.
 
 **§4.1, dalsze siatki.** Lean sprawdził pasma 5–6 parametru 28 rzędu 28 oraz pierwszy parametr rzędu 29. Są to obliczenia siatkowe, jeszcze nie pełne dowody znaków na półosi.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 22 rzędu 27 i parametr 18 rzędu 28. Nie rozszerza to jeszcze zakresu znaków dowiedzionych na całej półosi.
