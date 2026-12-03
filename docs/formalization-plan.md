@@ -908,3 +908,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 7 rzędu 28.
 
 **§6.2, czynnik z zera ponad progiem.** Lean połączył jawną symetryczną nierówność dla części rzeczywistej zera z sektorową dopuszczalnością czynnika kwadratowego. Nie dowodzi to samej nierówności o zerach. Zaktualizowano też audyt preprintu o zamknięty brzeg lematu ogonowego, siatki i odtworzenie wierszy świadka.
+
+**§4.1, dalsze siatki.** Sprawdzono parametry 15–16 rzędu 27 oraz parametry 8–9 rzędu 28. Nie zmienia to pokrycia pełnej półosi.
+
+**§5, logarytmiczna kontrola odcięcia.** Lean potwierdził test wykorzystujący górną wymierną granicę logarytmu 2. Umożliwia dowód małego ogona bez reprezentowania wartości wykładniczej poniżej rozdzielczości roboczej. Test wymaga podania rzeczywistego przedziału węzła.
+
+**Lemat ogonowy Φ, część gaussowska.** Lean potwierdził wzór po uzupełnieniu kwadratu w jednym wymiarze oraz iloczyn dwóch takich całek. Nie jest to jeszcze oszacowanie normy macierzy współczynników.
