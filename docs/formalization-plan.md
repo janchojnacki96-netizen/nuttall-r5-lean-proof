@@ -944,3 +944,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze siatki.** Sprawdzono parametr 19 rzędu 27, parametr 14 rzędu 28 i ostatnie pasmo parametru 28 rzędu 28. Nie rozszerza to jeszcze zakresu dowodu na całej półosi.
 
 **Lemat ogonowy Φ, moduły gaussowskie.** Lean obliczył iterowaną całkę z czterech rzeczywistych współrzędnych, potwierdził skończoną nierówność Bessela dla iloczynu dwóch okręgów oraz dwie całki radialne. Sprawdził też skalarny margines dla perturbacji przy jawnym założeniu o normie iloczynu macierzy. Nadal trzeba powiązać rzeczywiste współczynniki z projekcjami i przenieść całość na wrońskian.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 15 rzędu 28.
+
+**§5, końcowy odcinek siatki.** Lean potwierdził kontrolę węzłów z wpisem zerowym po odcięciu, przy jawnych hipotezach o początku siatki i dokładności we wcześniejszych węzłach. Nie sprawdza to samych wcześniejszych danych.
+
+**Lemat ogonowy Φ, moduły analityczne i normy.** Lean potwierdził unormowaną wartość całki gaussowskiej, wybór skończonego zbioru składników w potrójnym rozwinięciu wykładniczym, oszacowanie normy operatorowej czynnika przesunięcia w przestrzeni euklidesowej i poprawne użycie tej normy przy ograniczaniu normy Frobeniusa iloczynu. Powiązanie ze współczynnikami i pełna tożsamość wrońskianowa dla dowolnego rzędu pozostają otwarte w Lean.
