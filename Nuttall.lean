@@ -319,3 +319,6 @@ import Nuttall.FourierFactorialPropagation
 import Nuttall.MomentSectorConstant
 import Nuttall.DoubleAndreief
 import Nuttall.LaplaceDensityShiftIntegrability
+import Nuttall.ReciprocalToeplitzMinor
+import Nuttall.SraReciprocalDensityIntegral
+import Nuttall.MomentSchurPhase

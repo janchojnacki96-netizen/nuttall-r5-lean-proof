@@ -662,3 +662,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§6, iterowane całki.** Lean sprawdza dwukrotne użycie istniejącej tożsamości Andréiefa oraz całkowalność przesuniętego momentu po wewnętrznej zmiennej. Audyt całki wyznacznikowej jawnie wskazuje istniejącą tożsamość Andréiefa z literatury; nie dodano nowego aksjomatu. Nadal potrzeba konkretnej identyfikacji gęstości i domknięcia twierdzenia o zakresie dodatniości.
 
 **§4.1, szybsze przesuwanie wielomianu.** Lean sprawdził ścisłą równoważność metody Hornera z poprzednim testem całkowitoliczbowym dla pojedynczego bloku. Pozwala to odtwarzać kolejne fragmenty bez zmiany testu. Analityczne powiązanie i pełny zakres pozostają do sprawdzenia.
+
+**§6, przejście między minorami.** Lean wyprowadza tożsamość dla przesuniętych minorów Toeplitza z jawnych macierzy blokowych i odwrotności. Sprawdza też znak po stronie całki z gęstości, przy zadanych warunkach całkowalności, znakach gęstości i zgodności momentów. Ten ostatni krok korzysta z istniejącej tożsamości Andréiefa; nie zastępuje weryfikacji warunków dla konkretnej gęstości.
+
+**Dodatek C, ograniczenie fazy.** Lean sprawdza zanikanie wkładów nieparzystych pod symetrią skończonych danych, rozwinięcie drugiego momentu fazy przy zanikających wyrazach mieszanych i ograniczenie średniej cosinusa. Nie jest to jeszcze identyfikacja tych danych z rozkładem z funkcji Schura.
+
+**§4.1, obcięty Horner.** Sprawdzono składnik błędu poza zachowanymi współczynnikami i symetrię wielomianu macierzy. Powiązanie ze znakiem wrońskianu wymaga dalszej kontroli zakresów.
