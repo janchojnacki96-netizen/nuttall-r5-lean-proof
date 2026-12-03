@@ -78,6 +78,11 @@ jobs:
             lake build Nuttall.UpperBoundRank312To1311 Nuttall.UpperBoundRank17 Nuttall.MiddleSchurFineRank34Checked
             lake build Nuttall.UpperBoundRank18 Nuttall.MiddleSchurFineRank35Checked Nuttall.MiddleSchurFineRank36BatchedChecked Nuttall.MiddleSchurFineGroup37To38FastChecked
             lake build Nuttall.PointWitnessRank142ArithmeticChecked Nuttall.LaplaceDensityReciprocalCoefficients Nuttall.DoubleBetaMoment Nuttall.MomentCauchyScalarBound
+            echo "Checking the new analytic witness modules"
+            lake build Nuttall.FourierExactPhase Nuttall.FourierExponentialL1 Nuttall.FourierPeriodizedIntegral Nuttall.PointWitnessComplexMomentEnvelope
+            echo "Checking the legacy small-rank replay separately"
+            lake build Nuttall.SmallRankGridCertificates
+            echo "Checking the complete Nuttall library"
             lake build Nuttall
           '
       - name: Save compiled project outputs
