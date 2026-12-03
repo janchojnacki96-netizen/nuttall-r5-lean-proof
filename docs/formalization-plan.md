@@ -766,3 +766,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, końcowe dzielenie wag FFT.** `FourierRoundedSineWeights` sprawdza rachunek błędu także po pomnożeniu przez przybliżenie `2/π` i zaokrągleniu ilorazu. Zweryfikowano 450/500 wierszy całkowitoliczbowych; rzeczywiste wpisy obu świadków są nadal w trakcie.
 
 **§6.2, wariancja pary Schura.** `MomentSchurPairVariance` dowodzi, że średni kwadrat wartości `−d, −d+2, …, d` jest dokładnie `d(d+2)/3`, i ogranicza go przez całkowity wykładnik pary. Nie dowodzi jeszcze rozkładu uwarunkowanego ani granicy wyznacznika.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 17 rzędu 25 i parametr 13 rzędu 26.
+
+**§6.2, korelacja na skończonym prostokącie.** `MomentSchurProductCorrelation` dowodzi warunku kratowego dla iloczynu wag i niedodatniej kowariancji funkcji rosnącej z funkcją malejącą ograniczoną przez 1. Przejście do nieograniczonych zmiennych geometrycznych pozostaje do formalizacji.
