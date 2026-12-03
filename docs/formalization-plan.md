@@ -934,3 +934,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 18 rzędu 27.
 
 **Lemat ogonowy Φ, moment radialny.** Lean potwierdził całkę radialną Gaussa dającą silnię. W dowodzie z dwoma okręgami ten krok odpowiada za normalizację współczynników odpowiednimi silniami; reprezentacja współczynników i złożenie całki pozostają osobne.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 13 rzędu 28.
+
+**§5, skończona suma theta.** Lean potwierdził, że przedziały dla argumentu i pierwszej wartości gaussowskiej przenoszą się na skończoną sumę przez całkowitoliczbową rekurencję. Osobne pozostają oszacowanie reszty, sprawdzenie danych węzłowych obu świadków i złożenie z przedziałami wpisów macierzy.
