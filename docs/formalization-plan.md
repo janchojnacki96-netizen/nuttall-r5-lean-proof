@@ -810,3 +810,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, rzeczywiste wartości na siatce.** `PointWitnessFourierRecoveryActual` usuwa przesłankę parzystości z odtworzenia wartości po periodyzacji, wyprowadzając ją z transformacji Jacobiego dla konkretnego Φ. To nie jest jeszcze kontrola zaokrąglonych przybliżeń tych wartości.
 
 **§5, oszacowania dodatnich wpisów.** `PointWitnessIndependentPositiveEntries` wiąże promień niezależnego obliczenia bezpośrednio z całkowitoliczbowym przedziałem używanym w dowodzie znaku dla rzędów 142 i 500. Warunkiem pozostaje sprawdzenie błędu konkretnych środków. `WitnessNativeNodeRow` i `WitnessNativeNodeArraySum` sprawdzają wydajne tworzenie wiersza i sumowanie węzłów.
+
+**§5, dokładniejszy budżet zaokrągleń.** `WitnessNativeNodeRoundHeadroom` uzasadnia, że oszacowania sumy błędów węzłowych mieszczą się także w węższym budżecie pozostawiającym zapas na różnicę między odtworzoną i zapisaną tablicą. Konkretne dane węzłowe nadal czekają na sprawdzenie.
