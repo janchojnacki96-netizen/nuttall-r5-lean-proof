@@ -1146,3 +1146,7 @@ The simultaneous Φ tail lemma is now also verified: at X ≥ max(144,r+2), ever
 Lean checked the analytic assembly for every rank 304–306 using a coarse Schur certificate and exact cutoff. Together with the already verified ranks above, this covers every rank at least 304. It yields strict signs on the whole half-axis and m(r) ≤ 2r, not exact minima.
 
 The coarse-prefix transport and the independent final-band computation for ranks 301–303 are also verified. They still require the separate full analytic assembly including the exact cutoff before any claim for ranks 301–303.
+
+### 2026-12-03 23:01 UTC: whole-axis signs for ranks 296–300
+
+Lean checked the complete analytic assembly for every rank 296–300, establishing strict signs on the whole half-axis and m(r) ≤ 2r using the coarse Schur certificate and exact cutoff. It also checked the exact coarse arithmetic for ranks 288–289 and the exact prefix and final-band arithmetic for ranks 290–295. The latter blocks are not yet whole-axis results.

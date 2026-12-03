@@ -2,7 +2,7 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–22, 24–27, 33–47 i każdego rzędu od 304. Rząd 23 oraz zakresy 28–32 i 48–303 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–22, 24–27, 33–47, 296–300 i każdego rzędu od 304. Rząd 23 oraz zakresy 28–32 i 48–295 i 301–303 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
@@ -76,3 +76,7 @@ Twierdzenie zbiorcze `kernelIntegrationOrder_le_two_mul_of_rank_312_to_1311` ł�
 ### Rzędy 304–306
 
 [Dowód](../Nuttall/MiddleSchurRanks304To306CoarseClosure.lean) daje ścisłe znaki na całej półosi i granicę `m(r) ≤ 2r` dla rzędów 304–306. Wraz z wcześniejszymi wynikami obejmuje każdy rząd od 304 wzwyż. Sprawdzenie było celowane, z istniejącą tożsamością Andréiefa i sprawdzeniami `native_decide`.
+
+### Rzędy 296–300
+
+[Dowód](../Nuttall/MiddleSchurRanks296To300CoarseClosure.lean) daje ścisłe znaki na całej półosi i granicę `m(r) ≤ 2r` dla rzędów 296–300. Sąsiednie pasma 290–295 oraz 301–303 na tym etapie mają wyniki arytmetyczne, nie pełne dowody znaków.
