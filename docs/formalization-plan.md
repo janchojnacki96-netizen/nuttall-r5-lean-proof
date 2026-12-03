@@ -703,7 +703,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, oszacowanie transformaty i węzły FFT.** Lean potwierdził dla właściwej zespolonej funkcji momentowej oszacowanie transformaty po przesunięciu konturu, pod założeniem parzystości na osi rzeczywistej. Sprawdził także dokładną fazę w węzłach, wzór na promień zaniku geometrycznego, stałe wykładnika w obu okresach oraz całkowanie sumowalnego szeregu modów. Pozostaje połączyć składniki z rekonstruowanymi momentami i zaokrągleniami konkretnych danych.
 
-**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17–23, łącznie 23 z 24. To nadal nie daje ścisłych znaków na całej półosi.
+**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17–24, łącznie 24 z 24. To nadal nie daje ścisłych znaków na całej półosi.
 
 **§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 435 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
 
@@ -731,7 +731,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, dalsze granice błędu Fouriera.** `FourierRoundedTightStageBudget` ogranicza przyrost błędu części obliczeniowej transformaty przy dostatecznie drobnej skali. `PointWitnessComplexSpatialError` ogranicza różnicę między całką po półosi a całką z funkcji okresowej, przy założonej parzystości jądra na osi rzeczywistej. Nie zastępują one sprawdzenia danych wejściowych i samych środków.
 
-**§4.1, rząd 26.** Pierwsze pięć siatek przeszło sprawdzenie z ponownie używaną tablicą współczynników. Dowód znaków na całej półosi nie jest jeszcze gotowy.
+**§4.1, rząd 26.** Pierwsze siedem siatek przeszło sprawdzenie z ponownie używaną tablicą współczynników. Dowód znaków na całej półosi nie jest jeszcze gotowy.
 
 **§5, transformata na siatce.** `FourierRoundedRadixTwo` łączy błąd zaokrąglonych potęg z błędem kroków rekurencyjnej FFT. Wynik wymaga sprawdzenia wejściowych próbek i pierwiastków z jedności na właściwej skali.
 
