@@ -808,3 +808,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze siatki.** Sprawdzono parametr 21 rzędu 25 i parametr 18 rzędu 26.
 
 **§5, rzeczywiste wartości na siatce.** `PointWitnessFourierRecoveryActual` usuwa przesłankę parzystości z odtworzenia wartości po periodyzacji, wyprowadzając ją z transformacji Jacobiego dla konkretnego Φ. To nie jest jeszcze kontrola zaokrąglonych przybliżeń tych wartości.
+
+**§5, oszacowania dodatnich wpisów.** `PointWitnessIndependentPositiveEntries` wiąże promień niezależnego obliczenia bezpośrednio z całkowitoliczbowym przedziałem używanym w dowodzie znaku dla rzędów 142 i 500. Warunkiem pozostaje sprawdzenie błędu konkretnych środków. `WitnessNativeNodeRow` i `WitnessNativeNodeArraySum` sprawdzają wydajne tworzenie wiersza i sumowanie węzłów.
