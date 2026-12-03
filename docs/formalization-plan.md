@@ -846,3 +846,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 22 rzędu 26. Nie domyka to jeszcze pełnej półosi.
 
 **§5, waga FFT i siatka π.** Lean potwierdził tożsamość rzeczywistej wagi kwadratury z dokładną postacią FFT dla upakowanych częstotliwości. `WitnessMachinFixed` dodaje ścisły błąd odcięcia i zaokrąglenia wzoru Machina na siatce całkowitoliczbowej. Nadal potrzebna jest weryfikacja rzeczywistych danych wejściowych.
+
+**§5, dalszy certyfikat wierszy.** Po podzieleniu grupy Lean sprawdził również wiersz 415, co daje 481/500 sprawdzonych wierszy.
+
+**§6.2, porządek w paśmie.** Lean potwierdził, że inwersja podparta w paśmie trójdiagonalnym może obejmować tylko sąsiednie współrzędne. Nie domyka to jeszcze dodatniości minorów.
