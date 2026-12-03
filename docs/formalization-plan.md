@@ -818,3 +818,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 19 rzędu 26.
 
 **§5, korzenie i pomijane próbki.** `WitnessRootAnalyticError` wiąże błąd kąta oraz współrzędnych z błędem korzenia i kontroluje zaburzenie współczynnika `2/π`. `PointWitnessZeroNodeTail` sprawdza, że odcięte próbki jądra mieszczą się poniżej jednostki siatki również przy 16000 bitach. Odtworzono 475/500 wierszy całkowitoliczbowych; pozostałe rzeczywiste wartości nadal wymagają osobnych przedziałów.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 22 rzędu 25.
+
+**§5, niezależne oszacowania analityczne.** `WitnessMachinPi` daje dokładny wzór na promień przybliżenia π. `WitnessNativeThetaTail` ogranicza ogon szeregu geometrycznie od pierwszego pominiętego składnika. Odtworzenie środka w obliczeniu numerycznym nie dowodzi jeszcze obejmowania prawdziwych wartości przez rachunek przedziałowy.
