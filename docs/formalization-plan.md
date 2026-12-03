@@ -707,10 +707,12 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 400 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
 
-**§4.1, rząd 25.** Lean potwierdził trzy pierwsze siatki całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
+**§4.1, rząd 25.** Lean potwierdził cztery pierwsze siatki całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
 
 **§5, współczynniki i mnożenie FFT.** `PointWitnessFourierCoefficient` oszacowuje właściwe znormalizowane współczynniki przy hipotezie parzystości na osi rzeczywistej. `FourierRoundedProduct` kontroluje błąd mnożenia na stałej siatce całkowitoliczbowej w obu wynikach kroku FFT. Nadal trzeba zweryfikować pełny algorytm i wejściowe przedziały danych.
 
 **Kompilacja kontrolna.** W [poprzednim przebiegu](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/47037348507/job/144016759020) celowane testy przeszły, a starszy moduł `SmallRankGridCertificates` przekroczył limit przed pełnym `lake build Nuttall`. Kolejny przebieg obejmuje też nowe sprawdzone moduły Fouriera i obliczenia najwyższego bloku rzędów 9 i 10. Te obliczenia są pierwszym etapem przyspieszenia, nie zamiennikiem całego starego modułu.
 
 **§5, próbkowanie i margines danych.** `FourierInfiniteSampleAlias` ogranicza błąd skończonej transformaty próbek szeregu o geometrycznie malejących współczynnikach. `PointWitnessPositiveCenterGuard` przenosi sprawdzone marginesy całkowitoliczbowe na dotychczasowe przedziały wpisów, jeśli rzeczywisty wpis jest dostatecznie blisko obliczonego środka. To nie jest jeszcze dowód tej bliskości dla obu świadków.
+
+**§4.1, starszy test rzędu 9.** Lean potwierdził również wszystkie niższe rzędy w wersji z przyspieszonym rachunkiem dla rzędu 9. Nadal trzeba sprawdzić analogiczny test rzędu 10 i cały zastępujący moduł.
