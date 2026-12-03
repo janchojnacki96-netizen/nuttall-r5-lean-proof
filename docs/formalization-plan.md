@@ -962,3 +962,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze siatki.** Lean sprawdził pasma 5–6 parametru 28 rzędu 28 oraz pierwszy parametr rzędu 29. Są to obliczenia siatkowe, jeszcze nie pełne dowody znaków na półosi.
 
 **§4.1, dalsze siatki.** Sprawdzono parametr 22 rzędu 27 i parametr 18 rzędu 28. Nie rozszerza to jeszcze zakresu znaków dowiedzionych na całej półosi.
+
+**Status kompilacji `fa41e0a`.** Sprawdzenia celowane przeszły. Pełne `lake build Nuttall` ponownie przekroczyło limit czasu w `SmallRankGridCertificates` (kod 137). [W przebiegu 47128281261](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/47128281261/job/144330624958) zapisano częściowy cache. Nie uznano tego za zaliczenie pełnej kompilacji. Kolejny pełny test powinien uwzględnić uprzednio sprawdzony podział lub zamianę tego modułu.
