@@ -4,6 +4,8 @@ import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.Data.Rat.BigOperators
+import Mathlib.Data.Rat.Cast.Order
 
 namespace Nuttall
 
@@ -14,15 +16,20 @@ finite comparison is an exact rational test, not a floating-point estimate. -/
 theorem momentSector_log_cutoff_lt :
     Real.log 3000175332800 < (2872969184715553:ℝ)/100000000000000 := by
   let L : ℚ := 2872969184715553 / 100000000000000
-  have hQ : (3000175332800:ℚ) < ∑ j ∈ Finset.range 120, L^j/(j.factorial:ℚ) := by
+  have hQ : (3000175332800:ℚ) < ∑ j ∈ Finset.range 80, L^j/(j.factorial:ℚ) := by
     native_decide
   let l : ℝ := (2872969184715553:ℝ)/100000000000000
   have hl : (L:ℝ) = l := by norm_num [L,l]
-  have hR : (3000175332800:ℝ) < ∑ j ∈ Finset.range 120, l^j/(j.factorial:ℝ) := by
-    rw [← hl]
-    exact_mod_cast hQ
+  have hR : (3000175332800:ℝ) < ∑ j ∈ Finset.range 80, l^j/(j.factorial:ℝ) := by
+    have hCast : ((3000175332800 : ℚ) : ℝ) <
+        ((∑ j ∈ Finset.range 80, L^j/(j.factorial:ℚ) : ℚ) : ℝ) :=
+      Rat.cast_lt.mpr hQ
+    rw [Rat.cast_sum] at hCast
+    simp only [Rat.cast_div,Rat.cast_natCast] at hCast
+    push_cast at hCast
+    simpa only [hl] using hCast
   have he : (3000175332800:ℝ) < Real.exp l :=
-    hR.trans_le (Real.sum_le_exp_of_nonneg (by dsimp [l]; positivity) 120)
+    hR.trans_le (Real.sum_le_exp_of_nonneg (by dsimp [l]; positivity) 80)
   have h := Real.log_lt_log (by norm_num : (0:ℝ) < 3000175332800) he
   rwa [Real.log_exp] at h
 

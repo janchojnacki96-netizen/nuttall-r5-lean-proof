@@ -890,3 +890,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 11 rzędu 27. Nie zmienia to zakresu dowodu znaków na pełnej półosi.
 
 **§6.2, współczynniki z pary zer.** Lean potwierdził wzory na część rzeczywistą i kwadrat modułu zmiennej przypisanej zeru oraz dodatniość współczynnika liniowego na prostej krytycznej. Wzory nie wymagają wyboru gałęzi argumentu zespolonego. Pozostaje weryfikacja przesłanek dla rzeczywistej listy zer i granicznych współczynników funkcji `ξ`.
+
+**§4.1, dalsze siatki.** Lean potwierdził parametr 12 rzędu 27 oraz parametry 1–3 rzędu 28. Te wyniki nie potwierdzają jeszcze znaków na pełnej półosi.
+
+**§6.2, czynnik z pary zer oraz stała kątowa.** Lean sprawdził zgodność dwóch współczynników czynnika kwadratowego z częścią rzeczywistą i kwadratem modułu zmiennej oraz przeniesienie jawną przesłanką kątową. Ten sam rachunek stałej końcowej ma krótszy ścisły certyfikat, z 80 zamiast 120 wyrazów wykładniczych. Nadal potrzebne są fakty o rzeczywistej liście zer i zbieżność jej unormowanego iloczynu.
