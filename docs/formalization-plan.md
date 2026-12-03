@@ -830,3 +830,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 23 rzędu 25. Pozostałe kontrole siatki i przejście do pełnej półosi są osobnymi krokami.
 
 **§5, niezależne odtworzenie i kontrola danych.** Lean potwierdził ogólny checker porównujący wykonywalne tablice w ich właściwej kolejności. Uruchomione niezależnie obliczenie tablicy rzędu 500 odtworzyło wszystkie 767 środków obliczonych przez natywny kod suplementu. To, wraz ze zgodnością 196 środków rzędu 142, potwierdza odtwarzalność rachunku całkowitoliczbowego, ale nie jest jeszcze dowodem przedziałów dla rzeczywistych wpisów.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 21 rzędu 26. Nie domyka to jeszcze pełnej półosi dla tego rzędu.
