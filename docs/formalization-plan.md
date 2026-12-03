@@ -703,9 +703,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, oszacowanie transformaty i węzły FFT.** Lean potwierdził dla właściwej zespolonej funkcji momentowej oszacowanie transformaty po przesunięciu konturu, pod założeniem parzystości na osi rzeczywistej. Sprawdził także dokładną fazę w węzłach, wzór na promień zaniku geometrycznego, stałe wykładnika w obu okresach oraz całkowanie sumowalnego szeregu modów. Pozostaje połączyć składniki z rekonstruowanymi momentami i zaokrągleniami konkretnych danych.
 
-**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17–21, łącznie 21 z 24. To nadal nie daje ścisłych znaków na całej półosi.
+**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17–22, łącznie 22 z 24. To nadal nie daje ścisłych znaków na całej półosi.
 
-**§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 400 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
+**§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 405 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
 
 **§4.1, rząd 25.** Lean potwierdził cztery pierwsze siatki całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
 
@@ -718,3 +718,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, starszy test rzędu 9.** Lean potwierdził również niższe bloki w szybszej wersji testów rzędów 9 i 10. Trwa sprawdzenie, czy szybsza wersja zachowuje wszystkie wnioski starego modułu.
 
 **§5, ciągłość i stałe świadków.** `FourierPeriodizedContinuity` dowodzi ciągłości funkcji zsumowanej po przesunięciach o okres pod wykładniczym ograniczeniem. `WitnessFourierDyadicBudget` sprawdza górne ograniczenia dwóch wyrażeń na promienie błędów: 2⁻³⁵⁷⁹ i 2⁻⁶⁴⁴⁷. Trzeba jeszcze wykazać, że te składniki rzeczywiście ograniczają błąd obliczeń z użytymi danymi.
+
+**§5, odtwarzanie szeregu i marginesy świadka 142.** `FourierContinuousRecovery` dowodzi odzyskania ciągłej funkcji okresowej z bezwzględnie sumowalnych współczynników Fouriera. Lean sprawdził też 196 marginesów całkowitoliczbowych dla zaproponowanych środków rzędu 142 i znakowaną rekurencję współczynników wielomianów pochodnych. Przedziały rzeczywistych wpisów nadal nie są zamknięte.
