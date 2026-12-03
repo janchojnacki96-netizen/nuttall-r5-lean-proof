@@ -731,10 +731,14 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, dalsze granice błędu Fouriera.** `FourierRoundedTightStageBudget` ogranicza przyrost błędu części obliczeniowej transformaty przy dostatecznie drobnej skali. `PointWitnessComplexSpatialError` ogranicza różnicę między całką po półosi a całką z funkcji okresowej, przy założonej parzystości jądra na osi rzeczywistej. Nie zastępują one sprawdzenia danych wejściowych i samych środków.
 
-**§4.1, rząd 26.** Pierwsze cztery siatki przeszły sprawdzenie z ponownie używaną tablicą współczynników. Dowód znaków na całej półosi nie jest jeszcze gotowy.
+**§4.1, rząd 26.** Pierwsze pięć siatek przeszło sprawdzenie z ponownie używaną tablicą współczynników. Dowód znaków na całej półosi nie jest jeszcze gotowy.
 
 **§5, transformata na siatce.** `FourierRoundedRadixTwo` łączy błąd zaokrąglonych potęg z błędem kroków rekurencyjnej FFT. Wynik wymaga sprawdzenia wejściowych próbek i pierwiastków z jedności na właściwej skali.
 
 **§5, wejście do transformaty.** `FourierRoundedOddSeed` dowodzi, że zaokrąglone nieparzyste współczynniki wejściowe różnią się od dokładnych o najwyżej jedną jednostkę siatki. Pozostałe warunki transformaty i ocena błędu momentów nadal są w trakcie.
 
 **§5, sprawdzenie wektora FFT i odzyskanie szeregu.** `FourierRoundedRadixVector` sprawdza, że wydajna wersja tablicowa daje te same wartości całkowitoliczbowe co rekurencyjna specyfikacja. `PointWitnessFourierRecovery` odzyskuje okresową funkcję momentów w rzeczywistych punktach oraz w węzłach FFT, pod założeniem parzystości jądra na osi rzeczywistej. Nie są to jeszcze sprawdzone przedziały rzeczywistych wpisów.
+
+**§4.1, sprawdzanie pasm osobno.** `CenteredRankSharedBandSlices` pozwala rozdzielić test na kolejne pasma i potem złożyć ich wyniki bez powtarzania obliczeń.
+
+**§5, niezależne odtwarzanie środków.** `PointWitnessIndependentReplay` przenosi granicę błędu niezależnie wyliczonego środka na wcześniejszy certyfikat, jeśli dokładne porównanie całkowitoliczbowe potwierdza zapas. Nie stwierdza jeszcze, że dane obu świadków spełniają te warunki.
