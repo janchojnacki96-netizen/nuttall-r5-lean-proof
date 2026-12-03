@@ -678,3 +678,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, składanie wyników całkowitoliczbowych.** Moduł `CenteredRank19AllIntegerGrids` łączy osobne wyniki rzędu 19 bez nowego `native_decide`. Lean potwierdził też wszystkie osobne siatki q=1–20 dla rzędu 20. Przejście od obliczeń do znaków na całej półosi pozostaje do sprawdzenia.
 
 **§5, skrócenie dekodowania.** `SignedRadixDyadicSkip` dowodzi, że pominięcie zadanej liczby początkowych cyfr za pomocą pojedynczego przesunięcia bitowego zachowuje wszystkie cyfry potrzebne dalej. Moduł używa tylko standardowych aksjomatów Lean. Lean zweryfikował równoważność skróconego testu wierszy. Nadal potrzeba wykonania pozostałych bloków całkowitoliczbowych i kontroli rzeczywistych wpisów macierzy Hankela.
+
+**§4.1, rząd 21.** Lean potwierdził wszystkie siatki całkowitoliczbowe dla kolejnych bloków q=1–21. Razem z rzędami 19 i 20 daje to trzy kompletne zestawy testów obliczeniowych. Dowód znaków na całej półosi nadal wymaga formalnego połączenia tych testów z kryterium analitycznym.
+
+**§5, od reszt do wyznaczników.** `PointWitnessArithmeticLeading` przenosi wynik całkowitoliczbowy na wszystkie wiodące wyznaczniki pod warunkiem oszacowania rzeczywistych wpisów. `PointWitnessDyadicRowsTrim` pomija współczynniki, które nie mogą wejść do danego wiersza testu. Oba twierdzenia korzystają tylko ze standardowych aksjomatów Lean. Nadal nie dowodzą dolnych ograniczeń dla m(142) ani m(500), bo wymagają oszacowań rzeczywistych wpisów.
