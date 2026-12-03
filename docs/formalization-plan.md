@@ -670,3 +670,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, obcięty Horner.** Sprawdzono składnik błędu poza zachowanymi współczynnikami i symetrię wielomianu macierzy. Powiązanie ze znakiem wrońskianu wymaga dalszej kontroli zakresów.
 
 **§4.1, sprawdzone całe siatki dla poszczególnych bloków.** Dla r=19 Lean odtworzył wszystkie komórki i okna dla q=1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17. Kod Hornera dzieli wspólny bank współczynników w obrębie jednego bloku. Moduły pomocnicze dokumentują zaufane decyzje natywne. Nie oznacza to jeszcze ścisłych znaków pełnego rzędu 19: potrzeba pozostałych bloków i sprawdzonego połączenia z dowodem analitycznym.
+
+**§4.1, wszystkie siatki całkowitoliczbowe dla rzędu 19.** Lean odtworzył wszystkie komórki we wszystkich oknach dla każdego q od 1 do 19. Wyniki w modułach `CenteredRank19Order*CompleteGrid` nie są jeszcze ścisłymi znakami: trwa sprawdzanie twierdzenia łączącego wykonany test z kryterium analitycznym, węzłami i ogonem. Dla rzędu 20 gotowe są osobne siatki dla q=1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 17.
+
+**§6, pełny schemat dla danej gęstości.** Lean sprawdza przeniesienie od analitycznego odwrotnego przekształcenia Laplace’a do dodatniości przesuniętego minora dla n≤r, z jawnym założeniem ścisłej dodatniości odpowiednich minorów gęstości. Używa istniejącej tożsamości Andréiefa. Do konkretnego wiersza potrzeba jeszcze identyfikacji współczynników i warunków rzeczywistej gęstości.
