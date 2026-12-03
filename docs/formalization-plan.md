@@ -1140,3 +1140,9 @@ Lean checked the full shared grid at rank 22, every grouped Schur band for ranks
 Lean verified actual strict whole-half-axis signs for rank 22 and for the three ranks 45–47, using the earlier exact checks and the analytic bridges. The numerical bound follows from strict sign regularity; these results do not identify exact minima. The separate rank-22 exported inequality is still a build target. The remaining whole-axis ranks are 23, 28–32, and 48–306.
 
 The simultaneous Φ tail lemma is now also verified: at X ≥ max(144,r+2), every order p ≤ r has the strictly signed Wronskian of the original kernel. The theorem uses only standard Lean axioms.
+
+### 2026-12-03 22:46 UTC: whole-axis signs for ranks 304–306
+
+Lean checked the analytic assembly for every rank 304–306 using a coarse Schur certificate and exact cutoff. Together with the already verified ranks above, this covers every rank at least 304. It yields strict signs on the whole half-axis and m(r) ≤ 2r, not exact minima.
+
+The coarse-prefix transport and the independent final-band computation for ranks 301–303 are also verified. They still require the separate full analytic assembly including the exact cutoff before any claim for ranks 301–303.
