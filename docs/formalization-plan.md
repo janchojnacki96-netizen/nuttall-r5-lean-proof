@@ -668,3 +668,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **Dodatek C, ograniczenie fazy.** Lean sprawdza zanikanie wkładów nieparzystych pod symetrią skończonych danych, rozwinięcie drugiego momentu fazy przy zanikających wyrazach mieszanych i ograniczenie średniej cosinusa. Nie jest to jeszcze identyfikacja tych danych z rozkładem z funkcji Schura.
 
 **§4.1, obcięty Horner.** Sprawdzono składnik błędu poza zachowanymi współczynnikami i symetrię wielomianu macierzy. Powiązanie ze znakiem wrońskianu wymaga dalszej kontroli zakresów.
+
+**§4.1, sprawdzone całe siatki dla poszczególnych bloków.** Dla r=19 Lean odtworzył wszystkie komórki i okna dla q=1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17. Kod Hornera dzieli wspólny bank współczynników w obrębie jednego bloku. Moduły pomocnicze dokumentują zaufane decyzje natywne. Nie oznacza to jeszcze ścisłych znaków pełnego rzędu 19: potrzeba pozostałych bloków i sprawdzonego połączenia z dowodem analitycznym.
