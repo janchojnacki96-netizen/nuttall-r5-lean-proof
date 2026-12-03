@@ -636,3 +636,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, rząd 142.** Lean odtworzył dokładny test reszt i znaków pivotów dla propozycji przy r=142, m=196. Dane do odtworzenia są w `papers/linear-bounds/lean-witness-data/`; skrót SHA-256 pliku to `d98e37eeee694e6d8537377ec874324b4ea9ab7d5e8b0e8c1264c3f767843b90`. Audyt odnotowuje jedno zaufane wywołanie `native_decide` dla przeliczenia całkowitoliczbowego i trzy standardowe aksjomaty. Nadal nie ma formalnej kontroli różnicy między propozycją a rzeczywistymi wpisami Hankela, więc wynik nie dowodzi jeszcze m(142)≥197.
 
 **§6, całka beta.** Lean sprawdza rachunek z dwoma czynnikami wielomianowymi na trójkącie, w tym dokładne czynniki silniowe. Pozostaje dostarczenie warunków całkowalności dla używanej gęstości.
+
+**Dodatek C, próg z tożsamości Cauchy’ego.** Lean sprawdza rachunek skalarnego ograniczenia względnego błędu: z ustalonej szczeliny q<1 i skończonej listy ilorazów dostajemy ograniczenie wykładnicze oraz ścisły próg r+1>12M/(1−q)². Nie jest to jeszcze zastosowanie do wielomianów Schura ani do zer ξ. Trzy standardowe aksjomaty Lean.
