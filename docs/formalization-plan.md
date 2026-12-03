@@ -770,3 +770,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze siatki.** Sprawdzono parametr 17 rzędu 25 i parametr 13 rzędu 26.
 
 **§6.2, korelacja na skończonym prostokącie.** `MomentSchurProductCorrelation` dowodzi warunku kratowego dla iloczynu wag i niedodatniej kowariancji funkcji rosnącej z funkcją malejącą ograniczoną przez 1. Przejście do nieograniczonych zmiennych geometrycznych pozostaje do formalizacji.
+
+**§5, rzeczywiste wartości jądra i dokładna kwadratura.** `PointWitnessComplexActual` identyfikuje szereg zespolony na osi rzeczywistej z oryginalnym Φ. `PointWitnessFourierAnalyticError` sprawdza składnik błędu dokładnej siatki po periodyzacji, przy przesłance parzystości, a `FourierExactNodeWeights` sprawdza wzór na wagi kwadratury i znak pary sinusowej. Nie jest to jeszcze sprawdzenie błędu zaokrąglonych danych rzeczywistych.
