@@ -904,3 +904,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze siatki.** Sprawdzono parametr 14 rzędu 27 oraz parametry 5–6 rzędu 28.
 
 **§6.2, redukcje.** Lean połączył skrócony certyfikat granicy kątowej z elementarną redukcją do dwóch nierówności o części rzeczywistej zera. Sprawdził też identyfikację przesuniętego bloku momentowego z prostokątnym wyborem w skończonej macierzy Toeplitza. Fakty o położeniu zer i zbieżność do właściwych współczynników nie wynikają z tych redukcji.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 7 rzędu 28.
+
+**§6.2, czynnik z zera ponad progiem.** Lean połączył jawną symetryczną nierówność dla części rzeczywistej zera z sektorową dopuszczalnością czynnika kwadratowego. Nie dowodzi to samej nierówności o zerach. Zaktualizowano też audyt preprintu o zamknięty brzeg lematu ogonowego, siatki i odtworzenie wierszy świadka.
