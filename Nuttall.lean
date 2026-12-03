@@ -317,3 +317,5 @@ import Nuttall.BetaPairedIntegrability
 import Nuttall.LaplaceDensityAnalyticReciprocal
 import Nuttall.FourierFactorialPropagation
 import Nuttall.MomentSectorConstant
+import Nuttall.DoubleAndreief
+import Nuttall.LaplaceDensityShiftIntegrability

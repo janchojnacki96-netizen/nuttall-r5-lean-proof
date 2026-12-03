@@ -658,3 +658,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **Dodatek C, liczbowy próg sektora.** Lean sprawdził ścisłą nierówność kąta dla r≤9 561 277 002 984 i wysokości 3 000 175 332 800, z jednym dokładnym testem wymiernym dla górnego ograniczenia logarytmu. Nie jest to dowód, że oszacowanie kąta dotyczy wszystkich zer, ani dowód znaku wyznaczników.
 
 **§4.1, łączenie komórek.** Osobne testy rzędu 19 wiodącego bloku q=19 połączono w ciąg komórek 103–109 bez nowego obliczenia natywnego. Nie obejmuje to jeszcze pozostałych bloków ani całego rzędu.
+
+**§6, iterowane całki.** Lean sprawdza dwukrotne użycie istniejącej tożsamości Andréiefa oraz całkowalność przesuniętego momentu po wewnętrznej zmiennej. Audyt całki wyznacznikowej jawnie wskazuje istniejącą tożsamość Andréiefa z literatury; nie dodano nowego aksjomatu. Nadal potrzeba konkretnej identyfikacji gęstości i domknięcia twierdzenia o zakresie dodatniości.
+
+**§4.1, szybsze przesuwanie wielomianu.** Lean sprawdził ścisłą równoważność metody Hornera z poprzednim testem całkowitoliczbowym dla pojedynczego bloku. Pozwala to odtwarzać kolejne fragmenty bez zmiany testu. Analityczne powiązanie i pełny zakres pozostają do sprawdzenia.
