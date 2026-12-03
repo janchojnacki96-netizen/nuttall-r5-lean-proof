@@ -39,7 +39,7 @@ theorem enclosure_of_positiveCenterMargin (d : PointWitnessArithmeticData)
   have hx : scaledTrue-(B:ℝ) = (scaledTrue-(C:ℝ))+((C:ℝ)-(B:ℝ)) := by ring
   rw [hx]
   calc
-    _ ≤ |scaledTrue-(C:ℝ)|+|(C:ℝ)-(B:ℝ)| := abs_add_le .. 
+    _ ≤ |scaledTrue-(C:ℝ)|+|(C:ℝ)-(B:ℝ)| := abs_add_le ..
     _ ≤ (margin:ℝ)+|(C:ℝ)-(B:ℝ)| := add_le_add hreal le_rfl
     _ ≤ (d.errorBound:ℝ) := by rwa [add_comm]
 
