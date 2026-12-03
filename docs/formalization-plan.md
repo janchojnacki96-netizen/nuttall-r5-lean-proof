@@ -1030,3 +1030,19 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, rząd 20.** Lean połączył wspólny certyfikat siatkowy z argumentem analitycznym i potwierdził ścisłe znaki na całej półosi oraz `m(20) ≤ 40`.
 
 **Lemat ogonowy Φ, formalne różniczkowanie.** Lean potwierdził równania różniczkowe formalnego szeregu współrzędnej i czynnika wykładniczego. To podstawa utożsamienia współczynników z jetami dowolnego rzędu, nie gotowa tożsamość dwóch zmiennych.
+
+**Lemat ogonowy Φ, postać formalna pojedynczego składnika.** Lean potwierdził, że kombinacja pochodnej i wykładniczej wagi jest dokładnie iloczynem tej wagi i liniowego wielomianu w przekształconej współrzędnej. Pozostaje zmiana obu współrzędnych i odczyt mieszanych współczynników.
+
+**Lemat ogonowy Φ, dwie zmienne.** Lean potwierdził tożsamość wykładnika sumy dwóch wolnych zmiennych współczynnik po współczynniku. Osobno sprawdzane jest przeniesienie jej przez podstawienie szeregów.
+
+**Lemat ogonowy Φ, wykładnik po podstawieniu.** Lean potwierdził, że tożsamość dwóch wolnych zmiennych przenosi się na dowolne formalne szeregi o zerowym wyrazie stałym przez homomorfizm podstawienia.
+
+**Lemat ogonowy Φ, podstawienie logarytmiczne.** Lean potwierdził, że podstawienie formalnego logarytmu przekształca wykładniczą współrzędną w funkcję afiniczną. Nie jest to jeszcze pełne podstawienie dwóch zmiennych ani dowód znaku oryginalnego wrońskianu.
+
+**Lemat ogonowy Φ, odczyt współczynnika.** Lean potwierdził, że po podstawieniu monomu do formalnego wykładnika tylko jeden wyraz Taylora daje wskazany współczynnik na jego wielokrotnościach, a poza nimi współczynnik znika. Ten krok obsługuje czynnik mieszany w dwóch zmiennych.
+
+**Lemat ogonowy Φ, jety i przeniesienie znaku.** Lean potwierdził tożsamość każdego współczynnika formalnego szeregu z odpowiednim wielomianem pochodnej. Sprawdził też przejście od lokalnej tożsamości macierzy pojedynczego składnika, przez zbieżny szereg i tożsamość wyznaczników, do znaku pełnego wrońskianu. Lokalna tożsamość macierzy pozostaje jawną hipotezą; nie jest to jeszcze dowód znaku oryginalnego wrońskianu.
+
+**§4.1, rzędy 39–41.** Lean potwierdził ścisłe znaki i granicę `m(r) ≤ 2r` na całej półosi dla wszystkich trzech rzędów. W dowodzie połączono sprawdzenia parzystości, pasma testu Schura i warunki odcięcia. To nie ustala dokładnych minimów ani znaków dla dalszych rzędów.
+
+**Lemat ogonowy Φ, mnożenie szeregów.** Lean potwierdził skończony splot z szeregiem wspartym na przekątnej oraz iloczyn współczynników dwóch niezależnych wykładników. Pozostaje złożyć te wyniki dla konkretnej funkcji Gaussa.
