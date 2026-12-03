@@ -2,7 +2,7 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–22, 24–27, 33–47 i każdego rzędu od 285. Rząd 23 oraz zakresy 28–32 i 48–284 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–28, 33–53 i każdego rzędu od 285. Zakresy 29–32 i 54–284 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
@@ -88,3 +88,7 @@ Lean potwierdził całopółosiowe dowody dla [288–289](../Nuttall/MiddleSchur
 ### Rzędy 285–287
 
 [Dowód](../Nuttall/MiddleSchurRanks285To287ExceptClosure.lean) wykorzystuje zgrubny test na początkowych przedziałach i osobny dokładny certyfikat ostatniego przedziału. Lean potwierdził ścisłe znaki na całej półosi i granicę `m(r) ≤ 2r` dla rzędów 285–287.
+
+### Rzędy 23, 28 i 48–53
+
+Lean potwierdził całopółosiowe dowody dla [rzędu 23](../Nuttall/CenteredRank23SharedClosure.lean), [rzędu 28](../Nuttall/CenteredRank28OrderGridClosure.lean), [48–50](../Nuttall/MiddleSchurFineGroup48To50FastChunkClosure.lean) i [51–53](../Nuttall/MiddleSchurFineGroup51To53FastChunkClosure.lean). Dla rzędu 28 ostatni porządek siatki jest rozbity na pasma; złożenie sprawdzono w zgodnym zbiorze zależności. Wyniki dają górne granice, nie dokładne minima.

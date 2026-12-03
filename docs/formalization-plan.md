@@ -1160,3 +1160,7 @@ The separate exact analytic assembly for ranks 290–295 passed at 23:16 UTC, jo
 ### 2026-12-03 23:31 UTC: coverage from rank 285 upward
 
 Lean checked the exact coarse and exceptional-band arithmetic for ranks 285–287, then checked the full analytic assembly including the exact cutoff. These ranks now have strict whole-half-axis signs and m(r) ≤ 2r, not exact minima. Together with preceding results, every rank at least 285 is covered.
+
+### 2026-12-03 23:46 UTC: whole-axis signs for 23, 28 and 48–53
+
+The exact Lean builds checked strict signs on the whole half-axis for ranks 23, 28 and 48 through 53. They also checked m(23) ≤ 46 and m(28) ≤ 56. The rank-28 proof uses the split arithmetic certificate for its order-28 grid; the tested aggregate imports that split version. These results leave only ranks 29–32 and 54–284 in Theorem 4.1.
