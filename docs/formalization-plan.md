@@ -812,3 +812,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, oszacowania dodatnich wpisów.** `PointWitnessIndependentPositiveEntries` wiąże promień niezależnego obliczenia bezpośrednio z całkowitoliczbowym przedziałem używanym w dowodzie znaku dla rzędów 142 i 500. Warunkiem pozostaje sprawdzenie błędu konkretnych środków. `WitnessNativeNodeRow` i `WitnessNativeNodeArraySum` sprawdzają wydajne tworzenie wiersza i sumowanie węzłów.
 
 **§5, dokładniejszy budżet zaokrągleń.** `WitnessNativeNodeRoundHeadroom` uzasadnia, że oszacowania sumy błędów węzłowych mieszczą się także w węższym budżecie pozostawiającym zapas na różnicę między odtworzoną i zapisaną tablicą. Konkretne dane węzłowe nadal czekają na sprawdzenie.
+
+**§5, wydajne odtworzenie całych wektorów.** `WitnessNativePositiveVector` sprawdza poprawność jednoprzebiegowego sumowania dla obu siatek. Samo odtworzenie na danych zewnętrznych nie dowodzi ich zgodności z rzeczywistym jądrem.
