@@ -682,3 +682,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, rząd 21.** Lean potwierdził wszystkie siatki całkowitoliczbowe dla kolejnych bloków q=1–21. Razem z rzędami 19 i 20 daje to trzy kompletne zestawy testów obliczeniowych. Dowód znaków na całej półosi nadal wymaga formalnego połączenia tych testów z kryterium analitycznym.
 
 **§5, od reszt do wyznaczników.** `PointWitnessArithmeticLeading` przenosi wynik całkowitoliczbowy na wszystkie wiodące wyznaczniki pod warunkiem oszacowania rzeczywistych wpisów. `PointWitnessDyadicRowsTrim` pomija współczynniki, które nie mogą wejść do danego wiersza testu. Oba twierdzenia korzystają tylko ze standardowych aksjomatów Lean. Nadal nie dowodzą dolnych ograniczeń dla m(142) ani m(500), bo wymagają oszacowań rzeczywistych wpisów.
+
+**§4.1, złożenie siatek rzędu 21.** Moduł `CenteredRank21AllIntegerGrids` łączy wszystkie sprawdzone przypadki q=1–21 w jedno twierdzenie o wyniku testu całkowitoliczbowego. Nie korzysta z nowego `native_decide` i nie stwierdza jeszcze znaków wrońskianów.
+
+**§5, rozdzielenie błędów kwadratury.** `FourierHalfPeriodError` wyznacza dokładne wagi półokresu i sumuje osobno błędy od pominiętych częstotliwości, aliasów i zaokrągleń. `FourierTailPeriodizationError` przenosi te oszacowania na całkę po półosi przy znanych granicach ogona i obrazów periodycznych. `WitnessTailScalarBound` sprawdza skalarną nierówność wykładniczą używaną w oszacowaniu rzeczywistego ogona. Nadal pozostaje zastosowanie granic do właściwej funkcji theta i do danych użytych w obu świadkach.
