@@ -798,3 +798,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 20 rzędu 25.
 
 **§5, powiązanie pary wag ze ścisłym FFT.** `FourierExactPackedNodePair` identyfikuje wkład przeciwległych nieparzystych częstotliwości w dokładnej kwadraturze z odpowiednią parą zapakowanej transformaty. Cała suma i dane wejściowe pozostają odrębnymi krokami.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 17 rzędu 26.
+
+**§5, zapas w obu certyfikatach.** `WitnessFourierReplayHeadroom` sprawdza promienie po dodatkowym bicie dokładności i wykazuje, że pozostaje zapas na potwierdzoną różnicę między dwiema tablicami. Rzeczywiste błędy wejściowe nadal wymagają osobnego sprawdzenia.
