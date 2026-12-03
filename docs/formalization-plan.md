@@ -748,3 +748,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, złożony certyfikat siatki rzędu 24.** `CenteredRank24AllIntegerGrids` łączy wszystkie 24 kontrole całkowitoliczbowe w jedną deklarację Lean. Sprawdzono też rząd 25 do parametru 13 i rząd 26 do parametru 8. Przejście do ścisłych znaków na całej półosi pozostaje odrębnym krokiem.
 
 **§5, dalsze oceny błędu Fouriera.** `FourierRoundedOddWeightError` ogranicza błąd FFT po uwzględnieniu zaokrąglenia nieparzystych wag wejściowych. `FourierExactInfiniteError` porównuje funkcjonał skończonej siatki ze znormalizowaną całką, rozliczając aliasing pełnego szeregu. Osobno pozostają rzeczywiste dane wejściowe obu świadków i ostateczne przedziały wpisów.
+
+**§5, parzystość rzeczywistego jądra.** `WeightedThetaDerivativeDirect.phi_even_direct` wyprowadza parzystość Φ z transformacji Jacobiego i różniczkowania sumy. Audyt Lean wykazał wyłącznie trzy standardowe aksjomaty. Jest to brakujące uzasadnienie zerowania nieparzystych pochodnych w zerze, nie kontrola parzystych pochodnych.
+
+**§§4.1 i 5, kolejne dane całkowitoliczbowe.** Sprawdzono parametr 14 rzędu 25, parametr 9 rzędu 26 i wiersze 375–379 świadka 500 (łącznie 440 z 500). Nie zamyka to oszacowań rzeczywistych.
