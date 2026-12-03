@@ -864,3 +864,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, składanie wierszy.** Sprawdzono wiersz 416, co daje 482/500 sprawdzonych wierszy. Zweryfikowany lemat składa wybrane bloki pod czterema jawnymi przesłankami o pozostałych blokach testu; nadal nie daje przedziałów dla rzeczywistych wpisów.
 
 **§6.2, monotoniczność ograniczenia kąta.** Lean potwierdził monotoniczność obwiedni kątowej na zakresie logarytmu co najmniej 1. Dane o zerach pozostają oddzielnym warunkiem.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 24 rzędu 26. Nie domyka to jeszcze pełnej półosi.
