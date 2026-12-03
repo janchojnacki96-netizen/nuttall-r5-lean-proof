@@ -756,3 +756,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze kontrole siatek.** Sprawdzono parametr 15 rzędu 25 i parametr 10 rzędu 26.
 
 **§5, znak składowych nieparzystych.** `FourierRoundedOddSeedPairs` sprawdza przeciwny znak pary urojonych wag i daje dokładną rzeczywistą składową `2 sin / k` w węźle. Nie sprawdza jeszcze całego wektora wag dla obu świadków.
+
+**§4.1, wspólny test dla rzędu 19.** `CenteredRank19SharedCompleteGrid` potwierdza w jednej deklaracji wszystkie 19 testów całkowitoliczbowych; oszacowania na całej półosi nadal wymagają osobnego mostu analitycznego.
+
+**§5, suma wag i wiersze 380–384.** `FourierHalfWeightBudget` ogranicza sumę norm wag po całkowaniu do `600*T` przy częstotliwościach używanych w świadkach. Sprawdzono także 445 z 500 wierszy całkowitoliczbowych, lecz nadal nie domknięto oszacowań rzeczywistych wpisów.
