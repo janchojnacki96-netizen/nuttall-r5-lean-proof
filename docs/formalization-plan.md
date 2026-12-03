@@ -1150,3 +1150,9 @@ The coarse-prefix transport and the independent final-band computation for ranks
 ### 2026-12-03 23:01 UTC: whole-axis signs for ranks 296–300
 
 Lean checked the complete analytic assembly for every rank 296–300, establishing strict signs on the whole half-axis and m(r) ≤ 2r using the coarse Schur certificate and exact cutoff. It also checked the exact coarse arithmetic for ranks 288–289 and the exact prefix and final-band arithmetic for ranks 290–295. The latter blocks are not yet whole-axis results.
+
+### 2026-12-03 23:16 UTC: further whole-axis proofs
+
+Lean checked the full analytic assemblies for ranks 288–289 and 301–303. Together with the preceding proofs, the entire range from rank 296 upward is covered; rank 22 also has a separately checked export m(22) ≤ 44. A generic theorem now verifies how to combine a coarse certificate outside a finite exception list with separate signed proofs on those exceptions. It does not by itself establish any further whole-axis ranks.
+
+The separate exact analytic assembly for ranks 290–295 passed at 23:16 UTC, joining all verified upper blocks into complete coverage from rank 288 upward.
