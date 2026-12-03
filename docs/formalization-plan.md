@@ -1130,3 +1130,13 @@ The coarse integer replay succeeds for ranks 307–311. The generic analytic tra
 ### 2026-12-03 21:59 UTC: whole-axis signs through the top of the gap
 
 Lean checked the analytic assembly for every rank 307–311. The proof combines the coarse arithmetic certificate with the independently checked cutoff to give whole-half-axis signs and m(r) ≤ 2r. The existing Andréief identity and named exact computations remain the nonstandard dependencies. The preceding ranges are still separate proof targets.
+
+### 2026-12-03 22:16 UTC: additional exact arithmetic coverage
+
+Lean checked the full shared grid at rank 22, every grouped Schur band for ranks 45–47, and the coarse test through K=42 for ranks 304–306. Each result here is a finite exact computation. The separate analytic assemblies still need to pass before any of these ranks are added to the whole-axis status.
+
+### 2026-12-03 22:31 UTC: analytic assembly for rank 22 and ranks 45–47
+
+Lean verified actual strict whole-half-axis signs for rank 22 and for the three ranks 45–47, using the earlier exact checks and the analytic bridges. The numerical bound follows from strict sign regularity; these results do not identify exact minima. The separate rank-22 exported inequality is still a build target. The remaining whole-axis ranks are 23, 28–32, and 48–306.
+
+The simultaneous Φ tail lemma is now also verified: at X ≥ max(144,r+2), every order p ≤ r has the strictly signed Wronskian of the original kernel. The theorem uses only standard Lean axioms.
