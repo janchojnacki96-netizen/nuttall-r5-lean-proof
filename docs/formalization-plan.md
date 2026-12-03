@@ -858,3 +858,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§6.2, blok trójkątny i kontinuant.** Lean potwierdził rozkład wyznacznika przy zerowym narożniku oraz dodatniość znormalizowanej rekurencji pod warunkiem kąta `(n+1)θ<π`. Przypadek wybranych minorów i powiązanie z momentami pozostają osobne.
 
 **§4.1, złożenie siatek rzędu 25.** Lean połączył wszystkie 25 sprawdzeń siatki w jedną deklarację. Potwierdził też parametr 23 rzędu 26 i pierwszy parametr rzędu 27. Most do znaków na całej półosi pozostaje odrębny.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 2 rzędu 27. Diagnostyka pełnej kompilacji wskazała, że limit czasu pochłania wspólny moduł starszych certyfikatów rzędów 9–13, nie pozostałe celowane sprawdzenia.
+
+**§5, składanie wierszy.** Sprawdzono wiersz 416, co daje 482/500 sprawdzonych wierszy. Zweryfikowany lemat składa wybrane bloki pod czterema jawnymi przesłankami o pozostałych blokach testu; nadal nie daje przedziałów dla rzeczywistych wpisów.
+
+**§6.2, monotoniczność ograniczenia kąta.** Lean potwierdził monotoniczność obwiedni kątowej na zakresie logarytmu co najmniej 1. Dane o zerach pozostają oddzielnym warunkiem.
