@@ -720,3 +720,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, ciągłość i stałe świadków.** `FourierPeriodizedContinuity` dowodzi ciągłości funkcji zsumowanej po przesunięciach o okres pod wykładniczym ograniczeniem. `WitnessFourierDyadicBudget` sprawdza górne ograniczenia dwóch wyrażeń na promienie błędów: 2⁻³⁵⁷⁹ i 2⁻⁶⁴⁴⁷. Trzeba jeszcze wykazać, że te składniki rzeczywiście ograniczają błąd obliczeń z użytymi danymi.
 
 **§5, odtwarzanie szeregu i marginesy świadka 142.** `FourierContinuousRecovery` dowodzi odzyskania ciągłej funkcji okresowej z bezwzględnie sumowalnych współczynników Fouriera. Lean sprawdził też 196 marginesów całkowitoliczbowych dla zaproponowanych środków rzędu 142 i znakowaną rekurencję współczynników wielomianów pochodnych. Przedziały rzeczywistych wpisów nadal nie są zamknięte.
+
+**§4.1, składanie zakresów.** `RankIntervalPartition` sprawdza, że trzy potwierdzone zakresy wraz z dwiema brakującymi częściami pokrywają wszystkie dodatnie rzędy. Jest to podział przypadków, nie dowód znaków w brakujących zakresach.
+
+**§5, dane w punkcie zero.** `PointWitnessRank142OriginData` potwierdza skalę całkowitoliczbową oraz dokładne zera we wszystkich 43 zapisanych pozycjach odpowiadających nieparzystym pochodnym. Powiązanie z pochodnymi rzeczywistej funkcji wymaga lematu o jej parzystości, a pozostałe wpisy nadal wymagają osobnych przedziałów.
