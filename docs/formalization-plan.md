@@ -652,3 +652,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§6, analityczna odwrotność.** Z analityczności funkcji i niezerowej wartości w zerze Lean wyprowadza regularność jej odwrotności, splot znormalizowanych współczynników i skończoność momentów gęstości. Dowód nadal potrzebuje identyfikacji konkretnej transformaty oraz warunku o znakach wyznaczników gęstości.
 
 **§4.1, dalsze pomocnicze fragmenty.** Sprawdzono też komórki 107–109 dla q=19 oraz 103–105 dla q=17 w tym samym oknie i rzędzie 19. Nadal nie domyka to żadnego nowego pełnego rzędu.
+
+**§5, propagacja błędu potęg podzielonych przez silnię.** Lean uzyskał czynnik exp(a) dla dwukrokowej rekurencji z ograniczonym błędem lokalnym. Zastosowanie do danych użytych w świadkach pozostaje osobnym krokiem.
+
+**Dodatek C, liczbowy próg sektora.** Lean sprawdził ścisłą nierówność kąta dla r≤9 561 277 002 984 i wysokości 3 000 175 332 800, z jednym dokładnym testem wymiernym dla górnego ograniczenia logarytmu. Nie jest to dowód, że oszacowanie kąta dotyczy wszystkich zer, ani dowód znaku wyznaczników.
+
+**§4.1, łączenie komórek.** Osobne testy rzędu 19 wiodącego bloku q=19 połączono w ciąg komórek 103–109 bez nowego obliczenia natywnego. Nie obejmuje to jeszcze pozostałych bloków ani całego rzędu.

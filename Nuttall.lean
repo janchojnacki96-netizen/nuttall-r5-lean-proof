@@ -315,3 +315,5 @@ import Nuttall.FourierButterflyError
 import Nuttall.PointWitnessArithmeticDyadic
 import Nuttall.BetaPairedIntegrability
 import Nuttall.LaplaceDensityAnalyticReciprocal
+import Nuttall.FourierFactorialPropagation
+import Nuttall.MomentSectorConstant
