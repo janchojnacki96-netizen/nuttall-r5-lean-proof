@@ -308,3 +308,6 @@ import Nuttall.SignedRadixCoefficientBounds
 import Nuttall.PointWitnessRank142ArithmeticChecked
 import Nuttall.DoubleBetaMoment
 import Nuttall.MomentCauchyScalarBound
+import Nuttall.FourierFixedPointError
+import Nuttall.SignedRadixDyadic
+import Nuttall.MomentCauchyTail

@@ -638,3 +638,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§6, całka beta.** Lean sprawdza rachunek z dwoma czynnikami wielomianowymi na trójkącie, w tym dokładne czynniki silniowe. Pozostaje dostarczenie warunków całkowalności dla używanej gęstości.
 
 **Dodatek C, próg z tożsamości Cauchy’ego.** Lean sprawdza rachunek skalarnego ograniczenia względnego błędu: z ustalonej szczeliny q<1 i skończonej listy ilorazów dostajemy ograniczenie wykładnicze oraz ścisły próg r+1>12M/(1−q)². Nie jest to jeszcze zastosowanie do wielomianów Schura ani do zer ξ. Trzy standardowe aksjomaty Lean.
+
+**§5, propagacja błędu FFT.** Lean sprawdza akumulację błędu ze wskazanego modelu etapów oraz równoważność szybkiego pakowania i dekodowania dyadycznego z wersją opartą na dzieleniu. Konkretne ograniczenia błędów węzłów i prawdziwych momentów wymagają osobnych dowodów.
+
+**Dodatek C, ucięcie szeregu.** Lean sprawdza karę za pominięcie wyrazów od ustalonego stopnia oraz przejście jednostajnego błędu względnego do granicy. Jeśli czynnik porównawczy jest dodatni, błąd mniejszy od niego zachowuje dodatniość części rzeczywistej. Nie użyto tu jeszcze tożsamości Schura ani informacji o zerach.
