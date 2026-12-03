@@ -632,3 +632,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, arytmetyka certyfikatów.** Lean sprawdza pakowanie współczynników całkowitych z obu znakami, dekodowanie ciągów, splot wielomianowy oraz ograniczenie rozmiaru współczynnika przez normę wiersza i ograniczenie danych. Nie jest to jeszcze odtworzenie konkretnych świadków ani dowód oszacowania błędów rzeczywistych współczynników.
 
 **§6, współczynniki odwrotności.** Jeśli transformata Laplace’a zgadza się po prawej stronie z gładką funkcją, Lean wyprowadza podpisane momenty z jej znormalizowanych pochodnych w zerze. Lokalna tożsamość iloczynu funkcji odwrotnych daje dokładny splot Toeplitza. Sprawdzone lematy korzystają tylko z trzech standardowych aksjomatów Lean. Nadal trzeba zastosować je do konkretnej gęstości i wykazać warunki całkowania oraz ostre znaki.
+
+**§5, rząd 142.** Lean odtworzył dokładny test reszt i znaków pivotów dla propozycji przy r=142, m=196. Dane do odtworzenia są w `papers/linear-bounds/lean-witness-data/`; skrót SHA-256 pliku to `d98e37eeee694e6d8537377ec874324b4ea9ab7d5e8b0e8c1264c3f767843b90`. Audyt odnotowuje jedno zaufane wywołanie `native_decide` dla przeliczenia całkowitoliczbowego i trzy standardowe aksjomaty. Nadal nie ma formalnej kontroli różnicy między propozycją a rzeczywistymi wpisami Hankela, więc wynik nie dowodzi jeszcze m(142)≥197.
+
+**§6, całka beta.** Lean sprawdza rachunek z dwoma czynnikami wielomianowymi na trójkącie, w tym dokładne czynniki silniowe. Pozostaje dostarczenie warunków całkowalności dla używanej gęstości.
