@@ -703,10 +703,12 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, oszacowanie transformaty i węzły FFT.** Lean potwierdził dla właściwej zespolonej funkcji momentowej oszacowanie transformaty po przesunięciu konturu, pod założeniem parzystości na osi rzeczywistej. Sprawdził także dokładną fazę w węzłach, wzór na promień zaniku geometrycznego, stałe wykładnika w obu okresach oraz całkowanie sumowalnego szeregu modów. Pozostaje połączyć składniki z rekonstruowanymi momentami i zaokrągleniami konkretnych danych.
 
-**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17–20, łącznie 20 z 24. To nadal nie daje ścisłych znaków na całej półosi.
+**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17–21, łącznie 21 z 24. To nadal nie daje ścisłych znaków na całej półosi.
 
 **§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 400 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
 
-**§4.1, rząd 25.** Lean potwierdził pierwszą siatkę całkowitoliczbową. Nie daje to jeszcze znaków dla całego rzędu.
+**§4.1, rząd 25.** Lean potwierdził pierwsze dwie siatki całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
 
 **§5, współczynniki i mnożenie FFT.** `PointWitnessFourierCoefficient` oszacowuje właściwe znormalizowane współczynniki przy hipotezie parzystości na osi rzeczywistej. `FourierRoundedProduct` kontroluje błąd mnożenia na stałej siatce całkowitoliczbowej w obu wynikach kroku FFT. Nadal trzeba zweryfikować pełny algorytm i wejściowe przedziały danych.
+
+**Kompilacja kontrolna.** W [poprzednim przebiegu](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/47037348507/job/144016759020) celowane testy przeszły, a starszy moduł `SmallRankGridCertificates` przekroczył limit przed pełnym `lake build Nuttall`. Kolejny przebieg obejmuje też nowe sprawdzone moduły Fouriera i obliczenia najwyższego bloku rzędów 9 i 10. Te obliczenia są pierwszym etapem przyspieszenia, nie zamiennikiem całego starego modułu.

@@ -80,6 +80,9 @@ jobs:
             lake build Nuttall.PointWitnessRank142ArithmeticChecked Nuttall.LaplaceDensityReciprocalCoefficients Nuttall.DoubleBetaMoment Nuttall.MomentCauchyScalarBound
             echo "Checking the new analytic witness modules"
             lake build Nuttall.FourierExactPhase Nuttall.FourierExponentialL1 Nuttall.FourierPeriodizedIntegral Nuttall.PointWitnessComplexMomentEnvelope
+            echo "Checking the newly verified Fourier and small-rank modules separately"
+            lake build Nuttall.PointWitnessFourierCoefficient Nuttall.FourierRoundedProduct Nuttall.FourierRadixTwoExact
+            lake build Nuttall.CenteredRank9Order9CompleteGrid Nuttall.CenteredRank10Order10CompleteGrid
             echo "Checking the legacy small-rank replay separately"
             lake build Nuttall.SmallRankGridCertificates
             echo "Checking the complete Nuttall library"
