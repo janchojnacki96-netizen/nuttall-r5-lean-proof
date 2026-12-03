@@ -2,15 +2,19 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–19, 33–38 i każdego rzędu od 312. Zakresy 20–32 i 39–311 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–19, 27, 33–38 i każdego rzędu od 312. Zakresy 20–26, 28–32 i 39–311 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
-Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe. Dla niego i innych rzędów z brakującego zakresu nie oznacza to jeszcze ścisłych znaków na półosi. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
+Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
 ### Rząd 19
 
 [Nuttall.CenteredRank19SharedSigns](../Nuttall/CenteredRank19SharedSigns.lean) eksportuje `signs_two_mul_rank19_shared_grid : signRegularWronskians (2*19) 19`. Celowany odczyt `#print axioms` wskazał `propext`, `Classical.choice`, `Quot.sound`, `Literature.andreief` i nazwany wynik sprawdzenia `centeredRank19_all_shared_grids_checked._native.native_decide.ax_1_1`. Pierwsze trzy to aksjomaty standardowe, następny jest jawnie importowaną tożsamością z literatury, a ostatni pochodzi z dokładnego uruchomienia certyfikatu. Nie stwierdzono `sorryAx`; nie jest to pełna kompilacja biblioteki ani dowód dla innych rzędów.
 
-W środowisku repozytorium moduł można odtworzyć poleceniem `lake build Nuttall.CenteredRank19SharedSigns`. Deklaracja granicy liczbowej dla minimalnego poziomu jest sprawdzana osobno.
+W środowisku repozytorium moduł można odtworzyć poleceniem `lake build Nuttall.CenteredRank19SharedSigns`. Osobno zweryfikowano [deklarację `kernelIntegrationOrder_le_two_mul_rank_19_shared_grid`](../Nuttall/CenteredRank19SharedClosure.lean), czyli `m(19) ≤ 38`, z tą samą listą jawnych zależności. Nie wynika z niej dokładna wartość minimum.
+
+### Rząd 27
+
+[Osobna deklaracja](../Nuttall/CenteredRank27OrderGridClosure.lean) potwierdza ścisłe znaki i `m(27) ≤ 54`. Używa standardowych aksjomatów Lean, tożsamości Andréiefa oraz nazwanych wyników sprawdzenia siatek całkowitoliczbowych, w tym pięciu pasm ostatniego parametru. Nie ustala dokładnego minimum.
 
 ## Składniki certyfikatów
 

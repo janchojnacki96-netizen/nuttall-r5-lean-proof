@@ -1002,3 +1002,17 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, rząd 27.** Lean potwierdził test całkowitoliczbowy parametru 26 i złożył komplet testów dla wszystkich 27 parametrów. Przejście do ścisłych znaków na całej półosi jest sprawdzane osobno.
 
 **Lemat ogonowy Φ, masa a współczynniki.** Lean potwierdził całkowanie skończonego porównania energii kątowej po dwóch promieniach oraz jednorodność wielomianu symetrycznego przy skalowaniu obu zmiennych. Nadal osobno sprawdzane jest połączenie z unormowaną masą i zastosowanie do ścisłych znaków na ogonie.
+
+**Lemat ogonowy Φ, unormowana energia.** Lean potwierdził skończone oszacowanie sumy kwadratów unormowanych współczynników przez sprzężoną masę Gaussa oraz dokładne wagi powstające przy skalowaniu obu zmiennych. Sprawdzane jest zastosowanie do konkretnego bloku macierzy w preprincie.
+
+**§4.1, rząd 19.** Lean potwierdził również końcową deklarację `kernelIntegrationOrder_le_two_mul_rank_19_shared_grid`, czyli `m(19) ≤ 38`. Jej jawne zależności są takie same jak w dowodzie ścisłych znaków; nie ustala ona dokładnego minimum.
+
+**Lemat ogonowy Φ, działanie macierzy.** Lean potwierdził, że przekształcenie macierzy z lewej i jej transpozycją z prawej powiększa normę Frobeniusa co najwyżej czterokrotnie. Zweryfikował też działanie skończonej macierzy jetów dla podstawienia logarytmu i mnożenia przez dodatni czynnik. Pozostaje połączyć to z konkretnymi jetami szeregu theta.
+
+**§4.1, rząd 27.** Lean połączył komplet siatek z analitycznym przejściem do ścisłych znaków na całej półosi i potwierdził `m(27) ≤ 54`. Rzędy 20–26, 28–32 oraz 39–311 nie są przez ten wynik objęte.
+
+**Lemat ogonowy Φ, blok Gaussa.** Lean potwierdził żądaną granicę normy Frobeniusa dla skończonego bloku unormowanych współczynników wykładnika. Powiązanie z rzeczywistą macierzą jetów funkcji Φ i sumowanie zaburzenia są osobnymi krokami.
+
+**§5, wejścia na siatce.** Lean potwierdził, że z przedziałów wejściowych dla π i dwóch wartości wykładnika da się wyprowadzić przedziały dla wszystkich trzech wielkości na jednolitej siatce, przy jawnym warunku dla gałęzi Taylora. Nie jest to jeszcze certyfikat wpisów macierzy świadka.
+
+**Lemat ogonowy Φ, zaburzenie.** Lean potwierdził oszacowanie dla rzeczywistej części bloku Gaussa oraz zbieżność bezwzględną i normę sumy zaburzeń poniżej jedności, przy jawnych hipotezach o macierzach wejściowych. Pozostaje utożsamić blok z konkretnymi współczynnikami szeregu theta.
