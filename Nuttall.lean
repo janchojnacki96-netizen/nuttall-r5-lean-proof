@@ -302,3 +302,6 @@ import Nuttall.PsiTwoPanelAnchors
 import Nuttall.PsiTwoCompactCellSigns
 import Nuttall.PsiOneCompactGridReplay
 import Nuttall.PsiCompactUniformPanel11
+import Nuttall.LaplaceDensityReciprocalCoefficients
+import Nuttall.SignedRadixDecodeArray
+import Nuttall.SignedRadixCoefficientBounds
