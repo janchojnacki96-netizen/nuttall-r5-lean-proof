@@ -920,3 +920,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **Lemat ogonowy Φ, usuwanie wag.** Lean potwierdził, że na bloku p na p ograniczenie ważonego sumowania kwadratów przenosi się na sumę nieważoną z dokładnym czynnikiem `ρ⁻²⁽ᵖ⁻¹⁾`. Nadal potrzebny jest dowód samej ważonej granicy dla współczynników wykładnika.
 
 **Kompilacja.** Przed pełnym `lake build Nuttall` dodano celowane sprawdzenia aktualnych lematów sektorowych, ogonowych, gaussowskich i przedziałowych; nie zastępują one kompilacji całej biblioteki.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 17 rzędu 27 i parametr 11 rzędu 28.
+
+**Lemat ogonowy Φ, dokładne oszacowanie skalarne.** Lean potwierdził równanie modułu zespolonego wykładnika po wstawieniu gęstości Gaussa oraz przejście od formuły z promieniem `9/(10q)` do granicy używanej w istniejącym oszacowaniu skalarnym. Wymaga to nadal ważonej granicy dla rzeczywistych współczynników macierzy.
