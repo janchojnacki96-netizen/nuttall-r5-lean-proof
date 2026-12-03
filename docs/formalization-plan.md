@@ -870,3 +870,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **Lemat o całce ogonowej.** Lean potwierdził zachowanie ścisłych znaków wrońskianów przez całkowanie ogonowe na domkniętej półosi przy globalnej klasie `C^(2r−2)` oraz odpowiednich warunkach całkowalności i zaniku. Nie używa nowych aksjomatów. Pozostaje wersja przy założeniach ograniczonych do półosi, jeżeli taki jest zamierzony zakres ogólnego lematu.
 
 **Świadek rzędu 500.** Lean potwierdził osobno wiersze 417–419 i złożył blok 415–419 bez nowej decyzji natywnej w module scalającym. Nadal pozostają inne bloki i rzeczywiste oszacowania wpisów macierzy.
+
+**§4.1, rząd 26.** Lean odtworzył siatki całkowitoliczbowe dla 25 z 26 rzędów wiodących. Ostatnia siatka i przeniesienie rachunku na całą półoś nadal wymagają weryfikacji.
+
+**§5, rachunek wierszowy.** Osobne testy Lean objęły wszystkie 500 wierszy całkowitoliczbowych; trwa ich ponowne złożenie w jedno sprawdzenie danych. Nadal nie dowodzi to, że dane obejmują rzeczywiste wpisy macierzy Hankela. Moduł `WitnessNativeExpMesh` potwierdza przenoszenie przedziałów dla wykładnika w węzłach oraz transformację do zmiennej theta, przy zadanych przedziałach początkowych.
