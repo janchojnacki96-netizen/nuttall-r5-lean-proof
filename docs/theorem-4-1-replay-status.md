@@ -2,7 +2,7 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–21, 24–27, 33–44 i każdego rzędu od 312. Zakresy 22–23, 28–32 i 45–311 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–21, 24–27, 33–44 i każdego rzędu od 307. Zakresy 22–23, 28–32 i 45–306 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
@@ -64,3 +64,7 @@ Twierdzenie zbiorcze `kernelIntegrationOrder_le_two_mul_of_rank_312_to_1311` ł�
 ### Rzędy 42–44
 
 [Zbiorczy dowód](../Nuttall/MiddleSchurFineRanks39To44.lean) daje ścisłe znaki i granicę `m(r) ≤ 2r` dla rzędów 39–44. Dla 42–44 używa wspólnego dowodu do przedostatniego przedziału oraz trzech niezależnych dokładnych certyfikatów ostatniego przedziału. Celowane przebiegi Lean przeszły dla wszystkich trzech modułów oraz modułu zbiorczego. Sprawdzenie aksjomatów wykazało standardowe aksjomaty Lean, istniejącą tożsamość Andréiefa i wyniki dokładnych sprawdzeń `native_decide`. Nie jest to dowód dokładnych minimów ani pełny przebieg biblioteki.
+
+### Rzędy 307–311
+
+[Dowód dla całego pasma](../Nuttall/MiddleSchurRanks307To311CoarseClosure.lean) łączy dokładny test Schura z osobno sprawdzonym odcięciem, zapewniając ścisłe znaki na całej półosi i granicę `m(r) ≤ 2r` dla każdego rzędu 307–311. Są to wyniki celowane, z istniejącą tożsamością Andréiefa i sprawdzeniami `native_decide`, nie pełna kompilacja biblioteki.

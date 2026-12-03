@@ -1118,3 +1118,15 @@ Lean verifies that once the two unsigned Schur slacks are strictly positive, the
 ### 2026-12-03 21:30 UTC: whole-axis signs for ranks 42–44
 
 Lean checked each rank's full analytic assembly and the aggregate for ranks 39–44. In particular, it now proves strict signs over the whole half-axis for ranks 42, 43 and 44 and yields the bounds m(42) ≤ 84, m(43) ≤ 86 and m(44) ≤ 88, not their exact minima. The proof combines the previously verified prefix with independently checked final-band certificates. It depends on the existing Andréief identity and native exact certificate computations. The remaining §4.1 ranks are 22–23, 28–32 and 45–311; the unified statement and full build are still pending.
+
+### 2026-12-03 21:46 UTC: actual analytic Φ tail and two arithmetic checkpoints
+
+Lean verifies the actual signed Wronskian of Φ at each finite rank p when X ≥ 144 and X ≥ p+2. The proof uses exact termwise congruence with the normalized Gaussian matrix, whose signed determinant has already been checked, and only the standard Lean axioms. The simultaneous p≤r wrapper remains a separate build target.
+
+The last previously unverified individual rank-28 leading-order replay also passed (q=27); the already split q=28 and earlier orders are exact arithmetic results. Whole-half-axis assembly for rank 28 still requires the separate coherent analytic bridge and exact checks.
+
+The coarse integer replay succeeds for ranks 307–311. The generic analytic transport from such a coarse certificate is also verified, but a separate actual assembly checking the row cutoff and covering the whole half-axis in this specific block remains a target.
+
+### 2026-12-03 21:59 UTC: whole-axis signs through the top of the gap
+
+Lean checked the analytic assembly for every rank 307–311. The proof combines the coarse arithmetic certificate with the independently checked cutoff to give whole-half-axis signs and m(r) ≤ 2r. The existing Andréief identity and named exact computations remain the nonstandard dependencies. The preceding ranges are still separate proof targets.
