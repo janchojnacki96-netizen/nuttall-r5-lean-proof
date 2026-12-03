@@ -871,6 +871,10 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **Świadek rzędu 500.** Lean potwierdził osobno wiersze 417–419 i złożył blok 415–419 bez nowej decyzji natywnej w module scalającym. Nadal pozostają inne bloki i rzeczywiste oszacowania wpisów macierzy.
 
-**§4.1, rząd 26.** Lean odtworzył siatki całkowitoliczbowe dla 25 z 26 rzędów wiodących. Ostatnia siatka i przeniesienie rachunku na całą półoś nadal wymagają weryfikacji.
+**§4.1, rząd 26.** Lean odtworzył wszystkie 26 siatek całkowitoliczbowych dla rzędu 26 i złożył je bez nowej decyzji natywnej. Przeniesienie rachunku na całą półoś nadal trwa.
 
 **§5, rachunek wierszowy.** Osobne testy Lean objęły wszystkie 500 wierszy całkowitoliczbowych; trwa ich ponowne złożenie w jedno sprawdzenie danych. Nadal nie dowodzi to, że dane obejmują rzeczywiste wpisy macierzy Hankela. Moduł `WitnessNativeExpMesh` potwierdza przenoszenie przedziałów dla wykładnika w węzłach oraz transformację do zmiennej theta, przy zadanych przedziałach początkowych.
+
+**§6, czynnik kwadratowy w metodzie sektorowej.** Lean potwierdził rozkład wybranego minora macierzy trójdiagonalnej na kolejne bloki główne i wpisy na przekątnej. Lemat daje odpowiedni znak przy założeniu dodatnich wyznaczników bloków głównych; nie jest jeszcze dowodem zakresu sektorowego z tabeli.
+
+**Lemat ogonowy, wersja lokalna.** Lean potwierdził ścisłe znaki po całkowaniu we wnętrzu półosi przy gładkości tylko na otwartej półosi. Używa gładkiego ucięcia po lewej stronie punktu testu i zachowuje ten sam całkowany ogon. Wersja przy tych założeniach celowo nie obejmuje punktu brzegowego.
