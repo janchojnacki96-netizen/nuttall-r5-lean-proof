@@ -87,6 +87,16 @@ jobs:
             echo "Checking the new exact quadrature and Schur lemmas"
             lake build Nuttall.PointWitnessPositiveFourierBudget Nuttall.PointWitnessComplexActual Nuttall.WitnessFourierSeedError Nuttall.WitnessFourierNodeRoundBudget Nuttall.MomentSchurPairVariance Nuttall.MomentSchurProductCorrelation
             echo "Checking the complete Nuttall library"
+            # Report still-running Lean commands while Lake may be silent.
+            (
+              for delay in 240 180 180 1200 1200 600; do
+                sleep "$delay" >/dev/null 2>&1
+                echo "Lean processes during the full library build:"
+                ps -C lean,lake,clang,cc1 -o pid,etime,%cpu,rss,args || true
+              done
+            ) &
+            progress_pid=$!
+            trap "kill \$progress_pid 2>/dev/null || true" EXIT
             lake build Nuttall
           '
       - name: Save compiled project outputs
