@@ -4,7 +4,7 @@
 
 Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–18, 33–38 i każdego rzędu od 312. Zakresy 19–32 i 39–311 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
-Dla każdego rzędu od 19 do 23 odtworzono wszystkie jego siatki całkowitoliczbowe; dla rzędu 24 sprawdzono 19 z 24. Są to osobne decyzje o wynikach obliczeń, a nie twierdzenia o znakach. Pozostaje sprawdzić przejście od tych obliczeń do ścisłych znaków pomiędzy węzłami i w samych węzłach oraz złożyć z dowodem ogona.
+Dla każdego rzędu od 19 do 23 odtworzono wszystkie jego siatki całkowitoliczbowe; dla rzędu 24 sprawdzono 20 z 24, a dla rzędu 25 pierwszą siatkę. Są to osobne decyzje o wynikach obliczeń, a nie twierdzenia o znakach. Pozostaje sprawdzić przejście od tych obliczeń do ścisłych znaków pomiędzy węzłami i w samych węzłach oraz złożyć z dowodem ogona.
 
 ## Składniki certyfikatów
 
