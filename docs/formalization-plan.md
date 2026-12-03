@@ -1074,3 +1074,47 @@ The native shared integer grid for rank 21 passed first. Lean subsequently check
 ### 2026-12-03 20:33 UTC: formal composition of the two log steps
 
 Lean checked that each axis embedding carries the one-variable gauge to the corresponding bivariate gauge, and that independently substituting the two logarithmic steps into the mixed jet equals substitution at their sum. The axiom prints show only the three standard axioms. The finite row congruence and analytic sign conclusion are separate.
+
+### 2026-12-03 20:36 UTC: exact rank 21 bound and scale
+
+Lean checked the separate bound declaration `kernelIntegrationOrder_le_two_mul_rank_21_shared_grid`, hence `m(21) ≤ 42` with the same explicit dependencies as the strict whole-half-line signs. It also checked the actual theta-summand scalar normalization and positivity of the determinant of the diagonal-scaled all-order jet rows. The Gaussian term scaling theorem was also replayed; it does not yet establish the general jet congruence or a new sign conclusion.
+
+### 2026-12-03 20:37 UTC: compact polynomial coefficient
+
+Lean identified the prefactor-times-Gaussian coefficient with the compact polynomial after multiplication by the square-index parameter, without dividing by that parameter. The theorem includes the zero index and reports only standard axioms. The finite row congruence is now undergoing a separate exact replay.
+
+### 2026-12-03 20:46 UTC: separate rank 42 last band
+
+After the grouped replay for ranks 42–44 failed in the fourth quarter of active-knot band 14, Lean checked the single-rank certificate for rank 42 on band 14. This is a finite certificate, not the standalone whole-half-line theorem. Lean also checked transport of a verified full-quarter signed interpolation bound through a shorter Schur log window when an analytic upper cutoff is available. The conditional transport makes no positivity claim without the exact score premise.
+
+### 2026-12-03 20:49 UTC: rank 28 grids through order 26
+
+The exact shared-envelope checker passed orders 20 through 26, with the latest order 26 replay verified at 20:48:49. Orders 1–19 and the split arithmetic certificate for order 28 were checked earlier. The remaining exact order-27 computation and the analytic whole-axis closure are still pending. These finite checks do not assert signed positivity on the entire half-line.
+
+### 2026-12-03 20:51 UTC: coverage lemma for refined exact score panels
+
+Lean checked that adjacent closed panels with integer endpoints cover any real point between the first and last endpoints. This is a geometric input to splitting the fourth quarter of the last grouped Schur band; the arithmetic score checks and the whole-axis bound are separate.
+
+### 2026-12-03 20:52 UTC: rank 43 final-band exact replay
+
+Lean also checked the single-rank certificate for rank 43 on the final active-knot band. This exact finite arithmetic test uses the same split-rank remedy as rank 42. The conditional analytic assembly must still verify before any new global sign statement is asserted.
+
+### 2026-12-03 20:53 UTC: all-rank formal row congruence and one-band transport
+
+Lean checked the full compact polynomial identity for every finite rank by the rectangular formal coefficient action and the two factorial-scaled jet rows. It uses only standard axioms. The transport from this exact formula to the actual analytic Wronskian is under a separate check. Lean also checked that a single accepted grouped Schur band implies the analytic sign wherever the band hypothesis holds, so different rank groupings can be combined without replaying the other bands.
+
+### 2026-12-03 21:01 UTC: verified grouped prefix and refined-window transport
+
+Lean checked analytic assembly of all existing grouped bands up through index 13 for ranks 42–44, with band 14 up to the exact cutoff retained as an explicit premise. Lean separately checked that the whole-quarter interpolation certificate remains valid when narrowed log windows are used in the Schur inequalities. Neither conditional declaration replaces the final-band test.
+
+### 2026-12-03 21:01 UTC: individual final bands for ranks 42–44
+
+The exact split-rank computation also passed at rank 44. Every last-band certificate is now checked separately. The three full-axis Lean modules that apply the grouped-prefix theorem to the separate last-band witnesses are undergoing independent verification.
+
+### Exact integer threshold diagnostic
+
+Lean verifies that once the two unsigned Schur slacks are strictly positive, the final integer score is accepted exactly when the supplied signed Legendre lower bound is at least the computed integer threshold. The division term is the floor of a nonnegative squared coupling divided by the positive gap. This is a diagnostic for refining failed bands, not an assertion that any additional rank is positive on the whole half-axis.
+
+### 2026-12-03 21:30 UTC: whole-axis signs for ranks 42–44
+
+Lean checked each rank's full analytic assembly and the aggregate for ranks 39–44. In particular, it now proves strict signs over the whole half-axis for ranks 42, 43 and 44 and yields the bounds m(42) ≤ 84, m(43) ≤ 86 and m(44) ≤ 88, not their exact minima. The proof combines the previously verified prefix with independently checked final-band certificates. It depends on the existing Andréief identity and native exact certificate computations. The remaining §4.1 ranks are 22–23, 28–32 and 45–311; the unified statement and full build are still pending.
