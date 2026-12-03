@@ -964,3 +964,39 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze siatki.** Sprawdzono parametr 22 rzędu 27 i parametr 18 rzędu 28. Nie rozszerza to jeszcze zakresu znaków dowiedzionych na całej półosi.
 
 **Status kompilacji `fa41e0a`.** Sprawdzenia celowane przeszły. Pełne `lake build Nuttall` ponownie przekroczyło limit czasu w `SmallRankGridCertificates` (kod 137). [W przebiegu 47128281261](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/47128281261/job/144330624958) zapisano częściowy cache. Nie uznano tego za zaliczenie pełnej kompilacji. Kolejny pełny test powinien uwzględnić uprzednio sprawdzony podział lub zamianę tego modułu.
+
+**Lemat ogonowy Φ, szereg na torusie.** Lean potwierdził zbieżność szeregu Taylora pojedynczego modu kątowego do wykładnika w normie supremum oraz sumowalność norm wyrazów. Pozostaje złożyć trzy szeregi i wydzielić właściwy współczynnik iloczynu.
+
+**§4.1, rząd 28.** Lean sprawdził pasma 3–4 dla parametru 28. Wszystkie pasma tego parametru sprawdzono osobno; trwa złożenie certyfikatu. Nie jest to dowód znaku na całej półosi.
+
+**Lemat ogonowy Φ, czynniki radialne.** Lean potwierdził, że każdy składnik wyróżnionego współczynnika ma te same potęgi promieni i że można je wynieść przed skończoną sumę. Nie jest to jeszcze oszacowanie ważonej sumy kwadratów.
+
+**§4.1, rząd 30.** Lean potwierdził test całkowitoliczbowy dla pierwszego parametru. Pozostałe parametry i przejście od siatki do ścisłych znaków na półosi wymagają osobnego sprawdzenia.
+
+**§4.1, dalsze siatki.** Lean potwierdził parametr 23 rzędu 27 i parametr 19 rzędu 28, a także złożył pięć pasm w jeden certyfikat dla parametru 28 rzędu 28. Nie wykazano jeszcze wszystkich ścisłych znaków na półosi dla tych rzędów.
+
+**§4.1, dalsze siatki.** Lean potwierdził test całkowitoliczbowy dla parametru 24 rzędu 27.
+
+**Lemat ogonowy Φ, zmiana współrzędnych.** Lean sprawdził całkowalność gaussowskich czynników po uzupełnieniu kwadratu, wartość nieujemnej całki dla pary współrzędnych, normalizację kątową względem miary Haara oraz formalną zamianę logarytmu i wykładnika. To kroki pośrednie; nie zamykają oszacowania ogona ani przeniesienia znaku na wrońskian.
+
+**§4.1, rząd 27.** Lean potwierdził test całkowitoliczbowy dla parametru 25. Nie daje on samodzielnie ścisłych znaków na całej półosi.
+
+**Lemat ogonowy Φ, iloczyn szeregów i całka sprzężona.** Lean potwierdził rozwinięcie iloczynu trzech wykładników jako zbieżny szereg trójindeksowy oraz wartość nieujemnej całki gaussowskiej po dwóch współrzędnych z członem mieszanym. Identyfikacja odpowiednich współczynników i przejście do pełnego oszacowania ogona pozostają osobnymi krokami.
+
+**§5, ujemny wykładnik.** Lean potwierdził przedział zewnętrzny dla wykładnika ujemnego na siatce dyadycznej, w tym szybką gałąź z przedziałem o szerokości jednej jednostki. Do użycia w certyfikacie trzeba jeszcze wykazać hipotezy o wejściowych przedziałach i odpowiednio złożyć błędy.
+
+**Lemat ogonowy Φ, wybór współczynnika.** Lean potwierdził skończony wzór trójkątny na każdy nieujemny współczynnik Fouriera iloczynu trzech wykładników. Pozostaje połączyć wzór z pełnym oszacowaniem ważonej sumy kwadratów.
+
+**Lemat ogonowy Φ, masa na promieniu 9/(10q).** Lean potwierdził oszacowanie sprzężonej całki Gaussa na promieniu użytym w preprincie. Pozostaje powiązać tę całkę ze skończonymi sumami kwadratów przez rozkład na współrzędne biegunowe i nierówność Bessela.
+
+**Lemat ogonowy Φ, Bessel i współrzędne biegunowe.** Lean potwierdził identyfikację unormowanego współczynnika Fouriera z wielomianem symetrycznym, ograniczenie skończonej energii kątowej oraz rozkład całki na dwa promienie i dwa kąty. Sprawdził też obie całki radialne dla skończonej sumy monomów. Pozostaje złożyć te wyniki w oszacowanie ważonej sumy dla konkretnego jądra.
+
+**§4.1, od siatki do półosi.** Lean potwierdził wspólny lemat przejścia od niezależnych siatek poszczególnych rzędów macierzy do znaków na całej półosi. Sprawdził też szybsze dowody dla rzędów 9 i 10. Ich włączenie do kompilacji całej biblioteki jest jeszcze sprawdzane.
+
+**Lemat ogonowy Φ, porównanie energii.** Lean potwierdził zgodność gęstości w zapisie prostokątnym i biegunowym oraz punktowe porównanie skończonej energii współczynników z całką kątową. Całkowanie tego porównania po promieniach to osobny krok.
+
+**Lemat ogonowy Φ, normalizacja energii.** Lean potwierdził, że dwa czynniki silni z całek radialnych dokładnie przekształcają kwadrat zwykłego współczynnika Taylora w kwadrat współczynnika znormalizowanego.
+
+**§4.1, rząd 19.** Lean potwierdził ścisłe znaki dla całej półosi, wszystkich rzędów macierzy od 1 do 19 i dokładnie 38 całkowań. Dowód używa tożsamości Andréiefa oraz sprawdzenia całkowitoliczbowego przez native_decide. Osobna deklaracja o minimalnej liczbie całkowań jest w trakcie sprawdzania.
+
+**§4.1, rząd 27.** Lean potwierdził test całkowitoliczbowy parametru 26 i złożył komplet testów dla wszystkich 27 parametrów. Przejście do ścisłych znaków na całej półosi jest sprawdzane osobno.
