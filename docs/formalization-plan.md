@@ -826,3 +826,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 20 rzędu 26.
 
 **§5, niezależne porównanie obliczeń.** Uruchomione w Lean obliczenie tablicy rzędu 142 odtworzyło dokładnie wszystkie 196 środków obliczonych przez natywny kod suplementu. To test odtwarzalności, a nie twierdzenie o przedziałach rzeczywistych próbek.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 23 rzędu 25. Pozostałe kontrole siatki i przejście do pełnej półosi są osobnymi krokami.
