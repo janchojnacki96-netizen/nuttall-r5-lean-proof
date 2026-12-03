@@ -840,3 +840,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, trzy początkowe etapy FFT.** `WitnessExactSmallRoots` identyfikuje dokładne początki ciągu pierwiastków, bez przybliżania π. Dalsze etapy nadal wymagają osobnych przedziałów.
 
 **§6.2, permutacje w minorach.** `MomentSectorPermutationBlocks` dowodzi, że para odwróconych sąsiadów z sąsiednimi obrazami zamienia dokładnie własne miejsca, jeśli wszystkie inwersje spełniają te warunki. To krok do rozbicia minorów, nie dowód ich dodatniości.
+
+**§5, dalszy certyfikat wierszy.** Lean potwierdził wiersze 430–434 świadka 500, co daje 480/500 wierszy. Rzeczywiste wpisy macierzy nadal wymagają osobnych przedziałów.
