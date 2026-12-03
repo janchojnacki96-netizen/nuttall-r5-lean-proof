@@ -86,6 +86,8 @@ jobs:
             lake build Nuttall.CenteredRank9Order9CompleteGrid Nuttall.CenteredRank10Order10CompleteGrid
             echo "Checking the new exact quadrature and Schur lemmas"
             lake build Nuttall.PointWitnessPositiveFourierBudget Nuttall.PointWitnessComplexActual Nuttall.WitnessFourierSeedError Nuttall.WitnessFourierNodeRoundBudget Nuttall.MomentSchurPairVariance Nuttall.MomentSchurProductCorrelation
+            echo "Checking localized persistence and exact sector and mesh building blocks"
+            lake build Nuttall.GenericTailPersistenceLocal Nuttall.MomentSectorQuadraticFactorMinors Nuttall.WitnessUniformExpGrid Nuttall.CenteredRankSharedEnvelopeChunks
             echo "Checking the complete Nuttall library"
             # Report still-running Lean commands while Lake may be silent.
             (
