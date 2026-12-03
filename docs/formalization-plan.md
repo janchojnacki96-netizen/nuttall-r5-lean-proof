@@ -788,3 +788,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, dane na półosi.** `PointWitnessRank142ExactOddJets` sprawdza dokładną zgodność 43 nieparzystych pochodnych w zerze z zerami zapisanymi w certyfikacie. `WitnessNegativePolynomialArray` identyfikuje tablicową rekurencję współczynników z wielomianem formalnym. `FourierFiniteBandPairs` składa przeciwległe częstotliwości. Sprawdzono 460/500 wierszy całkowitoliczbowych; pełne oszacowania rzeczywistych wpisów nadal otwarte.
 
 **§6.2, przejście graniczne korelacji.** `MomentSchurCorrelationLimit` przenosi nierówność z warunkowanych przybliżeń na granicę, jeśli cztery sumy mają odpowiednie granice. Zbieżność dla konkretnego modelu pozostaje osobnym krokiem.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 16 rzędu 26.
+
+**§5, porównanie dwóch tablic środków.** `PointWitnessIndependentReplayData` sprawdza dokładnie, że 196 i 767 środków z niezależnego obliczenia zakodowanych jako różnice od danych certyfikatu mieszczą się w dyadycznym limicie różnicy. To porównanie danych całkowitoliczbowych, nie dowód, że wprowadzone środki pochodzą ze zweryfikowanego FFT ani że odpowiadają rzeczywistym wpisom.
