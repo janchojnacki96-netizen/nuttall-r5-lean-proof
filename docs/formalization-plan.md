@@ -822,3 +822,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 22 rzędu 25.
 
 **§5, niezależne oszacowania analityczne.** `WitnessMachinPi` daje dokładny wzór na promień przybliżenia π. `WitnessNativeThetaTail` ogranicza ogon szeregu geometrycznie od pierwszego pominiętego składnika. Odtworzenie środka w obliczeniu numerycznym nie dowodzi jeszcze obejmowania prawdziwych wartości przez rachunek przedziałowy.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 20 rzędu 26.
+
+**§5, niezależne porównanie obliczeń.** Uruchomione w Lean obliczenie tablicy rzędu 142 odtworzyło dokładnie wszystkie 196 środków obliczonych przez natywny kod suplementu. To test odtwarzalności, a nie twierdzenie o przedziałach rzeczywistych próbek.
