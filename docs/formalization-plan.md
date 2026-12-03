@@ -715,4 +715,6 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, próbkowanie i margines danych.** `FourierInfiniteSampleAlias` ogranicza błąd skończonej transformaty próbek szeregu o geometrycznie malejących współczynnikach. `PointWitnessPositiveCenterGuard` przenosi sprawdzone marginesy całkowitoliczbowe na dotychczasowe przedziały wpisów, jeśli rzeczywisty wpis jest dostatecznie blisko obliczonego środka. To nie jest jeszcze dowód tej bliskości dla obu świadków.
 
-**§4.1, starszy test rzędu 9.** Lean potwierdził również wszystkie niższe rzędy w wersji z przyspieszonym rachunkiem dla rzędu 9. Nadal trzeba sprawdzić analogiczny test rzędu 10 i cały zastępujący moduł.
+**§4.1, starszy test rzędu 9.** Lean potwierdził również niższe bloki w szybszej wersji testów rzędów 9 i 10. Trwa sprawdzenie, czy szybsza wersja zachowuje wszystkie wnioski starego modułu.
+
+**§5, ciągłość i stałe świadków.** `FourierPeriodizedContinuity` dowodzi ciągłości funkcji zsumowanej po przesunięciach o okres pod wykładniczym ograniczeniem. `WitnessFourierDyadicBudget` sprawdza górne ograniczenia dwóch wyrażeń na promienie błędów: 2⁻³⁵⁷⁹ i 2⁻⁶⁴⁴⁷. Trzeba jeszcze wykazać, że te składniki rzeczywiście ograniczają błąd obliczeń z użytymi danymi.
