@@ -914,3 +914,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, logarytmiczna kontrola odcięcia.** Lean potwierdził test wykorzystujący górną wymierną granicę logarytmu 2. Umożliwia dowód małego ogona bez reprezentowania wartości wykładniczej poniżej rozdzielczości roboczej. Test wymaga podania rzeczywistego przedziału węzła.
 
 **Lemat ogonowy Φ, część gaussowska.** Lean potwierdził wzór po uzupełnieniu kwadratu w jednym wymiarze oraz iloczyn dwóch takich całek. Nie jest to jeszcze oszacowanie normy macierzy współczynników.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 10 rzędu 28.
+
+**Lemat ogonowy Φ, usuwanie wag.** Lean potwierdził, że na bloku p na p ograniczenie ważonego sumowania kwadratów przenosi się na sumę nieważoną z dokładnym czynnikiem `ρ⁻²⁽ᵖ⁻¹⁾`. Nadal potrzebny jest dowód samej ważonej granicy dla współczynników wykładnika.
+
+**Kompilacja.** Przed pełnym `lake build Nuttall` dodano celowane sprawdzenia aktualnych lematów sektorowych, ogonowych, gaussowskich i przedziałowych; nie zastępują one kompilacji całej biblioteki.

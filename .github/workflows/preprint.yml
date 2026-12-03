@@ -88,6 +88,9 @@ jobs:
             lake build Nuttall.PointWitnessPositiveFourierBudget Nuttall.PointWitnessComplexActual Nuttall.WitnessFourierSeedError Nuttall.WitnessFourierNodeRoundBudget Nuttall.MomentSchurPairVariance Nuttall.MomentSchurProductCorrelation
             echo "Checking localized persistence and exact sector and mesh building blocks"
             lake build Nuttall.GenericTailPersistenceLocal Nuttall.MomentSectorQuadraticFactorMinors Nuttall.WitnessUniformExpGrid Nuttall.CenteredRankSharedEnvelopeChunks
+            echo "Checking the sector, Gaussian and interval building blocks"
+            lake build Nuttall.MomentSectorZeroFactorCutoff Nuttall.ShiftedToeplitzSection Nuttall.GenericTailPersistenceNeighborhood
+            lake build Nuttall.PhiBargmannScalarGaussian Nuttall.WitnessExpIntervalLight Nuttall.WitnessNativeThetaLogCut Nuttall.WitnessNativeThetaCutCheck
             echo "Checking the complete Nuttall library"
             # Report still-running Lean commands while Lake may be silent.
             (
