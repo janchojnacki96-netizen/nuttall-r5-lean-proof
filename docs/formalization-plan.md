@@ -856,3 +856,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, rzeczywista całka na półosi.** Lean potwierdził identyfikację rzeczywistej wartości momentu z częścią rzeczywistą całki zespolonej. To nie jest jeszcze oszacowanie konkretnych próbek ani dowód znaku świadka.
 
 **§6.2, blok trójkątny i kontinuant.** Lean potwierdził rozkład wyznacznika przy zerowym narożniku oraz dodatniość znormalizowanej rekurencji pod warunkiem kąta `(n+1)θ<π`. Przypadek wybranych minorów i powiązanie z momentami pozostają osobne.
+
+**§4.1, złożenie siatek rzędu 25.** Lean połączył wszystkie 25 sprawdzeń siatki w jedną deklarację. Potwierdził też parametr 23 rzędu 26 i pierwszy parametr rzędu 27. Most do znaków na całej półosi pozostaje odrębny.
