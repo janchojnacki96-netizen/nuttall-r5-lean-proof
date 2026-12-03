@@ -648,3 +648,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§6, całkowalność na trójkącie i kwadrancie.** Lean wyprowadza całkowalność bezwzględną iloczynów w podwójnej całce z odpowiedniego skończonego momentu skalarnego, najpierw na trójkącie, a następnie przez zmianę zmiennych zachowującą miarę. Pozostaje zastosowanie do konkretnej gęstości i domknięcie wyznacznika.
 
 **§4.1, częściowa kontrola obliczeń rzędu 19.** Niezależny moduł całkowitoliczbowy sprawdza pierwsze fragmenty dla pojedynczych kwadratów q=18 i q=19. Te pomocnicze moduły można odtworzyć osobno, np. `lake build Nuttall.CenteredRank19Order19K5Cells104To106`. Każdy test odnotowuje jedno wywołanie `native_decide`. Nie jest to jeszcze certyfikat żadnego nowego pełnego zakresu: pozostaje powiązanie tego wykonania z kryterium analitycznym i dokończenie wszystkich fragmentów.
+
+**§6, analityczna odwrotność.** Z analityczności funkcji i niezerowej wartości w zerze Lean wyprowadza regularność jej odwrotności, splot znormalizowanych współczynników i skończoność momentów gęstości. Dowód nadal potrzebuje identyfikacji konkretnej transformaty oraz warunku o znakach wyznaczników gęstości.
+
+**§4.1, dalsze pomocnicze fragmenty.** Sprawdzono też komórki 107–109 dla q=19 oraz 103–105 dla q=17 w tym samym oknie i rzędzie 19. Nadal nie domyka to żadnego nowego pełnego rzędu.
