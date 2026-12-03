@@ -950,3 +950,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, końcowy odcinek siatki.** Lean potwierdził kontrolę węzłów z wpisem zerowym po odcięciu, przy jawnych hipotezach o początku siatki i dokładności we wcześniejszych węzłach. Nie sprawdza to samych wcześniejszych danych.
 
 **Lemat ogonowy Φ, moduły analityczne i normy.** Lean potwierdził unormowaną wartość całki gaussowskiej, wybór skończonego zbioru składników w potrójnym rozwinięciu wykładniczym, oszacowanie normy operatorowej czynnika przesunięcia w przestrzeni euklidesowej i poprawne użycie tej normy przy ograniczaniu normy Frobeniusa iloczynu. Powiązanie ze współczynnikami i pełna tożsamość wrońskianowa dla dowolnego rzędu pozostają otwarte w Lean.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 20 rzędu 27, parametr 16 rzędu 28 i pasma 9–10 parametru 28 rzędu 28.
+
+**Lemat ogonowy Φ, algebra okręgowa.** Lean potwierdził mnożenie i potęgowanie modów kątowych oraz ich zachowanie pod skalowaniem. Jest to część identyfikacji współczynników wykładnika, nie jeszcze dowód całej identyfikacji.
