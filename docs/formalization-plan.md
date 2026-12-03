@@ -882,3 +882,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, najwyższy parametr rzędu 27.** Lean osobno sprawdził pasma 5–6 i 7–8, uzupełniając już zweryfikowane pasma 9–11. Nie jest to jeszcze złożone sprawdzenie parametru 27 ani dowód znaku na pełnej półosi.
 
 **§6.2, czynnik kwadratowy.** Lean przeniósł rozkład minorów trójdiagonalnych na zwykłą macierz Toeplitza współczynników czynnika kwadratowego. Sprawdził nieujemność wybranych minorów i ścisłą dodatniość, gdy ich przekątna jest dodatnia, przy założeniu kąta `(R+1)θ<π`. Nie jest to jeszcze sektorowe twierdzenie o momentach.
+
+**§4.1, dalsze siatki rzędu 27.** Lean potwierdził parametr 10 i złożył pięć sprawdzonych pasm parametru 27 bez nowej decyzji natywnej w module scalającym. Pozostałe parametry i przejście na pełną półoś nie wynikają z tego rachunku.
+
+**§6.2, składanie czynników i granica.** Wspólne kryterium znaków obejmuje oba rodzaje czynników: liniowy i sprzężony kwadratowy. Lean potwierdził, że współczynniki skończonych iloczynów odpowiadają mnożeniu macierzy Toeplitza oraz że ustalony minor zachowuje dodatniość w granicy, jeśli ma jednostajne dodatnie ograniczenie od dołu. Nie jest to dowód istnienia takiego ograniczenia dla współczynników funkcji `ξ`.
