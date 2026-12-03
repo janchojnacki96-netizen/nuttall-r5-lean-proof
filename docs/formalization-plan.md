@@ -703,4 +703,6 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, oszacowanie transformaty i węzły FFT.** Lean potwierdził dla właściwej zespolonej funkcji momentowej oszacowanie transformaty po przesunięciu konturu, pod założeniem parzystości na osi rzeczywistej. Sprawdził także dokładną fazę w węzłach, wzór na promień zaniku geometrycznego, stałe wykładnika w obu okresach oraz całkowanie sumowalnego szeregu modów. Pozostaje połączyć składniki z rekonstruowanymi momentami i zaokrągleniami konkretnych danych.
 
-**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17 i q=18, łącznie 18 z 24. To nadal nie daje ścisłych znaków na całej półosi.
+**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17, q=18 i q=19, łącznie 19 z 24. To nadal nie daje ścisłych znaków na całej półosi.
+
+**§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 395 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.

@@ -1,5 +1,13 @@
 # Twierdzenie 4.1: status certyfikatów
 
+## Bieżące pokrycie
+
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–18, 33–38 i każdego rzędu od 312. Zakresy 19–32 i 39–311 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+
+Dla każdego rzędu od 19 do 23 odtworzono wszystkie jego siatki całkowitoliczbowe; dla rzędu 24 sprawdzono 19 z 24. Są to osobne decyzje o wynikach obliczeń, a nie twierdzenia o znakach. Pozostaje sprawdzić przejście od tych obliczeń do ścisłych znaków pomiędzy węzłami i w samych węzłach oraz złożyć z dowodem ogona.
+
+## Składniki certyfikatów
+
 - `MiddleParityReplayAll` sprawdza 87 wierszy obliczeń parzystości dla rzędów 33–1311. Dla 33–649 sam test parzystości obejmuje tylko dodatni deficyt.
 - `MiddleParityRow.margin_of_check` jest sprawdzonym lematem, który przekształca test w ścisły margines macierzy, przy założeniu zgodności rzędu, odcięcia i deficytu.
 - `MiddleSchurCoarseReplayHigh` sprawdza cztery bloki arytmetyczne testu Schura: 568–589, 590–611, 612–635 i 636–649. Wynik obliczeniowy nie jest jeszcze twierdzeniem o znakach wrońskianów. Każdy blok używa własnego sprawdzenia `native_decide`.
@@ -17,6 +25,6 @@ Lean zweryfikował ścisłe znaki i granicę `m(r) ≤ 2r` na całej półosi w 
 
 Dla rzędu 33 osobny dowód łączy test parzystości, zgrubny test Schura i testy podpisanej przekątnej Legendre’a: `kernelIntegrationOrder_le_66_at_rank_33`.
 
-W części jeszcze niezweryfikowanej pozostają inne małe rzędy i pasmo 34–311. Żadne z tych twierdzeń nie ustala dokładnego minimum dla rzędu 33.
+Następne celowane przebiegi rozszerzyły to pokrycie na rzędy 34–38. Żadne z powyższych twierdzeń nie ustala dokładnego minimum dla rzędu 33.
 
 Twierdzenie zbiorcze `kernelIntegrationOrder_le_two_mul_of_rank_312_to_1311` łączy trzy pasma w jeden wynik dla 1000 kolejnych rzędów.
