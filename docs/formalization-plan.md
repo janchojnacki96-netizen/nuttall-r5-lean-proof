@@ -707,7 +707,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 410 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
 
-**§4.1, rząd 25.** Lean potwierdził pięć pierwszych siatek całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
+**§4.1, rząd 25.** Lean potwierdził sześć pierwszych siatek całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
 
 **§5, współczynniki i mnożenie FFT.** `PointWitnessFourierCoefficient` oszacowuje właściwe znormalizowane współczynniki przy hipotezie parzystości na osi rzeczywistej. `FourierRoundedProduct` kontroluje błąd mnożenia na stałej siatce całkowitoliczbowej w obu wynikach kroku FFT. Nadal trzeba zweryfikować pełny algorytm i wejściowe przedziały danych.
 
@@ -724,3 +724,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, składanie zakresów.** `RankIntervalPartition` sprawdza, że trzy potwierdzone zakresy wraz z dwiema brakującymi częściami pokrywają wszystkie dodatnie rzędy. Jest to podział przypadków, nie dowód znaków w brakujących zakresach.
 
 **§5, dane w punkcie zero.** `PointWitnessRank142OriginData` potwierdza skalę całkowitoliczbową oraz dokładne zera we wszystkich 43 zapisanych pozycjach odpowiadających nieparzystym pochodnym. Powiązanie z pochodnymi rzeczywistej funkcji wymaga lematu o jej parzystości, a pozostałe wpisy nadal wymagają osobnych przedziałów.
+
+**§4.1, szybsze sprawdzanie jednej siatki.** Lean dowiódł, że algorytm Hornera z ponownym użyciem tablicy współczynników zwraca dokładnie ten sam wynik co dotychczasowy test. Nie zmieniono siatki, przedziałów ani głębokości podziału.
+
+**§5, rachunek przedziałowy.** Lean sprawdził błąd szeregu Taylora dla wykładniczej oraz jej części trygonometrycznych. Sprawdził też ostrzejsze ograniczenia wyrażeń na promienie pod warunkiem zmniejszenia składnika błędu zaokrąglenia o jeden bit. Ocena tego składnika dla rzeczywistych obliczeń nadal jest niezależnym zadaniem.
