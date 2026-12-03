@@ -744,3 +744,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, niezależne odtwarzanie środków.** `PointWitnessIndependentReplay` przenosi granicę błędu niezależnie wyliczonego środka na wcześniejszy certyfikat, jeśli dokładne porównanie całkowitoliczbowe potwierdza zapas. Nie stwierdza jeszcze, że dane obu świadków spełniają te warunki.
 
 **§5, całkowanie pełnego szeregu Fouriera.** `FourierInfiniteHalfQuadrature` uzasadnia całkowanie bezwzględnie sumowalnego szeregu po połowie okresu i ogranicza wkład wszystkich pominiętych częstotliwości. Nie zakłada, że pominięte współczynniki są zerowe.
+
+**§4.1, złożony certyfikat siatki rzędu 24.** `CenteredRank24AllIntegerGrids` łączy wszystkie 24 kontrole całkowitoliczbowe w jedną deklarację Lean. Sprawdzono też rząd 25 do parametru 13 i rząd 26 do parametru 8. Przejście do ścisłych znaków na całej półosi pozostaje odrębnym krokiem.
+
+**§5, dalsze oceny błędu Fouriera.** `FourierRoundedOddWeightError` ogranicza błąd FFT po uwzględnieniu zaokrąglenia nieparzystych wag wejściowych. `FourierExactInfiniteError` porównuje funkcjonał skończonej siatki ze znormalizowaną całką, rozliczając aliasing pełnego szeregu. Osobno pozostają rzeczywiste dane wejściowe obu świadków i ostateczne przedziały wpisów.
