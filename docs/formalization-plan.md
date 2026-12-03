@@ -866,3 +866,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§6.2, monotoniczność ograniczenia kąta.** Lean potwierdził monotoniczność obwiedni kątowej na zakresie logarytmu co najmniej 1. Dane o zerach pozostają oddzielnym warunkiem.
 
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 24 rzędu 26. Nie domyka to jeszcze pełnej półosi.
+
+**Lemat o całce ogonowej.** Lean potwierdził zachowanie ścisłych znaków wrońskianów przez całkowanie ogonowe na domkniętej półosi przy globalnej klasie `C^(2r−2)` oraz odpowiednich warunkach całkowalności i zaniku. Nie używa nowych aksjomatów. Pozostaje wersja przy założeniach ograniczonych do półosi, jeżeli taki jest zamierzony zakres ogólnego lematu.
+
+**Świadek rzędu 500.** Lean potwierdził osobno wiersze 417–419 i złożył blok 415–419 bez nowej decyzji natywnej w module scalającym. Nadal pozostają inne bloki i rzeczywiste oszacowania wpisów macierzy.
