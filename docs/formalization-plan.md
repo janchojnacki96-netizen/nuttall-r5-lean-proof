@@ -707,7 +707,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 430 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
 
-**§4.1, rząd 25.** Lean potwierdził dziesięć pierwszych siatek całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
+**§4.1, rząd 25.** Lean potwierdził jedenaście pierwszych siatek całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
 
 **§5, współczynniki i mnożenie FFT.** `PointWitnessFourierCoefficient` oszacowuje właściwe znormalizowane współczynniki przy hipotezie parzystości na osi rzeczywistej. `FourierRoundedProduct` kontroluje błąd mnożenia na stałej siatce całkowitoliczbowej w obu wynikach kroku FFT. Nadal trzeba zweryfikować pełny algorytm i wejściowe przedziały danych.
 
@@ -731,8 +731,10 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 
 **§5, dalsze granice błędu Fouriera.** `FourierRoundedTightStageBudget` ogranicza przyrost błędu części obliczeniowej transformaty przy dostatecznie drobnej skali. `PointWitnessComplexSpatialError` ogranicza różnicę między całką po półosi a całką z funkcji okresowej, przy założonej parzystości jądra na osi rzeczywistej. Nie zastępują one sprawdzenia danych wejściowych i samych środków.
 
-**§4.1, rząd 26.** Pierwsze trzy siatki przeszły sprawdzenie z ponownie używaną tablicą współczynników. Dowód znaków na całej półosi nie jest jeszcze gotowy.
+**§4.1, rząd 26.** Pierwsze cztery siatki przeszły sprawdzenie z ponownie używaną tablicą współczynników. Dowód znaków na całej półosi nie jest jeszcze gotowy.
 
 **§5, transformata na siatce.** `FourierRoundedRadixTwo` łączy błąd zaokrąglonych potęg z błędem kroków rekurencyjnej FFT. Wynik wymaga sprawdzenia wejściowych próbek i pierwiastków z jedności na właściwej skali.
 
 **§5, wejście do transformaty.** `FourierRoundedOddSeed` dowodzi, że zaokrąglone nieparzyste współczynniki wejściowe różnią się od dokładnych o najwyżej jedną jednostkę siatki. Pozostałe warunki transformaty i ocena błędu momentów nadal są w trakcie.
+
+**§5, sprawdzenie wektora FFT i odzyskanie szeregu.** `FourierRoundedRadixVector` sprawdza, że wydajna wersja tablicowa daje te same wartości całkowitoliczbowe co rekurencyjna specyfikacja. `PointWitnessFourierRecovery` odzyskuje okresową funkcję momentów w rzeczywistych punktach oraz w węzłach FFT, pod założeniem parzystości jądra na osi rzeczywistej. Nie są to jeszcze sprawdzone przedziały rzeczywistych wpisów.
