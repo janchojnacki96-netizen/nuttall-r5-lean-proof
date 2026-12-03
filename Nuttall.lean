@@ -313,3 +313,4 @@ import Nuttall.SignedRadixDyadic
 import Nuttall.MomentCauchyTail
 import Nuttall.FourierButterflyError
 import Nuttall.PointWitnessArithmeticDyadic
+import Nuttall.BetaPairedIntegrability

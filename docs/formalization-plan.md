@@ -644,3 +644,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **Dodatek C, ucięcie szeregu.** Lean sprawdza karę za pominięcie wyrazów od ustalonego stopnia oraz przejście jednostajnego błędu względnego do granicy. Jeśli czynnik porównawczy jest dodatni, błąd mniejszy od niego zachowuje dodatniość części rzeczywistej. Nie użyto tu jeszcze tożsamości Schura ani informacji o zerach.
 
 **§5, pojedynczy krok FFT i szybszy test reszt.** Lean sprawdza przenoszenie błędu przez operacje dodawania i odejmowania w pojedynczym kroku FFT. Sprawdza też, że szybsza wersja testu reszt, używająca przesunięć bitowych, daje dokładnie ten sam wynik co dotychczasowe obliczenie. To nadal nie zastępuje oszacowania rzeczywistych danych wejściowych.
+
+**§6, całkowalność na trójkącie i kwadrancie.** Lean wyprowadza całkowalność bezwzględną iloczynów w podwójnej całce z odpowiedniego skończonego momentu skalarnego, najpierw na trójkącie, a następnie przez zmianę zmiennych zachowującą miarę. Pozostaje zastosowanie do konkretnej gęstości i domknięcie wyznacznika.
+
+**§4.1, częściowa kontrola obliczeń rzędu 19.** Niezależny moduł całkowitoliczbowy sprawdza pierwsze fragmenty dla pojedynczych kwadratów q=18 i q=19. Te pomocnicze moduły można odtworzyć osobno, np. `lake build Nuttall.CenteredRank19Order19K5Cells104To106`. Każdy test odnotowuje jedno wywołanie `native_decide`. Nie jest to jeszcze certyfikat żadnego nowego pełnego zakresu: pozostaje powiązanie tego wykonania z kryterium analitycznym i dokończenie wszystkich fragmentów.
