@@ -6,6 +6,7 @@ import Nuttall.PsiDerivatives
 import Nuttall.SignedTailDeterminant
 import Nuttall.PointWitnessMixedJet
 import Nuttall.PointWitnessInputFormula
+import Nuttall.FourierHalfPeriodQuadrature
 import Nuttall.MomentDeterminantWedge
 import Nuttall.SraOrderedSimplex
 import Nuttall.SraOrderedIntegrand
