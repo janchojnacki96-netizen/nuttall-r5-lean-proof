@@ -752,3 +752,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, parzystość rzeczywistego jądra.** `WeightedThetaDerivativeDirect.phi_even_direct` wyprowadza parzystość Φ z transformacji Jacobiego i różniczkowania sumy. Audyt Lean wykazał wyłącznie trzy standardowe aksjomaty. Jest to brakujące uzasadnienie zerowania nieparzystych pochodnych w zerze, nie kontrola parzystych pochodnych.
 
 **§§4.1 i 5, kolejne dane całkowitoliczbowe.** Sprawdzono parametr 14 rzędu 25, parametr 9 rzędu 26 i wiersze 375–379 świadka 500 (łącznie 440 z 500). Nie zamyka to oszacowań rzeczywistych.
+
+**§4.1, dalsze kontrole siatek.** Sprawdzono parametr 15 rzędu 25 i parametr 10 rzędu 26.
+
+**§5, znak składowych nieparzystych.** `FourierRoundedOddSeedPairs` sprawdza przeciwny znak pary urojonych wag i daje dokładną rzeczywistą składową `2 sin / k` w węźle. Nie sprawdza jeszcze całego wektora wag dla obu świadków.
