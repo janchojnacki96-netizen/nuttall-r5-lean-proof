@@ -878,3 +878,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§6, czynnik kwadratowy w metodzie sektorowej.** Lean potwierdził rozkład wybranego minora macierzy trójdiagonalnej na kolejne bloki główne i wpisy na przekątnej. Lemat daje odpowiedni znak przy założeniu dodatnich wyznaczników bloków głównych; nie jest jeszcze dowodem zakresu sektorowego z tabeli.
 
 **Lemat ogonowy, wersja lokalna.** Lean potwierdził ścisłe znaki po całkowaniu we wnętrzu półosi przy gładkości tylko na otwartej półosi. Używa gładkiego ucięcia po lewej stronie punktu testu i zachowuje ten sam całkowany ogon. Wersja przy tych założeniach celowo nie obejmuje punktu brzegowego.
+
+**§4.1, najwyższy parametr rzędu 27.** Lean osobno sprawdził pasma 5–6 i 7–8, uzupełniając już zweryfikowane pasma 9–11. Nie jest to jeszcze złożone sprawdzenie parametru 27 ani dowód znaku na pełnej półosi.
+
+**§6.2, czynnik kwadratowy.** Lean przeniósł rozkład minorów trójdiagonalnych na zwykłą macierz Toeplitza współczynników czynnika kwadratowego. Sprawdził nieujemność wybranych minorów i ścisłą dodatniość, gdy ich przekątna jest dodatnia, przy założeniu kąta `(R+1)θ<π`. Nie jest to jeszcze sektorowe twierdzenie o momentach.
