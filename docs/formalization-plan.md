@@ -886,3 +886,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze siatki rzędu 27.** Lean potwierdził parametr 10 i złożył pięć sprawdzonych pasm parametru 27 bez nowej decyzji natywnej w module scalającym. Pozostałe parametry i przejście na pełną półoś nie wynikają z tego rachunku.
 
 **§6.2, składanie czynników i granica.** Wspólne kryterium znaków obejmuje oba rodzaje czynników: liniowy i sprzężony kwadratowy. Lean potwierdził, że współczynniki skończonych iloczynów odpowiadają mnożeniu macierzy Toeplitza oraz że ustalony minor zachowuje dodatniość w granicy, jeśli ma jednostajne dodatnie ograniczenie od dołu. Nie jest to dowód istnienia takiego ograniczenia dla współczynników funkcji `ξ`.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 11 rzędu 27. Nie zmienia to zakresu dowodu znaków na pełnej półosi.
+
+**§6.2, współczynniki z pary zer.** Lean potwierdził wzory na część rzeczywistą i kwadrat modułu zmiennej przypisanej zeru oraz dodatniość współczynnika liniowego na prostej krytycznej. Wzory nie wymagają wyboru gałęzi argumentu zespolonego. Pozostaje weryfikacja przesłanek dla rzeczywistej listy zer i granicznych współczynników funkcji `ξ`.
