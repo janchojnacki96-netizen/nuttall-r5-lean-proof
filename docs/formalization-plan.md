@@ -842,3 +842,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§6.2, permutacje w minorach.** `MomentSectorPermutationBlocks` dowodzi, że para odwróconych sąsiadów z sąsiednimi obrazami zamienia dokładnie własne miejsca, jeśli wszystkie inwersje spełniają te warunki. To krok do rozbicia minorów, nie dowód ich dodatniości.
 
 **§5, dalszy certyfikat wierszy.** Lean potwierdził wiersze 430–434 świadka 500, co daje 480/500 wierszy. Rzeczywiste wpisy macierzy nadal wymagają osobnych przedziałów.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 22 rzędu 26. Nie domyka to jeszcze pełnej półosi.
+
+**§5, waga FFT i siatka π.** Lean potwierdził tożsamość rzeczywistej wagi kwadratury z dokładną postacią FFT dla upakowanych częstotliwości. `WitnessMachinFixed` dodaje ścisły błąd odcięcia i zaokrąglenia wzoru Machina na siatce całkowitoliczbowej. Nadal potrzebna jest weryfikacja rzeczywistych danych wejściowych.
