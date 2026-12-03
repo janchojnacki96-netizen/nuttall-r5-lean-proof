@@ -926,3 +926,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **Lemat ogonowy Φ, dokładne oszacowanie skalarne.** Lean potwierdził równanie modułu zespolonego wykładnika po wstawieniu gęstości Gaussa oraz przejście od formuły z promieniem `9/(10q)` do granicy używanej w istniejącym oszacowaniu skalarnym. Wymaga to nadal ważonej granicy dla rzeczywistych współczynników macierzy.
 
 **§6.2, prostokątny minor iloczynu.** Lean potwierdził ścisłą dodatniość prostokątnego minora w granicy dla dopuszczalnych czynników, przy jawnej zbieżności współczynników. Dowód zachowuje jeden dodatni składnik Cauchy'ego–Bineta, a po osiągnięciu przesunięcia kolejne wyznaczniki główne tego składnika są równe jeden. Kod tożsamości Cauchy'ego–Bineta ma osobną licencję i wskazanie pochodzenia. Pozostaje wykazać założenia dla rzeczywistej listy zer funkcji `ξ` oraz ukończyć przeniesienie na właściwe momenty.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 12 rzędu 28.
+
+**Lemat ogonowy Φ, margines bez straty zależnej od wymiaru.** Lean połączył ważone oszacowanie współczynników z właściwą normą Frobeniusa. Potwierdził też, że zaburzenie o normie Frobeniusa mniejszej niż dodatni margines formy kwadratowej zachowuje dodatni wyznacznik. Nadal trzeba uzasadnić ważone oszacowanie dla wykładnika w dwóch zmiennych i przyłożyć oba lematy do rzeczywistej macierzy ogona.
