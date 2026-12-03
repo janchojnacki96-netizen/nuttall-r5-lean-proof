@@ -938,3 +938,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalszy certyfikat.** Sprawdzono parametr 13 rzędu 28.
 
 **§5, skończona suma theta.** Lean potwierdził, że przedziały dla argumentu i pierwszej wartości gaussowskiej przenoszą się na skończoną sumę przez całkowitoliczbową rekurencję. Osobne pozostają oszacowanie reszty, sprawdzenie danych węzłowych obu świadków i złożenie z przedziałami wpisów macierzy.
+
+**Status kompilacji poprzedniej rewizji.** Dla `a075891` sprawdzenia celowane przeszły. Pełne `lake build Nuttall` przekroczyło limit czasu w `SmallRankGridCertificates` (kod 137); zapisano częściowy cache. Nie uznano tego za zaliczenie pełnej kompilacji.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 19 rzędu 27, parametr 14 rzędu 28 i ostatnie pasmo parametru 28 rzędu 28. Nie rozszerza to jeszcze zakresu dowodu na całej półosi.
+
+**Lemat ogonowy Φ, moduły gaussowskie.** Lean obliczył iterowaną całkę z czterech rzeczywistych współrzędnych, potwierdził skończoną nierówność Bessela dla iloczynu dwóch okręgów oraz dwie całki radialne. Sprawdził też skalarny margines dla perturbacji przy jawnym założeniu o normie iloczynu macierzy. Nadal trzeba powiązać rzeczywiste współczynniki z projekcjami i przenieść całość na wrońskian.
