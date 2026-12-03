@@ -696,3 +696,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, część zespolona kwadratury.** Lean potwierdził zbieżność szeregu theta na pasie `|Im z| ≤ 1/4`, jego analityczność wewnątrz pasa i oszacowanie sumy po stronie `Re z ≥ 0`. Sprawdził też zasadę przedłużania parzystości z osi rzeczywistej oraz osobne oszacowanie przesuniętych kopii funkcji z wykładniczym ogonem. Nadal trzeba połączyć te części z rzeczywistymi danymi świadków i oszacowaniem współczynników Fouriera.
 
 **§5, dane świadka rzędu 500.** Testy całkowitoliczbowe są zapisywane w osobnych modułach. Lean złożył wiersze 50–234 bez ponownego wykonywania obliczeń; odtworzenie pozostałych bloków i sprawdzenie rzeczywistych wpisów nadal trwają.
+
+**Audyt wersji 7.** [Osobna tabela](formalization-audit-v7.md) zestawia wszystkie 14 oznaczonych twierdzeń, lematów i wniosków oraz sześć przypadków dodatniości wyznaczników z §6.2. Oddziela wynik w tej samej postaci od redukcji warunkowej i podaje zaufane zależności.
+
+**§5, przesunięcie konturu.** Lean potwierdził tożsamość dla prostokąta, jawne oszacowanie boków i przejście do całki po prostej, gdy te oszacowania zanikają. Sprawdził także okresowość fazy dla całkowitych częstotliwości i tożsamość całki po jednym okresie z całką funkcji pierwotnej po całej prostej, przy założeniu całkowalności. Zastosowanie wszystkich hipotez do konkretnego wejścia kwadratury nadal trwa.
