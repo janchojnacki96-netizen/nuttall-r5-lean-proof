@@ -760,3 +760,9 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, wspólny test dla rzędu 19.** `CenteredRank19SharedCompleteGrid` potwierdza w jednej deklaracji wszystkie 19 testów całkowitoliczbowych; oszacowania na całej półosi nadal wymagają osobnego mostu analitycznego.
 
 **§5, suma wag i wiersze 380–384.** `FourierHalfWeightBudget` ogranicza sumę norm wag po całkowaniu do `600*T` przy częstotliwościach używanych w świadkach. Sprawdzono także 445 z 500 wierszy całkowitoliczbowych, lecz nadal nie domknięto oszacowań rzeczywistych wpisów.
+
+**§4.1, dalsze kontrole siatek.** Sprawdzono pierwszych 16 parametrów dla rzędu 25 i pierwszych 12 dla rzędu 26. Nie oznacza to jeszcze pełnego dowodu znaków.
+
+**§5, końcowe dzielenie wag FFT.** `FourierRoundedSineWeights` sprawdza rachunek błędu także po pomnożeniu przez przybliżenie `2/π` i zaokrągleniu ilorazu. Zweryfikowano 450/500 wierszy całkowitoliczbowych; rzeczywiste wpisy obu świadków są nadal w trakcie.
+
+**§6.2, wariancja pary Schura.** `MomentSchurPairVariance` dowodzi, że średni kwadrat wartości `−d, −d+2, …, d` jest dokładnie `d(d+2)/3`, i ogranicza go przez całkowity wykładnik pary. Nie dowodzi jeszcze rozkładu uwarunkowanego ani granicy wyznacznika.
