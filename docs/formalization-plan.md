@@ -1156,3 +1156,7 @@ Lean checked the complete analytic assembly for every rank 296–300, establishi
 Lean checked the full analytic assemblies for ranks 288–289 and 301–303. Together with the preceding proofs, the entire range from rank 296 upward is covered; rank 22 also has a separately checked export m(22) ≤ 44. A generic theorem now verifies how to combine a coarse certificate outside a finite exception list with separate signed proofs on those exceptions. It does not by itself establish any further whole-axis ranks.
 
 The separate exact analytic assembly for ranks 290–295 passed at 23:16 UTC, joining all verified upper blocks into complete coverage from rank 288 upward.
+
+### 2026-12-03 23:31 UTC: coverage from rank 285 upward
+
+Lean checked the exact coarse and exceptional-band arithmetic for ranks 285–287, then checked the full analytic assembly including the exact cutoff. These ranks now have strict whole-half-axis signs and m(r) ≤ 2r, not exact minima. Together with preceding results, every rank at least 285 is covered.
