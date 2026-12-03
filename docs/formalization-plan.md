@@ -900,3 +900,7 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§5, rachunek przedziałowy.** Lean potwierdził schemat Hornera z zaokrągleniem na siatce oraz dowód przedziału dla rzeczywistej funkcji wykładniczej ze skracaniem argumentu. Oddzielny checker potwierdza odcięcie ogona z przedziałów podanych z większą precyzją. Nie są to jeszcze zweryfikowane rzeczywiste wartości dla danych obu świadków.
 
 **Lemat ogonowy, punkt brzegowy.** Lean potwierdził ścisłe znaki również w punkcie brzegowym, jeśli funkcja jest gładka w otwartym otoczeniu domkniętej półosi. Sama całkowalność i wyjściowe znaki są nadal potrzebne tylko na półosi. Nie dodano aksjomatów.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 14 rzędu 27 oraz parametry 5–6 rzędu 28.
+
+**§6.2, redukcje.** Lean połączył skrócony certyfikat granicy kątowej z elementarną redukcją do dwóch nierówności o części rzeczywistej zera. Sprawdził też identyfikację przesuniętego bloku momentowego z prostokątnym wyborem w skończonej macierzy Toeplitza. Fakty o położeniu zer i zbieżność do właściwych współczynników nie wynikają z tych redukcji.
