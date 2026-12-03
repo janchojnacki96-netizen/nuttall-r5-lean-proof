@@ -4,6 +4,10 @@ These are working proof notes supporting the assembled Polish manuscript in `../
 
 **Overall status: candidate proof requiring independent review.** A statement that an internal audit found no gap is a report of that audit, not a guarantee of mathematical correctness. None of these files is a Lean proof.
 
+## Proposed rate improvement · 3 December 2026
+
+The [Polish addendum](../PL/rate-PL.pdf) ([LaTeX](../PL/rate-PL.tex)) revisits Sections 9–13 of the manuscript and Sections 3–9 of the perturbed Mellin note. It tracks the dependence on the coefficient bound and identifies the uniformity assumptions needed for the proposed rate. The original notes below retain their original parameter choice.
+
 ## Current dependencies
 
 | Step in the main manuscript | Detailed material | Role and scope |

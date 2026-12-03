@@ -1,0 +1,230 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. The document is independent of main.tex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{navy}{HTML}{173850}
+\definecolor{teal}{HTML}{08655D}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={Tempo zbieżności liczby całkowań do granicy 2},
+ pdfsubject={Suplement do projektu dowodu dla jądra theta Riemanna}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Jądro theta Riemanna}
+\fancyhead[R]{\small\sffamily\color{navy}Suplement do projektu dowodu}
+\fancyfoot[L]{\small\sffamily 3 grudnia 2026\quad / \quad wersja 1}
+\fancyfoot[R]{\sffamily\thepage}
+\linespread{1.06}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{\par\medskip{\large\sffamily\bfseries\color{navy}#1}\par}
+\newcommand{\subh}[1]{\par{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\RR}{\mathrm{RR}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\src}{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/3f716694b71f3f8810036bf8329b97d329221c2e/papers/limit-two}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{navy}Tempo zbieżności ilorazu \(m(r)/r\)\\[4pt] do granicy \(2\)\par}
+{\sffamily Projekt Jana Chojnackiego \enspace / \enspace uzupełnienie §§9--13 wersji z 1 grudnia 2026 r.}
+
+\hd{1. Proponowane wzmocnienie}
+Niech \(If(t)=\int_t^\infty f(v)\,dv\), \(\Psi_m=I^m\Phi\), gdzie dla \(t\ge0\)
+\[
+ X_n=\pi n^2e^{4t},\qquad \Phi(t)=\sum_{n\ge1}e^t X_n(2X_n-3)e^{-X_n}.
+\]
+Przez \(m(r)\) oznaczamy najmniejsze \(m\ge0\), dla którego jądro
+\(\Psi_m(x+y)\) spełnia \(\RR_r\) na dodatniej półosi. Oznacza to, że dla
+rosnących węzłów w obu zmiennych każdy wyznacznik rzędu \(p\le r\)
+pomnożony przez \((-1)^{p(p-1)/2}\) jest nieujemny. Piszemy
+\(\Delta(r)=2r-m(r)\). Wszystkie logarytmy są naturalne.
+
+\textbf{Wniosek warunkowy.} Przy oszacowaniach wejściowych i argumentach
+jednostajności wyszczególnionych poniżej istnieje stała \(C>0\) taka, że
+dla wszystkich dostatecznie dużych \(r\)
+\[
+ \boxed{\displaystyle 2r-\frac{Cr}{\log\log r}\le m(r)\le 2r.}
+ \tag{S1}
+\]
+W wersji 1 pracy [1] proponowana górna granica dla \(\Delta(r)/r\)
+wynosi \(3/\sqrt{\log\log r}\). Dla ustalonego \(C\) stosunek nowej granicy
+błędu do poprzedniej wynosi \(C/(3\sqrt{\log\log r})\) i dąży do zera.
+Nie znamy liczbowego progu poprawy ani asymptotyki samego deficytu.
+
+\subh{Pomysł}
+W dowodzie przez sprzeczność parametr \(a\) określa, ile dodatkowych
+rzędów potrzeba ponad \(q\) na poziomie całkowania \(2q\).
+Koszt w końcowym oszacowaniu deficytu wynosi w przybliżeniu \(2a\).
+Wprowadzamy stałą \(D>0\) i wybieramy
+\[
+ \ell=\log\log q,\qquad a=\left\lfloor Dq/\ell\right\rfloor,\qquad
+ B=\left\lfloor a/\sqrt{\ell}\right\rfloor,\qquad r_q=q+a+2. \tag{S2}
+\]
+W [1] było \(a=\lfloor q/\sqrt{\ell}\rfloor\). Kluczowe jest sprawdzenie,
+czy po zmniejszeniu \(a\) błąd całkowy w (10.1) nadal zanika szybciej
+niż amplituda oscylacji. Na stronie 3 wyznaczamy wystarczający warunek
+na \(D\).
+
+\subh{Status}
+To propozycja zmiany skali w projekcie dowodu. Wymaga niezależnej
+weryfikacji razem z [1] i [2]. Nie zakłada RH. Nie ma formalizacji w Lean.
+\newpage
+\hd{2. Dane wejściowe i kolejność wyboru stałych}
+Przypuśćmy, że \(f=\Psi_{2q}\) spełnia \(\RR_{r_q}\).
+Z §2 pracy [1] korzystamy z redukcji Czebyszewa. Dla monicznego operatora
+\(\mathcal L_q\) rzędu \(q\), który zeruje \(f,\ldots,f^{(q-1)}\), funkcja
+\(g_a=\mathcal L_q[f^{(q+a)}]\) ma najwyżej \(a\) zer z krotnościami.
+Symbol operatora i jego normalizacja mają postać
+\[
+ p_q(z;t)=z^q+\sum_{l=1}^q(-1)^{l-1}c_{l-1}(t)z^{q-l},
+ \qquad \psi_q(z;t)=p_q(z;t)/z^q.
+\]
+Na ustalonym zwartym przedziale \(J\subset(0,\infty)\) przyjmujemy
+hipotezy (H1) i (H2) z [2], wyprowadzane w §§3--8 pracy [1] przy
+założeniu sprzeczności. Dla stałych \(\kappa,\nu,C_0>0\) wymagamy
+\begin{align*}
+ |c_{l-1}(t)|&\le E_q K_q^l/l!,&
+ 1\le E_q\le q^{C_0},\quad K_q&=\kappa q^2/\log q,\\
+ 0\le\lambda_j(t)&\le\Rcal_q^2,&
+ \Rcal_q&=\nu q/\log q,\qquad 1\le j,l\le q .
+\end{align*}
+Tutaj \(\lambda_j=P_{j+1,2q}P_{j-1,2q}/P_{j,2q}^2\) dla podpisanych
+wrońskianów z [1]. Ważny jest także wyraz \(j=q\). Współczynniki
+\(c_{l-1}\) dotyczą pełnego operatora. Sama kontrola pierwszej kolumny
+macierzy odwrotnej nie wystarcza.
+
+Najpierw ustalamy szerokość okien i zakres modów jak na stronie 4.
+Potrzebna jest niezależność stałych granicznego profilu od wyboru \(J\)
+po wyłączeniu wspólnego czynnika \(e^t\), jak w §12 pracy [1].
+Następnie ustalamy \(J\), stałe w (H1)--(H2), wreszcie \(D>2\sqrt\kappa\).
+Stałe wejściowe mają być niezależne od \(D\). W §§3--8 liczba dodatkowych
+rzędów służy do zapewnienia wymaganych znaków dla rzędów \(q+O(1)\),
+co nadal jest dostępne, gdyż \(a\to\infty\). Próg dla \(q\) może zależeć od \(D\).
+
+\hd{3. Symbol i pochodne na nowej skali}
+Mamy \(a=o(q)\), \(B=o(a)\), \(aq/K_q\to\infty\) i
+\[
+ \frac{K_q+q\Rcal_q}{a^2}=O_D(\ell^2/\log q),\qquad
+ \frac{\Rcal_q^2}{a^2}=O_D(\ell^2/\log^2 q).
+\]
+Dla pierwiastków \(\rho\) symbolu (9.2) pracy [1] daje
+\[
+ \frac{1}{a}\sum_\rho\min(1,|\rho|/a)
+ \ll\frac{\log E_q}{a}+\frac{K_q}{a^2}
+       \left(1+\log\frac{aq}{K_q}\right)
+ \ll_D\frac{\ell\log q}{q}+\frac{\ell^3}{\log q}=o(1).
+\]
+Na zbiorach zwartych poza osią rzeczywistą z (9.1)--(9.5) otrzymujemy
+pochodne \(\partial_z^k\log\psi_q(az;t)=o(a)\) dla ustalonych \(k\ge1\)
+oraz \(\partial_t\partial_z^k\log\psi_q(az;t)=O(\Rcal_q^2/a)=o(a)\)
+dla \(k\ge0\). Dla ustalonego \(v>0\) obie granice logarytmu modułu
+w (9.4), rzędu \(-O(q\Rcal_q/a)\) i \(O(\log E_q+K_q/a)\), są \(o(a)\).
+\newpage
+\hd{4. Trzy błędy w rozkładzie funkcji \(g_a\)}
+Oznaczmy \(r_0=\pi/8\) oraz \(A_a=a^{3/2}a!r_0^{-a}\).
+W oknach z §12 pracy [1] amplituda głównego modu ma skalę
+\(A_a\exp(o(a))\). Dlatego wystarczy uzyskać dla odrzucanych części
+granicę \(A_a\exp(-c a)\) z pewnym stałym \(c>0\).
+
+\subh{4.1. Część całkowa. Warunek na stałą \(D\)}
+Z oszacowania \(I^k\Phi(t)\le C(\log q)^k/k!\) dla \(1\le k\le q\)
+oraz (H1), po podstawieniu \(l=a+k\), dostajemy jak w [2, (4.2)]
+\[
+ U_q=\sum_{l=a+1}^q |c_{l-1}| I^{l-a}\Phi(t)
+ \le C E_q\frac{K_q^a}{a!}
+ \sum_{k\ge0}\frac{(K_q\log q)^k}{(k!)^2}
+ \le C E_q\frac{K_q^a}{a!}\exp(2\sqrt\kappa\,q).
+\]
+Użyliśmy \((a+k)!\ge a!k!\) i porównania szeregu z kwadratem
+szeregu wykładniczego. Z \(a!\ge(a/e)^a\) wynika
+\[
+ \log(U_q/A_a)\le 2\sqrt\kappa\,q+O(\log q)
+                +a\log(e^2r_0K_q/a^2).
+\]
+Dla \(U_q=0\) przyjmujemy logarytm równy \(-\infty\).
+Po wstawieniu (S2) ostatni logarytm to
+\(-\ell+2\log\ell+\log(e^2r_0\kappa/D^2)+o(1)\). Wobec tego
+\[
+ \boxed{\log(U_q/A_a)\le (2\sqrt\kappa-D+o(1))q.} \tag{S3}
+\]
+Dowolny ustalony \(D>2\sqrt\kappa\) daje stratę wykładniczą w \(q\).
+Przy równości (S3) nie zapewnia takiej straty.
+
+\subh{4.2. Pochodne o indeksie poprawki \(l>B\)}
+Na ustalonym okręgu o promieniu \(b<r_0\) oszacowanie Cauchy'ego
+z [1, (10.2)] ogranicza sumę modułów tych składników, po podzieleniu
+przez \(A_a\), przez
+\[
+ C E_q e^{C_ba}\sum_{l>B}\frac{y^l}{l!},
+ \qquad y=C_bK_q/a.
+\]
+Mamy \(B/y\to\infty\), więc ogon jest co najwyżej \(2(ey/B)^B\)
+dla dużych \(q\), przez porównanie ilorazów. Ponadto
+\[
+ \log\frac{B}{ey}=\ell-\tfrac52\log\ell+O_D(1),\qquad
+ B\log\frac{B}{ey}=(1+o(1))a\sqrt\ell .
+\]
+Strata pochłania \(C_ba+\log(CE_q)\). Dawny wykładnik \(-q(1+o(1))\)
+należy tu zastąpić przez \(-(1+o(1))a\sqrt\ell\).
+
+\subh{4.3. Dalekie mody przy \(l\le B\)}
+Ponieważ \(B/a\to0\), stała luka w odległości logarytmicznej od
+siodła dla rzędu \(a\) pozostaje co najmniej o połowę tak duża dla
+rzędów \(a-l\). W (10.3)--(10.4) koszt sumowania jest najwyżej
+\(q^{O(1)}\exp(O(K_q/a))=\exp(o(a))\). Otrzymujemy nadal
+\(A_a\exp(-\gamma a+o(a))\) dla pewnego \(\gamma>0\).
+\newpage
+\hd{5. Okna oscylacji i sprzeczność}
+Dla bliskich modów stosujemy pełny mnożnik z (11.1). Na obejściu
+\(|\zeta|\ge ba\) z ustalonym \(b>0\) oszacowanie (H1) daje
+\(E_q\exp(K_q/(ba))=\exp(o(a))\). Po podzieleniu logarytmu mnożnika
+przez \(a\) oszacowania ze strony 2 dają zaburzenie \(o(1)\) w potrzebnych
+pochodnych przy siodłach. W skali \(a^{-2/5}\) błąd sześcienny
+jest \(O(a^{-1/5})\). Ruch maksimum spełnia
+\(x_*'(t)=O(\Rcal_q^2/a^2)=o(1)\).
+
+W tym miejscu korzystamy z jednostajnego rozwinięcia (11.3), kontroli
+fazy (11.4) i porównania względnego (12.1)--(12.2) pracy [1], w postaci
+uzasadnianej w §§6--9 noty [2] przez powyższe warunki małości.
+To istotna zależność analityczna. Na oknach potrzeba błędu względem
+lokalnej amplitudy oraz możliwości sumowania błędów po sąsiadach.
+Sama asymptotyka pojedynczego ustalonego modu nie wystarcza.
+
+Niech \(\theta=1/2\), \(L_0=10\), \(\eta_{\min}=\eta_{\max}e^{-2L_0}\).
+Wybieramy \(\eta_{\max}>0\) dostatecznie małe, aby w (12.2) suma
+\(C\sum_{k\ne0}\exp(-ck^2/\eta_{\max}^2)\) była mniejsza od \(1/8\).
+Dla \(\eta_{\min}\sqrt a\le n\le\eta_{\max}\sqrt a\) używamy
+rozłącznych okien
+\[
+ \left|\log\frac{\pi^2n^2e^{4t}}{2a}-x_*(t)\right|\le\theta/n .
+\]
+Ich środki leżą w stałym dodatnim przedziale z zapasem, gdy
+\(\eta_{\max}\) jest małe. Długości wynoszą \((1+o(1))\theta/(2n)\),
+więc suma długości to \(\theta L_0+o(1)\). Straty ze strony 3 są
+zaniedbywalne wobec głównej amplitudy. Przy kolejnych fazach będących
+wielokrotnościami \(\pi\) znak zmienia się. Z prędkości fazy
+\((8/\pi+o(1))a\) otrzymujemy co najmniej
+\[
+ \left(\frac{8\theta L_0}{\pi^2}+o(1)\right)a-O(\sqrt a)
+ =\left(\frac{40}{\pi^2}+o(1)\right)a>a
+\]
+zmian znaku. Koszt końców to \(O(1)\) na okno. Przeczy to ograniczeniu liczby zer z §2.
+
+\hd{6. Wszystkie dostatecznie duże rzędy}
+Całkowanie zachowuje \(\RR_r\), więc \(m(r_q)>2q\). Pochodna
+\(Dx/\log\log x\) należy ostatecznie do \((0,1)\). Stąd
+\(r_{q+1}-r_q\le2\). Dla największego \(q\) z \(r_q\le r\)
+monotoniczność daje \(m(r)>2q\) oraz \(\Delta(r)\le2a+5\).
+Ponieważ \(q/r\to1\), z górną granicą \(m(r)\le2r\) z [1] dostajemy
+\[
+ 0\le\limsup_{r\to\infty}
+ \frac{\Delta(r)\log\log r}{r}\le2D .
+\]
+To daje (S1) dla \(C>2D\). Przy tych samych danych wejściowych dla
+każdego ustalonego \(D>2\sqrt\kappa\) można wziąć infimum i uzyskać
+\(4\sqrt\kappa\) jako granicę górną dla limsup. Nie ustalamy optymalności tej stałej.
+
+{\footnotesize [1] \href{\src/PL/main.tex}{Projekt dowodu granicy 2, wersja 1}.
+\quad [2] \href{\src/supplements/perturbed_mellin_zero_count_2026-12-01.md}{Perturbed Mellin zero count}.
+Oba odnośniki wskazują rewizję \texttt{3f716694b7}.}
+\end{document}

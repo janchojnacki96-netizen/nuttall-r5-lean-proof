@@ -5,7 +5,21 @@ Research draft for Jan Chojnacki's project · Version 1 · 1 December 2026
 
 [Polski preprint (PDF)](PL/limit-two-preprint-PL.pdf) · [Źródło LaTeX](PL/main.tex) · [Suplementy](supplements/README.md) · [Pełny pakiet ZIP](limit-two-preprint-and-supplements.zip)
 
-## Status / status of the claim
+## Suplement o tempie zbieżności · 3 grudnia 2026
+
+[PDF po polsku](PL/rate-PL.pdf) · [Źródło LaTeX](PL/rate-PL.tex)
+
+Suplement proponuje wzmocnienie oszacowania z wersji 1. Przy założeniach opisanych w nocie dla dostatecznie dużych rzędów i pewnej stałej \(C>0\) otrzymujemy
+
+\[
+0\le 2-\frac{m(r)}r\le\frac{C}{\log\log r}.
+\]
+
+Argument wymaga niezależnej weryfikacji oszacowań współczynników, krzywizn Toda i jednostajnej analizy Mellina dla nowej skali. Nie wyznacza dokładnego tempa ani jawnego progu. Wersja 1 głównego tekstu pozostaje bez zmian. Archiwum ZIP zawiera również suplement.
+
+The separate rate note proposes a conditional improvement to Sections 9–13. To rebuild it, run `xelatex rate-PL.tex` twice in `PL/`.
+
+## Status of the original claim / status wyniku z wersji 1
 
 **This is a candidate proof requiring independent mathematical review.** It is not peer reviewed or formally verified in Lean. The accompanying finite algebra checks do not verify the analytic or asymptotic arguments. The preprint is in Polish; the technical supplements are mainly in English.
 

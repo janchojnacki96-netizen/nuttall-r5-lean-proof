@@ -15,6 +15,8 @@ ARCHIVE = ROOT / "limit-two-preprint-and-supplements.zip"
 REQUIRED = [
     "README.md",
     "PL/main.tex",
+    "PL/rate-PL.tex",
+    "PL/rate-PL.pdf",
     "PL/limit-two-preprint-PL.pdf",
     "supplements/README.md",
     "supplements/research_source_0.txt",
