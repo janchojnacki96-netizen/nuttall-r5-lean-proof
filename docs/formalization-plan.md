@@ -924,3 +924,5 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **§4.1, dalsze siatki.** Sprawdzono parametr 17 rzędu 27 i parametr 11 rzędu 28.
 
 **Lemat ogonowy Φ, dokładne oszacowanie skalarne.** Lean potwierdził równanie modułu zespolonego wykładnika po wstawieniu gęstości Gaussa oraz przejście od formuły z promieniem `9/(10q)` do granicy używanej w istniejącym oszacowaniu skalarnym. Wymaga to nadal ważonej granicy dla rzeczywistych współczynników macierzy.
+
+**§6.2, prostokątny minor iloczynu.** Lean potwierdził ścisłą dodatniość prostokątnego minora w granicy dla dopuszczalnych czynników, przy jawnej zbieżności współczynników. Dowód zachowuje jeden dodatni składnik Cauchy'ego–Bineta, a po osiągnięciu przesunięcia kolejne wyznaczniki główne tego składnika są równe jeden. Kod tożsamości Cauchy'ego–Bineta ma osobną licencję i wskazanie pochodzenia. Pozostaje wykazać założenia dla rzeczywistej listy zer funkcji `ξ` oraz ukończyć przeniesienie na właściwe momenty.
