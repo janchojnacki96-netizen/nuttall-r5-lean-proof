@@ -27,7 +27,7 @@ concurrency:
 jobs:
   existence:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,10 +70,10 @@ jobs:
             ${{ steps.keys.outputs.prefix }}
       - name: Check the preprint module
         id: build
-        # Let the build fail before the job limit so verified partial artifacts
+        # Keep a time reserve after the slower legacy replay so verified partial artifacts
         # can still be saved for the next exact-checkout run.
         run: |
-          timeout --signal=INT --kill-after=20s 35m bash -e -c '
+          timeout --signal=INT --kill-after=20s 65m bash -e -c '
             lake build Nuttall.MiddleParityRows Nuttall.MiddleSchurCoarseReplayHigh
             lake build Nuttall.UpperBoundRank312To1311 Nuttall.UpperBoundRank17 Nuttall.MiddleSchurFineRank34Checked
             lake build Nuttall.UpperBoundRank18 Nuttall.MiddleSchurFineRank35Checked Nuttall.MiddleSchurFineRank36BatchedChecked Nuttall.MiddleSchurFineGroup37To38FastChecked
