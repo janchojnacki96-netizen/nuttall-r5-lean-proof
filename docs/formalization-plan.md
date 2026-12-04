@@ -1336,3 +1336,20 @@ Lean verified actual whole-half-axis signs for ranks 232–234, using the
 signed K34–K36 bands, the coarse check elsewhere, and the analytic tail.
 This also establishes the integration-order bound. The upper proved range is now ≥232. Full CI
 has not yet been verified.
+
+### 2026-12-04 06:01 UTC: whole-half-axis signs for ranks 81–83
+
+Lean verified actual signs on the whole half-axis for ranks 81–83, combining
+the signed fine bands K14–K20, coarse replay on the remaining bands, and
+the analytic tail. This also establishes the integration-order bound.
+Full CI has not yet been verified.
+
+### 2026-12-04 06:02 UTC: theta differential and boundary estimates for §6.2
+
+Lean verified the second-derivative identity for the actual decaying weighted
+theta half, including the factor 8 multiplying Φ, its derivative −1/2 at zero,
+and a common exponential envelope for its value and first derivative on
+the nonnegative half-line. The relevant axiom traces contain only propext,
+Classical.choice and Quot.sound. These are prerequisites for identifying
+the actual ξ coefficients; the Mellin identification and the sector
+positivity claim are not yet established.
