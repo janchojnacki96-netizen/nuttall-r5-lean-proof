@@ -1431,3 +1431,9 @@ Coverage: 1–28, 33–92, 138–143, and ≥223. Open ranks: 29–32, 93–137 
 ### 2026-12-04 08:01 UTC: finite arithmetic plus rigorous theta remainder
 - `witness_native_theta_dyadic_cut` verifies one grid unit of error from an explicit dyadic Gaussian stopping condition. `witnessNativeThetaState_total_containsReal` propagates this into a directed interval for the full infinite theta mass at one node. Lean reports only standard axioms for both.
 - This is not a replay of the concrete rank-142 or rank-500 arrays. The parameter-specific mass, transform, and derivative enclosures for §5 remain open.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 93–95, 135–137, 220–222
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–95, 135–143, and ≥220. Open ranks: 29–32, 96–134 i 144–219. Full CI remains pending.
