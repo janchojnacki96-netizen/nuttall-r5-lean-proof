@@ -1524,3 +1524,17 @@ normalized theta moments times the geometric factors. Positivity of the
 shifted minor is equivalent under that scaling; sector positivity is a
 separate obligation. Lean also checked that preparing fixed-point Taylor
 coefficients once preserves the exact exponential interval computation.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 111–113, 202–204
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–113, 120–143, and ≥202. Open ranks: 31–32, 114–119 i 144–201. Full CI remains pending.
+
+### Higher-precision witness machinery
+Lean has checked the actual Cauchy bound and strict omission budget for the
+negative-index origin theta jets, giving a rigorous conversion from the
+infinite even derivative sum to a finite one. The retained finite sum still
+requires exact interval replay. The prepared fixed-point mesh scan is now
+proved equivalent to the original scan, but has not yet been replayed on the
+entire witness mesh. The lower-endpoint certificate is not yet closed.
