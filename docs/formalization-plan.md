@@ -1289,3 +1289,21 @@ Lean verified the exact fine chunks and whole-half-axis sign closure for
 ranks 69–71, including the analytic tail, and the integration-order bound.
 Coverage is 1–28, 33–71 and ≥238; gaps are 29–32 and 72–237.
 Full CI has not yet been verified.
+
+### 2026-12-04 05:02 UTC: whole-half-axis signs for ranks 72–74
+
+Lean verified the exact fine chunks and whole-half-axis sign closure for
+ranks 72–74, including the analytic tail, and the integration-order bound.
+Coverage is 1–28, 33–74 and ≥238; gaps are 29–32 and 75–237.
+Full CI has not yet been verified.
+
+### 2026-12-04 05:02 UTC: literal oscillation liminf (Lemma 3.2)
+
+Verified phi_derivative_sign_variation_liminf: the supremum count of strict,
+finite sign-alternating samples of the derivatives of the actual Φ on
+(0,∞), normalized by k log k, has liminf at least 2/π². All transitive
+Lean source dependencies agree with the exact base commit.
+
+Lean axiom trace: 'Nuttall.phi_derivative_sign_variation_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+The previously published inference to a lower bound on m(r) is separate and
+retains its stated literature dependence. Full CI is still pending.
