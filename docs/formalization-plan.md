@@ -1579,3 +1579,9 @@ Lean specialized the exact scan soundness to the actual kernel values on
 the 16,384-node grid. A local scan of the archived inputs passed; production
 Fourier enclosure and the final witness assembly still remain. Directed
 sine and cosine Taylor interval correctness has also been checked.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 153–155
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–155, 162–164, and ≥195. Open ranks: 31–32, 156–161 i 165–194. Full CI remains pending.
