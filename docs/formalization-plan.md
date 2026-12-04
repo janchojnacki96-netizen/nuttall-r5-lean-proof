@@ -1437,3 +1437,13 @@ Coverage: 1–28, 33–92, 138–143, and ≥223. Open ranks: 29–32, 93–137 
 
 Lean verified the exact replay and analytic transport on the whole half-axis.
 Coverage: 1–28, 33–95, 135–143, and ≥220. Open ranks: 29–32, 96–134 i 144–219. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 132–134, 217–219
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–95, 132–143, and ≥217. Open ranks: 29–32, 96–131 i 144–216. Full CI remains pending.
+
+### 2026-12-04 08:46 UTC: match the two Mellin kernel conventions
+- Lean verified `zeta_modified_mellin_kernel_exp_pos` and `zeta_modified_mellin_kernel_exp_neg`. For positive t, the actual half-axis kernel J matches the modified zeta Mellin kernel at exp(±4t), with their respective factors 2 exp(∓t). Both use only standard Lean axioms.
+- This is pointwise identification; the logarithmic integrals and coefficient relation in §6.2 have not yet passed.
