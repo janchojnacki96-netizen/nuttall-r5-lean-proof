@@ -1192,3 +1192,14 @@ Lean verified all fine chunks and the actual sign closure for 57–59. This
 covers all Wronskian orders and includes the tail; the integration-order
 bound follows in the same module. Coverage is 1–28, 33–59 and ≥273; gaps are
 29–32 and 60–272. Full CI has not yet been verified.
+
+### 2026-12-04 01:17 UTC: whole-half-axis signs for ranks 60–62, 256–258 and 269–272
+
+Lean verified actual signs for 256–258 using the signed K37 and K38 bands,
+the coarse check elsewhere, and the analytic tail. This also establishes
+the integration-order bound for those three ranks. The same proof scheme
+covers ranks 269–272 with independently signed K38 and K39 bands. Coverage
+is 1–28, 33–62, 256–258 and ≥269; gaps are 29–32, 63–255 and 259–268.
+The full fine-chunk closure for ranks 60–62 also passed, establishing
+strict signs and the integration-order bound across the entire half-axis. Full CI
+has not yet been verified.
