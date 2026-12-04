@@ -1235,3 +1235,11 @@ signed K36–K38 bands, the coarse check elsewhere, and the analytic tail.
 This also establishes the integration-order bound. Coverage is 1–28,
 33–62, 250–258 and ≥262; gaps are 29–32, 63–249 and 259–261. Full CI
 has not yet been verified.
+
+### 2026-12-04 02:32 UTC: whole-half-axis signs for ranks 63–65 and 259–261
+
+Lean verified the exact fine chunks and whole-half-axis sign closure for
+ranks 63–65, including the analytic tail, and the integration-order bound.
+The coarse-exception closure for ranks 259–261 also passed: separate
+K37 and K38 signed certificates cover the coarse exceptions. Coverage is
+1–28, 33–65 and ≥250. Gaps are 29–32 and 66–249. Full CI remains open.
