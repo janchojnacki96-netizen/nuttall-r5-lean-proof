@@ -1632,3 +1632,14 @@ Lean replayed all 44 finite boxes and transported the bounds to actual even deri
 
 Lean verified the exact replay and analytic transport on the whole half-axis.
 Coverage: 1–31, 33–179, and ≥183. Open ranks: 32 i 180–182. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 180–182
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–31, and ≥33. Open ranks: 32. Full CI remains pending.
+
+
+### 2026-12-04: Rank-142 witness reduced to positive moments
+
+Lean composed the even-jet enclosure, the parity proof for the odd jets and the determinant witness transfer. The resulting conditional theorem needs only the 196 positive moment enclosures to prove the rank-142 lower bound.
