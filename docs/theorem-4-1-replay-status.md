@@ -2,7 +2,7 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–28, 33–65 i każdego rzędu od 247. Zakresy 29–32 i 66–246 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–28, 33–68 i każdego rzędu od 247. Zakresy 29–32 i 69–246 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
@@ -148,3 +148,7 @@ Lean potwierdził [ścisłe znaki i granicę integracji](../Nuttall/MiddleSchurR
 ### Rzędy 247–249
 
 Lean potwierdził [ścisłe znaki na całej półosi](../Nuttall/MiddleSchurRanks247To249ExceptClosure.lean) i granicę `m(r) ≤ 2r` dla rzędów 247–249. Trzy wyjątkowe pasma K35, K36 i K37 mają osobne certyfikaty.
+
+### Rzędy 66–68
+
+Lean potwierdził [ścisłe znaki na całej półosi](../Nuttall/MiddleSchurFineGroup66To68FastChunkClosure.lean) i granicę `m(r) ≤ 2r` dla rzędów 66–68.

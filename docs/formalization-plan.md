@@ -1251,3 +1251,10 @@ signed K35–K37 bands, the coarse check elsewhere, and the analytic tail.
 This also establishes the integration-order bound. Coverage is 1–28,
 33–65 and ≥247; gaps are 29–32 and 66–246. Full CI
 has not yet been verified.
+
+### 2026-12-04 03:01 UTC: whole-half-axis signs for ranks 66–68
+
+Lean verified the exact fine chunks and whole-half-axis sign closure for
+ranks 66–68, including the analytic tail, and the integration-order bound.
+Coverage is 1–28, 33–68 and ≥247; gaps are 29–32 and 69–246.
+Full CI has not yet been verified.
