@@ -1168,3 +1168,12 @@ The exact Lean builds checked strict signs on the whole half-axis for ranks 23, 
 ### 2026-12-04 00:01 UTC: verified through rank 279
 
 Lean checked two independently certified exceptional bands and the coarse check on the remaining bands at ranks 279–284, then verified the complete analytic assembly. The proof gives strict whole-half-axis signs and m(r) ≤ 2r for these ranks. The verified upper coverage now starts at rank 279.
+
+### 2026-12-04 00:16 UTC: signed coarse-exception closure for ranks 276–278
+
+Lean verified the exact finite check and the actual whole-half-axis Wronskian
+sign theorem for ranks 276–278 (at integration level 2r and all orders p ≤ r).
+The coarse check excludes the K39 band, which is covered by independently
+signed enclosures, and the proof includes the checked cutoff and analytic tail.
+The whole-axis rank coverage is now 1–28, 33–53, and all ranks ≥276; gaps
+remain at 29–32 and 54–275. Full-library CI has not yet been verified.
