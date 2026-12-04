@@ -1,0 +1,9 @@
+Część III. Reszta i zera funkcji dzeta. 4 grudnia 2026.
+
+Reszta.pdf zawiera nowy argument. Archiwum Tempo_Nuttalla_materialy.zip zawiera wcześniejsze części I i II, łączny PDF, źródła oraz testy. Dowód zależy od ich poprawności i czeka na niezależną recenzję. Celowe jest czytanie w kolejności I, II, III. Wcześniejsze pytania otwarte odnoszą się do stanu poszczególnych części.
+
+Aby zbudować część III, uruchom dwukrotnie xelatex Reszta.tex.
+Testy wymagają Pythona 3 i mpmath. Uruchom bez flagi -O
+python test_reszta.py
+python test_reszta.py 85
+Oba uruchomienia dały tabelę res_test.txt. Są to obliczenia dla krzywych modelowych i test fazy. Nie obliczają minimalnej liczby całkowań ani nie sprawdzają całej półosi.

@@ -1,0 +1,396 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. The document is independent of main.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{graphicx,fontspec,amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref}
+\usepackage{needspace}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{navy}{HTML}{173850}
+\hypersetup{pdftitle={Reszta i zera funkcji dzeta},colorlinks=true,urlcolor=teal,linkcolor=navy}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Jądro theta Riemanna}
+\fancyhead[R]{\small\sffamily Część III do recenzji}
+\fancyfoot[L]{\small 4 grudnia 2026}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{\par\Needspace{6\baselineskip}\medskip\phantomsection\addcontentsline{toc}{section}{#1}{\large\sffamily\bfseries\color{navy}#1}\par}
+\newcommand{\subh}[1]{\par\Needspace{5\baselineskip}{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\src}{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/3f716694b71f3f8810036bf8329b97d329221c2e/papers/limit-two}
+\newcommand{\trn}{\mathrm{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lq}{\ell}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\linespread{1.07}\selectfont
+\begin{document}
+{\sffamily\color{teal}\bfseries PROJEKT JANA CHOJNACKIEGO \quad CZĘŚĆ III\par}
+{\huge\sffamily\bfseries\color{navy}Tempo zaniku reszty i test związku z zerami funkcji dzeta\par}
+
+\textbf{Status.} Projekt argumentu do niezależnej recenzji, zależny od części I i II z 4 grudnia 2026. Odsyłacze I.§ oraz II.§ dotyczą plików \texttt{Dowod\_deficytu.pdf} i \texttt{Tempo.pdf} w pakiecie. Wnioski o \(m(r)\) wymagają poprawności wcześniejszych konstrukcji, w tym oszacowań konturowych. Sam wniosek \(E(r)=o(1)\) z części II nie wystarcza do uzyskania poniższych wyników.
+
+\hd{1. Proponowane wyniki}
+Niech \(m(r)\) oznacza najmniejszą liczbę całkowań ogonowych potrzebną dla znaku \(RR_r\) jądra theta w I.§1. Wszystkie logarytmy są naturalne. Piszemy
+\[
+ L=\log r,\quad l=\log L,\quad B=2\log2,\quad
+ E(r)=\frac{2r}{2r-m(r)}-L+l-1+\log\pi .
+\]
+Otrzymujemy następujące proponowane rozwinięcie
+\[
+ \boxed{\displaystyle
+ E(r)=\frac{l+\log\pi-1-B^2/3}{L}
+       +O\!\left(\frac{l^2}{L^2}\right).}                         \tag{1}
+\]
+Zatem \(E(r)\) byłoby od pewnego miejsca dodatnie, z \(LE(r)/l\to1\). W szczególności nie jest to reszta skali \(1/\sqrt r\).
+
+Podstawą jest lokalizacja progu z błędem ograniczonym. Konstruujemy gładką funkcję \(Q_H\) z dwóch pierwszych składników theta, dla której
+\[
+                 \boxed{m(r)=2Q_H(r)+O(1).}                      \tag{2}
+\]
+Ta sama funkcja działa po usunięciu wszystkich składników od \(n=3\) wzwyż. W §8 badamy dalszą resztę, a w §9 pokazujemy, że w dwóch naturalnych szeregach Dirichleta nie ma biegunów przy nietrywialnych zerach dzeta. Nie wyklucza to wszelkich możliwych powiązań.
+
+\textbf{Idea.} W części II do złamania znaku wystarczało wybrać stały dodatni argument początkowy. Tutaj rozpoczynamy na samym brzegu \(t=0\), dokładnie w miejscu, gdzie moduł wkładu drugiego składnika osiąga jeden. Musimy zarazem wykluczyć wcześniejszą utratę znaku w dowolnym punkcie półosi.
+
+\hd{2. Dwie krzywe progu}
+Używamy parametrów i lokalnej fazy z II.§§2, 5, 8. Dla rzeczywistego dużego \(q\) oznaczamy
+\[
+ W+\log W=\log q+C-1-\log\pi-4t,\quad
+ C=9/4-\log4,\quad \eps=1/W,\quad \eps_0=\eps(q,0).
+\]
+Stała \(B\) pochodzi od przesunięcia drugiego składnika. Niech \(\lambda=p/q\), przy czym w pomocniczych funkcjach dopuszczamy parametr ciągły. Przypominamy
+\[
+ R=\frac{2}{1+\eps(\log u+1-C)},\quad
+ h=\frac{\lambda R}{2+\eps R},\quad u=R-h,\quad
+ a=u-h,\quad b=2\sqrt{uh},\quad A=a+ib .
+\]
+Dla lokalnej fazy \(\varphi(A)=0\) bierzemy \(S(w)=\varphi(w)-B\eps w\). Jej punkt stacjonarny \(w_*\) wybieramy jak w II.§5. Niech \(S_*=S(w_*)\), \(F=\Re S_*\). Symbol \(F\) w tej części oznacza liczbę rzeczywistą. Przy \(g=\tfrac14\log((w-A)/(w-\bar A))\) oraz funkcji \(D_0\) z II.(19a) mamy
+\[
+ P=\frac{\eps^{3/2} w_*^{7/4}\,i g'(w_*)}
+ {D_0(w_*)^2\sqrt{4\pi S''(w_*)}},\quad
+ H=qF-\tfrac12\log q-\tfrac32\log\eps+\log|P|,
+ \quad\Theta=q\Im S_*+\arg P .
+\]
+Stąd \(Z_*=\exp(H+i\Theta)\). Wybieramy lokalny ciągły argument. Nie interpolujemy samych wyznaczników po rzędach.
+
+\subh{Krzywa fazowa i krzywa modułu}
+Definiujemy \(\lambda_s(\eps)\) przez \(F(\eps,\lambda_s)=0\) i \(\lambda_H(q)\) przez \(H(q,\eps_0,\lambda_H)=0\), zawsze wybierając gałąź bliską \(\lambda=1\) opisaną poniżej. Kładziemy
+\[
+ T_s(q)=q\lambda_s(\eps_0),\qquad T_H(q)=q\lambda_H(q),\qquad
+ Q_s=T_s^{-1},\quad Q_H=T_H^{-1}.
+\]
+
+Przez II.§5 oraz II.(19a), \(F\) i \(P\) są rzeczywiście analityczne w parametrach przy \((0,1)\) po przedłużeniu, a \(P(0,1)\ne0\). Dla \(P\) łączymy czynnik \(\eps^{3/2}\) z \(g'\) i pierwiastkiem tak, aby użyć gładkich niezerowych wielkości \(\eps^2g'\) i \(\eps S''\). Gałąź pierwiastka przy \(\eps>0\) ustala przedłużenie. Z rozwinięcia tamże
+\[
+ \frac{F}{-B\eps}=a+O(\eps^2)
+\]
+analitycznie w otoczeniu punktu granicznego. Pochodna po \(\lambda\) po prawej wynosi tam \(-2\). Twierdzenie o funkcji uwikłanej daje analityczną \(\lambda_s=1+\eps+O(\eps^2)\), a początkowo \(a=O(\eps^2)\). Wzór II.§5
+\(S_*=-B\eps A-i(B\eps)^3 H_{\rm loc}(0)^{-2}/3+O(\eps^5)\)
+używa \(H_{\rm loc}(0)=i\sqrt{2b}M(A)\) z II.(4). Także dla \(a=O(\eps^2)\) zachodzi \(\Im H_{\rm loc}(0)=\eps+O(\eps^2)\), ponieważ wkład \(2/(RA)\) do części rzeczywistej \(M\) jest \(O(\eps^2)\). Otrzymujemy więc na krzywej
+\[
+                    a=-\tfrac23B^2\eps^3+O(\eps^4).             \tag{3}
+\]
+
+W pasie \(|a|\le20\eps^3\) z II.(9), (20) mamy
+\[
+ F_\lambda=2B\eps(1+O(\eps)),\quad F_\eps=-2B\eps(1+O(\eps)),
+ \qquad H_\lambda\sim2Bq\eps,\quad H_\eps\sim-2Bq\eps.         \tag{4}
+\]
+Na krzywej fazowej przy \(t=0\) mamy \(H=-\tfrac12\log q+O(\log\log q)\). Zatem przez monotoniczność i twierdzenie o wartości średniej istnieje jedno zero \(H\) w pobliżu tej krzywej i
+\[
+ T_H(q)-T_s(q)\sim\frac{(\log q)^2}{4B}.                        \tag{5}
+\]
+Ściślej, zwiększenie \(\lambda\) o \(K(\log q)^2/q\) dla stałego \(K>1/(4B)\) wystarcza do zmiany znaku i pozostaje w pasie. Na krzywej modułu nadal obowiązuje (3).
+
+Obie funkcje \(T\) są od pewnego miejsca rosnące, z
+\[
+ T'(q)=1+\eps_0+O(\eps_0^2).                                   \tag{6}
+\]
+Dla \(T_s\) wynika to z \(q\eps_0'=-\eps_0^2/(1+\eps_0)\). Dla \(T_H\) różniczkujemy równanie \(H=0\). Przy ustalonych \(\eps,\lambda\) mamy \(H_q=F-1/(2q)=O((\log q)/q)\) na zerze. Z (4) wynika \(q\lambda_H'=O(\eps_0^2)\). To uzasadnia istnienie obu odwrotności.
+
+\hd{3. Rozszerzenie oszacowania dwóch punktów}
+Istotna trudność polega na przejściu od modułu porównywalnego z jednością do wszystkich mniejszych modułów. Podajemy zakres i szczegóły. Przyjmijmy
+\[
+ \eps\sim1/\log q,\qquad
+ -\tfrac23 B^2\eps^3-O(\eps^4)\le a\le 2\eps^3,\qquad H\le1.   \tag{7}
+\]
+W dolnej granicy dopuszczamy dowolną ustaloną stałą w \(O\). Dla całkowitych \(p,q\) iloraz wyznaczników z II.§2 spełnia jednostajnie
+\[
+ \mathcal Q=|1+Z_*|^2-\beta^2|Z_*|^2+o(\eps^2),
+ \qquad \beta=B\eps(1+O(\eps)).                                \tag{8}
+\]
+Dowód wykorzystuje II.§§3--8 z następującymi zmianami. Wszystkie tamte oceny lokalne zależą od \(q,\eps,\lambda\), po skalowaniu nie ma dodatkowej zależności od \(t\). W istocie w zastosowaniu poniżej \(t\to0\).
+
+\subh{Odległość od osi i maksimum}
+Wciąż \(x_*=\Re w_*=a+2B^2\eps^3+O(\eps^4)\ge c\eps^3\).
+Kontur poprawki w II.§6 jest więc legalny i wszystkie składniki \(n\ge3\) są wykładniczo małe względem drugiego. Na części \(|y|\le b\) pozostaje \(\Re S\le-c\eps^4\). Na górnym pionie, dla \(y=b+\eps^2 v\), odpowiednikiem II.(12) jest
+\[
+ \eps^{-4}\Re S(x_*+iy)
+ =2B^2\sqrt v-\tfrac23 v^{3/2}-B x_*/\eps^3+o(1).
+\]
+Zmienił się tylko składnik niezależny od \(v\). Po odjęciu wartości przy \(w_*\) profil jest ten sam co poprzednio. Jednostajność na ograniczonych przedziałach i kontrola dwóch pochodnych koło \(v=B^2\) wynikają jak w II.§6 z \(x_*-a=2B^2\eps^3+O(\eps^4)\). Stąd pozostaje ścisłe oszacowanie gaussowskie II.(13) z rzeczywistą wysokością \(F\). Na dalszym pionie pozostaje bezwzględne ograniczenie \(-c\eps^4\), z liniowym spadkiem na ogonie. Używa ono (5) części II i dolnej granicy \(x_*\). Analogicznie na dole.
+
+\subh{Wystarcza jednostronna kontrola amplitudy}
+Z \(H\le1\) i niezerowej granicy \(P\) wynika
+\(\exp(qF)\le C\sqrt q\,\eps^{3/2}\).
+Oszacowania poza dwoma oknami długości \(2q^{-2/5}\) są więc wykładniczo małe w sensie bezwzględnym. Nie dzielimy błędu przez \(\exp(qF)\). Na oknach ta sama górna granica wystarcza do ograniczenia wariacji całkowitej i błędu zastąpienia fazy kwadratową. Otrzymujemy (15) części II z tym samym błędem bezwzględnym, także gdy obie masy są bardzo małe.
+
+W (7) części II odejmujemy od wierszy po jednym reprezentancie każdego zajętego okna. Dla rzędów \(j\ge3\) oszacowanie z II.§7 pozostaje
+\[
+ \frac{j^{j/2}}{j!}(C(\log q)^M)^j q^{-2(j-2)/5},
+\]
+bo używa tylko górnej granicy masy i ograniczeń jądra oraz jego pochodnej, ważnych w całym pasie. Po zsumowaniu i obliczeniu macierzy rozmiaru dwa jak w II.§8 dostajemy (8) z błędem \(O(q^{-1/5}(\log q)^{M'})=o(\eps^2)\). W szczególności nie potrzebujemy dolnej granicy \(H\).
+
+\hd{4. Znak dodatni poniżej progu na całej półosi}
+Twierdzimy, że dla każdego dużego całkowitego \(q\)
+\[
+       p\le T_H(q)-1\quad\Longrightarrow\quad
+       H_p(t)>0\ \text{dla każdego }t\ge0 .                     \tag{9}
+\]
+Indeksowany \(H_p(t)\) oznacza podpisany wyznacznik pochodnych z I.§1. Nie jest logarytmem modułu \(H\). W obszarach \(p\le q/2\) albo \(X=\pi\exp(4t)\ge A_0q\) wystarcza I.§§2--3, gdyż \(T_H(q)/q<4/3\) dla dużych \(q\). W pozostałym obszarze wystarczy wykluczyć zero i skorzystać z ciągłości od \(X=A_0q\).
+
+\subh{Przypadek \(a\ge\eps_0^3\)}
+Stosujemy konstrukcję pełnej wagi z I.§§4--9 z promieniem \(\rho=(\log q)^{-4}\). Łuk ma jednostajną geometrię z I.§6, gdyż parametry pozostają w tym samym zwartym obszarze \(a\ge0,\ 1/2\le\lambda\le4/3,\ 0\le\eps\le E(A_0)\). Na całym potrzebnym otoczeniu
+\(d\Re w\ge c q/(\log q)^4\), gdzie \(d=4q\eps\). Zatem szereg theta jest jednostajnie bliski jedności. Błąd w końcowym bilansie I.§9 jest najwyżej
+\[
+ C(\log q)^{16}/q+
+ C(\log q)^{10}\exp(-cq/(\log q)^7)=o(1).
+\]
+To wyklucza zero bez konieczności zachowania stałego zapasu w ilorazie \(p/q\).
+
+\subh{Przypadek \(a<\eps_0^3\)}
+Najpierw uzasadniamy, że jesteśmy w zakresie (7). Mamy
+\[
+ a=R\left(1-\frac{2\lambda}{2+\eps R}\right),\quad
+ \eps\ge\eps_0,\quad
+ \lambda\le\lambda_H(q)-1/q=1+\eps_0+O(\eps_0^2).
+\]
+Ze zwartości i wzoru na \(a\) wynika \(\eps\to0,\lambda\to1\), gdyż każda inna para graniczna dawałaby \(a>0\). W tym otoczeniu \(a_\eps>1\) i \(a_\lambda<-1\) przez II.(3). Porównanie z punktem \((\eps_0,\lambda_H)\), w którym zachodzi (3) niniejszej części, daje
+\[
+ 0\le(\eps-\eps_0)+(\lambda_H-\lambda)
+ \le a(\eps,\lambda)-a(\eps_0,\lambda_H)=O(\eps_0^3).
+\]
+W szczególności \(\eps=\eps_0+O(\eps_0^3)\) i \(t=O(\eps_0)\) przez II.§9. Na całym prostokącie między tymi punktami \(a\) leży między wartościami na końcach, co daje wymaganą dolną granicę w (7). Wolno więc stosować (4) wzdłuż odcinków. Ponieważ \(\lambda_H-\lambda\ge1/q\),
+\[
+ H(q,\eps,\lambda)\le-(2B+o(1))\eps_0.
+\]
+Mamy \(z=|Z_*|\le\exp(-(2B+o(1))\eps_0)\). Z (8) dostajemy
+\[
+ \mathcal Q\ge(1-z)^2-\beta^2 z^2+o(\eps^2)
+              \ge(3B^2+o(1))\eps^2>0 .
+\]
+Mianownik nie znika na mocy II.§3. Zatem pełny wyznacznik też nie znika. To zamyka oba przypadki i dowodzi (9). Z lematu 1 w części I wynika \(RR_r\) dla każdego \(r\le T_H(q)-1\).
+
+\hd{5. Zły znak najwyżej siedem rzędów dalej}
+Teraz dla ustalonego dużego całkowitego \(q\) bierzemy
+\[
+ p_0=\lceil T_H(q)\rceil+2,\qquad p_0\le p\le p_0+4.
+\]
+Uzasadniamy, że konstrukcja z II.§9 daje zły znak dla jednego z tych pięciu rzędów przy dodatnim argumencie. To ostatnie ograniczenie wymaga uwagi, bo punkt bazowy ma \(t=0\).
+
+Dla dowolnej pośredniej rzeczywistej \(\lambda=p/q\) mamy
+\(2\le p-T_H(q)<7\). Na prostokącie o tej szerokości w \(p\) i \(|\eps-\eps_0|\le12/q\) zachodzi (3) z błędem \(O(\eps^4)\). Przez (4) równanie \(H=0\) ma jedno lokalne rozwiązanie
+\[
+ q(\eps_c-\eps_0)=p-T_H(q)+o(1),\qquad
+ \frac{d\eps_c}{d\lambda}=1+O(\eps_0).
+\]
+Rzeczywiście, wzrost po \(\lambda\) i spadek po \(\eps\) mają co do modułu tę samą pochodną wiodącą. Na krańcach przedziału wartości mają przeciwne znaki, a stosunek pochodnych wynika z dokładniejszych błędów w II.(20). W całym prostokącie \(H=O(\eps_0)\), więc (8) obowiązuje także tu, bez ograniczenia \(H\le0\).
+
+Przypomnijmy argument kątowy. Na krzywej \(H=0\) pochodna fazy względem \(p\) wynosi \(-2B+O(\eps_0)\) przez II.(20). Po obrocie i odbiciu pięć punktów ma z błędem \(O(\eps_0)\) uporządkowane kąty
+\[
+ 0,\quad 6B-2\pi,\quad 2B,\quad 8B-2\pi,\quad 4B .
+\]
+Połowa największej luki to \(d_0+O(\eps_0)\), gdzie
+\(d_0=3B-\pi<B\). Zatem przy jednym z całkowitych rzędów do najbliższej fazy nieparzystej \((2j+1)\pi\) brakuje co najwyżej \(d_0+O(\eps_0)\). Do najbliższej parzystej brakuje najwyżej \(\pi\).
+
+Trzymając ten rząd, zmieniamy \(\eps\) w obie strony od \(\eps_c\). Ponieważ \(\Theta_\eps=(-2B+O(\eps_0))q\), do każdego z dwóch celów wystarcza przesunięcie najwyżej
+\[
+            \frac{\pi+o(1)}{2Bq}<\frac{1.2}{q}.
+\]
+Zapas \((2+o(1))/q\) zapewnia w obu przypadkach \(\eps>\eps_0\), czyli \(t>0\). Ponadto \(dH/d\Theta=\eps_0(1+O(\eps_0))\) przez II.(20). W fazie nieparzystej \(|H|\le(d_0+o(1))\eps_0\). Zatem (8) daje
+\[
+ \mathcal Q\le(d_0^2-B^2+o(1))\eps_0^2<0.
+\]
+W fazie parzystej \(\mathcal Q=4+o(1)>0\). Przez II.§3 mianownik jest ciągły i niezerowy pomiędzy tymi punktami. Jeden z podpisanych wyznaczników jest więc ujemny. Zlewanie węzłów daje porażkę \(RR_p\) jak w II.§2.
+
+\hd{6. Lokalizacja minimalnej liczby całkowań}
+Podsumowując, na poziomie \(2q\) dla każdego dużego całkowitego \(q\)
+\[
+ \begin{array}{ll}
+ r\le T_H(q)-1 &\Longrightarrow RR_r,\\
+ r\ge T_H(q)+7 &\Longrightarrow \text{brak }RR_r.
+ \end{array}                                                     \tag{10}
+\]
+Druga implikacja używa faktu, że ujemny minor mniejszego rzędu wystarcza. Ponieważ całkowanie ogonowe zachowuje \(RR_r\) przez II.§10, porażka oznacza \(m(r)>2q\). Wybierając odpowiednio sufit i podłogę po odwróceniu \(T_H\), otrzymujemy
+\[
+ 2\lfloor Q_H(r-7)\rfloor<m(r)\le2\lceil Q_H(r+1)\rceil.
+\]
+Z (6) mamy \(0<Q_H'<1\) od pewnego miejsca. Stąd nawet
+\[
+             -16<m(r)-2Q_H(r)<4 .                               \tag{11}
+\]
+Stałe są wygodnym zapasem. Nie mamy jawnej wartości \(r\), od której nierówność obowiązuje.
+
+\subh{Eksperyment matematyczny z usunięciem szeregu}
+Niech \(m_{12}(r)\) będzie zdefiniowane identycznie po pozostawieniu w jądrze jedynie \(n=1,2\). Każdy etap argumentu pozostaje ważny. W I.§§2--3 obcięcie sumy zachowuje wyraz pierwszy, oszacowanie ogona oraz majorantę sumy norm. W części zespolonej z §4 na prawo od osi mamy jeszcze prostszą wagę \(1+2^{-1/2}\exp(-Bq\eps w)\). W (8) pominięte wyrazy były wykładniczo małym błędem przez II.(11). Mianownik, \(P,F,H,\Theta\) i cały dobór parametrów pozostają identyczne. Stąd (11) daje
+\[
+                         |m(r)-m_{12}(r)|<20                     \tag{12}
+\]
+dla dużych \(r\). To porównanie nie zakłada monotoniczności znaku przy usuwaniu dodatnich składników jądra. Wynika z dwóch osobnych zastosowań tych samych oszacowań.
+
+\hd{7. Pierwsza niezerowa poprawka}
+Dla \(j=s,H\) oznaczmy
+\[
+ E_j(r)=\frac{r}{r-Q_j(r)}-L+l-1+\log\pi .
+\]
+Mamy \(r-Q_j(r)\sim r/L\), gdyż \(T_j(q)/q=1+\eps_0+O(\eps_0^2)\). Przez (5), (6), (11) już teraz
+\(E-E_s=O(L^4/r)\). Do wyprowadzenia (1) wystarczy więc krzywa fazowa.
+
+W tym paragrafie \(q=Q_s(r)\), \(\eps=\eps_0(q)\), \(W=1/\eps\), \(\lambda=\lambda_s(\eps)=r/q\). Z definicji \(a\) oraz (3) mamy
+\[
+ \lambda=(1+\eps R/2)(1-a/R)
+        =1+\eps R/2+\tfrac13B^2\eps^3+O(\eps^4).
+\]
+Ponieważ \(R=2+O(\eps)\), po odwróceniu
+\[
+ \begin{aligned}
+ \frac{r}{r-q}&=1+\frac1{\lambda-1}\\
+ &=1+W+\log u+1-C-\tfrac13B^2\eps+O(\eps^2).
+ \end{aligned}                                                   \tag{13}
+\]
+Użyliśmy dokładnej równości \(2/(\eps R)=W+\log u+1-C\).
+Z \(u=(R+a)/2\) i równania na \(R\) dostajemy
+\(\log u=(C-1)\eps+O(\eps^2)\).
+
+Teraz \(K=C-1-\log\pi\) i \(W+\log W=L+K-\log\lambda\). W szczególności \(W=L+O(l)\), więc
+\(\log\lambda=1/L+O(l/L^2)\). Podstawienie do równania daje
+\[
+ W=L-l+K+\frac{l-K-1}{L}+O(l^2/L^2).
+\]
+Można to sprawdzić wstawiając prawą stronę do \(W+\log W\). Błąd argumentu jest nie większy od błędu wartości, bo pochodna przekracza jeden. Po wstawieniu do (13) wyrazy stałe dają \(1-\log\pi\), a licznik poprawki wynosi
+\[
+ l-K-1+C-1-B^2/3=l+\log\pi-1-B^2/3 .
+\]
+To dowodzi (1). Równoważnie otrzymujemy mocniejszy od samej proporcji test graniczny
+\[
+ \boxed{\displaystyle
+ \lim_{r\to\infty}\big((\log r)E(r)-\log\log r\big)
+ =\log\pi-1-\tfrac43(\log2)^2\ \simeq -0.49587.}               \tag{14}
+\]
+Pojawienie się \(\log2\) wynika z przesunięcia drugiego składnika theta. Poprawka \(-1\) zawiera efekt przejścia od \(q\) do \(r\).
+
+\hd{8. Co zostaje po odjęciu całej krzywej}
+Obcięcie rozwinięcia po pierwszej poprawce nadal pozostawia wyrazy logarytmiczne wyższych rzędów. Można ominąć ich kolejne liczenie, używając funkcji uwikłanych z §2.
+Z (5), (6) i twierdzenia o wartości średniej wynika
+\[
+ Q_s(r)-Q_H(r)\sim\frac{L^2}{4B},\qquad
+ m(r)-2Q_s(r)\sim-\frac{L^2}{2B}.
+\]
+Różnicę w skali \(E\) dostajemy przez dokładne odejmowanie
+\[
+ E-E_j=\frac{r\,(m/2-Q_j)}{(r-m/2)(r-Q_j)} .
+\]
+Stąd
+\[
+ \boxed{\displaystyle E-E_s\sim-\frac{L^4}{4Br},\qquad
+ E-E_H=O\!\left(\frac{L^2}{r}\right).}                           \tag{15}
+\]
+Oba błędy są mniejsze niż \(1/\sqrt r\) w sensie ilorazu dążącego do zera. W skali samego \(m(r)\) po uwzględnieniu krzywej modułu pozostaje tylko ograniczona niepewność.
+
+\subh{Nieusuwalna rola liczb całkowitych}
+Nawet bez jakiejkolwiek arytmetyki zer pojawia się granica dokładności. Funkcja \(J(x)=2x-2Q_H(x)\) jest od pewnego miejsca rosnąca, nieograniczona i \(J'(x)\to0\) przez (6). Biorąc kolejne pierwsze całkowite \(r\), dla których \(J(r)\) przekracza daną półcałkowitą wartość \(n+1/2\), otrzymujemy podciąg z odległością \(J(r)\) od liczb całkowitych dążącą do \(1/2\). Ponieważ \(2r-m(r)\) jest całkowite,
+\[
+ \limsup_{r\to\infty}\frac{r}{L^2}|E(r)-E_H(r)|\ge\frac14.
+\]
+Dla tej gładkiej krzywej nie można więc zastąpić ostatniego \(O\) w (15) przez \(o\). Nie wynika stąd, że jedynym źródłem reszty jest zaokrąglanie.
+
+\hd{9. Test na obecność zer dzeta}
+Przez informację o zerach można rozumieć różne własności. Badamy konkretny mechanizm występujący w teorii liczb pierwszych. Czy po przedłużeniu szeregu Dirichleta w miejscach zer dzeta pojawiają się bieguny?
+
+Dla dostatecznie dużego \(r_0\) określamy początkowo w \(\Re s>1\)
+\[
+ \mathcal D_E(s)=\sum_{r\ge r_0}\frac{E(r)}{r^s},\qquad
+ \mathcal D_\Delta(s)=\sum_{r\ge r_0}\frac{2r-m(r)}{r^{s+1}} .
+\]
+Zmiana skończenie wielu składników dodaje funkcję całkowitą. Wykażemy, przy założeniach powyższego argumentu, że oba szeregi przedłużają się holomorficznie do każdej z dwóch stref
+\[
+                 \Re s>0,\quad \pm\Im s>0.                      \tag{16}
+\]
+W szczególności nie ma tam biegunów przy nietrywialnych zerach dzeta.
+
+\subh{Krok 1. Redukcja do funkcji logarytmu}
+W pierwszym szeregu zastępujemy \(E(r)\) przez \(E_s(r)\), gdzie dolny indeks w \(E_s\) oznacza krzywą fazową, niezależnie od zmiennej zespolonej szeregu. W drugim zastępujemy \(2r-m(r)\) przez \(2r-2Q_s(r)\). Różnice szeregów są holomorficzne w \(\Re s>0\), bo z (15) i §8 po wyłączeniu \(r^{-s}\) współczynniki błędu są \(O((\log r)^4/r)\).
+
+Pozostały w obu przypadkach szeregi \(\sum r^{-s}f(\log r)\), gdzie dla rzeczywistego dużego \(z\)
+\[
+ \begin{aligned}
+ f_E(z)&=1+\frac1{\lambda-1}-z+\log z-1+\log\pi,\\
+ f_\Delta(z)&=2(1-1/\lambda),\\
+ \lambda&=\lambda_s(1/W),\qquad
+ W+\log W+\log\lambda_s(1/W)=z+K .
+ \end{aligned}
+\]
+W tym zapisie \(\lambda_s\) oznacza tę samą gałąź fazową z §2. Jej rzeczywista analityczność w zerze daje lokalne przedłużenie holomorficzne przez szereg Taylora jednej zmiennej. Nie przedłużamy operacji brania części rzeczywistej na zmienne zespolone.
+
+\subh{Krok 2. Przedłużenie do sektora}
+Dla każdego stałego kąta \(\alpha<\pi/2\) i dostatecznie dużego \(|z|\) w \(|\arg z|\le\alpha\) rozwiązujemy
+\[
+ W=z+K-\log W-\log\lambda_s(1/W)
+\]
+w dysku \(|W-z|\le C_2\log|z|\), przy dużym stałym \(C_2\). Prawa strona odwzorowuje dysk w siebie, gdyż \(\lambda_s(1/W)=1+O(1/W)\), a moduł pochodnej jest \(O(1/|z|)<1/2\). Bierzemy główne logarytmy. Iteracja od \(W=z\) zbiega lokalnie jednostajnie do rozwiązania holomorficznego. Na nakładkach rozwiązania są zgodne przez jednoznaczność lub zasadę identyczności. Ponieważ \(\lambda_s(1/W)-1\sim1/W\), obie funkcje \(f\) są tam holomorficzne i rosną co najwyżej liniowo. Na dużej rzeczywistej półosi ich pierwsze pochodne są co najwyżej wielomianowe przez oszacowania Cauchy'ego.
+
+\subh{Krok 3. Obrót drogi całkowania}
+Różnica między szeregiem od dużego całkowitego \(N\) i całką
+\[
+ \int_N^\infty x^{-s} f(\log x)\,dx
+      =\int_{\log N}^\infty \exp(-(s-1)z)f(z)\,dz
+\]
+jest holomorficzna dla \(\Re s>0\). Istotnie, na \([n,n+1]\) koszt zastąpienia funkcji jej wartością w \(n\) jest na zwartych zbiorach parametrów najwyżej \(C n^{-1-\Re s}(1+\log n)^M\), przez różniczkowanie.
+
+Dla \(\Im s>0\) obracamy promień od \(\log N\) w dół o \(\theta\in(0,\pi/2)\). Wybieramy sektor trochę szerszy od \(\theta\) i w razie potrzeby zwiększamy \(N\), dodając skończoną sumę. Całka na obróconym promieniu jest holomorficzna dla
+\[
+          (\Re s-1)\cos\theta+(\Im s)\sin\theta>0 .
+\]
+Zgadza się z pierwotną dla \(\Re s>1,\Im s>0\), bo na całym łuku obrotu wykładnik daje jednostajny zanik. Przez zasadę identyczności otrzymane przedłużenia zgadzają się na nakładkach. Biorąc kąty dowolnie bliskie \(\pi/2\), pokrywamy górną strefę (16). Obrót przeciwny daje dolną. Argument nie orzeka o osi rzeczywistej.
+
+\subh{Porównanie z funkcją liczącą potęgi liczb pierwszych}
+Niech \(\Lambda(p^j)=\log p\) dla pierwszego \(p\) i \(j\ge1\), a poza tym \(\Lambda(n)=0\). Dla \(\psi(x)=\sum_{n\le x}\Lambda(n)\) iloczyn Eulera po różniczkowaniu logarytmicznym daje w \(\Re s>1\)
+\[
+ \int_1^\infty \frac{\psi(x)}{x^{s+1}}dx
+       =\frac1s\sum_{n\ge1}\frac{\Lambda(n)}{n^s}
+       =-\frac{\zeta'(s)}{s\zeta(s)}.
+\]
+Zastąpienie tej całki przez \(\sum_{n\ge1}\psi(n)n^{-s-1}\) zmienia ją o funkcję holomorficzną w \(\Re s>0\), bo \(\psi\) jest stała na \([n,n+1)\) i \(\psi(n)\le n\log n\). Tutaj każde nietrywialne zero \(\rho\) krotności \(k\) rzeczywiście daje biegun z residuum \(-k/\rho\). Klasyczne tło podają NIST DLMF,
+\href{https://dlmf.nist.gov/27.4}{§27.4} oraz
+\href{https://dlmf.nist.gov/25.10}{§25.10}.
+
+W szeregach dla deficytu i reszty mechanizm ten jest wykluczony przez (16), niezależnie od położenia zer wewnątrz pasa. To wynik o dwóch określonych transformacjach. Nie dowodzi, że ograniczony błąd całkowitoliczbowy nie może zawierać innej informacji arytmetycznej. Nie implikuje hipotezy Riemanna.
+
+earpage
+\hd{10. Kontrole i dalszy problem}
+\subh{Liczby kontrolne}
+Skrypt \texttt{test\_reszta.py} oblicza obie krzywe przy \(t=0\), następnie wybiera jeden z pięciu rzędów z §5 i dostraja fazę przy dwóch dodatnich argumentach. Dla tabeli przyjmujemy rzeczywiste \(r=T_s(q)\) tylko w kolumnie z \(E_s\), a \(L=\log r\), \(l=\log L\). Wprowadzamy
+\[
+ U=L E_s(r)-l,\qquad
+ V=\frac{4B(T_H(q)-T_s(q))}{(\log q)^2}.
+\]
+Pozostałe dwie kolumny to wartości głównego wyrażenia z (8), bez błędu, po ustawieniu odpowiednio fazy nieparzystej i parzystej. Pierwszą wartość dzielimy przez \(\eps_0^2\).
+\begin{center}\begin{tabular}{rrrrr}
+\hline
+\(\log_{10}q\)& \(U\)& \(V\)& faza nieparzysta po skalowaniu & faza parzysta\\\hline
+20&$-0.45288$&0.80230&$-0.98259$&3.80111\\
+40&$-0.45374$&0.86888&$-1.87215$&3.86003\\
+80&$-0.46199$&0.91843&$-1.42549$&4.05551\\
+160&$-0.47126$&0.95132&$-1.90976$&4.03488\\
+320&$-0.47909$&0.97177&$-1.86898$&3.98403\\\hline
+\end{tabular}\end{center}
+Przewidywane granice to odpowiednio \(-0.495874\ldots\) i \(1\) dla \(U,V\). Obliczenia powtórzono przy dwóch precyzjach. Nie wyliczają rzeczywistych wartości \(m(r)\). Nie sprawdzają też braku wcześniejszego złego znaku na całej półosi ani granic błędu w metodzie konturowej.
+
+\subh{Priorytety niezależnej recenzji}
+W częściach I i II trzeba przede wszystkim sprawdzić rozwiązanie lokalne, przedłużenie geometrii dla ujemnego \(a\) i bilans błędu w wyznaczniku. Nowym miejscem krytycznym jest §3 tej części, gdzie potrzeba jednostajności także dla bardzo małego modułu. W §§4--5 należy sprawdzić pokrycie całej półosi oraz dodatniość obu argumentów po dostrojeniu fazy. Dopiero po tych krokach wolno korzystać z (11). Rozwinięcie w §7 i wniosek zespolony w §9 mają wtedy osobne, krótsze uzasadnienia.
+
+\subh{Następne pytanie}
+Czy \(m(r)=m_{12}(r)\) dla prawie wszystkich całkowitych \(r\) w sensie gęstości naturalnej? Według (12) ewentualne różnice są ograniczone. Sama ograniczoność nie daje rzadkości. Potrzebna byłaby kontrola, jak często minimum odpowiedniego wyznacznika zbliża się do zera na tyle, że dalsze składniki mogą zmienić jego znak. Do dokładnego wyznaczenia \(m(r)\) należy także rozróżnić parzyste i nieparzyste poziomy całkowania.
+\end{document}

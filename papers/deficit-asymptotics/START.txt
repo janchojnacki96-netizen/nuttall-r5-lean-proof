@@ -1,0 +1,21 @@
+Część IV. Trzy możliwe liczby całkowań. Projekt do niezależnej weryfikacji.
+
+Prog.pdf zawiera nowy argument. Reszta_materialy.zip zawiera część III oraz archiwum z częściami I i II. Czytając dowód w całości, należy zacząć od części I. Wnioski są zależne od poprawności wszystkich czterech części.
+
+PDF powstaje po dwukrotnym uruchomieniu xelatex Prog.tex.
+
+Programy wymagają Python 3 i mpmath. Uruchamiaj bez -O.
+python test_prog.py
+python test_prog.py 85
+Oba uruchomienia dały tabelę prog1.txt.
+
+python check_predict.py
+python check_predict.py 85
+Oba uruchomienia dały tabelę pred.txt.
+
+Aby obliczyć prognozę modelową dla własnego r, podaj r w zapisie dziesiętnym. Przykład dla 10 do potęgi 40
+python prognoza.py 10000000000000000000000000000000000000000
+Opcjonalny drugi argument to liczba dodatkowych cyfr roboczych (domyślnie 55).
+rounded oznacza wzór zaokrąglający z §6, center środek z wariantu (10a), candidates trzy liczby wokół środka. slack to zapas w nierówności (10a) dla pierwszego zaakceptowanego punktu.
+
+To obliczenia modelowe bez arytmetyki przedziałowej. Żaden z programów nie certyfikuje minimalnej liczby całkowań. Nie znamy jawnego progu r, od którego obowiązywałyby oszacowania. Dolny limit wejścia w programie jest wyłącznie ustawieniem numerycznym. Dla małych rzędów program może nie znaleźć rozwiązania lub zwrócić błędną prognozę.

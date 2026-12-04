@@ -1,0 +1,392 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. The document is independent of main.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{graphicx,fontspec,amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref}
+\usepackage{needspace}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{navy}{HTML}{173850}
+\hypersetup{pdftitle={Trzy możliwe liczby całkowań},colorlinks=true,urlcolor=teal,linkcolor=navy}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Jądro theta Riemanna}
+\fancyhead[R]{\small\sffamily Część IV do recenzji}
+\fancyfoot[L]{\small 4 grudnia 2026}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{\par\Needspace{6\baselineskip}\medskip\phantomsection\addcontentsline{toc}{section}{#1}{\large\sffamily\bfseries\color{navy}#1}\par}
+\newcommand{\subh}[1]{\par\Needspace{5\baselineskip}{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\src}{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/3f716694b71f3f8810036bf8329b97d329221c2e/papers/limit-two}
+\newcommand{\trn}{\mathrm{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lq}{\ell}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\linespread{1.07}\selectfont
+\begin{document}
+{\sffamily\color{teal}\bfseries PROJEKT JANA CHOJNACKIEGO \quad CZĘŚĆ IV\par}
+{\huge\sffamily\bfseries\color{navy}Trzy możliwe liczby całkowań i dokładna równość dla prawie wszystkich rzędów\par}
+
+\textbf{Status.} Proponowany dowód zależny od analitycznych oszacowań części I--III, bez niezależnej recenzji. Odsyłacze dotyczą odpowiednio plików \texttt{Dowod\_deficytu.pdf}, \texttt{Tempo.pdf} i \texttt{Reszta.pdf}. W szczególności sama nierówność \(<20\) z części III nie wystarcza do uzyskania poniższych wniosków.
+
+\hd{1. Wynik i zakres}
+Przez \(m(r)\) oznaczamy najmniejszą całkowitą liczbę całkowań ogonowych wymaganą do \(RR_r\) dla pełnego jądra theta, przez \(m_{12}(r)\) tę samą liczbę dla jądra złożonego tylko ze składników \(n=1,2\). Definicje podano w I.§1 i III.§6. W tej części przedstawiamy argument prowadzący do trzech wniosków.
+
+\textbf{A. Wszystkie dostatecznie duże rzędy.}
+\[
+                 \boxed{|m(r)-m_{12}(r)|\le2.}                  \tag{1}
+\]
+W §5 podajemy nawet jedną całkowitą prognozę \(N(r)\), obliczaną z modelu dwóch punktów, dla której obie liczby leżą w zbiorze
+\(\{N(r)-1,N(r),N(r)+1\}\). Nie wyznaczamy progu ważności.
+
+\textbf{B. Prawie wszystkie rzędy.} Dla jawnej funkcji zaokrąglanej w §6 otrzymujemy
+\[
+ \boxed{\#\{r\le X:m(r)\ne m_{12}(r)\}
+                  =O(X/\log X).}                                \tag{2}
+\]
+Poza zbiorem tej samej maksymalnej wielkości wzór daje obie liczby dokładnie. W szczególności odsetek wyjątków dąży do zera. Nie wiadomo z tego, czy istnieje choćby jeden wyjątek dowolnie daleko.
+
+\textbf{C. Dlaczego pojawia się liczba dwa?} Naruszenie warunku znaku w jednym jądrze może być granicznie słaba. Obniżając poziom całkowania o jeden albo dwa i korygując argument, można wymusić wyraźną porażkę w obu jądrach. Pozwala to porównywać ich minima nawet przy bardzo małych wyznacznikach. Dodatkowo uwzględniamy poziomy nieparzyste.
+
+Wszystkie logarytmy są naturalne. Duże \(O\) oznacza ograniczenie modułu przez stałą razy podaną funkcję, a \(o(1)\) zbieżność do zera. Stałe w analizie lokalnej mogą zależeć od ustalonej szerokości rozważanego przedziału, wspólnie dla obu jąder.
+
+\hd{2. Dane wejściowe i poziomy nieparzyste}
+Używamy \(B=2\log2\), \(C=9/4-\log4\), \(q=m/2\), \(\lambda=p/q\), gdzie \(m\) jest badanym poziomem, a \(p\) rzędem minoru. Zatem \(2q\) jest całkowite, natomiast \(q\) może być połówkowe. Parametr \(\eps=\eps(q,t)\) spełnia
+\[
+ \eps^{-1}-\log\eps=\log q+C-1-\log\pi-4t,\qquad
+ \eps_0(q)=\eps(q,0).
+\]
+Dla przypomnienia z III.§2, \(S_*=F+iG\) jest wartością fazy drugiego składnika w górnym punkcie stacjonarnym z lokalną gałęzią zerującą w końcu łuku część pochodzącą z \(\varphi\). W tej części \(G=\Im S_*\). Używamy prefaktora \(P\) z II.(19) oraz wielkości
+\[
+ \begin{aligned}
+ H&=q F(\eps,\lambda)-\tfrac12\log q-\tfrac32\log\eps+\log|P(\eps,\lambda)|,\\
+ \Theta&=q G(\eps,\lambda)+\arg P(\eps,\lambda),\qquad
+ Z_*=\exp(H+i\Theta).
+ \end{aligned}
+\]
+Wszystkie fazy rozwijamy ciągle, z tą samą lokalną gałęzią przy zmianie parametrów. Dla niecałkowitego \(p\) używamy jedynie tych funkcji pomocniczych.
+
+Niech \(T(q)=T_H(q)=q\lambda_H(q)\), gdzie
+\(H(q,\eps_0(q),\lambda_H(q))=0\). Z III.§2
+\[
+ T'(q)=1+\eps_0(q)+O(\eps_0^2),\qquad Q=T^{-1}.
+\]
+Dla dowolnego z obu jąder symbol \(m_i(r)\) oznacza jego minimum. Przez III.(11) wiemy już, że
+\[
+                 -16<m_i(r)-2Q(r)<4.                            \tag{3}
+\]
+W tej nierówności wystarczyła analiza parzystych poziomów.
+
+\subh{Sprawdzenie zakresu indeksów w częściach I--III}
+Potrzebujemy lokalnej formuły także dla nieparzystego \(2q\). Wskazujemy wszystkie istotne warunki całkowitości.
+\begin{itemize}
+\item Rzeczywiste całki i pochodne z I.§§2--3 wymagają całkowitości \(2q\), \(p\) i wynikających z nich wykładników \(2q-p+j\) oraz indeksów dwumianowych. Parametr rozkładu gamma wynosi \(2q\). Wszystkie porównania wielkości działają bez zmiany.
+\item W I.§4 czynnik całkowania to \(z^{-2q}\), również dla nieparzystego wykładnika. Skalowanie momentów jest niezerowe. Znak odpowiedniego wyznacznika na prawym końcu ustala I.§2, bez używania parzystości.
+\item W I.§§5--9 i II.§3 jednowartościowość wymaga całkowitości \(p=q\lambda\) w potędze \(v^{-p}\). Skoki fazy o \(2\pi i\lambda\) znikają po pomnożeniu przez \(q\) i eksponentowaniu. Dla kontynuacji wagi wokół zera znaczenie ma \(2q\) w \(w^{-2q}\). Połówki wykładników w konstrukcji lokalnej używają ustalonej gałęzi przy danym końcu. Sprzężenie skoków wymaga \(\exp(2\pi i p)=1\).
+\item Rozwinięcie wyznacznika w II.§§4--8 ma wymiar \(p\). Oszacowania na łukach i w III.§§3--4 dotyczą parametrów ciągłych po spełnieniu powyższych warunków. Poziomy zmieniające się o pół jednostki w \(q\) są więc dopuszczalne.
+\end{itemize}
+W szczególności na każdym z tych poziomów wszystkie podpisane wyznaczniki pochodnych o rzędzie \(p\le T(q)-1\) są dodatnie na całej półosi, przez III.§4.
+
+\hd{3. Jednolite współrzędne przy progu}
+Ustalamy duże całkowite \(r\) i oznaczamy
+\[
+ Q=Q(r),\quad e=\eps_0(Q),\quad
+ \theta=\Theta(Q,e,r/Q),\quad d=Q-q,\quad j=r-p,\quad
+ y=q(\eps-\eps_0(q)).
+\]
+Litera \(e\) oznacza tu mały parametr, \(e\sim1/\log r\). Warunek \(y\ge0\) dokładnie odpowiada \(t\ge0\), bo \(\partial_t\eps=4\eps^2/(1+\eps)\).
+Dla ograniczonych \(d,j,y\) zachodzi
+\[
+ \begin{aligned}
+ H&=2Be(d-j-y)+O(e^2),\\
+ \Theta&=\theta-2By+O(e),\qquad \partial_y\Theta=-2B+O(e).
+ \end{aligned}                                                   \tag{4}
+\]
+Potrzebna jest dokładniejsza informacja o zmianie fazy przy stałym \(y\). Dla ograniczonych przesunięć \(s,k\), przy \(q'=q-s,\ p'=p-k\),
+\[
+ \Theta(q',p',y)-\Theta(q,p,y)=2Be s+O(e^2).                   \tag{5}
+\]
+W (5) zapis z argumentami \(q,p,y\) oznacza podstawienie \(\eps=\eps_0(q)+y/q,\ \lambda=p/q\).
+
+\subh{Wyprowadzenie}
+Przez III.(3)--(4) i III.§2 w rozważanym otoczeniu
+\(H_\lambda=2Bqe(1+O(e))\), \(H_\eps=-2Bqe(1+O(e))\).
+Ponadto \(p-T(q)=d-j+O(e)\). Całkując od zera \(H\) przy tym samym \(q\), dostajemy pierwszy wzór (4).
+Z II.§5 mamy analityczne rozwinięcie
+\[
+ G=-B\eps b+O(\eps^3),\qquad b=\sqrt{R^2-a^2}.
+\]
+Przy \((\eps,\lambda)=(0,1)\) zachodzi \(R=2,\ R_\lambda=0,\ a=0\), więc \(b_\lambda=0\). W naszym zakresie
+\[
+ G=-2Be+O(e^2),\quad G_\lambda=O(e^2),\quad G_\eps=-2B+O(e).
+\]
+Ważna jest poprawa \(G_\lambda=O(e^2)\) względem wystarczającego dawniej \(O(e)\). Przy stałym \(p,y\) mamy
+\(q\,\partial_q\eps=-\eps_0(q)^2/(1+\eps_0(q))-y/q\)
+i \(q\,\partial_q\lambda=-\lambda\).
+Różniczkując \(qG+\arg P\), dostajemy zatem pochodną po \(q\) równą \(-2Be+O(e^2)\). Przy stałych \(q,y\) pochodna po \(p\) jest \(O(e^2)\). Pochodne argumentu \(P\) w pierwotnych parametrach są ograniczone przez II.§8. Daje to (5), a różniczkowanie po \(y\) kończy (4).
+
+\subh{Dokładny model i jego błąd}
+Oznaczamy przez \(D\) rzeczywiste wyrażenie
+\[
+ D=|1+\exp(H+i\Theta)|^2-\beta^2\exp(2H),\qquad
+ \beta=\frac{|\sinh(2\Re g(w_*))|}{2\Im w_*\,|g'(w_*)|},
+ \quad g(w)=\tfrac14\log\frac{w-A}{w-\bar A}.
+\]
+Z II.§8 i III.§3 dla obu jąder mamy przy ograniczonych \(d,j,y\)
+\[
+ \mathcal Q_i=D+O(q^{-1/5}(\log q)^M),\qquad
+                 \beta=Be+O(e^2).                               \tag{6}
+\]
+Tu \(\mathcal Q_i\) jest ilorazem wyznacznika momentów badanego jądra i pierwszego składnika theta. Mianownik jest niezerowy przez II.§3. Istotnie, parametry różnią się od punktu \(H=0\) przy \(t=0\) o \(O(1/q)\) w \(\eps,\lambda\), więc spełniają III.(7), w tym \(H\le1\). Błąd w (6) jest mniejszy od dowolnej ustalonej potęgi \(e\) w sensie małego \(o\).
+
+\subh{Dlaczego poszukiwanie można ograniczyć do zwartego przedziału}
+Dla \(|d|\le12\) załóżmy porażkę \(RR_r\) na poziomie \(2q\) dla jednego jądra. Wtedy jakiś podpisany wyznacznik pochodnych rzędu \(p\le r\) musi mieć zero na półosi. Inaczej wszystkie byłyby dodatnie przez I.§2 dla dużych argumentów i ciągłość, a lemat 1 z części I dawałby \(RR_r\). Dla tego zera \(p>T(q)-1\), więc \(0\le j\le15\) dla dużych \(r\).
+
+Pokażemy, że zero wymaga \(0\le y\le50\). Przez I.§2 i pierwszy przypadek III.§4 pozostaje tylko \(X\le A_0q,\ a<\eps_0(q)^3\). Argument zwartości III.§4 nadal daje \(\eps\to0,\lambda\to1\), bo \(\lambda=\lambda_H(q)+O(1/q)\). Przy \(t=0\) mamy \(a=-2B^2\eps_0(q)^3/3+O(\eps_0(q)^4)\). Korzystając z \(a_\eps>1\), w całym pozostałym zakresie dostajemy \(\eps-\eps_0(q)=O(\eps_0(q)^3)\) i obustronny warunek na \(a\) z III.(7). Przy \(y=0\) mamy z (4) \(H\le (24B+o(1))e\). Wzdłuż tego przedziału \(\partial_y H=(-2B+o(1))e\) przez III.(4). Zatem wszędzie \(H\le1\). Dla \(y\ge50\) mamy \(H\le-3Be\), a III.(8) daje
+\[
+ \mathcal Q_i\ge (1-\exp H)^2-\beta^2\exp(2H)+o(e^2)>0.
+\]
+To wyklucza zero, bo mianownik jest niezerowy. W szczególności porażka pociąga za sobą istnienie punktu z \(D\le e^3\) w opisanym prostokącie, przez (6).
+
+Odwrotnie, gdy \(\mathcal Q_i<0\) z ujemnym zapasem w zakresie ograniczonych \(d,j,y\), otrzymujemy porażkę dla danego jądra. Istotnie, zwiększając \(y\) o ograniczoną wartość, można ustawić fazę na parzystej wielokrotności \(\pi\) przez (4). Wtedy iloraz jest dodatni. Jego mianownik nie znika pomiędzy punktami, więc jeden z podpisanych wyznaczników jest ujemny. Ewentualny punkt brzegowy \(y=0\) przesuwamy nieznacznie do wnętrza przez ciągłość. Zlewanie węzłów jak w II.§2 kończy argument.
+
+\hd{4. Przeniesienie możliwej porażki o jeden lub dwa poziomy}
+Niech \(D\le e^3\) przy ograniczonych \(d,j,y\), \(p\le r,\ y\ge0\).
+Wybieramy najbliższą nieparzystą wielokrotność \(\pi\), oznaczając ją przez \(\omega\). Definiujemy
+\[
+             h=\frac{H}{2Be},\qquad z=\frac{\Theta-\omega}{2Be}.
+\]
+Mamy \(H=O(e)\). Z tożsamości
+\[
+ |1+\exp(H+i\Theta)|^2=(1-\exp H)^2+
+                4\exp H\sin^2((\Theta-\omega)/2)
+\]
+wynika \(\Theta-\omega=O(e)\). Po rozwinięciu
+\[
+ \frac{D}{(2Be)^2}=h^2+z^2-\tfrac14+O(e),\qquad
+                     h^2+z^2\le\tfrac14+O(e).                    \tag{7}
+\]
+Wzór na \(D\) działa też w odwrotnym kierunku przy ograniczonych \(h,z\). Wystarczy zatem znaleźć punkt ściśle wewnątrz koła o promieniu \(1/2\), z ustalonym zapasem niezależnym od \(r\).
+
+Przechodzimy do \(q'=q-s,\ p'=p-k\), gdzie \(s\in\{1/2,1\}\) i \(k\in\{0,1\}\). Zmieniamy jednocześnie argument według reguły
+\[
+                    y'=\max(0,y+e(z+s)).
+\]
+Dla nowego poziomu używamy jego własnego \(\eps_0(q')\) w definicji \(y'\). Skala \(e=\eps_0(Q(r))\) pozostaje ta sama. Z (4)--(5) mamy dla tej samej wielokrotności \(\omega\)
+\[
+ h'=h+s-k+O(e),\qquad
+ z'=z+s-\frac{y'-y}{e}+O(e)=O(e).                              \tag{8}
+\]
+Ostatnia równość obejmuje obcięcie do zera. Istotnie, z (7) mamy \(z+s\ge-O(e)\), bo \(s\ge1/2\). Dlatego ujemna część \(y+e(z+s)\) jest najwyżej rzędu \(e^2\). To zapewnia legalność przesunięcia na półosi.
+
+Pozostaje wybór przesunięcia poziomu i rzędu.
+\begin{itemize}
+\item Gdy \(|h|\le1/4\), bierzemy \(s=1,\ k=1\). Wtedy \(h'=h+O(e)\).
+\item Gdy \(h>1/4\), bierzemy \(s=1/2,\ k=1\). Wtedy \(h'=h-1/2+O(e)\).
+\item Gdy \(h<-1/4\), bierzemy \(s=1/2,\ k=0\). Wtedy \(h'=h+1/2+O(e)\).
+\end{itemize}
+W każdym przypadku \(|h'|\le1/4+O(e)\), \(p'\le r\) oraz \(p'\ge1\) dla dużych \(r\). Zatem dla obu jąder
+\[
+ \frac{\mathcal Q_i'}{(2Be)^2}\le-\frac3{16}+O(e)<0 .            \tag{9}
+\]
+Prim oznacza tu nowy punkt, nie pochodną. Przez ostatni akapit §3 oba jądra tracą \(RR_r\) na poziomie \(2q-1\) albo \(2q-2\). Ponieważ całkowanie zachowuje \(RR_r\), w obu przypadkach mamy porażkę na poziomie \(2q-2\).
+
+\subh{Wniosek bez żadnego zaokrąglania fazy}
+Weźmy \(M=\max(m(r),m_{12}(r))\). Na poziomie \(2q=M-1\) przynajmniej jedno jądro zawodzi. Przez (3) mamy \(|d|\le12\). Według §3 istnieje miejsce z \(D\le e^3\), więc oba jądra zawodzą na poziomie \(M-3\). Ich minima są co najmniej \(M-2\). To daje (1).
+
+\hd{5. Jedna prognoza z błędem co najwyżej jeden}
+Możemy całkowicie wyeliminować nieznane minima z wyboru środka przedziału. Dla danego \(r\) sprawdzamy tylko następujące poziomy i punkty
+\[
+ n\in\mathbb Z,\quad |n-2Q|\le24,\quad q=n/2,\qquad
+ j=0,\ldots,15,\quad p=r-j,\quad 0\le y\le50 .
+\]
+Definiujemy \(N(r)\) jako największy taki \(n\), dla którego istnieją \(j,y\) z \(D\le e^3\). Używamy dokładnego \(D\) z §3, a nie przybliżenia z (7).
+
+Zbiór nie jest pusty, ponieważ zawiera \(m_i(r)-1\) dla obu jąder. Stąd \(m_i(r)\le N(r)+1\). Z kolei §4 dla każdego zakwalifikowanego \(n\) daje \(m_i(r)>n-2\). Zatem
+\[
+ \boxed{N(r)-1\le m(r),m_{12}(r)\le N(r)+1.}                   \tag{10}
+\]
+
+\subh{Wariant ze skończoną siatką}
+Zamiast przeszukiwać cały odcinek, można wziąć oba końce i równomierną siatkę z krokiem najwyżej \(e^3\), przy kryterium \(D\le e^3\). Dla punktu świadczącego o zerze z §3 mamy \(D=o(e^3)\) przez (6), a w jego otoczeniu wielkości \(e^3\) mamy \(D_y=O(e)\). Istotnie, czynnik \(1+Z_*\) jest \(O(e)\), pochodne \(H_y,\Theta_y\) są ograniczone, a \(\beta_y\) jest ograniczona z jawnego wzoru na \(\beta\) i II.§5. Dokładniej, \(\beta/\eps\) jest gładka przy parametrach granicznych po wyłączeniu potęg \(\eps\) z \(w_*-A\) i \(g'\). Błąd od siatki wynosi więc \(O(e^4)\). Z drugiej strony każdy przyjęty punkt nadal daje (9). Wersja siatkowa ma zatem tę samą gwarancję (10), choć jej środek może być inny.
+
+Przy obliczeniach przybliżonych można użyć dowolnego progu między \(e^3/2\) a \(2e^3\), ponieważ oba kierunki dowodu mają zapas. Potrzebna jest wtedy kontrola błędu numerycznego.
+
+\subh{Wariant ze stałą liczbą kandydatów na poziom i rząd}
+Istnieje też prostsza lista punktów. Dla tych samych \(n,j\) bierzemy \(y=0\) oraz wszystkie miejsca w \(0\le y\le51\), w których dokładna \(\Theta\) trafia w nieparzystą wielokrotność \(\pi\). Ich liczba jest jednostajnie ograniczona, bo \(\partial_y\Theta=-2B+O(e)\). Przyjmujemy poziom, jeśli choć w jednym takim punkcie
+\[
+                        h^2+z^2\le1/4+\sqrt e .                 \tag{10a}
+\]
+Największy przyjęty poziom również daje środek z gwarancją (10).
+
+Aby to zobaczyć, wychodzimy z punktu w \([0,50]\) spełniającego (7). Gdy rozwiązanie \(\Theta=\omega\) leży na prawo, znajduje się w odległości \(O(e)\) i mieści się w przedłużonym przedziale. W drugim kierunku idziemy do rozwiązania lub zatrzymujemy się w zerze. W każdym przypadku moduł \(z\) nie wzrasta, a \(h\) zmienia się o \(O(e)\) przez \(\partial_y H=O(e)\). Punkt trafia zatem na listę i spełnia (10a). W drugą stronę dla każdego punktu spełniającego (10a) działa ten sam wybór w §4. W (8) obcięcie do zera może teraz kosztować \(O(\sqrt e)\) w \(z'\), ale nadal \(z'=o(1)\) i \(|h'|\le1/4+o(1)\). Zapas w (9) pozostaje ściśle ujemny.
+
+W tym wariancie ograniczona jest liczba rozwiązywanych równań skalarnych. Wymagana precyzja może rosnąć wraz z \(r\). Żaden wariant nie podaje efektywnego progu rozmiaru \(r\).
+
+\hd{6. Dokładny wzór poza dwoma wąskimi zbiorami}
+Niech \(\{x\}=x-\lfloor x\rfloor\), \(\|x\|_{\mathbb Z}\) oznacza odległość do najbliższej liczby całkowitej. Wprowadzamy
+\[
+ P_0=\frac{\pi}{B},\qquad
+ u=\left\{\frac{\theta-\pi}{2\pi}\right\},\qquad
+ y_0=P_0 u,\qquad A_r=2Q-2y_0+1 .
+\]
+Punkt \(y_0\) to pierwsza nieujemna wartość \(y\), dla której przybliżona faza \(\theta-2By\) trafia w nieparzystą wielokrotność \(\pi\). Łącznie z (4) daje to prosty wzór zaokrągleniowy.
+
+\textbf{Twierdzenie.} Istnieje stała \(K\), dla której przy wszystkich dostatecznie dużych \(r\) spełniających
+\[
+       \min(u,1-u)>Ke,\qquad \|A_r\|_{\mathbb Z}>Ke             \tag{11}
+\]
+zachodzi
+\[
+                  \boxed{m(r)=m_{12}(r)=\lceil A_r\rceil.}       \tag{12}
+\]
+
+\textbf{Dowód wystarczalności poziomu.}
+Bierzemy \(2q=\lceil A_r\rceil\). Tu \(|d|\le12\), a dokładniej
+\[
+ d=y_0-\tfrac12-\tfrac12(\lceil A_r\rceil-A_r)
+           <y_0-\tfrac12-Ke/2 .
+\]
+Gdyby jedno jądro zawodziło, z §3 i (7) mielibyśmy
+\[
+ |d-j-y|\le\tfrac12+O(e),\qquad
+ y=y_0+kP_0+O(e)\quad(k\in\mathbb Z),\qquad y\ge0,\quad j\ge0.
+\]
+Dla dostatecznie dużego \(K\) pierwsza nierówność (11) wyklucza \(k<0\). Stąd \(d\ge y_0-1/2-O(e)\), sprzecznie z wyborem \(K\). Stałe w błędach pochodzą ze stałego prostokąta §3 i nie zależą od \(K\).
+
+\textbf{Dowód porażki o poziom niżej.}
+Teraz \(2q=\lfloor A_r\rfloor\), \(p=r\). Wtedy
+\[
+ d=y_0-\tfrac12+\tfrac12\{A_r\}.
+\]
+Na mocy (4) i oddalenia \(y_0\) od zera istnieje \(y=y_0+O(e)>0\) z fazą dokładnie nieparzystą. Rzeczywiście pochodna \(\Theta_y\) jest oddzielona od zera, a błąd w \(y_0\) jest \(O(e)\). Przy tym argumencie \(z=0\) oraz
+\[
+ h=-\tfrac12+\tfrac12\{A_r\}+O(e).
+\]
+Przez drugą nierówność (11) i duży wybór \(K\) wielkość \(h^2-1/4\) jest ujemna z zapasem dominującym błąd \(O(e)\) w (7) oraz przeskalowany błąd (6). Zatem oba ilorazy są ujemne. Przez §3 oba jądra zawodzą. Monotoniczność względem całkowania kończy dowód (12).
+
+\hd{7. Jak często zaokrąglenie jest niejednoznaczne?}
+Żeby dowieść (2), nie wystarczy przypuszczać, że fazy są losowe. Pokażemy potrzebne oszacowanie sum wykładniczych. Dla rzeczywistego dużego \(x\) oznaczamy
+\[
+ U(x)=\frac{\Theta(Q(x),\eps_0(Q(x)),x/Q(x))-\pi}{2\pi},
+ \qquad V(x)=2(Q(x)-x).
+\]
+Dla całkowitego \(r\) mamy \(u=\{U(r)\}\) oraz
+\(\|A_r\|_{\mathbb Z}=\|V(r)-2P_0\{U(r)\}\|_{\mathbb Z}\).
+Wystarczy więc oszacować liczbę wizyt pary części ułamkowych w dwóch cienkich pasach kwadratu jednostkowego. Pierwszy pas otacza jego krawędź pionową, drugi składa się z otoczeń skończenie wielu odcinków prostych o nachyleniu \(2P_0\).
+
+\subh{Pochodne dwóch faz}
+Piszmy \(\delta=\eps_0(x)\sim1/\log x\), \(c=B^3/(6\pi)>0\) i
+\(W_1=U-BV/(2\pi)\). Wykażemy gładkie rozwinięcia
+\[
+ \frac{V(x)}x=-2\delta+O(\delta^2),\qquad
+ \frac{W_1(x)}x=c\delta^3+O(\delta^4).                          \tag{13}
+\]
+Przez gładkość rozumiemy, że obie reszty są wskazanymi potęgami razy funkcje gładkie od strony \(\delta\ge0\) z ograniczonymi pochodnymi każdego ustalonego rzędu blisko zera. To ważne, bo wiodące pochodne obu faz są proporcjonalne.
+
+Najpierw przyjmijmy \(q=Q(x)\), \(\eps=\eps_0(q)\).
+Z równania na \(W\) części III
+\[
+ q=\eps^{-1}\exp(1/\eps-C+1+\log\pi).
+\]
+Po podzieleniu równania \(H=0\) przez \(q\eps\) otrzymujemy
+\[
+ \frac{F(\eps,\lambda)}{\eps}=
+ \frac{\tfrac12\log q+\tfrac32\log\eps-\log|P|}{q\eps}.
+\]
+Prawa strona jest gładka po przedłużeniu zerem w \(\eps=0\) i wszystkie jej pochodne tam znikają przez czynnik \(\exp(-1/\eps)\). Lewa strona jest analityczna, a jej pochodna po \(\lambda\) w punkcie \((0,1)\) wynosi \(2B\) przez III.§2. Twierdzenie o funkcji uwikłanej daje gładką \(\lambda=\lambda_H(q)\) o tych samych współczynnikach Taylora co \(\lambda_s(\eps)\), bo prawe strony ich równań różnią się o funkcję płaską w zerze. Dla zastosowania twierdzenia można przedłużyć tę płaską poprawkę przez zero również na ujemne argumenty.
+
+Z III.(3), III.§7 i II.§5 wynika
+\[
+ \lambda-1=\eps R/2+B^2\eps^3/3+O(\eps^4),\qquad
+ G=-B\eps b-B^3\eps^3/3+O(\eps^4).
+\]
+W drugim wzorze użyliśmy granicznej wartości jeden lokalnego współczynnika \(H_{\rm loc}(0)\) w II.§5. Ponieważ \(a=O(\eps^3)\), mamy \(b=R+O(\eps^6)\). Stąd
+\[
+ \frac{2\pi W_1(x)}q
+ =G+2B(\lambda-1)+\frac{\arg P-\pi}{q}
+ =\tfrac13B^3\eps^3+O(\eps^4).
+\]
+Ostatni ułamek jest płaski. Także \(V/x=2(1/\lambda-1)\). Wreszcie \(x=q\lambda\) i \(\eps=\delta v\), gdzie
+\[
+ 1/v-1-\delta\log v=-\delta\log\lambda .
+\]
+Tu \(\lambda\) jest właśnie otrzymaną funkcją \(\eps=\delta v\). Przy \(\delta=0,v=1\) pochodna równania po \(v\) jest niezerowa. Zatem \(v\) jest gładkie z granicą jeden. Daje to (13) wraz z deklarowaną regularnością.
+
+Z \(x\delta'=-\delta^2/(1+\delta)\) i (13) otrzymujemy
+\[
+ V''=\frac{2\delta^2}{x}(1+O(\delta)),\qquad
+ W_1''=-\frac{3c\delta^4}{x}(1+O(\delta)).
+\]
+Różniczkując iloraz (pozostające funkcje są gładkie po wyłączeniu potęg), uzyskujemy
+\[
+ L(x)=\frac{U''(x)}{V''(x)}
+ =\frac B{2\pi}-\frac{3c}{2}\delta^2+O(\delta^3),\qquad
+ L'(x)=\frac{3c\delta^3}{x}(1+O(\delta)).                        \tag{14}
+\]
+Właśnie ta mała zmiana ilorazu pozwala kontrolować także bliskie proporcje częstotliwości bez żadnego założenia o niewymierności stałych.
+
+\subh{Jednostajne sumy wykładnicze}
+Niech \(D=\log X\) w reszcie tego paragrafu. Dla całkowitych \((h,k)\ne(0,0)\), \(|h|,|k|\le D^2\), kładziemy \(f=hU+kV\). Wykażemy
+\[
+ \left|\sum_{X<n\le2X}\exp(2\pi i f(n))\right|
+                       \le C X D^{-10}.                          \tag{15}
+\]
+Z (14) mamy \(f''=V''(k+hL)\). Jeżeli \(h\ne0\), usuwamy podprzedział, gdzie \(|k+hL|<D^{-15}\). Jego długość jest \(O(XD^{-12})\) przez dolne ograniczenie \(|L'|\ge c_1/(XD^3)\). Dla \(h=0\) nic nie usuwamy. Na każdym z co najwyżej dwóch pozostałych przedziałów \(f'\) jest monotoniczna i
+\[
+             \frac{c_2}{XD^{17}}\le|f''|\le\frac{C_2}X .
+\]
+Wobec tego zakres \(f'\) ma ograniczoną długość. Usuwamy teraz części, gdzie \(f'\) jest bliżej niż \(\eta=X^{-1/4}\) od liczby całkowitej. Ich liczba jest ograniczona, o łącznej długości \(O(X^{3/4}D^{17})\). Koszt usuniętych liczb całkowitych oraz zaokrągleń brzegów mieści się w prawej stronie (15) dla dużego \(X\).
+
+Na każdym pozostałym odcinku \(f'\) leży między \(j+\eta\) i \(j+1-\eta\) dla pewnego całkowitego \(j\). Pomijając co najwyżej dwa punkty brzegowe, różnice \(d_n=f(n+1)-f(n)\) leżą w tym samym przedziale i są monotoniczne. Dla \(z_n=\exp(2\pi i f(n))\) piszemy
+\[
+ z_n=(z_n-z_{n+1})\bigl(1-\exp(2\pi i d_n)\bigr)^{-1}.
+\]
+Mnożnik po prawej ma moduł i całkowitą wariację \(O(1/\eta)\), gdyż jest równy \((1+i\cot(\pi d_n))/2\). Sumowanie przez części daje \(O(1/\eta)\) na odcinek, co kończy dowód (15).
+
+\subh{Zliczanie punktów w pasach}
+Dla pełności podajemy przejście od (15) do (2). Na bloku \(X<r\le2X\) mamy \(e\asymp1/D\). Zbiór, w którym (11) może zawieść, mieści się w otoczeniu szerokości \(C_3/D\) wspomnianych odcinków na torusie jednostkowym. Poszerzmy je jeszcze o \(2/D\) w metryce maksimum. Powstały zbiór \(S\) ma pole \(O(1/D)\).
+
+Dla \(M=\lfloor D^2\rfloor\) bierzemy nieujemne jądro Fejéra
+\[
+ F_M(t)=\frac1M\left|\sum_{j=0}^{M-1}\exp(2\pi i jt)\right|^2 .
+\]
+Ma całkę jeden na okresie, częstości mniejsze niż \(M\) co do modułu i masę \(O(D/M)\) dla \(\|t\|_{\mathbb Z}>1/D\), przez oszacowanie \(F_M(t)\le1/(4M\|t\|_{\mathbb Z}^2)\). Splot wskaźnika \(S\) z iloczynem dwóch takich jąder jest więc co najmniej \(1/2\) w każdym punkcie wyjątkowym dla dużego \(X\). Jego wyraz stały jest polem \(S\), a moduł każdego współczynnika jest najwyżej jeden przez nieujemność i normalizację.
+
+Sumując ten wielomian trygonometryczny na parach \((U(r),V(r))\) i stosując (15) do co najwyżej \(4M^2\) niezerowych częstości, otrzymujemy dla liczby wyjątków
+\[
+ O(X/D)+O(M^2 XD^{-10})=O(X/D).
+\]
+Sumowanie po blokach połówkowych do \(\sqrt X\) oraz trywialne oszacowanie pozostałych \(\sqrt X\) liczb daje (2). Dowodzi to również dokładności wspólnego wzoru (12) poza zbiorem wielkości \(O(X/\log X)\).
+
+\clearpage
+\hd{8. Kontrola modelu i pozostała trudność}
+\subh{Przykłady numeryczne}
+Skrypt \texttt{test\_prog.py} rozwiązuje równanie na \(Q(r)\), oblicza \(y_0\), a następnie testuje jeden punkt dla \(p=r\) na każdym z dwóch kolejnych poziomów \(n-1,n\), gdzie \(n=\lceil A_r\rceil\). Dobiera \(y\) przez dokładną fazę modelu odpowiadającą pierwszemu przybliżonemu trafieniu. Przenosi też punkt z niższego poziomu według §4. Kolumny \(D_-,D_+,D_{\rm po}\) pokazują \(D/(2Be)^2\) w tych trzech miejscach.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+\(\log_{10}r\)&\(y_0\)&\(\{A_r\}\)&\(D_-\)&\(D_+\)&\(D_{\rm po}\)\\\hline
+40&1.82323&0.15658&$-0.06593$&0.57471&$-0.23868$\\
+80&0.69388&0.36898&$-0.14660$&0.40779&$-0.21453$\\
+120&1.39723&0.64368&$-0.21557$&0.20844&$-0.21556$\\
+160&1.41703&0.41157&$-0.16148$&0.37763&$-0.20707$\\
+240&0.33977&0.96252&$-0.24856$&0.01962&$-0.24856$\\\hline
+\end{tabular}
+\end{center}
+Obliczenia powtórzono z 30 dodatkowymi cyframi precyzji. Dodatni znak w jednym punkcie wyższego poziomu nie dowodzi dodatniości na półosi. Skrypt nie oblicza pełnych wyznaczników ani prognozy \(N(r)\) z całego przeszukiwania w §5. Nie certyfikuje wzoru dla wymienionych skończonych \(r\). W szczególności definicja \(N(r)\) i dowód (10) mają charakter asymptotyczny.
+
+\subh{Osobny program wyznaczający trzy kandydatury}
+Plik \texttt{prognoza.py} rozwiązuje równania z wariantu (10a). Dla każdego \(r\) podaje środek trzech kandydatur oraz osobno wynik zaokrąglenia z (12). Przeszukuje poziomy malejąco. Wystarczy szukać do \(y\le d-j+1\), gdyż z (10a) i (4) wynika \(d-j-y\ge-1/2-o(1)>-1\) dla dużych \(r\). Oprócz \(y=0\) sprawdzane są trafienia w nieparzyste wielokrotności fazy w tym zakresie. W kolejności wierszy tabeli różnice między środkiem prognozy i \(\lceil A_r\rceil\) wyniosły \(-1,-1,-1,-1,0\). To kontrola spójności na poziomie modelu. Program stosuje liczby zmiennoprzecinkowe o zwiększonej precyzji. Przy wyniku bliskim granicy kwalifikacji należy sprawdzić stabilność, a do certyfikacji potrzebne byłyby też jawne oszacowania analityczne.
+
+\subh{Co pozostało do sprawdzenia}
+Dowód wymaga niezależnego audytu oszacowań z poprzednich części. W tej części najważniejsze są przejście na nieparzyste poziomy w §2, znak przesunięcia fazy w (5), kontrola brzegu \(y=0\) w (8) i trzeciorzędowy składnik w (13). Wynik jednolity (1) nie zależy od argumentu o częstości z §7.
+
+\subh{Dlaczego nadal możliwa jest różnica dwóch?}
+W przypadku \(|h|\) bliskiego zeru przejście o jeden poziom, czyli \(s=1/2\), daje nowe \(h'\) blisko \(1/2\) albo \(-1/2\). To brzeg obszaru ujemnego znaku. Sam rachunek wiodący nie rozstrzyga wówczas porażki. Przejście o dwa poziomy daje ścisły zapas. Żeby uzyskać jednolitą granicę jeden tą drogą, trzeba porównać dwa sąsiednie rzędy w tym przypadku granicznym, także gdy optymalny argument wypada tuż poza półosią.
+
+Nie znaleziono w tym argumencie przykładu, w którym minima na pewno się różnią dla dowolnie dużych rzędów. Ograniczenie dwa nie jest twierdzeniem o optymalności. Równość poza zbiorem gęstości zero pozostawia otwartą możliwość zarówno skończenie, jak i nieskończenie wielu wyjątków.
+\end{document}
