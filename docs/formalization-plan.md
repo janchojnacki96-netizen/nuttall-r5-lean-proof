@@ -1164,3 +1164,7 @@ Lean checked the exact coarse and exceptional-band arithmetic for ranks 285–28
 ### 2026-12-03 23:46 UTC: whole-axis signs for 23, 28 and 48–53
 
 The exact Lean builds checked strict signs on the whole half-axis for ranks 23, 28 and 48 through 53. They also checked m(23) ≤ 46 and m(28) ≤ 56. The rank-28 proof uses the split arithmetic certificate for its order-28 grid; the tested aggregate imports that split version. These results leave only ranks 29–32 and 54–284 in Theorem 4.1.
+
+### 2026-12-04 00:01 UTC: verified through rank 279
+
+Lean checked two independently certified exceptional bands and the coarse check on the remaining bands at ranks 279–284, then verified the complete analytic assembly. The proof gives strict whole-half-axis signs and m(r) ≤ 2r for these ranks. The verified upper coverage now starts at rank 279.

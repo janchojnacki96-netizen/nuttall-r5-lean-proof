@@ -2,7 +2,7 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–28, 33–53 i każdego rzędu od 285. Zakresy 29–32 i 54–284 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–28, 33–53 i każdego rzędu od 279. Zakresy 29–32 i 54–278 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
@@ -83,7 +83,7 @@ Twierdzenie zbiorcze `kernelIntegrationOrder_le_two_mul_of_rank_312_to_1311` ł�
 
 ### Rzędy 288–295 i 301–303
 
-Lean potwierdził całopółosiowe dowody dla [288–289](../Nuttall/MiddleSchurRanks288To289CoarseClosure.lean), [290–295](../Nuttall/MiddleSchurRanks290To295PrefixClosure.lean) i [301–303](../Nuttall/MiddleSchurRanks301To303PrefixClosure.lean). Dwa większe bloki łączą zgrubny test na początkowych przedziałach z osobnym dokładnym certyfikatem ostatniego przedziału. Aktualne dowody obejmują każdy rząd od 285 wzwyż. Ponadto [osobna deklaracja](../Nuttall/CenteredRank22SharedClosure.lean) daje `m(22) ≤ 44`.
+Lean potwierdził całopółosiowe dowody dla [288–289](../Nuttall/MiddleSchurRanks288To289CoarseClosure.lean), [290–295](../Nuttall/MiddleSchurRanks290To295PrefixClosure.lean) i [301–303](../Nuttall/MiddleSchurRanks301To303PrefixClosure.lean). Dwa większe bloki łączą zgrubny test na początkowych przedziałach z osobnym dokładnym certyfikatem ostatniego przedziału. Aktualne dowody obejmują każdy rząd od 279 wzwyż. Ponadto [osobna deklaracja](../Nuttall/CenteredRank22SharedClosure.lean) daje `m(22) ≤ 44`.
 
 ### Rzędy 285–287
 
@@ -92,3 +92,7 @@ Lean potwierdził całopółosiowe dowody dla [288–289](../Nuttall/MiddleSchur
 ### Rzędy 23, 28 i 48–53
 
 Lean potwierdził całopółosiowe dowody dla [rzędu 23](../Nuttall/CenteredRank23SharedClosure.lean), [rzędu 28](../Nuttall/CenteredRank28OrderGridClosure.lean), [48–50](../Nuttall/MiddleSchurFineGroup48To50FastChunkClosure.lean) i [51–53](../Nuttall/MiddleSchurFineGroup51To53FastChunkClosure.lean). Dla rzędu 28 ostatni porządek siatki jest rozbity na pasma; złożenie sprawdzono w zgodnym zbiorze zależności. Wyniki dają górne granice, nie dokładne minima.
+
+### Rzędy 279–284
+
+[Dowód](../Nuttall/MiddleSchurRanks279To284ExceptClosure.lean) wykorzystuje dwa osobne certyfikaty dla wyjątkowych przedziałów oraz test zgrubny dla pozostałych. Lean potwierdził ścisłe znaki na całej półosi i granicę `m(r) ≤ 2r` dla rzędów 279–284.
