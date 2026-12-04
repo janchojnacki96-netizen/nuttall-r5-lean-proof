@@ -1417,3 +1417,13 @@ Coverage: 1–28, 33–89, 141–143, and ≥226. Open ranks: 29–32, 90–140 
 
 Lean verified the exact replay and analytic transport on the whole half-axis.
 Coverage: 1–28, 33–89, 138–143, and ≥223. Open ranks: 29–32, 90–137 i 144–222. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 90–92
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–92, 138–143, and ≥223. Open ranks: 29–32, 93–137 i 144–222. Full CI remains pending.
+
+### 2026-12-04 07:46 UTC: actual weighted theta on the half-axis
+- Lean verified `momentXiTheta_actual_integral` for every real frequency, including all three unconditional integrability and infinity boundary estimates for the actual kernel. The independent majorant `phi_le_witness_doubleExp` is part of this verification. Both proofs use only standard Lean axioms.
+- This is the analytic integration-by-parts step of the §6.2 completed-zeta identification. The Mellin change of variables to Mathlib's completed zeta and the resulting Taylor coefficient identification are not yet verified.
