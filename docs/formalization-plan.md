@@ -1427,3 +1427,7 @@ Coverage: 1–28, 33–92, 138–143, and ≥223. Open ranks: 29–32, 93–137 
 ### 2026-12-04 07:46 UTC: actual weighted theta on the half-axis
 - Lean verified `momentXiTheta_actual_integral` for every real frequency, including all three unconditional integrability and infinity boundary estimates for the actual kernel. The independent majorant `phi_le_witness_doubleExp` is part of this verification. Both proofs use only standard Lean axioms.
 - This is the analytic integration-by-parts step of the §6.2 completed-zeta identification. The Mellin change of variables to Mathlib's completed zeta and the resulting Taylor coefficient identification are not yet verified.
+
+### 2026-12-04 08:01 UTC: finite arithmetic plus rigorous theta remainder
+- `witness_native_theta_dyadic_cut` verifies one grid unit of error from an explicit dyadic Gaussian stopping condition. `witnessNativeThetaState_total_containsReal` propagates this into a directed interval for the full infinite theta mass at one node. Lean reports only standard axioms for both.
+- This is not a replay of the concrete rank-142 or rank-500 arrays. The parameter-specific mass, transform, and derivative enclosures for §5 remain open.
