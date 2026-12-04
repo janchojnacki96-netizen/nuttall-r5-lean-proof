@@ -1643,3 +1643,8 @@ Coverage: 1–31, and ≥33. Open ranks: 32. Full CI remains pending.
 ### 2026-12-04: Rank-142 witness reduced to positive moments
 
 Lean composed the even-jet enclosure, the parity proof for the odd jets and the determinant witness transfer. The resulting conditional theorem needs only the 196 positive moment enclosures to prove the rank-142 lower bound.
+
+
+### 2026-12-04: Rank-142 Fourier node weights
+
+Lean checked the concrete grid roots and scaling factor, the radix-two propagation, and the difference between each rounded weight and the exact six-unit-period quadrature weight. It also checked the one-unit error for both floor and truncation-toward-zero in signed rational products. The final moment recurrences and their archive comparison are still open.
