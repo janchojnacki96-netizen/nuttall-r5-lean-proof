@@ -1315,3 +1315,10 @@ signed K34–K36 bands, the coarse check elsewhere, and the analytic tail.
 This also establishes the integration-order bound. Coverage is 1–28,
 33–74 and ≥235; gaps are 29–32 and 75–234. Full CI
 has not yet been verified.
+
+### 2026-12-04 05:31 UTC: whole-half-axis signs for ranks 78–80
+
+Lean verified actual signs on the whole half-axis for ranks 78–80, combining
+the signed fine bands K14–K20, coarse replay on the remaining bands, and
+the analytic tail. This also establishes the integration-order bound.
+Full CI has not yet been verified.
