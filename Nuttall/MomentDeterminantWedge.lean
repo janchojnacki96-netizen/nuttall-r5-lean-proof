@@ -95,6 +95,60 @@ theorem thetaEvenTailDeterminant_pos_of_wedge {n r : ℕ} (hr : 1 ≤ r) (hn : r
       if_neg (not_lt_of_ge hnon),hnat,hscale]
   rwa [he] at hmin
 
+private theorem thetaWedge_contiguous_pos_with_offset {n r p a b : ℕ}
+    (hn : r ≤ n) (hp : 1 ≤ p) (hpr : p ≤ r)
+    (ha : a+p ≤ 2*r-1) (hb : b+p ≤ 2*r-1)
+    (hall : ∀ p : ℕ, 1 ≤ p → p ≤ r → ∃ q : ℕ,
+      p ≤ q ∧ 2*q ≤ 2*p+2*(n-r)+1 ∧ signRegularWronskians (2*q) q) :
+    0 < (Matrix.of (fun i j : Fin p =>
+      thetaWedgeFull n (2*r-1) ⟨a+i.val,by omega⟩ ⟨b+j.val,by omega⟩)).det := by
+  let l := 2*n+b-a
+  let m := l+p
+  let A : Matrix (Fin p) (Fin p) ℝ := Matrix.of (fun i j =>
+    thetaWedgeFull n (2*r-1) ⟨a+i.val,by omega⟩ ⟨b+j.val,by omega⟩)
+  have hmargin : 2*p+2*(n-r)+1 ≤ m := by dsimp [m,l]; omega
+  obtain ⟨q,hpq,hq,hWq⟩ := hall p hp hpr
+  have hder : 2*(p-1) ≤ m := by omega
+  have hW : 0 < kernelMinorSign p * wronskian (psi m) p 0 :=
+    hWq.mono_level (hq.trans hmargin) p hp hpq 0 le_rfl
+  change 0 < A.det
+  have hA : A.transpose = Matrix.of (fun i j : Fin p => psi (m-(p-1)+i.val-j.val) 0) := by
+    ext i j
+    have hh : 2*n+(b+i.val)-(a+j.val)+1 = m-(p-1)+i.val-j.val := by
+      dsimp [l,m]
+      have := j.isLt
+      omega
+    simpa only [A,Matrix.transpose_apply,Matrix.of_apply,thetaWedgeFull,hh]
+  rw [← Matrix.det_transpose A, hA, ← signed_wronskian_psi_eq_tail_det hder]
+  exact hW
+
+/-- The determinant wedge uses only the strict Wronskian bound, strict
+tail persistence, and the independently stated contiguous-minor criterion. -/
+theorem thetaEvenTailDeterminant_pos_of_wedge_with_offset {n r : ℕ} (hr : 1 ≤ r) (hn : r ≤ n)
+    (hall : ∀ p : ℕ, 1 ≤ p → p ≤ r → ∃ q : ℕ,
+      p ≤ q ∧ 2*q ≤ 2*p+2*(n-r)+1 ∧ signRegularWronskians (2*q) q)
+    (hcont : ContiguousMinorCriterionAt (2*r-1) r) :
+    0 < thetaEvenTailDeterminant n r := by
+  let u (i : Fin r) : Fin (2*r-1) := ⟨2*i.val, by have := i.isLt; omega⟩
+  have hu : StrictMono u := by
+    intro i j hij
+    change 2*i.val < 2*j.val
+    exact Nat.mul_lt_mul_of_pos_left hij (by decide)
+  have hmin := hcont (thetaWedgeFull n (2*r-1))
+    (fun p hp hpr a b ha hb => thetaWedge_contiguous_pos_with_offset hn hp hpr ha hb hall)
+    r hr le_rfl u u hu hu
+  have he : (thetaWedgeFull n (2*r-1)).submatrix u u =
+      Matrix.of (fun i j : Fin r => thetaEvenTailMoment ((n:ℤ)+j.val-i.val)) := by
+    ext i j
+    have hi := i.isLt
+    have hj := j.isLt
+    have hnon : 0 ≤ (n:ℤ)+j.val-i.val := by omega
+    have hnat : ((n:ℤ)+j.val-i.val).toNat = n+j.val-i.val := by omega
+    have hscale : 2*n+2*j.val-2*i.val+1 = 2*(n+j.val-i.val)+1 := by omega
+    simp only [Matrix.submatrix_apply,thetaWedgeFull,Matrix.of_apply,u,thetaEvenTailMoment,
+      if_neg (not_lt_of_ge hnon),hnat,hscale]
+  rwa [he] at hmin
+
 /-- The first row of the region theorem, conditional only on the already
 isolated hypotheses (the central upper bound and the contiguous-minor lemma). -/
 theorem thetaMomentDeterminant_pos_of_wedge {n r : ℕ} (hr : 1 ≤ r) (hn : r ≤ n)
@@ -117,6 +171,20 @@ theorem thetaMomentDeterminant_pos_of_wedge_of_signs {n r : ℕ}
     (hall : ∀ q : ℕ, 1 ≤ q → q ≤ r → signRegularWronskians (2*q) q) :
     0 < thetaMomentDeterminant n r :=
   thetaMomentDeterminant_pos_of_wedge hr hn hall (contiguousMinorCriterionAt _ _)
+
+/-- A positive shift margin permits a verified larger rank to certify
+a smaller contiguous minor by strict tail persistence. -/
+theorem thetaMomentDeterminant_pos_of_wedge_with_offset {n r : ℕ}
+    (hr : 1 ≤ r) (hn : r ≤ n)
+    (hall : ∀ p : ℕ, 1 ≤ p → p ≤ r → ∃ q : ℕ,
+      p ≤ q ∧ 2*q ≤ 2*p+2*(n-r)+1 ∧ signRegularWronskians (2*q) q) :
+    0 < thetaMomentDeterminant n r := by
+  have H := thetaEvenTailDeterminant_pos_of_wedge_with_offset hr hn hall
+    (contiguousMinorCriterionAt _ _)
+  unfold thetaEvenTailDeterminant at H
+  simpa only [thetaEvenTailMoment_eq_moment,thetaMomentDeterminant] using H
+
+#print axioms thetaMomentDeterminant_pos_of_wedge_with_offset
 
 #print axioms contiguousMinorCriterionAt
 #print axioms thetaMomentDeterminant_pos_of_wedge_of_signs

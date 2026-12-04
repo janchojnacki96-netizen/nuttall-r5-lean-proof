@@ -1203,3 +1203,19 @@ is 1–28, 33–62, 256–258 and ≥269; gaps are 29–32, 63–255 and 259–2
 The full fine-chunk closure for ranks 60–62 also passed, establishing
 strict signs and the integration-order bound across the entire half-axis. Full CI
 has not yet been verified.
+
+### 2026-12-04 01:31 UTC: whole-half-axis signs for ranks 253–255 and 266–268
+
+Lean verified actual whole-half-axis signs for ranks 253–255 and 266–268,
+with signed exceptions K36–38 and K38 respectively. Both proofs also
+establish the integration-order bound. Coverage is 1–28, 33–62,
+253–258 and ≥266; gaps are 29–32, 63–252 and 259–265. Full CI is open.
+
+### 2026-12-04 01:46 UTC: shifted determinant wedge
+
+Lean checked a conditional extension of the §6.2 wedge: at shift n ≥ r,
+each order p ≤ r may use any verified order q ≥ p with
+2q ≤ 2p+2(n−r)+1. Strict tail persistence supplies the contiguous minor
+and the already-proved minor criterion selects the even rows and columns.
+The theorem depends only on the standard Lean axioms. In particular no
+strict sign of an unverified rank is asserted at the original 2p level.
