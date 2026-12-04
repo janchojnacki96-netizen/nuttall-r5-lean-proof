@@ -1467,3 +1467,7 @@ Coverage: 1–29, 33–98, 132–143, and ≥217. Open ranks: 30–32, 99–131 
 
 Lean verified the exact replay and analytic transport on the whole half-axis.
 Coverage: 1–29, 33–101, 129–143, and ≥214. Open ranks: 30–32, 102–128 i 144–213. Full CI remains pending.
+
+### 2026-12-04 09:46 UTC: directed rank-142 theta mesh inputs
+- Lean verified the starting interval and the exp(6/32768) and π boxes at the actual rank-142 working precision. The fast checker is definitionally equivalent to the original sound checker, with the exponential grid materialized once rather than per sample.
+- The concrete first eight arithmetic comparisons are running. No claim is made for all input masses, the Fourier moment enclosures, or the even negative-index jets.
