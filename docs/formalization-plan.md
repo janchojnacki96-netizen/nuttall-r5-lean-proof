@@ -1556,3 +1556,14 @@ Lean identified the integer polynomials with the actual even derivative
 terms at the origin and proved that the directed fixed-point sum encloses the
 retained terms. A separate exact test of the certificate-specific boxes and
 assembly with the analytic tail is still needed.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 117–119, 150–152, 198–200
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–152, and ≥198. Open ranks: 31–32 i 153–197. Full CI remains pending.
+
+### Origin jet enclosure
+Lean connected a checked finite box with the analytic error for omitted
+theta terms to bound the actual even derivative. Concrete certificate boxes
+and the positive Fourier branch remain separate obligations.
