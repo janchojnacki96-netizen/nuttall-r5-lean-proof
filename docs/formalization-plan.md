@@ -1365,3 +1365,10 @@ Lean also checked that a positive normalized Toeplitz section transfers to
 the preprint's actual moment determinant, using the existing canonical moment
 definitions and only standard axioms. Identifying the normalized coefficients
 of ξ and showing strict positivity of those sections remain separate.
+
+### 2026-12-04 06:18 UTC: whole-half-axis signs for ranks 229–231
+
+Lean verified actual whole-half-axis signs for ranks 229–231, using the
+signed K33–K35 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. The upper proved range is now ≥229. Full CI
+has not yet been verified.
