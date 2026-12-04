@@ -1177,3 +1177,11 @@ The coarse check excludes the K39 band, which is covered by independently
 signed enclosures, and the proof includes the checked cutoff and analytic tail.
 The whole-axis rank coverage is now 1–28, 33–53, and all ranks ≥276; gaps
 remain at 29–32 and 54–275. Full-library CI has not yet been verified.
+
+### 2026-12-04 00:31 UTC: whole-half-axis signs for ranks 54–56 and 273–275
+
+The exact fine chunks and the actual sign closure for 54–56 passed in Lean.
+The coarse-exception closure for 273–275 (with a separate K39 certificate)
+also passed after its exact finite certificate. Both include the checked
+analytic tail and yield the integration-order bound. Coverage now consists of
+1–28, 33–56, and ≥273; gaps are 29–32 and 57–272. Full CI is still open.
