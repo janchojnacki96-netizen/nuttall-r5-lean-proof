@@ -1461,3 +1461,9 @@ Coverage: 1–29, 33–98, 132–143, and ≥217. Open ranks: 30–32, 99–131 
 ### 2026-12-04 09:16 UTC: uniform mass mesh checker soundness
 - Lean verified `witnessNativeMassMeshReplay_sound`. For any exact Boolean success and the stated input enclosures, every checked mass on the uniform mesh is within the stated dyadic error of its actual sampled kernel value. This includes the analytic tail at each node and uses only standard axioms.
 - No concrete Lean replay of the rank-142 or rank-500 arrays is claimed by this generic result. Their positive Fourier and remaining even-derivative enclosures are still open.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 99–101, 129–131, 214–216
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–29, 33–101, 129–143, and ≥214. Open ranks: 30–32, 102–128 i 144–213. Full CI remains pending.
