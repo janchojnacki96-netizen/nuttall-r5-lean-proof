@@ -1447,3 +1447,13 @@ Coverage: 1–28, 33–95, 132–143, and ≥217. Open ranks: 29–32, 96–131 
 ### 2026-12-04 08:46 UTC: match the two Mellin kernel conventions
 - Lean verified `zeta_modified_mellin_kernel_exp_pos` and `zeta_modified_mellin_kernel_exp_neg`. For positive t, the actual half-axis kernel J matches the modified zeta Mellin kernel at exp(±4t), with their respective factors 2 exp(∓t). Both use only standard Lean axioms.
 - This is pointwise identification; the logarithmic integrals and coefficient relation in §6.2 have not yet passed.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 29–29, 96–98
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–29, 33–98, 132–143, and ≥217. Open ranks: 30–32, 99–131 i 144–216. Full CI remains pending.
+
+### 2026-12-04 09:01 UTC: split the completed-zeta Mellin integral
+- Lean verified `completedRiemannZeta₀_eq_logarithmic_halves`, identifying Mathlib's completed zeta regularization on the real axis with two half-axis integrals of the actual weighted theta series. The logarithmic change of variables, reflection, and normalization are checked with standard axioms only.
+- Combining into the cosh transform and connecting to the Taylor coefficients still require verified results.
