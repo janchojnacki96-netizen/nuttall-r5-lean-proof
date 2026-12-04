@@ -1609,3 +1609,9 @@ Coverage: 1–30, 33–170, and ≥189. Open ranks: 31–32 i 171–188. Full CI
 
 Lean verified the exact replay and analytic transport on the whole half-axis.
 Coverage: 1–31, 33–170, and ≥189. Open ranks: 32 i 171–188. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 186–188
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–31, 33–170, and ≥186. Open ranks: 32 i 171–185. Full CI remains pending.
