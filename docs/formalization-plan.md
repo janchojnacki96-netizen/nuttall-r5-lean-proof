@@ -1307,3 +1307,11 @@ Lean source dependencies agree with the exact base commit.
 Lean axiom trace: 'Nuttall.phi_derivative_sign_variation_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
 The previously published inference to a lower bound on m(r) is separate and
 retains its stated literature dependence. Full CI is still pending.
+
+### 2026-12-04 05:16 UTC: whole-half-axis signs for ranks 235–237
+
+Lean verified actual whole-half-axis signs for ranks 235–237, using the
+signed K34–K36 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–74 and ≥235; gaps are 29–32 and 75–234. Full CI
+has not yet been verified.
