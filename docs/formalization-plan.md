@@ -1481,3 +1481,15 @@ Coverage: 1–29, 33–104, 126–143, and ≥211. Open ranks: 30–32, 105–12
 ### 2026-12-04 10:01 UTC: actual theta transform equals regularized xi
 - Lean verified `completedRiemannZeta₀_eq_momentXiTheta` and `momentXiPhi_eq_regularized_xi` for every real argument. The exact factors come from the earlier log substitution and two integrations by parts; only standard Lean axioms are used.
 - The remaining coefficient-series formalization is a separate argument, as are the sector and determinant positivity results. The actual rank-142 first-eight positive mass comparisons also passed in a local fixture, not a full mass replay.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 105–107, 123–125, 208–210
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–29, 33–107, 123–143, and ≥208. Open ranks: 30–32, 108–122 i 144–207. Full CI remains pending.
+
+### Real Xi series
+Lean has checked the interchange of the half-axis Phi integral with the real
+cosh Taylor series, using the established analytic superexponential majorant.
+The resulting moment series is unconditional on the real axis; identification
+with the convention for ξ coefficients and strict sector positivity are separate.
