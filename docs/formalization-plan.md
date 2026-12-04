@@ -1372,3 +1372,22 @@ Lean verified actual whole-half-axis signs for ranks 229–231, using the
 signed K33–K35 bands, the coarse check elsewhere, and the analytic tail.
 This also establishes the integration-order bound. The upper proved range is now ≥229. Full CI
 has not yet been verified.
+
+### 2026-12-04 06:32 UTC: whole-half-axis signs for ranks 84–86
+
+Lean verified actual signs on the whole half-axis for ranks 84–86, combining
+the signed fine bands K14–K21, coarse replay on the remaining bands, and
+the analytic tail. This also establishes the integration-order bound.
+Full CI has not yet been verified.
+
+### 2026-12-04 06:32 UTC: analytic reductions for §5 and §6.2
+
+Lean verified two integrations by parts for the weighted theta transform
+under explicit integrability and boundary hypotheses, and a separate
+Gaussian and superexponential majorant. The synthesis of these estimates
+and identification with the completed zeta transform remain separate.
+
+Lean also verified positive-entry error transfer for the actual integrals
+in both rank-142 and rank-500 witnesses, conditional on their mesh error
+budgets. This is not a replay of the required mesh enclosures. The statements
+above have only the standard Lean axioms in their recorded traces.
