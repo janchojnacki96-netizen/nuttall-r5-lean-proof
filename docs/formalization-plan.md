@@ -1391,3 +1391,17 @@ Lean also verified positive-entry error transfer for the actual integrals
 in both rank-142 and rank-500 witnesses, conditional on their mesh error
 budgets. This is not a replay of the required mesh enclosures. The statements
 above have only the standard Lean axioms in their recorded traces.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 141–143, 226–228
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–86, 141–143, and ≥226. Open ranks: 29–32, 87–140 i 144–225. Full CI remains pending.
+
+### 2026-12-04 07:02 UTC: integrability and boundary terms from a tail bound
+
+Lean verified that an explicit superexponential envelope gives integrability
+and vanishing boundary terms for the weighted theta integration by parts.
+The remaining work is to instantiate the stated bounds for the actual
+kernels and identify the resulting integral with the completed zeta
+function. This is not a proof of coefficient positivity.
