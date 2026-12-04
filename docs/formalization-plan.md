@@ -1511,3 +1511,16 @@ classical completed-zeta formula. This does not yet prove the sector signs.
 
 Lean verified the exact replay and analytic transport on the whole half-axis.
 Coverage: 1–30, 33–110, 120–143, and ≥208. Open ranks: 31–32, 111–119 i 144–207. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 205–207
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–110, 120–143, and ≥205. Open ranks: 31–32, 111–119 i 144–204. Full CI remains pending.
+
+### Xi normalized minors and witness arithmetic
+Lean checked that the genuine real-axis xi coefficients equal the canonical
+normalized theta moments times the geometric factors. Positivity of the
+shifted minor is equivalent under that scaling; sector positivity is a
+separate obligation. Lean also checked that preparing fixed-point Taylor
+coefficients once preserves the exact exponential interval computation.
