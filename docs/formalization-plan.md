@@ -1353,3 +1353,15 @@ the nonnegative half-line. The relevant axiom traces contain only propext,
 Classical.choice and Quot.sound. These are prerequisites for identifying
 the actual ξ coefficients; the Mellin identification and the sector
 positivity claim are not yet established.
+
+### 2026-12-04 06:17 UTC: conditional origin-witness and sector bridges
+
+Lean verified the rank-142 origin transfer: bounds on the 196 positive
+moment entries and the even derivative entries suffice for the exact signed
+witness; parity handles odd derivative entries exactly. The bounds on the
+actual moments and even derivatives are still missing.
+
+Lean also checked that a positive normalized Toeplitz section transfers to
+the preprint's actual moment determinant, using the existing canonical moment
+definitions and only standard axioms. Identifying the normalized coefficients
+of ξ and showing strict positivity of those sections remain separate.
