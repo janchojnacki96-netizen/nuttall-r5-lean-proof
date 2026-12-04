@@ -1505,3 +1505,9 @@ Lean has checked the exact real Taylor series of the regularized ξ expression
 centered at 1/2, with coefficients 8·4^j times the normalized even theta moments.
 For complex s outside 0 and 1, the regularized expression agrees with the
 classical completed-zeta formula. This does not yet prove the sector signs.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 108–110, 120–122
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–110, 120–143, and ≥208. Open ranks: 31–32, 111–119 i 144–207. Full CI remains pending.
