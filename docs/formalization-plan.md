@@ -1227,3 +1227,11 @@ signed K37 and K38 bands, the coarse check elsewhere, and the analytic tail.
 This also establishes the integration-order bound. Coverage is 1–28,
 33–62, 253–258 and ≥262; gaps are 29–32, 63–252 and 259–261. Full CI
 has not yet been verified.
+
+### 2026-12-04 02:16 UTC: whole-half-axis signs for ranks 250–252
+
+Lean verified actual whole-half-axis signs for ranks 250–252, using the
+signed K36–K38 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–62, 250–258 and ≥262; gaps are 29–32, 63–249 and 259–261. Full CI
+has not yet been verified.
