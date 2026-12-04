@@ -2,7 +2,7 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–31, 33–176 i każdego rzędu od 186. Zakresy 32 i 177–185 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–31, 33–179 i każdego rzędu od 183. Zakresy 32 i 180–182 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
@@ -392,3 +392,11 @@ Lean potwierdził [ścisłe znaki na całej półosi](../Nuttall/MiddleSchurRank
 ### Rzędy 174–176
 
 Lean potwierdził [ścisłe znaki na całej półosi](../Nuttall/MiddleSchurRanks174To176ExceptClosure.lean) i granicę `m(r) ≤ 2r` dla rzędów 174–176.
+
+### Rzędy 177–179
+
+Lean potwierdził [ścisłe znaki na całej półosi](../Nuttall/MiddleSchurRanks177To179ExceptClosure.lean) i granicę `m(r) ≤ 2r` dla rzędów 177–179.
+
+### Rzędy 183–185
+
+Lean potwierdził [ścisłe znaki na całej półosi](../Nuttall/MiddleSchurRanks183To185ExceptClosure.lean) i granicę `m(r) ≤ 2r` dla rzędów 183–185.

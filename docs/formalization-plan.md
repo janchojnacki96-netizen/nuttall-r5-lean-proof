@@ -1626,3 +1626,9 @@ Coverage: 1–31, 33–176, and ≥186. Open ranks: 32 i 177–185. Full CI rema
 ### 2026-12-04: Rank-142 even origin derivative enclosures
 
 Lean replayed all 44 finite boxes and transported the bounds to actual even derivatives of the theta kernel at the origin, including the analytic theta-series tail. Odd jets are already handled by parity. The positive Fourier entries and final matrix certificate remain a separate task.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 177–179, 183–185
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–31, 33–179, and ≥183. Open ranks: 32 i 180–182. Full CI remains pending.
