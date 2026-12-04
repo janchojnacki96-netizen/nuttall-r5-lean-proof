@@ -1457,3 +1457,7 @@ Coverage: 1–29, 33–98, 132–143, and ≥217. Open ranks: 30–32, 99–131 
 ### 2026-12-04 09:01 UTC: split the completed-zeta Mellin integral
 - Lean verified `completedRiemannZeta₀_eq_logarithmic_halves`, identifying Mathlib's completed zeta regularization on the real axis with two half-axis integrals of the actual weighted theta series. The logarithmic change of variables, reflection, and normalization are checked with standard axioms only.
 - Combining into the cosh transform and connecting to the Taylor coefficients still require verified results.
+
+### 2026-12-04 09:16 UTC: uniform mass mesh checker soundness
+- Lean verified `witnessNativeMassMeshReplay_sound`. For any exact Boolean success and the stated input enclosures, every checked mass on the uniform mesh is within the stated dyadic error of its actual sampled kernel value. This includes the analytic tail at each node and uses only standard axioms.
+- No concrete Lean replay of the rank-142 or rank-500 arrays is claimed by this generic result. Their positive Fourier and remaining even-derivative enclosures are still open.
