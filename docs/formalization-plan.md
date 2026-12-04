@@ -1219,3 +1219,11 @@ each order p ≤ r may use any verified order q ≥ p with
 and the already-proved minor criterion selects the even rows and columns.
 The theorem depends only on the standard Lean axioms. In particular no
 strict sign of an unverified rank is asserted at the original 2p level.
+
+### 2026-12-04 02:01 UTC: whole-half-axis signs for ranks 262–265
+
+Lean verified actual whole-half-axis signs for ranks 262–265, using the
+signed K37 and K38 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–62, 253–258 and ≥262; gaps are 29–32, 63–252 and 259–261. Full CI
+has not yet been verified.
