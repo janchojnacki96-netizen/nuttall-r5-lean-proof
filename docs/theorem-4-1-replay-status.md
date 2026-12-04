@@ -2,7 +2,7 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–28, 33–68 i każdego rzędu od 247. Zakresy 29–32 i 69–246 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–28, 33–68 i każdego rzędu od 244. Zakresy 29–32 i 69–243 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
 
@@ -83,7 +83,7 @@ Twierdzenie zbiorcze `kernelIntegrationOrder_le_two_mul_of_rank_312_to_1311` ł�
 
 ### Rzędy 288–295 i 301–303
 
-Lean potwierdził całopółosiowe dowody dla [288–289](../Nuttall/MiddleSchurRanks288To289CoarseClosure.lean), [290–295](../Nuttall/MiddleSchurRanks290To295PrefixClosure.lean) i [301–303](../Nuttall/MiddleSchurRanks301To303PrefixClosure.lean). Dwa większe bloki łączą zgrubny test na początkowych przedziałach z osobnym dokładnym certyfikatem ostatniego przedziału. Aktualne dowody obejmują każdy rząd od 247 wzwyż. Ponadto [osobna deklaracja](../Nuttall/CenteredRank22SharedClosure.lean) daje `m(22) ≤ 44`.
+Lean potwierdził całopółosiowe dowody dla [288–289](../Nuttall/MiddleSchurRanks288To289CoarseClosure.lean), [290–295](../Nuttall/MiddleSchurRanks290To295PrefixClosure.lean) i [301–303](../Nuttall/MiddleSchurRanks301To303PrefixClosure.lean). Dwa większe bloki łączą zgrubny test na początkowych przedziałach z osobnym dokładnym certyfikatem ostatniego przedziału. Aktualne dowody obejmują każdy rząd od 244 wzwyż. Ponadto [osobna deklaracja](../Nuttall/CenteredRank22SharedClosure.lean) daje `m(22) ≤ 44`.
 
 ### Rzędy 285–287
 
@@ -152,3 +152,7 @@ Lean potwierdził [ścisłe znaki na całej półosi](../Nuttall/MiddleSchurRank
 ### Rzędy 66–68
 
 Lean potwierdził [ścisłe znaki na całej półosi](../Nuttall/MiddleSchurFineGroup66To68FastChunkClosure.lean) i granicę `m(r) ≤ 2r` dla rzędów 66–68.
+
+### Rzędy 244–246
+
+Lean potwierdził [ścisłe znaki na całej półosi](../Nuttall/MiddleSchurRanks244To246ExceptClosure.lean) i granicę `m(r) ≤ 2r` dla rzędów 244–246. Trzy wyjątkowe pasma K35, K36 i K37 mają osobne certyfikaty.

@@ -1258,3 +1258,11 @@ Lean verified the exact fine chunks and whole-half-axis sign closure for
 ranks 66–68, including the analytic tail, and the integration-order bound.
 Coverage is 1–28, 33–68 and ≥247; gaps are 29–32 and 69–246.
 Full CI has not yet been verified.
+
+### 2026-12-04 03:17 UTC: whole-half-axis signs for ranks 244–246
+
+Lean verified actual whole-half-axis signs for ranks 244–246, using the
+signed K35–K37 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–68 and ≥244; gaps are 29–32 and 69–243. Full CI
+has not yet been verified.
