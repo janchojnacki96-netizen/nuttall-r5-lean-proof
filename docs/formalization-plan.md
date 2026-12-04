@@ -1550,3 +1550,9 @@ Coverage: 1–30, 33–113, 120–146, and ≥202. Open ranks: 31–32, 114–11
 
 Lean verified the exact replay and analytic transport on the whole half-axis.
 Coverage: 1–30, 33–116, 120–149, and ≥201. Open ranks: 31–32, 117–119 i 150–200. Full CI remains pending.
+
+### Retained even origin jets
+Lean identified the integer polynomials with the actual even derivative
+terms at the origin and proved that the directed fixed-point sum encloses the
+retained terms. A separate exact test of the certificate-specific boxes and
+assembly with the analytic tail is still needed.
