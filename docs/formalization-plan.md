@@ -1185,3 +1185,10 @@ The coarse-exception closure for 273–275 (with a separate K39 certificate)
 also passed after its exact finite certificate. Both include the checked
 analytic tail and yield the integration-order bound. Coverage now consists of
 1–28, 33–56, and ≥273; gaps are 29–32 and 57–272. Full CI is still open.
+
+### 2026-12-04 00:32 UTC: whole-half-axis signs for ranks 57–59
+
+Lean verified all fine chunks and the actual sign closure for 57–59. This
+covers all Wronskian orders and includes the tail; the integration-order
+bound follows in the same module. Coverage is 1–28, 33–59 and ≥273; gaps are
+29–32 and 60–272. Full CI has not yet been verified.
