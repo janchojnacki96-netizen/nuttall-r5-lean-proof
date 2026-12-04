@@ -1567,3 +1567,15 @@ Coverage: 1–30, 33–152, and ≥198. Open ranks: 31–32 i 153–197. Full CI
 Lean connected a checked finite box with the analytic error for omitted
 theta terms to bound the actual even derivative. Concrete certificate boxes
 and the positive Fourier branch remain separate obligations.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 162–164, 195–197
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–152, 162–164, and ≥195. Open ranks: 31–32, 153–161 i 165–194. Full CI remains pending.
+
+### Rank-142 mass transport and root enclosures
+Lean specialized the exact scan soundness to the actual kernel values on
+the 16,384-node grid. A local scan of the archived inputs passed; production
+Fourier enclosure and the final witness assembly still remain. Directed
+sine and cosine Taylor interval correctness has also been checked.
