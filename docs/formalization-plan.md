@@ -1585,3 +1585,9 @@ sine and cosine Taylor interval correctness has also been checked.
 
 Lean verified the exact replay and analytic transport on the whole half-axis.
 Coverage: 1–30, 33–155, 162–164, and ≥195. Open ranks: 31–32, 156–161 i 165–194. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 165–167
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–155, 162–167, and ≥195. Open ranks: 31–32, 156–161 i 168–194. Full CI remains pending.
