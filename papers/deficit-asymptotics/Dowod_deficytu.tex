@@ -1,0 +1,609 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. The document is independent of main.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{graphicx,fontspec,amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref}
+\usepackage{needspace}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{navy}{HTML}{173850}
+\hypersetup{pdftitle={Deficyt liczby całkowań},colorlinks=true,urlcolor=teal,linkcolor=navy}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Jądro theta Riemanna}
+\fancyhead[R]{\small\sffamily Wersja 2 do recenzji}
+\fancyfoot[L]{\small 4 grudnia 2026}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{\par\Needspace{6\baselineskip}\medskip\phantomsection\addcontentsline{toc}{section}{#1}{\large\sffamily\bfseries\color{navy}#1}\par}
+\newcommand{\subh}[1]{\par\Needspace{5\baselineskip}{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\src}{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/3f716694b71f3f8810036bf8329b97d329221c2e/papers/limit-two}
+\newcommand{\trn}{\mathrm{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lq}{\ell}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\linespread{1.07}\selectfont
+\begin{document}
+{\sffamily\color{teal}\bfseries PROJEKT JANA CHOJNACKIEGO\par}
+\vspace{5mm}
+{\huge\sffamily\bfseries\color{navy}Dolne ograniczenie deficytu\\[3pt] liczby całkowań w problemie Nuttalla\par}
+\vspace{2mm}
+{\large Argument dla całej półosi i wszystkich dostatecznie dużych rzędów\par}
+\medskip
+\textbf{Streszczenie.} Liczba \(m(r)\) mierzy, ile razy trzeba scałkować jądro theta od argumentu do nieskończoności, aby wszystkie wymagane wyznaczniki do rzędu \(r\) miały właściwy znak. Pytamy, ile całkowań można zaoszczędzić względem \(2r\). Przedstawiamy dowód proponowanej nierówności
+\[
+ \color{navy}\boxed{\displaystyle
+ \liminf_{r\to\infty}\frac{(2r-m(r))\log r}{r}\ \ge\ 2.}
+\]
+Innymi słowy, dla każdej ustalonej liczby \(c<2\) i wszystkich dostatecznie dużych \(r\) oszczędność wynosi co najmniej \(cr/\log r\). W §10 wyprowadzamy dokładniejsze ograniczenie z poprawką \(\log\log r\).
+
+\textbf{Pomysł.} Zaczynamy tam, gdzie znak można odczytać z rzeczywistej całki. Następnie przesuwamy argument jądra. Aby znak się zmienił, wyznacznik musiałby po drodze zniknąć. Pokazujemy, że takie zero prowadzi do równania liniowego, którego jedynym rozwiązaniem jest zero, chociaż konstrukcja wymaga rozwiązania niezerowego. Najwięcej pracy wymaga oszacowanie tego równania jednocześnie dla wszystkich rozważanych rzędów.
+
+\textbf{Status.} Manuskrypt do niezależnej recenzji. Dowód jest analityczny. Nie wymaga certyfikatów numerycznych, przyjęcia hipotezy Riemanna ani założenia, że \(m(r)/r\to2\). Dokładna asymptotyka deficytu pozostaje osobnym pytaniem.
+
+\renewcommand{\contentsname}{Przewodnik po dowodzie}
+{\setlength{\parskip}{0pt}\linespread{0.94}\small\tableofcontents}
+\clearpage
+
+\hd{1. Teza i jej znaczenie}
+Wszystkie logarytmy są naturalne. Indeksy \(p,q,r\) są dodatnimi liczbami całkowitymi. Stałe w oszacowaniach wolno uzależniać od ustalonego zapasu w tezie i od stałych progów wybranych w dowodzie. Oszacowania asymptotyczne są jednostajne w pozostałych parametrach danego zakresu, o ile nie zaznaczono inaczej. Symbol \(O(B)\) oznacza moduł ograniczony przez stałą razy \(B\), \(o(1)\) oznacza wielkość dążącą do zera, a \(\asymp\) oznacza obustronne ograniczenia przez dodatnie stałe mnożnikowe. Litery \(c,C\) użyte w oszacowaniach jako stałe pomocnicze mogą zmieniać wartość. Wzór na fazę używa osobnej ustalonej stałej \(C\) z §4.
+
+Niech \(X=\pi e^{4t}\), \(\phi(t)=e^tX(2X-3)e^{-X}\),
+\(a_n=\frac12\log n\), \(\Phi_0(t)=\sum_{n\ge1}n^{-1/2}\phi(t+a_n)\).
+Niech \(\Psi_m=I^m\Phi_0\), gdzie \(IF(t)=\int_t^\infty F(s)\,ds\).
+Jak w [1], \(m(r)\) to najmniejsze całkowite \(m\ge0\), dla którego
+\((-1)^{p(p-1)/2}\det[\Psi_m(x_i+y_j)]\ge0\) dla rosnących dodatnich węzłów obu rodzin i każdego \(1\le p\le r\).
+
+\textbf{Twierdzenie 1 o znakach.} Dla każdego ustalonego \(0<k<1\), od pewnego całkowitego \(q\) wzwyż, jednocześnie dla \(t\ge0\) i \(1\le p\le q+kq/\log q\),
+\[
+ H_p(t)=(-1)^{p(p-1)/2}\det[\Psi_{2q}^{(i+j)}(t)]_{i,j=0}^{p-1}>0.
+\]
+W konsekwencji
+\[
+ \boxed{\displaystyle\liminf_{r\to\infty}
+ \frac{(2r-m(r))\log r}{r}\ge2.}
+\]
+Istotnie, dla \(0<k'<k\) bierzemy \(q=r-\lfloor k'r/\log r\rfloor\).
+Wówczas \(r\le q+kq/\log q\) od pewnego miejsca i \(m(r)\le2q\) przez kryterium poniżej. Następnie \(k'\uparrow1\).
+Oznaczałoby to, że deficyt podzielony przez \(\sqrt r\) dąży do nieskończoności. Nie wynika stąd równoważność z \(2r/\log r\), próg liczbowy ani hipoteza Riemanna.
+
+\subh{Lemat 1. Od pochodnych do dowolnych węzłów}
+Dla \(j\) funkcji klasy \(C^{j-1}\) wrońskianem nazywamy
+\(W_j(x)=\det[f_l^{(i-1)}(x)]_{i,l=1}^j\).
+Jeśli wszystkie początkowe wrońskiany rodziny są niezerowe na przedziale, to wyznacznik wartości w różnych rosnących punktach ma znak końcowego wrońskianu. Istotnie, dzieląc przez pierwszą funkcję i różniczkując pozostałe ilorazy, dostajemy wrońskiany długości \(j\) równe dawnym długości \(j+1\) podzielonym przez pierwszą funkcję do potęgi \(j+1\) (reguła Leibniza). Indukcja i Rolle wykluczają więc \(p\) różnych zer nietrywialnej kombinacji \(p\) funkcji. Znak ustalamy przez zbliżenie punktów i wzór Taylora. Stosujemy to kolejno do pochodnych w punktach \(x+y_j\) i do funkcji \(x\mapsto\Psi_{2q}(x+y_j)\).
+
+Dokładniej, dla \(g_l=(f_{l+1}/f_1)'\) wyłączamy wspólny czynnik \(f_1\) z rodziny funkcji. Reguła Leibniza daje macierz trójkątną z \(f_1\) na przekątnej. Rozwijając pozostały wyznacznik po kolumnie funkcji \(1\), otrzymujemy \(W(g_1,\ldots,g_j)=W_{j+1}/f_1^{j+1}\). Gdyby iloraz kombinacji przez \(f_1\) miał \(j+1\) zer, pochodna miałaby co najmniej \(j\) zer. Indukcja wymusza znikanie wszystkich współczynników poza pierwszym, a wtedy również pierwszego. Dla znaku można użyć ilorazów różnicowych kolejnych wierszy. Dzielą wyznacznik przez dodatni iloczyn różnic węzłów, a po ich zbliżeniu dają \(W_j/\prod_{i=0}^{j-1}i!\). Zbiór uporządkowanych węzłów jest spójny.
+
+W pierwszym zastosowaniu lemat daje dla każdego \(x\) i każdego \(j\le p\)
+\[
+ \operatorname{sgn}\det[\Psi_{2q}^{(i-1)}(x+y_l)]_{i,l=1}^j
+ =(-1)^{j(j-1)/2}.
+\]
+Transpozycja nie zmienia wyznacznika. Lewa strona jest znakiem początkowego wrońskianu funkcji \(x\mapsto\Psi_{2q}(x+y_l)\). Drugie zastosowanie daje wymagany znak w węzłach \(x_i\). W szczególności nie zakładamy żadnej monotoniczności minimalnego \(m(r)\).
+
+\subh{Podział dowodu twierdzenia 1}
+Wybieramy stałą \(A_0\) w §2 i odtąd jej nie zmieniamy. Dla dużych \(q\) zachodzi \(1+k/\log q<4/3\). Poniższe trzy obszary pokrywają więc całą tezę.
+
+\begin{center}\begin{tabular}{lll}
+\hline
+Zakres argumentu & Rzędy & Uzasadnienie\\\hline
+\(X\ge A_0q\) & \(p\le4q/3\) & dodatnia całka w §2\\
+\(X\ge\pi\) & \(p\le q/2\) & oszacowanie z §§2--3\\
+\(\pi\le X\le A_0q\) & \(q/2\le p\le q+kq/\log q\) & brak zer w §§4--9\\\hline
+\end{tabular}\end{center}
+
+\hd{2. Dwa zakresy rzeczywiste}
+Rozwijamy metodę z [1, §3]. Pokażemy dodatniość dla \(X\ge A_0q,\ p\le4q/3\) przy dostatecznie dużej stałej \(A_0\), a także dla każdego \(X\ge\pi,\ p\le q/2\). Wszędzie \(q\) jest duże. Niech \(L=2q-p\),
+\[
+ R_j(u)=\sum_{a_n<u}n^{-1/2}\left(\frac{(u-a_n)^{j-1}}{(j-1)!}
+ -\frac{(u-a_n)^j}{j!}\right).
+\]
+Z dokładnością do dodatniego czynnika \(H_p\) jest całką po \(0<u_1<\cdots<u_p\) z
+\[
+ \det[R_{L+j}(u_i)]_{i=1,\ldots,p\,;\,j=0,\ldots,p-1}
+ \prod_{i<l}(e^{4u_l}-e^{4u_i})
+ \prod_i e^{5u_i-Xe^{4u_i}}.                                      \tag{1}
+\]
+Rzeczywiście \(2\phi=-(\partial_t+1)G_0\) dla \(G_0=e^tXe^{-X}\).
+Po \(i\) różniczkowaniach całek ogonowych dostajemy znak \((-1)^i\), a całkowanie przez części daje wagę \(R_{2q-i-1}\) po przesunięciu zmiennej. Odwrócenie wierszy kasuje iloczyn tych znaków. Pozostałe \(j\) pochodnych działają na \(G_0(t+u)\), dając po podzieleniu przez tę funkcję wielomian w \(e^{4u}\) o współczynniku wiodącym \((-4X)^j\). Rozwinięcie wyznacznika całek i symetryzacja dają (1) wraz z właściwym znakiem. Szybki zanik uzasadnia operacje.
+
+\subh{Sprawdzenie znaku i indeksów w (1)}
+Dla \(m\ge2\) wielokrotne całkowanie daje
+\(I^m G_0(t)=\int_0^\infty v^{m-1}G_0(t+v)\,dv/(m-1)!\).
+Wyraz brzegowy w całkowaniu przez części znika. Stąd dokładnie
+\[
+ 2\Psi_{2q}^{(i+j)}(t)=(-1)^i\int_0^\infty
+ R_{2q-i-1}(u)\,G_0^{(j)}(t+u)\,du.
+\]
+Wystarcza \(0\le i,j<p\). Wszystkie zamiany są bezwzględnie zbieżne, bo \(\sum_{a_n<u}n^{-1/2}\le2e^u\), a przy ustalonych indeksach zanik \(e^{-Xe^{4u}}\) dominuje każdą potęgę \(e^u\) i \(u\). Różniczkowanie \(G_0(t+u)\) podnosi stopień wielomianu w \(e^{4u}\) o jeden przez mnożenie najwyższego wyrazu przez \(-4Xe^{4u}\). Zatem dokładny mnożnik przy całce (1) to
+\[
+ 2^{-p}(e^tX)^p(4X)^{p(p-1)/2}.
+\]
+Czynnik \(1/p!\) z symetryzacji znika po przejściu do uporządkowanych zmiennych.
+
+\subh{Ogon w wartości bezwzględnej}
+Przechodzimy na cały dodatni ortant przez symetrię. Zamrażamy wszystkie zmienne poza jedną. Pierwszy wyznacznik staje się sumą przesunięć jednego wielomianu \(Q\) stopnia najwyżej \(2q\) z wagami \(n^{-1/2}\) i ograniczeniem \(a_n<u\). Pomijamy przekroje zerowe. Wyłączamy stałe, normalizując każdy czynnik liniowy wielomianu do \((u-z)/(1+|z|)\), podobnie czynniki drugiego iloczynu w zmiennej \(e^{4u}\).
+
+Ustalmy \(0<b_0<b_1<B_*<a_2\). Na \([b_0,b_1]\) działa tylko \(n=1\). Średnia logarytmu modułu każdego znormalizowanego czynnika jest ograniczona z dołu niezależnie od pierwiastka. Dla odległych zer jest to bezpośrednie, dla ograniczonych wynika z całkowalności \(\log|v|\) przy zerze i ograniczonego jakobianu. Jensen daje całkę modułu co najmniej
+\(\exp(-Cq-Xe^{4b_1})\), po wchłonięciu długości przedziału.
+Na \(u>B\ge B_*\) moduł jest co najwyżej
+\(\exp(Cq(1+u)-Xe^{4u})\), gdyż suma wag jest \(O(e^u)\).
+Iloraz masy ogona do całej masy jest zatem \(o(1/q)\) w obu przypadkach
+\[
+ B=B_*,\ X\ge A_0 q,\qquad
+ B=\tfrac14\log(C_* q\log q),\ X\ge\pi .
+\]
+Stałe w tych dwóch oszacowaniach nie zależą od wyboru progu. Wystarczy dobrać odpowiednio duże \(A_0,C_*\), aby
+\(X(e^{4u}-e^{4b_1})\ge(C+3)q(1+u)\) dla \(u\ge B\).
+Sumując po zmiennych tracimy \(o(1)\) całej masy modułu. Wystarcza więc ścisły znak dla różnych węzłów w \((0,B)\).
+
+Dla ścisłości, po zamrożeniu zmiennych \(Q\) jest kombinacją liniową nieprzesuniętych składników \(R_{L+j}\) ze współczynnikami będącymi dopełnieniami algebraicznymi. Czynniki normalizujące zależą tylko od zamrożonych zmiennych, więc skracają się w ilorazie. Dla \(u>B\) pojedynczy czynnik wielomianowy ma moduł najwyżej \(1+u\), a wykładniczy najwyżej \(1+e^{4u}\). Dla dolnego oszacowania można użyć \(|v-z|\ge|v-\Re z|\) oraz \(\int_{-1}^1|\log|v||\,dv=2\).
+Jeżeli \(J\) oznacza funkcję podcałkową na całym ortancie, powyższe porównanie po scałkowaniu przekrojów daje
+\[
+ \int_{\max u_i>B}|J|\le p\,o(q^{-1})\int |J|.
+\]
+Gdy znak w sześcianie jest dodatni poza przekątnymi, całkowita masa modułu jest niezerowa, a \(\int J\ge(1-o(1))\int|J|>0\).
+
+\subh{Stały przedział}
+Dla \(B=B_*\) wyłączamy z wyznacznika dodatni czynnik
+\(\prod_i u_i^{L-1}\prod_{i<l}(u_l-u_i)/\prod_{j=0}^{p-1}(L+j-1)!\).
+Pozostaje \(\E\prod_i(1-u_i/Y)\), gdzie \(Y\) ma gęstość
+\(y^{2q-1}e^{-y}/\Gamma(2q)\) na półosi dodatniej.
+W rozwinięciu według kolumn tylko końcowy blok może podnieść stopnie o jeden bez powtórzeń. Blok długości \(d\) daje po podzieleniu przez Vandermonde'a elementarny wielomian symetryczny stopnia \(d\) (rozwinąć Vandermonde'a z dodatkowym węzłem) i mnożnik
+\((-1)^d\Gamma(2q-d)/\Gamma(2q)\).
+Dla \(Y\ge q\) iloczyn jest co najmniej \((1-B_*/q)^p\), a prawdopodobieństwo dąży do jedności przez wariancję \(2q\). Dla \(Y>B_*\) znak jest dodatni. Wkład \(Y\le B_*\) ma moduł najwyżej
+\(B_*^{2q}/((2q-p)\Gamma(2q))\). To kończy pierwszy zakres.
+
+\hd{3. Małe rzędy na rosnącym przedziale}
+Niech \(p\le q/2\), a \(B\) będzie drugim progiem. Dla prefiksu długości \(j\le p\) odwracamy kolumny wrońskianu. Powstaje macierz pochodnych Hankela funkcji \(R_N\), \(N=L+j-1\), \(M=N-1\), ponieważ \(R'_N=R_{N-1}\). Gładkość potrzebna także w węzłach wynika z \(g=M-2(j-1)=2q-p-j\ge q\).
+
+Bierzemy współczynniki \(w^i z^l\), \(0\le i,l<j\), w
+\[
+ \frac{M!}{u^M}(1-w)^M(1-z)^M
+ R_N\left(u+\frac{uw}{1-w}+\frac{uz}{1-z}\right)
+\]
+i dzielimy przez \(\sqrt{\binom Mi\binom Ml}\). W węźle wystarczy wielomian Taylora. Dla jasności operacja w pierwszym indeksie przed podziałem przez współczynniki dwumianowe ma macierz
+\[
+ B_{id}=[w^i](1-w)^M\frac1{d!}
+ \left(\frac{uw}{1-w}\right)^d,\quad 0\le i,d<j .
+\]
+Jest dolnotrójkątna z przekątną \(u^i/i!>0\). Taka sama operacja działa w drugim indeksie. Całość zachowuje więc znak wyznacznika. Dla \(b=a_n/u<1\) oznaczmy przez \(C_b\) analogicznie znormalizowaną tablicę współczynników
+\([1-wz-b(1-w)(1-z)]^M\).
+Przez podstawienie wkład bez wagi wynosi
+\[
+ C_b-\frac uN(V_b C_b+C_b V_b^{\mathsf T}),\qquad
+ V_b=U-\tfrac{1+b}{2}I,\quad
+ U_{il}={\bf1}_{l\le i}\sqrt{\binom Ml/\binom Mi}.
+\]
+Istotnie, pisząc \(D_b=1-wz-b(1-w)(1-z)\), mamy
+\[
+ 1+\frac w{1-w}+\frac z{1-z}-b
+ =\frac{D_b}{(1-w)(1-z)}
+ =\frac1{1-w}+\frac1{1-z}-(1+b).
+\]
+Pierwsza potęga z definicji \(R_N\) daje \(D_b^M\), druga wnosi dodatkowe mnożenie przez ostatnie wyrażenie i współczynnik \(-u/N\).
+
+Tu \(U\) odpowiada mnożeniu przez \(1/(1-w)\). Stosunki kolejnych współczynników dają \(U_{il}\le2^{-(i-l)/2}\) dla \(l\le i\), więc norma operatorowa jest ograniczona.
+
+Dla \(s=\sqrt{(1-b)/(1+b)}\) mamy
+\((C_b)_{il}=s^{M-i-l}T_{il}\), gdzie \(T\) jest symetryczną potęgą rzędu \(M\) macierzy ortogonalnej
+\(\left(\begin{smallmatrix}\sqrt{1-b^2}&b\\ b&-\sqrt{1-b^2}\end{smallmatrix}\right)\).
+W bazie znormalizowanych sum tensorów z ustaloną liczbą drugich indeksów jej elementy otrzymujemy właśnie przez rozwinięcie potęgi formy dwuliniowej i podział przez pierwiastki dwumianów. Wyłączenie dwóch diagonalnych skal daje \(\|C_b\|\le s^g\).
+Dla \(n\ge2\) jest to najwyżej \(\exp(-qa_2/B)\), a suma wag jest \(O(e^B)\). Dla \(n=1\) mamy \(C_0=\operatorname{diag}((-1)^i)\). Cała tablica różni się od niej w normie o \(o(1)\), gdyż \(u/N=O(B/q)\). Odcinek do tej diagonali składa się z macierzy odwracalnych. Odwrócenie kolumn przywraca dodatni znak, więc §1 kończy dowód znaku w (1).
+
+\subh{Kontrola dwóch oszacowań macierzowych}
+Dla \(1\le i<j\) mamy
+\(\binom M{i-1}/\binom Mi=i/(M-i+1)\le(j-1)/(2q-p)\le1/2\).
+Sumy modułów wierszy i kolumn \(U\) są więc ograniczone przez ten sam szereg geometryczny. Dla drugiego oszacowania połóżmy
+\(D_s=\operatorname{diag}(s^{M/2-i})_{0\le i<j}\).
+Wtedy \(C_b=D_s T_{[j]}D_s\), gdzie \(T_{[j]}\) jest lewym górnym blokiem macierzy ortogonalnej. Tożsamość widać bezpośrednio przez podstawienie \(w/s,z/s\) do
+\((\sqrt{1-b^2}(1-wz)+b(w+z))^M\) i pomnożenie przez \(s^M\).
+Norma bloku jest co najwyżej jeden jako złożenia włożenia izometrycznego, izometrii i rzutu. Stąd \(\|C_b\|\le\|D_s\|^2=s^g\). Nierówność \(\log s\le-b\) wynika przez różniczkowanie. Błąd w normie pełnej tablicy jest więc co najwyżej
+\[
+ C B/q+C(1+B/q)e^{B-qa_2/B}\longrightarrow0.
+\]
+To oszacowanie nie zawiera rosnącego mnożnika zależnego od wymiaru. W węźle \(a_n=u\) nowy składnik ma zerowe pochodne aż do potrzebnego rzędu \(2(j-1)<M\), co uzasadnia użycie tablicy także tam.
+
+\hd{4. Wspólna waga dla pozostałych rzędów}
+Pozostaje \(\pi\le X\le A_0q\), \(\lambda=p/q\in[1/2,1+k/\log q]\).
+Wystarczy wykluczyć zero \(H_p\), bo w prawym końcu przedziału znamy znak, a rzeczywista funkcja jest ciągła.
+
+Podstawienie \(X=\pi e^{4t}\) w transformacie dwustronnej z czynnikiem \(e^{zt}\) i tożsamość dla \(2\phi\) dają
+\[
+ \Psi_{2q}(t)=\frac1{2\pi i}\int_{\Re z=c,\ c>1}
+ \frac{(z-1)\Gamma((z+5)/4)}{8\pi^{(z+1)/4}}
+ Z(z)z^{-2q}e^{-tz}\,dz,\quad
+ Z(z)=\sum_{n\ge1}n^{-(1+z)/2}.
+\]
+Całkujemy pionowo w górę na dowolnej ustalonej prostej w tej półpłaszczyźnie. Szereg jest bezwzględnie zbieżny, całki ogonowe mnożą przez \(1/z\), a zanik gammy pozwala odwracać i różniczkować pod całką. Każda pochodna wnosi \(-z\).
+
+Niech \(W>0\) spełnia \(We^W=e^{5/4}q/(4X)\),
+\(\eps=1/W,\ d=4q\eps,\ C=9/4-2\log2,\ z=dw\).
+Mamy \(\eps\le E(A_0)\) oraz \(\min_X\eps\cdot\log q\to1\).
+Po usunięciu stałych niezerowych i skal wierszy oraz kolumn badamy odwracalność macierzy momentów stopni \(i+j\) z wagą
+\[
+ F(w)=f(w)e^{-qV(w)},\qquad
+ V(w)=2\log w-w-\eps w(\log w-C),
+\]
+\[
+ f(w)=w^{7/4}(1-1/(dw))Z(dw)
+ \frac{\Gamma(v_0+5/4)e^{v_0}}{\sqrt{2\pi}\,v_0^{v_0+3/4}},
+ \qquad v_0=dw/4.
+\]
+To równość po skalowaniu, gdyż \(\eps\log(q\eps/X)=1+(\log4-5/4)\eps\).
+Logarytmy w tym wzorze są główne. Iloraz gammy to \(1+O(1/|dw|)\) dla dużego modułu w prawej półpłaszczyźnie przez Stirlinga. Zachowujemy cały czynnik \(Z\).
+
+\subh{Pełna normalizacja}
+Na potrzeby transformaty rozszerzamy wzory jądra i całek ogonowych na wszystkie rzeczywiste \(t\). Dla \(c>1\) funkcja \(e^{ct}|\phi(t)|\) jest całkowalna, a suma norm przesunięć z wagami wynosi jej normę razy \(Z(c)\). Fubini daje mnożnik \(1/z\) dla każdego całkowania, ponieważ \(\int_{-\infty}^s e^{zt}dt=e^{zs}/z\). Transformata \(G_0\) wynosi \(\Gamma((z+5)/4)/(4\pi^{(z+1)/4})\), skąd podany wzór przez części i odwrócenie Fouriera.
+
+Niech \(\mu_j=(2\pi i)^{-1}\int w^jF(w)\,dw\) po przeskalowanej prostej. Rozkładając \(z-1=dw(1-1/(dw))\), dostajemy
+\[
+ \Psi_{2q}^{(j)}(t)=K_q(-d)^j\mu_j,\qquad
+ K_q=\frac{\sqrt{2\pi}\,d^{11/4-2q}}{8\cdot4^{3/4}\pi^{1/4}}.
+\]
+Wykładnik zależny od \(w\) przed uproszczeniem to
+\(-2q\log w+q\eps w(\log w+\log(q\eps/X)-1)\).
+W szczególności \(H_p=0\) dokładnie wtedy, gdy \(\det[\mu_{i+j}]=0\).
+Nie przybliżamy tu pojedynczych elementów wyznacznika o rosnącym rozmiarze.
+
+\hd{5. Dokładna faza}
+Wyznaczamy \(R,h,u\) przez
+\[
+ h=\frac{\lambda R}{2+\eps R},\qquad u=R-h,\qquad
+ 2/R=1+\eps(\log u+1-C).
+\]
+Lewa strona maleje, prawa jest niemalejąca, \(u\) rośnie od zera do nieskończoności. Rozwiązanie jest jednoznaczne, gładkie i pozostaje w zwartym zakresie dodatnim wraz z \(u,h\), także przy \(\eps=0\), gdzie \(R=2\). Kładziemy
+\[
+ a=u-h=R\frac{2+\eps R-2\lambda}{2+\eps R},
+ \quad b=2\sqrt{uh},\qquad A=a+ib.
+\]
+\textbf{Źródło skali.} Dla dużych \(q\) mamy \(a\ge c/\log q\), \(c>0\) zależne od \(k,A_0\). Dla małego \(\eps\) używamy jednostajnie \(R=2+O(\eps)\) i \(k<1\), a dla pozostałych \(\eps\) dodatniego minimum \(\eps R\). W geometrii dopuszczamy graniczne \(a=0\). Zawsze \(b\) jest oddzielone od zera.
+
+Niech \(T=\sqrt{(w-a)^2+b^2}\sim w-a\) w nieskończoności. Początkowo tniemy pionowo między końcami, ostatecznie po łuku \(K\) z §6. Wprowadzamy
+\[
+ v=\frac{a-w+T}{2u},\quad \tilde v=-h/(uv),\quad
+ w=(1-v)(u+h/v),
+\]
+\[
+ G=(2/R-\eps)uv+(2-\eps w)\log(1-v)
+       -\lambda\log v+\lambda\log h-\eps h .
+\]
+Na zewnątrz ostatecznego cięcia \(\log(1-v)\) jest główny. Wartość rzeczywista \(v\ge1\) wymagałaby \(w\le0\), gdzie wybrany pierwiastek daje \(v<0\). Przy początkowym cięciu używamy formuły po prawej. W nieskończoności \(v\sim h/w\) i \(G=\lambda\log w+O(1/w)\). Wieloznaczność \(\log v\) znika w \(e^{qG}\), ponieważ \(q\lambda=p\).
+
+Na obu arkuszach blisko łuku suma wartości \(G\) wynosi \(V+\ell\) modulo \(2\pi i\lambda\), ze stałą \(\ell\). Rzeczywiście
+\((1-v)(1-\tilde v)=w/u\), \(v+\tilde v=(a-w)/u\);
+logarytmy sumują się do \(\log(w/u)\) przez kontynuację od dodatniej osi. Część urojona \(\ell\) to \(\pi\lambda\) modulo \(2\pi\lambda\). Definiujemy \(\varphi=2G-V-\ell\), z lokalną stałą tak dobraną, by faza znikała w rozpatrywanym końcu. Po przeciwnych stronach cięcia wartości są przeciwne modulo okresy.
+
+Różniczkowanie i odjęcie wartości na obu arkuszach daje
+\[
+ G'=\frac2R\frac v{1-v}-\eps\log(1-v),\quad
+ \varphi'=T\,M(w),\quad
+ M(w)=\frac2{Rw}+\eps\int_0^1\frac{ds}{(1-s)(u+hs)+sw}.        \tag{2}
+\]
+W pierwszym wzorze używamy \(h(2/R+\eps)=\lambda\).
+W drugim całkujemy różnicę pochodnych \(\log(1-sv)\) i \(\log(1-s\tilde v)\) względem \(s\). Tożsamość (2) obowiązuje też dalej w prawej półpłaszczyźnie przez kontynuację.
+
+\subh{Dlaczego te wzory działają na obu arkuszach}
+Piszmy \(G(v;w)\) dla prawej strony definicji \(G\). Dla \(\Re w>a\) oba logarytmy \(\log(1-v)\), \(\log(1-\tilde v)\) są jednoznaczne, ponieważ żadna z wartości \(v,\tilde v\) nie może leżeć na \([1,\infty)\). Z tożsamości
+\((1-v)(1-\tilde v)=w/u\) i sprawdzenia na dodatniej osi wynika równość sumy tych logarytmów z \(\log(w/u)\), bez dodatkowego okresu. Natomiast \(\log v+\log\tilde v=\log(h/u)+i\pi\) modulo \(2\pi i\).
+Sumując obie wartości \(G\), otrzymujemy \(V+\ell\), gdzie możemy przyjąć
+\[
+ \ell=(2/R-\eps)a-2\log u+\lambda\log(hu)-2\eps h-i\pi\lambda .
+\]
+Współczynnik liniowy przy \(w\) zgadza się dzięki równaniu na \(R\). W końcach \(v=\tilde v\), więc lokalnie odejmujemy okres, aby faza była różnicą wartości \(G\) zbiegających do tej samej wartości. Taka zmiana nie wpływa na \(e^{q\varphi}\). W lokalnych macierzach z połową wykładnika w §8 używamy konsekwentnie tej jednej lokalnej różnicy.
+
+Dla sprawdzenia pochodnej mamy \(dw/dv=-u-h/v^2\). Część różniczkowana przez \(v\) daje
+\[
+ (2/R-\eps)u-\frac{2-\eps w}{1-v}-\frac{\lambda}{v}
+ =\frac2R\frac{v}{1-v}\left(-u-\frac h{v^2}\right).
+\]
+Pozostały składnik to \(-\eps\log(1-v)\). Odejmując wartości pochodnych, używamy \(v-\tilde v=T/u\) oraz
+\(u(1-sv)(1-s\tilde v)=(1-s)(u+hs)+sw\).
+Daje to (2) ze wskazanym znakiem.
+
+Po narysowaniu cięcia \(K\) w §6, \(v\) jest holomorficzna i nigdzie niezerowa poza cięciem w skończonej płaszczyźnie. Na ujemnej osi oraz w zerze wybrany pierwiastek \(T\) jest ujemny, więc \(v<0\) tam, gdzie mogłoby wystąpić \(v\ge1\). W szczególności
+\[
+ e^{qG}=e^{q((2/R-\eps)uv+\lambda\log h-\eps h)}
+          \exp(q(2-\eps w)\log(1-v))\,v^{-p}
+\]
+jest jednoznaczna także na lewo od konturu. W nieskończoności czynnik \(e^{-q\eps h}\) skraca się z granicą części zawierającej \(-\eps w\log(1-v)\). Dla każdego ustalonego \(q\) pozostaje \(w^p(1+O(1/w))\).
+
+\hd{6. Łuk i pionowe półproste}
+Dla \(x=\Re w>a,\ y=\Im w\ge0\), pierwiastek \(T\) leży w pierwszej ćwiartce, \(M\) w czwartej (wliczając brzegi), więc \(\partial_x\Re\varphi>0\).
+Na \(x=a,\ 0<y<b\) po prawej stronie pierwotnego cięcia \(T>0\) i \(\Im M<0\). Zatem \(\partial_y\Re\varphi>0\), a w końcu wartość wynosi zero. Na dole tego odcinka jest ujemna (przy \(a=0\) granica to \(-\infty\) przez (2)). Dla \(x\to\infty\) część rzeczywista rośnie bez ograniczenia, już składnik \(2T/(Rw)\) w pochodnej wystarcza.
+Dla każdego \(0\le y<b\) istnieje więc dokładnie jeden punkt wykresu \(x(y)>a\) z \(\Re\varphi=0\). Odbicie daje dolną połowę. To jest \(K\), skierowany w górę. Po przeniesieniu cięcia na \(K\) część rzeczywista fazy rośnie od zera na obie strony lokalnie, bo arkusze zamieniają się miejscami.
+
+Dla \(\xi=w-A\) na prawym arkuszu
+\[
+ \varphi=\tfrac23\sqrt{2b}\,e^{i\pi/4}M(A)\xi^{3/2}(1+O(\xi)).
+\]
+Kąt \(\theta=-\arg M(A)\) spełnia \(0<\theta\le\pi/2\) i ma dodatnie minimum przez zwartość. Kierunek w głąb łuku to
+\(-\pi/2+2\theta/3\). Lokalna zmienna
+\(l=(-3\varphi/4)^{2/3}\) jest konforemna, ujemna na łuku, a kierunek jej dodatniej osi w płaszczyźnie \(w\) to \(\pi/2+2\theta/3\).
+Współczynniki rozwinięć są jednostajnie kontrolowane, gdyż mianowniki w (2) przy końcach są oddzielone od zera. Poza końcami stosujemy twierdzenie o funkcji uwikłanej, również dla parametrów granicznych. Z jednoznaczności wykresu i zwartości dostajemy jednostajne ograniczenia długości, nachylenia \(dx/dy\), krzywizny i dodatnie minimum \(|\varphi'|\) poza stałymi otoczeniami końców. Łuk jest jednostajnie oddzielony od zera, także gdy \(a\to0\).
+
+Dołączamy pionowe półproste \(x=a,\ |y|\ge b\) z orientacją ku górze. Powyżej \(A\), \(T=i\sqrt{y^2-b^2}\), a \(\Re M\ge c\eps/(1+y)\) przez ograniczenie całki w (2) do \(0<s<c'/(1+y)\). Stąd i przez odbicie
+\[
+ \Re\varphi(a+iy)\le-c\eps\min(\tau^{3/2},\tau),
+ \qquad \tau=|y|-b\ge0.                                        \tag{3}
+\]
+Cała droga leży w \(d\Re w>1\), więc deformacja prostej Mellina zachowuje momenty (zanik na łącznikach poziomych wynika ze Stirlinga dla każdego ustalonego \(q\)).
+
+\subh{Jednostajność przy końcach i zmiana cięcia}
+Doprecyzujmy argument zwartości. Wystarczy pracować na domknięciu rodziny parametrów dla dostatecznie dużych \(q\), z \(a\ge0\), \(1/2\le\lambda\le4/3\), \(0\le\eps\le E(A_0)\). Mianownik w całce (2) w punkcie \(A\) nie znika dla żadnego \(s\in[0,1]\). Przy \(s>0\) ma dodatnią część urojoną, a przy \(s=0\) jest równy \(u>0\). Ponadto \(-\Im M(A)\ge2b/(R|A|^2)>0\). Zwartość daje wspólne otoczenie analityczności i niezerową dolną granicę modułu współczynnika przy \(\xi^{3/2}\). Po wyłączeniu tej potęgi reszta jest analityczna. Stąd \(l\) jest analityczna także w końcu, \(0<c\le|l'(A)|\le C\) i na dostatecznie małym wspólnym dysku
+\(|l'(w)-l'(A)|\le|l'(A)|/2\).
+Całkując po odcinku, dostajemy obustronne ograniczenia ilorazu odległości. Zbiór zer w karcie składa się z trzech promieni. Kierunek \(-\pi/2+2\theta/3\) ma dodatnią składową poziomą i ujemną pionową, obie jednostajnie oddzielone od zera. Jego gałąź musi zatem pokrywać się z opisanym wykresem przez jednoznaczność przy ustalonym \(y<b\).
+
+W części środkowej parametryzujemy wysokość przez \(y/b\). W każdym punkcie rodziny granicznej pochodna po \(x\) jest dodatnia przy zerze poziomicy. Twierdzenie o funkcji uwikłanej daje lokalny wykres zależny gładko także od parametrów. Skończone pokrycie zwartego zbioru parametrów i wysokości poza kartami końców daje wspólne granice. Dotyczy to też \(y=0\) przy \(a=0\), ponieważ zero poziomicy leży wtedy w \(x>0\). W tej granicznej sytuacji (2) przy \(w=iy,\ y\downarrow0\) daje \(2T/(Rw)\sim2/w\), a część całkowa jest \(O(1+|\log y|)\) przez porównanie mianownika z \(1-s+y\) dla \(s\ge1/2\). To uzasadnia użytą granicę \(-\infty\).
+
+Po zmianie cięcia pierwiastek pozostaje ten sam na prawo od wykresu i zmienia znak między starym i nowym cięciem. Tam zamieniają się \(v,\tilde v\), a więc \(\Re\varphi\) zmienia znak. Na pionowych półprostych arkusz się nie zmienia.
+
+\begin{minipage}{\linewidth}\begin{center}\includegraphics[width=.82\linewidth]{kontur.pdf}\end{center}
+{\small\textbf{Rysunek 1.} Po lewej poziomica obliczona dla \(\eps=1/4,\lambda=1\). Łuk zastępuje pionowy odcinek zaznaczony kropkami. Skale osi są różne. Po prawej schemat orientacji modelu z §8. Pomarańczowa linia przybliża kierunek obrazu pionu. Przenosimy na nią skok z dodatniej osi. Rysunek nie jest przesłanką dowodu.}\end{minipage}
+
+\hd{7. Gdyby wyznacznik zniknął}
+Istniałby niezerowy wielomian \(P_*\) stopnia \(<p\), którego całki z \(w^j F(w)\) znikają dla \(0\le j<p\). Dla drogi \(\Sigma\) z §6 określamy poza konturem wiersz
+\[
+ Y(w)=\left(P_*(w),\,\frac1{2\pi i}\int_\Sigma
+              \frac{P_*(s)F(s)}{s-w}\,ds\right).
+\]
+Strona plus leży po lewej. Wzory brzegowe Cauchy'ego dają
+\(Y_+=Y_-(I+Fe_{12})\), gdzie \(e_{ij}\) jest jednostką macierzową.
+W nieskończoności składowe są odpowiednio \(O(w^{p-1}),O(w^{-p-1})\) przez znikanie momentów. Rozwinięcie działa do brzegów przez lokalne odsunięcie pionowej prostej o małą stałą i wykładniczy zanik dla ustalonego \(q\). Przy załamaniach \(Y\) jest sektorami ograniczony przez lokalną deformację z analityczną gęstością.
+
+Dla \(\sigma_3=\operatorname{diag}(1,-1)\) wiersz
+\(U=Y\exp[-q(G-\ell/2)\sigma_3]\) zanika jak \(O(1/w)\).
+Na półprostych skok to \(I+fe^{q\varphi}e_{12}\).
+Na łuku skok rozkłada się dokładnie jako
+\[
+ \begin{pmatrix}e^{-q\varphi_+}&f\\0&e^{-q\varphi_-}\end{pmatrix}
+ =L(f^{-1}e^{-q\varphi_-})J_f L(f^{-1}e^{-q\varphi_+}),\quad
+ L(v)=I+ve_{21},\qquad J_f=\begin{pmatrix}0&f\\-1/f&0\end{pmatrix}.
+\]
+Między łukiem a dwoma pobliskimi brzegami (soczewką) mnożymy \(U\) z prawej przez \(L(\mp f^{-1}e^{-q\varphi})\) odpowiednio po stronach plus i minus. Powstały wiersz \(S\) ma skok \(J_f\) na łuku, a na obu nowych brzegach skierowanych ku górze \(L(f^{-1}e^{-q\varphi})\).
+
+\subh{Uzasadnienie normalizacji i znaków skoków}
+Osobliwa macierz momentów ma niezerowy wektor jądra. Jego współrzędne są współczynnikami \(P_*\). Rozwinięcie drugiej składowej \(Y\) przy nieskończoności można uzasadnić dokładną resztą
+\[
+ \frac1{s-w}=-\sum_{j=0}^{p-1}\frac{s^j}{w^{j+1}}+
+              \frac{s^p}{w^p(s-w)}.
+\]
+Dla \(|s|\le|w|/2\) mianownik w reszcie ma moduł co najmniej \(|w|/2\). Na pozostałej części wystarcza wykładniczy zanik. Gdy \(w\) jest blisko pionu, odsuwamy prostą na stronę przeciwną do \(w\) w obszarze analityczności, zachowując wszystkie momenty. Dla ustalonego \(q\) daje to także granice brzegowe.
+
+Przez skok \(J\) rozumiemy równanie \(U_+=U_-J\). Obowiązuje ono również dla wierszy. Pisząc \(D_\pm^*=\exp[-q(G_\pm-\ell/2)\sigma_3]\), dostajemy
+\(J=(D_-^*)^{-1}(I+Fe_{12})D_+^*\).
+Na łuku górny element pozadiagonalny to
+\(F\exp(q(G_++G_--\ell))=f\), zaś pierwszy diagonalny to
+\(\exp(q(G_--G_+))=\exp(-q\varphi_+)\).
+Na półprostych \(G_+=G_-\) modulo okresy. Wyjaśnia to oba skoki. Dla soczewki wystarczy przemnożyć macierze, używając \(e^{-q(\varphi_++\varphi_-)}=1\). Konstrukcja nie wymaga istnienia rodziny wielomianów ortogonalnych. Takie założenie mogłoby już zawierać odwracalność, którą chcemy wykazać.
+
+\subh{Szerokość dostępnego obszaru}
+Kładziemy \(\rho=(\log q)^{-2}\). W otoczeniu \(K\) o szerokości dowolnej ustalonej wielokrotności \(\rho\) mamy dla dużego \(q\)
+\(d\Re w\ge c q/\log^2 q\). Przez porównanie szeregu z całką
+\(Z(dw)=1+O(\exp(-c' q/\log^2 q))\).
+Zatem \(f,f^{-1}\) oraz spójnie wybrany \(\log f\) są tam analityczne i ograniczone. Także pierwsza pochodna logarytmu jest ograniczona przez Stirlinga i oszacowanie Cauchy'ego na kole promienia \(\rho\) dla reszty rzędu \(O(1/d)\). Na półprostych wystarcza \(|f|\le C(1+|w|)^2\).
+
+\subh{Macierz poza dyskami}
+Niech \(\gamma=((w-A)/(w-\bar A))^{1/4}\) z cięciem po \(K\),
+\(\gamma(\infty)=1\). Wtedy \(\gamma_+=i\gamma_-\). Dla
+\(B=\left(\begin{smallmatrix}1&1\\i&-i\end{smallmatrix}\right)\)
+macierz \(N_0=B\gamma^{\sigma_3}B^{-1}\) realizuje skok \(J_1\).
+Kładziemy
+\[
+ \log D(w)=\frac{T(w)}{2\pi i}\int_K
+        \frac{\log f(s)}{T_+(s)(s-w)}ds,\qquad
+ N=D(\infty)^{\sigma_3}N_0 D^{-\sigma_3}.
+\]
+Wtedy \(D_+D_-=f\), zatem \(N_+=N_-J_f\), \(N(\infty)=I\).
+Obie funkcje \(D,D^{-1}\) są jednostajnie ograniczone. Dla ograniczonego \(w\) odejmujemy w liczniku wartość \(\log f(s_0)\) w najbliższym punkcie łuku. Stały składnik daje połowę tej wartości przez wzór dla \(1/T\). Reszta po podzieleniu przez \(s-w\) jest ograniczona przez oszacowanie pochodnej wzdłuż wykresu i \(|s-s_0|\le2|s-w|\). Osobliwości \(1/T_+\) są całkowalne. Dla dużych \(w\) wystarcza wzór całkowy. W szczególności \(N,N^{-1}\) są \(O(\rho^{-1/4})\) poza dyskami promienia \(\rho\) wokół końców.
+
+\subh{Sprawdzenie macierzy zewnętrznej}
+Na przecięciu łuku z osią rzeczywistą argument ilorazu definiującego \(\gamma\) zmienia się z \(-\pi\) po prawej do \(\pi\) po lewej. Stosunek wartości brzegowych jest więc \(i\) na całym łuku. Kolumny \(B\) diagonalizują \(J_1\) z wartościami \(i,-i\), co daje \(N_{0,+}=N_{0,-}J_1\).
+Ze wzorów brzegowych zastosowanych do \(1/T\), którego różnica brzegów to \(2/T_+\), wynika
+\[
+ \frac{1}{2\pi i}\int_K\frac{ds}{T_+(s)(s-w)}=\frac1{2T(w)}.
+\]
+Można też scałkować po obu brzegach szczeliny, gdyż wkład małych okręgów jest \(O(\sqrt{\text{promień}})\). Z tego samego wzoru brzegowego i \(T_-=-T_+\) dostajemy \((\log D)_++(\log D)_-=\log f\). Mnożenie macierzy daje żądany skok. Wyznacznik \(N\) jest równy jeden.
+
+\hd{8. Rozwiązanie w dyskach}
+Przy górnym końcu brzegi soczewki w dysku bierzemy jako przeciwobrazy promieni \(\arg l=\pm2\pi/3\). Najpierw przyjmujemy pomocnicze wyjście wzdłuż dodatniej osi \(l\). Przy \(\zeta=q^{2/3}l\) używamy modelu Airy'ego [2, §5], w następującej konwencji.
+Oś dodatnia jest skierowana na zewnątrz, trzy pozostałe promienie do środka. Macierz \(\mathcal A\) ma skoki
+\(I+e_{12}\) na dodatniej osi, \(L(1)\) na skośnych i \(J_1\) na ujemnej osi. Jest ograniczona przy zerze, ma wyznacznik jeden i jednostajnie sektorami
+\[
+ \mathcal A(\zeta)=B_0(\zeta)(I+O(|\zeta|^{-3/2}))
+                  e^{-2\zeta^{3/2}\sigma_3/3},\qquad
+ B_0=\zeta^{-\sigma_3/4}
+       \frac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}.
+\]
+\subh{Jawna konstrukcja modelu i kontrola orientacji}
+Niech \(\omega=e^{2\pi i/3}\), \(y_j(z)=\omega^j\operatorname{Ai}(\omega^j z)\) i \(c_j=\sqrt{2\pi}(y_j,-iy'_j)^{\mathsf T}\) dla \(j=0,1,2\).
+Wszystkie trzy funkcje rozwiązują \(y''=zy\). Suma oraz jej pochodna znikają w zerze, więc \(c_0+c_1+c_2=0\). Podajemy obie kolumny \(\mathcal A\) w każdym sektorze.
+\[
+ \begin{array}{c|cc}
+ \arg\zeta&1&2\\\hline
+ (0,2\pi/3)&c_0&-c_2\\
+ (2\pi/3,\pi)&-c_1&-c_2\\
+ (-\pi,-2\pi/3)&-c_2&c_1\\
+ (-2\pi/3,0)&c_0&c_1
+ \end{array}
+\]
+Na dodatniej osi do drugiej kolumny dodajemy pierwszą, przechodząc z dołu do góry. Na ujemnej osi para \((-c_2,c_1)\) po pomnożeniu przez \(J_1\) daje \((-c_1,-c_2)\). Na skośnych, idąc od strony minus do plus, do pierwszej kolumny dodajemy drugą. To sprawdza wszystkie skoki.
+
+Potrzebne klasyczne wzory [3, §9.7] na \(|\arg z|\le2\pi/3\) mają postać
+\[
+ \operatorname{Ai}(z)=\frac{e^{-2z^{3/2}/3}}{2\sqrt\pi\,z^{1/4}}
+ (1+O(|z|^{-3/2})),\quad
+ \operatorname{Ai}'(z)=-\frac{z^{1/4}e^{-2z^{3/2}/3}}{2\sqrt\pi}
+ (1+O(|z|^{-3/2})).
+\]
+W każdej komórce tabeli zredukowany argument \(\omega^j\zeta\) mieści się w tym zakresie, również w granicy na odpowiednim brzegu. Po podstawieniu pierwsza kolumna ma czynnik \(e^{-2\zeta^{3/2}/3}\), druga \(e^{2\zeta^{3/2}/3}\). Na przykład w pierwszym sektorze dla drugiej kolumny argument obraca się o \(-2\pi/3\), co zmienia znak potęgi \(3/2\), a \(-\omega^2 e^{i\pi/6}=i\). W pozostałych wierszach użycie głównych potęg daje tę samą macierz stałą w \(B_0\). Po wyłączeniu diagonalnych potęg z lewej i wykładników z prawej błąd każdego elementu jest \(O(|\zeta|^{-3/2})\). Wyznacznik jest stały w każdym sektorze przez równanie różniczkowe, a z asymptotyki wynosi jeden. Przy zerze wystarcza całkowitość funkcji Airy'ego.
+
+\subh{Dopasowanie do macierzy zewnętrznej}
+
+Lokalna macierz ze skokami jak dla \(S\) przy pomocniczym wyjściu to
+\[
+ P=E\mathcal A(\zeta)e^{-q\varphi\sigma_3/2} f^{-\sigma_3/2},
+ \qquad E=N f^{\sigma_3/2} B_0(\zeta)^{-1}.
+\]
+Używamy lokalnej fazy zerującej się w końcu i
+\(-2\zeta^{3/2}/3=q\varphi/2\). Skoki sprawdza się przez mnożenie. Prefaktor \(E\) nie ma skoku, gdyż \(N f^{\sigma_3/2}\) i \(B_0\) mają ten sam skok \(J_1\). Osobliwość najwyżej rzędu odległości do potęgi \(-1/2\) jest usuwalna. Wszystkie macierze mają wyznacznik jeden. Na okręgu dostajemy
+\[
+ PN^{-1}=I+O(1/(q\rho^2)),
+\]
+bo \(|\zeta|\asymp q^{2/3}\rho\), a sprzężenie przez \(N\) kosztuje \(O(\rho^{-1/2})\).
+
+Dokładniej, dla \(D_*=\exp(-q\varphi\sigma_3/2) f^{-\sigma_3/2}\)
+na promieniach poza cięciem sprzężenie \(D_*^{-1}e_{12}D_*\) daje \(fe^{q\varphi}e_{12}\), a dla \(e_{21}\) mnożnik odwrotny. Na cięciu lokalne fazy są dokładnie przeciwne, więc \(D_{*,-}^{-1}J_1D_{*,+}=J_f\).
+Natomiast \(B_{0,+}=B_{0,-}J_1\) wynika z potęg czwartej części argumentu na ujemnej osi. Dla dopasowania piszemy \(\mathcal A=B_0(I+R_A)\exp(q\varphi\sigma_3/2)\). Wówczas
+\[
+ PN^{-1}-I=N f^{\sigma_3/2} R_A f^{-\sigma_3/2} N^{-1},
+ \qquad \|R_A\|\le C/(q\rho^{3/2}).
+\]
+To pokazuje, dlaczego we wzorze na błąd nie pozostaje rosnąca funkcja wykładnicza.
+
+\subh{Przesunięcie wyjścia}
+Docelowy pion w górę ma w zmiennej \(l\) argument
+\(-2\theta/3+O(\rho)\). Leży poniżej wyjścia pomocniczego. W klinie między nimi mnożymy \(P\) z prawej przez
+\(I+fe^{q\varphi}e_{12}\). Kasuje to skok pomocniczy i daje właściwy pionowy. Na okręgu w klinie
+\(\Re\varphi\le-c\eps\rho^{3/2}\).
+Istotnie, na pionie wynika to z (3). Przy stałym \(|l|\) przejście od pionu ku argumentowi zero zwiększa
+\(\cos(3\arg l/2)\), a \(\varphi=-4l^{3/2}/3\). Aby użyć porównania na całym okręgu, przedłużamy lokalnie pion do \(2\rho\), gdzie \(|l|\) ściśle rośnie wzdłuż niego. Wszędzie na okręgu \(|l|\asymp\rho\). Zmiana dopasowania jest więc wykładniczo mała nawet po sprzężeniu. Dolną macierz otrzymujemy przez odbicie i sprzężenie zespolone macierzy górnej. Odwrócenie orientacji przywraca oznaczenia stron, a wykładniki skoków mają wymaganą symetrię, gdyż \(q\lambda\) jest całkowite.
+
+\subh{Łączenie brzegów}
+Poza dyskami można wybrać oba brzegi w odległości rzędu \(\rho\) od \(K\), ze wspólnym oszacowaniem
+\(\Re\varphi\ge c\rho^{3/2}\).
+Podajemy szczegóły dla kontroli jednostajności. W stałej małej karcie \(l\) odległość kątową od ujemnej osi oznaczmy przez \(\alpha\). Dla \(0\le\alpha\le\pi/3\) część rzeczywista fazy wynosi
+\((4/3)|l|^{3/2}\sin(3\alpha/2)\).
+Przedłużamy promienie do \(|l|=C_1\rho\) tuż poza dyski (stała \(C_1\) większa od jednostajnego ograniczenia \(|l|/\rho\) na okręgach). Do \(2C_1\rho\) gładko przechodzimy od \(\pi/3\) do
+\(\arcsin(c_1\rho/|l|)\) przez kombinację wypukłą z ustaloną funkcją odcięcia w skali \(\rho\), \(c_1>0\) małe. Dalej biegną dwie równoległe w karcie. Daje to żądany znak. W stałym pasie przejściowym, z dala od końców, są to wykresy normalne nad łukiem o wysokości porównywalnej z \(\rho\). Interpolujemy te wysokości do stałej \(\rho\) po każdej stronie. Dodatnia pochodna normalna daje tam nawet dolną granicę \(c\rho\). Konstrukcja mieści się w obszarze analityczności z §7.
+
+\hd{9. Wykluczenie zera}
+Dzielimy \(S\) z prawej przez lokalne macierze w dyskach i przez \(N\) poza nimi. Wiersz \(H\) nadal zanika w nieskończoności. Wszystkie skoki wewnątrz dysków i na środkowym łuku znikają, a końce są usuwalne przez ograniczoność dla ustalonego \(q\).
+Pozostają okręgi, zewnętrzne części brzegów soczewki i półproste. Pisząc skok jako \(I+\Delta\), mamy
+\[
+ \|\Delta\|_\infty\le C/(q\rho^2)
+ +C\rho^{-1/2}\exp(-c q\eps\rho^{3/2}).
+\]
+Na okręgach używamy dopasowania lub jego odwrotności. Poza nimi sprzęgamy małe skoki przez \(N\). Wzrost potęgowy \(f\) na półprostych pochłania (3), a \(\eps\) jest ograniczone z góry.
+
+\subh{Norma operatora brzegowego}
+Na pozostałym konturze norma operatora Cauchy'ego \(C_-\) w \(L^2\) względem długości rośnie najwyżej jak ustalona potęga \(1/\rho\). Oto uzasadnienie, które nie wymaga stałego konturu.
+Część ograniczoną dzielimy na \(O(1/\rho)\) kawałków długości porównywalnej z małą wielokrotnością \(\rho\), z podziałem w węzłach. W tej skali są to regularne łuki o ograniczonej drugiej pochodnej w parametryzacji długością. Wynika to z jednostajnych kart, jawnej interpolacji i okręgów. Kąty przy przecięciach z okręgami są oddzielone od zera, punkty przecięć są rozdzielone w tej skali przez kierunki z §8. Różne gałęzie poza sąsiedztwem połączeń dzieli co najmniej \(c\rho\), przez opis jako przesunięte wykresy, a blisko końców przez konstrukcję w karcie. Podział można brać quasi-jednostajny na każdym odcinku między węzłami.
+
+Na pojedynczym krótkim kawałku po przeskalowaniu jądro różni się od jądra transformaty Hilberta o funkcję ograniczoną przez rozwinięcie stycznej. Dochodzi ograniczony składnik brzegowy. Dla kawałków stykających się stosujemy majorantę \(C/(s+t)\) w odległościach od węzła (także przy gładkim połączeniu). Test Schura z wagą \(s^{-1/2}\) daje stałą. Dla rozłącznych kawałków wystarcza oszacowanie jądra przez \(C/\rho\). Na prostych nieskończonych częściach działa transformata Hilberta na jednej prostej przez przedłużenie zerem. Ich oddziaływanie z częścią zwartą poza stykami szacujemy całką kwadratu jądra, skończoną dzięki zanikowi jak odwrotność odległości dla samego jądra. Suma norm daje deklarowaną granicę wielomianową.
+
+\subh{Jawna granica wystarczająca do domknięcia argumentu}
+Możemy przyjąć \(\|C_-\|_{2\to2}\le C\rho^{-2}\). Istotnie, każdy blok operatora między dwoma kawałkami ma normę \(O(1)\). Dla dwóch rozłącznych krótkich kawałków o długościach \(O(\rho)\) i odległości \(\ge c\rho\) wynika to z normy Hilberta--Schmidta. Dla nieskończonego pionu i rozłącznego krótkiego kawałka całka kwadratu jądra po pionie jest \(O(1/\rho)\) przy każdym punkcie kawałka. Widać to, całkując najpierw na odcinku o różnicy wysokości \(\le\rho\), potem majorantę przez odwrotność kwadratu różnicy wysokości. Dla bloku stykającego się z pionem obowiązuje ta sama ocena Schura co poprzednio, bo przy przecięciu okręgu z pionem kąt jest prosty, a dalej od węzła odległość rośnie liniowo. Dokładna całka w teście Schura wynosi
+\[
+ \int_0^\infty \frac{t^{-1/2}}{s+t}\,dt=\pi s^{-1/2}.
+\]
+Na jednym kawałku \(\gamma\) w przeskalowanym parametrze długości mamy
+\(\gamma'(t)/(\gamma(t)-\gamma(s))=1/(t-s)+O(1)\)
+przez ograniczenie drugiej pochodnej i wybór krótkich odcinków. Normę części głównej kontroluje twierdzenie Plancherela, ponieważ transformata Hilberta na prostej ma mnożnik \(-i\operatorname{sgn}\xi\) przy standardowej normalizacji. Wartość brzegowa dodaje tylko połowę identyczności ze znakiem zależnym od strony. Wzory brzegowe stosujemy poza skończonym zbiorem węzłów, co wystarcza w \(L^2\).
+Sumując nawet wszystkie \(O(\rho^{-2})\) norm bloków otrzymujemy powyższą granicę.
+
+\subh{Sprzeczność}
+Dla ustalonego \(q\) wiersz jest sektorami ograniczony przy węzłach i ma brzegi w \(L^2\) dzięki zanikowi w nieskończoności. Stosując wzór Cauchy'ego sektorami (małe okręgi przy węzłach znikają), otrzymujemy
+\[
+ H=\mathcal C(H_-\Delta),\qquad H_-=C_-(H_-\Delta),
+\]
+gdzie \(\mathcal C\) ma jądro \(1/(2\pi i(s-w))\) względem \(ds\).
+Ponieważ \(\rho=(\log q)^{-2}\) i \(\eps\ge c/\log q\), iloczyn
+\(\|C_-\|\,\|\Delta\|_\infty\) dąży do zera. Zatem \(H_-=0\), a stąd \(H=0\). Wszystkie przekształcenia są odwracalne poza konturami. Wynikałoby \(P_*=0\), sprzecznie z wyborem. W ten sposób wykluczyliśmy osobliwość macierzy momentów.
+
+\subh{Bilans strat}
+Jedyną potrzebną małością jest norma iloczynu operatorów mniejsza od jedności. Powyżej wykazaliśmy
+\[
+ \|C_-\|\,\|\Delta\|_\infty
+ \le \frac{C}{q\rho^4}
+      +C\rho^{-5/2} e^{-cq\eps\rho^{3/2}}.
+\]
+Dla \(\rho=(\log q)^{-2}\) prawa strona jest najwyżej
+\[
+ C(\log q)^8/q+C(\log q)^5
+       \exp(-c'q/(\log q)^4).
+\]
+Oba składniki znikają jednostajnie. Nie korzystaliśmy z dolnego oszacowania nieznanego wyznacznika, z dodatniości sąsiednich rzędów ani z rozwiązania niejednorodnego problemu macierzowego.
+
+\textbf{Zamknięcie twierdzenia 1.} Dla każdego ustalonego dopuszczalnego \(p,q\) w trzecim obszarze z §1 właśnie wykluczyliśmy zero dla wszystkich \(\pi\le X\le A_0q\). Funkcja \(H_p\) jest rzeczywista i ciągła. Dla \(X=A_0q\) jej wartość jest dodatnia przez §2, więc jest dodatnia na całym przedziale. Razem z §§2--3 i lematem 1 daje to tezę oraz nierówność dla granicy dolnej. \(\square\)
+
+\hd{10. Poprawka drugiego rzędu}
+\textbf{Wniosek 2.} Z tego samego argumentu wynika dla każdego ustalonego \(\eta>0\) i wszystkich dostatecznie dużych \(r\),
+\[
+ \boxed{\displaystyle 2r-m(r)\ \ge\
+ \frac{2r}{\log r-\log\log r+1-\log\pi+\eta}.}
+\]
+Wyprowadzamy to osobno. Ustalmy \(0<\delta<\eta\), oznaczmy
+\(D_q=\log q-\log\log q-\log\pi+\delta\) i dopuśćmy
+\(\lambda\le1+1/D_q\). Aby powtórzyć dowód, wystarczy uzyskać
+\(a\ge c_\delta/(\log q)^2\). Wtedy w §§7--9 zastępujemy promień przez
+\(\rho=(\log q)^{-3}\), a dolną granicę \(d\Re w\) i odpowiedni wykładnik w oszacowaniu szeregu przez stałą razy \(q/(\log q)^3\).
+Wszystkie użyte zaniki nadal pokonują dowolną potęgę logarytmu tam, gdzie jest to potrzebne. W szczególności błąd dopasowania jest teraz \(O((\log q)^6/q)\).
+
+Dla kontroli \(a\) zauważmy dokładną tożsamość
+\[
+ \frac{\eps R}{2}=\frac1{W+\log u+1-C}.
+\]
+Na każdym ciągu, na którym \(a(\log q)^2\) miałoby granicę niedodatnią (także minus nieskończoność), możemy przejść do zbieżnych parametrów. Wzór na \(a\) i \(\limsup\lambda\le1\) wymuszają w granicy \(\eps=0,\ \lambda=1,\ R=2,\ u=1\). Tymczasem
+\[
+ W\le W_{\max}=\log q-\log\log q+5/4-\log(4\pi)+o(1)
+\]
+przez podstawienie do \(W+\log W\) przy \(X=\pi\).
+Zatem mianownik powyżej nie przekracza \(D_q-\delta+o(1)\).
+W konsekwencji
+\[
+ 1+\eps R/2-\lambda
+ \ \ge\ \frac{1}{D_q-\delta+o(1)}-\frac{1}{D_q}
+ \ =\ \frac{\delta+o(1)}{(\log q)^2}.
+\]
+Po wstawieniu do wzoru na \(a\) dostajemy sprzeczność. To daje potrzebny jednostajny zapas, także gdy parametry zależą od \(q\).
+
+Sprawdźmy dokładnie, że zmiana zakresu nie narusza poprzednich oszacowań. Nadal \(\lambda\le4/3\) dla dużych \(q\), więc §§2--4 pozostają bez zmian. W §§5--6 potrzebne są te same ograniczenia na rodzinę zwartą z \(a\ge0\). W §7 mamy \(\rho=o(a)\) jednostajnie w sensie \(\sup\rho/a\to0\), a \(d\rho\to\infty\), więc pochodna reszty w logarytmie wagi nadal jest ograniczona. Karty i konstrukcja brzegów w §8 działają dla dowolnego dostatecznie małego promienia mieszczącego się w obszarze analityczności. W bilansie §9 dostajemy teraz
+\[
+ C(\log q)^{12}/q+
+ C(\log q)^{15/2}\exp(-c'q/(\log q)^{11/2})\longrightarrow0.
+\]
+Dowód znaków działa więc aż do \(p\le q+q/D_q\).
+
+Na koniec bierzemy \(q=r-\lceil r/(D_r+1+\eta-\delta)\rceil\).
+Wtedy \(q/r\to1\), \(D_q=D_r+o(1)\) i
+\(r/(1+D_q)\ge r-q\) od pewnego miejsca, bo stały zapas
+\(\eta-\delta\) w mianowniku daje różnicę rzędu \(r/(\log r)^2\), większą od błędu zaokrąglenia. To równoważne \(r\le q+q/D_q\). Stąd \(m(r)\le2q\), co daje wyświetloną nierówność. Także tutaj jest to tylko ograniczenie z jednej strony.
+
+\hd{11. Zakres wniosku i pytanie otwarte}
+Oznaczmy \(\Delta_r=2r-m(r)\). Już twierdzenie 1 z dowolną stałą \(0<c<2\) daje od pewnego miejsca
+\[
+ \frac{\Delta_r}{\sqrt r}\ge c\,\frac{\sqrt r}{\log r}\longrightarrow\infty .
+\]
+To rozstrzyga pytanie o dolne ograniczenie pierwiastkowe w ramach przedstawionego argumentu. Jednocześnie wyklucza dokładny wzrost proporcjonalny do \(\sqrt r\). Wynik jest zgodny z granicą \(m(r)/r=2\) badaną w [1], bo \(1/\log r\to0\). Sam dostarcza tylko jednej strony oszacowania \(m(r)\). Nie podaje skutecznego progu do zastosowań liczbowych.
+
+Naturalnym kolejnym pytaniem jest przeciwne ograniczenie deficytu. Przy \(X=\pi\) i \(\lambda=1+k/\log q\) wzór z §5 daje \(a\log q\to2(1-k)\). Gdy \(k>1\), pion użyty tutaj wychodzi poza obszar bezwzględnej zbieżności szeregu. Sama utrata tej własności nie dowodzi zmiany znaku wyznacznika. Do ustalenia dokładnego tempa potrzeba osobnego argumentu. W szczególności stała 2 jest tu jednostronna.
+
+Aby otrzymać dokładną granicę równą 2 dla \(\Delta_r\log r/r\), wystarczyłoby wykazać, że dla każdego \(\eta>0\) i wszystkich dostatecznie dużych \(r\) zachodzi
+\[
+ m(r)\ge2r-(2+\eta)r/\log r.
+\]
+To osobna hipoteza. W głównym wniosku istotna jest jednostronna nierówność dla \(\liminf\).
+
+\subh{Co można sprawdzić bez powtarzania całego rachunku}
+W §2 znak ustala dodatni mnożnik przy (1). W §3 kluczowy jest wykładnik \(g\ge q\). W §§5--6 całą geometrię wyznacza dokładna pochodna (2), a zapas na pionie mierzy (3). W §8 tabela kolumn ustala orientacje niezależnie od konwencji w literaturze. W §9 wystarcza podany bilans norm. Są to zwłaszcza miejsca, które warto odtworzyć w niezależnej recenzji.
+
+\textbf{Zależności.} Z analizy rzeczywistej i zespolonej korzystamy m.in. z twierdzeń Fubiniego, Jensena, Rolle'a, Plancherela, odwrócenia Fouriera, wzoru Stirlinga w sektorze, wzoru Cauchy'ego i jego granic brzegowych na gładkich łukach. Dla tych ostatnich lokalnie odejmuje się wartość gęstości w punkcie, po czym małe półkole daje połowę skoku. W §9 gęstości są gładkie we wnętrzach kawałków. Potrzebne oszacowanie normy na zmiennym konturze wyprowadzono osobno. Specjalny wzór asymptotyczny dla funkcji Airy'ego podajemy w §8 wraz ze źródłem. Żadna część dowodu nie zależy od wyniku programu ani od nieopublikowanego lematu z innego pliku.
+
+\hd{Źródła}
+[1] Projekt J. Chojnackiego, \href{\src/PL/main.tex}{\textit{Granica 2. Projekt pełnego dowodu}}, 1 grudnia 2026, zwłaszcza definicje i metoda rzeczywista w §3. Argument zespolony powyżej rozwija wcześniejsze robocze notatki projektu o ruchomym łuku. Nie korzysta z założenia o granicy.
+
+[2] A. Deaño, D. Huybrechs, A. B. J. Kuijlaars,
+\textit{Asymptotic zero distribution of complex orthogonal polynomials associated with Gaussian quadrature},
+\href{https://arxiv.org/abs/1001.2219}{arXiv:1001.2219}, §5, zwłaszcza (5.7)--(5.10). Wykorzystujemy standardowy lokalny model Airy'ego. Dobór fazy, zakres parametrów i oszacowanie błędu dla obecnej wagi wymagają odrębnego argumentu podanego wyżej.
+[3] F. W. J. Olver, \textit{Airy and Related Functions}, NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.2}{§9.2} oraz
+\href{https://dlmf.nist.gov/9.7}{§9.7}, w szczególności rozwinięcia (9.7.5) i (9.7.6) w sektorach oddzielonych od ujemnej osi.
+
+[4] NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/5.11}{§5.11}, rozwinięcie Stirlinga dla funkcji gamma. W §4 stosujemy je w sektorze \(|\arg v_0|\le\pi/2\) przy ustalonym przesunięciu \(5/4\).
+
+\end{document}

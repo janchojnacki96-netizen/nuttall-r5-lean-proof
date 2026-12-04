@@ -1,0 +1,16 @@
+Dolne ograniczenie deficytu liczby całkowań w problemie Nuttalla
+Wersja 2 do niezależnej recenzji
+
+Dowod_deficytu.pdf jest samodzielnym manuskryptem. Zawiera dowód proponowanej nierówności jednostronnej i jej wzmocnienie w §10. Pytanie o równość pozostaje otwarte w tym argumencie.
+
+Aby odtworzyć dokument, umieść Dowod_deficytu.tex i kontur.pdf w tym samym katalogu. Uruchom dwukrotnie
+xelatex Dowod_deficytu.tex
+Potrzebne są XeLaTeX, standardowe pakiety wymienione w preambule i fonty Latin Modern.
+
+Rysunek jest dołączony w wersji wektorowej. Opcjonalnie można go przeliczyć poleceniem python rysunek.py (numpy, scipy, matplotlib).
+
+Dodatkowe kontrole w Pythonie 3 wymagają mpmath oraz sympy. Uruchom bez flagi -O
+python verify_block.py
+python test_sectors.py
+
+Plik testy.txt zawiera uzyskane wyniki. Pierwszy skrypt sprawdza wybrane tożsamości z §§2–5. Drugi sprawdza algebraicznie orientacje skoków z §8 oraz liczbowo postać asymptotyczną macierzy Airy’ego w skończonym zbiorze punktów. Żaden test nie zastępuje dowodu oszacowań jednostajnych. Nie przeprowadzono niezależnej recenzji ani formalizacji w Lean.

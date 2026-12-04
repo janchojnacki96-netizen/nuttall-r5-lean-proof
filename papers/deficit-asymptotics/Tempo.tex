@@ -1,0 +1,535 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. The document is independent of main.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{graphicx,fontspec,amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref}
+\usepackage{needspace}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{navy}{HTML}{173850}
+\hypersetup{pdftitle={Tempo zbieżności w problemie Nuttalla},colorlinks=true,urlcolor=teal,linkcolor=navy}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Jądro theta Riemanna}
+\fancyhead[R]{\small\sffamily Część II do recenzji}
+\fancyfoot[L]{\small 4 grudnia 2026}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{\par\Needspace{6\baselineskip}\medskip\phantomsection\addcontentsline{toc}{section}{#1}{\large\sffamily\bfseries\color{navy}#1}\par}
+\newcommand{\subh}[1]{\par\Needspace{5\baselineskip}{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\src}{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/3f716694b71f3f8810036bf8329b97d329221c2e/papers/limit-two}
+\newcommand{\trn}{\mathrm{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lq}{\ell}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\linespread{1.07}\selectfont
+\begin{document}
+{\sffamily\color{teal}\bfseries PROJEKT JANA CHOJNACKIEGO \quad CZĘŚĆ II\par}
+{\huge\sffamily\bfseries\color{navy}Tempo zbieżności w problemie Nuttalla\par}
+{\large Dwa sprzężone punkty siodłowe i zmiana znaku wyznacznika\par}
+
+\textbf{Status.} Nowy projekt dowodu do niezależnej weryfikacji. Korzysta z części I, \emph{Dolne ograniczenie deficytu liczby całkowań w problemie Nuttalla}, wersja 2, dołączonej do pakietu. Odsyłacze I.§ dotyczą tej wersji. W szczególności wynik łączny wymaga poprawności obu części. Wszystkie logarytmy są naturalne.
+
+\hd{1. Proponowany wynik}
+Niech \(m(r)\) oznacza najmniejszą liczbę całkowań ogonowych jądra theta potrzebną do uzyskania \(RR_r\), jak w I.§1. Oznaczmy
+\[
+ \Delta_r=2r-m(r),\qquad L_x=\log x-\log\log x-\log\pi .
+\]
+W tej części proponujemy dowód, że dla każdego \(\eta>0\) i wszystkich dostatecznie dużych \(r\)
+\[
+ \boxed{\displaystyle \Delta_r\le\frac{2r}{L_r+1-\eta}.}       \tag{1}
+\]
+W połączeniu z I.§10 dawałoby to
+\[
+ \boxed{\displaystyle\frac{2r}{2r-m(r)}=
+ \log r-\log\log r+1-\log\pi+o(1).}                            \tag{2}
+\]
+W szczególności \((2-m(r)/r)\log r\to2\). Nie zakładamy hipotezy Riemanna. Nie otrzymujemy liczbowego progu ważności oszacowań.
+
+\subh{Pomysł}
+Rozdzielamy wagę na pierwszy składnik theta i resztę. Pierwszy składnik służy do dokładnego przeliczenia ilorazu dwóch wyznaczników. Pozostałe składniki całkujemy po innej drodze, zawsze wewnątrz obszaru zbieżności szeregu. Na tej drodze znaczenie mają dwa sprzężone punkty dla składnika \(n=2\). Prowadzą do wyrażenia
+\[
+             |1+z|^2-\beta^2|z|^2,\qquad
+             \beta\sim 2\eps\log 2,\quad \eps\sim1/\log q.
+\]
+Kluczowe jest uzyskanie błędu mniejszego od \(\eps^2\). Zmieniając argument jądra i wybierając jeden z pięciu kolejnych rzędów, możemy zbliżyć \(z\) do \(-1\) dostatecznie dokładnie. Wtedy wyrażenie jest ujemne. W pobliżu uzyskujemy też znak dodatni.
+
+{\setlength{\parskip}{0pt}\linespread{0.92}\small\renewcommand{\contentsname}{Plan argumentu}\tableofcontents}
+
+\subh{Jak czytać obie części}
+W wydaniu łącznym najpierw zamieszczono niniejszą część II z nowym argumentem. Po niej następuje wcześniejsza część I z własną numeracją stron. Jej końcowe pytanie otwarte jest punktem wyjścia części II. Aby czytać w kolejności zależności, można zacząć od części I.
+
+\textbf{Dlaczego szukamy złego znaku?} W części I pokazujemy, że pewna liczba całkowań wystarcza. To daje górne ograniczenie liczby \(m(r)\) i dolne ograniczenie oszczędności \(2r-m(r)\). Aby ograniczyć oszczędność z góry, wystarczy znaleźć poziom, na którym wymagany znak zawodzi choćby w jednym miejscu. Każdy jeszcze niższy poziom także musi wtedy zawodzić, ponieważ dodatkowe całkowanie zachowuje prawidłowe znaki.
+
+\textbf{Co oznacza poprawka w (2)?} Dzieląc przez \(r\), dostajemy
+\[
+ 2-\frac{m(r)}r=
+ \frac{2}{\log r-\log\log r+1-\log\pi+o(1)}.
+\]
+Wielkość po lewej ma więc maleć jak odwrotność logarytmu. Sama oszczędność rośnie, ponieważ mnożymy tę wielkość przez \(r\). Zapis \(o(1)\) w mianowniku oznacza błąd dążący do zera. Nie znamy jego skutecznego oszacowania dla zadanej wartości \(r\).
+
+\textbf{Gdzie znajduje się najważniejszy krok?} W §7 suma po wszystkich rozmiarach minorów redukuje się do dwóch punktów z kontrolowanym błędem. W §8 pojawia się ujemny składnik. W §9 pokazujemy, że można go uwidocznić, zachowując całkowity rząd wyznacznika. Obliczenia przykładowe na końcu służą wyłącznie kontroli tych wzorów.
+
+\clearpage
+\hd{2. Waga i parametry}
+Używamy dokładnego przeskalowania z I.§4. Przy \(X=\pi\exp(4t)\), \(t>0\), niech
+\[
+ W\exp(W)=\exp(5/4)q/(4X),\quad \eps=1/W,\quad d=4q\eps ,\quad
+ C=9/4-\log4,\quad \lambda=p/q .
+\]
+Pracujemy dla \(q\to\infty\), \(t\) w zwartym przedziale i \(\lambda\to1\), z dalszym zawężeniem poniżej. Wtedy \(\eps \sim1/\log q\).
+Wprowadźmy
+\[
+ V=2\log w-w-\eps w(\log w-C),\quad v_0=dw/4,\qquad F=f\exp(-qV).
+\]
+\[
+ f=w^{7/4}(1-1/(dw))
+ \frac{\Gamma(v_0+5/4)\exp(v_0)}{\sqrt{2\pi}\,v_0^{v_0+3/4}}.
+\]
+W tej części \(f\) nie zawiera szeregu theta. Pełna waga to \(F(1+J)\), gdzie
+\[
+ J(w)=\sum_{n\ge2}n^{-1/2}\exp(-2q\eps \,w\log n),\qquad B=2\log2.
+\]
+Dla wagi \(H\) niech \(D_p[H]\) oznacza wyznacznik macierzy momentów \(i+j\), \(0\le i,j<p\), na pionie w górę z \(d\Re w>1\), z miarą \(dw/(2\pi i)\). Wszystkie te momenty są rzeczywiste przez sprzężenie. Przez I.§4 interesuje nas iloraz
+\[
+                    \mathcal Q=D_p[F(1+J)]/D_p[F].
+\]
+Jeżeli przy ustalonym \(p,q\) iloraz przyjmuje oba znaki na przedziale, na którym mianownik nie znika, to również podpisany wyznacznik pochodnych \(H_p(t)\) z I.§1 przyjmuje oba znaki. Ujemny znak wyklucza \(RR_p\) przez zlanie rosnących węzłów przy \(x=y=t/2\). Ilorazy różnicowe po obu indeksach dzielą przez dodatnie czynniki i w granicy dają dodatnią wielokrotność podpisanego wyznacznika.
+
+\subh{Geometria z części I}
+Powtarzamy definicje
+\[
+ h=\lambda R/(2+\eps R),\quad u=R-h,\quad
+ 2/R=1+\eps (\log u+1-C),\quad a=u-h,\quad b=2\sqrt{uh},\quad A=a+ib.
+\]
+Parametry są rzeczywiście analityczne w \((\eps ,\lambda)\) koło \((0,1)\). W punkcie granicznym \(R=b=2,\ u=h=1,\ a=0\),
+\[
+ a_\eps =2,\qquad a_\lambda=-2.                                   \tag{3}
+\]
+Rozważamy pas \(|a|\le C_1 \eps ^3\) ze stałą dostatecznie dużą, np. \(C_1=20\). W nim \(\lambda=1+\eps +O(\eps ^2)\). Tym razem dopuszczamy \(a<0\).
+
+Niech \(T=\sqrt{(w-a)^2+b^2}\sim w-a\), z cięciem po łuku \(K\) opisanym poniżej, i \(v=(a-w+T)/(2u)\). Używamy fazy z I.§5
+\[
+ G=(2/R-\eps )uv+(2-\eps w)\log(1-v)-\lambda\log v+\lambda\log h-\eps h,
+\]
+\[
+ \ell=(2/R-\eps )a-2\log u+\lambda\log(hu)-2\eps h-i\pi\lambda,\quad
+ \varphi=2G-V-\ell .
+\]
+W szczególności \(G_++G_-=V+\ell\) modulo \(2\pi i\lambda\), a przy górnym końcu bierzemy lokalną fazę z wartością zero. Jest to dozwolone w \(\exp(q\varphi)\), bo \(p=q\lambda\) jest całkowite. Użyjemy dokładnej tożsamości
+\[
+ \varphi'=TM,\qquad
+ M(w)=\frac2{Rw}+\eps \int_0^1\frac{ds}{(1-s)(u+hs)+sw}.           \tag{4}
+\]
+
+\hd{3. Przedłużenie konstrukcji dla pierwszego składnika}
+Wyjaśniamy, dlaczego macierz momentów dla \(F\) pozostaje odwracalna w całym pasie. To jedyne miejsce, gdzie kontur może wejść do lewej półpłaszczyzny. Nie przenosimy tam szeregu \(J\).
+
+\subh{Łuk i ogony}
+Przy \((\eps ,\lambda)=(0,1)\) z I.§6 mamy regularny wykres \(K\) od \(\bar A\) do \(A\), na którym \(\Re\varphi=0\). Poza stałymi kartami końców leży ściśle po prawej, a pochodna normalna po stronie prawej jest dodatnia. Przez twierdzenie o funkcji uwikłanej wykres przedłuża się dla wszystkich bliskich parametrów. Przy końcach kontynuujemy w karcie \((-3\varphi/4)^{2/3}\) z I.§6. Jest to możliwe, bo (4) jest regularna po wyłączeniu pierwiastka i \(M(2i)=-i/2\) dla parametrów granicznych. Kierunek do wnętrza przy górnym końcu dąży do \(-\pi/6\). Obie konstrukcje zgadzają się na nakładce przez lokalną jednoznaczność. Łuk ma postać \(x=x_K(y)\), \(|y|\le b\), i \(x_K(b-\tau)=a+(\sqrt3+o(1))\tau+O(\tau^2)\). Pozostaje oddzielony od zera i ujemnej półosi. Wszystkie logarytmy i relacje skoków kontynuują się jak w I.§5. W szczególności \(v\ge1\) rzeczywiste wymagałoby \(w\le0\), gdzie nadal \(v<0\).
+
+Na pionie \(a+iy,\ y>b\) mamy
+\[
+ \Re M(a+iy)\ge c \eps /(1+y),\qquad
+ \Re\varphi(a+iy)\le-c\eps \min((y-b)^{3/2},y-b).                  \tag{5}
+\]
+Dla pierwszej nierówności część \(s\le c_0/(1+y)\) całki daje dodatnią stałą razy \(1/(1+y)\). Ujemna część licznika części rzeczywistej może wystąpić tylko przy \(s>1/2\) i kosztuje \(O(|a|/y^2)\), podobnie jak wyraz poza całką. Druga nierówność wynika przez całkowanie, bo \(T=i\sqrt{y^2-b^2}\). Dół otrzymujemy przez sprzężenie.
+Deformacja dla \(F\) jest legalna. Gdy \(\Re w\le0\), przebiega przy \(|\Im w|\) oddzielonym od zera, a wszystkie bieguny gammy i cięcie logarytmu są na osi rzeczywistej niedodatniej. Argument \(v_0\) pozostaje w zamkniętym sektorze oddzielonym od ujemnej osi. Na zwartym otoczeniu łuku \(f=w^{7/4}(1+O(1/d))\) również z ustaloną liczbą pochodnych, a na ogonach wzrost jest wielomianowy, przez Stirlinga.
+
+\subh{Macierz i oszacowanie poza soczewką}
+Bierzemy promień \(\rho=\eps ^8\) w konstrukcji I.§§7--9. Wszystkie karty, kąty i oszacowania norm pozostają jednostajne przez poprzedni akapit. W szczególności przeniesienie promienia Airy'ego na pion korzysta z (5). Bilans I.§9 daje
+\[
+ C/(q\rho^4)+C\rho^{-5/2}\exp(-cq\eps \rho^{3/2})=o(1).
+\]
+Argument jednorodny I.§9 wyklucza \(D_p[F]=0\). To samo dotyczy \(p-1\) po nieistotnym powiększeniu stałej pasa o 1.
+
+Niech \(P_j\) będzie monicznym wielomianem ortogonalnym stopnia \(j=p,p-1\) dla funkcjonału całkowego z wagą \(F\), bez sprzężenia. Istnieją przez właśnie wykazaną odwracalność, a norma algebraiczna \(h_*=\int P_{p-1}^2 F\,dw/(2\pi i)=D_p[F]/D_{p-1}[F]\) jest niezerowa przez eliminację ostatniej kolumny i wiersza. Oznaczmy
+\[
+ Y_1=(P_p,-P_{p-1}/h_*)^{\mathsf T},\quad
+ Y=(Y_1,\mathcal C(Y_1 F)),\quad
+ U=\exp(-q\ell\sigma_3/2)Y\exp(-q(G-\ell/2)\sigma_3).
+\]
+Tu \(\mathcal C\) jest całką Cauchy'ego po konturze bazowym jak w I.§7, \(\sigma_3=\operatorname{diag}(1,-1)\). Ortogonalność daje \(U(\infty)=I\) przez rozwinięcie całki, w tym znak minus w drugiej składowej. Skoki po prawej są dokładnie jak w I.§7.
+
+Po otwarciu soczewki i podzieleniu przez macierze modelowe otrzymujemy macierz błędu \(E\) z granicą \(I\). Jeśli skoki wynoszą \(I+\delta\), to z I.§9, (5) i całkowania zanikających ogonów
+\(\|\delta\|_2+\|\delta\|_\infty=O(q^{-1}\eps^{-m})\) dla pewnego stałego \(m\). Dla \(E_--I\) w \(L^2\) równanie brzegowe ma prawą stronę \(C_-\delta+C_-((E_--I)\delta)\). Absorpcja przez ten sam bilans daje
+\(\|E_--I\|_2=O(q^{-1}\eps^{-m'})\).
+Stąd przez \(E=I+\mathcal C(E_-\delta)\) poza skokami w odległości co najmniej \(c\eps^j\), dla dowolnego ustalonego \(j>0\), mamy
+\[
+ E=I+O(q^{-1}\eps^{-m''}).                                    \tag{6}
+\]
+Wystarcza Cauchy--Schwarz dla jądra, którego norma na skończonych łukach i pionach rośnie najwyżej potęgowo w \(1/\eps\). Tak samo dla każdej ustalonej pochodnej, zmieniając wykładnik. Dalej zapis \(O_{\log}(q^{-s})\) dopuszcza taki stały czynnik potęgowy w \(\log q\).
+
+Po prawej, poza soczewką i dyskami, mamy \(U=EN\), gdzie z I.§7
+\[
+ N=D(\infty)^{\sigma_3}N_0D^{-\sigma_3},\quad
+ \log D(w)=\frac{T(w)}{2\pi i}\int_K\frac{\log f(z)}{T_+(z)(z-w)}dz .
+\]
+Pierwsza kolumna \(N_0\) to
+\[
+ n(w)=(\cosh g(w),i\sinh g(w))^{\mathsf T},\quad
+ g=\tfrac14\log((w-A)/(w-\bar A)),\quad g(\infty)=0.
+\]
+Używamy cięcia po \(K\).
+
+\hd{4. Dokładny wyznacznik perturbacji}
+Niech \(\Gamma\) będzie drogą po prawej od konturu bazowego, poza soczewką, w \(d\Re w>1\), z pionowymi ogonami. Sprecyzujemy ją w §6. Niech \(U_1\) oznacza pierwszą kolumnę \(U\). Wprowadzamy symetryczne jądro i zespoloną miarę
+\[
+ K_q(w,z)=\frac{\det[U_1(w),U_1(z)]}{z-w},\qquad
+ d\nu(w)=f(w)J(w)\exp(q\varphi(w))\,\frac{dw}{2\pi i}.
+\]
+Na przekątnej bierzemy pochodną drugiej kolumny w liczniku, czyli
+\(\det[U_1(w),U_1'(w)]\). Zachodzi skończony wzór
+\[
+ \mathcal Q=\sum_{j=0}^p\frac1{j!}
+ \int_{\Gamma^j}\det[K_q(w_l,w_m)]_{l,m=1}^j\prod_l d\nu(w_l). \tag{7}
+\]
+Wyraz zerowy to jeden.
+
+\textbf{Dowód.} Niech \(v_p(w)=(1,w,\ldots,w^{p-1})^{\mathsf T}\), a \(M_p\) będzie macierzą momentów \(F\). W ilorazie wyznaczników dostajemy \(\det(I+M_p^{-1}\int v_pv_p^{\mathsf T}FJ\,dw/(2\pi i))\). Rozwinięcie według minorów głównych i wzór Cauchy'ego--Bineta pod całką dają (7) najpierw z jądrem reprodukującym
+\(K^0(w,z)=v_p(w)^{\mathsf T}M_p^{-1}v_p(z)\)
+i wagą \(FJ\). Równoważnie można najpierw zastąpić całkę sumą skończoną, użyć \(\det(I+AB)=\det(I+BA)\) i przejść do granicy dla ustalonego \(p,q\). Momenty zbiegają bezwzględnie. W tej operacji wyłącznie poprawkę \(FJ\) przenosimy na \(\Gamma\).
+
+Mamy
+\[
+ K^0(w,z)=\frac{P_p(w)P_{p-1}(z)-P_{p-1}(w)P_p(z)}
+                      {h_*(w-z)} .
+\]
+Istotnie, przez reprodukcję \((w-z)K^0\) w każdej zmiennej jest ortogonalny do stopni \(\le p-2\), więc należy w tej zmiennej do przestrzeni rozpiętej przez \(P_p,P_{p-1}\). Antysymetria ustala postać, a współczynnik przy \(w^{p-1}\) w \(K^0\) to \(P_{p-1}(z)/h_*\) przez reprodukcję i ortogonalność. Stąd \(K^0=\det[Y_1(w),Y_1(z)]/(z-w)\). Po przejściu na \(U_1\) stała macierz po lewej ma wyznacznik jeden, a skalarne czynniki z wierszy i kolumn łączą się z wagą w \(d\nu\). Daje to (7).
+
+\hd{5. Punkt siodłowy drugiego składnika}
+W górnej karcie wprowadzamy
+\[
+ S(w)=\varphi(w)-B\eps  w,\qquad S'(w_*)=0,\qquad S_*=S(w_*).
+\]
+Wybieramy punkt na prawo od górnej półprostej. Wyprowadzimy
+\[
+ \begin{aligned}
+ w_*&=A+it_*,\qquad
+ \Re t_*=B^2 \eps ^2(1+O(\eps )),\quad \Im t_*=-2B^2 \eps ^3+O(\eps ^4),\\
+ \Re S_*&=-B\eps \left(a+\tfrac23 B^2\eps ^3+O(\eps ^4)\right),\\
+ \Im S_*&=-B\eps  b+O(\eps ^3),\qquad
+ S''(w_*)=\frac{-i}{2B\eps }(1+O(\eps )).
+ \end{aligned}                                                   \tag{8}
+\]
+W szczególności rzeczywista współrzędna siodła to
+\(x_* = a+2B^2 \eps ^3+O(\eps ^4)\).
+
+W tym paragrafie litera \(t\) oznacza lokalne przesunięcie wysokości. Na pionie przy końcu, z kontynuacją w zmiennej \(\sqrt t\) dodatniej dla \(t>0\), (4) daje
+\[
+ \varphi'(A+it)=\sqrt t\,H(t),\quad
+ H(t)=i\sqrt{2b+t}\,M(A+it).
+\]
+Funkcja \(H\) jest analityczna w \(t\) i parametrach również w otoczeniu granicznym. Mamy \(H(0)=1+O(\eps )\) oraz
+\(\Im H(0)=\eps +O(\eps ^2)\), ponieważ
+\[
+ \Re M(A)=\eps \int_0^1\frac{1-s^2}{(1+s^2)^2}\,ds+O(\eps ^2)
+         =\eps /2+O(\eps ^2).
+\]
+Część rzeczywista \(2/(RA)\) jest \(O(\eps ^3)\). Przy parametrach granicznych \(H(t)\) jest rzeczywista dla małego rzeczywistego \(t\).
+
+Równanie \(\sqrt{t_*}H(t_*)=B\eps \) ma przez twierdzenie o funkcji uwikłanej jednoznaczną małą gałąź w zmiennej \(\sqrt{t_*}\). Zatem
+\[
+ t_*=(B\eps )^2 H(0)^{-2}+O(\eps ^4),\qquad
+ S_*=-B\eps A-\frac{i}{3}(B\eps )^3H(0)^{-2}+O(\eps ^5).
+\]
+Drugi wzór otrzymujemy całkując \(i\sqrt t H(t)\) i odejmując \(iB\eps  t_*\). Ponieważ \(\Im H(0)^{-2}=-2\eps +O(\eps ^2)\), otrzymujemy (8).
+Wzory przed ograniczeniem do pasa są rozwinięciami analitycznymi z resztami \(\eps ^j\) razy funkcje analityczne koło \((0,1)\). W szczególności, dla pochodnych cząstkowych przy drugim parametrze ustalonym,
+\[
+ \partial_\eps \Re S_*=-2B\eps +O(\eps ^2),\quad
+ \partial_\lambda\Re S_*=2B\eps +O(\eps ^2),\quad
+ \partial_\eps \Im S_*=-2B+O(\eps ),\quad
+ \partial_\lambda\Im S_*=O(\eps ).                                 \tag{9}
+\]
+Wynika to z (3) i wzoru z \(H(0)^{-2}\), bez różniczkowania błędu ograniczonego wyłącznie na pasie.
+
+\hd{6. Kontur poprawki i globalne maksimum}
+Do końca §8 zakładamy węższy pas
+\[
+ a=-\tfrac23 B^2\eps ^3+O(\eps ^4),\qquad q\Re S_*=O(\log q).          \tag{10}
+\]
+W §9 skonstruujemy parametry spełniające oba warunki. Wtedy
+\(x_*=(4B^2/3+O(\eps ))\eps ^3>0\).
+Bierzemy \(\Gamma\) skierowaną ku górze o współrzędnej poziomej
+\[
+ x(y)=
+ \begin{cases}
+ \max(x_*,x_K(y)+\eps ^6),&|y|\le b,\\
+ x_*,&|y|\ge b .
+ \end{cases}
+\]
+Jest to wykres o jednostajnie ograniczonym nachyleniu. Jego odległość od konturu bazowego jest co najmniej \(c\eps ^6\) przez to ograniczenie i różnicę poziomą przy tej samej wysokości. Jest więc poza soczewką i dyskami promienia \(\eps ^8\). Na całej drodze \(d\Re w\ge cq\eps ^4\to\infty\), a z porównania szeregu z całką
+\[
+ J(w)=2^{-1/2}\exp(-B\eps qw)\bigl(1+O(\exp(-cq\eps ^4))\bigr).        \tag{11}
+\]
+Tak właśnie oddzielamy drugi składnik od wszystkich dalszych.
+
+\subh{Środek i okolice końców od dołu}
+Na części przesuniętej od \(K\) o \(\eps ^6\) mamy \(\Re\varphi=O(\eps ^6)\) przez (4). Na pionowym fragmencie tuż poniżej \(A\) odległość od \(A\) jest \(O(\eps ^3)\) przez nachylenie łuku, więc \(\Re\varphi=O(\eps ^{9/2})\). To samo na dole. Zatem na całej części \(|y|\le b\) zachodzi \(\Re S\le-c\eps ^4\), bo \(B\eps  x_*\ge c\eps ^4\).
+
+\subh{Pion nad górnym końcem}
+Dla \(y=b+\eps ^2 v,\ v\ge0\) na każdym ustalonym ograniczonym przedziale mamy
+\[
+ \eps^{-4}\Re S(x_*+iy)
+ = 2B^2\sqrt v-\tfrac23 v^{3/2}-\tfrac43 B^3+o(1),            \tag{12}
+\]
+przy czym zbieżność jest jednostajna, a z dwiema pochodnymi zachodzi na przedziałach oddzielonych od zera.
+Istotnie, na pionie przez \(A\) całkujemy \(-\sqrt t\,\Im H(t)\), gdzie \(\Im H(t)=\eps +O(\eps ^2+\eps t)\) dla rzeczywistych \(t\). Przesunięcie poziome o \(2B^2 \eps ^3+O(\eps ^4)\) wnosi do części rzeczywistej
+\(2B^2 \eps ^4\sqrt v+o(\eps ^4)\). Także przy \(v=0\) błąd jest jednostajny przez ciągłość pierwiastka w zmiennej \(v-i(x_*-a)/\eps ^2\). Poza zerem można różniczkować rozwinięcie analityczne. Ostatni składnik pochodzi od \(-B\eps  x_*\).
+
+Funkcja po prawej ma jedno maksimum, równe zero przy \(v=B^2\), z drugą pochodną \(-1/B\). Zatem \(\Re S''(w_*)\to1/B\). W ustalonym małym otoczeniu tej wartości \(v\) otrzymujemy
+\[
+ \Re S(x_*+iy)\le\Re S_*-c(y-\Im w_*)^2.                       \tag{13}
+\]
+Używamy tu dokładnej stacjonarności w \(w_*\) i ścisłej wklęsłości względem wysokości. Poza tym otoczeniem na ograniczonych przedziałach \(v\) mamy stratę co najmniej \(c\eps ^4\).
+
+\subh{Wykluczenie dalekiego pionu}
+Dla \(t=y-b>0\) małego i \(t\ge L \eps ^2\), z (4) na odcinku poziomym od \(a+iy\) do \(x_*+iy\) wynika \(|\varphi'|\le C\sqrt t\). Z (5)
+\[
+ \Re S(x_*+iy)\le-c\eps  t^{3/2}+C\eps ^3\sqrt t-B\eps  x_*.
+\]
+Wybieramy stałe \(L\) tak duże, aby drugi składnik pochłonęła połowa pierwszego. To uzupełnia (12) na \(0\le v\le L\).
+Dla \(t\) oddzielonego od zera mamy na tych samych odcinkach
+\(|\varphi'|\le C(1+\eps \log(2+y))\). Istotnie, moduł mianownika w (4) jest co najmniej \(c(1+sy)\), co daje całkę \(O(\log(2+y)/y)\). Koszt przesunięcia jest więc pochłonięty przez (5) także na nieskończoności. Otrzymujemy tam spadek co najmniej liniowy z nachyleniem rzędu \(\eps \). Wszystkie oszacowania dolnej połowy są sprzężone.
+
+\hd{7. Redukcja całego wyznacznika do dwóch punktów}
+Oznaczmy \(w_+=w_*,\ w_-=\bar w_*\), \(f_0(w)=w^{7/4}\). W tym paragrafie nakładamy dodatkowy warunek na rozmiar
+\[
+ \exp(q\Re S_*)\asymp\sqrt q\,\eps^{3/2}.                     \tag{14}
+\]
+W szczególności druga część (10) jest spełniona. W §9 zapewnimy (14).
+Przyjmujemy pierwiastek z \(S''(w_*)\) o dodatniej części rzeczywistej. Definiujemy
+\[
+ m_+=\frac{f_0(w_*)\exp(qS_*)}{\sqrt{4\pi q S''(w_*)}},
+ \qquad m_-=\overline{m_+}.
+\]
+Nie są to liczby całkowań. Oznaczają zespolone masy lokalne.
+
+\subh{Dokładność całek jednowymiarowych}
+Niech \(I_\pm\) będą odcinkami pionowymi wokół \(w_\pm\) o półdługości \(q^{-2/5}\). Przez (11)--(14), wzrost potęgowy \(f\) i liniowy zanik na ogonach,
+\[
+ |\nu|(\Gamma)=O_{\log}(1),\qquad
+ |\nu|(\Gamma\setminus(I_+\cup I_-))\le\exp(-c q^{1/5}).
+\]
+Tutaj \(|\nu|\) jest miarą wariacji całkowitej. Blisko maksimum całka modułu kosztuje najwyżej \(C\exp(q\Re S_*)/\sqrt q\). Na odcinku górnym z \(w=w_*+is\)
+\[
+ qS(w)=qS_*-\tfrac12 qS''(w_*)s^2+O_{\log}(q^{-1/5}),
+\]
+bo trzecia pochodna w połowie odległości od końca rośnie co najwyżej potęgowo w \(1/\eps\). Mamy \(dw/(2\pi i)=ds/(2\pi)\). Po zastąpieniu \(f(w)\) przez \(f_0(w_*)\) błąd jest \(O_{\log}(q^{-2/5}+1/d)\) przed mnożeniem przez wykładnik. Całka Gaussa po całej prostej jest \(\sqrt{2\pi/(qS''(w_*))}\), a usunięte ogony są wykładniczo małe przez (13). Wraz z \(1/\sqrt2\) w (11) daje to
+\[
+                  \nu(I_\pm)=m_\pm+O_{\log}(q^{-1/5}).         \tag{15}
+\]
+Na dolnym odcinku orientacja ku górze daje sprzężenie bez dodatkowego znaku. Nie utożsamiamy całki modułu z modułem całki.
+
+\subh{Jednostajne oszacowanie szeregu po rzędach}
+Z (6) i wzoru na \(N\), kolumna \(U_1\) i jej pierwsze dwie pochodne są \(O_{\log}(1)\) na drodze i w rurce szerokości \(c\eps^6\) dla małego \(c\). Dla \(N\) wynika to z I.§7 i wzoru Cauchy'ego na mniejszych kołach. Dlatego \(K_q\) oraz pochodna w pierwszej zmiennej są \(O_{\log}(1)\), także na przekątnej. Dla bliskich punktów piszemy iloraz różnicowy jako całkę po odcinku, dla odległości większej od stałej razy \(\eps^6\) wystarcza bezpośrednie dzielenie.
+
+Wyjaśniamy szczegółowo, dlaczego z (7) wolno odrzucić wszystkie rzędy \(j\ge3\), mimo że \(p\) rośnie. Dla każdego układu punktów zachowujemy po jednym wierszu z każdego niepustego \(I_\pm\). Od pozostałych wierszy odpowiadających temu samemu odcinkowi odejmujemy jego zachowany wiersz. Każdy taki wiersz ma teraz elementy ograniczone przez \(C_q q^{-2/5}\), gdzie \(C_q\) i całkowita masa modułu są ograniczone przez ustaloną potęgę \(\log q\). Inne wiersze mają elementy ograniczone przez \(C_q\). Każdy punkt spoza obu odcinków daje po całkowaniu czynnik co najwyżej \(\exp(-cq^{1/5})\). Z nierówności Hadamarda, sumując po najwyżej \(3^j\) przydziałach, otrzymujemy dla bezwzględnego wkładu rzędu \(j\ge3\) granicę
+\[
+ \frac{j^{j/2}}{j!}\,(C(\log q)^M)^j q^{-2(j-2)/5}
+\]
+z ustalonym \(M\). Ponieważ \(j^{j/2}/j!\le 3^j\), suma jest \(O_{\log}(q^{-2/5})\) przez szereg geometryczny. Ten sam argument usuwa w rzędzie drugim oba punkty z tego samego odcinka i wszystkie dalekie wkłady w rzędach 1 i 2.
+
+W pozostałych całkach wolno zastąpić argumenty jądra środkami odcinków z błędem \(O_{\log}(q^{-2/5})\). Otrzymujemy z (15), po skasowaniu \(2!\) przez obie kolejności,
+\[
+ \mathcal Q=1+\sum_{s=\pm}m_s K_q(w_s,w_s)
+   +m_+m_-\det[K_q(w_s,w_t)]_{s,t=\pm}
+   +O_{\log}(q^{-1/5}).                                        \tag{16}
+\]
+
+\hd{8. Obliczenie składnika mieszanego}
+Zastąpmy teraz \(D\) przez \(D_0\) z tym samym wzorem, lecz wagą \(f_0\). Wzdłuż \(K\) różnica logarytmów jest \(O(1/d)\) z pochodnymi, przez Stirlinga. W punktach \(w_\pm\) odległości są co najmniej potęgami \(\eps\), więc we wzorach na \(D,D'\) koszt tej zmiany to \(O_{\log}(q^{-1})\). Z (6) możemy z tą samą dokładnością użyć zamiast \(U_1\) kolumny \(D_0(\infty)^{\sigma_3}n(w)/D_0(w)\). Stała macierz znika z wyznacznika, a różniczkowanie skalarnego mianownika na przekątnej daje dwie proporcjonalne kolumny. W (16) wystarczy więc jądro
+\[
+ K_*(w,z)=\frac{i\sinh(g(z)-g(w))}
+                  {(z-w)D_0(w)D_0(z)},\qquad
+ K_*(w,w)=\frac{i g'(w)}{D_0(w)^2}.
+\]
+Przez odbicie w osi rzeczywistej \(D_0(\bar w)=\overline{D_0(w)}\) i \(g(\bar w)=-\overline{g(w)}\) modulo \(2\pi i\) po stronie prawej. Jądro w parze sprzężonej jest rzeczywiste, a wartości diagonalne są sprzężone. Definiujemy
+\[
+ Z_* = m_+ K_*(w_*,w_*),\qquad
+ \beta=\frac{|K_*(w_*,\bar w_*)|}{|K_*(w_*,w_*)|}.
+\]
+Dokładny znak wyrazu mieszanego pochodzi z wyznacznika rozmiaru dwa. Zatem
+\[
+ \boxed{\mathcal Q=|1+Z_*|^2-\beta^2|Z_*|^2
+                    +O_{\log}(q^{-1/5}).}                       \tag{17}
+\]
+Dalej
+\[
+ |\exp(g(w_*))|^2=
+ \left|\frac{w_*-A}{w_*-\bar A}\right|^{1/2}
+ =\frac{B \eps }{2}(1+O(\eps )),\qquad
+ i g'(w_*)=\frac{1+O(\eps )}{4B^2 \eps ^2}.
+\]
+Stąd \(|\sinh(2\Re g(w_*))|=(1+O(\eps ))/(B\eps )\), a \(|w_*-\bar w_*|\to4\). Czynniki \(D_0\) skracają się w ilorazie, więc
+\[
+                       \beta=\frac{(1+O(\eps))/(B\eps)}{(4+O(\eps))(1+O(\eps))/(4B^2\eps^2)}=B\eps (1+O(\eps )).                       \tag{18}
+\]
+
+\subh{Regularność prefaktora potrzebna przy strojeniu fazy}
+Piszemy dokładnie
+\[
+ Z_*=\frac{\exp(qS_*)}{\sqrt q\,\eps^{3/2}}\,P(\eps ,\lambda),
+ \qquad
+ P=\frac{\eps^{3/2} f_0(w_*)\,i g'(w_*)}
+            {D_0(w_*)^2\sqrt{4\pi S''(w_*)}}.                  \tag{19}
+\]
+Funkcja \(P\) przedłuża się gładko do otoczenia parametrów granicznych od strony \(\eps >0\), z niezerową granicą. Podajemy szczegóły, gdyż do ustalania fazy sama ograniczoność nie wystarcza.
+
+Można wręcz obliczyć funkcję Szegő dla wagi granicznej,
+\[
+                  D_0(w)=u^{7/8}(1-v(w))^{7/4}.                 \tag{19a}
+\]
+Istotnie, suma logarytmów po obu stronach wynosi \((7/4)\log w\) przez I.§5. Różnica logarytmu kandydata i logarytmu z całki, podzielona przez \(T\), nie ma więc skoku, zanika w nieskończoności i ma usuwalne osobliwości w końcach (co najwyżej odwrotna potęga pierwiastkowa). Jest zerowa przez twierdzenie Liouville'a. W szczególności wzór jest jednoznaczny i nadaje się do niezależnego sprawdzenia (19).
+
+Można też zobaczyć regularność wprost z całki. W otoczeniu łuku funkcja \(L(w)=\log f_0(w)\) jest analityczna. Przez odjęcie \(L(w)\) pod całką, jak w I.§7,
+\[
+ \log D_0(w)=L(w)/2+
+ \frac{T(w)}{2\pi i}\int_K
+ \frac{L(s)-L(w)}{(s-w)T_+(s)}\,ds .
+\]
+Iloraz różnicowy jest regularny przez przekątną blisko końca. Całka zależy gładko od parametrów. Można to zobaczyć parametryzując wykres przez \(y/b\in[-1,1]\). Po wyłączeniu całkowalnego czynnika \((1-(y/b)^2)^{-1/2}\) reszta ma ograniczone pochodne parametryczne, przez karty i niezerową styczną z §3. Zatem \(f_0(w_*)/D_0(w_*)^2\to1\) gładko, bo \(T(w_*)\) jest gładkie i znika liniowo w \(\eps \) przez §5. Także \(\eps ^2 g'(w_*)\) i \(\eps  S''(w_*)\) mają gładkie niezerowe granice przez tę samą parametryzację pierwiastkiem. Dokładniej
+\[
+ P(0,1)=\frac{1}{4B^2\sqrt{4\pi(-i/(2B))}}\ne0.
+\]
+Możemy więc wybrać lokalny gładki logarytm \(P\) z ograniczonymi pochodnymi. W obliczeniach dla niecałkowitego \(q\lambda\) używamy wyłącznie lokalnej fazy z §5 oraz (19). Nie interpolujemy wyznaczników.
+
+\hd{9. Dobór całkowitego rzędu i dodatniego argumentu}
+Ustalmy \(t_0>0\) i duże całkowite \(q\). Niech \(\eps _0=\eps(t_0)\). Związek parametru z argumentem jądra jest lokalnie odwracalny, bo
+\[
+             \frac{d\eps}{dt}=\frac{4\eps^2}{1+\eps}.
+\]
+Niech \(\lambda_0\) będzie rozwiązaniem \(a(\eps _0,\lambda_0)=0\) w pobliżu jedności. Istnieje przez (3). Weźmy
+\(p_0=\lfloor q\lambda_0\rfloor\). Rozpatrujemy pięć rzędów
+\(p_0,\ldots,p_0+4\) oraz pomocniczo rzeczywiste \(\lambda\) pomiędzy ich ilorazami przez \(q\).
+
+\subh{Najpierw moduł równy jeden}
+Wprowadzamy logarytm amplitudy i rozwiniętą fazę
+\[
+ H=q\Re S_*-\tfrac12\log q-\tfrac32\log\eps+\Re\log P,\qquad
+ \Theta=q\Im S_*+\Im\log P .
+\]
+Z (9) i §8 dostajemy w pasie
+\[
+ \begin{aligned}
+ H_\eps &=-2Bq\eps (1+O(\eps )),& H_\lambda&=2Bq\eps (1+O(\eps )),\\
+ \Theta_\eps &=-2Bq(1+O(\eps )),& \Theta_\lambda&=O(q\eps ).
+ \end{aligned}                                                   \tag{20}
+\]
+Dla każdego takiego \(\lambda\) istnieje jedno lokalne rozwiązanie
+\(\eps _c(\lambda)=\eps _0+O(\eps _0^3)\) równania \(H=0\). Istotnie, przy \(\eps _0\) mamy \(a=O(1/q)\), więc przez (8) \(H<0\), gdyż \(q\eps _0^4\gg\log q\) w sensie ilorazu dążącego do nieskończoności. Przy \(\eps _0-2B^2\eps _0^3\) mamy \(a=(-4B^2+o(1))\eps _0^3\), co daje \(H>0\). Cały przedział mieści się w pasie §2. Istnienie i jednoznaczność wynikają z (20). Z \(H=0\) wynika (14), a z (8) także (10), ponieważ \((\log q)/(q\eps )=o(\eps ^4)\).
+Odpowiadający argument jądra wynosi \(t_0+O(\eps _0)>0\) dla dużego \(q\).
+
+\subh{Dlaczego wystarczają pięć kolejnych rzędów}
+Z różniczkowania równania \(H=0\) mamy
+\(\eps _c'(\lambda)=-H_\lambda/H_\eps =1+O(\eps _0)\).
+Zatem
+\[
+ \frac{d}{d\lambda}\Theta(\eps _c(\lambda),\lambda)
+ =-2Bq+O(q\eps _0).
+\]
+Przejście do następnego rzędu zmienia fazę przy module jeden o
+\(-2B+O(\eps _0)\). Po obrocie i ewentualnym odbiciu okręgu otrzymujemy więc pięć punktów, które z błędem \(O(\eps_0)\) mają następujące argumenty w kolejności rosnącej
+\[
+ 0,\quad 6B-2\pi,\quad 2B,\quad 8B-2\pi,\quad 4B .
+\]
+Długości luk wynoszą z tym samym błędem \(6B-2\pi\) albo \(2\pi-4B\), przy czym pierwsza z nich jest większa. Wystarczają do tego elementarne granice \(1.38<B<1.40\) oraz \(3.14<\pi<3.15\). Pierwsza para wynika choćby z szeregu \(B=4\sum_{j\ge0}3^{-2j-1}/(2j+1)\) z geometryczną majorantą ogona.
+Zatem dla co najmniej jednego rzędu faza jest oddalona od nieparzystej wielokrotności \(\pi\) o najwyżej połowę największej luki, czyli
+\[
+             d_0+O(\eps_0),\qquad d_0=3B-\pi<B .
+\]
+To właśnie ścisły zapas potrzebny poniżej. Dla dwóch rzędów analogiczna gwarancja wynosiłaby \(\pi-B>B\), co nie wystarcza.
+
+Ustalamy ten całkowity rząd. Zmieniamy \(\eps \) od \(\eps _c\) o \(O(1/q)\), tak aby trafić dokładnie w wybraną nieparzystą wielokrotność. Istnienie wynika z monotoniczności i dolnego ograniczenia \(|\Theta_\eps |\) w (20), np. na przedziale \(|\eps -\eps _c|\le10/q\). Na tym przedziale
+\[
+              \frac{dH}{d\Theta}=\frac{H_\eps }{\Theta_\eps }
+                   =\eps _0(1+O(\eps _0)).
+\]
+Stąd w wybranym punkcie
+\[
+ Z_*=-\exp(H),\qquad |H|\le(d_0+o(1))\eps _0 .
+\]
+Warunki (10) i (14) są zachowane na całym przedziale, gdyż \(H=O(\eps _0)\) i \(\eps /\eps _0\to1\). Z (17)--(18)
+\[
+ \mathcal Q\le
+ \left(d_0^2-B^2+o(1)\right)\eps _0^2<0.                     \tag{21}
+\]
+Mamy \(d_0\simeq1.0173\) oraz \(B\simeq1.3863\). Błąd \(O_{\log}(q^{-1/5})\) jest \(o(\eps _0^2)\).
+
+Na tym samym przedziale można trafić w parzystą wielokrotność \(\pi\), zmieniając argument fazowy względem środka o co najwyżej \(\pi\). Wtedy \(Z_*=1+O(\eps _0)\), a \(\mathcal Q=4+o(1)>0\). Mianownik ilorazu jest rzeczywisty, ciągły i niezerowy na całym przedziale przez §3. Z §2 wynika, że dla jednego z tych dwóch argumentów podpisany wyznacznik pełnego jądra jest ujemny. Nie trzeba znać znaku mianownika.
+Otrzymaliśmy dla każdego dostatecznie dużego \(q\) rząd
+\[
+ p\in\{\lfloor q\lambda_0\rfloor,\ldots,\lfloor q\lambda_0\rfloor+4\}
+ \quad\text{taki, że}\quad \Psi_{2q}\ \text{nie spełnia }RR_p.  \tag{22}
+\]
+
+\hd{10. Od świadectwa złego znaku do tempa}
+Przypomnijmy, że całkowanie ogonowe zachowuje \(RR_r\). Istotnie,
+\[
+ (If)(x+y)=\int_0^\infty f(x+s){\bf1}_{s>y}\,ds.
+\]
+Dla rosnących \(s_i,y_j\) wyznacznik wskaźników jest zerem albo jednością przez schodkowy układ jedynek. Wzór na wyznacznik całek po uporządkowanych \(s_i\) zachowuje zatem podpisany znak. Całki występujące tutaj są bezwzględnie zbieżne. W konsekwencji (22) implikuje \(m(r)>2q\) dla każdego \(r\ge p\). W przeciwnym przypadku można by całkować dalej od dopuszczalnego poziomu aż do \(2q\).
+
+Przy \(a=0\) mamy dokładnie
+\[
+ \lambda_0=1+\frac{\eps _0R}{2}
+          =1+\frac1{W(t_0)+\log u+1-C},\qquad u=R/2\to1.
+\]
+Ponieważ \(W+\log W=\log q+5/4-\log(4\pi)-4t_0\), dostajemy
+\[
+ W(t_0)+\log u+1-C=L_q-4t_0+o(1).
+\]
+Zaokrąglenie \(p\) zmienia mianownik o \(O((\log q)^2/q)=o(1)\). W (22) mamy zatem
+\[
+                    p=q+\frac q{L_q-4t_0+o(1)}.                \tag{23}
+\]
+Niech teraz \(\eta>0\) będzie ustalone. Wybieramy \(0<4t_0<\eta/2\) i dla każdego dużego całkowitego \(r\) kładziemy
+\[
+ q=\left\lfloor r-\frac r{L_r+1-\eta/2}\right\rfloor .
+\]
+Mamy \(q/r\to1\), \(L_q=L_r+o(1)\). Nierówność \(p\le r\) w (23) jest równoważna
+\(r-q\ge r/(L_q+1-4t_0+o(1))\), spełnionej dzięki stałemu zapasowi. Dlatego
+\[
+ \Delta_r<2(r-q)\le\frac{2r}{L_r+1-\eta/2}+2
+                 \le\frac{2r}{L_r+1-\eta}
+\]
+od pewnego miejsca. To kończy proponowany dowód (1). W I.§10 mamy
+\(\Delta_r\ge2r/(L_r+1+\eta)\). Po odwróceniu obu nierówności, co jest dozwolone dla dużych \(r\), i użyciu dowolności \(\eta\) otrzymujemy (2). \(\square\)
+
+\hd{11. Co wymaga niezależnej kontroli}
+Najbardziej wrażliwe miejsca są następujące.
+
+\textbf{Zmiana obszaru w §3.} Tylko pierwszy składnik przechodzi na lewo od osi. Trzeba sprawdzić przedłużenie łuku oraz jednostajność rozwiązania lokalnego z części I. Szereg występuje w §6 zawsze na prawo od osi z dużym zapasem w zmiennej Mellina.
+
+\textbf{Lokalizacja w §§5--7.} Różnica poziomych położeń końca łuku i siodła ma rząd \(\eps^3\). Pominięcie części rzeczywistej \(M(A)\) gubi ten efekt. Suma po rzędach wymaga oszacowania wyznaczników po odjęciu powtarzających się wierszy. Sama asymptotyka pojedynczej całki byłaby niewystarczająca.
+
+\textbf{Znak w §§8--9.} Ujemny wyraz mieszany jest rzędu \(\eps^2\). Dlatego potrzebne są dokładna faza w (19), błąd mniejszy od tej skali oraz nierówność \(d_0<B\). Dobór fazy dotyczy rzeczywistego argumentu jądra, który wolno zmieniać ciągle. Rząd wyznacznika jest całkowity w obu testach znaku.
+
+\textbf{Granice wniosku.} Nie przeprowadzono niezależnej recenzji ani formalizacji. Wynik (2) jest konsekwencją przedstawionego rozumowania przy poprawności obu manuskryptów. Nie daje progu dla konkretnego \(r\), wzoru na dokładne całkowite \(m(r)\) ani dowodu hipotezy Riemanna.
+
+\subh{Materiały}
+Część I, wersja 2, zawiera definicje, wzory dla fazy, konstrukcję macierzy zewnętrznej i lokalnej, oszacowanie operatora brzegowego oraz bibliografię. W niniejszej części korzystamy dokładnie z etapów wskazanych w tekście. Dla porównania wcześniejsza metoda liczenia zmian znaku jest opisana w \href{\src/PL/main.tex}{notatce projektu o granicy 2}. Nie zakładamy uzyskanej tam granicy.
+
+\hd{12. Kontrola liczbowa modelu dwóch punktów}
+Niech \(Q_{\rm mod}=|1+Z_*|^2-\beta^2|Z_*|^2\) oznacza główną część (17). W tabeli \(Q_-\) i \(Q_+\) są wartościami tego modelu odpowiednio po ustawieniu fazy na nieparzystą i parzystą wielokrotność \(\pi\). Współczynnik \(\beta\) podajemy w punkcie testu ujemnego. Symbol \(g_0\) oznacza najmniejszą z pięciu odległości kątowych od fazy ujemnej przed dostrojeniem. Ustalono \(t_0=0.1\).
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+\(\log_{10} q\)&krok fazy&\(g_0\)&\(\beta/\eps\)&\(Q_-/\eps_0^2\)&\(Q_+\)\\\hline
+20&$-2.77109$&0.21741&1.34833&$-1.79065$&3.73320\\
+40&$-2.77224$&0.63662&1.36814&$-1.50127$&3.88715\\
+80&$-2.77251$&0.09817&1.37745&$-1.88987$&3.93260\\
+160&$-2.77257$&0.17094&1.38194&$-1.88249$&3.96736\\\hline
+\end{tabular}
+\end{center}
+
+Skrypt \texttt{test\_tempo.py} liczy \(S_*\) jako różnicę dwóch wartości \(G\) pomniejszoną o \(B\eps w_*\). Używa ilorazów wewnątrz logarytmów, aby wybrać gałąź lokalną. Dla \(D_0\) korzysta z (19a). Współczynnik \(\beta\) oblicza z dokładnego ilorazu elementów jądra modelowego, bez podstawiania asymptotyki (18). Krok fazy to różnica między pierwszymi dwoma rzędami przy module jeden. Wyniki sprawdzono przy dwóch precyzjach.
+
+\textbf{Korekta z etapu roboczego.} Wstępny rachunek dawał dwukrotnie za duży współczynnik w (18). Test przy \(q=10^{40}\) ujawnił problem z wyborem spośród dwóch rzędów. Po ponownym podzieleniu wyrazu pozadiagonalnego przez diagonalny otrzymujemy \(\beta/\eps\to B\), co wymaga dokładniejszego dostrojenia fazy. W §9 wykorzystujemy pięć rzędów. Niezależne od danych uzasadnienie, że to wystarcza dla wszystkich dużych \(q\), daje długość największej luki na okręgu.
+
+\textbf{Ograniczenie testu.} Skrypt nie buduje macierzy rozmiaru \(p\) ani nie certyfikuje jej znaku dla wymienionych skończonych \(q\). Znak pełnego wyznacznika dla dostatecznie dużych rzędów zależy od poprawności analitycznego oszacowania reszty w (17). W szczególności tabeli nie wolno używać do podawania liczbowego progu ważności (1).
+\end{document}

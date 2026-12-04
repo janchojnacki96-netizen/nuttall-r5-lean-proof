@@ -1,0 +1,17 @@
+Tempo zbieżności m(r)/r do 2. Projekt Jana Chojnackiego. 4 grudnia 2026
+
+Tempo_Nuttalla.pdf zawiera obie części. Na początku znajduje się nowa część II z proponowanym wynikiem łącznym i dowodem drugiej nierówności. Dalej umieszczono poprzednią część I w niezmienionej wersji 2. Każda część ma własną numerację. W części I przeciwna nierówność występuje jako pytanie otwarte. Odpowiedź proponuje część II.
+
+To projekt dowodu do niezależnej recenzji. Najważniejsze zależności opisują II.§§3, 7–11. W szczególności oszacowanie reszty dla pełnego wyznacznika jest analityczne. Obliczenia w II.§12 dotyczą wyłącznie modelu. Nie jest znany z tych not jawny próg stosowalności.
+
+Odtworzenie PDF
+Uruchom po trzy razy xelatex Tempo.tex oraz xelatex Dowod_deficytu.tex w tym katalogu. Następnie python polacz.py (PyMuPDF). Rysunek kontur.pdf jest dołączony.
+
+Testy części II
+Python 3 z mpmath. Uruchom bez -O
+python test_tempo.py
+python test_tempo.py 85
+W obu przypadkach otrzymano tabelę wyniki.txt. Skrypt wyznacza punkty siodłowe oraz sprawdza dobór fazy z pięciu kolejnych rzędów. Liczba dodatkowych cyfr wynosi odpowiednio 55 i 85 ponad log10(q). Nie wylicza macierzy rozmiaru p.
+
+Część I
+Instrukcja odtwarzania jej testów znajduje się w Czytaj_PL.txt. W archiwum są też skrypty, wykres i wyniki z tej części.

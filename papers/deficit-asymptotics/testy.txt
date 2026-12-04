@@ -1,0 +1,11 @@
+Exact polynomial and Gamma identities passed for the listed examples.
+Mellin integral max scaled discrepancy 1.65881e-67
+weight log derivative max scaled discrepancy 2.35824e-66
+endpoint equation max scaled discrepancy 1.32938e-64
+phase derivative max scaled discrepancy 6.26649e-66
+These finite checks do not prove the asymptotic theorem.
+All four oriented jump identities passed exactly.
+r = 10 maximum scaled entry error = 0.1280287
+r = 50 maximum scaled entry error = 0.1252589
+r = 200 maximum scaled entry error = 0.1250322
+Finite checks only. Uniform estimates are justified in the manuscript.
