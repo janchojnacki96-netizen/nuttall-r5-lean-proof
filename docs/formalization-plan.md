@@ -1544,3 +1544,9 @@ entire witness mesh. The lower-endpoint certificate is not yet closed.
 
 Lean verified the exact replay and analytic transport on the whole half-axis.
 Coverage: 1–30, 33–113, 120–146, and ≥202. Open ranks: 31–32, 114–119 i 147–201. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 114–116, 147–149, 201–201
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–116, 120–149, and ≥201. Open ranks: 31–32, 117–119 i 150–200. Full CI remains pending.
