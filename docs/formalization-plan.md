@@ -1471,3 +1471,13 @@ Coverage: 1–29, 33–101, 129–143, and ≥214. Open ranks: 30–32, 102–12
 ### 2026-12-04 09:46 UTC: directed rank-142 theta mesh inputs
 - Lean verified the starting interval and the exp(6/32768) and π boxes at the actual rank-142 working precision. The fast checker is definitionally equivalent to the original sound checker, with the exponential grid materialized once rather than per sample.
 - The concrete first eight arithmetic comparisons are running. No claim is made for all input masses, the Fourier moment enclosures, or the even negative-index jets.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 102–104, 126–128, 211–213
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–29, 33–104, 126–143, and ≥211. Open ranks: 30–32, 105–125 i 144–210. Full CI remains pending.
+
+### 2026-12-04 10:01 UTC: actual theta transform equals regularized xi
+- Lean verified `completedRiemannZeta₀_eq_momentXiTheta` and `momentXiPhi_eq_regularized_xi` for every real argument. The exact factors come from the earlier log substitution and two integrations by parts; only standard Lean axioms are used.
+- The remaining coefficient-series formalization is a separate argument, as are the sector and determinant positivity results. The actual rank-142 first-eight positive mass comparisons also passed in a local fixture, not a full mass replay.
