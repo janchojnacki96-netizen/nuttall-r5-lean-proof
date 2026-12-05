@@ -2,9 +2,13 @@
 
 ## Bieżące pokrycie
 
-Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi dla rzędów 1–31 i każdego rzędu od 33. Zakresy 32 pozostają otwarte w Lean. Nie ma jeszcze bezwarunkowej deklaracji dla dowolnego rzędu i nie należy zastępować pełnego `lake build Nuttall` testami wybranych modułów.
+Celowane przebiegi Lean potwierdziły ścisłe znaki na całej półosi we wszystkich zakresach rzędów: 1–31, 32 i od 33. Ostatni brakujący rząd 32 zweryfikowano osobno. Weryfikacja wspólnej deklaracji dla dowolnego rzędu i pełnego `lake build Nuttall` na tej samej rewizji pozostaje osobnym krokiem.
 
 Komplet siatek rzędu 27 przeszedł sprawdzenie całkowitoliczbowe, a następnie został użyty w dowodzie ścisłych znaków na półosi. Dla pozostałych rzędów same siatki nie zastępują dowodu. [Wspólny lemat przejścia](../Nuttall/CenteredRankOrderReplayBridge.lean) wykorzystuje dokładne siatki oraz oszacowania analityczne w węzłach, pomiędzy nimi i na ogonie.
+
+### Rząd 32
+
+[Sprawdzony moduł](../Nuttall/CenteredRank32OrderGridClosure.lean) daje `signs_two_mul_rank32_order_grid : signRegularWronskians (2*32) 32` oraz `kernelIntegrationOrder_le_two_mul_rank_32_order_grid`, czyli `m(32) ≤ 64`. Dowód obejmuje całą półprostą, w tym węzły, odcinki między nimi oraz ogon. Lean sprawdził oba typy i wykazał dla każdej deklaracji trzy standardowe aksjomaty Lean, tożsamość Andréiefa oraz 320 nazwanych wyników sprawdzenia części certyfikatu przez `native_decide`. To wynik celowanego lokalnego przebiegu, nie pełnego `lake build Nuttall` ani stwierdzenie dokładnego minimum. Źródła są w [commicie `f84e6c4`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/commit/f84e6c4b2a0312700b0976e1875a71ba6aa7d35e).
 
 ### Rząd 19
 
