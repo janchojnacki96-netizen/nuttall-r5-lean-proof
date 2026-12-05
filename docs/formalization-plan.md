@@ -4,6 +4,8 @@ Gałąź robocza: `formalization/preprint`. Źródła: [artykuł EN](../papers/l
 
 ## Stan i kolejność pracy
 
+**Aktualizacja z 5 grudnia 2026.** Dla §4.1 sprawdzono również rząd 32; konkretne zakresy i zależności są w [raporcie pokrycia](theorem-4-1-replay-status.md). Dla §5 zweryfikowano dokładne odcięcie ogona dla rzędu 500 i przedziały 64 z 232 pochodnych. Dla §6.2 sprawdzono iloczyn kanoniczny funkcji ξ nad rzeczywistymi znacznikami zer ζ i tożsamość Cauchy’ego dla dwóch alfabetów; potrzebne są jeszcze przejścia do właściwych wyznaczników i oszacowania ogona. Szczegóły: [audyt wersji 7](formalization-audit-v7.md).
+
 | Etap | Zależności | Stan i warunek ukończenia |
 |---|---|---|
 | B. Istniejące R5 | przypięta rewizja | **Zweryfikowany.** [W5.nuttall_r5](../W5/NuttallR5.lean), rewizja `dfaede6d`, [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/45486606898). Ścisłe znaki dla pierwszej całki na całej półosi. Audyt wykazuje 228 aksjomatów obliczeń natywnych obok trzech standardowych. |
