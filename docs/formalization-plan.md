@@ -4,7 +4,7 @@ Gałąź robocza: `formalization/preprint`. Źródła: [artykuł EN](../papers/l
 
 ## Stan i kolejność pracy
 
-**Aktualizacja z 5 grudnia 2026.** Dla §4.1 Lean sprawdził znaki na całej półosi osobno dla wszystkich rzędów, w tym 32; [raport pokrycia](theorem-4-1-replay-status.md) podaje zakresy i zależności. Wspólna deklaracja i pełny build nadal wymagają odtworzenia. Dla §5 zweryfikowano dokładne odcięcia ogonów dla rzędów 142 i 500 oraz 68 z 232 przedziałów pochodnych dla rzędu 500. Dla §6.2 sprawdzono iloczyn kanoniczny funkcji ξ nad rzeczywistymi znacznikami zer ζ, skończoną tożsamość dla wyznacznika Toeplitza, oszacowanie nieskończonej reszty Schura względny błąd skończonego iloczynu oraz pierwsze i drugie momenty niezależnych cięć wierszy. Trwają przejścia do właściwych wyznaczników i sprawdzanie twierdzeń końcowych. Szczegóły: [audyt wersji 7](formalization-audit-v7.md).
+**Aktualizacja z 5 grudnia 2026.** Dla §4.1 Lean sprawdził znaki na całej półosi osobno dla wszystkich rzędów, w tym 32; [raport pokrycia](theorem-4-1-replay-status.md) podaje zakresy i zależności. Wspólna deklaracja i pełny build nadal wymagają odtworzenia. Dla §5 zweryfikowano dokładne odcięcia ogonów dla rzędów 142 i 500 oraz 68 z 232 przedziałów pochodnych dla rzędu 500. Dla §6.2 sprawdzono iloczyn kanoniczny funkcji ξ nad znacznikami faktycznych zer ζ, skończoną tożsamość dla wyznacznika Toeplitza, oszacowanie nieskończonej reszty Schura, względny błąd skończonego wyznacznika i drugie momenty par liter w tablicach. Trwają przejścia do właściwych wyznaczników i sprawdzanie twierdzeń końcowych. Szczegóły: [audyt wersji 7](formalization-audit-v7.md).
 
 | Etap | Zależności | Stan i warunek ukończenia |
 |---|---|---|
