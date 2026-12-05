@@ -9,16 +9,9 @@ open scoped BigOperators
 /-- On the small interval used for the relative slice bound only the first
 theta term is active. -/
 theorem shiftedMoment_eq_tailMomentWeight_on_small_interval (j : ℕ) {u : ℝ}
-    (hu : 0 < u) (hu' : u ≤ 1/4) :
+    (hu : 0 < u) (hu' : u ≤ 1/3) :
     shiftedMoment j u = tailMomentWeight j u := by
-  have hlog : (1/2:ℝ) < Real.log 2 := by
-    have hs : Real.exp (1/2:ℝ) ^ 2 = Real.exp 1 := by
-      rw [pow_two, ← Real.exp_add]
-      norm_num
-    have he : Real.exp (1/2:ℝ) < 2 := by
-      nlinarith only [hs, Real.exp_one_lt_three, Real.exp_pos (1/2:ℝ)]
-    rw [← Real.exp_lt_exp, Real.exp_log (by norm_num)]
-    exact he
+  have hlog : (2/3:ℝ) < Real.log 2 := by linarith only [Real.log_two_gt_d9]
   have hactive : activeThetaIndices u = {1} := by
     ext n
     rw [mem_activeThetaIndices, Finset.mem_singleton]
@@ -46,7 +39,7 @@ theorem abs_le_abs_adjacent_coefficient {a b c : ℝ} (ha : 2 ≤ a) (hb : |c| �
 /-- The linear combination in the central slice factors as the common power
 times a sum of two consecutive powers for each normalized coefficient. -/
 theorem shiftedMoment_linearCombination_small_interval {L p : ℕ} (hL : 1 ≤ L)
-    (c : Fin p → ℝ) {u : ℝ} (hu : 0 < u) (hu' : u ≤ 1/4) :
+    (c : Fin p → ℝ) {u : ℝ} (hu : 0 < u) (hu' : u ≤ 1/3) :
     (∑ j : Fin p, c j * shiftedMoment (L+j.val-1) u) =
       u^(L-1) * ∑ j : Fin p, (c j / ((L+j.val).factorial:ℝ)) *
         ((L+j.val:ℕ)*u^j.val - u^(j.val+1)) := by
@@ -88,7 +81,7 @@ theorem shiftCentralSlicePolynomial_natDegree_le {p : ℕ} (L : ℕ) (b : Fin p 
     ((Polynomial.natDegree_monomial_le (b j) (m := j.val+1)).trans (Nat.succ_le_of_lt j.isLt))
 
 theorem shiftedMoment_linearCombination_eq_polynomial {L p : ℕ} (hL : 1 ≤ L)
-    (c : Fin p → ℝ) {u : ℝ} (hu : 0 < u) (hu' : u ≤ 1/4) :
+    (c : Fin p → ℝ) {u : ℝ} (hu : 0 < u) (hu' : u ≤ 1/3) :
     (∑ j : Fin p, c j * shiftedMoment (L+j.val-1) u) =
       u^(L-1) * (shiftCentralSlicePolynomial L
         (fun j => c j / ((L+j.val).factorial:ℝ))).eval u := by

@@ -3,7 +3,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 namespace Nuttall
 
-open scoped Matrix.Norms.Operator NNReal
+open scoped Matrix.Norms.Operator NNReal BigOperators
 
 /-- A positive diagonal with a strict row-sum margin fixes the determinant sign. -/
 theorem det_pos_of_row_diagonal_margin {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -48,5 +48,46 @@ theorem det_pos_of_row_diagonal_margin {ι : Type*} [Fintype ι] [DecidableEq ι
   exact (mul_pos_iff_of_pos_left hD).mp hb
 
 #print axioms det_pos_of_row_diagonal_margin
+
+/-- A row margin below the magnitude of an arbitrary diagonal entry
+certifies its determinant sign. Unlike the alternating-sign checker,
+this also detects the first incorrect sign in a point witness. -/
+theorem det_sign_matches_diagonal_of_row_margin {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (B : Matrix ι ι ℝ) (d : ι → ℝ)
+    (hmargin : ∀ i, (∑ j, |B i j - Matrix.diagonal d i j|) < |d i|) :
+    0 < (∏ i, d i) * B.det := by
+  let s : ι → ℝ := fun i => if 0 ≤ d i then 1 else -1
+  have hs (i : ι) : |s i| = 1 := by unfold s; split <;> norm_num
+  have hd (i : ι) : d i = s i * |d i| := by
+    unfold s
+    by_cases h : 0 ≤ d i
+    · simp [h, abs_of_nonneg h]
+    · simp [h, abs_of_neg (lt_of_not_ge h)]
+  have hD (i : ι) : s i * d i = |d i| := by
+    unfold s
+    by_cases h : 0 ≤ d i
+    · simp [h, abs_of_nonneg h]
+    · simp [h, abs_of_neg (lt_of_not_ge h)]
+  have hab (i : ι) : 0 < |d i| :=
+    (Finset.sum_nonneg fun j _ => abs_nonneg (B i j - Matrix.diagonal d i j)).trans_lt (hmargin i)
+  have he (i j : ι) :
+      ((Matrix.diagonal s * B) i j - Matrix.diagonal (fun k => |d k|) i j) =
+        s i * (B i j - Matrix.diagonal d i j) := by
+    rw [Matrix.diagonal_mul, mul_sub]
+    by_cases h : i = j
+    · subst j
+      simp only [Matrix.diagonal_apply_eq, hD]
+    · simp [h]
+  have hdet := det_pos_of_row_diagonal_margin (Matrix.diagonal s * B) (fun i => |d i|)
+    hab (fun i => by simpa only [he, abs_mul, hs, one_mul] using hmargin i)
+  rw [Matrix.det_mul, Matrix.det_diagonal] at hdet
+  have hprod : (∏ i, d i) = (∏ i, s i) * (∏ i, |d i|) := by
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_congr rfl fun i _ => hd i
+  rw [hprod]
+  have habs : 0 < ∏ i, |d i| := Finset.prod_pos fun i _ => hab i
+  nlinarith only [mul_pos habs hdet]
+
+#print axioms det_sign_matches_diagonal_of_row_margin
 
 end Nuttall

@@ -95,16 +95,28 @@ theorem shiftScalarCircleModuli_average_le {M j : ℕ} (hj : 2*j ≤ M) {x t : �
 open Complex Polynomial MeasureTheory intervalIntegral
 open scoped Polynomial Real
 
-/-- Transfer a bound for the angular Gaussian average to a polynomial coefficient. -/
-private theorem norm_scalar_central_shift_coeff_le_of_average {M j : ℕ}
-    (hj : 2*j ≤ M) {t c d C₀ : ℝ} (ht : (M:ℝ)/2-j ≤ t)
-    (hsize : 0 < (M:ℝ)-2*t-2*t^2) (hc : 0 < c) (hd : 0 < d)
-    (hunit : c^2+d^2 = 1)
-    (havg : let b := ((M:ℝ)-2*t-2*t^2)*(c*d)^2
-      (1/(2*π))*(∫ θ in (0:ℝ)..2*π, Real.exp (-b*(Real.cos θ)^2)) ≤ C₀/Real.sqrt b)
-    (i : ℕ) :
+/-- The angular mean appearing in the parity-layer bound of §4.4. -/
+noncomputable def shiftAngularGaussianMean (b : ℝ) : ℝ :=
+  (1/(2*π))*(∫ θ in (0:ℝ)..2*π, Real.exp (-b*(Real.cos θ)^2))
+
+/-- The angular Gaussian mean decreases as its parameter increases. -/
+theorem shiftAngularGaussianMean_anti : Antitone shiftAngularGaussianMean := by
+  intro a b hab
+  unfold shiftAngularGaussianMean
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  have hc (z : ℝ) : Continuous (fun θ : ℝ => Real.exp (-z*(Real.cos θ)^2)) := by fun_prop
+  refine intervalIntegral.integral_mono_on (by positivity)
+    ((hc b).intervalIntegrable _ _) ((hc a).intervalIntegrable _ _) (fun θ _ => ?_)
+  rw [Real.exp_le_exp]
+  exact mul_le_mul_of_nonneg_right (neg_le_neg hab) (sq_nonneg _)
+
+/-- The angular Gaussian mean bounds the central polynomial coefficient
+without replacing the integral by an inverse-root envelope. -/
+theorem norm_scalar_central_shift_coeff_le_gaussianMean {M j : ℕ}
+    (hj : 2*j ≤ M) {t c d : ℝ} (ht : (M:ℝ)/2-j ≤ t)
+    (hc : 0 < c) (hd : 0 < d) (hunit : c^2+d^2 = 1) (i : ℕ) :
     ‖(((C (c:ℂ)+C (d:ℂ)*X)^(M-j)) * (C (d:ℂ)-C (c:ℂ)*X)^j).coeff i‖ ≤
-      C₀/(c*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) := by
+      shiftAngularGaussianMean (((M:ℝ)-2*t-2*t^2)*(c*d)^2) := by
   let P : ℂ[X] := (C (c:ℂ)+C (d:ℂ)*X)^(M-j) * (C (d:ℂ)-C (c:ℂ)*X)^j
   let a : ℝ := (M:ℝ)-2*t-2*t^2
   let b := a*(c*d)^2
@@ -152,9 +164,6 @@ private theorem norm_scalar_central_shift_coeff_le_of_average {M j : ℕ}
     simp only [P, eval_mul, eval_pow, eval_add, eval_sub, eval_C, eval_X, norm_mul, norm_pow,
       F, shiftScalarCircleModuli]
     rw [← hpos, ← hneg, Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)]
-  have hroot : Real.sqrt b = Real.sqrt a*(c*d) := by
-    dsimp only [b]
-    rw [Real.sqrt_mul hsize.le, Real.sqrt_sq (by positivity)]
   change ‖P.coeff i‖ ≤ _
   calc
     _ ≤ Real.circleAverage (fun z => ‖P.eval z‖) 0 1 := norm_polynomialCoeff_le_circleAverage P i
@@ -162,8 +171,23 @@ private theorem norm_scalar_central_shift_coeff_le_of_average {M j : ℕ}
       simp only [Real.circleAverage_def, one_div, smul_eq_mul, circleMap_zero, ofReal_one, one_mul, hmod]
     _ ≤ (1/(2*π)) * ∫ θ in (0:ℝ)..2*π, G θ :=
       mul_le_mul_of_nonneg_left hInt (by positivity)
-    _ ≤ C₀/Real.sqrt b := havg
-    _ = _ := by rw [hroot, mul_comm (Real.sqrt a)]
+    _ = _ := rfl
+
+/-- Transfer a normalized angular Gaussian estimate to a coefficient. -/
+private theorem norm_scalar_central_shift_coeff_le_of_average {M j : ℕ}
+    (hj : 2*j ≤ M) {t c d C₀ : ℝ} (ht : (M:ℝ)/2-j ≤ t)
+    (hsize : 0 < (M:ℝ)-2*t-2*t^2) (hc : 0 < c) (hd : 0 < d)
+    (hunit : c^2+d^2 = 1)
+    (havg : let b := ((M:ℝ)-2*t-2*t^2)*(c*d)^2
+      (1/(2*π))*(∫ θ in (0:ℝ)..2*π, Real.exp (-b*(Real.cos θ)^2)) ≤ C₀/Real.sqrt b)
+    (i : ℕ) :
+    ‖(((C (c:ℂ)+C (d:ℂ)*X)^(M-j)) * (C (d:ℂ)-C (c:ℂ)*X)^j).coeff i‖ ≤
+      C₀/(c*d*Real.sqrt ((M:ℝ)-2*t-2*t^2)) := by
+  have hroot : Real.sqrt (((M:ℝ)-2*t-2*t^2)*(c*d)^2) =
+      Real.sqrt ((M:ℝ)-2*t-2*t^2)*(c*d) := by
+    rw [Real.sqrt_mul hsize.le, Real.sqrt_sq (by positivity)]
+  exact (norm_scalar_central_shift_coeff_le_gaussianMean hj ht hc hd hunit i).trans
+    (havg.trans_eq (by rw [hroot, mul_comm (Real.sqrt ((M:ℝ)-2*t-2*t^2))]))
 
 /-- The Gaussian bound with constant 0.887 for the scalar norm-table
 coefficient. A positive layer size is required for this inverse-root bound. -/
@@ -194,6 +218,8 @@ theorem norm_scalar_central_shift_coeff_le_585 {M j : ℕ} (hj : 2*j ≤ M) {t c
     (shiftAngularGaussian_average_le_585 hlarge) i
 
 #print axioms shiftScalarCircleModuli_average_le
+#print axioms shiftAngularGaussianMean_anti
+#print axioms norm_scalar_central_shift_coeff_le_gaussianMean
 #print axioms norm_scalar_central_shift_coeff_le
 #print axioms norm_scalar_central_shift_coeff_le_585
 

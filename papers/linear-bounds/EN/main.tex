@@ -553,7 +553,7 @@ Set \(A=\sum_{i\le n}\gamma_i^2\), \(\alpha=U^2/T^2\), and \(W_k=\sum_{\gamma>T}
  \mathbb E[\cos\Theta\mid E]\ge1-\frac{A^2W_6+\tfrac32 A W_4}{3(1-\alpha)^2}.
 \end{equation}
 
-Here are the inputs to a numerical bound independent of \(r\). With \(N(v)=\#\{0<\gamma\le v\}\), \(H(v)=v(\log(v/(2\pi))-1)/(2\pi)+7/8\), one has \(|N(v)-H(v)|\le2\log v\) for \(v\ge14\) \cite[(3)]{dusart}. Taking \(U=32\,400\,000\,000\) gives \(N(U)\ge H(U)-50>110\,000\,000\,000\). Integration by parts against \(N\), with \(|N-H|<50\) on \([14,U]\), gives
+Here are the inputs to a numerical bound independent of \(r\). With \(N(v)=\#\{0<\gamma\le v\}\), \(H(v)=v(\log(v/(2\pi))-1)/(2\pi)+7/8\), the zero-counting bound of Bellotti and Wong \cite{bwcount}, with \(7/8\) added to its error to account for the choice of main term, gives \(|N(v)-H(v)|<50\) on \([14,U]\) and \(|N(v)-H(v)|\le2\log v\) for \(v\ge T\). Taking \(U=32\,400\,000\,000\) gives \(N(U)\ge H(U)-50>110\,000\,000\,000\). Integration by parts against \(N\), with \(|N-H|<50\) on \([14,U]\), gives
 \[
  A\le\frac{U^3}{6\pi}\left(\log\frac{U}{2\pi}-\tfrac13\right)+100U^2+1000 .
 \]
@@ -626,7 +626,7 @@ If \(1\le r<n\le K_*\), then \(r<K_*<9\,561\,277\,002\,984\), so the sector boun
 \emph{Sign non-reversal property for totally non-negative and totally positive matrices, and testing total positivity of their interval hull},
 Bull. Lond. Math. Soc. \textbf{53} (2021), 981--990.
 \href{https://doi.org/10.1112/blms.12475}{doi:10.1112/blms.12475}.
-\bibitem{dusart} P. Dusart, \emph{Improved explicit bounds for some functions of prime numbers}, \href{https://doi.org/10.7169/facm/1547}{doi:10.7169/facm/1547}.
+\bibitem{bwcount} C. Bellotti and P.-J. Wong, with an appendix by A. Fiori, \emph{Improved estimates for the argument and zero-counting function of the Riemann zeta-function}, \href{https://doi.org/10.1090/mcom/4133}{doi:10.1090/mcom/4133}.
 \bibitem{fjs} S. M. Fallat, C. R. Johnson and A. D. Sokal, \emph{Total positivity of sums, Hadamard products and Hadamard powers: Results and counterexamples}, \href{https://arxiv.org/abs/1612.02210}{arXiv:1612.02210}.
 \bibitem{joh} K. Johansson, \emph{Shape fluctuations and random matrices}, Comm. Math. Phys. \textbf{209} (2000), 437--476, \href{https://doi.org/10.1007/s002200050027}{doi:10.1007/s002200050027}.
 \bibitem{kln} H. Kadiri, A. Lumley and N. Ng, \emph{Explicit zero density for the Riemann zeta function}, J. Math. Anal. Appl. \textbf{465} (2018), 22--46, \href{https://doi.org/10.1016/j.jmaa.2018.04.071}{doi:10.1016/j.jmaa.2018.04.071}.

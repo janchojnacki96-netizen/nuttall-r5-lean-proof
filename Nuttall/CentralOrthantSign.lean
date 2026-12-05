@@ -53,11 +53,11 @@ private theorem shiftedOrthantIntegrand_pos_of_eval {p : ℕ} {X : ℝ} {k : Fin
   exact mul_pos (mul_pos hA hV) hwt
 
 /-- The determinant signs in the central cube follow from the signs at strictly ordered nodes. -/
-theorem shiftedOrthantIntegrand_central_sign_of_evaluation {r p : ℕ}
+theorem shiftedOrthantIntegrand_central_sign_of_evaluation_at_cutoff {r p : ℕ} {B : ℝ}
     (heval : ∀ v : Fin p → ℝ, StrictMono v →
-      (∀ i, v i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      (∀ i, v i ∈ Ioo 0 B) →
       0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (v i))).det)
-    (X : ℝ) (u : Fin p → ℝ) (hu : ∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) :
+    (X : ℝ) (u : Fin p → ℝ) (hu : ∀ i, u i ∈ Ioo 0 B) :
     0 ≤ shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u ∧
     (Function.Injective u →
       0 < shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u) := by
@@ -77,6 +77,16 @@ theorem shiftedOrthantIntegrand_central_sign_of_evaluation {r p : ℕ}
     constructor
     · simp [shiftedOrthantIntegrand, hV]
     · exact fun h => (hinj h).elim
+
+theorem shiftedOrthantIntegrand_central_sign_of_evaluation {r p : ℕ}
+    (heval : ∀ v : Fin p → ℝ, StrictMono v →
+      (∀ i, v i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (v i))).det)
+    (X : ℝ) (u : Fin p → ℝ) (hu : ∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) :
+    0 ≤ shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u ∧
+    (Function.Injective u →
+      0 < shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u) :=
+  shiftedOrthantIntegrand_central_sign_of_evaluation_at_cutoff heval X u hu
 
 /-- The central orthant integrand has the same positive sign for every
 injective tuple of nodes, independent of its ordering. On collisions it vanishes. -/

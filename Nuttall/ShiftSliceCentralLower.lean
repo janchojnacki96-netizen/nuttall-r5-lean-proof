@@ -92,7 +92,7 @@ theorem shiftSlice_central_mass_lower {p n L : ℕ} (hL : 2 ≤ L) (hn : n ≤ p
         (abs_le_abs_shiftCentralSlicePolynomial_coeff_of_max hL b j₀ hmax) (pow_nonneg hd _)).trans h
     have hM : (1/8:ℝ)^(L-1) * (|b j₀| * d^p) ≤
         |∑ j : Fin p, c j * shiftedMoment (L+j.val-1) u| := by
-      rw [shiftedMoment_linearCombination_eq_polynomial (by omega) c hu₀ hu₁,
+      rw [shiftedMoment_linearCombination_eq_polynomial (by omega) c hu₀ (hu₁.trans (by norm_num)),
         abs_mul, abs_of_nonneg (pow_nonneg hu₀.le _)]
       exact mul_le_mul (pow_le_pow_left₀ (by norm_num) hu.1.1 _) hQ (by positivity)
         (pow_nonneg hu₀.le _)
