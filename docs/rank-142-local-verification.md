@@ -31,7 +31,7 @@ Lokalna wersja używała lokalnej ścieżki do danych; nie jest to wynik
 niezależnie odtworzyć te same bajty danych, przejść weryfikację pod
 publicznymi nazwami modułów i zostać sprawdzona wraz z pełną biblioteką.
 
-W przenośnym odtworzeniu Lean sprawdził 10 240 kolejnych wpisy siatki od
-indeksu 0; ostatni ukończony fragment miał indeksy 9728–10239
-(5 grudnia, 17:57:18 UTC). To postęp ponownego odtworzenia danych,
+W przenośnym odtworzeniu Lean sprawdził 10 752 kolejnych wpisy siatki od
+indeksu 0; ostatni ukończony fragment miał indeksy 10240–10751
+(5 grudnia, 18:27:15 UTC). To postęp ponownego odtworzenia danych,
 nie dodatkowe założenie o jądrze ani wynik pełnego przenośnego dowodu.
