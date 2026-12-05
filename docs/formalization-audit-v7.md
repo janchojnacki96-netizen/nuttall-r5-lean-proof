@@ -30,6 +30,8 @@
 | 1≤n≤12 363 153 437 137, r+1>12 M_n/(1−q_n)² | [MomentCauchyScalarBound](../Nuttall/MomentCauchyScalarBound.lean) formalizuje część skalarną i względne ograniczenie. Brakuje powiązania dokładnych q_n, M_n i tożsamości Cauchy'ego z właściwym wyznacznikiem. |
 | n∈G, gęstość dolna G≥0,6735, r≥R(n) | Brakuje bezwarunkowego formalnego wniosku. Potrzebne są konstrukcja G, ścisła kontrola rozróżnienia modułów zer, oszacowanie gęstości dolnej oraz argument jawnie zależny od n. |
 
+Sprawdzony pomocniczy [lemat o granicach współczynników](../Nuttall/SectorAnalyticCoefficientLimit.lean) przenosi lokalnie jednostajną zbieżność funkcji holomorficznych na zbieżność ich współczynników. Używa wyłącznie trzech standardowych aksjomatów Lean. Nadal potrzeba utożsamić właściwy iloczyn po zerach z funkcją ξ oraz ustalić jego zbieżność lokalnie jednostajną.
+
 ## Zaufana baza i odbiór
 
 - Standardowe aksjomaty Lean: `propext`, `Classical.choice`, `Quot.sound`.
