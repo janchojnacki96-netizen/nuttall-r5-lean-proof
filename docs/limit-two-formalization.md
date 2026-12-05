@@ -1,0 +1,62 @@
+# Formalizacja projektu dowodu granicy 2
+
+Źródło: [Projekt dowodu granicy 2, tekst PL](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b8a5e821aca448afb6df0efe987ed2c0c1dc8505/papers/limit-two/PL/main.tex)
+i [mapa suplementów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b8a5e821aca448afb6df0efe987ed2c0c1dc8505/papers/limit-two/supplements/README.md).
+Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
+
+## Sprawdzone kroki
+
+- **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
+  r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
+  przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
+  całkowanie. Monotoniczność wypełnia luki między wybranymi rzędami:
+  z wykluczenia RR dla tych rzędów i górnego ograniczenia m(r)≤2r od pewnego
+  miejsca wynika granica 2. Interpolacja nie wymaga osobnego dowodu
+  r_{q+1}-r_q≤2; do dowodu konkretnego tempa z czynnikiem 3 potrzeba
+  jednak precyzyjniejszej kontroli, której tu nie podajemy.
+- [LimitTwoFromExclusion](../Nuttall/LimitTwoFromExclusion.lean) podstawia
+  istniejące analityczne górne ograniczenie dla jądra. Jedyną pozostałą
+  hipotezą deklaracji o granicy jest wykluczenie słabego RR w oknach r_q
+  dla wszystkich dostatecznie dużych q.
+- **§7, (7.2) i (7.3).** [LimitTwoGeronimus](../Nuttall/LimitTwoGeronimus.lean) dowodzi ortogonalności
+  znormalizowanej poprawki i jej jednoznaczności. [LimitTwoGeronimusMatrix](../Nuttall/LimitTwoGeronimusMatrix.lean)
+  podstawia faktyczne pierwsze kolumny odwrotności i wektor brzegowy
+  przesuniętych macierzy momentów. Tożsamość jest współczynnikowa,
+  dla dowolnego rzeczywistego ciągu momentów, pod warunkami niezerowych
+  wyznaczników i niezerowego wyrazu stałego różnicy. Nie utożsamia wektora
+  brzegowego z pierwszą kolumną. [LimitTwoGeronimusSigns](../Nuttall/LimitTwoGeronimusSigns.lean)
+  sprawdza wzór kofaktorowy i niezerowanie różnicy przy przeciwnych
+  znakach; [LimitTwoGeronimusScalar](../Nuttall/LimitTwoGeronimusScalar.lean)
+  dowodzi algebraicznej części ilorazu wyznaczników dla współczynnika γ.
+  To nie daje jeszcze znaków dla rzeczywistego jądra ani (7.4).
+- **§9.** [LimitTwoSpectralStrip](../Nuttall/LimitTwoSpectralStrip.lean) dowodzi pasa
+  |Im ρ|≤2R z równania wektora własnego dla rzeczywistej przekątnej
+  i co najwyżej dwóch wyrazów pozaprzekątniowych w każdym wierszu,
+  o modułach ≤R. Nie zakłada normalności ani ograniczenia przekątnej.
+  Nie jest to jeszcze identyfikacja wielomianu charakterystycznego
+  ani oszacowanie normy euklidesowej resolwenty z (9.1).
+
+Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
+W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
+Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
+`Literature.andreief` (tożsamość Andréiefa). Nie dodano żadnego aksjomatu.
+Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
+
+## Pozostałe warunki do wykazania
+
+1. **§2:** z globalnego słabego RR i nienasycenia równania o stałych
+   współczynnikach wyprowadzić niezerowanie niższych bloków, wzór (2.1)
+   po eliminacji i ograniczenie liczby zer funkcji g_a.
+2. **§§3–7:** porównanie krytyczne dla determinantu i odpowiednich kofaktorów,
+   dodatnia masa oraz względne ograniczenie ogona, odwrotne momenty i
+   przeniesienie do faktycznego współczynnika brzegowego (7.4).
+3. **§§8–9:** tożsamość Toda i ilościowa kontrola krzywizn do indeksu q
+   włącznie; utożsamienie symbolu z wielomianem charakterystycznym
+   i kontrola resolwenty.
+4. **§§10–12:** jednostajne oszacowania zaburzonej całki Mellina,
+   porównanie bliskich i dalekich modów oraz więcej niż a zmian znaku
+   na rozłącznych oknach dla rzeczywistej funkcji. Dopiero połączenie
+   z §2 wyklucza RR w hipotezie twierdzenia z §13.
+
+**Status:** granica 2 pozostaje w Lean wnioskiem warunkowym. Nie ma
+założenia RH ani aksjomatu zastępującego brakujący krok analityczny.
