@@ -22,6 +22,20 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   znaku, gdy końcowa funkcja w takim ciągu jest wszędzie niezerowa.
   Wystarczają różne zera, bez krotności. Pozostaje skonstruowanie tego
   ciągu dla rzeczywistych `g_j` w oparciu o ich wrońskiany.
+- [LimitTwoRapidDecay](../Nuttall/LimitTwoRapidDecay.lean) daje dowolne
+  wykładnicze tempo zaniku każdego dodatniego poziomu całkowania jądra,
+  bez oszacowań pochodnych Φ.
+  [LimitTwoODEComparison](../Nuttall/LimitTwoODEComparison.lean) dowodzi,
+  że odwrócone oszacowanie Grönwalla wyklucza niezerową trajektorię
+  zanikającą szybciej niż pozwala jej względne ograniczenie prędkości.
+  [LimitTwoNoConstantODE](../Nuttall/LimitTwoNoConstantODE.lean) stosuje
+  oba wyniki do rzeczywistego jądra: `psi m` nie spełnia na dodatniej
+  półosi monicznego równania o stałych współczynnikach rzędu ≤ m.
+  Przeniesienie lokalnej relacji do równania na całej półosi i wyprowadzenie
+  tej relacji z zerowania reszty Schura pozostają odrębnymi krokami.
+  [LimitTwoConfluenceParity](../Nuttall/LimitTwoConfluenceParity.lean)
+  sprawdza rachunek wykładnika znaku dla normalizacji reszty Schura;
+  nie przeprowadza analitycznej granicy przy zlewaniu węzłów.
 - **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
   r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
   przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
