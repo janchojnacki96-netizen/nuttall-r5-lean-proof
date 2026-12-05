@@ -19,7 +19,7 @@
 | `th:regions` — sześć warunków wystarczających dla D(n,r)>0 | Patrz oddzielna tabela poniżej; przypadki D(0,r)>0 i D(n,1)>0 udowodniono w [MomentDeterminantBoundary](../Nuttall/MomentDeterminantBoundary.lean). | Nie utożsamiać dodatniego momentu, dodatniości innego minora ani formalizacji stałej numerycznej z wynikiem dla pełnego wiersza. |
 | `th:firstknot` — zmiana znaku dla nieparzystego r≥3 po obu stronach (log 2)/2 przy m=2r−1 | [ShiftFirstKnotLimits](../Nuttall/ShiftFirstKnotLimits.lean), `shiftedMomentWronskian_firstKnot_sign_change`; obie strony i znak odpowiadają tekstowi. | Końcowy audyt eksportu i zwykłego wrońskianu pomocniczych R_j, nie wrońskianu Ψ_m. |
 
-Dla świadectw punktowych [lemat o sprawdzonej części siatki](../Nuttall/WitnessNativeMassMeshReplaySliceSound.lean) dowodzi, że dokładny test na wybranym przedziale indeksów daje przedziały rzeczywistych wartości jądra na tym wycinku. Nie jest to jeszcze uzupełnienie brakującej części siatki ani dowód dolnej granicy dla rzędu 142.
+Dla świadectw punktowych [lemat o sprawdzonej części siatki](../Nuttall/WitnessNativeMassMeshReplaySliceSound.lean) dowodzi, że dokładny test na wybranym przedziale indeksów daje przedziały rzeczywistych wartości jądra na tym wycinku. [Oszacowanie ogona](../Nuttall/WitnessRank500ZeroSuffix.lean) daje `|a Φ(t)| ≤ 2⁻⁹⁰⁰⁰` dla `t ≥ 2,1` i `0 ≤ a ≤ 1`. Zastępuje test poszczególnych węzłów ogona, jeśli powiązano z nim zerowe wpisy archiwum. Same te lematy nie dowodzą dolnych ograniczeń na m(142) ani m(500).
 
 ## Sześć wierszy twierdzenia 6.2
 
