@@ -6,6 +6,22 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
 
 ## Sprawdzone kroki
 
+- **§2.** [LimitTwoJetBlocks](../Nuttall/LimitTwoJetBlocks.lean) daje
+  iloraz wyznaczników dla macierzy po eliminacji trójkątnej z jedynkami
+  na przekątnej oraz wersję z dopełnieniem Schura. Do (2.1) pozostaje
+  utożsamienie nowych wierszy z kolejnymi pochodnymi operatora
+  `L_q` i wykazanie ich znikania na starych kolumnach.
+  [LimitTwoStrictPivot](../Nuttall/LimitTwoStrictPivot.lean) udowadnia
+  dodatniość centralnego elementu dla symetrycznego jądra resztowego
+  z analitycznym, nieujemnym i niezerowym identycznie przekrojem,
+  jeżeli zachodzi wskazana nierówność dla minoru krzyżowego.
+  Nie wyprowadza tych przesłanek ze słabego RR dla rzeczywistego jądra.
+  [LimitTwoRolle](../Nuttall/LimitTwoRolle.lean) formalizuje zachowanie
+  uporządkowanych zer przy dzieleniu, utratę co najwyżej jednego zera
+  przy różniczkowaniu oraz sprzeczność z kolejnymi ścisłymi zmianami
+  znaku, gdy końcowa funkcja w takim ciągu jest wszędzie niezerowa.
+  Wystarczają różne zera, bez krotności. Pozostaje skonstruowanie tego
+  ciągu dla rzeczywistych `g_j` w oparciu o ich wrońskiany.
 - **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
   r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
   przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
