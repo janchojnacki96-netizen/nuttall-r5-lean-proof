@@ -123,7 +123,19 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   sprawdza wzór kofaktorowy i niezerowanie różnicy przy przeciwnych
   znakach; [LimitTwoGeronimusScalar](../Nuttall/LimitTwoGeronimusScalar.lean)
   dowodzi algebraicznej części ilorazu wyznaczników dla współczynnika γ.
-  To nie daje jeszcze znaków dla rzeczywistego jądra ani (7.4).
+- **§7, faktyczne momenty theta, (7.1)–(7.3).** [LimitTwoMomentWronskian](../Nuttall/LimitTwoMomentWronskian.lean)
+  utożsamia wyznacznik bloku momentów z odpowiednim wrońskianem,
+  również dla pustego bloku. [LimitTwoThetaGeronimus](../Nuttall/LimitTwoThetaGeronimus.lean)
+  podstawia cztery bloki, wykazuje wzór na znaki i moduły stałych
+  pierwszych kolumn oraz pod słabym RR rozstrzyga niezerowanie mianowników.
+  Daje dokładną tożsamość Geronimusa i podpisany iloraz dla γ.
+  [LimitTwoCriticalCorrection](../Nuttall/LimitTwoCriticalCorrection.lean)
+  wykazuje dla dowolnego a równość
+  `g_a = D^a ψ₀ − ∑ⱼ cⱼ D^a ψⱼ₊₁` z rzeczywistym wektorem c,
+  a także współczynniki symbolu monicznego. Współczynniki są brane
+  w punkcie, a nie różniczkowane. Wymaga to niezerowego wyznacznika,
+  który wynika ze słabego RR w rozważanym zakresie. Nie daje to
+  jeszcze oszacowania (7.4).
 - **§9.** [LimitTwoSpectralStrip](../Nuttall/LimitTwoSpectralStrip.lean) dowodzi pasa
   |Im ρ|≤2R z równania wektora własnego dla rzeczywistej przekątnej
   i co najwyżej dwóch wyrazów pozaprzekątniowych w każdym wierszu,
