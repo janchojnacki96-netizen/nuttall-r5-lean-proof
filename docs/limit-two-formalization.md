@@ -53,6 +53,19 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   jądra addytywnego dają pochodną rzędu i+j. Pozostaje użyć tego wyniku
   w rzeczywistych macierzach obramowanych, z właściwą kolejnością węzłów
   i dodatnimi wyznacznikami przekształceń normalizujących.
+- [LimitTwoPsiAnalytic](../Nuttall/LimitTwoPsiAnalytic.lean) daje
+  rzeczywistą analityczność każdego poziomu ψ i wszystkich jego
+  pochodnych. Przedłużenie lokalnej relacji przez zasadę identyczności
+  wyklucza moniczne równanie o stałych współczynnikach także na dowolnym
+  niepustym otwartym podzbiorze dodatniej półosi, dla rzędu N ≤ m.
+- [LimitTwoForwardMatrix](../Nuttall/LimitTwoForwardMatrix.lean) buduje
+  rzeczywistą macierz trójkątną operacji różnic skończonych z dodatnim
+  wyznacznikiem. [LimitTwoDeterminantConfluence](../Nuttall/LimitTwoDeterminantConfluence.lean)
+  przenosi słaby znak na granicę wyznaczników, a
+  [LimitTwoHankelConfluence](../Nuttall/LimitTwoHankelConfluence.lean)
+  stosuje to do czystego minoru Hankla dla zlewających się dodatnich
+  węzłów. Nie jest to jeszcze granica obramowanych minorów mieszanych
+  ani ścisły znak wymagany dalej w §2.
 - **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
   r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
   przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
