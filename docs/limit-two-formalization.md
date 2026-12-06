@@ -1,0 +1,212 @@
+# Formalizacja projektu dowodu granicy 2
+
+Źródło: [Projekt dowodu granicy 2, tekst PL](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b8a5e821aca448afb6df0efe987ed2c0c1dc8505/papers/limit-two/PL/main.tex)
+i [mapa suplementów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b8a5e821aca448afb6df0efe987ed2c0c1dc8505/papers/limit-two/supplements/README.md).
+Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
+
+## Sprawdzone kroki
+
+- **§2.** [LimitTwoJetBlocks](../Nuttall/LimitTwoJetBlocks.lean) daje
+  iloraz wyznaczników dla macierzy po eliminacji trójkątnej z jedynkami
+  na przekątnej oraz wersję z dopełnieniem Schura. Do (2.1) pozostaje
+  utożsamienie nowych wierszy z kolejnymi pochodnymi operatora
+  `L_q` i wykazanie ich znikania na starych kolumnach.
+  [LimitTwoStrictPivot](../Nuttall/LimitTwoStrictPivot.lean) udowadnia
+  dodatniość centralnego elementu dla symetrycznego jądra resztowego
+  z analitycznym, nieujemnym i niezerowym identycznie przekrojem,
+  jeżeli zachodzi wskazana nierówność dla minoru krzyżowego.
+  Nie wyprowadza tych przesłanek ze słabego RR dla rzeczywistego jądra.
+  [LimitTwoRolle](../Nuttall/LimitTwoRolle.lean) formalizuje zachowanie
+  uporządkowanych zer przy dzieleniu, utratę co najwyżej jednego zera
+  przy różniczkowaniu oraz sprzeczność z kolejnymi ścisłymi zmianami
+  znaku, gdy końcowa funkcja w takim ciągu jest wszędzie niezerowa.
+  Wystarczają różne zera, bez krotności. Pozostaje skonstruowanie tego
+  ciągu dla rzeczywistych `g_j` w oparciu o ich wrońskiany.
+- [LimitTwoRapidDecay](../Nuttall/LimitTwoRapidDecay.lean) daje dowolne
+  wykładnicze tempo zaniku każdego dodatniego poziomu całkowania jądra,
+  bez oszacowań pochodnych Φ.
+  [LimitTwoODEComparison](../Nuttall/LimitTwoODEComparison.lean) dowodzi,
+  że odwrócone oszacowanie Grönwalla wyklucza niezerową trajektorię
+  zanikającą szybciej niż pozwala jej względne ograniczenie prędkości.
+  [LimitTwoNoConstantODE](../Nuttall/LimitTwoNoConstantODE.lean) stosuje
+  oba wyniki do rzeczywistego jądra: `psi m` nie spełnia na dodatniej
+  półosi monicznego równania o stałych współczynnikach rzędu ≤ m.
+  Przeniesienie lokalnej relacji do równania na całej półosi i wyprowadzenie
+  tej relacji z zerowania reszty Schura pozostają odrębnymi krokami.
+  [LimitTwoConfluenceParity](../Nuttall/LimitTwoConfluenceParity.lean)
+  sprawdza rachunek wykładnika znaku dla normalizacji reszty Schura;
+  nie przeprowadza analitycznej granicy przy zlewaniu węzłów.
+- [LimitTwoMixedSchur](../Nuttall/LimitTwoMixedSchur.lean) sprawdza
+  tożsamość dla czterech pojedynczych obramowań bloku i jednego podwójnego.
+  [LimitTwoMixedMinors](../Nuttall/LimitTwoMixedMinors.lean) dowodzi, że
+  dane nierówności znakowe dla minorów mieszanych wymuszają ścisły znak
+  centralnego wyznacznika, jeśli obramowany przekrój jest analityczny
+  i nie znika identycznie. Wystarczają dwa punkty po przeciwnych stronach
+  zera; nie potrzeba przedłużać ilorazu resztowego przez obie osie.
+  Pozostaje wyprowadzić te nierówności ze słabego RR przez granicę
+  różnic skończonych i wykazać niezerowanie przekroju dla rzeczywistego
+  jądra na podstawie zakazu równania o stałych współczynnikach.
+- [LimitTwoForwardConfluence](../Nuttall/LimitTwoForwardConfluence.lean)
+  sprawdza jednostronną zbieżność znormalizowanych różnic skończonych do
+  pochodnych. Dla gładkiej funkcji n-ta różnica podzielona przez hⁿ
+  jest n-tą pochodną w pewnym punkcie przedziału próbkowania. Dwie osie
+  jądra addytywnego dają pochodną rzędu i+j. Pozostaje użyć tego wyniku
+  w rzeczywistych macierzach obramowanych, z właściwą kolejnością węzłów
+  i dodatnimi wyznacznikami przekształceń normalizujących.
+- [LimitTwoPsiAnalytic](../Nuttall/LimitTwoPsiAnalytic.lean) daje
+  rzeczywistą analityczność każdego poziomu ψ i wszystkich jego
+  pochodnych. Przedłużenie lokalnej relacji przez zasadę identyczności
+  wyklucza moniczne równanie o stałych współczynnikach także na dowolnym
+  niepustym otwartym podzbiorze dodatniej półosi, dla rzędu N ≤ m.
+- [LimitTwoForwardMatrix](../Nuttall/LimitTwoForwardMatrix.lean) buduje
+  rzeczywistą macierz trójkątną operacji różnic skończonych z dodatnim
+  wyznacznikiem. [LimitTwoDeterminantConfluence](../Nuttall/LimitTwoDeterminantConfluence.lean)
+  przenosi słaby znak na granicę wyznaczników, a
+  [LimitTwoHankelConfluence](../Nuttall/LimitTwoHankelConfluence.lean)
+  stosuje to do czystego minoru Hankla dla zlewających się dodatnich
+  węzłów. Nie jest to jeszcze granica obramowanych minorów mieszanych
+  ani ścisły znak wymagany dalej w §2.
+- [LimitTwoBorderConfluence](../Nuttall/LimitTwoBorderConfluence.lean)
+  dopuszcza nieruchome wiersze i kolumny w prostokątnych blokach. W
+  [LimitTwoMixedLimitSigns](../Nuttall/LimitTwoMixedLimitSigns.lean)
+  słaby znak przechodzi na wszystkie trzy potrzebne graniczne minory
+  mieszane, przy kolejności wierszy i kolumn wyznaczonej przez rosnące
+  węzły. [LimitTwoRowInsertion](../Nuttall/LimitTwoRowInsertion.lean)
+  sprawdza czynnik znaku przy przesunięciu pierwszego wiersza na dowolną
+  pozycję. Pozostaje zidentyfikować te wyznaczniki z obramowaniami i
+  resztą Schura oraz złożyć krok indukcji ścisłości.
+- [LimitTwoMonicBorder](../Nuttall/LimitTwoMonicBorder.lean) identyfikuje
+  obramowany wyznacznik z iloczynem wyznacznika bloku bazowego i reszty
+  monicznego równania; lokalny zakaz równania dla ψ daje po jednym
+  niezerowym świadku z obu stron. Moduły identyfikacji i
+  [LimitTwoStrictHankel](../Nuttall/LimitTwoStrictHankel.lean) łączą te
+  świadki z tożsamością Schura i indukcją. W
+  [LimitTwoStrictRR](../Nuttall/LimitTwoStrictRR.lean) sprawdzono wprost:
+  słabe RR rzędu r dla ψₘ implikuje ścisły znak jego wrońskianu Hₚ w
+  każdym t > 0 dla p < r oraz p ≤ m+1. Nie wymaga to RH. To zamyka
+  krok ścisłości niższych bloków z §2, nie cały §2.
+- [LimitTwoOperatorIdentity](../Nuttall/LimitTwoOperatorIdentity.lean)
+  dowodzi ilorazu wrońskianów przez powtarzane dzielenie przez pierwszą
+  funkcję i różniczkowanie. [LimitTwoCriticalFamily](../Nuttall/LimitTwoCriticalFamily.lean)
+  podstawia rodzinę krytyczną dla ψ i daje (2.1).
+  [LimitTwoOperatorCoefficients](../Nuttall/LimitTwoOperatorCoefficients.lean)
+  dodatkowo sprawdza moniczną postać operatora z rzeczywistymi
+  współczynnikami, otrzymanymi z odwrotności macierzy Hankla.
+- [LimitTwoCriticalZeros](../Nuttall/LimitTwoCriticalZeros.lean)
+  wykorzystuje wyznacznik ewaluacji do (2.2) dla różnych dodatnich
+  zer: gₐ nie ma a+1 uporządkowanych zer w warunkach §2. Nie liczy
+  krotności. [LimitTwoCriticalWindow](../Nuttall/LimitTwoCriticalWindow.lean)
+  podstawia dokładny próg i sprawdza a ≤ q od pewnego miejsca.
+  [LimitTwoCriticalExclusion](../Nuttall/LimitTwoCriticalExclusion.lean)
+  formalizuje wniosek: a+1 ścisłych zmian znaku na dodatnich
+  węzłach wyklucza słabe RR w wybranym oknie. Samo wystąpienie tych
+  zmian znaku pozostaje do wykazania w analizie Mellina.
+- **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
+  r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
+  przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
+  całkowanie. Monotoniczność wypełnia luki między wybranymi rzędami:
+  z wykluczenia RR dla tych rzędów i górnego ograniczenia m(r)≤2r od pewnego
+  miejsca wynika granica 2. Interpolacja nie wymaga osobnego dowodu
+  r_{q+1}-r_q≤2; do dowodu konkretnego tempa z czynnikiem 3 potrzeba
+  jednak precyzyjniejszej kontroli, której tu nie podajemy.
+- [LimitTwoFromExclusion](../Nuttall/LimitTwoFromExclusion.lean) podstawia
+  istniejące analityczne górne ograniczenie dla jądra. Jedyną pozostałą
+  hipotezą deklaracji o granicy jest wykluczenie słabego RR w oknach r_q
+  dla wszystkich dostatecznie dużych q.
+- **§4, czynnik gamma w (4.1) i wspólna gęstość po odcięciu.**
+  [LimitTwoGammaBorder](../Nuttall/LimitTwoGammaBorder.lean) zamienia
+  poprawiony wyznacznik Vandermonde’a na większy wyznacznik
+  z ostatnim wierszem momentów silniowych, przez jedną macierz
+  trójkątną o wyznaczniku 1.
+  [LimitTwoGammaVandermondeIntegral](../Nuttall/LimitTwoGammaVandermondeIntegral.lean)
+  dowodzi dokładnej formuły z całką gamma i iloczynem `∏(Y−uᵢ)`,
+  także przy powtarzających się węzłach.
+  [LimitTwoModeCutoffMeasure](../Nuttall/LimitTwoModeCutoffMeasure.lean)
+  konstruuje wspólną nieujemną miarę na `0<uᵢ<B<Y`, niezależną
+  od poziomu całkowania. Gęstość jest punktowo dodatnia dla różnych
+  węzłów. Zależność od poziomu w integrandzie jest dokładnie potęgą
+  `(Y∏uᵢ)^n`; pod założeniami o całkowalności i dodatniości momentów
+  Lean daje ekstrapolację z czynnikiem 27. To jeszcze nie jest
+  identyfikacja całego wyznacznika jądra z całką wielokrotną z §3–4
+  ani oszacowanie wyciętego ogona.
+- **§6, (6.2) bez logarytmów.** [LimitTwoMomentCondensation](../Nuttall/LimitTwoMomentCondensation.lean)
+  dowodzi tożsamości Desnanota–Jacobiego dla bloku momentów, w tym dla
+  pustego bloku wewnętrznego. [LimitTwoRRExtrapolation](../Nuttall/LimitTwoRRExtrapolation.lean)
+  dostarcza obie ekstrapolacje dla pełnego jądra pod słabym RR:
+  `P_(p,2p−1) P_(p,2p+1) ≤ P_(p,2p)²` i
+  `P_(p,2p−2) P_(p,2p+1)² ≤ P_(p,2p)³`. Obliczenie w
+  [LimitTwoDiscreteConcavity](../Nuttall/LimitTwoDiscreteConcavity.lean)
+  nie dzieli przez niższe poziomy i nie wymaga analizy izolowanych zer.
+- **§6, pierwszy mod i transfer (6.1).**
+  [LimitTwoPositiveMoment](../Nuttall/LimitTwoPositiveMoment.lean) dowodzi
+  logarytmicznej wypukłości momentów na wspólnej dodatniej mierze
+  przez całkę kwadratu, bez brania logarytmów.
+  [LimitTwoModeFactorial](../Nuttall/LimitTwoModeFactorial.lean) formalizuje
+  dokładne skracanie ilorazów silni i czynniki 3 oraz 27.
+  [LimitTwoFirstModeExtrapolation](../Nuttall/LimitTwoFirstModeExtrapolation.lean)
+  łączy je w nierówności dla znormalizowanych momentów. Osobno
+  dowodzi transferu z obciętych na pełne wielkości oraz końcowego
+  porównania na niższym poziomie pod założeniem dwóch porównań
+  na poziomach krytycznych. Trzeba jeszcze połączyć pełny wyznacznik
+  z całką modelową i wykazać ilościową kontrolę względnego ogona.
+- **§7, (7.2) i (7.3).** [LimitTwoGeronimus](../Nuttall/LimitTwoGeronimus.lean) dowodzi ortogonalności
+  znormalizowanej poprawki i jej jednoznaczności. [LimitTwoGeronimusMatrix](../Nuttall/LimitTwoGeronimusMatrix.lean)
+  podstawia faktyczne pierwsze kolumny odwrotności i wektor brzegowy
+  przesuniętych macierzy momentów. Tożsamość jest współczynnikowa,
+  dla dowolnego rzeczywistego ciągu momentów, pod warunkami niezerowych
+  wyznaczników i niezerowego wyrazu stałego różnicy. Nie utożsamia wektora
+  brzegowego z pierwszą kolumną. [LimitTwoGeronimusSigns](../Nuttall/LimitTwoGeronimusSigns.lean)
+  sprawdza wzór kofaktorowy i niezerowanie różnicy przy przeciwnych
+  znakach; [LimitTwoGeronimusScalar](../Nuttall/LimitTwoGeronimusScalar.lean)
+  dowodzi algebraicznej części ilorazu wyznaczników dla współczynnika γ.
+- **§7, faktyczne momenty theta, (7.1)–(7.3).** [LimitTwoMomentWronskian](../Nuttall/LimitTwoMomentWronskian.lean)
+  utożsamia wyznacznik bloku momentów z odpowiednim wrońskianem,
+  również dla pustego bloku. [LimitTwoThetaGeronimus](../Nuttall/LimitTwoThetaGeronimus.lean)
+  podstawia cztery bloki, wykazuje wzór na znaki i moduły stałych
+  pierwszych kolumn oraz pod słabym RR rozstrzyga niezerowanie mianowników.
+  Daje dokładną tożsamość Geronimusa i podpisany iloraz dla γ.
+  [LimitTwoCriticalCorrection](../Nuttall/LimitTwoCriticalCorrection.lean)
+  wykazuje dla dowolnego a równość
+  `g_a = D^a ψ₀ − ∑ⱼ cⱼ D^a ψⱼ₊₁` z rzeczywistym wektorem c,
+  a także współczynniki symbolu monicznego. Współczynniki są brane
+  w punkcie, a nie różniczkowane. Wymaga to niezerowego wyznacznika,
+  który wynika ze słabego RR w rozważanym zakresie.
+- **§7, transfer (7.4) pod jawnymi oszacowaniami wejściowymi.**
+  [LimitTwoCoefficientTransfer](../Nuttall/LimitTwoCoefficientTransfer.lean)
+  dowodzi, że wspólna obwiednia znormalizowanych kolumn przechodzi
+  na znormalizowaną różnicę. Gdy ponadto `|γ| b_q ≤ M A K`, czysta
+  algebra daje obwiednię `A(1+M A)(2K)^l/l!` dla rzeczywistego
+  współczynnika poprawki. Osobny lemat pierwszego współczynnika
+  ogranicza skalar modelu, jeśli ten ma właściwe znaki.
+  Analityczne oszacowania kolumn i skalara nadal trzeba dostarczyć.
+- **§9.** [LimitTwoSpectralStrip](../Nuttall/LimitTwoSpectralStrip.lean) dowodzi pasa
+  |Im ρ|≤2R z równania wektora własnego dla rzeczywistej przekątnej
+  i co najwyżej dwóch wyrazów pozaprzekątniowych w każdym wierszu,
+  o modułach ≤R. Nie zakłada normalności ani ograniczenia przekątnej.
+  Nie jest to jeszcze identyfikacja wielomianu charakterystycznego
+  ani oszacowanie normy euklidesowej resolwenty z (9.1).
+
+Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
+W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
+Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
+`Literature.andreief` (tożsamość Andréiefa). Nie dodano żadnego aksjomatu.
+Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
+
+## Pozostałe warunki do wykazania
+
+1. **§2:** sprawdzono (2.1) i potrzebną dalej wersję (2.2) dla różnych
+   dodatnich zer g_a. Nie formalizowano tu ogólniejszego twierdzenia
+   o liczeniu zer z krotnościami dla wszystkich kombinacji.
+2. **§§3–7:** porównanie krytyczne dla determinantu i odpowiednich kofaktorów,
+   dodatnia masa oraz względne ograniczenie ogona, odwrotne momenty,
+   analityczne wejścia porównania (6.1) i transferu (7.4).
+3. **§§8–9:** tożsamość Toda i ilościowa kontrola krzywizn do indeksu q
+   włącznie; utożsamienie symbolu z wielomianem charakterystycznym
+   i kontrola resolwenty.
+4. **§§10–12:** jednostajne oszacowania zaburzonej całki Mellina,
+   porównanie bliskich i dalekich modów oraz więcej niż a zmian znaku
+   na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
+   z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
+
+**Status:** granica 2 pozostaje w Lean wnioskiem warunkowym. Nie ma
+założenia RH ani aksjomatu zastępującego brakujący krok analityczny.

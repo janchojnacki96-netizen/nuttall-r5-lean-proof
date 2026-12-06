@@ -35,7 +35,7 @@ noncomputable def shiftEarlierError (M k : ℕ) (B : ℝ) : ℝ :=
   4*(2*Real.sqrt (2*B)*Real.exp B/((thetaKnot 2/B)^2*Real.sqrt M)) +
     2*Real.exp B*((k:ℝ)*Real.exp (-(thetaKnot 2/B)*Real.sqrt M/16))
 
-private theorem sum_earlier_inv_sqrt_le {K : ℕ} {B : ℝ}
+theorem sum_earlier_inv_sqrt_le {K : ℕ} {B : ℝ}
     (hK : ((K-1:ℕ):ℝ) ≤ Real.exp (2*B)) :
     (∑ n ∈ Finset.Ico 2 K, 1/Real.sqrt (n:ℝ)) ≤ 2*Real.exp B := by
   calc

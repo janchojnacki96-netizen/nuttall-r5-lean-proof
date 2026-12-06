@@ -54,21 +54,21 @@ private theorem measure_support_pos_of_central_nodes {p : ℕ} {B : ℝ} (hB : 0
 
 /-- Central positivity and a relative bound on the complement suffice for the
 strict sign of the integrated Wronskian. -/
-theorem signed_wronskian_pos_of_relative_orthant_tail {r p : ℕ} (hp : 1 ≤ p) (hpr : p ≤ r)
-    {t : ℝ} (ht : 0 ≤ t) (hB : 0 < shiftCriticalCutoff r)
-    (hcentral : ∀ u : Fin p → ℝ, (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+theorem signed_wronskian_pos_of_relative_orthant_tail_at_cutoff {r p : ℕ} {B : ℝ} (hp : 1 ≤ p) (hpr : p ≤ r)
+    {t : ℝ} (ht : 0 ≤ t) (hB : 0 < B)
+    (hcentral : ∀ u : Fin p → ℝ, (∀ i, u i ∈ Ioo 0 B) →
       let F := shiftedOrthantIntegrand (thetaScale t) (fun i _ => shiftedMoment (2*r-p+i.val-1))
       0 ≤ F u ∧ (Function.Injective u → 0 < F u)) :
     let F := shiftedOrthantIntegrand (thetaScale t) (fun i _ : Fin p => shiftedMoment (2*r-p+i.val-1))
-    (∃ η < (1/2:ℝ), (∫ u in (thetaCentralCube p (shiftCriticalCutoff r))ᶜ, |F u|
+    (∃ η < (1/2:ℝ), (∫ u in (thetaCentralCube p B)ᶜ, |F u|
       ∂positiveOrthant p) ≤ η * ∫ u, |F u| ∂positiveOrthant p) →
     0 < (-1 : ℝ)^(p*(p-1)/2) * wronskian (psi (2*r)) p t := by
   intro F htail
   obtain ⟨η, hη, htail⟩ := htail
   have hX : 0 < thetaScale t := mul_pos Real.pi_pos (Real.exp_pos _)
   have hF : Integrable F (positiveOrthant p) := integrable_shiftedOrthant hX _
-  have hC := measurableSet_thetaCentralCube p (shiftCriticalCutoff r)
-  have hcube (u) (hu : u ∈ thetaCentralCube p (shiftCriticalCutoff r)) :=
+  have hC := measurableSet_thetaCentralCube p B
+  have hcube (u) (hu : u ∈ thetaCentralCube p B) :=
     hcentral u (fun i => hu i (mem_univ i))
   have hmass : 0 < ∫ u, |F u| ∂positiveOrthant p := by
     apply (integral_pos_iff_support_of_nonneg (fun u => abs_nonneg (F u)) hF.abs).2
@@ -78,6 +78,17 @@ theorem signed_wronskian_pos_of_relative_orthant_tail {r p : ℕ} (hp : 1 ≤ p)
   apply (signed_wronskian_pos_iff_shifted_orthant hp (by omega) t ht).2
   exact integral_pos_of_relative_tail hC hF
     ((ae_restrict_mem hC).mono (fun u hu => (hcube u hu).1)) hmass hη htail
+
+theorem signed_wronskian_pos_of_relative_orthant_tail {r p : ℕ} (hp : 1 ≤ p) (hpr : p ≤ r)
+    {t : ℝ} (ht : 0 ≤ t) (hB : 0 < shiftCriticalCutoff r)
+    (hcentral : ∀ u : Fin p → ℝ, (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      let F := shiftedOrthantIntegrand (thetaScale t) (fun i _ => shiftedMoment (2*r-p+i.val-1))
+      0 ≤ F u ∧ (Function.Injective u → 0 < F u)) :
+    let F := shiftedOrthantIntegrand (thetaScale t) (fun i _ : Fin p => shiftedMoment (2*r-p+i.val-1))
+    (∃ η < (1/2:ℝ), (∫ u in (thetaCentralCube p (shiftCriticalCutoff r))ᶜ, |F u|
+      ∂positiveOrthant p) ≤ η * ∫ u, |F u| ∂positiveOrthant p) →
+    0 < (-1 : ℝ)^(p*(p-1)/2) * wronskian (psi (2*r)) p t :=
+  signed_wronskian_pos_of_relative_orthant_tail_at_cutoff hp hpr ht hB hcentral
 
 /-- Central positivity supplies positive absolute mass. Once the relative
 tail bound is given, the signed Wronskian is strictly positive. -/

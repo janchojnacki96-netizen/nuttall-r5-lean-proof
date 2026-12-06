@@ -1,0 +1,8 @@
+import Nuttall.CenteredRankSharedBandSlices
+namespace Nuttall
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
+theorem centeredRank30Order4SharedBands7To7_checked :
+    CenteredPure.checkOrderGridSharedBandSlice 30 4 125 7 1 = true := by native_decide
+#print axioms centeredRank30Order4SharedBands7To7_checked
+end Nuttall

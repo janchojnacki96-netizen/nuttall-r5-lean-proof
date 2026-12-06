@@ -87,18 +87,21 @@ theorem scalarNormBin_correction_of_check {D H j root : ℕ} {d : ℝ}
       rw [div_pow]
       exact (div_le_div_iff₀ (by positivity) (by positivity)).2 hc
 
-/-- The dyadic upper power used by the checker. Division is rounded
-up after the full integer power has been computed. -/
+/-- Cap the exponent in the upper bound. The base being bounded is
+at most one, so increasing the exponent beyond the cap can only help. -/
 def scalarNormPower (D x e : ℕ) : ℕ :=
-  (x^e*D) ⌈/⌉ D^e
+  let m := min e 128
+  (x^m*D) ⌈/⌉ D^m
 
 theorem scalarNormPower_sound {D x e : ℕ} {s : ℝ} (hD : 0 < D)
-    (hs : 0 ≤ s) (hx : s ≤ (x:ℝ)/D) :
+    (hs : 0 ≤ s) (hs₁ : s ≤ 1) (hx : s ≤ (x:ℝ)/D) :
     s^e ≤ (scalarNormPower D x e:ℝ)/D := by
+  have hm := pow_le_pow_of_le_one hs hs₁ (min_le_left e 128)
+  refine hm.trans ?_
   apply scalarNormBin_power_of_check hD hs hx
   unfold scalarNormPower
-  rw [Nat.mul_comm _ (D^e)]
-  exact (ceilDiv_le_iff_le_mul (pow_pos hD e)).mp le_rfl
+  rw [Nat.mul_comm _ (D^min e 128)]
+  exact (ceilDiv_le_iff_le_mul (pow_pos hD (min e 128))).mp le_rfl
 
 /-- Round a product or quotient whose numerator is already scaled. -/
 private theorem scalarRound_le {D a b : ℕ} (hD : 0 < D) (hb : 0 < b) :
@@ -172,7 +175,12 @@ theorem scalarNormBin_base_of_check {D H j M k half v root : ℕ}
   have hs := (shiftScale_pos hd.le hd₁).le
   have hs₂ : s^2 ≤ (scalarNormScale D H j:ℝ)/D :=
     (scalarScale_sq_eq hd.le hd₁.le).le.trans (scalarNormBin_scale_bound hD hH hjH.le hlo)
-  have hout := scalarNormPower_sound (e := half) hD (sq_nonneg s) hs₂
+  have hs₁ : s ≤ 1 := by
+    apply (sq_le_sq₀ hs zero_le_one).mp
+    rw [one_pow, scalarScale_sq_eq hd.le hd₁.le]
+    exact (div_le_one (by linarith)).2 (by linarith)
+  have hout := scalarNormPower_sound (e := half) hD (sq_nonneg s)
+    (by simpa only [one_pow] using pow_le_pow_left₀ hs hs₁ 2) hs₂
   have hexp : s ^ (2*(half:ℝ)) = (s^2)^half := by
     rw [Real.rpow_mul (show 0 ≤ s from hs), Real.rpow_two, Real.rpow_natCast]
   have hn : A/(1-s^4) ≤ (scalarNormNear D H j c root:ℝ)/D := by
@@ -214,7 +222,8 @@ theorem scalarNormBin_large_of_bound {D H j R M k coarse : ℕ}
   have hs₂ : s^2 ≤ (scalarNormScale D H j:ℝ)/D :=
     (scalarScale_sq_eq hd hd₁.le).le.trans (scalarNormBin_scale_bound hD hH hjH.le hlo)
   have hb := (scalarRankBlock_largeDeficit_pow_le hs hs₁ hh).trans
-    (scalarNormPower_sound hD (sq_nonneg s) hs₂)
+    (scalarNormPower_sound hD (sq_nonneg s)
+      (by simpa only [one_pow] using pow_le_pow_left₀ hs hs₁ 2) hs₂)
   apply (norm_scalarCorrected_coarse_le hk hu hd hd₁).trans
   calc
     _ ≤ ((coarse:ℝ)/D)*((scalarNormPower D (scalarNormScale D H j) (R/40):ℝ)/D) :=
