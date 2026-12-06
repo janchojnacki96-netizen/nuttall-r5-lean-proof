@@ -239,6 +239,15 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   współczynnika poprawki. Osobny lemat pierwszego współczynnika
   ogranicza skalar modelu, jeśli ten ma właściwe znaki.
   Analityczne oszacowania kolumn i skalara nadal trzeba dostarczyć.
+- **§8.2, czynnik gamma.** [LimitTwoGammaCurvature](../Nuttall/LimitTwoGammaCurvature.lean)
+  identyfikuje znormalizowany czynnik G w (4.1) bez dzielenia przez
+  wyznacznik Vandermonde’a. Pierwsze dwie pochodne wspólnego
+  przesunięcia węzłów to sumy całek po usunięciu jednego albo dwóch
+  czynników przy tym samym wykładniku. Na jawnym oknie odcięcia
+  dostajemy `|D² log G| ≤ 12 p²/(L−B)²`, w szczególności ≤192 dla
+  `m=2q`, `q≥3`, `p≤q+1` i pod podanymi warunkami na B.
+  Nie jest to oszacowanie drugiej pochodnej logarytmu całej całki
+  centralnej ani jej ogona.
 - **§9.** [LimitTwoSpectralStrip](../Nuttall/LimitTwoSpectralStrip.lean) dowodzi pasa
   |Im ρ|≤2R z równania wektora własnego dla rzeczywistej przekątnej
   i co najwyżej dwóch wyrazów pozaprzekątniowych w każdym wierszu,
