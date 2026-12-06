@@ -46,6 +46,13 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Pozostaje wyprowadzić te nierówności ze słabego RR przez granicę
   różnic skończonych i wykazać niezerowanie przekroju dla rzeczywistego
   jądra na podstawie zakazu równania o stałych współczynnikach.
+- [LimitTwoForwardConfluence](../Nuttall/LimitTwoForwardConfluence.lean)
+  sprawdza jednostronną zbieżność znormalizowanych różnic skończonych do
+  pochodnych. Dla gładkiej funkcji n-ta różnica podzielona przez hⁿ
+  jest n-tą pochodną w pewnym punkcie przedziału próbkowania. Dwie osie
+  jądra addytywnego dają pochodną rzędu i+j. Pozostaje użyć tego wyniku
+  w rzeczywistych macierzach obramowanych, z właściwą kolejnością węzłów
+  i dodatnimi wyznacznikami przekształceń normalizujących.
 - **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
   r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
   przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
