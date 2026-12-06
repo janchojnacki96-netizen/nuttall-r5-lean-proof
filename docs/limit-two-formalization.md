@@ -143,6 +143,20 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Lean daje ekstrapolację z czynnikiem 27. To jeszcze nie jest
   identyfikacja całego wyznacznika jądra z całką wielokrotną z §3–4
   ani oszacowanie wyciętego ogona.
+- **§4.3, liniowa poprawka gamma i odwrotny moment.**
+  [LimitTwoGammaInverseMoment](../Nuttall/LimitTwoGammaInverseMoment.lean)
+  dowodzi ścisłej tożsamości przez części z wyrazem brzegowym
+  i nieujemnością pochodnej po zamrożeniu węzłów.
+  [LimitTwoGammaSmallPart](../Nuttall/LimitTwoGammaSmallPart.lean)
+  wydziela i ogranicza mały podpisany fragment oraz sprawdza jego
+  transfer na pełny iloraz. [LimitTwoGammaPositivePart](../Nuttall/LimitTwoGammaPositivePart.lean)
+  porównuje z dodatnim przedziałem `[T,2T]`, bez odwołania do
+  koncentracji rozkładu gamma. Dla `L=n+1` i p zamrożonych węzłów,
+  przy jawnym warunku `B ≤ (n+p+1)e⁻²/4`, Lean potwierdza
+  `A,H>0`, `H/A ≤ 3/L` oraz `A(1−3B/L) ≤ A−uH ≤ A`
+  dla `0≤u≤B`. Wspólny dodatni normalizator gamma nie zmienia
+  tych nierówności. To nie jest jeszcze oszacowanie odwrotnych
+  momentów po zmiennych u z (4.2).
 - **§6, (6.2) bez logarytmów.** [LimitTwoMomentCondensation](../Nuttall/LimitTwoMomentCondensation.lean)
   dowodzi tożsamości Desnanota–Jacobiego dla bloku momentów, w tym dla
   pustego bloku wewnętrznego. [LimitTwoRRExtrapolation](../Nuttall/LimitTwoRRExtrapolation.lean)
