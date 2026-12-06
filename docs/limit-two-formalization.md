@@ -170,8 +170,25 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   identyfikuje te skończone wagi z dokładną całką gamma na `Y>u`.
   [LimitTwoFirstModeSignedPart](../Nuttall/LimitTwoFirstModeSignedPart.lean)
   ogranicza bezwzględny błąd odcinka `Y≤u` przez
-  `u^(L+k)/(L Γ(L+k))`. Nadal trzeba przenieść granice logarytmiczne
-  na pełne całki oraz zidentyfikować ich iloraz wrońskianów (5.3).
+  `u^(L+k)/(L Γ(L+k))`.
+- **§5, dokładny iloraz (5.3) i transfer (5.4) na pełną całkę.**
+  [LimitTwoGammaMomentContinuity](../Nuttall/LimitTwoGammaMomentContinuity.lean)
+  dowodzi ciągłości całki gamma względem węzłów przez skończone rozwinięcie.
+  [LimitTwoFamilyConfluence](../Nuttall/LimitTwoFamilyConfluence.lean)
+  przeprowadza zlanie węzłów dla dowolnej gładkiej rodziny przez
+  znormalizowane różnice skończone.
+  [LimitTwoFirstModeWronskian](../Nuttall/LimitTwoFirstModeWronskian.lean)
+  otrzymuje (5.3) bez dzielenia, również przy u=0, oraz wersję
+  ilorazową na u>0 ze ścisłą dodatniością mianownika. Daje też
+  ścisły znak poprawionego wrońskianu na dodatnim zakresie odcięcia.
+  [LimitTwoFirstModeLogTransfer](../Nuttall/LimitTwoFirstModeLogTransfer.lean)
+  podaje jawny błąd względny podpisanej części i przenosi pierwszą i
+  drugą różnicę logarytmiczną na pełną całkę z tym błędem.
+  Dla logarytmicznych okien błąd względny jest ostatecznie co
+  najwyżej `exp(−N log N/2)` przy `N=L+k`. Dla drugiej różnicy
+  pełnej całki dolna granica to minus jawny błąd, nie zero.
+  Porównania wszystkich minorów oraz oszacowania (5.1)–(5.2)
+  nadal wymagają osobnego dowodu.
 - **§6, (6.2) bez logarytmów.** [LimitTwoMomentCondensation](../Nuttall/LimitTwoMomentCondensation.lean)
   dowodzi tożsamości Desnanota–Jacobiego dla bloku momentów, w tym dla
   pustego bloku wewnętrznego. [LimitTwoRRExtrapolation](../Nuttall/LimitTwoRRExtrapolation.lean)
