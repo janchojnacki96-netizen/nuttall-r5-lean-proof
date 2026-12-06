@@ -157,6 +157,21 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   dla `0≤u≤B`. Wspólny dodatni normalizator gamma nie zmienia
   tych nierówności. To nie jest jeszcze oszacowanie odwrotnych
   momentów po zmiennych u z (4.2).
+- **§5, dyskretna wersja (5.4) dla dodatniej części.**
+  [LimitTwoDiscreteWeightMoments](../Nuttall/LimitTwoDiscreteWeightMoments.lean)
+  i [LimitTwoDiscreteTilt](../Nuttall/LimitTwoDiscreteTilt.lean) dowodzą
+  nierówności kowariancji oraz dokładnej zmiany średniej po zmianie
+  wag. [LimitTwoFirstModeWeights](../Nuttall/LimitTwoFirstModeWeights.lean)
+  podstawia rzeczywiste wagi dwumianowo-silniowe, w tym przypadek
+  `u=0`. [LimitTwoFirstModeFiniteDifferences](../Nuttall/LimitTwoFirstModeFiniteDifferences.lean)
+  daje dla `L=n+1` i `0≤u≤L/2` granice `2u/L` na wartość
+  bezwzględną pierwszej różnicy logarytmicznej oraz `[0,6u/L²]`
+  na drugą różnicę. [LimitTwoFirstModePositiveIntegral](../Nuttall/LimitTwoFirstModePositiveIntegral.lean)
+  identyfikuje te skończone wagi z dokładną całką gamma na `Y>u`.
+  [LimitTwoFirstModeSignedPart](../Nuttall/LimitTwoFirstModeSignedPart.lean)
+  ogranicza bezwzględny błąd odcinka `Y≤u` przez
+  `u^(L+k)/(L Γ(L+k))`. Nadal trzeba przenieść granice logarytmiczne
+  na pełne całki oraz zidentyfikować ich iloraz wrońskianów (5.3).
 - **§6, (6.2) bez logarytmów.** [LimitTwoMomentCondensation](../Nuttall/LimitTwoMomentCondensation.lean)
   dowodzi tożsamości Desnanota–Jacobiego dla bloku momentów, w tym dla
   pustego bloku wewnętrznego. [LimitTwoRRExtrapolation](../Nuttall/LimitTwoRRExtrapolation.lean)
