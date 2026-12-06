@@ -36,6 +36,16 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   [LimitTwoConfluenceParity](../Nuttall/LimitTwoConfluenceParity.lean)
   sprawdza rachunek wykładnika znaku dla normalizacji reszty Schura;
   nie przeprowadza analitycznej granicy przy zlewaniu węzłów.
+- [LimitTwoMixedSchur](../Nuttall/LimitTwoMixedSchur.lean) sprawdza
+  tożsamość dla czterech pojedynczych obramowań bloku i jednego podwójnego.
+  [LimitTwoMixedMinors](../Nuttall/LimitTwoMixedMinors.lean) dowodzi, że
+  dane nierówności znakowe dla minorów mieszanych wymuszają ścisły znak
+  centralnego wyznacznika, jeśli obramowany przekrój jest analityczny
+  i nie znika identycznie. Wystarczają dwa punkty po przeciwnych stronach
+  zera; nie potrzeba przedłużać ilorazu resztowego przez obie osie.
+  Pozostaje wyprowadzić te nierówności ze słabego RR przez granicę
+  różnic skończonych i wykazać niezerowanie przekroju dla rzeczywistego
+  jądra na podstawie zakazu równania o stałych współczynnikach.
 - **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
   r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
   przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
