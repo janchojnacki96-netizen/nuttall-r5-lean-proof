@@ -121,7 +121,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   `P_(p,2p−2) P_(p,2p+1)² ≤ P_(p,2p)³`. Obliczenie w
   [LimitTwoDiscreteConcavity](../Nuttall/LimitTwoDiscreteConcavity.lean)
   nie dzieli przez niższe poziomy i nie wymaga analizy izolowanych zer.
-  Ilościowe porównanie z dodatnią miarą pierwszego modu w (6.1) pozostaje otwarte.
+- **§6, pierwszy mod i transfer (6.1).**
+  [LimitTwoPositiveMoment](../Nuttall/LimitTwoPositiveMoment.lean) dowodzi
+  logarytmicznej wypukłości momentów na wspólnej dodatniej mierze
+  przez całkę kwadratu, bez brania logarytmów.
+  [LimitTwoModeFactorial](../Nuttall/LimitTwoModeFactorial.lean) formalizuje
+  dokładne skracanie ilorazów silni i czynniki 3 oraz 27.
+  [LimitTwoFirstModeExtrapolation](../Nuttall/LimitTwoFirstModeExtrapolation.lean)
+  łączy je w nierówności dla znormalizowanych momentów. Osobno
+  dowodzi transferu z obciętych na pełne wielkości oraz końcowego
+  porównania na niższym poziomie pod założeniem dwóch porównań
+  na poziomach krytycznych. Budowa dodatniej miary dla rzeczywistego
+  modelu i kontrola względnego ogona pozostają osobnymi zadaniami.
 - **§7, (7.2) i (7.3).** [LimitTwoGeronimus](../Nuttall/LimitTwoGeronimus.lean) dowodzi ortogonalności
   znormalizowanej poprawki i jej jednoznaczności. [LimitTwoGeronimusMatrix](../Nuttall/LimitTwoGeronimusMatrix.lean)
   podstawia faktyczne pierwsze kolumny odwrotności i wektor brzegowy
@@ -172,7 +183,7 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    o liczeniu zer z krotnościami dla wszystkich kombinacji.
 2. **§§3–7:** porównanie krytyczne dla determinantu i odpowiednich kofaktorów,
    dodatnia masa oraz względne ograniczenie ogona, odwrotne momenty,
-   ilościowe porównanie (6.1) i oszacowania wejściowe dla transferu (7.4).
+   analityczne wejścia porównania (6.1) i transferu (7.4).
 3. **§§8–9:** tożsamość Toda i ilościowa kontrola krzywizn do indeksu q
    włącznie; utożsamienie symbolu z wielomianem charakterystycznym
    i kontrola resolwenty.
