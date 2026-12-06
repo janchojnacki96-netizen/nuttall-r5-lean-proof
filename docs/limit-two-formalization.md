@@ -113,6 +113,22 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   istniejące analityczne górne ograniczenie dla jądra. Jedyną pozostałą
   hipotezą deklaracji o granicy jest wykluczenie słabego RR w oknach r_q
   dla wszystkich dostatecznie dużych q.
+- **§4, czynnik gamma w (4.1) i wspólna gęstość po odcięciu.**
+  [LimitTwoGammaBorder](../Nuttall/LimitTwoGammaBorder.lean) zamienia
+  poprawiony wyznacznik Vandermonde’a na większy wyznacznik
+  z ostatnim wierszem momentów silniowych, przez jedną macierz
+  trójkątną o wyznaczniku 1.
+  [LimitTwoGammaVandermondeIntegral](../Nuttall/LimitTwoGammaVandermondeIntegral.lean)
+  dowodzi dokładnej formuły z całką gamma i iloczynem `∏(Y−uᵢ)`,
+  także przy powtarzających się węzłach.
+  [LimitTwoModeCutoffMeasure](../Nuttall/LimitTwoModeCutoffMeasure.lean)
+  konstruuje wspólną nieujemną miarę na `0<uᵢ<B<Y`, niezależną
+  od poziomu całkowania. Gęstość jest punktowo dodatnia dla różnych
+  węzłów. Zależność od poziomu w integrandzie jest dokładnie potęgą
+  `(Y∏uᵢ)^n`; pod założeniami o całkowalności i dodatniości momentów
+  Lean daje ekstrapolację z czynnikiem 27. To jeszcze nie jest
+  identyfikacja całego wyznacznika jądra z całką wielokrotną z §3–4
+  ani oszacowanie wyciętego ogona.
 - **§6, (6.2) bez logarytmów.** [LimitTwoMomentCondensation](../Nuttall/LimitTwoMomentCondensation.lean)
   dowodzi tożsamości Desnanota–Jacobiego dla bloku momentów, w tym dla
   pustego bloku wewnętrznego. [LimitTwoRRExtrapolation](../Nuttall/LimitTwoRRExtrapolation.lean)
@@ -131,8 +147,8 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   łączy je w nierówności dla znormalizowanych momentów. Osobno
   dowodzi transferu z obciętych na pełne wielkości oraz końcowego
   porównania na niższym poziomie pod założeniem dwóch porównań
-  na poziomach krytycznych. Budowa dodatniej miary dla rzeczywistego
-  modelu i kontrola względnego ogona pozostają osobnymi zadaniami.
+  na poziomach krytycznych. Trzeba jeszcze połączyć pełny wyznacznik
+  z całką modelową i wykazać ilościową kontrolę względnego ogona.
 - **§7, (7.2) i (7.3).** [LimitTwoGeronimus](../Nuttall/LimitTwoGeronimus.lean) dowodzi ortogonalności
   znormalizowanej poprawki i jej jednoznaczności. [LimitTwoGeronimusMatrix](../Nuttall/LimitTwoGeronimusMatrix.lean)
   podstawia faktyczne pierwsze kolumny odwrotności i wektor brzegowy
