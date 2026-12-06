@@ -113,6 +113,20 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   istniejące analityczne górne ograniczenie dla jądra. Jedyną pozostałą
   hipotezą deklaracji o granicy jest wykluczenie słabego RR w oknach r_q
   dla wszystkich dostatecznie dużych q.
+- **§3.3, względny ogon jednej współrzędnej.**
+  [LimitTwoTailEnvelope](../Nuttall/LimitTwoTailEnvelope.lean)
+  dowodzi majoryzacji wykładniczej na półprostej i całkuje ją jawnie.
+  [LimitTwoTailAvoidance](../Nuttall/LimitTwoTailAvoidance.lean)
+  daje co najmniej połowę długości przedziału odniesienia po wycięciu
+  otoczeń pierwiastków i zamrożonych węzłów oraz jednostajne dolne
+  granice znormalizowanych czynników.
+  [LimitTwoTailFactorBounds](../Nuttall/LimitTwoTailFactorBounds.lean)
+  dowodzi odpowiadających górnych granic i sumy wag `≤ 2 exp u`.
+  [LimitTwoTailSliceComparison](../Nuttall/LimitTwoTailSliceComparison.lean)
+  łączy warunkowe granice punktowe w iloraz całek: wspólny czynnik
+  zależny od pierwiastków i zamrożonych węzłów się skraca. Nie
+  podstawiono jeszcze faktycznego integrandu wyznacznika i nie
+  wykazano globalnego oszacowania po wszystkich współrzędnych.
 - **§4, czynnik gamma w (4.1) i wspólna gęstość po odcięciu.**
   [LimitTwoGammaBorder](../Nuttall/LimitTwoGammaBorder.lean) zamienia
   poprawiony wyznacznik Vandermonde’a na większy wyznacznik
