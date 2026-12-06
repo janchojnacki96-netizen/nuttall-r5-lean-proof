@@ -56,24 +56,26 @@ theorem forwardRowMatrix_mulVec (n : ℕ) (h a : ℝ) (f : ℝ → ℝ) (i : Fin
 
 /-- The two positive triangular operations on an additive sample
 matrix give the mixed forward differences, without changing node order. -/
-theorem double_forwardRowMatrix (n : ℕ) (h a : ℝ) (f : ℝ → ℝ) (i j : Fin n) :
+theorem rectangular_forwardRowMatrix (n m : ℕ) (h a : ℝ) (f : ℝ → ℝ) (i : Fin n) (j : Fin m) :
     let T := forwardRowMatrix n h
-    let M : Matrix (Fin n) (Fin n) ℝ := fun k l => f (a + k.val • h + l.val • h)
-    (T * M * T.transpose) i j = ((Δ_[h])^[i.val+j.val] f) a / h^(i.val+j.val) := by
+    let S := forwardRowMatrix m h
+    let M : Matrix (Fin n) (Fin m) ℝ := Matrix.of fun k l => f (a + k.val • h + l.val • h)
+    (T * M * S.transpose) i j = ((Δ_[h])^[i.val+j.val] f) a / h^(i.val+j.val) := by
   dsimp only
   let T := forwardRowMatrix n h
-  let M : Matrix (Fin n) (Fin n) ℝ := fun k l => f (a + k.val • h + l.val • h)
-  change (T * M * T.transpose) i j = _
-  have hx (k : Fin n) : (M * T.transpose) k j =
+  let S := forwardRowMatrix m h
+  let M : Matrix (Fin n) (Fin m) ℝ := Matrix.of fun k l => f (a + k.val • h + l.val • h)
+  change (T * M * S.transpose) i j = _
+  have hx (k : Fin n) : (M * S.transpose) k j =
       ((Δ_[h])^[j.val] f) (a+k.val • h) / h^j.val := by
-    rw [← forwardRowMatrix_mulVec n h (a + k.val • h) f j, Matrix.mul_apply]
-    simp only [ Matrix.transpose_apply, Matrix.mulVec, dotProduct, M, T]
+    rw [← forwardRowMatrix_mulVec m h (a + k.val • h) f j, Matrix.mul_apply]
+    simp only [ Matrix.transpose_apply, Matrix.mulVec, dotProduct, M, S, Matrix.of_apply]
     apply Finset.sum_congr rfl
     intro l _
     ac_rfl
-  rw [mul_assoc]
+  rw [Matrix.mul_assoc]
   let g : ℝ → ℝ := fun x => ((Δ_[h])^[j.val] f) x / h^j.val
-  have he : (T * (M * T.transpose)) i j = T.mulVec (fun k => g (a+k.val • h)) i := by
+  have he : (T * (M * S.transpose)) i j = T.mulVec (fun k => g (a+k.val • h)) i := by
     rw [Matrix.mul_apply]
     simp only [Matrix.mulVec, dotProduct, hx, g]
   rw [he, forwardRowMatrix_mulVec]
@@ -83,8 +85,16 @@ theorem double_forwardRowMatrix (n : ℕ) (h a : ℝ) (f : ℝ → ℝ) (i j : F
   rw [hg, fwdDiff_iter_const_smul, ← Function.iterate_add_apply, pow_add]
   simp only [Pi.smul_apply, smul_eq_mul, ← div_eq_inv_mul, div_div, mul_comm]
 
+/-- Equal-size specialization of the two triangular operations. -/
+theorem double_forwardRowMatrix (n : ℕ) (h a : ℝ) (f : ℝ → ℝ) (i j : Fin n) :
+    let T := forwardRowMatrix n h
+    let M : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun k l => f (a + k.val • h + l.val • h)
+    (T * M * T.transpose) i j = ((Δ_[h])^[i.val+j.val] f) a / h^(i.val+j.val) :=
+  rectangular_forwardRowMatrix n n h a f i j
+
 #print axioms forwardRowMatrix_det_pos
 #print axioms forwardRowMatrix_mulVec
+#print axioms rectangular_forwardRowMatrix
 #print axioms double_forwardRowMatrix
 
 end Nuttall.LimitTwo

@@ -66,6 +66,15 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   stosuje to do czystego minoru Hankla dla zlewających się dodatnich
   węzłów. Nie jest to jeszcze granica obramowanych minorów mieszanych
   ani ścisły znak wymagany dalej w §2.
+- [LimitTwoBorderConfluence](../Nuttall/LimitTwoBorderConfluence.lean)
+  dopuszcza nieruchome wiersze i kolumny w prostokątnych blokach. W
+  [LimitTwoMixedLimitSigns](../Nuttall/LimitTwoMixedLimitSigns.lean)
+  słaby znak przechodzi na wszystkie trzy potrzebne graniczne minory
+  mieszane, przy kolejności wierszy i kolumn wyznaczonej przez rosnące
+  węzły. [LimitTwoRowInsertion](../Nuttall/LimitTwoRowInsertion.lean)
+  sprawdza czynnik znaku przy przesunięciu pierwszego wiersza na dowolną
+  pozycję. Pozostaje zidentyfikować te wyznaczniki z obramowaniami i
+  resztą Schura oraz złożyć krok indukcji ścisłości.
 - **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
   r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
   przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
