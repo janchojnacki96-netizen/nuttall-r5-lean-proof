@@ -248,6 +248,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   `m=2q`, `q≥3`, `p≤q+1` i pod podanymi warunkami na B.
   Nie jest to oszacowanie drugiej pochodnej logarytmu całej całki
   centralnej ani jej ogona.
+- **§8, ogon po przesunięciu współrzędnych.**
+  [LimitTwoTodaTailDerivative](../Nuttall/LimitTwoTodaTailDerivative.lean)
+  sprawdza pierwsze dwie pochodne czynnika
+  `(sᵢ−t)₊^(L−1)(Y−sᵢ+t)`, również na ruchomej granicy. Daje jedną
+  całkowalną obwiednię dla wartości i dwóch pochodnych gęstości wraz
+  z jawnym oszacowaniem jej całki poza kostką. Granicę stosuje także
+  bezpośrednio do całki ogonowej w ustalonych współrzędnych i jej
+  dwóch pochodnych. Jest też oddzielny lemat przenoszący względne
+  błędy masy i pochodnych na drugą pochodną logarytmu.
+  Identyfikacja z pełnym wyznacznikiem, dolna granica dodatniej
+  masy centralnej, odwrotne momenty i pełne oszacowanie Toda są
+  nadal oddzielnymi zobowiązaniami.
 - **§9.** [LimitTwoSpectralStrip](../Nuttall/LimitTwoSpectralStrip.lean) dowodzi pasa
   |Im ρ|≤2R z równania wektora własnego dla rzeczywistej przekątnej
   i co najwyżej dwóch wyrazów pozaprzekątniowych w każdym wierszu,
