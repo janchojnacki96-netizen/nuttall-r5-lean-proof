@@ -75,6 +75,16 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   sprawdza czynnik znaku przy przesunięciu pierwszego wiersza na dowolną
   pozycję. Pozostaje zidentyfikować te wyznaczniki z obramowaniami i
   resztą Schura oraz złożyć krok indukcji ścisłości.
+- [LimitTwoMonicBorder](../Nuttall/LimitTwoMonicBorder.lean) identyfikuje
+  obramowany wyznacznik z iloczynem wyznacznika bloku bazowego i reszty
+  monicznego równania; lokalny zakaz równania dla ψ daje po jednym
+  niezerowym świadku z obu stron. Moduły identyfikacji i
+  [LimitTwoStrictHankel](../Nuttall/LimitTwoStrictHankel.lean) łączą te
+  świadki z tożsamością Schura i indukcją. W
+  [LimitTwoStrictRR](../Nuttall/LimitTwoStrictRR.lean) sprawdzono wprost:
+  słabe RR rzędu r dla ψₘ implikuje ścisły znak jego wrońskianu Hₚ w
+  każdym t > 0 dla p < r oraz p ≤ m+1. Nie wymaga to RH. To zamyka
+  krok ścisłości niższych bloków z §2, nie cały §2.
 - **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
   r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
   przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
@@ -113,9 +123,9 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
 
 ## Pozostałe warunki do wykazania
 
-1. **§2:** z globalnego słabego RR i nienasycenia równania o stałych
-   współczynnikach wyprowadzić niezerowanie niższych bloków, wzór (2.1)
-   po eliminacji i ograniczenie liczby zer funkcji g_a.
+1. **§2:** utożsamić ogólną eliminację (2.1) z rzeczywistym operatorem
+   i uzyskać ograniczenie liczby zer funkcji g_a. Ścisłe znaki niższych
+   bloków z globalnego słabego RR są już sprawdzone w podanym zakresie.
 2. **§§3–7:** porównanie krytyczne dla determinantu i odpowiednich kofaktorów,
    dodatnia masa oraz względne ograniczenie ogona, odwrotne momenty i
    przeniesienie do faktycznego współczynnika brzegowego (7.4).
