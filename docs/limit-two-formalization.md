@@ -85,6 +85,22 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   słabe RR rzędu r dla ψₘ implikuje ścisły znak jego wrońskianu Hₚ w
   każdym t > 0 dla p < r oraz p ≤ m+1. Nie wymaga to RH. To zamyka
   krok ścisłości niższych bloków z §2, nie cały §2.
+- [LimitTwoOperatorIdentity](../Nuttall/LimitTwoOperatorIdentity.lean)
+  dowodzi ilorazu wrońskianów przez powtarzane dzielenie przez pierwszą
+  funkcję i różniczkowanie. [LimitTwoCriticalFamily](../Nuttall/LimitTwoCriticalFamily.lean)
+  podstawia rodzinę krytyczną dla ψ i daje (2.1).
+  [LimitTwoOperatorCoefficients](../Nuttall/LimitTwoOperatorCoefficients.lean)
+  dodatkowo sprawdza moniczną postać operatora z rzeczywistymi
+  współczynnikami, otrzymanymi z odwrotności macierzy Hankla.
+- [LimitTwoCriticalZeros](../Nuttall/LimitTwoCriticalZeros.lean)
+  wykorzystuje wyznacznik ewaluacji do (2.2) dla różnych dodatnich
+  zer: gₐ nie ma a+1 uporządkowanych zer w warunkach §2. Nie liczy
+  krotności. [LimitTwoCriticalWindow](../Nuttall/LimitTwoCriticalWindow.lean)
+  podstawia dokładny próg i sprawdza a ≤ q od pewnego miejsca.
+  [LimitTwoCriticalExclusion](../Nuttall/LimitTwoCriticalExclusion.lean)
+  formalizuje wniosek: a+1 ścisłych zmian znaku na dodatnich
+  węzłach wyklucza słabe RR w wybranym oknie. Samo wystąpienie tych
+  zmian znaku pozostaje do wykazania w analizie Mellina.
 - **§13.** [LimitTwoReduction](../Nuttall/LimitTwoReduction.lean) definiuje w Lean dokładny próg
   r_q = q + ⌊q/√log log q⌋ + 2 i dowodzi r_q/q → 1. Przenosi porażkę słabego RR
   przy 2q całkowaniach na m(r_q)>2q dzięki sprawdzonemu zachowaniu RR przez
@@ -123,9 +139,9 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
 
 ## Pozostałe warunki do wykazania
 
-1. **§2:** utożsamić ogólną eliminację (2.1) z rzeczywistym operatorem
-   i uzyskać ograniczenie liczby zer funkcji g_a. Ścisłe znaki niższych
-   bloków z globalnego słabego RR są już sprawdzone w podanym zakresie.
+1. **§2:** sprawdzono (2.1) i potrzebną dalej wersję (2.2) dla różnych
+   dodatnich zer g_a. Nie formalizowano tu ogólniejszego twierdzenia
+   o liczeniu zer z krotnościami dla wszystkich kombinacji.
 2. **§§3–7:** porównanie krytyczne dla determinantu i odpowiednich kofaktorów,
    dodatnia masa oraz względne ograniczenie ogona, odwrotne momenty i
    przeniesienie do faktycznego współczynnika brzegowego (7.4).
@@ -134,8 +150,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    i kontrola resolwenty.
 4. **§§10–12:** jednostajne oszacowania zaburzonej całki Mellina,
    porównanie bliskich i dalekich modów oraz więcej niż a zmian znaku
-   na rozłącznych oknach dla rzeczywistej funkcji. Dopiero połączenie
-   z §2 wyklucza RR w hipotezie twierdzenia z §13.
+   na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
+   z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
 
 **Status:** granica 2 pozostaje w Lean wnioskiem warunkowym. Nie ma
 założenia RH ani aksjomatu zastępującego brakujący krok analityczny.
