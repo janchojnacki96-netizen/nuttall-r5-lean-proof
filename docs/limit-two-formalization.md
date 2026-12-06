@@ -113,6 +113,15 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   istniejące analityczne górne ograniczenie dla jądra. Jedyną pozostałą
   hipotezą deklaracji o granicy jest wykluczenie słabego RR w oknach r_q
   dla wszystkich dostatecznie dużych q.
+- **§6, (6.2) bez logarytmów.** [LimitTwoMomentCondensation](../Nuttall/LimitTwoMomentCondensation.lean)
+  dowodzi tożsamości Desnanota–Jacobiego dla bloku momentów, w tym dla
+  pustego bloku wewnętrznego. [LimitTwoRRExtrapolation](../Nuttall/LimitTwoRRExtrapolation.lean)
+  dostarcza obie ekstrapolacje dla pełnego jądra pod słabym RR:
+  `P_(p,2p−1) P_(p,2p+1) ≤ P_(p,2p)²` i
+  `P_(p,2p−2) P_(p,2p+1)² ≤ P_(p,2p)³`. Obliczenie w
+  [LimitTwoDiscreteConcavity](../Nuttall/LimitTwoDiscreteConcavity.lean)
+  nie dzieli przez niższe poziomy i nie wymaga analizy izolowanych zer.
+  Ilościowe porównanie z dodatnią miarą pierwszego modu w (6.1) pozostaje otwarte.
 - **§7, (7.2) i (7.3).** [LimitTwoGeronimus](../Nuttall/LimitTwoGeronimus.lean) dowodzi ortogonalności
   znormalizowanej poprawki i jej jednoznaczności. [LimitTwoGeronimusMatrix](../Nuttall/LimitTwoGeronimusMatrix.lean)
   podstawia faktyczne pierwsze kolumny odwrotności i wektor brzegowy
@@ -134,8 +143,15 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   `g_a = D^a ψ₀ − ∑ⱼ cⱼ D^a ψⱼ₊₁` z rzeczywistym wektorem c,
   a także współczynniki symbolu monicznego. Współczynniki są brane
   w punkcie, a nie różniczkowane. Wymaga to niezerowego wyznacznika,
-  który wynika ze słabego RR w rozważanym zakresie. Nie daje to
-  jeszcze oszacowania (7.4).
+  który wynika ze słabego RR w rozważanym zakresie.
+- **§7, transfer (7.4) pod jawnymi oszacowaniami wejściowymi.**
+  [LimitTwoCoefficientTransfer](../Nuttall/LimitTwoCoefficientTransfer.lean)
+  dowodzi, że wspólna obwiednia znormalizowanych kolumn przechodzi
+  na znormalizowaną różnicę. Gdy ponadto `|γ| b_q ≤ M A K`, czysta
+  algebra daje obwiednię `A(1+M A)(2K)^l/l!` dla rzeczywistego
+  współczynnika poprawki. Osobny lemat pierwszego współczynnika
+  ogranicza skalar modelu, jeśli ten ma właściwe znaki.
+  Analityczne oszacowania kolumn i skalara nadal trzeba dostarczyć.
 - **§9.** [LimitTwoSpectralStrip](../Nuttall/LimitTwoSpectralStrip.lean) dowodzi pasa
   |Im ρ|≤2R z równania wektora własnego dla rzeczywistej przekątnej
   i co najwyżej dwóch wyrazów pozaprzekątniowych w każdym wierszu,
@@ -155,8 +171,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    dodatnich zer g_a. Nie formalizowano tu ogólniejszego twierdzenia
    o liczeniu zer z krotnościami dla wszystkich kombinacji.
 2. **§§3–7:** porównanie krytyczne dla determinantu i odpowiednich kofaktorów,
-   dodatnia masa oraz względne ograniczenie ogona, odwrotne momenty i
-   przeniesienie do faktycznego współczynnika brzegowego (7.4).
+   dodatnia masa oraz względne ograniczenie ogona, odwrotne momenty,
+   ilościowe porównanie (6.1) i oszacowania wejściowe dla transferu (7.4).
 3. **§§8–9:** tożsamość Toda i ilościowa kontrola krzywizn do indeksu q
    włącznie; utożsamienie symbolu z wielomianem charakterystycznym
    i kontrola resolwenty.
