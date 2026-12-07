@@ -326,8 +326,12 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   granicę `C E K^a/a! · exp(2√(K L))` dla części całkowej
   pod jawnymi oszacowaniami współczynników i iterowanych całek.
   Dla ogona szeregu od `J` daje `exp(J − J log(J/U))`
-  przy `0 < U ≤ J`. Nie dowodzi jeszcze wejść dla jądra theta
-  ani asymptotycznych wniosków (10.1)–(10.3).
+  przy `0 < U ≤ J`.
+  [LimitTwoIntegratedThetaBound](../Nuttall/LimitTwoIntegratedThetaBound.lean)
+  dowodzi `|ψ_k(t)| ≤ 64 (log q)^k/k!` dla `t ≥ 0`,
+  `1 ≤ k ≤ q` i `log q ≥ 1`, a następnie podstawia tę granicę
+  do skończonego oszacowania części całkowej. Nadal potrzebne są
+  granice współczynników z §7 oraz asymptotyczne wnioski (10.1)–(10.3).
 
 - **§11, pionowe oszacowanie i czynnik gamma.**
   [LimitTwoMellinGamma](../Nuttall/LimitTwoMellinGamma.lean) dowodzi
