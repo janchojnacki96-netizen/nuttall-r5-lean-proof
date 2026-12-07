@@ -250,7 +250,14 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   (4.3). Dla `U=log(q/X)/4` otrzymujemy jawną granicę
   `4 · (δ log(q)/8)⁻ᵏ` pod warunkami rozmiaru z twierdzenia.
   To nierówność całek na przekroju, jednostajna w zamrożonych
-  węzłach; osobno trzeba ją podstawić pod całkę wielowymiarową.
+  węzłach. [LimitTwoInverseMomentTonelli](../Nuttall/LimitTwoInverseMomentTonelli.lean)
+  przenosi ją na pełną kostkę dla tej gęstości gamma: rozkłada
+  oba wyznaczniki i czynnik gamma po dowolnej współrzędnej,
+  nawet jeśli masa przekroju jest zerowa. Daje granicę dla
+  sumy odwrotnych kwadratów (§8) i dla iloczynów po różnych
+  indeksach z czynnikiem dwumianowym po zsumowaniu (§5).
+  Lean potwierdza skończoność masy i nie zakłada całkowalności
+  liczników z góry. Pozostaje połączenie z całką wyznacznika.
 - **§8.2, czynnik gamma.** [LimitTwoGammaCurvature](../Nuttall/LimitTwoGammaCurvature.lean)
   identyfikuje znormalizowany czynnik G w (4.1) bez dzielenia przez
   wyznacznik Vandermonde’a. Pierwsze dwie pochodne wspólnego
@@ -291,8 +298,7 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    dodatnich zer g_a. Nie formalizowano tu ogólniejszego twierdzenia
    o liczeniu zer z krotnościami dla wszystkich kombinacji.
 2. **§§3–7:** porównanie krytyczne dla determinantu i odpowiednich kofaktorów,
-   dodatnia masa oraz względne ograniczenie ogona, zastosowanie odwrotnych
-   momentów przekrojowych pod całką wielowymiarową,
+   dolna granica dodatniej masy oraz względne ograniczenie ogona,
    analityczne wejścia porównania (6.1) i transferu (7.4).
 3. **§§8–9:** tożsamość Toda i ilościowa kontrola krzywizn do indeksu q
    włącznie; utożsamienie symbolu z wielomianem charakterystycznym
