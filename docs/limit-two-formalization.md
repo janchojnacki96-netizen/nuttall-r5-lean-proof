@@ -310,6 +310,16 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Nie jest to jeszcze identyfikacja wielomianu charakterystycznego
   ani oszacowanie normy euklidesowej resolwenty z (9.1).
 
+- **§11, pionowe oszacowanie i czynnik gamma.**
+  [LimitTwoMellinGamma](../Nuttall/LimitTwoMellinGamma.lean) dowodzi
+  z całki Eulera i rekurencji granicy
+  `|Im s|^N ‖Γ(s)‖ ≤ Γ(Re s + N)` dla `Re s > 0` i każdego
+  ustalonego N. Sprawdza też mnożnik całkowania `−1/z` na
+  półpłaszczyźnie `Re z < 0` oraz dokładny czynnik gamma po
+  podstawieniu do całki pojedynczej składowej. Zmiana zmiennej
+  w transformacie i inwersja (11.1) nie są jeszcze sprawdzone.
+  Granica pionowa nie zastępuje asymptotyki przy rosnącym rzędzie.
+
 - **§11, siodło na dodatniej osi urojonej.**
   [LimitTwoSaddleAxis](../Nuttall/LimitTwoSaddleAxis.lean) rozdziela
   część rzeczywistą i urojoną znormalizowanej pochodnej fazy.
