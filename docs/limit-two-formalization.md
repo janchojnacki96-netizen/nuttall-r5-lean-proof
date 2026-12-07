@@ -314,8 +314,12 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   [LimitTwoJensenBudget](../Nuttall/LimitTwoJensenBudget.lean) stosuje
   wzór Jensena na dyskach o promieniach 1/x i 2/x, a następnie
   ogranicza sumę obciętych modułów przez `q*x/a + N(x)`.
-  Pozostaje utożsamić liczność N(x) z dzielnikiem konkretnego
-  wielomianu odwrotnego i zastosować asymptotyczne dane z §7.
+  [LimitTwoReciprocalDivisor](../Nuttall/LimitTwoReciprocalDivisor.lean)
+  utożsamia dywizor iloczynu odwrotnego z dokładną licznością N(x)
+  z krotnościami, również na brzegu dysku, i eliminuje osobną
+  hipotezę o liczności w zastosowaniu Jensena do tego iloczynu.
+  Pozostaje podstawić wielomian z §7 wraz z jego oszacowaniem
+  współczynników i wyprowadzić granicę asymptotyczną.
 
 - **§11, pionowe oszacowanie i czynnik gamma.**
   [LimitTwoMellinGamma](../Nuttall/LimitTwoMellinGamma.lean) dowodzi
