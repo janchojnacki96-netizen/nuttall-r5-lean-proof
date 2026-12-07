@@ -321,8 +321,12 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   podstawienie dla rzeczywistej `W5.phiSummand`, dowodzi zbieżności
   dla `Re z < 5` oraz daje inwersję pojedynczej składowej, gdy
   współczynnik jest bezwzględnie całkowalny na prostej pionowej.
-  Pozostaje wyprowadzić tę całkowalność z granicy gamma, przenieść
-  inwersję na operator i wykazać asymptotykę przy rosnącym rzędzie.
+  [LimitTwoMellinVertical](../Nuttall/LimitTwoMellinVertical.lean)
+  dowodzi pionowej całkowalności na każdej ustalonej prostej
+  `Re z = σ < 5` przez majorantę `C/(1+y²)`, domykając
+  inwersję dla rzeczywistej pojedynczej składowej.
+  Pozostają ważone oszacowania i przejście inwersji na operator
+  z (11.1) oraz asymptotyka przy rosnącym rzędzie.
 
 - **§11, siodło na dodatniej osi urojonej.**
   [LimitTwoSaddleAxis](../Nuttall/LimitTwoSaddleAxis.lean) rozdziela
