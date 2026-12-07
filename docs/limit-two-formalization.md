@@ -321,6 +321,14 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Pozostaje podstawić wielomian z §7 wraz z jego oszacowaniem
   współczynników i wyprowadzić granicę asymptotyczną.
 
+- **§10, skończone sumy wykładnicze.**
+  [LimitTwoExpTails](../Nuttall/LimitTwoExpTails.lean) daje
+  granicę `C E K^a/a! · exp(2√(K L))` dla części całkowej
+  pod jawnymi oszacowaniami współczynników i iterowanych całek.
+  Dla ogona szeregu od `J` daje `exp(J − J log(J/U))`
+  przy `0 < U ≤ J`. Nie dowodzi jeszcze wejść dla jądra theta
+  ani asymptotycznych wniosków (10.1)–(10.3).
+
 - **§11, pionowe oszacowanie i czynnik gamma.**
   [LimitTwoMellinGamma](../Nuttall/LimitTwoMellinGamma.lean) dowodzi
   z całki Eulera i rekurencji granicy
