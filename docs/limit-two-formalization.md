@@ -310,6 +310,13 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Nie jest to jeszcze identyfikacja wielomianu charakterystycznego
   ani oszacowanie normy euklidesowej resolwenty z (9.1).
 
+- **§9, budżet Jensena przy jednym progu.**
+  [LimitTwoJensenBudget](../Nuttall/LimitTwoJensenBudget.lean) stosuje
+  wzór Jensena na dyskach o promieniach 1/x i 2/x, a następnie
+  ogranicza sumę obciętych modułów przez `q*x/a + N(x)`.
+  Pozostaje utożsamić liczność N(x) z dzielnikiem konkretnego
+  wielomianu odwrotnego i zastosować asymptotyczne dane z §7.
+
 - **§11, pionowe oszacowanie i czynnik gamma.**
   [LimitTwoMellinGamma](../Nuttall/LimitTwoMellinGamma.lean) dowodzi
   z całki Eulera i rekurencji granicy
