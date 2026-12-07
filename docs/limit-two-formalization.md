@@ -333,6 +333,14 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   do skończonego oszacowania części całkowej. Nadal potrzebne są
   granice współczynników z §7 oraz asymptotyczne wnioski (10.1)–(10.3).
 
+- **§10.3–10.4, sumowanie dalekich modów.**
+  [LimitTwoFarModeSum](../Nuttall/LimitTwoFarModeSum.lean) stosuje
+  istniejące sumowanie theta przy skali `X_j/h`: pod punktowymi
+  hipotezami otrzymuje czynnik `h²√h` przy wspólnej majorancie.
+  Sprawdza zachowanie dalekości z progiem δ/2 po zmianie rzędu
+  oraz końcowe skończone oszacowanie wykładnicze. Nadal trzeba
+  wyprowadzić punktowe granice z okręgów Cauchy'ego dla modów theta.
+
 - **§11, pionowe oszacowanie i czynnik gamma.**
   [LimitTwoMellinGamma](../Nuttall/LimitTwoMellinGamma.lean) dowodzi
   z całki Eulera i rekurencji granicy
