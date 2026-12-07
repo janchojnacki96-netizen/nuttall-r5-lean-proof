@@ -310,6 +310,15 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Nie jest to jeszcze identyfikacja wielomianu charakterystycznego
   ani oszacowanie normy euklidesowej resolwenty z (9.1).
 
+- **§11, siodło na dodatniej osi urojonej.**
+  [LimitTwoSaddleAxis](../Nuttall/LimitTwoSaddleAxis.lean) rozdziela
+  część rzeczywistą i urojoną znormalizowanej pochodnej fazy.
+  Część urojona nie zależy od przesunięcia x. Przy przeciwnych
+  znakach na końcach i dodatniej pochodnej skalarnej reszty
+  istnieje dokładnie jedna para (y,x) spełniająca równanie siodła.
+  Nadal trzeba sprawdzić hipotezy dla rzeczywistej poprawki Mellina,
+  rodzinę siodeł poza osią, deformację konturu i jednostajny błąd.
+
 - **§12, liczba zer przy względnej dominacji fazy.**
   [LimitTwoPhaseCounting](../Nuttall/LimitTwoPhaseCounting.lean)
   daje względną obwiednię kwadratową dla sąsiedniego modu pod
