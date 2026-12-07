@@ -310,6 +310,23 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Nie jest to jeszcze identyfikacja wielomianu charakterystycznego
   ani oszacowanie normy euklidesowej resolwenty z (9.1).
 
+- **§12, liczba zer przy względnej dominacji fazy.**
+  [LimitTwoPhaseCounting](../Nuttall/LimitTwoPhaseCounting.lean)
+  daje względną obwiednię kwadratową dla sąsiedniego modu pod
+  jawnymi hipotezami Taylora, skończoną sumę geometryczną,
+  ścisły znak na kolejnych wielokrotnościach π oraz różne zera
+  między nimi. Utrata przez zaokrąglenia wynosi najwyżej dwa
+  zera na okno; suma wag harmonicznych ≥15 i liczba okien <a/4
+  dają więcej niż a uporządkowanych dodatnich zer.
+  [LimitTwoPhaseWindowGeometry](../Nuttall/LimitTwoPhaseWindowGeometry.lean)
+  dowodzi rozłączności okien logarytmicznych, dolnego przyrostu
+  fazy z granic pochodnych i wykluczenia słabego RR po podstawieniu
+  sprawdzonego limitu zer z §2. Oba warunki liczbowe są sprawdzone
+  dla bloku od `⌈η e^(−20) √a⌉` do `⌊η √a⌋` pod trzema
+  jawnymi progami na rozmiar a. Względne oszacowanie błędu
+  rzeczywistej funkcji oraz pozostałe założenia siodłowe nadal
+  trzeba wykazać w §§10–12.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
