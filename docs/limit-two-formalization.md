@@ -316,9 +316,13 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   `|Im s|^N ‖Γ(s)‖ ≤ Γ(Re s + N)` dla `Re s > 0` i każdego
   ustalonego N. Sprawdza też mnożnik całkowania `−1/z` na
   półpłaszczyźnie `Re z < 0` oraz dokładny czynnik gamma po
-  podstawieniu do całki pojedynczej składowej. Zmiana zmiennej
-  w transformacie i inwersja (11.1) nie są jeszcze sprawdzone.
-  Granica pionowa nie zastępuje asymptotyki przy rosnącym rzędzie.
+  podstawieniu do całki pojedynczej składowej.
+  [LimitTwoMellinMode](../Nuttall/LimitTwoMellinMode.lean) wykonuje
+  podstawienie dla rzeczywistej `W5.phiSummand`, dowodzi zbieżności
+  dla `Re z < 5` oraz daje inwersję pojedynczej składowej, gdy
+  współczynnik jest bezwzględnie całkowalny na prostej pionowej.
+  Pozostaje wyprowadzić tę całkowalność z granicy gamma, przenieść
+  inwersję na operator i wykazać asymptotykę przy rosnącym rzędzie.
 
 - **§11, siodło na dodatniej osi urojonej.**
   [LimitTwoSaddleAxis](../Nuttall/LimitTwoSaddleAxis.lean) rozdziela
