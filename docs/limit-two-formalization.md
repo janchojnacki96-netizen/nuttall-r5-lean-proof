@@ -276,9 +276,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   bezpośrednio do całki ogonowej w ustalonych współrzędnych i jej
   dwóch pochodnych. Jest też oddzielny lemat przenoszący względne
   błędy masy i pochodnych na drugą pochodną logarytmu.
-  Identyfikacja z pełnym wyznacznikiem, dolna granica dodatniej
-  masy centralnej, odwrotne momenty i pełne oszacowanie Toda są
-  nadal oddzielnymi zobowiązaniami.
+  [LimitTwoTodaCentralMass](../Nuttall/LimitTwoTodaCentralMass.lean)
+  przekształca centralną całkę iterowaną przez przesunięcie
+  `sᵢ=uᵢ+t` i całkowanie po Y w dokładnie tę samą masę kostki,
+  co w (4.2), z jawnym czynnikiem wykładniczym i dzielnikiem
+  `(n+p)!`. Pudełko o rozdzielonych współrzędnych daje
+  `exp(-6-pXe^8) · (2p)^(-p²) / (2(n+p)!)` jako dodatnie
+  dolne ograniczenie dla `p,n>0`, `t≥0`, `2≤B-t` i pod
+  jawnym ograniczeniem odcięcia, gdzie `X=π exp(4t)`.
+  Wartość ogona i jego dwie pochodne podzielone przez masę
+  centralną mają wspólną, jawną granicę. Pozostają przejście
+  od całek do faktycznego wyznacznika, podstawienie odcięcia
+  z preprintu do oszacowania względnego i pełna krzywizna Toda.
 - **§9.** [LimitTwoSpectralStrip](../Nuttall/LimitTwoSpectralStrip.lean) dowodzi pasa
   |Im ρ|≤2R z równania wektora własnego dla rzeczywistej przekątnej
   i co najwyżej dwóch wyrazów pozaprzekątniowych w każdym wierszu,

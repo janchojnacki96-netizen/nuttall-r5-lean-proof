@@ -365,6 +365,158 @@ theorem inverseMoment_cube_mass_finite (p a : ℕ) (X B : ℝ) :
   exact (lintegral_mono fun u => ENNReal.ofReal_le_ofReal (le_abs_self _)).trans_lt
     (by simpa only [Real.norm_eq_abs] using (hasFiniteIntegral_iff_norm _).mp H.hasFiniteIntegral)
 
+/-- A uniform positive denominator for the compact, gamma-weighted
+first-mode measure in §8. The separated box has side length `1/(2p)`;
+using both Vandermondes gives total power `p*p`. -/
+theorem inverseMoment_cube_mass_lower {p a : ℕ} (hp : 0 < p) {X B : ℝ}
+    (hX : 0 ≤ X) (hB : 2 ≤ B)
+    (hcut : B ≤ ((a+p+1 : ℕ):ℝ)/4 * Real.exp (-2)) :
+    Real.exp (-6-(p:ℝ)*X*Real.exp 8) * (1/(2*(p:ℝ)))^(p*p) / 2 ≤
+      ∫ u in Set.Icc (fun _ : Fin p => (0:ℝ)) (fun _ => B),
+        inverseMomentCubeDensity X a u := by
+  classical
+  let h : ℝ := 1/(2*(p:ℝ))
+  have hpR : 0 < (p:ℝ) := by exact_mod_cast hp
+  have hh : 0 < h := by dsimp [h]; positivity
+  have hph : 2*(p:ℝ)*h = 1 := by dsimp [h]; field_simp
+  let l (i : Fin p) : ℝ := 1+2*(i.val:ℝ)*h
+  let r (i : Fin p) : ℝ := l i+h
+  let S := Set.Icc l r
+  let C := Set.Icc (fun _ : Fin p => (0:ℝ)) (fun _ => B)
+  have hl (i : Fin p) : 1 ≤ l i := by dsimp [l]; exact le_add_of_nonneg_right (by positivity)
+  have hr (i : Fin p) : r i ≤ 2 := by
+    have hi : (i.val:ℝ)+1 ≤ (p:ℝ) := by exact_mod_cast (show i.val+1 ≤ p from i.isLt)
+    have H := mul_le_mul_of_nonneg_right hi hh.le
+    dsimp [r,l]
+    linarith
+  have hSC : S ⊆ C := fun u hu => ⟨fun i => (by linarith [hl i, hu.1 i]),
+    fun i => (hu.2 i).trans ((hr i).trans hB)⟩
+  let μ : Measure (Fin p → ℝ) := volume
+  have hIS : IntegrableOn (inverseMomentCubeDensity X a) S μ :=
+    (inverseMomentCubeDensity_continuous p a X).continuousOn.integrableOn_compact isCompact_Icc
+  have hIC : IntegrableOn (inverseMomentCubeDensity X a) C μ :=
+    (inverseMomentCubeDensity_continuous p a X).continuousOn.integrableOn_compact isCompact_Icc
+  have hg (b : ℝ) (hb : 0 ≤ b) (hbc : b ≤ B) (u : Fin p → ℝ)
+      (hu : ∀ i, 0 ≤ u i) (hub : ∀ i, u i ≤ b) :
+      polyGammaIntegral b (nodePolynomial u) a / 2 ≤
+        polyGammaIntegral 0 (nodePolynomial u) a := by
+    have H := abs_polyGammaSmall_le_half u hb hu hub a (hbc.trans hcut)
+    rw [polyGammaIntegral_split _ _ hb]
+    linarith [neg_abs_le (polyGammaSmall b (nodePolynomial u) a)]
+  have hCpos (u : Fin p → ℝ) (hu : u ∈ C) : 0 ≤ inverseMomentCubeDensity X a u := by
+    have hb : 0 ≤ B := by linarith
+    have hG := hg B hb le_rfl u hu.1 hu.2
+    exact mul_nonneg (inverseMomentNodeMass_nonneg hu.1)
+      ((show 0 ≤ polyGammaIntegral B (nodePolynomial u) a / 2 by
+        linarith [polyGammaIntegral_pos_of_nodes_le u hb hu.2 a]).trans hG)
+  let d : ℕ := ∑ i : Fin p, (Finset.Ioi i).card
+  have hcount : d+d+p = p*p := by
+    have E : d = ∑ i : Fin p, i.val := by
+      dsimp [d]
+      simp_rw [Fin.card_Ioi]
+      have H := Equiv.sum_comp Fin.revPerm (fun i : Fin p => i.val)
+      simpa [Fin.revPerm, Fin.val_rev, Nat.sub_sub, Nat.add_comm] using H
+    have H : d + d = p*(p-1) := by
+      nth_rw 2 [E]
+      dsimp [d]
+      rw [← Finset.sum_add_distrib]
+      simp_rw [Fin.card_Ioi]
+      calc
+        _ = ∑ _i : Fin p, (p-1) := by
+          apply Finset.sum_congr rfl
+          intro i _
+          have := i.isLt
+          omega
+        _ = _ := by simp
+    have F : p*(p-1)+p = p*p := by
+      calc
+        _ = p*((p-1)+1) := by rw [Nat.mul_add, mul_one]
+        _ = _ := congrArg (p * ·) (by omega)
+    omega
+  let c : ℝ := Real.exp (-6-(p:ℝ)*X*Real.exp 8) * h^(d+d) / 2
+  have hlo (u : Fin p → ℝ) (hu : u ∈ S) : c ≤ inverseMomentCubeDensity X a u := by
+    have h1 (i) : 1 ≤ u i := (hl i).trans (hu.1 i)
+    have h2 (i) : u i ≤ 2 := (hu.2 i).trans (hr i)
+    have h0 (i) : 0 ≤ u i := (by norm_num : (0:ℝ) ≤ 1).trans (h1 i)
+    have hgap (i j : Fin p) (hij : i < j) : h ≤ u j-u i := by
+      have hR : (i.val:ℝ)+1 ≤ j.val := by exact_mod_cast (show i.val+1 ≤ j.val from hij)
+      have H := mul_le_mul_of_nonneg_right hR hh.le
+      have hi := hu.2 i
+      have hj := hu.1 j
+      dsimp [l,r] at hi hj
+      linarith
+    have hexpgap (i j : Fin p) (hij : i < j) :
+        h ≤ Real.exp (4*u j)-Real.exp (4*u i) := by
+      have hk : 0 ≤ 4*(u j-u i) := by linarith [hgap i j hij]
+      have he : 1 ≤ Real.exp (4*u i) := Real.one_le_exp (by linarith [h0 i])
+      have he' : h ≤ Real.exp (4*(u j-u i))-1 := by
+        linarith [Real.add_one_le_exp (4*(u j-u i)), hgap i j hij]
+      have E : Real.exp (4*u j) = Real.exp (4*u i)*Real.exp (4*(u j-u i)) := by
+        rw [← Real.exp_add]; congr 1; ring
+      rw [E, ← mul_sub_one]
+      calc
+        h ≤ 1*(Real.exp (4*(u j-u i))-1) := by simpa using he'
+        _ ≤ _ := mul_le_mul_of_nonneg_right he (hh.le.trans he')
+    have hdet (v : Fin p → ℝ) (hv : ∀ i j, i < j → h ≤ v j-v i) :
+        h^d ≤ |(Matrix.vandermonde v).det| := by
+      refine le_trans ?_ (le_abs_self _)
+      rw [Matrix.det_vandermonde, show h^d = ∏ i : Fin p, h^(Finset.Ioi i).card by
+        exact (Finset.prod_pow_eq_pow_sum _ _ _).symm]
+      apply Finset.prod_le_prod₀ (fun _ _ => pow_nonneg hh.le _)
+      intro i _
+      rw [← Finset.prod_const]
+      exact Finset.prod_le_prod₀ (fun _ _ => hh.le) fun j hj => hv i j (Finset.mem_Ioi.mp hj)
+    have hbnd (i) : Real.exp (-X*Real.exp 8) ≤ inverseMomentBase X a (u i) := by
+      unfold inverseMomentBase
+      have hpow : 1 ≤ u i ^ a := one_le_pow₀ (h1 i)
+      have hE : Real.exp (4*u i) ≤ Real.exp 8 := Real.exp_le_exp.mpr (by linarith [h2 i])
+      have H := mul_le_mul_of_nonneg_left hE hX
+      have hE' : Real.exp (-X*Real.exp 8) ≤ Real.exp (5*u i-X*Real.exp (4*u i)) :=
+        Real.exp_le_exp.mpr (by linarith [h0 i])
+      exact hE'.trans (le_mul_of_one_le_left (Real.exp_nonneg _) hpow)
+    have hBase : Real.exp (-(p:ℝ)*X*Real.exp 8) ≤ ∏ i : Fin p, inverseMomentBase X a (u i) := by
+      have E := Finset.prod_le_prod₀ (s := (Finset.univ : Finset (Fin p)))
+        (fun _ _ => Real.exp_nonneg (-X*Real.exp 8)) (fun i _ => hbnd i)
+      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul] at E
+      convert E using 2; ring
+    have hGamma : Real.exp (-6) / 2 ≤ polyGammaIntegral 0 (nodePolynomial u) a := by
+      refine le_trans ?_ (hg 2 (by norm_num) hB u h0 h2)
+      apply div_le_div_of_nonneg_right _ (by norm_num)
+      refine le_trans ?_ (polyGammaIntegral_lower_on_double_interval u (B := 2) (T := 3)
+        (by norm_num) (by norm_num) h2 a)
+      norm_num
+      exact le_mul_of_one_le_left (Real.exp_nonneg _) (one_le_pow₀ (by norm_num))
+    unfold inverseMomentCubeDensity inverseMomentNodeMass inverseMomentVandermondes
+    have E : c = Real.exp (-(p:ℝ)*X*Real.exp 8) * (h^d*h^d) * (Real.exp (-6)/2) := by
+      dsimp [c]
+      rw [pow_add, show -6-(p:ℝ)*X*Real.exp 8 = -(p:ℝ)*X*Real.exp 8 + (-6) by ring, Real.exp_add]
+      ring
+    rw [E]
+    have hBN : 0 ≤ ∏ i : Fin p, inverseMomentBase X a (u i) :=
+      Finset.prod_nonneg fun i _ => (Real.exp_nonneg _).trans (hbnd i)
+    exact mul_le_mul
+      (mul_le_mul hBase (mul_le_mul (hdet u hgap) (hdet _ hexpgap)
+        (pow_nonneg hh.le _) (abs_nonneg _)) (by positivity) hBN)
+      hGamma (by positivity) (mul_nonneg hBN (mul_nonneg (abs_nonneg _) (abs_nonneg _)))
+  have hvol : (μ S).toReal = h^p := by
+    rw [Real.volume_Icc_pi_toReal (show l ≤ r from fun i => le_add_of_nonneg_right hh.le)]
+    simp [r, Finset.prod_const]
+  have hfin : μ S ≠ ⊤ := by exact isCompact_Icc.measure_ne_top
+  calc
+    _ = ∫ _u in S, c ∂μ := by
+      rw [setIntegral_const, smul_eq_mul, Measure.real, hvol]
+      change Real.exp (-6-(p:ℝ)*X*Real.exp 8)*h^(p*p)/2 = h^p*c
+      rw [← hcount, pow_add _ (d+d) p]
+      dsimp only [c]
+      ring
+    _ ≤ ∫ u in S, inverseMomentCubeDensity X a u ∂μ :=
+      setIntegral_mono_on (integrableOn_const hfin) hIS measurableSet_Icc hlo
+    _ ≤ _ := setIntegral_mono_set hIC (by
+      filter_upwards [ae_restrict_mem measurableSet_Icc] with u hu using hCpos u hu)
+      hSC.eventuallySubset
+
+#print axioms inverseMoment_cube_mass_lower
+
 #print axioms inverseMoment_cube_elementary
 #print axioms inverseMoment_cube_mass_finite
 #print axioms inverseMoment_cube_sum
