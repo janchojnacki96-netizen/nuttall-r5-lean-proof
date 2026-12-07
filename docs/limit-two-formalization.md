@@ -239,6 +239,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   współczynnika poprawki. Osobny lemat pierwszego współczynnika
   ogranicza skalar modelu, jeśli ten ma właściwe znaki.
   Analityczne oszacowania kolumn i skalara nadal trzeba dostarczyć.
+- **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
+  [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
+  liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.
+  Styczna do funkcji wykładniczej daje dolną masę referencyjną
+  z kosztem stałym na zamrożony węzeł, bez założenia o odstępach.
+  Oba czynniki Vandermonde’a używają tej samej normalizacji w
+  liczniku i mianowniku. Jeden wybór δ daje nierówność dla k-tego
+  odwrotnego momentu, również po dołączeniu czynnika gamma przez
+  (4.3). Dla `U=log(q/X)/4` otrzymujemy jawną granicę
+  `4 · (δ log(q)/8)⁻ᵏ` pod warunkami rozmiaru z twierdzenia.
+  To nierówność całek na przekroju, jednostajna w zamrożonych
+  węzłach; osobno trzeba ją podstawić pod całkę wielowymiarową.
 - **§8.2, czynnik gamma.** [LimitTwoGammaCurvature](../Nuttall/LimitTwoGammaCurvature.lean)
   identyfikuje znormalizowany czynnik G w (4.1) bez dzielenia przez
   wyznacznik Vandermonde’a. Pierwsze dwie pochodne wspólnego
@@ -279,7 +291,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    dodatnich zer g_a. Nie formalizowano tu ogólniejszego twierdzenia
    o liczeniu zer z krotnościami dla wszystkich kombinacji.
 2. **§§3–7:** porównanie krytyczne dla determinantu i odpowiednich kofaktorów,
-   dodatnia masa oraz względne ograniczenie ogona, odwrotne momenty,
+   dodatnia masa oraz względne ograniczenie ogona, zastosowanie odwrotnych
+   momentów przekrojowych pod całką wielowymiarową,
    analityczne wejścia porównania (6.1) i transferu (7.4).
 3. **§§8–9:** tożsamość Toda i ilościowa kontrola krzywizn do indeksu q
    włącznie; utożsamienie symbolu z wielomianem charakterystycznym
