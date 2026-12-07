@@ -288,6 +288,21 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   centralną mają wspólną, jawną granicę. Pozostają przejście
   od całek do faktycznego wyznacznika, podstawienie odcięcia
   z preprintu do oszacowania względnego i pełna krzywizna Toda.
+  [LimitTwoTodaFullMass](../Nuttall/LimitTwoTodaFullMass.lean)
+  sprawdza całkowalność na całej dziedzinie, stosuje Fubiniego
+  i rozkłada tę samą całkę dokładnie na sprawdzoną część centralną
+  i ogon. [LimitTwoTodaFirstIntegrand](../Nuttall/LimitTwoTodaFirstIntegrand.lean)
+  utożsamia iloczyn dwóch wyznaczników rozdzielonego integrandu
+  pierwszego modu z pełną masą po całkowaniu, z dodatnim
+  czynnikiem `4^d π^(p+d) ∏ⱼ 1/(n+j)!` dla `d=∑ⱼ j`.
+  Tożsamość działa również przy kolizjach węzłów.
+  [LimitTwoTodaFirstAndreief](../Nuttall/LimitTwoTodaFirstAndreief.lean)
+  sprawdza całkowalność wszystkich par i przenosi tę samą
+  normalizację na wyznacznik rozdzielonych momentów pierwszego
+  modu (z czynnikiem `p!` po stronie wyznacznika). Korzysta
+  z istniejącej tożsamości `Literature.andreief`. Pozostało
+  utożsamienie tych momentów z pochodnymi rzeczywistej całki
+  jądra pierwszego modu, również w zakresie `p=q+1`.
 - **§9.** [LimitTwoSpectralStrip](../Nuttall/LimitTwoSpectralStrip.lean) dowodzi pasa
   |Im ρ|≤2R z równania wektora własnego dla rzeczywistej przekątnej
   i co najwyżej dwóch wyrazów pozaprzekątniowych w każdym wierszu,
