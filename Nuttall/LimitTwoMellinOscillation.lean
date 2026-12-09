@@ -126,7 +126,64 @@ theorem eventually_mellinModeAngle_speed_of_RR (T ε : ℝ) (hε : 0<ε) :
   obtain ⟨H₁,H₂,v,hv,HV⟩ := HW t ht hx
   exact ⟨H₁,H₂,v,((hv.const_mul (a:ℝ)).add_const (Complex.arg mellinGaussianCoefficient)),HV⟩
 
+/-- The actual real residual, in the same normalization as the
+single-mode expansion and its positive common magnitude. -/
+noncomputable def mellinNearCosineResidual (q n : ℕ) (t cutoff : ℝ) (w : ℂ) : ℝ :=
+  let a := criticalWindowRadius q
+  let x := mellinModePhaseCoordinate a ((n:ℝ)^2*Real.pi) t
+  let K := mellinSaddleFactor q t x w
+  (2*Real.pi*Real.sqrt (a:ℝ)/((a:ℝ)*‖K‖)) *
+    maskedNearThetaMode (Finset.range (q+1)) q a n t cutoff -
+    2*‖mellinGaussianCoefficient‖*Real.cos (mellinModeUnwrappedAngle q t x w)
+
+/-- Uniform form of the shrinking-window cosine asymptotic: given
+any target absolute normalized error, one common neighborhood works
+for all sufficiently large physical ranks and all qualifying modes.
+The fixed positive mode cutoff is not changed. -/
+theorem eventually_mellinNearCosineResidual_small_of_RR (T cutoff ε : ℝ)
+    (hcut : 0<cutoff) (hε : 0<ε) :
+    ∃ d > (0:ℝ), ∀ᶠ q : ℕ in atTop,
+      ∀ r>q+1, reverseSignRegular (psi (2*q)) r →
+        ∀ t∈Ioc (0:ℝ) T, ∀ n : ℕ, 0<n →
+          let x := mellinModePhaseCoordinate (criticalWindowRadius q) ((n:ℝ)^2*Real.pi) t
+          |x|≤d → ∀ w∈closedBall mellinBaseUpperSaddle d, mellinPerturbedPhaseZ q t x w=0 →
+            |mellinNearCosineResidual q n t cutoff w|≤ε := by
+  classical
+  by_contra H
+  simp only [] at H
+  push_neg at H
+  let d (j : ℕ) : ℝ := 1/((j:ℝ)+1)
+  have HD (j : ℕ) : ∃ q≥j, ∃ r>q+1, reverseSignRegular (psi (2*q)) r ∧
+      ∃ t∈Ioc (0:ℝ) T, ∃ n : ℕ, 0<n ∧
+        |mellinModePhaseCoordinate (criticalWindowRadius q) ((n:ℝ)^2*Real.pi) t|≤d j ∧
+        ∃ w∈closedBall mellinBaseUpperSaddle (d j),
+          mellinPerturbedPhaseZ q t
+            (mellinModePhaseCoordinate (criticalWindowRadius q) ((n:ℝ)^2*Real.pi) t) w=0 ∧
+            ε < |mellinNearCosineResidual q n t cutoff w| :=
+    (frequently_atTop.1 (H (d j) (by unfold d; positivity))) j
+  choose q hq r hr hRR t ht n hn hx w hw hCrit hFail using HD
+  have hqt : Tendsto q atTop atTop := tendsto_atTop.2 fun u =>
+    (eventually_ge_atTop u).mono fun j hj => hj.trans (hq j)
+  have hdt : Tendsto d atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  have hxt : Tendsto (fun j => mellinModePhaseCoordinate (criticalWindowRadius (q j))
+      ((n j:ℝ)^2*Real.pi) (t j)) atTop (𝓝 0) := by
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    exact squeeze_zero (fun _ => norm_nonneg _) (fun j => by simpa [Real.norm_eq_abs] using hx j) hdt
+  have hwt : Tendsto w atTop (𝓝 mellinBaseUpperSaddle) := by
+    rw [tendsto_iff_dist_tendsto_zero]
+    exact squeeze_zero (fun _ => dist_nonneg) (fun j => hw j) hdt
+  have Ht : Tendsto (fun j => mellinNearCosineResidual (q j) (n j) (t j) cutoff (w j)) atTop (𝓝 0) :=
+    tendsto_maskedNearThetaMode_cosine_error_of_RR T cutoff hcut hqt hxt hwt
+      (Eventually.of_forall fun j => ⟨hr j,hRR j,ht j,hn j,hCrit j⟩)
+  have H0 : Iic ε ∈ 𝓝 |(0:ℝ)| := by rw [abs_zero]; exact Iic_mem_nhds hε
+  have Hnear : ∀ᶠ j in atTop, |mellinNearCosineResidual (q j) (n j) (t j) cutoff (w j)|≤ε :=
+    Ht.abs.eventually H0
+  obtain ⟨j,hj⟩ := Hnear.exists
+  exact (not_lt_of_ge hj) (hFail j)
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.tendsto_maskedNearThetaMode_cosine_error_of_RR
 #print axioms Nuttall.LimitTwo.eventually_mellinModeAngle_speed_of_RR
+
+#print axioms Nuttall.LimitTwo.eventually_mellinNearCosineResidual_small_of_RR

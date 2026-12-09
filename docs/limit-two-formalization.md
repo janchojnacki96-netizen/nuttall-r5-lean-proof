@@ -2,9 +2,20 @@
 
 Źródło: [Projekt dowodu granicy 2, tekst PL](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b8a5e821aca448afb6df0efe987ed2c0c1dc8505/papers/limit-two/PL/main.tex)
 i [mapa suplementów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b8a5e821aca448afb6df0efe987ed2c0c1dc8505/papers/limit-two/supplements/README.md).
-Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
+Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu
+ani porównanie minimów pełnego jądra i dwóch modów z dokładnością do jednego.
+
+Punkt wejścia: [LimitTwoLimit.lean](../Nuttall/LimitTwoLimit.lean),
+`Nuttall.kernelIntegrationOrder_tendsto_two`. Minimalna liczba całkowań
+pełnego jądra `psi`, określona słabą regularnością znakową wszystkich
+minorów do danego rzędu, jest skończona. Jej iloraz przez rząd dąży do 2.
+Twierdzenie nie zakłada hipotezy Riemanna.
 
 ## Sprawdzone kroki
+
+Poniższe punkty opisują kolejne moduły w kolejności prac. Luki wymieniane
+przy wcześniejszych modułach odnoszą się do zakresu tamtych modułów;
+podsumowanie na końcu rozróżnia to od wyniku kompletnego.
 
 - **§2.** [LimitTwoJetBlocks](../Nuttall/LimitTwoJetBlocks.lean) daje
   iloraz wyznaczników dla macierzy po eliminacji trójkątnej z jedynkami
@@ -1155,16 +1166,36 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   przelicza względną różnicę obwiedni na budżet modułów
   pozostałych bliskich modów względem jednego, rzeczywistego
   modu głównego. Obie stałe z poprzednich kroków można
-  ustalić przed wyborem (T). Trwa formalne złożenie
-  tej części z fizycznym rozcięciem (10.1), (10.2), (10.4).
+  ustalić przed wyborem (T).
+- [LimitTwoMellinWindowIntervals](../Nuttall/LimitTwoMellinWindowIntervals.lean)
+  wybiera zamknięte przedziały wokół faktycznie poruszającego się środka,
+  długości co najmniej \(1/(5n)\), we wspólnym zwartym dodatnim zakresie
+  czasu dla wszystkich wybranych modów.
+- [LimitTwoMellinCriticalModeSplit](../Nuttall/LimitTwoMellinCriticalModeSplit.lean)
+  rozkłada dokładną funkcję na bliskie mody i kontrolowaną resztę. Następnie
+  [LimitTwoMellinRelativeCriticalError](../Nuttall/LimitTwoMellinRelativeCriticalError.lean)
+  używa (10.1), (10.2) i (10.4) wraz ze wspólną skalą
+  [LimitTwoMellinRemainderScale](../Nuttall/LimitTwoMellinRemainderScale.lean),
+  by tę resztę ograniczyć dowolnie małą częścią rzeczywistej amplitudy.
+- [LimitTwoMellinNormalizedSign](../Nuttall/LimitTwoMellinNormalizedSign.lean)
+  składa trzy osobne błędy: pojedynczego przybliżenia przez cosinus, sumy
+  konkurujących bliskich modów i reszty fizycznej. Nie dzieli przez cosinus,
+  więc oszacowanie działa także tam, gdzie cosinus jest zerem.
+- [LimitTwoMellinExclusion](../Nuttall/LimitTwoMellinExclusion.lean)
+  konstruuje rzeczywiste okna dla jednego i tego samego jądra.
+  Zakładając RR na poziomie \(2q\) dla rzędu \(q+a+2\), dostaje w nich
+  więcej niż \(a\) różnych dodatnich zer odpowiedniej funkcji, sprzecznie
+  z (2.2). Tu \(a=\lfloor q/\sqrt{\log\log q}\rfloor\).
+  [LimitTwoLimit](../Nuttall/LimitTwoLimit.lean) łączy to eventualne
+  wykluczenie z istniejącym górnym ograniczeniem \(m(r)\le 2r\) i
+  monotoniczną interpolacją pomiędzy wybranymi rzędami.
 
-Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
-W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
-Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
-`Literature.andreief` (tożsamość Andréiefa). Nie dodano żadnego aksjomatu.
-Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
+Kompilację punktu wejścia sprawdzono poleceniem `lake build Nuttall.LimitTwoLimit`
+i przez bezpośredni import w osobnym pliku weryfikacyjnym, lokalnie z przypiętą
+wersją Lean i Mathlib. To nie jest wynik pełnego `lake build Nuttall` ani
+uruchomienia GitHub Actions. Raport `#print axioms` jest częścią modułu.
 
-## Pozostałe warunki do wykazania
+## Podsumowanie zakresu
 
 1. **§2:** sprawdzono (2.1) i potrzebną dalej wersję (2.2) dla różnych
    dodatnich zer g_a. Nie formalizowano tu ogólniejszego twierdzenia
@@ -1192,9 +1223,13 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    Znormalizowana (11.3) działa na faktycznych modach o \(x_n\to0\).
    Ruchome maksimum i wolny ruch środka są sprawdzone (11.2).
    Faza (11.4) i porównanie obwiedni (12.1) są sprawdzone.
-   Pozostają kontrola sumy pozostałych modów oraz więcej niż a zmian znaku
-   na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
-   z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
+   Suma pozostałych bliskich modów i fizyczna reszta są oszacowane
+   względem rzeczywistej amplitudy. Identyfikacja gałęzi siodła, przyrosty
+   fazy, rozłączność okien i użycie mostu z §2 są sprawdzone; w końcu
+   monotoniczna interpolacja z §13 daje granicę dla wszystkich rzędów.
 
-**Status:** granica 2 pozostaje w Lean wnioskiem warunkowym. Nie ma
-założenia RH ani aksjomatu zastępującego brakujący krok analityczny.
+**Status:** kompletne twierdzenie o granicy 2 dla pełnego jądra.
+Raport zależności wymienia standardowe aksjomaty Lean `propext`,
+`Classical.choice`, `Quot.sound` oraz wcześniej przyjętą w repozytorium
+literaturową tożsamość `Nuttall.Literature.andreief`. Nie ma `sorryAx`,
+nowego aksjomatu ani założenia RH.

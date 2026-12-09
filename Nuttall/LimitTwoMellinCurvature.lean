@@ -28,12 +28,12 @@ private theorem mellinEnvelopeCurvature_continuousAt_base :
 
 /-- Same physical branch, with the explicit choices 3/4 and 5/4 of the
 base curvature magnitude as the lower and upper positive constants. -/
-theorem eventually_mellinActualEnvelope_curvature_fixed_of_RR (T : ℝ) :
+theorem eventually_mellinActualEnvelope_curvature_fixed_with_margin_of_RR (T dExt : ℝ) (hExt : 0<dExt) :
     ∃ η R : ℝ, 0<η ∧ 0<R ∧ ∀ᶠ q : ℕ in atTop,
       ∀ r>q+1, reverseSignRegular (psi (2*q)) r → ∀ t∈Ioc (0:ℝ) T,
         ∃ w : ℝ → ℂ,
           (∀ x : ℝ, |x|≤η →
-            mellinPerturbedPhaseZ q t x (w x)=0 ∧
+            w x∈closedBall mellinBaseUpperSaddle dExt ∧ mellinPerturbedPhaseZ q t x (w x)=0 ∧
               ∀ z∈closedBall mellinBaseUpperSaddle R, mellinPerturbedPhaseZ q t x z=0 → z=w x) ∧
           (∀ x : ℝ, |x|<η →
             let H (v : ℝ) := (mellinPerturbedPhase q t v (w v)).re
@@ -65,9 +65,12 @@ theorem eventually_mellinActualEnvelope_curvature_fixed_of_RR (T : ℝ) :
       (ball_mem_nhds _ (half_pos he))
   obtain ⟨d,hd,HD'⟩ := Metric.mem_nhds_iff.mp HD
   let c := mellinSaddleHeight/2
-  let d₀ := min (d/2) (mellinSaddleHeight/8)
+  let d₀ := min dExt (min (d/2) (mellinSaddleHeight/8))
   have hc : 0<c := half_pos mellinSaddleHeight_pos
-  have hd₀ : 0<d₀ := lt_min (half_pos hd) (by positivity [mellinSaddleHeight_pos])
+  have hd₀ : 0<d₀ := lt_min hExt (lt_min (half_pos hd) (by positivity [mellinSaddleHeight_pos]))
+  have hd₁ : d₀≤d/2 := (min_le_right ..).trans (min_le_left ..)
+  have hd₂ : d₀≤mellinSaddleHeight/8 := (min_le_right ..).trans (min_le_right ..)
+  have hd₃ : d₀≤dExt := min_le_left ..
   obtain ⟨η,R,hη,hR,Hcurv⟩ := eventually_mellinActualEnvelope_strict_concavity_with_margin_of_RR T d₀ hd₀
   obtain ⟨K,hK,HK⟩ := eventually_thetaMellinCanonicalLog_of_RR T c hc 1
   let α := e/(4*K)
@@ -77,7 +80,10 @@ theorem eventually_mellinActualEnvelope_curvature_fixed_of_RR (T : ℝ) :
     eventually_thetaJacobiRootMass_le_of_RR T α hα,eventually_criticalFloor_bounds]
     with q Hcq HKq HS HM HF r hr hRR t ht
   obtain ⟨w,Hw,Hcurv⟩ := Hcq r hr hRR t ht
-  refine ⟨w,fun x hx => (Hw x hx).2,?_⟩
+  refine ⟨w,?_,?_⟩
+  · intro x hx
+    have H := Hw x hx
+    exact ⟨closedBall_subset_closedBall hd₃ H.1,H.2⟩
   intro x hx H J
   let z := w x
   let a := criticalWindowRadius q
@@ -86,13 +92,13 @@ theorem eventually_mellinActualEnvelope_curvature_fixed_of_RR (T : ℝ) :
   have hD : dist z mellinBaseUpperSaddle ≤ d₀ := hW
   have hD' : z∈ball mellinBaseUpperSaddle d := by
     rw [mem_ball]
-    exact (hD.trans (min_le_left ..)).trans_lt (half_lt_self hd)
+    exact (hD.trans hd₁).trans_lt (half_lt_self hd)
   have hIm : c≤|z.im| := by
     have H : |z.im-mellinSaddleHeight|≤d₀ := by
       rw [← mellinBaseUpperSaddle_im,← Complex.sub_im]
       exact (Complex.abs_im_le_norm _).trans (by rwa [← dist_eq_norm])
     unfold c
-    linarith only [(abs_le.mp H).1,le_abs_self z.im,min_le_right (d/2) (mellinSaddleHeight/8),mellinSaddleHeight_pos]
+    linarith only [(abs_le.mp H).1,le_abs_self z.im,hd₂,mellinSaddleHeight_pos]
   have hF : ‖mellinBasePhaseZZ z-J₀‖<e/2 := by
     have HH : mellinBasePhaseZZ z∈ball J₀ (e/2) := HD' hD'
     simpa only [mem_ball,dist_eq_norm] using HH
@@ -113,6 +119,26 @@ theorem eventually_mellinActualEnvelope_curvature_fixed_of_RR (T : ℝ) :
   have HJ' : mellinEnvelopeCurvature J∈Ioo (-B) (-A) := HE Hclose
   have H := Hcurv x hx
   exact ⟨H.1,H.2.1,HJ'.1.le,HJ'.2.le⟩
+
+theorem eventually_mellinActualEnvelope_curvature_fixed_of_RR (T : ℝ) :
+    ∃ η R : ℝ, 0<η ∧ 0<R ∧ ∀ᶠ q : ℕ in atTop,
+      ∀ r>q+1, reverseSignRegular (psi (2*q)) r → ∀ t∈Ioc (0:ℝ) T,
+        ∃ w : ℝ → ℂ,
+          (∀ x : ℝ, |x|≤η →
+            mellinPerturbedPhaseZ q t x (w x)=0 ∧
+              ∀ z∈closedBall mellinBaseUpperSaddle R, mellinPerturbedPhaseZ q t x z=0 → z=w x) ∧
+          (∀ x : ℝ, |x|<η →
+            let H (v : ℝ) := (mellinPerturbedPhase q t v (w v)).re
+            let J := (iteratedDeriv 2 (mellinPerturbedPhase q t 0)) (w x)
+            HasDerivAt H ((w x).re/4) x ∧
+            HasDerivAt (deriv H) (mellinEnvelopeCurvature J) x ∧
+              -(5*(1/(1+(Real.pi/2)^2))/4)≤mellinEnvelopeCurvature J ∧
+              mellinEnvelopeCurvature J≤-(3*(1/(1+(Real.pi/2)^2))/4)) := by
+  obtain ⟨η,R,hη,hR,H⟩ := eventually_mellinActualEnvelope_curvature_fixed_with_margin_of_RR T 1 zero_lt_one
+  refine ⟨η,R,hη,hR,?_⟩
+  filter_upwards [H] with q HQ r hr hRR t ht
+  obtain ⟨w,Hw,H⟩ := HQ r hr hRR t ht
+  exact ⟨w,fun x hx => (Hw x hx).2,H⟩
 
 theorem eventually_mellinActualEnvelope_curvature_of_RR (T : ℝ) :
     ∃ η R A B : ℝ, 0<η ∧ 0<R ∧ 0<A ∧ B<2*A ∧ ∀ᶠ q : ℕ in atTop,

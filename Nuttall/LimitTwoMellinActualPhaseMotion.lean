@@ -10,7 +10,7 @@ open scoped Topology
 noncomputable def mellinRawStationaryPhase (q : ℕ) (t x : ℝ) (z : ℂ) : ℂ :=
   mellinBasePhase z x+thetaMellinCanonicalLog q t z/(criticalWindowRadius q:ℂ)
 
-private theorem phaseCoordinate_affine {a : ℕ} (ha : 0<a) {Z : ℝ} (hZ : 0<Z) (t : ℝ) :
+theorem phaseCoordinate_affine {a : ℕ} (ha : 0<a) {Z : ℝ} (hZ : 0<Z) (t : ℝ) :
     mellinModePhaseCoordinate a Z t =
       mellinModePhaseCoordinate a Z 0+4*t := by
   have haR : 0<(a:ℝ) := by exact_mod_cast ha
