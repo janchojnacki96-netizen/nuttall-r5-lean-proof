@@ -338,11 +338,32 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   rzeczywisty niezerowy wyraz dolnego końca; mianownik i
   licznik objęto tym samym formalnym wzorem. Sprawdzony cel
   modułu dziedziczy tylko istniejący aksjomat Andréiefa.
-  Sam wzór nie kontroluje ilorazu. Porównanie obu kolumn
-  i skalarnego ilorazu nadal wymaga względnego ogona i
-  ilościowej kontroli podpisanych mas na wspólnym zwartym
-  obszarze; istniejący margines operatorowy gwarantuje znak,
+  [LimitTwoFullThetaSliceTail](../Nuttall/LimitTwoFullThetaSliceTail.lean)
+  daje względny ogon każdego pominiętego kofaktora przy
+  oryginalnym odcięciu §3, najwyżej 1/4 całkowitej masy
+  bezwzględnej. Dopisanie zerowego współczynnika odzyskuje
+  rodzinę sąsiednich stopni, po czym dopisanie węzła 0
+  tylko w osłonie górnej korzysta z istniejącego lematu
+  jednowymiarowego. Na ogonie dodatkowy czynnik jest ≥2
+  i skraca koszt ×2 osłony. Dolna masa odniesienia używa
+  oryginalnej sekcji, bez dodatkowego węzła.
+  Nadal potrzebna jest ilościowa kontrola podpisanych mas
+  na wspólnej kostce; margines operatorowy gwarantuje znak,
   lecz sam z siebie nie daje potrzebnej jednostajnej stałej.
+  Dla licznika deficytu 1 (`m=2P−1`) ostatni blok ma
+  `g=m−P−k=−1` przy `k=P`, podczas gdy osłona przesunięć
+  w (3.4) zakłada `g≥0`. Zamiast jej rozszerzać bez dowodu,
+  wystarczy jednostronna ekstrapolacja §6:
+  `H(P,2P−1) H(P,2P+1) ≤ H(P,2P)^2`.
+  [LimitTwoRRExtrapolation](../Nuttall/LimitTwoRRExtrapolation.lean)
+  stosuje dodatniość wewnętrznego minoru rozmiaru P−1 oraz
+  nieujemność zewnętrznego rozmiaru P+1 pod RR. Nie używa
+  dodatniości celu w 2P−1 do uzyskania tej nierówności;
+  po podzieleniu przez dodatni minor w 2P+1 daje tylko
+  górną osłonę. Znak pełnego licznika potrzebny do modułu
+  ilorazu ma niezależnie wynikać z założonego RR.
+  Pozostaje zestawić górne porównanie w 2P i dolne w
+  2P+1 z istniejącą ekstrapolacją modelową.
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.

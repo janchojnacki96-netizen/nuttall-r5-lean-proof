@@ -25,7 +25,9 @@ private theorem abs_vandermonde_cons {n : ℕ} (x : ℝ) (v : Fin n → ℝ) :
   congr 1
   exact Finset.prod_congr rfl (fun j _ => abs_sub_comm _ _)
 
-private theorem abs_vandermonde_insertNth {n : ℕ} (i : Fin (n+1)) (x : ℝ) (v : Fin n → ℝ) :
+/-- Factor the absolute Vandermonde into the free coordinate and the
+frozen nodes, for both consecutive and omitted-column theta slices. -/
+theorem abs_vandermonde_insertNth {n : ℕ} (i : Fin (n+1)) (x : ℝ) (v : Fin n → ℝ) :
     |(Matrix.vandermonde (i.insertNth (α := fun _ => ℝ) x v)).det| =
       (∏ j, |x-v j|) * |(Matrix.vandermonde v).det| := by
   let w := i.insertNth (α := fun _ => ℝ) x v
