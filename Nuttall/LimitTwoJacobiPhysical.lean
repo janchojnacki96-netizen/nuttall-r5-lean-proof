@@ -98,12 +98,12 @@ theorem thetaToda_gamma_eq_neg_lambda (q n : ℕ) (t : ℝ) :
 /-- The characteristic polynomial of the genuine Jacobi matrix
 is the monic Wronskian operator's symbol at each positive point
 where RR gives the required leading Hankel nonvanishing. -/
-theorem thetaJacobi_charpoly_eval_eq_criticalJet_of_RR {q r : ℕ}
-    (hRR : reverseSignRegular (psi (2*q)) r) (hr : q < r)
+theorem thetaJacobiPrefix_charpoly_eval_eq_criticalJet_of_RR {q r k : ℕ}
+    (hRR : reverseSignRegular (psi (2*q)) r) (hr : q < r) (hk : k ≤ q)
     {t : ℝ} (ht : 0 < t) (z : ℂ) :
-    (thetaJacobi q t).charpoly.eval z =
-      z^q-∑ i : Fin q,
-        (((hankelJet q (psi (2*q)) t)⁻¹ *ᵥ hankelJetNext q (psi (2*q)) t) i:ℂ)*z^i.val := by
+    (thetaJacobiPrefix q k t).charpoly.eval z =
+      z^k-∑ i : Fin k,
+        (((hankelJet k (psi (2*q)) t)⁻¹ *ᵥ hankelJetNext k (psi (2*q)) t) i:ℂ)*z^i.val := by
   let f := psi (2*q)
   let u (i : ℕ) := iteratedDeriv i f t
   let W := fun k => wronskian f k t
@@ -115,7 +115,7 @@ theorem thetaJacobi_charpoly_eval_eq_criticalJet_of_RR {q r : ℕ}
   let ev := Polynomial.eval₂RingHom Complex.ofRealHom z
   let Poly := jacobiMomentMonic u
   let J (k : ℕ) := imaginaryJacobi (q := k) β a
-  change (J q).charpoly.eval z = _
+  change (J k).charpoly.eval z = _
   have hP (k : ℕ) (hk : k≤q) : 0 < P k :=
     signed_wronskian_psi_of_reverseSignRegular hRR (by omega) (by omega) ht
   have hW (k : ℕ) (hk : k≤q) : W k ≠ 0 :=
@@ -185,11 +185,22 @@ theorem thetaJacobi_charpoly_eval_eq_criticalJet_of_RR {q r : ℕ}
           simp only [map_sub,map_mul,ev,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X,Polynomial.eval₂_C,
             Complex.ofRealHom_eq_coe,Complex.ofReal_neg]
           ring
-  rw [H q le_rfl]
+  rw [H k hk]
   unfold ev Poly jacobiMomentMonic
   rw [map_sub,map_sum]
   simp only [map_mul,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X_pow,Polynomial.eval₂_C,
     Complex.ofRealHom_eq_coe] <;> rfl
+
+/-- The characteristic polynomial of the genuine Jacobi matrix
+is the monic Wronskian operator's symbol at each positive point
+where RR gives the required leading Hankel nonvanishing. -/
+theorem thetaJacobi_charpoly_eval_eq_criticalJet_of_RR {q r : ℕ}
+    (hRR : reverseSignRegular (psi (2*q)) r) (hr : q < r)
+    {t : ℝ} (ht : 0 < t) (z : ℂ) :
+    (thetaJacobi q t).charpoly.eval z =
+      z^q-∑ i : Fin q,
+        (((hankelJet q (psi (2*q)) t)⁻¹ *ᵥ hankelJetNext q (psi (2*q)) t) i:ℂ)*z^i.val := by
+  exact thetaJacobiPrefix_charpoly_eval_eq_criticalJet_of_RR hRR hr le_rfl ht z
 
 end Nuttall.LimitTwo
 

@@ -908,6 +908,19 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   pierwiastków dotyczy rzeczywistej amplitudy Mellina, a nie
   tylko osobno zdefiniowanej macierzy.
 
+- [LimitTwoJacobiMixedSlope](../Nuttall/LimitTwoJacobiMixedSlope.lean)
+  domyka (9.5). Po różniczkowaniu rzeczywistego układu
+  Wrońskiego pozostaje tylko ostatni wiersz; odpowiada on
+  dokładnie dodatniemu podpisanemu czynnikowi Toda i
+  monicznemu wielomianowi niższego rzędu. Kofaktor daje
+  ostatni wpis resolwenty tej samej macierzy z poziomu
+  \(2q\). Na kole Cauchy'ego w zmiennej skalowanej dowolna
+  ustalona pochodna logarytmicznego nachylenia w czasie
+  jest ograniczona przez \(D_k a/\log q\), jednostajnie na
+  dowolnej ustalonej dodatniej odległości od osi rzeczywistej
+  i dla \(0<t\le T\). Nie trzeba wybierać globalnej gałęzi
+  logarytmu, bo nachylenie jest zapisane jako iloraz.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -928,7 +941,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    względnymi ilorazami pochodnych centralnych. Pełne (8.1),
    w tym przypadek brzegowy, jest sprawdzone przy RR.
    (9.1) i utożsamienie z rzeczywistym symbolem są sprawdzone.
-   Pozostają ilościowe (9.2)–(9.5).
+   Ilościowe (9.5) również jest sprawdzone. Pozostają
+   zbiorcza kontrola pierwiastków i gałęzi w (9.2)–(9.4).
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2) i dokładną inwersję (11.1)

@@ -12,10 +12,8 @@ private noncomputable def jacobiContinuantMatrix (q : ℕ) (β a : ℕ → ℝ) 
     else if i.val+1=j.val then -Complex.I*(a j.val:ℂ)
     else if j.val+1=i.val then -Complex.I*(a i.val:ℂ) else 0
 
-private theorem imaginaryJacobi_eval_eq_continuant (q : ℕ) (β a : ℕ → ℝ) (z : ℂ) :
-    (imaginaryJacobi (q := q) β a).charpoly.eval z = (jacobiContinuantMatrix q β a z).det := by
-  rw [Matrix.eval_charpoly]
-  congr 1
+private theorem scalar_sub_imaginaryJacobi_eq_continuant (q : ℕ) (β a : ℕ → ℝ) (z : ℂ) :
+    Matrix.scalar (Fin q) z-imaginaryJacobi (q := q) β a = jacobiContinuantMatrix q β a z := by
   ext i j
   by_cases h : i=j
   · subst j
@@ -27,6 +25,10 @@ private theorem imaginaryJacobi_eval_eq_continuant (q : ℕ) (β a : ℕ → ℝ
       Matrix.of_apply,zero_add,zero_sub]
     split <;> (try split) <;> ring
 
+private theorem imaginaryJacobi_eval_eq_continuant (q : ℕ) (β a : ℕ → ℝ) (z : ℂ) :
+    (imaginaryJacobi (q := q) β a).charpoly.eval z = (jacobiContinuantMatrix q β a z).det := by
+  rw [Matrix.eval_charpoly]
+  rw [scalar_sub_imaginaryJacobi_eq_continuant]
 private theorem continuant_prefix (n : ℕ) (β a : ℕ → ℝ) (z : ℂ) :
     (jacobiContinuantMatrix (n+1) β a z).submatrix Fin.castSucc Fin.castSucc =
       jacobiContinuantMatrix n β a z := by
@@ -102,6 +104,44 @@ theorem imaginaryJacobi_charpoly_eval_one (β a : ℕ → ℝ) (z : ℂ) :
   rw [imaginaryJacobi_eval_eq_continuant,Matrix.det_fin_one]
   rfl
 
+/-- The boundary-resolvent entry is the exact quotient of the
+leading characteristic polynomial and the full one. -/
+theorem imaginaryJacobi_inv_last_eq_charpoly_ratio (n : ℕ) (β a : ℕ → ℝ) (z : ℂ) :
+    let A : Matrix (Fin (n+1)) (Fin (n+1)) ℂ := z • 1-imaginaryJacobi (q := n+1) β a
+    A⁻¹ (Fin.last n) (Fin.last n) =
+      (imaginaryJacobi (q := n) β a).charpoly.eval z /
+        (imaginaryJacobi (q := n+1) β a).charpoly.eval z := by
+  intro A
+  have hS : z • (1 : Matrix (Fin (n+1)) (Fin (n+1)) ℂ) = Matrix.scalar (Fin (n+1)) z := by
+    rw [Matrix.scalar_apply]
+    ext i j
+    by_cases h : i=j <;> simp [Matrix.diagonal_apply,h]
+  have hA : A=jacobiContinuantMatrix (n+1) β a z := by
+    unfold A
+    rw [hS,scalar_sub_imaginaryJacobi_eq_continuant]
+  let i := Fin.last n
+  have hUpdate : (A.updateRow i (Pi.single i 1)).det = (jacobiContinuantMatrix n β a z).det := by
+    rw [Matrix.det_succ_row _ i, Finset.sum_eq_single i]
+    · rw [Matrix.updateRow_self]
+      have hP : (-1:ℂ)^(i.val+i.val)=1 := by
+        rw [show i.val+i.val=2*i.val by omega,pow_mul]
+        norm_num
+      simp only [Pi.single_eq_same,hP,one_mul,i,Fin.succAbove_last]
+      have hU : (A.updateRow (Fin.last n) (Pi.single (Fin.last n) 1)).submatrix
+          Fin.castSucc Fin.castSucc=A.submatrix Fin.castSucc Fin.castSucc := by
+        ext j k
+        simpa only [Matrix.submatrix_apply] using congrFun (Matrix.updateRow_ne (M := A) (b := Pi.single (Fin.last n) 1) (Fin.castSucc_lt_last j).ne) k.castSucc
+      rw [hU,hA,continuant_prefix]
+    · intro j _ hj
+      rw [Matrix.updateRow_self,Pi.single_eq_of_ne hj]
+      ring
+    · simp
+  rw [Matrix.inv_def,Ring.inverse_eq_inv,Matrix.smul_apply,smul_eq_mul,Matrix.adjugate_apply]
+  change A.det⁻¹*(A.updateRow i (Pi.single i 1)).det = _
+  rw [hUpdate,hA,imaginaryJacobi_eval_eq_continuant,imaginaryJacobi_eval_eq_continuant,div_eq_mul_inv,mul_comm]
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.imaginaryJacobi_charpoly_eval_succ_succ
+
+#print axioms Nuttall.LimitTwo.imaginaryJacobi_inv_last_eq_charpoly_ratio

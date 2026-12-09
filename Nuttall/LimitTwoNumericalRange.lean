@@ -128,8 +128,26 @@ theorem matrix_l2_opNorm_le_of_row_and_column_sums {n : Type*} [Fintype n] [Deci
       exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (hc j) (sq_nonneg _)
     _ = (R*‖v‖)^2 := by rw [← Finset.mul_sum,← EuclideanSpace.norm_sq_eq,mul_pow]; ring
 
+/-- Each matrix entry is dominated by the actual Euclidean operator
+norm, using the corresponding coordinate unit vector. -/
+theorem matrix_entry_norm_le_l2_opNorm {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℂ) (i j : n) : ‖A i j‖ ≤ ‖A‖ := by
+  let v : EuclideanSpace ℂ n := PiLp.single 2 j 1
+  have hV : ‖v‖=1 := by simp [v,PiLp.norm_single]
+  have hM : (WithLp.ofLp ((Matrix.toEuclideanCLM (n := n) (𝕜 := ℂ) A) v)) i = A i j := by
+    rw [Matrix.ofLp_toEuclideanCLM]
+    change (A *ᵥ Pi.single j 1) i = A i j
+    rw [Matrix.mulVec_single_one]
+    rfl
+  rw [← hM,Matrix.cstar_norm_def]
+  exact (PiLp.norm_apply_le _ _).trans (by
+    simpa only [hV,mul_one] using
+      ((Matrix.toEuclideanCLM (n := n) (𝕜 := ℂ) A).le_opNorm v))
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.matrix_resolvent_le_of_hermitian_realPart
 
 #print axioms Nuttall.LimitTwo.matrix_l2_opNorm_le_of_row_and_column_sums
+
+#print axioms Nuttall.LimitTwo.matrix_entry_norm_le_l2_opNorm

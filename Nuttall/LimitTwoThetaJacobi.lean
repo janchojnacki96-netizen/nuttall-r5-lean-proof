@@ -107,13 +107,19 @@ theorem imaginaryJacobi_charpoly_strip_resolvent {q : ℕ} (β a : ℕ → ℝ)
   rw [Matrix.eval_charpoly,scalar_eq_complex_smul_one] at hz
   exact U.ne_zero hz
 
-/-- The physical coefficients of the level-2q Toda recurrence. -/
-noncomputable def thetaJacobi (q : ℕ) (t : ℝ) : Matrix (Fin q) (Fin q) ℂ :=
+/-- The leading k by k matrix of the level-2q Toda recurrence.
+In particular k=q−1 retains the same full physical kernel, not
+the kernel at level 2(q−1). -/
+noncomputable def thetaJacobiPrefix (q k : ℕ) (t : ℝ) : Matrix (Fin k) (Fin k) ℂ :=
   imaginaryJacobi
     (fun j => deriv (fun x => Real.log
       (signedThetaHankel (j+1) (2*q) x / signedThetaHankel j (2*q) x)) t)
     (fun j => Real.sqrt (signedThetaHankel (j-1) (2*q) t*signedThetaHankel (j+1) (2*q) t/
       (signedThetaHankel j (2*q) t)^2))
+
+/-- The physical coefficients of the level-2q Toda recurrence. -/
+noncomputable def thetaJacobi (q : ℕ) (t : ℝ) : Matrix (Fin q) (Fin q) ℂ :=
+  thetaJacobiPrefix q q t
 
 /-- Actual §9.1 for the matrix built from the genuine Toda coefficients,
 under RR at the original level. This assertion refers to its charpoly
@@ -135,7 +141,7 @@ theorem eventually_thetaJacobi_strip_resolvent_of_RR (T : ℝ) :
   have hR2 : R^2=C*(q:ℝ)^2/(Real.log q)^2 := by
     unfold R
     rw [div_pow,mul_pow,Real.sq_sqrt hC.le]
-  unfold J thetaJacobi
+  unfold J thetaJacobi thetaJacobiPrefix
   apply imaginaryJacobi_charpoly_strip_resolvent _ _ hR
   intro j hj hjq
   rw [abs_of_nonneg (Real.sqrt_nonneg _),Real.sqrt_le_left hR,hR2]
