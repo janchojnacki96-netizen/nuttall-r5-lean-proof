@@ -8,12 +8,23 @@ namespace Nuttall
 open Filter MeasureTheory Set
 open scoped BigOperators
 
-private theorem shiftSlice_density_tail_le {n L m : ℕ} (hL : 1 ≤ L)
-    (hm : 2*(n+1) ≤ m) (hLm : L+(n+1) ≤ m+1)
-    (c : Fin (n+1) → ℝ) (v : Fin n → ℝ) {F X B u : ℝ}
-    (hF : 0 ≤ F) (hmax : ∀ j, |c j / ((L+j.val).factorial:ℝ)| ≤ F)
+/-- A one-coordinate absolute density for any scalar column combination. -/
+noncomputable def shiftSliceDensityWith {n : ℕ} (f : ℝ → ℝ)
+    (v : Fin n → ℝ) (X u : ℝ) : ℝ :=
+  |f u| * (∏ j : Fin n, |Real.exp (4*u)-Real.exp (4*v j)|) * thetaOrthantWeight X u
+
+theorem shiftSliceDensityWith_nonneg {n : ℕ} (f : ℝ → ℝ)
+    (v : Fin n → ℝ) (X u : ℝ) : 0 ≤ shiftSliceDensityWith f v X u := by
+  unfold shiftSliceDensityWith thetaOrthantWeight
+  positivity
+
+private theorem shiftSlice_densityWith_tail_le {n m : ℕ} (hm : 2*(n+1) ≤ m)
+    (f : ℝ → ℝ) (v : Fin n → ℝ) {F X B u : ℝ}
+    (hF : 0 ≤ F)
+    (henv : ∀ y, 0 ≤ y →
+      |f y| ≤ (2*Real.exp y)*(n+1)*F*(((m:ℝ)+y)*(1+y)^m))
     (hX : 2 ≤ X) (hB : 0 ≤ B) (hu : B < u) :
-    shiftSliceDensity L c v X u ≤
+    shiftSliceDensityWith f v X u ≤
       ((m:ℝ)*(n+1)*2^(n+1)* (F*∏ j, (1+Real.exp (4*v j))) *
         Real.exp (-X*Real.exp (4*B)/2)) *
         (4*Real.exp (4*((m:ℝ)+1)*u-Real.exp (4*u))) := by
@@ -57,14 +68,12 @@ private theorem shiftSlice_density_tail_le {n L m : ℕ} (hL : 1 ≤ L)
   have hH : 0 ≤ H := by dsimp [H]; positivity
   have hpow : (2:ℝ) ≤ 2^(n+1) := by
     simpa only [pow_one] using pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (Nat.succ_pos n)
-  have hM := abs_shiftedMoment_linearCombination_le_envelope hL hLm c hu₀ hmax
-  rw [Nat.cast_succ] at hM
+  have hM := henv u hu₀
   have hW : 0 ≤ thetaOrthantWeight X u := Real.exp_nonneg _
   calc
     _ ≤ ((2*Real.exp u)*(n+1)*F * (((m:ℝ)+u)*(1+u)^m)) *
           (Real.exp (4*(n:ℝ)*u)*∏ j, (1+Real.exp (4*v j))) * thetaOrthantWeight X u := by
-      unfold shiftSliceDensity
-      rw [← mul_assoc ((2*Real.exp u)*(n+1)*F) ((m:ℝ)+u) ((1+u)^m)]
+      unfold shiftSliceDensityWith
       exact mul_le_mul_of_nonneg_right (mul_le_mul hM hV (by positivity) (by positivity))
         (by unfold thetaOrthantWeight; positivity)
     _ ≤ ((2*Real.exp u)*(n+1)*F * ((m:ℝ)*Real.exp (((m:ℝ)+1)*u))) *
@@ -89,6 +98,47 @@ private theorem shiftSlice_density_tail_le {n L m : ℕ} (hL : 1 ≤ L)
             Real.exp (4*((m:ℝ)+1)*u-Real.exp (4*u)) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
+/-- The same Gamma upper envelope applies to any continuous scalar
+column combination satisfying the common polynomial envelope. -/
+theorem shiftSlice_tail_mass_upper_of_envelope {n m : ℕ} (hm : 2*(n+1) ≤ m)
+    (f : ℝ → ℝ) (v : Fin n → ℝ) {F X B : ℝ}
+    (hF : 0 ≤ F) (hf : Continuous f)
+    (henv : ∀ y, 0 ≤ y →
+      |f y| ≤ (2*Real.exp y)*(n+1)*F*(((m:ℝ)+y)*(1+y)^m))
+    (hX : 2 ≤ X) (hB : 0 ≤ B) :
+    IntegrableOn (shiftSliceDensityWith f v X) (Ioi 0) ∧
+    (∫ u in Ioi B, shiftSliceDensityWith f v X u) ≤
+      (m:ℝ)*(n+1)*2^(n+1)*(F*∏ j, (1+Real.exp (4*v j))) *
+        (m.factorial:ℝ)*Real.exp (-X*Real.exp (4*B)/2) := by
+  let g (u : ℝ) := 4*Real.exp (4*((m:ℝ)+1)*u-Real.exp (4*u))
+  let C (Y : ℝ) := (m:ℝ)*(n+1)*2^(n+1)*(F*∏ j, (1+Real.exp (4*v j))) *
+    Real.exp (-X*Real.exp (4*Y)/2)
+  have hC (Y : ℝ) : 0 ≤ C Y := by dsimp [C]; positivity
+  have hg := exp_four_gamma_envelope m
+  have hcont : Continuous (shiftSliceDensityWith f v X) := by
+    unfold shiftSliceDensityWith thetaOrthantWeight
+    fun_prop
+  have hInt : IntegrableOn (shiftSliceDensityWith f v X) (Ioi 0) := by
+    apply (hg.1.const_mul (C 0)).mono' hcont.aestronglyMeasurable
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+    rw [Real.norm_eq_abs, abs_of_nonneg (shiftSliceDensityWith_nonneg f v X u)]
+    exact shiftSlice_densityWith_tail_le hm f v hF henv hX le_rfl hu
+  refine ⟨hInt, ?_⟩
+  have hsub : Ioi B ⊆ Ioi 0 := fun _ hu => hB.trans_lt hu
+  have hCg : IntegrableOn (fun u => (C B)*g u) (Ioi 0) := hg.1.const_mul (C B)
+  calc
+    _ ≤ ∫ u in Ioi B, (C B)*g u := by
+      apply integral_mono_ae (hInt.mono_set hsub) (hCg.mono_set hsub)
+      filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+      exact shiftSlice_densityWith_tail_le hm f v hF henv hX hB hu
+    _ ≤ ∫ u in Ioi (0:ℝ), (C B)*g u :=
+      setIntegral_mono_set hCg
+        (Eventually.of_forall (fun _ => mul_nonneg (hC _) (by dsimp [g]; positivity)))
+        (Eventually.of_forall hsub)
+    _ = (C B) * ∫ u in Ioi (0:ℝ), g u := integral_const_mul _ _
+    _ ≤ (C B)*(m.factorial:ℝ) := mul_le_mul_of_nonneg_left hg.2 (hC _)
+    _ = _ := by dsimp [C]; ring
+
 /-- The tail of the normalized one-coordinate density satisfies the upper
 bound in §4.1, with the explicit Gamma factorial. -/
 theorem shiftSlice_tail_mass_upper {n L m : ℕ} (hL : 2 ≤ L)
@@ -100,37 +150,19 @@ theorem shiftSlice_tail_mass_upper {n L m : ℕ} (hL : 2 ≤ L)
     (∫ u in Ioi B, shiftSliceDensity L c v X u) ≤
       (m:ℝ)*(n+1)*2^(n+1)*(F*∏ j, (1+Real.exp (4*v j))) *
         (m.factorial:ℝ)*Real.exp (-X*Real.exp (4*B)/2) := by
-  let g (u : ℝ) := 4*Real.exp (4*((m:ℝ)+1)*u-Real.exp (4*u))
-  let C (Y : ℝ) := (m:ℝ)*(n+1)*2^(n+1)*(F*∏ j, (1+Real.exp (4*v j))) *
-    Real.exp (-X*Real.exp (4*Y)/2)
-  have hC (Y : ℝ) : 0 ≤ C Y := by dsimp [C]; positivity
-  have hg := exp_four_gamma_envelope m
-  have hcont : Continuous (shiftSliceDensity L c v X) := by
-    unfold shiftSliceDensity thetaOrthantWeight
+  let f (u : ℝ) := ∑ j : Fin (n+1), c j * shiftedMoment (L+j.val-1) u
+  have hf : Continuous f := by
     have hM (j : Fin (n+1)) : Continuous (shiftedMoment (L+j.val-1)) := by
       rw [show L+j.val-1 = (L+j.val-2)+1 by omega]
       exact continuous_shiftedMoment_succ _
+    unfold f
     fun_prop
-  have hInt : IntegrableOn (shiftSliceDensity L c v X) (Ioi 0) := by
-    apply (hg.1.const_mul (C 0)).mono' hcont.aestronglyMeasurable
-    filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
-    rw [Real.norm_eq_abs, abs_of_nonneg (shiftSliceDensity_nonneg L c v X u)]
-    exact shiftSlice_density_tail_le (by omega) hm hLm c v hF hmax hX le_rfl hu
-  refine ⟨hInt, ?_⟩
-  have hsub : Ioi B ⊆ Ioi 0 := fun _ hu => hB.trans_lt hu
-  have hCg : IntegrableOn (fun u => (C B)*g u) (Ioi 0) := hg.1.const_mul (C B)
-  calc
-    _ ≤ ∫ u in Ioi B, (C B)*g u := by
-      apply integral_mono_ae (hInt.mono_set hsub) (hCg.mono_set hsub)
-      filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
-      exact shiftSlice_density_tail_le (by omega) hm hLm c v hF hmax hX hB hu
-    _ ≤ ∫ u in Ioi (0:ℝ), (C B)*g u :=
-      setIntegral_mono_set hCg
-        (Eventually.of_forall (fun _ => mul_nonneg (hC _) (by dsimp [g]; positivity)))
-        (Eventually.of_forall hsub)
-    _ = (C B) * ∫ u in Ioi (0:ℝ), g u := integral_const_mul _ _
-    _ ≤ (C B)*(m.factorial:ℝ) := mul_le_mul_of_nonneg_left hg.2 (hC _)
-    _ = _ := by dsimp [C]; ring
+  exact shiftSlice_tail_mass_upper_of_envelope hm f v hF hf
+    (fun u hu => by
+      simpa only [f, Nat.cast_succ, mul_assoc] using abs_shiftedMoment_linearCombination_le_envelope
+        (by omega : 1 ≤ L) hLm c hu hmax) hX hB
+
+#print axioms shiftSlice_tail_mass_upper_of_envelope
 
 #print axioms shiftSlice_tail_mass_upper
 

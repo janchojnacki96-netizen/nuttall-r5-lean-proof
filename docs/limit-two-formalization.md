@@ -347,6 +347,27 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   jednowymiarowego. Na ogonie dodatkowy czynnik jest ≥2
   i skraca koszt ×2 osłony. Dolna masa odniesienia używa
   oryginalnej sekcji, bez dodatkowego węzła.
+  [LimitTwoModelSharedSliceTail](../Nuttall/LimitTwoModelSharedSliceTail.lean)
+  dowodzi dla każdego fizycznego modelowego pominiętego
+  kofaktora tej samej osłony ćwierci masy bezwzględnej
+  na zewnątrz **tej samej** kostki, pod tymi samymi
+  ograniczeniami stopnia i rozmiaru. Nie podstawia
+  większego progu `log Q` używanego w oddzielnym
+  dowodzie §5. Wspólna dolna masa korzysta wyłącznie
+  z rdzenia `(0,1/3]`, na którym pełna składowa
+  przesunięta i model są identycznymi wielomianami.
+  Górną osłonę gamma i rozwój Laplace’a wydzielono
+  parametrycznie; dotychczasowe sygnatury pozostały
+  bez zmian. [LimitTwoSignedCubeTransfer](../Nuttall/LimitTwoSignedCubeTransfer.lean)
+  wykazuje, że **jeśli** zorientowany integrand ma znak
+  nieujemny na kostce i tamtejszą masę C, to przy
+  względnym ogonie 1/4 pełna masa podpisana mieści się
+  w [2C/3,4C/3]. Przy dwustronnym porównaniu zwartych
+  mas z czynnikiem K daje to transfer ilorazów z
+  czynnikiem `4K²`. Dolnej granicy zorientowanej
+  masy nie wyciąga się z samego ogona. Oba nowe cele
+  oraz dawne lematy osłon mają sprawdzone buildy;
+  raporty nowych deklaracji zawierają standardowe aksjomaty.
   [LimitTwoShiftEntryMass](../Nuttall/LimitTwoShiftEntryMass.lean)
   daje rzeczywistą wersję (3.4) dla sumy modułów wpisów:
   przy `g=M−2(k−1)≥0` osłona ma czynnik

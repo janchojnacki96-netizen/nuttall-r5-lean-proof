@@ -33,9 +33,9 @@ theorem canonicalPrefix_eq_pow_mul_reduce (f : ℕ → ℝ → ℝ) (k : ℕ) (u
 /-- The leading weight at reduction depth d is the quotient of
 three adjacent original prefix Wronskians (or just W_1 at depth 0).
 Strictly positive original prefixes ensure nonzero denominators. -/
-theorem canonicalLeading_eq_prefix_quotient (d n : ℕ) (f : ℕ → ℝ → ℝ) (u : ℝ)
+theorem canonicalLeading_eq_prefix_quotient_of_finiteJet (d n : ℕ) (f : ℕ → ℝ → ℝ) (u : ℝ)
     (hdn : d < n)
-    (hf : ∀ j < n, ContDiffAt ℝ ∞ (f j) u)
+    (hf : ∀ j < n, ContDiffAt ℝ ((n-1:ℕ):ℕ∞ω) (f j) u)
     (hW : ∀ k ≤ n, 0 < canonicalPrefix f k u) :
     (canonicalReduce^[d] f) 0 u =
       if d = 0 then canonicalPrefix f 1 u else
@@ -47,10 +47,13 @@ theorem canonicalLeading_eq_prefix_quotient (d n : ℕ) (f : ℕ → ℝ → ℝ
     have hF : 0 < f 0 u := by simpa using hW 1 (by omega)
     have hrec (k : ℕ) (hk : k < n) :
         canonicalPrefix f (k+1) u = f 0 u^(k+1)*canonicalPrefix g k u :=
-      canonicalPrefix_eq_pow_mul_reduce f k u (fun j hj => (hf j (by omega)).of_le (by simp)) hF.ne'
-    have hG (j : ℕ) (hj : j < n-1) : ContDiffAt ℝ ∞ (g j) u := by
+      canonicalPrefix_eq_pow_mul_reduce f k u
+        (fun j hj => (hf j (by omega)).of_le (by exact_mod_cast (show k ≤ n-1 by omega))) hF.ne'
+    have hG (j : ℕ) (hj : j < n-1) :
+        ContDiffAt ℝ ((n-1-1:ℕ):ℕ∞ω) (g j) u := by
       unfold g canonicalReduce
-      exact ((hf _ (by omega)).div (hf _ (by omega)) hF.ne').derivWithin (by simp)
+      exact ((hf _ (by omega)).div (hf _ (by omega)) hF.ne').derivWithin (by
+        exact_mod_cast (show (n-1-1)+1 ≤ n-1 by omega))
     have hV (k : ℕ) (hk : k ≤ n-1) : 0 < canonicalPrefix g k u := by
       have hh := hW (k+1) (by omega)
       rw [hrec k (by omega)] at hh
@@ -73,6 +76,17 @@ theorem canonicalLeading_eq_prefix_quotient (d n : ℕ) (f : ℕ → ℝ → ℝ
       rw [pow_succ (f 0 u) (d+1), pow_succ (f 0 u) d]
       field_simp [hF', hD, pow_ne_zero]
       <;> ring
+
+/-- The smooth case is the special case used away from knots. -/
+theorem canonicalLeading_eq_prefix_quotient (d n : ℕ) (f : ℕ → ℝ → ℝ) (u : ℝ)
+    (hdn : d < n)
+    (hf : ∀ j < n, ContDiffAt ℝ ∞ (f j) u)
+    (hW : ∀ k ≤ n, 0 < canonicalPrefix f k u) :
+    (canonicalReduce^[d] f) 0 u =
+      if d = 0 then canonicalPrefix f 1 u else
+        canonicalPrefix f (d+1) u * canonicalPrefix f (d-1) u / (canonicalPrefix f d u)^2 :=
+  canonicalLeading_eq_prefix_quotient_of_finiteJet d n f u hdn
+    (fun j hj => (hf j hj).of_le (by simp)) hW
 
 /-- Pointwise log errors for genuine leading weights, with precisely
 the same shifted-error convention as the total multiplicity lemma. -/
@@ -114,3 +128,5 @@ end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.canonicalLeading_eq_prefix_quotient
 #print axioms Nuttall.LimitTwo.canonicalLeading_log_diff_le_of_prefix
+
+#print axioms Nuttall.LimitTwo.canonicalLeading_eq_prefix_quotient_of_finiteJet
