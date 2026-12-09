@@ -28,12 +28,12 @@ private theorem ofReal_disk_im {z : ℂ}
 
 /-- The implicit branch used below is the same unique true stationary
 point already built by contraction, not a nominal formal saddle. -/
-theorem eventually_mellinActualEnvelope_strict_concavity_of_RR (T : ℝ) :
+theorem eventually_mellinActualEnvelope_strict_concavity_with_margin_of_RR (T d₀ : ℝ) (hd₀ : 0<d₀) :
     ∃ η R : ℝ, 0<η ∧ 0<R ∧ ∀ᶠ q : ℕ in atTop,
       ∀ r>q+1, reverseSignRegular (psi (2*q)) r → ∀ t∈Ioc (0:ℝ) T,
         ∃ w : ℝ → ℂ,
           (∀ x : ℝ, |x|≤η →
-            mellinPerturbedPhaseZ q t x (w x)=0 ∧
+            w x∈closedBall mellinBaseUpperSaddle d₀ ∧ mellinPerturbedPhaseZ q t x (w x)=0 ∧
               ∀ z∈closedBall mellinBaseUpperSaddle R, mellinPerturbedPhaseZ q t x z=0 → z=w x) ∧
           (∀ x : ℝ, |x|<η →
             let H (v : ℝ) := (mellinPerturbedPhase q t v (w v)).re
@@ -44,16 +44,17 @@ theorem eventually_mellinActualEnvelope_strict_concavity_of_RR (T : ℝ) :
   obtain ⟨R,e,D,hR,he,hD,HA⟩ := eventually_mellinActualUpperSaddle_existsUnique_of_RR T
   obtain ⟨R',κ,M,hR',hκ,hM,HB⟩ := eventually_mellinPerturbedPhase_curvature_and_third_of_RR T
   let c := mellinSaddleHeight/2
-  let d := min (R/2) (min (R'/2) (mellinSaddleHeight/8))
+  let d := min d₀ (min (R/2) (min (R'/2) (mellinSaddleHeight/8)))
   let η := min e (d/(4*D))
   have hc : 0<c := half_pos mellinSaddleHeight_pos
-  have hd : 0<d := lt_min (half_pos hR) (lt_min (half_pos hR') (by positivity [mellinSaddleHeight_pos]))
+  have hd : 0<d := lt_min hd₀ (lt_min (half_pos hR) (lt_min (half_pos hR') (by positivity [mellinSaddleHeight_pos])))
   have hη : 0<η := lt_min he (by positivity)
   have hηe : η≤e := min_le_left ..
   have hηD : η≤d/(4*D) := min_le_right ..
-  have hdR : d≤R/2 := min_le_left ..
-  have hdR' : d≤R'/2 := (min_le_right ..).trans (min_le_left ..)
-  have hdc : d≤mellinSaddleHeight/8 := (min_le_right ..).trans (min_le_right ..)
+  have hd_d₀ : d≤d₀ := min_le_left ..
+  have hdR : d≤R/2 := (min_le_right ..).trans (min_le_left ..)
+  have hdR' : d≤R'/2 := (min_le_right ..).trans ((min_le_right ..).trans (min_le_left ..))
+  have hdc : d≤mellinSaddleHeight/8 := (min_le_right ..).trans ((min_le_right ..).trans (min_le_right ..))
   refine ⟨η,R,hη,hR,?_⟩
   filter_upwards [HA,HB,eventually_thetaJacobiRootStrip_scaled_of_RR T c hc,
     eventually_thetaJacobiRootMass_le_of_RR T (d/(4*D)) (by positivity),eventually_criticalFloor_bounds]
@@ -90,7 +91,10 @@ theorem eventually_mellinActualEnvelope_strict_concavity_of_RR (T : ℝ) :
   have hDer (z : ℂ) (hz : c≤|z.im|) : deriv P z=mellinPerturbedPhaseZ q t 0 z :=
     (hasDerivAt_mellinPerturbedPhase hc hA hz (fun ρ hρ =>
       (HStrip ρ hρ).trans (by linarith only [mul_pos hA hc]))).deriv
-  refine ⟨w,fun x hx => (hData x (abs_le.mp hx)).2,?_⟩
+  refine ⟨w,?_,?_⟩
+  · intro x hx
+    have H := hData x (abs_le.mp hx)
+    exact ⟨closedBall_subset_closedBall (by linarith only [hd_d₀,hd]) H.1,H.2⟩
   intro x hx H J
   have hxI : x∈I := abs_le.mp hx.le
   have hW := (hData x hxI).1
@@ -149,6 +153,25 @@ theorem eventually_mellinActualEnvelope_strict_concavity_of_RR (T : ℝ) :
   have JJ : J=deriv (deriv P) (w x) := congrFun second_phase_deriv_eq (w x)
   rw [JJ]
   exact hWH.congr_of_eventuallyEq hFE.deriv.symm
+
+theorem eventually_mellinActualEnvelope_strict_concavity_of_RR (T : ℝ) :
+    ∃ η R : ℝ, 0<η ∧ 0<R ∧ ∀ᶠ q : ℕ in atTop,
+      ∀ r>q+1, reverseSignRegular (psi (2*q)) r → ∀ t∈Ioc (0:ℝ) T,
+        ∃ w : ℝ → ℂ,
+          (∀ x : ℝ, |x|≤η →
+            mellinPerturbedPhaseZ q t x (w x)=0 ∧
+              ∀ z∈closedBall mellinBaseUpperSaddle R, mellinPerturbedPhaseZ q t x z=0 → z=w x) ∧
+          (∀ x : ℝ, |x|<η →
+            let H (v : ℝ) := (mellinPerturbedPhase q t v (w v)).re
+            let J := (iteratedDeriv 2 (mellinPerturbedPhase q t 0)) (w x)
+            HasDerivAt H ((w x).re/4) x ∧
+            HasDerivAt (deriv H) (((-(4:ℂ)*J)⁻¹).re/4) x ∧
+              ((-(4:ℂ)*J)⁻¹).re/4<0) := by
+  obtain ⟨η,R,hη,hR,H⟩ := eventually_mellinActualEnvelope_strict_concavity_with_margin_of_RR T 1 zero_lt_one
+  refine ⟨η,R,hη,hR,?_⟩
+  filter_upwards [H] with q HQ r hr hRR t ht
+  obtain ⟨w,Hw,H⟩ := HQ r hr hRR t ht
+  exact ⟨w,fun x hx => (Hw x hx).2,H⟩
 
 /-- The true moving axial point is the unique maximum of the physical
 real envelope near the saddle. Its Lipschitz rate is uniform in time,

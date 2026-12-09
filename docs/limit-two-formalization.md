@@ -1106,8 +1106,23 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   jedyną górną gałęzią siodła i formalnie dowodzi ścisłej
   wklęsłości obwiedni. Na wspólnym małym otwartym przedziale
   (x) ruchomy punkt osiowy jest jedynym maksimum.
-  Nie wyprowadzono jeszcze ostrych dwustronnych stałych
-  krzywizny potrzebnych do względnej dominacji (12.1).
+  Dwustronne stałe krzywizny podaje kolejny moduł.
+
+- [LimitTwoMellinWindows](../Nuttall/LimitTwoMellinWindows.lean)
+  formalizuje ścisłą rozłączność okien wszystkich różnych
+  dodatnich indeksów i porównanie przyrostów skorygowanego
+  czasu (4t-x_*(t)) z przyrostami zwykłego czasu.
+- [LimitTwoMellinCurvature](../Nuttall/LimitTwoMellinCurvature.lean)
+  daje rzeczywiste jednostajne dwustronne granice
+  (3gamma/4le-H_q''le5gamma/4) dla małego, stałego
+  zakresu (x), gdzie (gamma=1/(1+(pi/2)^2)).
+- [LimitTwoMellinDominance](../Nuttall/LimitTwoMellinDominance.lean)
+  dowodzi (12.1) dla bliskich modów: przy rzeczywistym
+  środku (x_*(t)) i oknie głównego modu (n), obwiednia
+  każdego innego bliskiego modu (m) traci co najmniej
+  stałą razy (((m-n)/n)^2) względem tej obwiedni modu (n).
+  To jest porównanie fazowych obwiedni, jeszcze nie kontrola
+  sumy rzeczywistych modów ani ich znaków.
 
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
