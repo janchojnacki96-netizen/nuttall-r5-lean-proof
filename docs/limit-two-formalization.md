@@ -1124,6 +1124,26 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   To jest porównanie fazowych obwiedni, jeszcze nie kontrola
   sumy rzeczywistych modów ani ich znaków.
 
+- [LimitTwoMellinOscillation](../Nuttall/LimitTwoMellinOscillation.lean)
+  utożsamia odwinięty kąt z rzeczywistym cosinusem w
+  znormalizowanej asymptotyce bliskiego modu. Kontrola fazy
+  z (11.4) działa dla prawdziwego, poruszającego się siodła:
+  po podzieleniu pochodnej kąta przez (a), różnica od
+  (8/pi) jest najwyżej (arepsilon+C/log q) na
+  odpowiednio małym stałym zakresie (x). W rachunku
+  pochodnej wystarcza Lipschitzowska ścieżka siodła:
+  jej wkład jest kwadratowy dzięki stacjonarności.
+- [LimitTwoMellinUniformUpper](../Nuttall/LimitTwoMellinUniformUpper.lean)
+  daje górną osłonę **lokalnego odcinka** Gaussa ze stałą
+  niezależną od późniejszego wyboru przedziału czasu.
+  Nie utożsamia jej jeszcze z osłoną całego modu.
+- [LimitTwoMellinSignSamples](../Nuttall/LimitTwoMellinSignSamples.lean)
+  formalizuje wydobycie uporządkowanych próbek o
+  naprzemiennych znakach przy kolejnych wielokrotnościach
+  (pi), pod warunkiem błędu nie większego niż połowa
+  dodatniej amplitudy. To warunek do udowodnienia dla sumy
+  modów; nie jest nowym założeniem w twierdzeniu granicznym.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -1157,7 +1177,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    oraz wykładniczy ubytek na obejściu i osi poza otoczeniem siodła.
    Znormalizowana (11.3) działa na faktycznych modach o \(x_n\to0\).
    Ruchome maksimum i wolny ruch środka są sprawdzone (11.2).
-   Pozostają kontrola fazy i pozostałych modów oraz więcej niż a zmian znaku
+   Faza (11.4) i porównanie obwiedni (12.1) są sprawdzone.
+   Pozostają kontrola sumy pozostałych modów oraz więcej niż a zmian znaku
    na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
 

@@ -88,12 +88,12 @@ private theorem iteratedDeriv_mellinBasePhase_three {z : ℂ} (hz : z.im≠0) (x
 /-- One fixed upper disk has a positive real second derivative and
 a uniform third derivative bound for the *actual* perturbed phase.
 The bounds hold uniformly in x, physical t, and large q under RR. -/
-theorem eventually_mellinPerturbedPhase_curvature_and_third_of_RR (T : ℝ) :
-    ∃ R κ K : ℝ, 0<R ∧ 0<κ ∧ 0<K ∧
+theorem eventually_mellinPerturbedPhase_curvature_and_third_fixed_of_RR (T : ℝ) :
+    ∃ R K : ℝ, 0<R ∧ 0<K ∧
       ∀ᶠ q : ℕ in atTop,
         ∀ r>q+1, reverseSignRegular (psi (2*q)) r →
           ∀ t∈Ioc (0:ℝ) T, ∀ x : ℝ, ∀ z∈closedBall mellinBaseUpperSaddle R,
-            κ ≤ (iteratedDeriv 2 (mellinPerturbedPhase q t x) z).re ∧
+            Real.pi^2/256 ≤ (iteratedDeriv 2 (mellinPerturbedPhase q t x) z).re ∧
             ‖iteratedDeriv 3 (mellinPerturbedPhase q t x) z‖≤K := by
   let w := mellinBaseUpperSaddle
   let c := mellinSaddleHeight/2
@@ -136,7 +136,7 @@ theorem eventually_mellinPerturbedPhase_curvature_and_third_of_RR (T : ℝ) :
   have hε : 0<ε := lt_min (by positivity) (by positivity)
   let K := 2*c⁻¹^3+c⁻¹^2/4+1
   have hK : 0<K := by unfold K; positivity
-  refine ⟨R,κ,K,hR,hκ,hK,?_⟩
+  refine ⟨R,K,hR,hK,?_⟩
   filter_upwards [HC₂,HC₃,eventually_thetaJacobiRootMass_le_of_RR T ε hε,
     eventually_thetaJacobiRootStrip_scaled_of_RR T c hc,eventually_criticalFloor_bounds]
     with q HQ₂ HQ₃ HQM HQS HF r hr hRR t ht x z hz
@@ -172,6 +172,7 @@ theorem eventually_mellinPerturbedPhase_curvature_and_third_of_RR (T : ℝ) :
       ((Complex.abs_re_le_norm _).trans HB2)
     unfold a at HH
     rw [Complex.ofReal_natCast] at HH
+    change κ ≤ _
     linarith only [HB,HH]
   · rw [iteratedDeriv_mellinPerturbedPhase hc ha hIm hSector (by norm_num),iteratedDeriv_mellinBasePhase_three hZi]
     apply (norm_add_le _ _).trans
@@ -182,6 +183,17 @@ theorem eventually_mellinPerturbedPhase_curvature_and_third_of_RR (T : ℝ) :
     rw [norm_mul,norm_pow,norm_div,norm_pow]
     norm_num
     gcongr
+
+/-- Same curvature and third-order bound with an abstract positive lower constant. -/
+theorem eventually_mellinPerturbedPhase_curvature_and_third_of_RR (T : ℝ) :
+    ∃ R κ K : ℝ, 0<R ∧ 0<κ ∧ 0<K ∧
+      ∀ᶠ q : ℕ in atTop,
+        ∀ r>q+1, reverseSignRegular (psi (2*q)) r →
+          ∀ t∈Ioc (0:ℝ) T, ∀ x : ℝ, ∀ z∈closedBall mellinBaseUpperSaddle R,
+            κ ≤ (iteratedDeriv 2 (mellinPerturbedPhase q t x) z).re ∧
+            ‖iteratedDeriv 3 (mellinPerturbedPhase q t x) z‖≤K := by
+  obtain ⟨R,K,hR,hK,H⟩ := eventually_mellinPerturbedPhase_curvature_and_third_fixed_of_RR T
+  exact ⟨R,Real.pi^2/256,K,hR,by positivity [Real.pi_pos],hK,H⟩
 
 end Nuttall.LimitTwo
 

@@ -36,19 +36,21 @@ private theorem verticalTaylorDerivative_hasDerivAt {f : ℂ → ℂ} {w : ℂ} 
 through an actual stationary point in the upper disk. This supplies
 the phase inputs of the local Gaussian lemma, not the amplitude or
 the off-saddle parts of the contour. -/
-theorem eventually_mellinLocalTaylor_of_RR (T : ℝ) :
-    ∃ R δ κ M : ℝ, 0<R ∧ 0<δ ∧ 0<κ ∧ 0<M ∧
+theorem eventually_mellinLocalTaylor_fixed_of_RR (T : ℝ) :
+    ∃ R δ M : ℝ, 0<R ∧ 0<δ ∧ 0<M ∧
       ∀ᶠ q : ℕ in atTop,
         ∀ r>q+1, reverseSignRegular (psi (2*q)) r →
           ∀ t∈Ioc (0:ℝ) T, ∀ x : ℝ, ∀ w ∈ closedBall mellinBaseUpperSaddle R,
             mellinPerturbedPhaseZ q t x w=0 →
             let f := mellinPerturbedPhase q t x
             let d := iteratedDeriv 2 f w/2
-            κ ≤ d.re ∧
+            Real.pi^2/512 ≤ d.re ∧
             ∀ y : ℝ, |y|≤δ →
               let φ := f (w+(y:ℂ)*Complex.I)-f w
-              ‖φ+d*(y:ℂ)^2‖ ≤ M*|y|^3 ∧ φ.re ≤ -(κ/2)*y^2 := by
-  obtain ⟨R₀,κ₀,M,hR₀,hκ₀,hM,H⟩ := eventually_mellinPerturbedPhase_curvature_and_third_of_RR T
+              ‖φ+d*(y:ℂ)^2‖ ≤ M*|y|^3 ∧ φ.re ≤ -(Real.pi^2/1024)*y^2 := by
+  obtain ⟨R₀,M,hR₀,hM,H⟩ := eventually_mellinPerturbedPhase_curvature_and_third_fixed_of_RR T
+  let κ₀ := Real.pi^2/256
+  have hκ₀ : 0<κ₀ := by unfold κ₀; positivity [Real.pi_pos]
   let c := mellinSaddleHeight/2
   let R := min (R₀/2) (c/4)
   let κ := κ₀/2
@@ -57,7 +59,7 @@ theorem eventually_mellinLocalTaylor_of_RR (T : ℝ) :
   have hR : 0<R := lt_min (half_pos hR₀) (by positivity)
   have hκ : 0<κ := half_pos hκ₀
   have hδ : 0<δ := lt_min hR (by positivity)
-  refine ⟨R,δ,κ,M,hR,hδ,hκ,hM,?_⟩
+  refine ⟨R,δ,M,hR,hδ,hM,?_⟩
   filter_upwards [H,eventually_thetaJacobiRootStrip_scaled_of_RR T c hc,eventually_criticalFloor_bounds]
     with q HQ HS HF r hr hRR t ht x w hw hCrit f d
   have ha : 0 < (criticalWindowRadius q:ℝ) := by
@@ -95,7 +97,8 @@ theorem eventually_mellinLocalTaylor_of_RR (T : ℝ) :
     change κ ≤ (iteratedDeriv 2 f w/2).re
     rw [show (2:ℂ)=((2:ℝ):ℂ) by norm_num,Complex.div_ofReal_re]
     exact (div_le_div_of_nonneg_right hDW (show (0:ℝ)≤2 by norm_num))
-  refine ⟨hDR,?_⟩
+  refine ⟨?_,?_⟩
+  · convert hDR using 1 <;> unfold κ κ₀ <;> ring
   intro y hy φ
   let g (y : ℝ) := f (w+(y:ℂ)*Complex.I)-f w
   let g₁ := verticalTaylorDerivative f w 1
@@ -132,10 +135,33 @@ theorem eventually_mellinLocalTaylor_of_RR (T : ℝ) :
     unfold d
     ring
   refine ⟨HT',?_⟩
+  have Eκ : κ/2=Real.pi^2/1024 := by unfold κ κ₀; ring
+  rw [← Eκ]
   refine complex_saddle_taylor_curvature hκ.le hDR
     (err:=φ+d*(y:ℂ)^2) (by ring) HT' ?_
   have HE := (le_div_iff₀ (mul_pos (by norm_num) hM)).mp (hy.trans (min_le_right ..))
   linarith only [HE]
+
+/-- Same local Taylor result using an abstract positive curvature. -/
+theorem eventually_mellinLocalTaylor_of_RR (T : ℝ) :
+    ∃ R δ κ M : ℝ, 0<R ∧ 0<δ ∧ 0<κ ∧ 0<M ∧
+      ∀ᶠ q : ℕ in atTop,
+        ∀ r>q+1, reverseSignRegular (psi (2*q)) r →
+          ∀ t∈Ioc (0:ℝ) T, ∀ x : ℝ, ∀ w ∈ closedBall mellinBaseUpperSaddle R,
+            mellinPerturbedPhaseZ q t x w=0 →
+            let f := mellinPerturbedPhase q t x
+            let d := iteratedDeriv 2 f w/2
+            κ ≤ d.re ∧
+            ∀ y : ℝ, |y|≤δ →
+              let φ := f (w+(y:ℂ)*Complex.I)-f w
+              ‖φ+d*(y:ℂ)^2‖ ≤ M*|y|^3 ∧ φ.re ≤ -(κ/2)*y^2 := by
+  obtain ⟨R,δ,M,hR,hδ,hM,H⟩ := eventually_mellinLocalTaylor_fixed_of_RR T
+  let κ : ℝ := Real.pi^2/512
+  have hκ : 0<κ := by unfold κ; positivity [Real.pi_pos]
+  refine ⟨R,δ,κ,M,hR,hδ,hκ,hM,?_⟩
+  filter_upwards [H] with q HQ r hr hRR t ht x w hw Hstat f d
+  have E : κ/2=Real.pi^2/1024 := by unfold κ; ring
+  simpa only [E] using HQ r hr hRR t ht x w hw Hstat
 
 end Nuttall.LimitTwo
 
