@@ -936,7 +936,15 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Używa jednego progu \(x=q/\sqrt{\log q}\) i
   \(M_q\le qx/a+N_q(x;t)\), bez całkowania funkcji liczącej.
   Wersja Lean nie potrzebuje ostrzejszej szybkości z tekstu.
-  Kontrola gałęzi logarytmu należy do kolejnego kroku.
+- [LimitTwoJacobiLog](../Nuttall/LimitTwoJacobiLog.lean)
+  domyka (9.3). Po każdej stronie pasa wybrano logarytm
+  jako sumę różnic logarytmów głównych przesuniętego i
+  bazowego argumentu. Jego eksponenta jest dokładnie
+  rzeczywistym symbolem, także po przejściu fazy przez cięcie
+  głównego logarytmu całego iloczynu. Każda ustalona dodatnia
+  pochodna względem skalowanej zmiennej ma osłonę
+  \(D_kM_q=o(a)\). Wynik nie twierdzi jeszcze ciągłości
+  wyboru tej gałęzi względem czasu ani osłon osiowych z (9.4).
 
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
@@ -959,7 +967,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    w tym przypadek brzegowy, jest sprawdzone przy RR.
    (9.1) i utożsamienie z rzeczywistym symbolem są sprawdzone.
    Ilościowe (9.5), liczenie pierwiastków i wniosek \(M_q=o(a)\) z (9.2)
-   są sprawdzone. Pozostają kontrola logarytmu i jego pochodnych (9.3)–(9.4).
+   są sprawdzone. Pochodne i gałąź względem położenia z (9.3) są sprawdzone.
+   Pozostają osłony osiowe i ciągłość względem czasu z (9.4).
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2) i dokładną inwersję (11.1)
