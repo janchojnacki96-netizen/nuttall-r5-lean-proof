@@ -392,11 +392,31 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   kanonicznej i dokładne krotności: ważona suma trzech
   przesuniętych błędów kosztuje czynnik 4, a
   `Σ(i+1)zⁱ≤(1−z)⁻²` dla (0≤z<1). Zostają
-  jednostajne oszacowanie ważonej sumy na kostce,
   reprezentacja dowolnych wybranych kolumn przez
   rzeczywiste wagi oraz podpisane porównanie mas.
-  Dwa cele Lean zbudowano razem (3775 zadań), z wyłącznie
-  standardowymi aksjomatami w raportach nowych twierdzeń.
+  [LimitTwoShiftWeightedBudget](../Nuttall/LimitTwoShiftWeightedBudget.lean)
+  domyka jednostajne oszacowanie ważone: dla dostatecznie
+  dużego r, długości rodziny p≤r i indeksu bazowego L≥r
+  istnieje wspólna nieujemna obwiednia Uᵢ błędów
+  logarytmów wrońskianów prefiksów. Każde Uᵢ obowiązuje
+  dla wszystkich 0<u≤B poza węzłami, niezależnie od
+  tego, które u wybierze dana iterowana całka, a
+  `Σᵢ(p−i)Uᵢ≤26000`. Zachowano oryginalny próg
+  `B=log(8r log(384r))/4`, rzeczywiste marginesy
+  operatorowe pełnej rodziny i modelu oraz zaniki
+  geometryczne w (L-(i+1)). Składnik wcześniejszych
+  przesunięć po zsumowaniu dąży do zera. Nie wnioskujemy
+  jeszcze z tego o znaku ani ilorazie pominiętych minorów.
+  [LimitTwoCanonicalAnchorIteration](../Nuttall/LimitTwoCanonicalAnchorIteration.lean)
+  weryfikuje przy u=0 każdą skończoną głębokość rzeczywistej
+  operacji iloraz/pochodna dla pełnej theta i modelu. Po
+  podzieleniu przez kolumnę bazową dodatnio indeksowane
+  ilorazy mają prawą granicę 0: czynnik u do potęgi
+  danego indeksu jest mnożony przez analityczny czynnik o
+  dodatniej wartości stałej. Nie zakłada się ciągłości
+  najwyższych pochodnych w dodatnich węzłach.
+  Kompilacja obu nowych celów: 3799 zadań; wyłącznie
+  standardowe aksjomaty w raportach nowych deklaracji.
   Dla licznika deficytu 1 (`m=2P−1`) ostatni blok ma
   `g=m−P−k=−1` przy `k=P`, podczas gdy osłona przesunięć
   w (3.4) zakłada `g≥0`. Zamiast jej rozszerzać bez dowodu,
