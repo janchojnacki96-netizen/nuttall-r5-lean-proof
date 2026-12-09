@@ -338,8 +338,25 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   istniejące sumowanie theta przy skali `X_j/h`: pod punktowymi
   hipotezami otrzymuje czynnik `h²√h` przy wspólnej majorancie.
   Sprawdza zachowanie dalekości z progiem δ/2 po zmianie rzędu
-  oraz końcowe skończone oszacowanie wykładnicze. Nadal trzeba
-  wyprowadzić punktowe granice z okręgów Cauchy'ego dla modów theta.
+  oraz końcowe skończone oszacowanie wykładnicze.
+  [LimitTwoFarModeCauchy](../Nuttall/LimitTwoFarModeCauchy.lean) wykorzystuje
+  rzeczywiste oszacowania z dwóch okręgów do ograniczenia sumy
+  modułów współczynników Cauchy'ego. Następnie
+  [LimitTwoFarModeDerivatives](../Nuttall/LimitTwoFarModeDerivatives.lean)
+  przelicza współczynniki na pochodne `W5.phiSummand`.
+  Deklaracja `exists_far_theta_derivative_abs_tsum_le` dowodzi (10.3):
+  dla każdego ustalonego rzeczywistego przedziału domkniętego i δ > 0
+  istnieją stałe C, γ > 0, wspólne dla wszystkich t w przedziale
+  i wszystkich h ≥ 1. Suma bezwzględnych pochodnych modów o
+  `|log(Xⱼ/(h·2/π))| ≥ δ` jest zbieżna i nie przekracza
+  `C h²√h · h! (π/8)⁻ʰ exp(−γh)`. Granice obejmują równość z δ.
+  Weryfikacja: `lake build Nuttall.LimitTwoFarModeCauchy` na zwykłym
+  checkoutcie; `lake build Nuttall.LimitTwoFarModeDerivatives` na kopii
+  z zawężonymi importami mathlib w `W5.Statement` i
+  `W5.SingleSummandCalculus` (bez zmian deklaracji). Oba nowe pliki były
+  identyczne z wersją publikowaną. Nie uruchomiono pełnego `lake build Nuttall`.
+  Nadal trzeba podstawić obwiednię współczynników z §7 oraz
+  sprawdzić asymptotyczne przejście dla zmiennych h = a−l w (10.4).
 
 - **§11, pionowe oszacowanie i czynnik gamma.**
   [LimitTwoMellinGamma](../Nuttall/LimitTwoMellinGamma.lean) dowodzi
