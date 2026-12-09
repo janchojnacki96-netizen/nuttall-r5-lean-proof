@@ -1079,6 +1079,17 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   To postać (11.3) na kurczących się oknach (x_n\to0),
   nie twierdzenie jednostajne na całym stałym zakresie (x).
 
+- [LimitTwoMellinAxialStationary](../Nuttall/LimitTwoMellinAxialStationary.lean)
+  dla fizycznego RR dowodzi istnienia i jednoznaczności
+  rzeczywistej pary ((y,x)) z (z=iy) blisko (z_+)
+  i dokładnym równaniem stacjonarnym. Zarówno (y-y_+),
+  jak i (x) są jednostajnie małe dla rosnącego (q).
+  Wykorzystano dolną osłonę pochodnej równania
+  urojonego w (y), a równanie rzeczywiste rozwiązano
+  dokładnie przez liniowy współczynnik (x/4).
+  Kontrola ruchu w czasie i identyfikacja z maksimum
+  obwiedni pozostają odrębne.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
