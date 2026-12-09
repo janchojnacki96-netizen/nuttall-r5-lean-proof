@@ -1,3 +1,4 @@
+import Nuttall.LimitTwoGeronimusHankelProduct
 import Nuttall.LimitTwoModeCofactorSigns
 import Nuttall.LimitTwoCoefficientTransfer
 import Nuttall.LimitTwoGeronimusScalar
@@ -127,13 +128,16 @@ private theorem cofactor_firstModel_env {Q : ℕ} (hQ : 1 < Q) (j : ℕ) :
 
 /-- Uniform compact bound for the real first-model scalar, now obtained
 from the actual model signs and not from a sign input. -/
-theorem firstModeScalar_mul_columnZero_le_eventually_compact (T : ℝ) :
+theorem firstModeScalar_and_hankelProduct_le_eventually_compact (T : ℝ) :
     ∀ᶠ Q : ℕ in atTop, ∀ hQ₀ : 0 < Q, ∀ t ∈ Icc (0:ℝ) T,
       let h := firstModeMoment t
       let c := firstInverseColumn h Q
       let C := firstInverseColumn h (Q+1)
       let d := columnDifference c C
       |momentPair h 0 d / d 0| * |c ⟨0,hQ₀⟩| ≤
+        336*modeCofactorShapeConst*(Q:ℝ)^3/Real.log Q ∧
+      |scalarHankelDet h (Q+1) 0 / scalarHankelDet h Q 2| *
+        |scalarHankelDet h (Q-1) 3 / scalarHankelDet h Q 1| ≤
         336*modeCofactorShapeConst*(Q:ℝ)^3/Real.log Q := by
   obtain ⟨N, hN⟩ := eventually_atTop.1
     (modeCofactorBudgetHyp_eventually_logCut (Real.pi*Real.exp (4*T)))
@@ -195,36 +199,56 @@ theorem firstModeScalar_mul_columnZero_le_eventually_compact (T : ℝ) :
     have HR : mag (Q+1) j.val ≤ F j.val := le_max_right _ _
     simpa only [mul_comm] using (div_le_iff₀ (abs_pos.mpr hC₀)).mp (HH.trans HR)
   have hdiff := normalized_columnDifference_abs_le hQ₀ c C F hd.1 hd.2 hsmall hlarge hF z.succ
-  refine hscalar.trans (hdiff.trans ?_)
-  change max (mag Q 1) (mag (Q+1) 1) ≤ _
-  have hR : (2:ℝ) ≤ Q := by exact_mod_cast (show 2 ≤ Q by omega)
-  have hL := Real.log_pos (show (1:ℝ) < Q by linarith)
-  have hL' := Real.log_pos (show (1:ℝ) < ((Q+1:ℕ):ℝ) by push_cast; linarith)
-  have hlog : Real.log Q ≤ Real.log ((Q+1:ℕ):ℝ) :=
-    Real.log_le_log (by linarith) (by push_cast; linarith)
-  have hConst : 0 ≤ modeCofactorShapeConst := (zero_le_one : (0:ℝ) ≤ 1).trans (le_max_left _ _)
-  have hpow : (((Q+1:ℕ):ℝ))^3 ≤ (2*(Q:ℝ))^3 := by
-    apply pow_le_pow_left₀ (by positivity)
-    push_cast
-    linarith
-  apply max_le
-  · have H : mag Q 1 = 42*modeCofactorShapeConst*(Q:ℝ)^3/Real.log Q := by
-      simp only [mag, pow_one, Nat.factorial_one, Nat.cast_one, div_one]
-      ring
-    rw [H]
-    apply div_le_div_of_nonneg_right _ hL.le
-    nlinarith [mul_nonneg hConst (pow_nonneg (show (0:ℝ) ≤ Q by positivity) 3)]
-  · have H : mag (Q+1) 1 = 42*modeCofactorShapeConst*(((Q+1:ℕ):ℝ))^3/Real.log ((Q+1:ℕ):ℝ) := by
-      simp only [mag, pow_one, Nat.factorial_one, Nat.cast_one, div_one]
-      ring
-    rw [H]
-    refine (div_le_div_of_nonneg_left (by positivity) hL hlog).trans ?_
-    apply div_le_div_of_nonneg_right _ hL.le
-    have HH := mul_le_mul_of_nonneg_left hpow (show 0 ≤ 42*modeCofactorShapeConst by positivity)
-    nlinarith
+  have Hbound : |momentPair h 0 d / d 0| * |c z| ≤
+      336*modeCofactorShapeConst*(Q:ℝ)^3/Real.log Q := by
+    refine hscalar.trans (hdiff.trans ?_)
+    change max (mag Q 1) (mag (Q+1) 1) ≤ _
+    have hR : (2:ℝ) ≤ Q := by exact_mod_cast (show 2 ≤ Q by omega)
+    have hL := Real.log_pos (show (1:ℝ) < Q by linarith)
+    have hL' := Real.log_pos (show (1:ℝ) < ((Q+1:ℕ):ℝ) by push_cast; linarith)
+    have hlog : Real.log Q ≤ Real.log ((Q+1:ℕ):ℝ) :=
+      Real.log_le_log (by linarith) (by push_cast; linarith)
+    have hConst : 0 ≤ modeCofactorShapeConst := (zero_le_one : (0:ℝ) ≤ 1).trans (le_max_left _ _)
+    have hpow : (((Q+1:ℕ):ℝ))^3 ≤ (2*(Q:ℝ))^3 := by
+      apply pow_le_pow_left₀ (by positivity)
+      push_cast
+      linarith
+    apply max_le
+    · have H : mag Q 1 = 42*modeCofactorShapeConst*(Q:ℝ)^3/Real.log Q := by
+        simp only [mag, pow_one, Nat.factorial_one, Nat.cast_one, div_one]
+        ring
+      rw [H]
+      apply div_le_div_of_nonneg_right _ hL.le
+      nlinarith [mul_nonneg hConst (pow_nonneg (show (0:ℝ) ≤ Q by positivity) 3)]
+    · have H : mag (Q+1) 1 = 42*modeCofactorShapeConst*(((Q+1:ℕ):ℝ))^3/Real.log ((Q+1:ℕ):ℝ) := by
+        simp only [mag, pow_one, Nat.factorial_one, Nat.cast_one, div_one]
+        ring
+      rw [H]
+      refine (div_le_div_of_nonneg_left (by positivity) hL hlog).trans ?_
+      apply div_le_div_of_nonneg_right _ hL.le
+      have HH := mul_le_mul_of_nonneg_left hpow (show 0 ≤ 42*modeCofactorShapeConst by positivity)
+      nlinarith
+
+  have Hsign := firstModeMomentHankel_signed_pos (a := 2) ht.1 (by omega) (by omega) hG₂
+  have Hnz : scalarHankelDet h Q 2 ≠ 0 := (mul_ne_zero_iff.mp Hsign.ne').2
+  have He := geronimus_scalar_abs_product_eq h hQ₀ hAₙ hAₙ' hd.2 Hnz
+  exact ⟨Hbound, He ▸ Hbound⟩
+
+theorem firstModeScalar_mul_columnZero_le_eventually_compact (T : ℝ) :
+    ∀ᶠ Q : ℕ in atTop, ∀ hQ₀ : 0 < Q, ∀ t ∈ Icc (0:ℝ) T,
+      let h := firstModeMoment t
+      let c := firstInverseColumn h Q
+      let C := firstInverseColumn h (Q+1)
+      let d := columnDifference c C
+      |momentPair h 0 d / d 0| * |c ⟨0,hQ₀⟩| ≤
+        336*modeCofactorShapeConst*(Q:ℝ)^3/Real.log Q :=
+  (firstModeScalar_and_hankelProduct_le_eventually_compact T).mono
+    (fun _ H hQ₀ t ht => (H hQ₀ t ht).1)
 
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.firstModeScalar_mul_columnZero_neg
 
 #print axioms Nuttall.LimitTwo.firstModeScalar_mul_columnZero_le_eventually_compact
+
+#print axioms Nuttall.LimitTwo.firstModeScalar_and_hankelProduct_le_eventually_compact

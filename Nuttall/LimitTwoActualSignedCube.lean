@@ -33,50 +33,27 @@ private theorem shiftedOrthantIntegrand_eq_eval_factor {p : ℕ} (X : ℝ)
   change A.det * _ * _ = A.transpose.det * _
   rw [Matrix.det_transpose, mul_assoc]
 
-/-- At every regular node tuple, the two full signed densities are
-two-sided comparable. Both are exactly zero on diagonal collisions,
-including collisions at positive knots. -/
-theorem eventually_actual_signedDensity_central_compare :
-    ∀ᶠ r : ℕ in atTop, ∀ n a : ℕ, n+1 ≤ r → r ≤ a+1 →
-      ∀ X : ℝ, ∀ q : Fin (n+1), ∀ u : Fin n → ℝ,
-        (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
-        (Function.Injective u → ∀ i, u i ∉ range thetaKnot) →
-        let F := fullModeCofactorIntegrand X a q u
-        let G := modeCofactorSignedDensity X a q u
-        0 ≤ F ∧ 0 ≤ G ∧ F ≤ Real.exp 104000*G ∧ G ≤ Real.exp 104000*F ∧
-        (Function.Injective u → 0 < F ∧ 0 < G) := by
-  filter_upwards [eventually_actualCanonicalOmission_compare, eventually_ge_atTop (10^11:ℕ)]
-    with r hComp hr n a hnr hra X q u hu hKn
-  let B := shiftCriticalCutoff r
-  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
-  have hB : 0 < B := by
-    have H := (shiftCriticalCutoff_large_rank_bounds hr').1
-    dsimp [B]
-    linarith
-  let F (i : Fin n) := shiftedMoment (a+(q.succAbove i).val)
-  let G (i : Fin n) := tailMomentWeight (a+(q.succAbove i).val)
-  change 0 ≤ fullModeCofactorIntegrand X a q u ∧ 0 ≤ modeCofactorSignedDensity X a q u ∧ _
-  rw [modeCofactorSignedDensity_eq_orthant, fullModeCofactorIntegrand]
-  change 0 ≤ shiftedOrthantIntegrand X (fun i _ => F i) u ∧
-    0 ≤ shiftedOrthantIntegrand X (fun i _ => G i) u ∧ _
+/-- Reordering and exact diagonal vanishing for the orthant
+comparison of any two supplied moment families. -/
+private theorem signedOrthantPair_central_compare_of_eval {n : ℕ} {B : ℝ} (X : ℝ)
+    (F G : Fin n → ℝ → ℝ)
+    (hOrdered : ∀ v : Fin n → ℝ, StrictMono v → (∀ i, v i ∈ Ioo 0 B) →
+      (∀ i, v i ∉ range thetaKnot) →
+      0 < canonicalEval F v ∧ 0 < canonicalEval G v ∧
+        canonicalEval F v ≤ Real.exp 104000*canonicalEval G v ∧
+        canonicalEval G v ≤ Real.exp 104000*canonicalEval F v)
+    (u : Fin n → ℝ) (hu : ∀ i, u i ∈ Ioo 0 B)
+    (hKn : Function.Injective u → ∀ i, u i ∉ range thetaKnot) :
+    let A := shiftedOrthantIntegrand X (fun i _ => F i) u
+    let B' := shiftedOrthantIntegrand X (fun i _ => G i) u
+    0 ≤ A ∧ 0 ≤ B' ∧ A ≤ Real.exp 104000*B' ∧ B' ≤ Real.exp 104000*A ∧
+      (Function.Injective u → 0 < A ∧ 0 < B') := by
+  dsimp only
   by_cases hi : Function.Injective u
-  · obtain ⟨b,hb,hbB,hub⟩ := exists_shared_upper hB u hu
-    let σ := Tuple.sort u
+  · let σ := Tuple.sort u
     let v := u ∘ σ
     have hv : StrictMono v := (Tuple.monotone_sort u).strictMono_of_injective (hi.comp σ.injective)
-    have hvJ (i : Fin n) : v i ∈ Ioc 0 b := hub (σ i)
-    have hvK (i : Fin n) : v i ∉ range thetaKnot := hKn hi (σ i)
-    have H := hComp n (a+1) hnr hra b hb hbB q
-    have h₁ := H.1 v hv hvJ hvK
-    have h₂ := H.2 v hv hvJ hvK
-    have hf : 0 < canonicalEval F v := by
-      simpa only [Nat.add_sub_cancel, F] using h₁.1
-    have hg : 0 < canonicalEval G v := by
-      simpa only [Nat.add_sub_cancel, G] using h₁.2.1
-    have hfg : canonicalEval F v ≤ Real.exp 104000*canonicalEval G v := by
-      simpa only [Nat.add_sub_cancel, F, G] using h₁.2.2
-    have hgf : canonicalEval G v ≤ Real.exp 104000*canonicalEval F v := by
-      simpa only [Nat.add_sub_cancel, F, G] using h₂.2.2
+    obtain ⟨hf,hg,hfg,hgf⟩ := hOrdered v hv (fun i => hu (σ i)) (fun i => hKn hi (σ i))
     have hF := shiftedOrthantIntegrand_supplied_pos_of_eval (X := X) hv hf
     have hG := shiftedOrthantIntegrand_supplied_pos_of_eval (X := X) hv hg
     have hV : 0 ≤ (Matrix.vandermonde (fun j => Real.exp (4*v j))).det *
@@ -108,6 +85,75 @@ theorem eventually_actual_signedDensity_central_compare :
       intro i j hij
       exact Matrix.det_vandermonde_ne_zero_iff.1 hv (congrArg (fun x => Real.exp (4*x)) hij)
     simp [shiftedOrthantIntegrand, hV, hi]
+
+/-- At every regular node tuple, the two full signed densities are
+two-sided comparable. Both are exactly zero on diagonal collisions,
+including collisions at positive knots. -/
+theorem eventually_actual_signedDensity_central_compare :
+    ∀ᶠ r : ℕ in atTop, ∀ n a : ℕ, n+1 ≤ r → r ≤ a+1 →
+      ∀ X : ℝ, ∀ q : Fin (n+1), ∀ u : Fin n → ℝ,
+        (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+        (Function.Injective u → ∀ i, u i ∉ range thetaKnot) →
+        let F := fullModeCofactorIntegrand X a q u
+        let G := modeCofactorSignedDensity X a q u
+        0 ≤ F ∧ 0 ≤ G ∧ F ≤ Real.exp 104000*G ∧ G ≤ Real.exp 104000*F ∧
+        (Function.Injective u → 0 < F ∧ 0 < G) := by
+  filter_upwards [eventually_actualCanonicalOmission_compare, eventually_ge_atTop (10^11:ℕ)]
+    with r hComp hr n a hnr hra X q u hu hKn
+  let B := shiftCriticalCutoff r
+  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
+  have hB : 0 < B := by
+    have H := (shiftCriticalCutoff_large_rank_bounds hr').1
+    dsimp [B]
+    linarith
+  let F (i : Fin n) := shiftedMoment (a+(q.succAbove i).val)
+  let G (i : Fin n) := tailMomentWeight (a+(q.succAbove i).val)
+  change 0 ≤ fullModeCofactorIntegrand X a q u ∧ 0 ≤ modeCofactorSignedDensity X a q u ∧ _
+  rw [modeCofactorSignedDensity_eq_orthant, fullModeCofactorIntegrand]
+  change 0 ≤ shiftedOrthantIntegrand X (fun i _ => F i) u ∧
+    0 ≤ shiftedOrthantIntegrand X (fun i _ => G i) u ∧ _
+  apply signedOrthantPair_central_compare_of_eval X F G _ u hu hKn
+  intro v hv hvJ hvK
+  obtain ⟨b,hb,hbB,hub⟩ := exists_shared_upper hB v hvJ
+  have H := hComp n (a+1) hnr hra b hb hbB q
+  have h₁ := H.1 v hv hub hvK
+  have h₂ := H.2 v hv hub hvK
+  simpa only [Nat.add_sub_cancel, F, G] using And.intro h₁.1
+    (And.intro h₁.2.1 (And.intro h₁.2.2 h₂.2.2))
+
+/-- The critical consecutive zero-deficit denominator also has the
+genuine signed central comparison, with no extra omitted-family degree. -/
+theorem eventually_actual_criticalBaseDensity_central_compare :
+    ∀ᶠ r : ℕ in atTop, ∀ X : ℝ, ∀ u : Fin r → ℝ,
+      (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      (Function.Injective u → ∀ i, u i ∉ range thetaKnot) →
+      let F := fullModeCofactorIntegrand X (r-2) (0 : Fin (r+1)) u
+      let G := modeCofactorSignedDensity X (r-2) (0 : Fin (r+1)) u
+      0 ≤ F ∧ 0 ≤ G ∧ F ≤ Real.exp 104000*G ∧ G ≤ Real.exp 104000*F ∧
+        (Function.Injective u → 0 < F ∧ 0 < G) := by
+  filter_upwards [eventually_actualCanonicalFullAndOmission_compare, eventually_ge_atTop (10^11:ℕ)]
+    with r hComp hr X u hu hKn
+  let B := shiftCriticalCutoff r
+  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
+  have hB : 0 < B := by
+    have H := (shiftCriticalCutoff_large_rank_bounds hr').1
+    dsimp [B]
+    linarith
+  let F (i : Fin r) := shiftedMoment (r-1+i.val)
+  let G (i : Fin r) := tailMomentWeight (r-1+i.val)
+  obtain ⟨p, hp⟩ := Nat.exists_eq_succ_of_ne_zero (show r ≠ 0 by omega)
+  subst r
+  have hidx (i : Fin p.succ) : p.succ-2+(i.val+1)=p.succ-1+i.val := by omega
+  dsimp only
+  rw [modeCofactorSignedDensity_eq_orthant, fullModeCofactorIntegrand]
+  simp only [Fin.zero_succAbove, Fin.val_succ, hidx]
+  apply signedOrthantPair_central_compare_of_eval X F G _ u hu hKn
+  intro v hv hvJ hvK
+  obtain ⟨b,hb,hbB,hub⟩ := exists_shared_upper hB v hvJ
+  have H := (hComp p p.succ le_rfl le_rfl b hb hbB).1
+  have h₁ := H.1 v hv hub hvK
+  have h₂ := H.2 v hv hub hvK
+  exact ⟨h₁.1,h₁.2.1,h₁.2.2,h₂.2.2⟩
 
 /-- Restricting the positive orthant to the open cube gives ordinary
 Lebesgue measure on that cube; replacing it by its closure changes
@@ -186,31 +232,27 @@ noncomputable def fullModeSignedCore {n : ℕ} (X B : ℝ) (a : ℕ) (q : Fin (n
 noncomputable def modelModeSignedCore {n : ℕ} (X B : ℝ) (a : ℕ) (q : Fin (n+1)) : ℝ :=
   ∫ u in thetaCentralCube n B, modeCofactorSignedDensity X a q u ∂positiveOrthant n
 
-/-- Almost-everywhere nonnegative signs and strictly positive,
-two-sided comparable actual signed masses on the common cube. -/
-theorem eventually_actual_signedCore_compare :
-    ∀ᶠ r : ℕ in atTop, ∀ n a : ℕ, n+1 ≤ r → r ≤ a+1 →
-      ∀ X : ℝ, Real.pi ≤ X → ∀ q : Fin (n+1),
-        let B := shiftCriticalCutoff r
-        let F := fullModeCofactorIntegrand X a q
-        let G := modeCofactorSignedDensity X a q
-        let C := fullModeSignedCore X B a q
-        let D := modelModeSignedCore X B a q
-        (∀ᵐ u ∂(positiveOrthant n).restrict (thetaCentralCube n B), 0 ≤ F u ∧ 0 ≤ G u) ∧
-        0 < C ∧ 0 < D ∧ C ≤ Real.exp 104000*D ∧ D ≤ Real.exp 104000*C ∧
-        D = modeCofactorCompactMass X B a q := by
-  filter_upwards [eventually_actual_signedDensity_central_compare, eventually_ge_atTop (10^11:ℕ)]
-    with r hComp hr n a hnr hra X hX q
-  intro B F G C D
+/-- Extract the strictly positive signed masses from an actual
+pointwise density comparison, independently of the selected family. -/
+private theorem actual_signedCore_compare_of_density {n a : ℕ} {B X : ℝ} (ha : 1 ≤ a)
+    (hB : 0 < B) (hX : Real.pi ≤ X) (q : Fin (n+1))
+    (hComp : ∀ u : Fin n → ℝ, (∀ i, u i ∈ Ioo 0 B) →
+      (Function.Injective u → ∀ i, u i ∉ range thetaKnot) →
+      let F := fullModeCofactorIntegrand X a q u
+      let G := modeCofactorSignedDensity X a q u
+      0 ≤ F ∧ 0 ≤ G ∧ F ≤ Real.exp 104000*G ∧ G ≤ Real.exp 104000*F ∧
+        (Function.Injective u → 0 < F ∧ 0 < G)) :
+    let F := fullModeCofactorIntegrand X a q
+    let G := modeCofactorSignedDensity X a q
+    let C := fullModeSignedCore X B a q
+    let D := modelModeSignedCore X B a q
+    (∀ᵐ u ∂(positiveOrthant n).restrict (thetaCentralCube n B), 0 ≤ F u ∧ 0 ≤ G u) ∧
+    0 < C ∧ 0 < D ∧ C ≤ Real.exp 104000*D ∧ D ≤ Real.exp 104000*C ∧
+    D = modeCofactorCompactMass X B a q := by
+  intro F G C D
   let Q := thetaCentralCube n B
   let μ := (positiveOrthant n).restrict Q
   have hX' : 1 ≤ X := by linarith [Real.pi_gt_three]
-  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
-  have hB : 0 < B := by
-    have H := (shiftCriticalCutoff_large_rank_bounds hr').1
-    dsimp [B]
-    linarith
-  have ha : 1 ≤ a := by omega
   have hF : Integrable F (positiveOrthant n) :=
     integrable_shiftedOrthant (by linarith : 0 < X) (fun i => a+(q.succAbove i).val)
   have hG : Integrable G (positiveOrthant n) :=
@@ -235,12 +277,12 @@ theorem eventually_actual_signedCore_compare :
   have hAE' : ∀ᵐ u ∂μ, 0 ≤ F u ∧ 0 ≤ G u ∧
       F u ≤ Real.exp 104000*G u ∧ G u ≤ Real.exp 104000*F u := by
     filter_upwards [ae_restrict_mem hQ, hAE] with u hu huk
-    have H := hComp n a hnr hra X q u (fun i => hu i trivial) (fun _ => huk)
+    have H := hComp u (fun i => hu i trivial) (fun _ => huk)
     exact ⟨H.1,H.2.1,H.2.2.1,H.2.2.2.1⟩
   have hAF : ∀ᵐ u ∂μ, 0 ≤ F u := hAE'.mono fun _ h => h.1
   have hAG : ∀ᵐ u ∂μ, 0 ≤ G u := hAE'.mono fun _ h => h.2.1
   obtain ⟨u, hup, huQ, huK⟩ := exists_small_regular_strictNodes n hB
-  have H := (hComp n a hnr hra X q u huQ (fun _ => huK)).2.2.2.2 hup.injective
+  have H := (hComp u huQ (fun _ => huK)).2.2.2.2 hup.injective
   have hCpos : 0 < C := signed_core_pos_of_value F hFC hF.integrableOn hAF u huQ H.1
   have hDpos : 0 < D := signed_core_pos_of_value G hGC hG.integrableOn hAG u huQ H.2
   refine ⟨hAE'.mono (fun _ h => ⟨h.1,h.2.1⟩), hCpos,hDpos, ?_, ?_, ?_⟩
@@ -258,16 +300,55 @@ theorem eventually_actual_signedCore_compare :
     unfold μ Q modeCofactorCompactMass
     rw [positiveOrthant_restrict_centralCube]
 
+/-- Almost-everywhere nonnegative signs and strictly positive,
+two-sided comparable actual signed masses on the common cube. -/
+theorem eventually_actual_signedCore_compare :
+    ∀ᶠ r : ℕ in atTop, ∀ n a : ℕ, n+1 ≤ r → r ≤ a+1 →
+      ∀ X : ℝ, Real.pi ≤ X → ∀ q : Fin (n+1),
+        let B := shiftCriticalCutoff r
+        let F := fullModeCofactorIntegrand X a q
+        let G := modeCofactorSignedDensity X a q
+        let C := fullModeSignedCore X B a q
+        let D := modelModeSignedCore X B a q
+        (∀ᵐ u ∂(positiveOrthant n).restrict (thetaCentralCube n B), 0 ≤ F u ∧ 0 ≤ G u) ∧
+        0 < C ∧ 0 < D ∧ C ≤ Real.exp 104000*D ∧ D ≤ Real.exp 104000*C ∧
+        D = modeCofactorCompactMass X B a q := by
+  filter_upwards [eventually_actual_signedDensity_central_compare, eventually_ge_atTop (10^11:ℕ)]
+    with r hComp hr n a hnr hra X hX q
+  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
+  have hB : 0 < shiftCriticalCutoff r := by linarith [(shiftCriticalCutoff_large_rank_bounds hr').1]
+  exact actual_signedCore_compare_of_density (by omega) hB hX q (hComp n a hnr hra X q)
+
+/-- The extra zero-deficit consecutive family available at the same
+cutoff gives strictly positive, two-sided comparable core masses. -/
+theorem eventually_actual_criticalBaseCore_compare :
+    ∀ᶠ r : ℕ in atTop, ∀ X : ℝ, Real.pi ≤ X →
+      let B := shiftCriticalCutoff r
+      let F := fullModeCofactorIntegrand X (r-2) (0 : Fin (r+1))
+      let G := modeCofactorSignedDensity X (r-2) (0 : Fin (r+1))
+      let C := fullModeSignedCore X B (r-2) (0 : Fin (r+1))
+      let D := modelModeSignedCore X B (r-2) (0 : Fin (r+1))
+      (∀ᵐ u ∂(positiveOrthant r).restrict (thetaCentralCube r B), 0 ≤ F u ∧ 0 ≤ G u) ∧
+      0 < C ∧ 0 < D ∧ C ≤ Real.exp 104000*D ∧ D ≤ Real.exp 104000*C ∧
+      D = modeCofactorCompactMass X B (r-2) (0 : Fin (r+1)) := by
+  filter_upwards [eventually_actual_criticalBaseDensity_central_compare, eventually_ge_atTop (10^11:ℕ)]
+    with r hComp hr X hX
+  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
+  have hB : 0 < shiftCriticalCutoff r := by linarith [(shiftCriticalCutoff_large_rank_bounds hr').1]
+  exact actual_signedCore_compare_of_density (by omega) hB hX 0 (hComp X)
+
 /-- Both actual cofactor integrals preserve their orientation after
 adding their own exterior. The relative inverse-column cofactor
 ratio is controlled by the polynomial model on any fixed compact
 t-range, with a universal multiplicative loss independent of rank.
 The subsequent §7.4 symbol and scalar estimates are not part of this theorem. -/
-theorem eventually_actual_cofactor_integral_ratios_le :
+theorem eventually_actual_cofactor_integrals_compare :
     ∀ᶠ r : ℕ in atTop, ∀ n a : ℕ, n+2 ≤ r → r ≤ a+1 → a+1+(n+2) ≤ 2*r →
       ∀ X : ℝ, Real.pi ≤ X → ∀ j : Fin (n+2),
         0 < fullModeCofactorIntegral X a j ∧
         0 < modeCofactorIntegral X a j ∧
+        fullModeCofactorIntegral X a j ≤ (2*Real.exp 104000)*modeCofactorIntegral X a j ∧
+        modeCofactorIntegral X a j ≤ (2*Real.exp 104000)*fullModeCofactorIntegral X a j ∧
         fullModeCofactorIntegral X a j / fullModeCofactorIntegral X a (0 : Fin (n+2)) ≤
           (4*(Real.exp 104000)^2)*(modeCofactorIntegral X a j / modeCofactorIntegral X a (0 : Fin (n+2))) := by
   filter_upwards [eventually_actual_signedCore_compare, eventually_ge_atTop (10^11:ℕ)]
@@ -314,8 +395,32 @@ theorem eventually_actual_cofactor_integral_ratios_le :
   have hGpos : 0 < modeCofactorIntegral X a j := by
     have H := (hGB j).1
     linarith
-  exact ⟨hFpos,hGpos,signed_relative_cube_ratios_le (Real.exp_pos _) hC₀ hD₀
+  have hk : 0 ≤ K := Real.exp_nonneg _
+  have HP : fullModeCofactorIntegral X a j ≤ (2*K)*modeCofactorIntegral X a j := by
+    calc
+      _ ≤ (4/3:ℝ)*C j := (hFB j).2
+      _ ≤ (4/3:ℝ)*(K*D j) := mul_le_mul_of_nonneg_left hCDj (by norm_num)
+      _ = (2*K)*((2/3:ℝ)*D j) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (hGB j).1 (by positivity)
+  have HQ : modeCofactorIntegral X a j ≤ (2*K)*fullModeCofactorIntegral X a j := by
+    calc
+      _ ≤ (4/3:ℝ)*D j := (hGB j).2
+      _ ≤ (4/3:ℝ)*(K*C j) := mul_le_mul_of_nonneg_left hDCj (by norm_num)
+      _ = (2*K)*((2/3:ℝ)*C j) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (hFB j).1 (by positivity)
+  exact ⟨hFpos,hGpos,HP,HQ,signed_relative_cube_ratios_le (Real.exp_pos _) hC₀ hD₀
     (hFB j).2 (hFB 0).1 (hGB j).1 (hGB 0).1 (hGB 0).2 hDj.le hCDj hDC₀⟩
+
+theorem eventually_actual_cofactor_integral_ratios_le :
+    ∀ᶠ r : ℕ in atTop, ∀ n a : ℕ, n+2 ≤ r → r ≤ a+1 → a+1+(n+2) ≤ 2*r →
+      ∀ X : ℝ, Real.pi ≤ X → ∀ j : Fin (n+2),
+        0 < fullModeCofactorIntegral X a j ∧
+        0 < modeCofactorIntegral X a j ∧
+        fullModeCofactorIntegral X a j / fullModeCofactorIntegral X a (0 : Fin (n+2)) ≤
+          (4*(Real.exp 104000)^2)*(modeCofactorIntegral X a j / modeCofactorIntegral X a (0 : Fin (n+2))) :=
+  eventually_actual_cofactor_integrals_compare.mono (fun _ H n a hn hra hdeg X hX j =>
+    let q := H n a hn hra hdeg X hX j
+    ⟨q.1,q.2.1,q.2.2.2.2⟩)
 
 end Nuttall.LimitTwo
 
@@ -325,3 +430,5 @@ end Nuttall.LimitTwo
 #print axioms Nuttall.LimitTwo.eventually_actual_signedCore_compare
 
 #print axioms Nuttall.LimitTwo.eventually_actual_cofactor_integral_ratios_le
+
+#print axioms Nuttall.LimitTwo.eventually_actual_cofactor_integrals_compare

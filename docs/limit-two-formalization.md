@@ -524,8 +524,22 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   po podzieleniu przez dodatni minor w 2P+1 daje tylko
   górną osłonę. Znak pełnego licznika potrzebny do modułu
   ilorazu ma niezależnie wynikać z założonego RR.
-  Pozostaje zestawić górne porównanie w 2P i dolne w
-  2P+1 z istniejącą ekstrapolacją modelową.
+  [LimitTwoThetaScalarDenominators](../Nuttall/LimitTwoThetaScalarDenominators.lean)
+  domyka to zestawienie dla prawdziwych całek. Oba
+  mianowniki (poziomy 2P i 2P+1) są dodatnie i
+  dwustronnie porównywalne czynnikiem K = 2 exp(104000).
+  Drugi jest dokładnie tym samym kofaktorem z inną
+  numeracją kolumn, bez zmiany poziomu całkowania.
+  W 2P−1 dostajemy jednostronne pełne/model ≤768 K³
+  dla RR funkcji ψ_(2P−1) rzędu większego niż P oraz
+  0<t≤T. Nie jest to porównanie dwustronne.
+  [LimitTwoGeronimusHankelProduct](../Nuttall/LimitTwoGeronimusHankelProduct.lean)
+  rozkłada moduł skalaru razy c₀ dokładnie na dwa
+  ilorazy determinantów, a [LimitTwoFirstModeScalar](../Nuttall/LimitTwoFirstModeScalar.lean)
+  dowodzi dla modelowego iloczynu granicy
+  336 modeCofactorShapeConst q³/log q.
+  Weryfikacja: 3966 zadań w kopii testowej, standardowe
+  aksjomaty i istniejąca tożsamość Andréiefa.
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.
