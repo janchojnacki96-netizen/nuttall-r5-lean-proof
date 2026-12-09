@@ -171,14 +171,14 @@ theorem modeCofactorRelativeTailBudget_logCut_le_half {P n Q : ℕ}
   nlinarith
 
 /-- Sufficient large-rank conditions for the same independent log cutoff
-in both cofactor families, uniform for X∈[1,M]. The ranges allow (P,n) =
-(Q−1,Q−1) and (Q,Q−2). -/
+in both cofactor families and the extra fixed-deficit block for
+the Geronimus model determinant, uniform for X∈[1,M]. -/
 theorem modeCofactorBudgetHyp_logCut_of_thresholds {P n Q : ℕ} (hq : 8 ≤ Q)
-    (hPl : Q-1 ≤ P) (hPQ : P ≤ Q) (hnl : Q-2 ≤ n) (hnQ : n ≤ Q)
+    (hPl : Q-1 ≤ P) (hPQ : P ≤ Q) (hnl : Q-3 ≤ n) (hnQ : n ≤ Q)
     {X M : ℝ} (hX : 1 ≤ X) (hXM : X ≤ M)
     (hqM4 : M*Real.exp 4 ≤ (Q:ℝ)) (hqM8 : 8*M ≤ (Q:ℝ)) (hqMM : M^2 ≤ (Q:ℝ))
     (hlarge : 2*(120+M*Real.exp 8) ≤ (Q:ℝ)) (hlog : 2 ≤ Real.log Q)
-    (hloc : Real.log Q ≤ (Q:ℝ)/6)
+    (hloc : Real.log Q ≤ (Q:ℝ)/12)
     (hcut : Real.log Q ≤ ((Q:ℝ)/4)*Real.exp (-2)) :
     ModeCofactorBudgetHyp P n Q X (Real.log Q) ∧
       modeCofactorRelativeTailBudget P n X (Real.log Q) ≤ 1/2 := by
@@ -214,7 +214,7 @@ theorem modeCofactorBudgetHyp_logCut_of_thresholds {P n Q : ℕ} (hq : 8 ≤ Q)
   · refine hcut.trans ?_
     have H : (Q:ℝ) ≤ ((n+P+1:ℕ):ℝ) := by exact_mod_cast (show Q ≤ n+P+1 by omega)
     gcongr
-  · have H : (Q:ℝ) ≤ ((n+2:ℕ):ℝ) := by exact_mod_cast (show Q ≤ n+2 by omega)
+  · have H : (Q:ℝ) ≤ ((2*(n+2):ℕ):ℝ) := by exact_mod_cast (show Q ≤ 2*(n+2) by omega)
     push_cast at H
     exact (div_le_iff₀ (by positivity)).2 (by linarith)
   · have hD₀ : 0 ≤ modeCofactorTailDegree P n := by unfold modeCofactorTailDegree; positivity
@@ -249,7 +249,7 @@ private theorem cofactor_eventually_log_le (c : ℝ) (hc : 0 < c) :
 /-- All finite first-model budget hypotheses, with a half-size exterior
 error or better, hold eventually uniformly on any bounded X interval. -/
 theorem modeCofactorBudgetHyp_eventually_logCut (M : ℝ) :
-    ∀ᶠ Q : ℕ in atTop, ∀ P n : ℕ, Q-1 ≤ P → P ≤ Q → Q-2 ≤ n → n ≤ Q →
+    ∀ᶠ Q : ℕ in atTop, ∀ P n : ℕ, Q-1 ≤ P → P ≤ Q → Q-3 ≤ n → n ≤ Q →
       ∀ X : ℝ, 1 ≤ X → X ≤ M →
         ModeCofactorBudgetHyp P n Q X (Real.log Q) ∧
           modeCofactorRelativeTailBudget P n X (Real.log Q) ≤ 1/2 := by
@@ -258,7 +258,7 @@ theorem modeCofactorBudgetHyp_eventually_logCut (M : ℝ) :
   filter_upwards [eventually_ge_atTop (8:ℕ), hR.eventually_ge_atTop (M*Real.exp 4),
     hR.eventually_ge_atTop (8*M), hR.eventually_ge_atTop (M^2),
     hR.eventually_ge_atTop (2*(120+M*Real.exp 8)), hL.eventually_ge_atTop 2,
-    cofactor_eventually_log_le (1/6) (by norm_num),
+    cofactor_eventually_log_le (1/12) (by norm_num),
     cofactor_eventually_log_le (Real.exp (-2)/4) (by positivity)] with Q hq hM4 hM8 hMM hlarge hlog hloc hcut
   intro P n hPl hPQ hnl hnQ X hX hXM
   exact modeCofactorBudgetHyp_logCut_of_thresholds hq hPl hPQ hnl hnQ hX hXM hM4 hM8 hMM

@@ -315,9 +315,21 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   kolumny odwrotności. Podpisana baza certyfikuje także
   nieosobliwość macierzy modelu, więc jednostajne obwiednie
   modułów nie wymagają jej jako założenia.
+  [LimitTwoFirstModeScalar](../Nuttall/LimitTwoFirstModeScalar.lean)
+  dołącza autentyczny modelowy skalar Geronimusa: jego licznik
+  jest Hanklem `ψ₁` rozmiaru Q+1 (n=Q−2), a mianownik Hanklem
+  `ψ₃` rozmiaru Q (n=Q−1). Dla pierwszego sprawdzono także
+  dodatkowy stały deficyt w hipotezach cutoffu. Podpisane
+  determinanty dają przeciwne znaki stałych obu kolumn
+  i `γ_Q^[1] C_Q^[1](0)<0`. Z dodatniego pierwszego
+  współczynnika brzegowego i tożsamości Geronimusa wynika
+  `|γ_Q^[1]| b_Q^[1] ≤ 336 C Q³/log Q` jednostajnie na
+  zwartym zakresie t dla dostatecznie dużego Q. Sprawdzono cel
+  modułu wraz z raportami aksjomatów.
   Nie wykazano jeszcze wszystkich znaków liczników w
-  (5.1)–(5.2). Porównanie z pełną theta i jej skalar
-  w (7.4) pozostają niezależne od tego odcięcia.
+  (5.1)–(5.2). Porównanie obu kolumn i skalarnego ilorazu
+  między pierwszym modelem a pełną theta nadal jest
+  niezależnym obowiązkiem dla (7.4).
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.
