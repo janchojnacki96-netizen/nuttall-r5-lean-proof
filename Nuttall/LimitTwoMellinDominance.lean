@@ -166,8 +166,8 @@ theorem mellin_neighbor_envelope_penalty {H : ℝ → ℝ} {a m n : ℕ} {t c l 
 /-- Genuine §12.1 for pairs of modes inside one sufficiently small
 fixed cutoff. Curvature and the tuning of their common maximum are
 both supplied by the actual physical saddle analysis. -/
-theorem eventually_mellinActual_neighbor_penalty_of_RR (T ε : ℝ) (hε : 0<ε) :
-    ∃ η K C : ℝ, 0<η ∧ 0<K ∧ 0<C ∧ ∀ᶠ q : ℕ in atTop,
+theorem eventually_mellinActual_neighbor_penalty_fixed_of_RR (T ε : ℝ) (hε : 0<ε) :
+    ∃ η C : ℝ, 0<η ∧ 0<C ∧ ∀ᶠ q : ℕ in atTop,
       ∀ r>q+1, reverseSignRegular (psi (2*q)) r →
         ∃ xStar : ℝ → ℝ,
           (∀ s∈Ioc (0:ℝ) T, ∀ t∈Ioc (0:ℝ) T,
@@ -184,8 +184,14 @@ theorem eventually_mellinActual_neighbor_penalty_of_RR (T ε : ℝ) (hε : 0<ε)
                 |Xn|<η → |Xm|<η → |Xn-xStar t|≤1/(2*(n:ℝ)) →
                 (mellinPerturbedPhase q t Xm (w Xm)).re -
                   (mellinPerturbedPhase q t Xn (w Xn)).re≤
-                    -K*(((m:ℝ)-(n:ℝ))/(n:ℝ))^2 := by
-  obtain ⟨η₀,R,A,B,hη₀,hR,hA,hB,HE⟩ := eventually_mellinActualEnvelope_curvature_of_RR T
+                    -(3*(1/(1+(Real.pi/2)^2))/4/4)*(((m:ℝ)-(n:ℝ))/(n:ℝ))^2 := by
+  obtain ⟨η₀,R,hη₀,hR,HE⟩ := eventually_mellinActualEnvelope_curvature_fixed_of_RR T
+  let γ := 1/(1+(Real.pi/2)^2)
+  let A := 3*γ/4
+  let B := 5*γ/4
+  have hγ : 0<γ := by unfold γ; positivity
+  have hA : 0<A := by unfold A; positivity
+  have hB : B<2*A := by unfold A B; linarith only [hγ]
   let η := min η₀ (Real.log (4/3))
   have hLog : 0<Real.log (4/3:ℝ) := Real.log_pos (by norm_num)
   have hη : 0<η := lt_min hη₀ hLog
@@ -194,7 +200,7 @@ theorem eventually_mellinActual_neighbor_penalty_of_RR (T ε : ℝ) (hε : 0<ε)
   let ε₀ := min ε (min (η/2) R)
   have hε₀ : 0<ε₀ := lt_min hε (lt_min (half_pos hη) hR)
   obtain ⟨d,C,hd,hdε₀,hC,HM⟩ := eventually_mellinAxial_moving_center_of_RR T ε₀ hε₀
-  refine ⟨η,A/4,C,hη,by positivity,hC,?_⟩
+  refine ⟨η,C,hη,hC,?_⟩
   filter_upwards [HE,HM,eventually_criticalFloor_bounds] with q HEq HMq HF r hr hRR
   obtain ⟨y,xStar,Hcenter,Htime⟩ := HMq r hr hRR
   refine ⟨xStar,fun s hs t ht => (Htime s hs t ht).2,?_⟩
@@ -227,6 +233,28 @@ theorem eventually_mellinActual_neighbor_penalty_of_RR (T ε : ℝ) (hε : 0<ε)
     (fun s hs => (Henv s (abs_lt.mpr hs)).1.differentiableAt)
     (fun s hs => ⟨_,(Henv s (abs_lt.mpr hs)).2⟩)
     (abs_lt.mp (hN.trans_le hη₁)) (abs_lt.mp (hM.trans_le hη₁)) hW
+
+theorem eventually_mellinActual_neighbor_penalty_of_RR (T ε : ℝ) (hε : 0<ε) :
+    ∃ η K C : ℝ, 0<η ∧ 0<K ∧ 0<C ∧ ∀ᶠ q : ℕ in atTop,
+      ∀ r>q+1, reverseSignRegular (psi (2*q)) r →
+        ∃ xStar : ℝ → ℝ,
+          (∀ s∈Ioc (0:ℝ) T, ∀ t∈Ioc (0:ℝ) T,
+            |xStar t-xStar s|≤C/Real.log q*|t-s|) ∧
+          ∀ t∈Ioc (0:ℝ) T,
+            |xStar t|≤ε ∧ |xStar t|<η ∧
+            ∃ w : ℝ → ℂ,
+              (∀ x : ℝ, |x|≤η → mellinPerturbedPhaseZ q t x (w x)=0) ∧
+              (w (xStar t)).re=0 ∧
+              ∀ n m : ℕ, 0<n → 0<m → m≠n →
+                let a := criticalWindowRadius q
+                let Xn := mellinModePhaseCoordinate a ((n:ℝ)^2*Real.pi) t
+                let Xm := mellinModePhaseCoordinate a ((m:ℝ)^2*Real.pi) t
+                |Xn|<η → |Xm|<η → |Xn-xStar t|≤1/(2*(n:ℝ)) →
+                (mellinPerturbedPhase q t Xm (w Xm)).re -
+                  (mellinPerturbedPhase q t Xn (w Xn)).re≤
+                    -K*(((m:ℝ)-(n:ℝ))/(n:ℝ))^2 := by
+  obtain ⟨η,C,hη,hC,H⟩ := eventually_mellinActual_neighbor_penalty_fixed_of_RR T ε hε
+  exact ⟨η,3*(1/(1+(Real.pi/2)^2))/4/4,C,hη,by positivity,hC,H⟩
 
 end Nuttall.LimitTwo
 

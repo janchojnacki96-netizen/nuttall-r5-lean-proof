@@ -28,8 +28,8 @@ private theorem mellinEnvelopeCurvature_continuousAt_base :
 
 /-- Same physical branch, with the explicit choices 3/4 and 5/4 of the
 base curvature magnitude as the lower and upper positive constants. -/
-theorem eventually_mellinActualEnvelope_curvature_of_RR (T : ℝ) :
-    ∃ η R A B : ℝ, 0<η ∧ 0<R ∧ 0<A ∧ B<2*A ∧ ∀ᶠ q : ℕ in atTop,
+theorem eventually_mellinActualEnvelope_curvature_fixed_of_RR (T : ℝ) :
+    ∃ η R : ℝ, 0<η ∧ 0<R ∧ ∀ᶠ q : ℕ in atTop,
       ∀ r>q+1, reverseSignRegular (psi (2*q)) r → ∀ t∈Ioc (0:ℝ) T,
         ∃ w : ℝ → ℂ,
           (∀ x : ℝ, |x|≤η →
@@ -40,7 +40,8 @@ theorem eventually_mellinActualEnvelope_curvature_of_RR (T : ℝ) :
             let J := (iteratedDeriv 2 (mellinPerturbedPhase q t 0)) (w x)
             HasDerivAt H ((w x).re/4) x ∧
             HasDerivAt (deriv H) (mellinEnvelopeCurvature J) x ∧
-              -B≤mellinEnvelopeCurvature J ∧ mellinEnvelopeCurvature J≤-A) := by
+              -(5*(1/(1+(Real.pi/2)^2))/4)≤mellinEnvelopeCurvature J ∧
+              mellinEnvelopeCurvature J≤-(3*(1/(1+(Real.pi/2)^2))/4)) := by
   let γ := 1/(1+(Real.pi/2)^2)
   let A := 3*γ/4
   let B := 5*γ/4
@@ -71,7 +72,7 @@ theorem eventually_mellinActualEnvelope_curvature_of_RR (T : ℝ) :
   obtain ⟨K,hK,HK⟩ := eventually_thetaMellinCanonicalLog_of_RR T c hc 1
   let α := e/(4*K)
   have hα : 0<α := by unfold α; positivity
-  refine ⟨η,R,A,B,hη,hR,hA,hB,?_⟩
+  refine ⟨η,R,hη,hR,?_⟩
   filter_upwards [Hcurv,HK,eventually_thetaJacobiRootStrip_scaled_of_RR T c hc,
     eventually_thetaJacobiRootMass_le_of_RR T α hα,eventually_criticalFloor_bounds]
     with q Hcq HKq HS HM HF r hr hRR t ht
@@ -112,6 +113,24 @@ theorem eventually_mellinActualEnvelope_curvature_of_RR (T : ℝ) :
   have HJ' : mellinEnvelopeCurvature J∈Ioo (-B) (-A) := HE Hclose
   have H := Hcurv x hx
   exact ⟨H.1,H.2.1,HJ'.1.le,HJ'.2.le⟩
+
+theorem eventually_mellinActualEnvelope_curvature_of_RR (T : ℝ) :
+    ∃ η R A B : ℝ, 0<η ∧ 0<R ∧ 0<A ∧ B<2*A ∧ ∀ᶠ q : ℕ in atTop,
+      ∀ r>q+1, reverseSignRegular (psi (2*q)) r → ∀ t∈Ioc (0:ℝ) T,
+        ∃ w : ℝ → ℂ,
+          (∀ x : ℝ, |x|≤η →
+            mellinPerturbedPhaseZ q t x (w x)=0 ∧
+              ∀ z∈closedBall mellinBaseUpperSaddle R, mellinPerturbedPhaseZ q t x z=0 → z=w x) ∧
+          (∀ x : ℝ, |x|<η →
+            let H (v : ℝ) := (mellinPerturbedPhase q t v (w v)).re
+            let J := (iteratedDeriv 2 (mellinPerturbedPhase q t 0)) (w x)
+            HasDerivAt H ((w x).re/4) x ∧
+            HasDerivAt (deriv H) (mellinEnvelopeCurvature J) x ∧
+              -B≤mellinEnvelopeCurvature J ∧ mellinEnvelopeCurvature J≤-A) := by
+  obtain ⟨η,R,hη,hR,H⟩ := eventually_mellinActualEnvelope_curvature_fixed_of_RR T
+  let γ := 1/(1+(Real.pi/2)^2)
+  have hγ : 0<γ := by unfold γ; positivity
+  exact ⟨η,R,3*γ/4,5*γ/4,hη,hR,by positivity,by linarith only [hγ],H⟩
 
 end Nuttall.LimitTwo
 

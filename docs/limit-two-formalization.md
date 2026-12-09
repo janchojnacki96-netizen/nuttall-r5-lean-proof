@@ -1144,6 +1144,20 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   dodatniej amplitudy. To warunek do udowodnienia dla sumy
   modów; nie jest nowym założeniem w twierdzeniu granicznym.
 
+- [LimitTwoMellinWholeModeBound](../Nuttall/LimitTwoMellinWholeModeBound.lean)
+  rozszerza lokalną osłonę na **cały** rzeczywisty
+  zamaskowany bliski mod, ze stałą niezależną od późniejszego
+  wyboru (T). Obejmuje wykładniczo małą resztę pełnego
+  konturu, przy dolnej osłonie amplitudy rzeczywistego siodła.
+- [LimitTwoMellinNeighborSum](../Nuttall/LimitTwoMellinNeighborSum.lean)
+  daje jawne ograniczenie (2e^{-mu}/(1-e^{-mu}))
+  dla skończonej sumy obu stron ogona Gaussa, a następnie
+  przelicza względną różnicę obwiedni na budżet modułów
+  pozostałych bliskich modów względem jednego, rzeczywistego
+  modu głównego. Obie stałe z poprzednich kroków można
+  ustalić przed wyborem (T). Trwa formalne złożenie
+  tej części z fizycznym rozcięciem (10.1), (10.2), (10.4).
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat

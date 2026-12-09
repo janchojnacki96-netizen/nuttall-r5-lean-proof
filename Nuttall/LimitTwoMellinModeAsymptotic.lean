@@ -23,7 +23,7 @@ theorem mellinGaussianCoefficient_ne_zero : mellinGaussianCoefficient ≠ 0 := b
   have H' := congrArg Complex.re H
   simp [Complex.add_re,Complex.mul_re,pow_two] at H'
 
-private theorem norm_mellinSaddleFactor (q : ℕ) (t x : ℝ) (w : ℂ) :
+theorem norm_mellinSaddleFactor (q : ℕ) (t x : ℝ) (w : ℂ) :
     let a := criticalWindowRadius q
     ‖mellinSaddleFactor q t x w‖ =
       Real.exp (((a:ℝ)+3/2)*Real.log (a:ℝ)+t+
