@@ -9,7 +9,7 @@ namespace Nuttall.LimitTwo
 open Filter Set Matrix MeasureTheory
 open scoped BigOperators
 
-private theorem abs_modelMoment_linearCombination_le_envelope {p L m : ℕ}
+theorem abs_modelMoment_linearCombination_le_envelope {p L m : ℕ}
     (hL : 1 ≤ L) (hLm : L+p ≤ m+1) (c : Fin p → ℝ) {u F : ℝ}
     (hu : 0 ≤ u) (hF : 0 ≤ F)
     (hmax : ∀ j, |c j/((L+j.val).factorial:ℝ)| ≤ F) :
@@ -102,7 +102,7 @@ private theorem mode_density_eq_abs_orthant {p : ℕ} (X : ℝ) (a : ℕ) (j : F
       |shiftedOrthantIntegrand X (fun k _ => tailMomentWeight (a+(j.succAbove k).val)) u| := by
   rw [← abs_modeCofactorSignedDensity, modeCofactorSignedDensity_eq_orthant]
 
-private theorem positive_restrict_cube_compl {B : ℝ} (hB : 0 < B) :
+theorem positive_restrict_cube_compl {B : ℝ} (hB : 0 < B) :
     (volume.restrict (Ioi (0:ℝ))).restrict (Ioo 0 B)ᶜ = volume.restrict (Ioi B) := by
   rw [Measure.restrict_restrict measurableSet_Ioo.compl]
   have hset : (Ioo 0 B)ᶜ ∩ Ioi 0 = Ici B := by

@@ -494,6 +494,24 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   z RR dla `ψ_(2q)` rzędu `r>q+1` przy `0<t≤T`.
   Weryfikacja: 3954 zadania; użyto istniejącej
   tożsamości `Literature.andreief`, bez nowego aksjomatu.
+  [LimitTwoModelCutMoment](../Nuttall/LimitTwoModelCutMoment.lean)
+  domyka rzeczywistą modelową ekstrapolację deficytu 1.
+  Przy wspólnym modelowym odcięciu `B=log P` część z
+  `Y>B` jest dokładnie dodatnim momentem tej samej
+  miary o zmiennej `Y∏uᵢ`, po podzieleniu przez
+  właściwy iloczyn silni, a mała podpisana część i
+  stary niezależny modelowy ogon zachowują porównanie
+  z pełną modelową całką z czynnikiem 4. W konsekwencji
+  dla `n=P−3,P−2,P−1` rzeczywiste modelowe całki są
+  dodatnie, a `I(P−2)^2≤768 I(P−3) I(P−1)` na każdym
+  stałym przedziale t. To nie jest twierdzenie o
+  modelowej masie na innej kostce pełnej theta.
+  [LimitTwoModelConsecutiveTail](../Nuttall/LimitTwoModelConsecutiveTail.lean)
+  daje osobno modelowy ogon dla pełnej **kolejnej** rodziny
+  w krytycznym mianowniku przy `g=0`, na tej samej
+  oryginalnej kostce z parametrem r. Faktycznej
+  liczby kolumn nie zwiększono; dodatkowy element
+  z rozwinięcia Laplace'a ma dokładnie zerowy współczynnik.
   Dla licznika deficytu 1 (`m=2P−1`) ostatni blok ma
   `g=m−P−k=−1` przy `k=P`, podczas gdy osłona przesunięć
   w (3.4) zakłada `g≥0`. Zamiast jej rozszerzać bez dowodu,
