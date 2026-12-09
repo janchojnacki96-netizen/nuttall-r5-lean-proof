@@ -586,8 +586,25 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   stosuje F″ ≥ 2μF′ − μ²F − w F i wybiera μ = Z′/Z
   dopiero po całkowaniu. Obejmuje również węzły z F=F′=0
   i F″≥0 i nie wymaga osobnej całkowalności kwadratu F′/F.
-  Wymaga jeszcze podstawienia rzeczywistej gęstości i
-  policzenia całki w F dla masy centralnej.
+  [LimitTwoTodaPointCurvature](../Nuttall/LimitTwoTodaPointCurvature.lean)
+  rozdziela punktowo potęgi i współczynnik gamma; przy
+  dodatnich przesuniętych węzłach uᵢ osłania ujemną
+  krzywiznę przez n Σuᵢ⁻² + 192.
+  [LimitTwoTodaCentralNodeCurvature](../Nuttall/LimitTwoTodaCentralNodeCurvature.lean)
+  wyprowadza dokładną gęstość po całce gamma na
+  fizycznych węzłach s, bez dzielenia przez
+  Vandermonde i z zachowaniem właściwego znaku
+  przesunięcia. [LimitTwoTodaInverseMomentReal](../Nuttall/LimitTwoTodaInverseMomentReal.lean)
+  przenosi oszacowanie Tonellego z rozszerzonych
+  liczb rzeczywistych do rzeczywistej całkowalnej
+  gęstości, a [LimitTwoTodaCentralInverseMoment](../Nuttall/LimitTwoTodaCentralInverseMoment.lean)
+  daje to samo ważone oszacowanie dla fizycznej
+  masy Z_c, z tym samym dodatnim prefaktorem w obu
+  całkach. Tu sprawdzono także dokładne zerowanie masy
+  poza przesuniętym obszarem. Build 2889 zadań,
+  tylko standardowe aksjomaty. Pozostają dwukrotne
+  różniczkowanie masy pod całką, przypadek zer w
+  pochodnych gęstości oraz złożenie całej (8.2).
 - **§8, ogon po przesunięciu współrzędnych.**
   [LimitTwoTodaTailDerivative](../Nuttall/LimitTwoTodaTailDerivative.lean)
   sprawdza pierwsze dwie pochodne czynnika
