@@ -355,8 +355,21 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   z zawężonymi importami mathlib w `W5.Statement` i
   `W5.SingleSummandCalculus` (bez zmian deklaracji). Oba nowe pliki były
   identyczne z wersją publikowaną. Nie uruchomiono pełnego `lake build Nuttall`.
-  Nadal trzeba podstawić obwiednię współczynników z §7 oraz
-  sprawdzić asymptotyczne przejście dla zmiennych h = a−l w (10.4).
+  [LimitTwoFarModeWeighted](../Nuttall/LimitTwoFarModeWeighted.lean)
+  przenosi maskę dalekich modów z a na h = a−l, kontroluje iloraz
+  silni i sumuje współczynniki z obwiednią `E Kˡ/l!`. Dostaje jawny
+  czynnik `exp(−γ(a−B) + 2 r₀ K/a)` przy
+  `C E a²√a · a! r₀⁻ᵃ`. [LimitTwoFarModeScales](../Nuttall/LimitTwoFarModeScales.lean)
+  weryfikuje progi dla dokładnych podłóg
+  `a = ⌊q/√log log q⌋`, `B = ⌊a/√log log q⌋` i skal
+  `E ≤ qᵉ`, `K ≤ k q²/log q`. Wynik
+  `exists_eventually_far_theta_weighted_sum_le_exp_decay` daje już
+  `C Aₐ exp(−ηa)` zarówno dla sumy modułów, jak i dla modułu
+  rzeczywistej sumy ze znakami, jednostajnie w t i dopuszczalnych
+  współczynnikach. Dowód (10.4) jest warunkowy względem obwiedni współczynników
+  z (7.4), której ten wynik nie dowodzi. Oba nowe moduły sprawdzono
+  w tej samej kopii z zawężonymi importami dwóch zależności W5;
+  ich raporty zawierają wyłącznie standardowe aksjomaty.
 
 - **§11, pionowe oszacowanie i czynnik gamma.**
   [LimitTwoMellinGamma](../Nuttall/LimitTwoMellinGamma.lean) dowodzi
