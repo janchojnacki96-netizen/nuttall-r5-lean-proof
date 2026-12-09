@@ -931,8 +931,12 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Sumowanie zachowuje krotności i obejmuje także pierwiastki
   równe zeru. Górna osłona z (7.4) daje
   \(\tfrac12\log(3/2)N_q(x;t)\le3\log q+Dq^2/(x\log q)\).
-  Nie wyciągamy stąd jeszcze oszacowania sumy uciętych modułów
-  ani kontroli gałęzi logarytmu.
+- [LimitTwoJacobiRootMass](../Nuttall/LimitTwoJacobiRootMass.lean)
+  domyka potrzebny wniosek \(M_q=o(a)\) z (9.2) przy tym samym RR.
+  Używa jednego progu \(x=q/\sqrt{\log q}\) i
+  \(M_q\le qx/a+N_q(x;t)\), bez całkowania funkcji liczącej.
+  Wersja Lean nie potrzebuje ostrzejszej szybkości z tekstu.
+  Kontrola gałęzi logarytmu należy do kolejnego kroku.
 
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
@@ -954,8 +958,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    względnymi ilorazami pochodnych centralnych. Pełne (8.1),
    w tym przypadek brzegowy, jest sprawdzone przy RR.
    (9.1) i utożsamienie z rzeczywistym symbolem są sprawdzone.
-   Ilościowe (9.5) i liczenie pierwiastków z (9.2) są sprawdzone.
-   Pozostają suma uciętych modułów i kontrola gałęzi w (9.2)–(9.4).
+   Ilościowe (9.5), liczenie pierwiastków i wniosek \(M_q=o(a)\) z (9.2)
+   są sprawdzone. Pozostają kontrola logarytmu i jego pochodnych (9.3)–(9.4).
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2) i dokładną inwersję (11.1)
