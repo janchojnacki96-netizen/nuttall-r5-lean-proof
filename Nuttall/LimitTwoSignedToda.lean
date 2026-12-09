@@ -30,7 +30,8 @@ theorem signedTodaJet_differential_identity (p : ℕ) (f : ℝ → ℝ)
         rw [← pow_two,kSign_sq]
       linear_combination ((wronskian f (p+1) t)*(deriv (deriv (wronskian f (p+1))) t))*E
 
-private theorem smooth_hasJetDeriv {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (i : ℕ) (t : ℝ) :
+/-- A smooth function differentiates from each Hankel jet to its next jet. -/
+theorem smooth_hasJetDeriv {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (i : ℕ) (t : ℝ) :
     HasDerivAt (iteratedDeriv i f) (iteratedDeriv (i+1) f t) t := by
   rw [iteratedDeriv_succ]
   have H : ContDiff ℝ ∞ (iteratedDeriv i f) := by

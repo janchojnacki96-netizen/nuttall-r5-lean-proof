@@ -882,8 +882,7 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   urojona formy kwadratowej daje odwracalność oraz oszacowanie
   normy resolwenty bez założenia normalności. Przy RR na
   poziomie \(2q\) można wziąć \(R=Cq/\log q\).
-  Pas dotyczy pierwiastków wielomianu charakterystycznego;
-  jego utożsamienie z symbolem operatora pozostaje osobnym krokiem.
+  Tożsamość z właściwym symbolem podaje osobny argument poniżej.
 
 - [LimitTwoMellinFrozenSymbol](../Nuttall/LimitTwoMellinFrozenSymbol.lean)
   daje dokładne (11.1) dla każdego dodatniego modu i ustalonej
@@ -897,6 +896,17 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Maskę bliskich modów nakłada się dopiero w punkcie ewaluacji
   z oryginalnym indeksem \(a\), więc nie jest różniczkowana.
   To nie jest oszacowanie jednostajne ruchomego siodła ani dowód znaku.
+
+- [LimitTwoJacobiSymbol](../Nuttall/LimitTwoJacobiSymbol.lean)
+  łączy (9.1) z dokładnym symbolem występującym w (11.1).
+  Moniczne wielomiany momentowe spełniają trójwyrazową
+  rekurencję z ilorazem rzeczywistych podpisanych
+  wyznaczników. Rozwinięcie Laplace'a daje tę samą rekurencję
+  dla wielomianu charakterystycznego macierzy Jacobi, z plusem
+  przy \(\lambda_j\). Ostatni współczynnik Cramera jest
+  pochodną logarytmiczną właściwego wyznacznika. Zatem pas
+  pierwiastków dotyczy rzeczywistej amplitudy Mellina, a nie
+  tylko osobno zdefiniowanej macierzy.
 
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
@@ -917,9 +927,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    całego pierwszego modelu są sprawdzone wraz z oboma
    względnymi ilorazami pochodnych centralnych. Pełne (8.1),
    w tym przypadek brzegowy, jest sprawdzone przy RR.
-   Pas i norma resolwenty (9.1) rzeczywistej macierzy są sprawdzone.
-   Pozostają utożsamienie symbolu z wielomianem
-   charakterystycznym i dalsze (9.2)–(9.5).
+   (9.1) i utożsamienie z rzeczywistym symbolem są sprawdzone.
+   Pozostają ilościowe (9.2)–(9.5).
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2) i dokładną inwersję (11.1)
