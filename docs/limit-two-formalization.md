@@ -594,6 +594,23 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Wykazano też gładkość wszystkich całek pierwszego modu.
   Build 3723 zadania, tylko standardowe aksjomaty.
   Nie jest to jeszcze ilościowa osłona (8.1).
+  [LimitTwoTodaFullMassCurvature](../Nuttall/LimitTwoTodaFullMassCurvature.lean)
+  wiąże dokładnie krzywiznę fizycznego podpisanego
+  Wrońskianu pierwszego modu z jego pełną masą.
+  Podstawienie wcześniejszej jawnej względnej osłony
+  ogona ε = K/D₀ i ograniczenia M dla obu centralnych
+  ilorazów pochodnych daje błąd krzywizny
+  2ε(1+M)(2+3M), oraz dodatni pełny Wrońskian modelu,
+  przy ε≤1/2. [LimitTwoTodaTailAsymptotic](../Nuttall/LimitTwoTodaTailAsymptotic.lean)
+  dowodzi ε≤exp(−q⁴) przy B=log q. Wstawiono
+  rzeczywiste hipotezy odcięcia: masa ogona i obie
+  jej pochodne mają ten wspólny względny błąd
+  względem dodatniej masy Z_c na 0<t≤T, przy 2q
+  całkowaniach i wszystkich rozmiarach do q+1.
+  W szczególności podpisany pełny Wrońskian modelu
+  jest dodatni bez RR. Pozostaje jawna jednostajna
+  osłona M oraz porównanie z całą theta. Build 3733;
+  użyto wcześniejszej tożsamości Andréiefa.
 - **§8.2, przeniesienie punktowej krzywizny na całkę.**
   [LimitTwoTodaCurvatureIntegral](../Nuttall/LimitTwoTodaCurvatureIntegral.lean)
   dowodzi dolnego oszacowania drugiej pochodnej logarytmu
@@ -847,8 +864,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    dla dowolnych deficytów i dowolnych zestawów pominiętych kolumn.
 3. **§§8–9:** dokładna tożsamość Toda i ilościowa krzywizna
    centralnej masy modelu są sprawdzone. Pozostają kontrola
-   pełnej masy z ogonem i przeniesienie na pełną theta
-   aż do indeksu q, utożsamienie symbolu z wielomianem
+   dwóch względnych ilorazów pochodnych centralnej
+   masy (M) i przeniesienie na pełną theta aż do indeksu q; utożsamienie symbolu z wielomianem
    charakterystycznym i kontrola resolwenty.
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i

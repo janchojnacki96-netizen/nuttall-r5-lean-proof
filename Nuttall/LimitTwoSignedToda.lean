@@ -39,7 +39,7 @@ private theorem smooth_hasJetDeriv {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (
     | succ i ih => simpa only [iteratedDeriv_succ] using (contDiff_infty_iff_deriv.1 ih).2
   exact (H.differentiable (by simp) t).hasDerivAt
 
-private theorem wronskian_smooth {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (p : ℕ) :
+theorem wronskian_smooth {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (p : ℕ) :
     ContDiff ℝ ∞ (wronskian f p) := by
   have F (m : ℕ) : ContDiff ℝ ∞ (iteratedDeriv m f) := by
     induction m with
