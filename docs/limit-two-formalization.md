@@ -356,10 +356,29 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   używając istniejącej gaussowskiej sumy po kolumnach.
   Osłona obejmuje wszystkie początkowe bloki odpowiedniej
   pełnej rodziny potrzebnej kofaktorom, nie samo dowolne
-  pominięcie w macierzy ewaluacyjnej. Nadal potrzebne są:
-  porównanie logarytmów wyznaczników, odzyskanie pominiętych
-  minorów przez wagi kanoniczne i ilościowa kontrola
-  podpisanych mas na wspólnej kostce.
+  pominięcie w macierzy ewaluacyjnej.
+  [LimitTwoShiftLogdet](../Nuttall/LimitTwoShiftLogdet.lean)
+  dowodzi `|log|det(A+E)|−log|det A||≤(1−ρ)⁻¹ Σ|Eᵢⱼ|`
+  przy obu końcach w kuli operatorowej promienia ρ<1
+  wokół J. Znak `det J=(−1)^(k(k−1)/2)` jest jawny.
+  Wyznacznik podzielony przez `det J` jest dodatni na
+  całym odcinku; stosuje się logarytm modułu, nie zakłada
+  dodatniości niepodpisanego wyznacznika. W obu właściwych
+  wrońskianach wspólny prefaktor bazowy dokładnie się skraca.
+  [LimitTwoCanonicalAnchor](../Nuttall/LimitTwoCanonicalAnchor.lean)
+  w osobnym kroku sprawdza pierwszą normalizację przy u=0:
+  iloraz kolumny wyższego indeksu przez pierwszą ma prawą
+  granicę 0 dla modelu i dla pełnej theta. Dla dowolnej
+  *już znormalizowanej* rodziny z zanikaniem w punkcie
+  kotwiczącym i z wymaganą bezwzględną ciągłością sprawdzono
+  dopisanie jedynkowej kolumny i wiersza w kotwicy bez zmiany
+  minoru. To ogólna tożsamość dla kroku z pominiętą kolumną
+  bazową, nie twierdzenie o wyższych znormalizowanych
+  ilorazach rzeczywistych funkcji ani pełna indukcja dla
+  dowolnego zestawu pominięć.
+  Zostają sumowanie wszystkich rzeczywistych przesunięć
+  w entrywise mass, ilościowa indukcja po wagach kanonicznych
+  i kontrola podpisanych mas na wspólnej kostce.
   Dla licznika deficytu 1 (`m=2P−1`) ostatni blok ma
   `g=m−P−k=−1` przy `k=P`, podczas gdy osłona przesunięć
   w (3.4) zakłada `g≥0`. Zamiast jej rozszerzać bez dowodu,
