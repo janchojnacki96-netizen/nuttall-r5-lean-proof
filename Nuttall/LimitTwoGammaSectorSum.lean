@@ -9,7 +9,7 @@ namespace Nuttall.LimitTwo
 open Complex Set MeasureTheory Filter
 open scoped Topology Interval
 
-private theorem translated_slit_of_sector {w : ℂ} {η u : ℝ}
+theorem translated_slit_of_sector {w : ℂ} {η u : ℝ}
     (hη : 0<η) (hη₁ : η≤1) (hw : (2*η-1)*‖w‖ ≤ w.re)
     (hW : w≠0) (hu : 0≤u) : w+(u:ℂ) ∈ slitPlane := by
   rw [mem_slitPlane_iff]

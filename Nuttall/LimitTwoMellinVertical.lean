@@ -34,13 +34,19 @@ theorem continuous_mellinModeFactor_on_line {Z σ : ℝ} (hZ : 0 < Z) (hσ : σ 
   unfold mellinModeFactor
   fun_prop
 
+/-- The continuous choice of vertical majorant on any compact real
+band below the Mellin-mode Gamma poles. -/
+noncomputable def mellinModeVerticalPowConst (σ : ℝ) (k : ℕ) : ℝ :=
+  let α : ℝ := (5 - σ)/4
+  2*(|σ|+1)^k*(|1+σ|+1)*(Real.Gamma α+4^(k+3)*Real.Gamma (α+(k+3:ℕ)))/8
+
 /-- Any fixed nonnegative power on a fixed vertical line has an
 integrable majorant, uniform in the positive mode coordinate Z
 after displaying its real Mellin scaling factor. -/
-theorem mellinModeFactor_vertical_pow_bound {σ : ℝ} (hσ : σ < 5) (k : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ Z > (0:ℝ), ∀ y : ℝ,
+theorem mellinModeFactor_vertical_pow_bound_explicit {σ : ℝ} (hσ : σ < 5) (k : ℕ) :
+    0 ≤ mellinModeVerticalPowConst σ k ∧ ∀ Z > (0:ℝ), ∀ y : ℝ,
       let z : ℂ := σ+(y:ℂ)*I
-      ‖z^k*mellinModeFactor Z z‖ ≤ C*Z^((σ-1)/4)*(1+y^2)⁻¹ := by
+      ‖z^k*mellinModeFactor Z z‖ ≤ mellinModeVerticalPowConst σ k*Z^((σ-1)/4)*(1+y^2)⁻¹ := by
   let α : ℝ := (5 - σ) / 4
   let G : ℝ := Real.Gamma α
   let H : ℝ := Real.Gamma (α + (k+3:ℕ))
@@ -52,7 +58,8 @@ theorem mellinModeFactor_vertical_pow_bound {σ : ℝ} (hσ : σ < 5) (k : ℕ) 
   have hH : 0 ≤ H := (Real.Gamma_pos_of_pos (lt_of_lt_of_le hα (le_add_of_nonneg_right (Nat.cast_nonneg _)))).le
   have hL : 0 ≤ L := by dsimp [L]; positivity
   have hU : 0 ≤ U := by unfold U; positivity
-  refine ⟨C,by unfold C; positivity,?_⟩
+  change 0 ≤ C ∧ _
+  refine ⟨by unfold C; positivity,?_⟩
   intro Z hZ y
   let K : ℝ := Z^((σ-1)/4)
   have hK : 0 ≤ K := Real.rpow_nonneg hZ.le _
@@ -114,6 +121,14 @@ theorem mellinModeFactor_vertical_pow_bound {σ : ℝ} (hσ : σ < 5) (k : ℕ) 
     _ ≤ (2*U^k*L*(G+4^(k+3)*H))*K/8 :=
       div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hCore hK) (by norm_num)
     _ = _ := by unfold C; ring
+
+/-- Legacy fixed-line interface with an existential constant. -/
+theorem mellinModeFactor_vertical_pow_bound {σ : ℝ} (hσ : σ < 5) (k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ Z > (0:ℝ), ∀ y : ℝ,
+      let z : ℂ := σ+(y:ℂ)*I
+      ‖z^k*mellinModeFactor Z z‖ ≤ C*Z^((σ-1)/4)*(1+y^2)⁻¹ := by
+  exact ⟨_,(mellinModeFactor_vertical_pow_bound_explicit hσ k).1,
+    (mellinModeFactor_vertical_pow_bound_explicit hσ k).2⟩
 
 /-- Both ordinary inversion and dominated differentiation can use
 this integrability at every nonnegative polynomial degree. -/

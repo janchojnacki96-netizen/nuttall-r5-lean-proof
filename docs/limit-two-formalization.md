@@ -983,10 +983,21 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   \(\Gamma(w)=\sqrt{2\pi}\exp((w-\tfrac12)\log w-w+E(w))\)
   z rzeczywistą osłoną \(|E(w)|\le(8\eta|w|)^{-1}\).
   Błąd wynika z dokładnej zespolonej tożsamości trapezowej,
-  sumowanej z krotnością po kolejnych odcinkach w iloczynie
+  sumowanej po kolejnych odcinkach w iloczynie
   Gaussa; nie zakładano globalnego logarytmu funkcji Gamma.
-  Nie jest to jeszcze przesunięcie konturu ani asymptotyka
-  całki z siodłem (11.3).
+- [LimitTwoGammaSectorDeriv](../Nuttall/LimitTwoGammaSectorDeriv.lean)
+  dodaje osłony każdej ustalonej pochodnej względnego
+  błędu Stirlinga: \(O_{\eta,k}(|w|^{-k-1})\), przez
+  elementarną inkluzję dysku w szerszym sektorze i wzór
+  Cauchy'ego.
+- [LimitTwoMellinContourTail](../Nuttall/LimitTwoMellinContourTail.lean)
+  przesuwa dokładną całkę (11.1) na oś urojoną z lewym
+  prostokątnym obejściem zera. Wyprowadzono trzy tożsamości
+  Cauchy'ego, zanik obu końcowych łączników oraz całkowalność
+  obu półprostych. Ten sam wynik obowiązuje dla rzeczywistego
+  bliskiego modu z niezmienioną maską i zamrożonymi
+  współczynnikami. To przesunięcie dla ustalonych parametrów,
+  nie jednostajna asymptotyka siodłowa (11.3).
 
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
