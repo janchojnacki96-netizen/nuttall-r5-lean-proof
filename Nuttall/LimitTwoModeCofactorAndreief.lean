@@ -305,7 +305,7 @@ theorem modeCofactor_restrict_cube (p : ℕ) (B : ℝ) :
     simp [Pi.le_def]
   rw [hμ, Measure.restrict_restrict measurableSet_Iic, inter_comm, Ici_inter_Iic]
 
-private theorem modeCofactorSignedDensity_zero_nonneg {p n : ℕ} {X B : ℝ}
+theorem modeCofactorSignedDensity_zero_nonneg {p n : ℕ} {X B : ℝ}
     (hB : 0 ≤ B) (hcut : B ≤ ((n+p+1:ℕ):ℝ)/4*Real.exp (-2))
     (u : Fin p → ℝ) (hu₀ : ∀ i, 0 ≤ u i) (huB : ∀ i, u i ≤ B) :
     0 ≤ modeCofactorSignedDensity X n 0 u := by

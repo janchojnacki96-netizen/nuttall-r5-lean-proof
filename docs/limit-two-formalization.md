@@ -306,9 +306,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   przy nieosobliwości odpowiedniej macierzy. Potrzebne
   wykładniki to odpowiednio j i j+1. Sprawdzono cel modułu
   wraz z raportami aksjomatów.
-  Nie jest to dowód wszystkich znaków liczników w (5.1)–(5.2)
-  ani przeniesienie odcięcia na pełną theta. Porównanie
-  z pełną theta i jej skalar w (7.4) pozostają niezależne.
+  [LimitTwoModeCofactorSigns](../Nuttall/LimitTwoModeCofactorSigns.lean)
+  dowodzi `I₁≥C₀−T₁>0` dla obu rodzin: na kostce
+  `(n+1)(e₁+H/A)−1≥1` przez `e₁≥P/B`. Przy zerowych
+  węzłach stosuje się tożsamość bez dzielenia przez minor.
+  W szczególności wykazano `c₀^[1]>0` i ścisłą ujemność
+  pierwszej niestałej współrzędnej znormalizowanej
+  kolumny odwrotności. Podpisana baza certyfikuje także
+  nieosobliwość macierzy modelu, więc jednostajne obwiednie
+  modułów nie wymagają jej jako założenia.
+  Nie wykazano jeszcze wszystkich znaków liczników w
+  (5.1)–(5.2). Porównanie z pełną theta i jej skalar
+  w (7.4) pozostają niezależne od tego odcięcia.
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.
