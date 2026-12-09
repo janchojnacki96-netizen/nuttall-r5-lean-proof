@@ -1010,9 +1010,16 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   sprawdza ogólny lokalny limit Gaussa na pionowej
   prostej po skalowaniu \(u=\sqrt{a}\,y\). Wynik wymaga
   osłony rzeczywistej krzywizny, jednostajnego resztowego
-  wyrazu sześciennego i kontroli amplitudy. Nie podłączono
-  w nim jeszcze tych przesłanek do rzeczywistego konturu
-  ani nie oszacowano pozostałej części całki w (11.3).
+  wyrazu sześciennego i kontroli amplitudy.
+- [LimitTwoMellinLocalTaylor](../Nuttall/LimitTwoMellinLocalTaylor.lean)
+  dostarcza fazowych przesłanek tego lokalnego limitu:
+  dodatniego rzeczywistego hesjanu w zmiennej zespolonej,
+  jednostajnego ograniczenia trzeciej pochodnej i
+  ujemnej kwadratowej osłony na pionowym odcinku przez
+  rzeczywisty punkt stacjonarny blisko górnego siodła.
+  Sprawdzono też dokładne sprzężenie górnych i dolnych
+  pionowych fragmentów fizycznej całki. Pozostają
+  podłączenie amplitudy i osłona pozostałej części konturu.
 
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
