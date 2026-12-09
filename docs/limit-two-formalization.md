@@ -976,6 +976,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   własności maksimum w \(x\), jego pochodnej po \(t\),
   ani asymptotyki całki.
 
+- [LimitTwoGammaSectorStirling](../Nuttall/LimitTwoGammaSectorStirling.lean)
+  sprawdza zespolonego Stirlinga potrzebnego do (11.3).
+  Dla \(w\ne0\), \(0<\eta\le1\) i
+  \((2\eta-1)|w|\le \operatorname{Re}w\) dowodzi
+  \(\Gamma(w)=\sqrt{2\pi}\exp((w-\tfrac12)\log w-w+E(w))\)
+  z rzeczywistą osłoną \(|E(w)|\le(8\eta|w|)^{-1}\).
+  Błąd wynika z dokładnej zespolonej tożsamości trapezowej,
+  sumowanej z krotnością po kolejnych odcinkach w iloczynie
+  Gaussa; nie zakładano globalnego logarytmu funkcji Gamma.
+  Nie jest to jeszcze przesunięcie konturu ani asymptotyka
+  całki z siodłem (11.3).
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
