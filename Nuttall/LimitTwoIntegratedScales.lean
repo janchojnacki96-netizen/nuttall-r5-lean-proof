@@ -48,7 +48,7 @@ theorem eventually_criticalFloor_bounds :
     (div_le_iff₀ hL₀).mp (by linarith only [hf,ha]),
     (le_div_iff₀ hL₀).mp (Nat.floor_le (by positivity))⟩
 
-private theorem factorial_lower_pure (a : ℕ) :
+theorem factorial_lower_pure (a : ℕ) :
     ((a:ℝ)/Real.exp 1)^a ≤ (a.factorial:ℝ) := by
   have h := Real.pow_div_factorial_le_exp (a:ℝ) (by positivity) a
   have h' := (div_le_iff₀ (by positivity : 0 < (a.factorial:ℝ))).mp h

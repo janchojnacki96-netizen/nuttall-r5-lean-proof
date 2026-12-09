@@ -579,6 +579,15 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   `m=2q`, `q≥3`, `p≤q+1` i pod podanymi warunkami na B.
   Nie jest to oszacowanie drugiej pochodnej logarytmu całej całki
   centralnej ani jej ogona.
+- **§8.2, przeniesienie punktowej krzywizny na całkę.**
+  [LimitTwoTodaCurvatureIntegral](../Nuttall/LimitTwoTodaCurvatureIntegral.lean)
+  dowodzi dolnego oszacowania drugiej pochodnej logarytmu
+  masy z użyciem dopełnienia kwadratu. Na poziomie gęstości
+  stosuje F″ ≥ 2μF′ − μ²F − w F i wybiera μ = Z′/Z
+  dopiero po całkowaniu. Obejmuje również węzły z F=F′=0
+  i F″≥0 i nie wymaga osobnej całkowalności kwadratu F′/F.
+  Wymaga jeszcze podstawienia rzeczywistej gęstości i
+  policzenia całki w F dla masy centralnej.
 - **§8, ogon po przesunięciu współrzędnych.**
   [LimitTwoTodaTailDerivative](../Nuttall/LimitTwoTodaTailDerivative.lean)
   sprawdza pierwsze dwie pochodne czynnika
@@ -668,7 +677,24 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   przy dokładnej podłodze a z rękopisu i dostatecznie
   dużym q. Stała 1/8 nie jest ostra i wystarcza do
   asymptotycznego pominięcia tej części. Sprawdzenie:
-  4001 zadań, bez nowych aksjomatów; (10.2) nadal osobno.
+  4001 zadań, bez nowych aksjomatów.
+  [LimitTwoAllModeCauchy](../Nuttall/LimitTwoAllModeCauchy.lean)
+  na stałym wewnętrznym okręgu daje bezwzględną osłonę
+  sumy po wszystkich modach, również dla pochodnej
+  rzędu zero. [LimitTwoDifferentialTailBudget](../Nuttall/LimitTwoDifferentialTailBudget.lean)
+  rozcina iloraz silni przy l=B+v: pierwsze B czynników
+  daje potęgę, a pozostałe czynniki drugą silnię v!;
+  osłona sumy wykorzystuje szereg kwadratów.
+  [LimitTwoDifferentialTailScales](../Nuttall/LimitTwoDifferentialTailScales.lean)
+  kontroluje obie dokładne podłogi i granice pozostałych czynników.
+  [LimitTwoActualDifferentialTail](../Nuttall/LimitTwoActualDifferentialTail.lean)
+  podstawia rzeczywiste współczynniki (7.4) i daje pełne
+  oszacowanie potrzebne w (10.2) w jawnej, nieostrej postaci
+  Aₐ exp(−q/16) dla sumy modułów wszystkich odrzuconych
+  wyrazów B<l≤a, wliczając poszczególne bliskie mody.
+  Zakres: stały przedział [t₀,T] z t₀>0 i RR dla ψ_(2q)
+  rzędu r>q+1. To nie jest oszacowanie głównego wkładu
+  bliskich modów z zachowanymi l≤B. Build 4000 zadań.
 
 - **§10.3–10.4, sumowanie dalekich modów.**
   [LimitTwoFarModeSum](../Nuttall/LimitTwoFarModeSum.lean) stosuje
@@ -779,7 +805,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    włącznie; utożsamienie symbolu z wielomianem charakterystycznym
    i kontrola resolwenty.
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
-   w podanym zakresie. Sprawdzono też zanik części całkowej (10.1). Pozostają (10.2), jednostajne
+   w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
+   odrzucanych pochodnych (10.2). Pozostają jednostajne
    oszacowania zaburzonej całki Mellina, bliskie mody i
    więcej niż a zmian znaku na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
