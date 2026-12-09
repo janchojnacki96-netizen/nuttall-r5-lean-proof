@@ -1067,6 +1067,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Czynnik zmiany miary (a) i faza fragmentów są dokładne.
   To jeszcze nie jest względne (o(1)) rzeczywistego modu.
 
+- [LimitTwoMellinModeAsymptotic](../Nuttall/LimitTwoMellinModeAsymptotic.lean)
+  podłącza dokładnie rzeczywisty zamaskowany mod (11.1).
+  Dla każdej rodziny z (q	oinfty, x_n(t)	o0),
+  rzeczywistym górnym punktem stacjonarnym zbieżnym do (z_+)
+  oraz z podanymi fizycznymi hipotezami RR, dostajemy
+  znormalizowaną parę sprzężonych wyrazów z jawną niezerową
+  stałą Gaussa i addytywnym (o(1)). Osłona błędu zachowuje
+  sens, gdy sama para główna dokładnie się znosi; nie jest to
+  względny błąd liczony względem cosinusa.
+  To postać (11.3) na kurczących się oknach (x_n\to0),
+  nie twierdzenie jednostajne na całym stałym zakresie (x).
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -1098,8 +1110,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    symbolu sprawdzono też istnienie, jednoznaczność i jednostajne
    przesunięcie górnego siodła, jego lokalna całka Gaussa przy \(x\to0\)
    oraz wykładniczy ubytek na obejściu i osi poza otoczeniem siodła.
-   Po dokładnym złożeniu konturu z osłonami łączników pozostają
-   względna normalizacja w (11.3), ruchome maksimum,
+   Znormalizowana (11.3) działa na faktycznych modach o \(x_n\to0\).
+   Pozostają ruchome maksimum,
    kontrola fazy i pozostałych modów oraz więcej niż a zmian znaku
    na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
