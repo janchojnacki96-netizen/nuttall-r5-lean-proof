@@ -885,6 +885,19 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Pas dotyczy pierwiastków wielomianu charakterystycznego;
   jego utożsamienie z symbolem operatora pozostaje osobnym krokiem.
 
+- [LimitTwoMellinFrozenSymbol](../Nuttall/LimitTwoMellinFrozenSymbol.lean)
+  daje dokładne (11.1) dla każdego dodatniego modu i ustalonej
+  prostej pionowej o ujemnej części rzeczywistej. Zanik gamma
+  daje bezwzględną całkowalność po wstawieniu dowolnej ustalonej
+  potęgi. Rzeczywista pochodna odpowiada mnożnikowi \(z\),
+  a całkowanie ogonowe mnożnikowi \(-1/z\), również po
+  dowolnej ustalonej liczbie powtórzeń. Użyto rzeczywistych
+  współczynników zadania; pełna suma to dokładnie symbol
+  monicznego operatora Wrońskiego po podzieleniu przez \(z^q\).
+  Maskę bliskich modów nakłada się dopiero w punkcie ewaluacji
+  z oryginalnym indeksem \(a\), więc nie jest różniczkowana.
+  To nie jest oszacowanie jednostajne ruchomego siodła ani dowód znaku.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -909,9 +922,10 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    charakterystycznym i dalsze (9.2)–(9.5).
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
-   odrzucanych pochodnych (10.2). Pozostają jednostajne
-   oszacowania zaburzonej całki Mellina, bliskie mody i
-   więcej niż a zmian znaku na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
+   odrzucanych pochodnych (10.2) i dokładną inwersję (11.1)
+   dla bliskiego modu na ustalonej prostej. Pozostają jednostajne
+   oszacowania zaburzonej całki dla rosnących rzędów i przesuwanego konturu
+   oraz więcej niż a zmian znaku na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
 
 **Status:** granica 2 pozostaje w Lean wnioskiem warunkowym. Nie ma
