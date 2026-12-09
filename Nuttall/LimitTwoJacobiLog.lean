@@ -15,7 +15,7 @@ noncomputable def rootStripLog (s : Multiset ℂ) (a : ℝ) (w : ℂ) : ℂ :=
 noncomputable def rootStripSlope (s : Multiset ℂ) (a : ℝ) (w : ℂ) : ℂ :=
   (s.map fun ρ => (w-ρ/(a:ℂ))⁻¹-w⁻¹).sum
 
-private theorem norms_of_rootStrip {w b : ℂ} {c : ℝ} (hc : 0 < c)
+private theorem norms_of_rootStrip {w b : ℂ} {c : ℝ} (_hc : 0 < c)
     (hw : c ≤ |w.im|) (hb : |b.im| ≤ c/2) :
     c ≤ ‖w‖ ∧ c/2 ≤ ‖w-b‖ :=
   ⟨hw.trans (abs_im_le_norm _),
@@ -205,19 +205,16 @@ theorem rootStripLog_positive_deriv_le (s : Multiset ℂ) {a c : ℝ} (ha : 0 < 
     ring)
 
 
-/-- The full root strip is eventually contained in an arbitrarily
-small fixed-scaled strip. The outer margin is reserved for Cauchy. -/
-theorem eventually_thetaJacobiRootStrip_scaled_of_RR (T c : ℝ) (hc : 0 < c) :
+/-- The critical scale eventually dominates any fixed multiple of
+q/log q, with a quarter-margin for a fixed strip offset. -/
+theorem eventually_criticalScale_imaginary_margin (C c : ℝ) (hC : 0 < C) (hc : 0 < c) :
     ∀ᶠ q : ℕ in atTop,
-      ∀ r > q+1, reverseSignRegular (psi (2*q)) r →
-        ∀ t ∈ Ioc (0:ℝ) T, ∀ ρ ∈ (thetaJacobi q t).charpoly.roots,
-          |ρ.im| ≤ (criticalWindowRadius q:ℝ)*c/4 := by
-  obtain ⟨C,hC,H⟩ := eventually_thetaJacobi_strip_resolvent_of_RR T
+      2*(C*(q:ℝ)/Real.log q) ≤ (criticalWindowRadius q:ℝ)*c/4 := by
   have hLog := Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
   have hSqrt := Real.tendsto_sqrt_atTop.comp hLog
-  filter_upwards [H,eventually_criticalFloor_bounds,
+  filter_upwards [eventually_criticalFloor_bounds,
     hSqrt.eventually (eventually_ge_atTop (16*C/c))]
-    with q HQ HF hSC r hr hRR t ht ρ hρ
+    with q HF hSC
   let L : ℝ := Real.log (q:ℝ)
   let B : ℝ := Real.sqrt L
   let S : ℝ := criticalLogScale q
@@ -239,14 +236,25 @@ theorem eventually_thetaJacobiRootStrip_scaled_of_RR (T c : ℝ) (hc : 0 < c) :
     _ ≤ 16*C*B := by gcongr
     _ ≤ (c*B)*B := mul_le_mul_of_nonneg_right hSC' hB
     _ = _ := by rw [← hB2]; ring
-  have hMargin : 2*(C*(q:ℝ)/L) ≤ a*c/4 := by
-    rw [← mul_div_assoc]
-    apply (div_le_iff₀ hL).mpr
-    calc
-      _ ≤ 2*(C*(2*a*S)) := by gcongr
-      _ = (a/4)*(16*C*S) := by ring
-      _ ≤ (a/4)*(c*L) := mul_le_mul_of_nonneg_left hScale (by positivity)
-      _ = _ := by ring
+  change 2*(C*(q:ℝ)/L) ≤ a*c/4
+  rw [← mul_div_assoc]
+  apply (div_le_iff₀ hL).mpr
+  calc
+    _ ≤ 2*(C*(2*a*S)) := by gcongr
+    _ = (a/4)*(16*C*S) := by ring
+    _ ≤ (a/4)*(c*L) := mul_le_mul_of_nonneg_left hScale (by positivity)
+    _ = _ := by ring
+
+/-- The full root strip is eventually contained in an arbitrarily
+small fixed-scaled strip. The outer margin is reserved for Cauchy. -/
+theorem eventually_thetaJacobiRootStrip_scaled_of_RR (T c : ℝ) (hc : 0 < c) :
+    ∀ᶠ q : ℕ in atTop,
+      ∀ r > q+1, reverseSignRegular (psi (2*q)) r →
+        ∀ t ∈ Ioc (0:ℝ) T, ∀ ρ ∈ (thetaJacobi q t).charpoly.roots,
+          |ρ.im| ≤ (criticalWindowRadius q:ℝ)*c/4 := by
+  obtain ⟨C,hC,H⟩ := eventually_thetaJacobi_strip_resolvent_of_RR T
+  filter_upwards [H,eventually_criticalScale_imaginary_margin C c hC hc]
+    with q HQ hMargin r hr hRR t ht ρ hρ
   exact ((HQ r hr hRR t ht).1 ρ
     ((Polynomial.mem_roots (Matrix.charpoly_monic _).ne_zero).mp hρ).eq_zero).trans hMargin
 

@@ -943,8 +943,14 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   rzeczywistym symbolem, także po przejściu fazy przez cięcie
   głównego logarytmu całego iloczynu. Każda ustalona dodatnia
   pochodna względem skalowanej zmiennej ma osłonę
-  \(D_kM_q=o(a)\). Wynik nie twierdzi jeszcze ciągłości
-  wyboru tej gałęzi względem czasu ani osłon osiowych z (9.4).
+  \(D_kM_q=o(a)\).
+- [LimitTwoJacobiAxis](../Nuttall/LimitTwoJacobiAxis.lean)
+  sprawdza obie osłony na dodatniej osi urojonej z (9.4).
+  W fazie chodzi o część urojoną wybranej sumy logarytmów,
+  bez redukcji modulo \(2\pi\); zachowuje osłonę \(D_vM_q\).
+  Moduł ma dolną osłonę \(\exp(-4qR_q/(av))\)
+  i górną \(E_q\exp(K_q/(av))\). Pozostaje osobno
+  ciągłość wyboru tej samej gałęzi względem \(t\).
 
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
@@ -968,7 +974,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    (9.1) i utożsamienie z rzeczywistym symbolem są sprawdzone.
    Ilościowe (9.5), liczenie pierwiastków i wniosek \(M_q=o(a)\) z (9.2)
    są sprawdzone. Pochodne i gałąź względem położenia z (9.3) są sprawdzone.
-   Pozostają osłony osiowe i ciągłość względem czasu z (9.4).
+   Osłony osiowe z (9.4) są sprawdzone. Pozostaje ciągłość
+   wybranej gałęzi względem czasu.
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2) i dokładną inwersję (11.1)
