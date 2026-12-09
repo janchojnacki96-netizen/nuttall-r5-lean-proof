@@ -1087,8 +1087,27 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Wykorzystano dolną osłonę pochodnej równania
   urojonego w (y), a równanie rzeczywiste rozwiązano
   dokładnie przez liniowy współczynnik (x/4).
-  Kontrola ruchu w czasie i identyfikacja z maksimum
-  obwiedni pozostają odrębne.
+  Kolejne trzy moduły identyfikują ten punkt z maksimum.
+
+- [LimitTwoMellinMovingCenter](../Nuttall/LimitTwoMellinMovingCenter.lean)
+  daje (O(1/log q)) jako stałą Lipschitza ruchu obu
+  rzeczywistych współrzędnych środka w czasie. Osłona pochodzi
+  z oszacowania Cauchy'ego zastosowanego do *różnicy czasowej*
+  dokładnego logarytmu; nie wymaga zamiany niezweryfikowanych
+  pochodnych mieszanych. To słabsza szybkość niż zapisana w
+  rękopisie, ale maleje do zera i wystarcza do monotoniczności
+  skorygowanej współrzędnej okien.
+- [LimitTwoMellinLocalEnvelope](../Nuttall/LimitTwoMellinLocalEnvelope.lean)
+  wyprowadza pochodne rzeczywistej obwiedni z lokalnej
+  analitycznej odwrotności. Jawna krzywizna bazowa wynosi
+  (-1/(1+(pi/2)^2)).
+- [LimitTwoMellinActualEnvelope](../Nuttall/LimitTwoMellinActualEnvelope.lean)
+  utożsamia lokalną analityczną odwrotność z faktyczną,
+  jedyną górną gałęzią siodła i formalnie dowodzi ścisłej
+  wklęsłości obwiedni. Na wspólnym małym otwartym przedziale
+  (x) ruchomy punkt osiowy jest jedynym maksimum.
+  Nie wyprowadzono jeszcze ostrych dwustronnych stałych
+  krzywizny potrzebnych do względnej dominacji (12.1).
 
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
@@ -1122,8 +1141,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    przesunięcie górnego siodła, jego lokalna całka Gaussa przy \(x\to0\)
    oraz wykładniczy ubytek na obejściu i osi poza otoczeniem siodła.
    Znormalizowana (11.3) działa na faktycznych modach o \(x_n\to0\).
-   Pozostają ruchome maksimum,
-   kontrola fazy i pozostałych modów oraz więcej niż a zmian znaku
+   Ruchome maksimum i wolny ruch środka są sprawdzone (11.2).
+   Pozostają kontrola fazy i pozostałych modów oraz więcej niż a zmian znaku
    na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
 

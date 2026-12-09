@@ -8,17 +8,17 @@ namespace Nuttall.LimitTwo
 open Complex Set Filter Metric
 open scoped Topology
 
-private theorem mellinPerturbedPhaseZ_x_shift (q : ℕ) (t x : ℝ) (z : ℂ) :
+theorem mellinPerturbedPhaseZ_x_shift (q : ℕ) (t x : ℝ) (z : ℂ) :
     mellinPerturbedPhaseZ q t x z=mellinPerturbedPhaseZ q t 0 z+(x:ℂ)/4 := by
   unfold mellinPerturbedPhaseZ mellinBasePhaseZ
   simp only [Complex.ofReal_zero,zero_div,add_zero]
   ring
 
-private theorem mellinAxial_im_hasDerivAt {q : ℕ} {t c y : ℝ} (hc : 0<c)
+theorem mellinAxial_hasDerivAt {q : ℕ} {t c y : ℝ} (hc : 0<c)
     (ha : 0<(criticalWindowRadius q:ℝ)) (hy : c≤|y|)
     (H : ∀ ρ ∈ (thetaJacobi q t).charpoly.roots, |ρ.im|≤(criticalWindowRadius q:ℝ)*c/4) :
-    HasDerivAt (fun v : ℝ => (mellinPerturbedPhaseZ q t 0 ((v:ℂ)*Complex.I)).im)
-      ((iteratedDeriv 2 (mellinPerturbedPhase q t 0) ((y:ℂ)*Complex.I)).re) y := by
+    HasDerivAt (fun v : ℝ => mellinPerturbedPhaseZ q t 0 ((v:ℂ)*Complex.I))
+      (iteratedDeriv 2 (mellinPerturbedPhase q t 0) ((y:ℂ)*Complex.I)*Complex.I) y := by
   let z := (y:ℂ)*Complex.I
   let F := mellinPerturbedPhase q t 0
   have hZ : c≤|z.im| := by simpa [z,Complex.mul_im] using hy
@@ -34,14 +34,21 @@ private theorem mellinAxial_im_hasDerivAt {q : ℕ} {t c y : ℝ} (hc : 0<c)
     rw [show (2:ℕ)=1+1 by norm_num,iteratedDeriv_succ,iteratedDeriv_one]
     exact HF.deriv.differentiableAt.hasDerivAt.congr_of_eventuallyEq HH.symm
   have HC := (HD.comp (y:ℂ) ((hasDerivAt_id (y:ℂ)).mul_const Complex.I)).comp_ofReal
-  have HC' := Complex.imCLM.hasFDerivAt.comp_hasDerivAt y HC
-  convert HC' using 1
+  simpa only [Function.comp_def,id_eq,one_mul,z,F] using HC
+
+theorem mellinAxial_im_hasDerivAt {q : ℕ} {t c y : ℝ} (hc : 0<c)
+    (ha : 0<(criticalWindowRadius q:ℝ)) (hy : c≤|y|)
+    (H : ∀ ρ ∈ (thetaJacobi q t).charpoly.roots, |ρ.im|≤(criticalWindowRadius q:ℝ)*c/4) :
+    HasDerivAt (fun v : ℝ => (mellinPerturbedPhaseZ q t 0 ((v:ℂ)*Complex.I)).im)
+      ((iteratedDeriv 2 (mellinPerturbedPhase q t 0) ((y:ℂ)*Complex.I)).re) y := by
+  have HC := Complex.imCLM.hasFDerivAt.comp_hasDerivAt y (mellinAxial_hasDerivAt hc ha hy H)
+  convert HC using 1
   · funext v
     rfl
-  · change _ = (iteratedDeriv 2 F z*(1*Complex.I)).im
-    simp [Complex.mul_im,z,F]
+  · change _ = (iteratedDeriv 2 (mellinPerturbedPhase q t 0) ((y:ℂ)*Complex.I)*Complex.I).im
+    simp [Complex.mul_im]
 
-private theorem real_diff_ge_of_deriv_ge {f : ℝ → ℝ} {C u v : ℝ} (huv : u<v)
+theorem real_diff_ge_of_deriv_ge {f : ℝ → ℝ} {C u v : ℝ} (huv : u<v)
     (H : ∀ y∈Icc u v, ∃ d : ℝ, HasDerivAt f d y ∧ C≤d) :
     C*(v-u)≤f v-f u := by
   have HC : ContinuousOn f (Icc u v) := fun y hy =>
@@ -53,7 +60,7 @@ private theorem real_diff_ge_of_deriv_ge {f : ℝ → ℝ} {C u v : ℝ} (huv : 
   rw [hd.deriv] at HE
   exact (le_div_iff₀ (sub_pos.mpr huv)).mp (HE ▸ hCd)
 
-private theorem axial_distance_center (y : ℝ) :
+theorem axial_distance_center (y : ℝ) :
     dist ((y:ℂ)*Complex.I) mellinBaseUpperSaddle=|y-mellinSaddleHeight| := by
   rw [dist_eq_norm]
   have E : (y:ℂ)*Complex.I-mellinBaseUpperSaddle=
