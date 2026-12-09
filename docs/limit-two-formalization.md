@@ -327,9 +327,22 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   zwartym zakresie t dla dostatecznie dużego Q. Sprawdzono cel
   modułu wraz z raportami aksjomatów.
   Nie wykazano jeszcze wszystkich znaków liczników w
-  (5.1)–(5.2). Porównanie obu kolumn i skalarnego ilorazu
-  między pierwszym modelem a pełną theta nadal jest
-  niezależnym obowiązkiem dla (7.4).
+  (5.1)–(5.2).
+- **§§3, 6–7, rzeczywiste kofaktory pełnej theta.**
+  [LimitTwoFullThetaCofactor](../Nuttall/LimitTwoFullThetaCofactor.lean)
+  wykorzystuje istniejące `andreief_integral_eq_shifted` dla
+  dowolnej listy kolumn i identyfikuje podpisane całki każdego
+  kofaktora obu macierzy odwrotności. Pełny model i pierwszy
+  składnik mają dokładnie ten sam prefaktor. W Hanklu licznika
+  pełnego skalaru Geronimusa przy deficycie 1 sprawdzono
+  rzeczywisty niezerowy wyraz dolnego końca; mianownik i
+  licznik objęto tym samym formalnym wzorem. Sprawdzony cel
+  modułu dziedziczy tylko istniejący aksjomat Andréiefa.
+  Sam wzór nie kontroluje ilorazu. Porównanie obu kolumn
+  i skalarnego ilorazu nadal wymaga względnego ogona i
+  ilościowej kontroli podpisanych mas na wspólnym zwartym
+  obszarze; istniejący margines operatorowy gwarantuje znak,
+  lecz sam z siebie nie daje potrzebnej jednostajnej stałej.
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.
