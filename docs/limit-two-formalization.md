@@ -962,6 +962,20 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   wybranej gałęzi. Lokalnie różnica ciągłego logarytmu mieści
   się w pasie logarytmu głównego, więc nie ma skoku o okres.
 
+- [LimitTwoMellinPhase](../Nuttall/LimitTwoMellinPhase.lean)
+  sprawdza dokładną zgodność niezaburzonej fazy z §11,
+  jej pochodne w obu zmiennych, siodło \(z_+=8i/\pi\),
+  jawny niezerowy hesjan oraz ścisłe maksimum na dodatniej
+  osi urojonej.
+- [LimitTwoMellinActualSaddle](../Nuttall/LimitTwoMellinActualSaddle.lean)
+  dowodzi pierwszego kroku (11.2) dla rzeczywistego pełnego
+  symbolu: po małym zaburzeniu istnieje dokładnie jedno górne
+  siodło we wspólnym dysku. Metoda kontrakcji daje osłonę
+  przesunięcia \(D(|x|+M_q/a)\) jednostajnie dla \(0<t\le T\)
+  przy RR na poziomie \(2q\). Nie wyprowadzono jeszcze
+  własności maksimum w \(x\), jego pochodnej po \(t\),
+  ani asymptotyki całki.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -989,7 +1003,9 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2) i dokładną inwersję (11.1)
-   dla bliskiego modu na ustalonej prostej. Pozostają jednostajne
+   dla bliskiego modu na ustalonej prostej. Dla rzeczywistego
+   symbolu sprawdzono też istnienie, jednoznaczność i jednostajne
+   przesunięcie górnego siodła. Pozostają jednostajne
    oszacowania zaburzonej całki dla rosnących rzędów i przesuwanego konturu
    oraz więcej niż a zmian znaku na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
