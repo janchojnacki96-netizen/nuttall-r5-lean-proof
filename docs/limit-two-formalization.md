@@ -1021,6 +1021,17 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   pionowych fragmentów fizycznej całki. Pozostają
   podłączenie amplitudy i osłona pozostałej części konturu.
 
+- [LimitTwoMellinSymbolOffZero](../Nuttall/LimitTwoMellinSymbolOffZero.lean)
+  dowodzi, że pełna amplituda symbolu jest z góry
+  \(e^{o(a)}\) na całym przeskalowanym obszarze
+  oddalonym od zera. W ustalonym punkcie dodatniej
+  osi urojonej ma dolną osłonę \(e^{-o(a)}\).
+- [LimitTwoMellinAxialGap](../Nuttall/LimitTwoMellinAxialGap.lean)
+  sprawdza stały deficyt wykładnika bazowego na całej
+  dodatniej półprostej urojonej poza otoczeniem siodła,
+  bez odcinania dużych wysokości i niezależnie od \(x\).
+  Nie zastępuje to osłony całki po tych częściach konturu.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
