@@ -376,9 +376,27 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   bazową, nie twierdzenie o wyższych znormalizowanych
   ilorazach rzeczywistych funkcji ani pełna indukcja dla
   dowolnego zestawu pominięć.
-  Zostają sumowanie wszystkich rzeczywistych przesunięć
-  w entrywise mass, ilościowa indukcja po wagach kanonicznych
-  i kontrola podpisanych mas na wspólnej kostce.
+  [LimitTwoShiftEntrySummation](../Nuttall/LimitTwoShiftEntrySummation.lean)
+  sumuje rzeczywiste poprawione przesunięcia dla (K=mathrm{lastActiveTheta}(u)).
+  Składnik pierwszy to dokładnie model, a dla (K=1) różnica znika.
+  Dla (K≥2), po wyjęciu wspólnej poprawki z poprzedniego
+  wzoru, część (2,…,K−1) ma osłonę z zanikiem
+  `exp(−Dg/2)` dla (D=a₂/B); składnik (K) ma osobną
+  osłonę `64 exp(−g/4)/√K`, bez dzielenia przez
+  `√(1−d_K²)` przy końcowym przesunięciu. Dokładna osłona
+  jest już podstawiona do lematu o logarytmie modułu
+  wrońskianu początkowej rodziny, pod jawną hipotezą
+  wspólnego marginesu operatorowego.
+  [LimitTwoCanonicalLogBudget](../Nuttall/LimitTwoCanonicalLogBudget.lean)
+  rozlicza sąsiednie wrońskiany w ilorazie wagi
+  kanonicznej i dokładne krotności: ważona suma trzech
+  przesuniętych błędów kosztuje czynnik 4, a
+  `Σ(i+1)zⁱ≤(1−z)⁻²` dla (0≤z<1). Zostają
+  jednostajne oszacowanie ważonej sumy na kostce,
+  reprezentacja dowolnych wybranych kolumn przez
+  rzeczywiste wagi oraz podpisane porównanie mas.
+  Dwa cele Lean zbudowano razem (3775 zadań), z wyłącznie
+  standardowymi aksjomatami w raportach nowych twierdzeń.
   Dla licznika deficytu 1 (`m=2P−1`) ostatni blok ma
   `g=m−P−k=−1` przy `k=P`, podczas gdy osłona przesunięć
   w (3.4) zakłada `g≥0`. Zamiast jej rozszerzać bez dowodu,

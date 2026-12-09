@@ -16,7 +16,7 @@ open scoped BigOperators
 noncomputable def shiftEntryMass {k : ℕ} (A : Matrix (Fin k) (Fin k) ℝ) : ℝ :=
   ∑ i : Fin k, ∑ j : Fin k, |A i j|
 
-private theorem shiftEntryMass_geom (k : ℕ) {b : ℝ} (hb : 0 < b) (hb₁ : b ≤ 1) :
+theorem shiftEntryMass_geom (k : ℕ) {b : ℝ} (hb : 0 < b) (hb₁ : b ≤ 1) :
     (∑ i : Fin k, Real.exp (-b/2*((i.rev).val:ℝ))) ≤ 4/b := by
   let z := Real.exp (-b/2)
   have hz : 0 ≤ z := Real.exp_nonneg _
@@ -140,11 +140,11 @@ private theorem shiftEntryMass_transpose {k : ℕ} (A : Matrix (Fin k) (Fin k) �
   simp only [shiftEntryMass, Matrix.transpose_apply]
   exact Finset.sum_comm
 
-private theorem shiftEntryMass_smul {k : ℕ} (x : ℝ) (A : Matrix (Fin k) (Fin k) ℝ) :
+theorem shiftEntryMass_smul {k : ℕ} (x : ℝ) (A : Matrix (Fin k) (Fin k) ℝ) :
     shiftEntryMass (x • A) = |x| * shiftEntryMass A := by
   simp only [shiftEntryMass, Matrix.smul_apply, smul_eq_mul, abs_mul, Finset.mul_sum]
 
-private theorem shiftEntryMass_add_le {k : ℕ} (A B : Matrix (Fin k) (Fin k) ℝ) :
+theorem shiftEntryMass_add_le {k : ℕ} (A B : Matrix (Fin k) (Fin k) ℝ) :
     shiftEntryMass (A+B) ≤ shiftEntryMass A+shiftEntryMass B := by
   unfold shiftEntryMass
   simp only [← Finset.sum_add_distrib, Matrix.add_apply]
