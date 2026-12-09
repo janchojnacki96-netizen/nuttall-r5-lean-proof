@@ -173,8 +173,8 @@ theorem modeCofactorRelativeTailBudget_logCut_le_half {P n Q : ℕ}
 /-- Sufficient large-rank conditions for the same independent log cutoff
 in both cofactor families and the extra fixed-deficit block for
 the Geronimus model determinant, uniform for X∈[1,M]. -/
-theorem modeCofactorBudgetHyp_logCut_of_thresholds {P n Q : ℕ} (hq : 8 ≤ Q)
-    (hPl : Q-1 ≤ P) (hPQ : P ≤ Q) (hnl : Q-3 ≤ n) (hnQ : n ≤ Q)
+theorem modeCofactorBudgetHyp_logCut_of_thresholds_fixedDeficit {P n Q : ℕ} (hq : 8 ≤ Q)
+    (hPl : Q-1 ≤ P) (hPQ : P ≤ Q) (hnl : Q-4 ≤ n) (hnQ : n ≤ Q)
     {X M : ℝ} (hX : 1 ≤ X) (hXM : X ≤ M)
     (hqM4 : M*Real.exp 4 ≤ (Q:ℝ)) (hqM8 : 8*M ≤ (Q:ℝ)) (hqMM : M^2 ≤ (Q:ℝ))
     (hlarge : 2*(120+M*Real.exp 8) ≤ (Q:ℝ)) (hlog : 2 ≤ Real.log Q)
@@ -237,6 +237,21 @@ theorem modeCofactorBudgetHyp_logCut_of_thresholds {P n Q : ℕ} (hq : 8 ≤ Q)
         nlinarith [mul_le_mul_of_nonneg_right hsq (pow_nonneg hQ.le 2)]
       _ ≤ X*(Q:ℝ)^4 := by nlinarith [mul_le_mul_of_nonneg_right hX (pow_nonneg hQ.le 4)]
 
+/-- Sufficient large-rank conditions for the same independent log cutoff
+in both cofactor families and the extra fixed-deficit block for
+the Geronimus model determinant, uniform for X∈[1,M]. -/
+theorem modeCofactorBudgetHyp_logCut_of_thresholds {P n Q : ℕ} (hq : 8 ≤ Q)
+    (hPl : Q-1 ≤ P) (hPQ : P ≤ Q) (hnl : Q-3 ≤ n) (hnQ : n ≤ Q)
+    {X M : ℝ} (hX : 1 ≤ X) (hXM : X ≤ M)
+    (hqM4 : M*Real.exp 4 ≤ (Q:ℝ)) (hqM8 : 8*M ≤ (Q:ℝ)) (hqMM : M^2 ≤ (Q:ℝ))
+    (hlarge : 2*(120+M*Real.exp 8) ≤ (Q:ℝ)) (hlog : 2 ≤ Real.log Q)
+    (hloc : Real.log Q ≤ (Q:ℝ)/12)
+    (hcut : Real.log Q ≤ ((Q:ℝ)/4)*Real.exp (-2)) :
+    ModeCofactorBudgetHyp P n Q X (Real.log Q) ∧
+      modeCofactorRelativeTailBudget P n X (Real.log Q) ≤ 1/2 := by
+  exact modeCofactorBudgetHyp_logCut_of_thresholds_fixedDeficit hq hPl hPQ
+    (by omega) hnQ hX hXM hqM4 hqM8 hqMM hlarge hlog hloc hcut
+
 private theorem cofactor_eventually_log_le (c : ℝ) (hc : 0 < c) :
     ∀ᶠ Q : ℕ in atTop, Real.log Q ≤ c*(Q:ℝ) := by
   have H := Real.isLittleO_log_id_atTop.def hc
@@ -248,8 +263,8 @@ private theorem cofactor_eventually_log_le (c : ℝ) (hc : 0 < c) :
 
 /-- All finite first-model budget hypotheses, with a half-size exterior
 error or better, hold eventually uniformly on any bounded X interval. -/
-theorem modeCofactorBudgetHyp_eventually_logCut (M : ℝ) :
-    ∀ᶠ Q : ℕ in atTop, ∀ P n : ℕ, Q-1 ≤ P → P ≤ Q → Q-3 ≤ n → n ≤ Q →
+theorem modeCofactorBudgetHyp_eventually_logCut_fixedDeficit (M : ℝ) :
+    ∀ᶠ Q : ℕ in atTop, ∀ P n : ℕ, Q-1 ≤ P → P ≤ Q → Q-4 ≤ n → n ≤ Q →
       ∀ X : ℝ, 1 ≤ X → X ≤ M →
         ModeCofactorBudgetHyp P n Q X (Real.log Q) ∧
           modeCofactorRelativeTailBudget P n X (Real.log Q) ≤ 1/2 := by
@@ -261,10 +276,20 @@ theorem modeCofactorBudgetHyp_eventually_logCut (M : ℝ) :
     cofactor_eventually_log_le (1/12) (by norm_num),
     cofactor_eventually_log_le (Real.exp (-2)/4) (by positivity)] with Q hq hM4 hM8 hMM hlarge hlog hloc hcut
   intro P n hPl hPQ hnl hnQ X hX hXM
-  exact modeCofactorBudgetHyp_logCut_of_thresholds hq hPl hPQ hnl hnQ hX hXM hM4 hM8 hMM
+  exact modeCofactorBudgetHyp_logCut_of_thresholds_fixedDeficit hq hPl hPQ hnl hnQ hX hXM hM4 hM8 hMM
     hlarge hlog (by linarith) (by
       refine hcut.trans_eq ?_
       ring)
+
+/-- All finite first-model budget hypotheses, with a half-size exterior
+error or better, hold eventually uniformly on any bounded X interval. -/
+theorem modeCofactorBudgetHyp_eventually_logCut (M : ℝ) :
+    ∀ᶠ Q : ℕ in atTop, ∀ P n : ℕ, Q-1 ≤ P → P ≤ Q → Q-3 ≤ n → n ≤ Q →
+      ∀ X : ℝ, 1 ≤ X → X ≤ M →
+        ModeCofactorBudgetHyp P n Q X (Real.log Q) ∧
+          modeCofactorRelativeTailBudget P n X (Real.log Q) ≤ 1/2 := by
+  exact (modeCofactorBudgetHyp_eventually_logCut_fixedDeficit M).mono
+    (fun _ H P n hPl hPQ hnl hnQ => H P n hPl hPQ (by omega) hnQ)
 
 private noncomputable def cofactorInvConst : ℝ :=
   4 / ((Real.exp (-(1+2*(12-Real.log (4/15))))/3)/8)

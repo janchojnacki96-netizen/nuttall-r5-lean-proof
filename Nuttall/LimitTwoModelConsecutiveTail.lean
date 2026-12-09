@@ -98,34 +98,36 @@ private theorem abs_consecutiveCanonicalIntegrand_insertNth {n : ℕ}
     rw [Fin.insertNth_apply_same]
   simp only [hzero, zero_mul, add_zero, c, Fin.val_castSucc]
 
-/-- At the zero-deficit consecutive denominator the model and full
-families use the same cube with parameter r, not r+1. -/
-theorem firstModel_criticalBase_exterior_le_quarter {r : ℕ} (hr : 4 ≤ r)
+/-- Consecutive model exterior at all 1≤P≤r and level 2r,
+on exactly the same spatial cube as full theta. -/
+theorem firstModel_consecutiveBase_exterior_le_quarter {r P : ℕ} (hr : 4 ≤ r)
+    (hP : 0 < P) (hPr : P ≤ r)
     {X : ℝ} (hX : Real.pi ≤ X) (hB : 0 < shiftCriticalCutoff r) :
-    (∫ u in (thetaCentralCube r (shiftCriticalCutoff r))ᶜ,
-      modeCofactorDensity (p := r) X (r-2) 0 u ∂positiveOrthant r) ≤
-      (1/4:ℝ)*∫ u, modeCofactorDensity (p := r) X (r-2) 0 u ∂positiveOrthant r := by
-  obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show r ≠ 0 by omega)
-  let r := n+1
+    (∫ u in (thetaCentralCube P (shiftCriticalCutoff r))ᶜ,
+      modeCofactorDensity (p := P) X (2*r-P-2) 0 u ∂positiveOrthant P) ≤
+      (1/4:ℝ)*∫ u, modeCofactorDensity (p := P) X (2*r-P-2) 0 u ∂positiveOrthant P := by
+  obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (hP.ne')
+  let P := n+1
+  let L := 2*r-P
   let B := shiftCriticalCutoff r
   let μ := volume.restrict (Ioi (0:ℝ))
   have hX₂ : 2 ≤ X := by linarith [Real.pi_gt_three]
-  let J := modeCofactorDensity (p := r) X (r-2) 0
-  have hJ : Integrable J (positiveOrthant r) := by
+  let J := modeCofactorDensity (p := P) X (2*r-P-2) 0
+  have hJ : Integrable J (positiveOrthant P) := by
     simpa only [abs_modeCofactorSignedDensity, J, positiveOrthant] using
-      (modeCofactorSignedDensity_integrable (n := r-2) (X := X) (p := r) (by linarith) 0).abs
-  have hp (u : Fin r → ℝ) : J u =
-      |shiftedOrthantIntegrand X (fun k _ => tailMomentWeight (r-1+k.val)) u| := by
+      (modeCofactorSignedDensity_integrable (n := 2*r-P-2) (X := X) (p := P) (by linarith) 0).abs
+  have hp (u : Fin P → ℝ) : J u =
+      |shiftedOrthantIntegrand X (fun k _ => tailMomentWeight (L-1+k.val)) u| := by
     unfold J
     rw [← abs_modeCofactorSignedDensity, modeCofactorSignedDensity_eq_orthant]
     congr 2
     funext j k
     simp only [Fin.zero_succAbove, Fin.val_succ]
     congr 1
-    dsimp [r]
+    dsimp [L,P]
     omega
   have h := integral_pi_compl_le_of_slices (s := Ioo 0 B) μ measurableSet_Ioo hJ
-    (fun u => modeCofactorDensity_nonneg _ _ _ u) (shiftRelativeTailRatio r r X)
+    (fun u => modeCofactorDensity_nonneg _ _ _ u) (shiftRelativeTailRatio r P X)
   have he := h (fun i => by
     unfold μ
     rw [positive_restrict_cube_compl hB]
@@ -137,23 +139,32 @@ theorem firstModel_criticalBase_exterior_le_quarter {r : ℕ} (hr : 4 ≤ r)
           (ae_restrict_mem measurableSet_Ioi)
     filter_upwards [hvPos] with v hv
     let c (k : Fin (n+1)) :=
-      omittedCanonicalSlicePadded tailMomentWeight (r-1) (Fin.last (n+1)) i v k.castSucc
-    let f (u : ℝ) := ∑ k : Fin (n+1), c k*tailMomentWeight (r-1+k.val) u
+      omittedCanonicalSlicePadded tailMomentWeight (L-1) (Fin.last (n+1)) i v k.castSucc
+    let f (u : ℝ) := ∑ k : Fin (n+1), c k*tailMomentWeight (L-1+k.val) u
     let C := |(Matrix.vandermonde (fun k => Real.exp (4*v k))).det| *
       ∏ k, thetaOrthantWeight X (v k)
     have hF : (fun x => J (i.insertNth x v)) = fun x => C*shiftSliceDensityWith f v X x := by
       funext x
       rw [hp]
-      exact abs_consecutiveCanonicalIntegrand_insertNth tailMomentWeight (r-1) i v X x
-    rw [hF, integral_const_mul, integral_const_mul, mul_left_comm (shiftRelativeTailRatio r r X)]
+      exact abs_consecutiveCanonicalIntegrand_insertNth tailMomentWeight (L-1) i v X x
+    rw [hF, integral_const_mul, integral_const_mul, mul_left_comm (shiftRelativeTailRatio r P X)]
     apply mul_le_mul_of_nonneg_left _ (by unfold C thetaOrthantWeight; positivity)
     have hu := firstModelConsecutiveSlice_relative_tail_le (r := r)
-      (by dsimp [r]; omega) (by dsimp [r]; omega) hX₂ hB.le c v (fun k => (hv k).le)
-    simpa only [f, show 2*r-(n+1)=r by dsimp [r]; omega,
-      show ∀ k : Fin (n+1), r+k.val-1=r-1+k.val by intro k; dsimp [r]; omega] using hu)
+      (by omega) hPr hX₂ hB.le c v (fun k => (hv k).le)
+    simpa only [f, show ∀ k : Fin (n+1), 2*r-(n+1)+k.val-1=L-1+k.val by intro k; dsimp [L,P]; omega] using hu)
   exact he.trans
-    (mul_le_mul_of_nonneg_right (shiftRelativeTailRatio_mul_lt_quarter hr le_rfl hX).le
+    (mul_le_mul_of_nonneg_right (shiftRelativeTailRatio_mul_lt_quarter hr hPr hX).le
       (integral_nonneg (fun _ => modeCofactorDensity_nonneg _ _ _ _)))
+
+/-- At the zero-deficit consecutive denominator the model and full
+families use the same cube with parameter r, not r+1. -/
+theorem firstModel_criticalBase_exterior_le_quarter {r : ℕ} (hr : 4 ≤ r)
+    {X : ℝ} (hX : Real.pi ≤ X) (hB : 0 < shiftCriticalCutoff r) :
+    (∫ u in (thetaCentralCube r (shiftCriticalCutoff r))ᶜ,
+      modeCofactorDensity (p := r) X (r-2) 0 u ∂positiveOrthant r) ≤
+      (1/4:ℝ)*∫ u, modeCofactorDensity (p := r) X (r-2) 0 u ∂positiveOrthant r := by
+  simpa only [show 2*r-r-2 = r-2 by omega] using
+    firstModel_consecutiveBase_exterior_le_quarter hr (show 0 < r by omega) le_rfl hX hB
 
 end Nuttall.LimitTwo
 

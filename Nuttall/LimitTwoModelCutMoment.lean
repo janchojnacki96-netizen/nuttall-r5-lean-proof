@@ -283,6 +283,55 @@ theorem firstModel_low_cofactor_extrapolation_eventually_compact (T : ℝ) :
   norm_num at Hfinal
   exact Hfinal
 
+/-- Real first-model two-deficit extrapolation with an explicit
+constant. The rank P is held fixed and the four integration
+levels correspond to n=P−4 through P−1. -/
+theorem firstModel_two_deficit_cofactor_extrapolation_eventually_compact (T : ℝ) :
+    ∀ᶠ P : ℕ in atTop, ∀ t ∈ Icc (0:ℝ) T,
+      let I (l : ℕ) := modeCofactorIntegral (Real.pi*Real.exp (4*t)) l (0 : Fin (P+1))
+      0 < I (P-4) ∧ 0 < I (P-2) ∧ 0 < I (P-1) ∧
+        (I (P-2))^3 ≤ 110592*I (P-4)*(I (P-1))^2 := by
+  let M := Real.pi*Real.exp (4*T)
+  filter_upwards [eventually_ge_atTop (8:ℕ), modeCofactorBudgetHyp_eventually_logCut_fixedDeficit M] with P hP H
+  intro t ht I
+  let X := Real.pi*Real.exp (4*t)
+  let B := Real.log P
+  let n := P-4
+  let ν := modelCutGammaMeasure P X B
+  let V := modelCutGammaVar (p := P)
+  let A (l : ℕ) := normalizedModeMoment ν V P (l+1)
+  have hX : 1 ≤ X := one_le_mul_of_one_le_of_one_le (by linarith [Real.pi_gt_three])
+    (Real.one_le_exp_iff.mpr (by linarith [ht.1]))
+  have hXM : X ≤ M := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith [ht.2])) Real.pi_pos.le
+  have hB : 0 ≤ B := Real.log_nonneg (by exact_mod_cast (show 1 ≤ P by omega))
+  have hs (l : ℕ) (hl : n ≤ l) (hl' : l ≤ n+3) :
+      0 < A l ∧ 0 < I l ∧ A l/4 ≤ I l ∧ I l ≤ 4*A l := by
+    obtain ⟨hb,he⟩ := H P l (by omega) (by omega) (by omega) (by omega) X hX hXM
+    exact firstModel_baseCutMoment_sandwich hb he
+  have H0 := hs n le_rfl (by omega)
+  have H2 := hs (n+2) (by omega) (by omega)
+  have H3 := hs (n+3) (by omega) le_rfl
+  have hb (j : ℕ) (hj : j ≤ 3) : 0 < powerMoment ν V (n+1+j) := by
+    have Hpos := (hs (n+j) (by omega) (by omega)).1
+    change 0 < powerMoment ν V (n+j+1) / modeNormalizer P (n+j+1) at Hpos
+    rw [show n+1+j=n+j+1 by omega]
+    exact (div_pos_iff_of_pos_right (modeNormalizer_pos _ _)).mp Hpos
+  have hM := normalizedModeMoment_extrapolate_two ν V P (n+1) (by omega)
+    (modelCutGammaVar_nonneg_ae P hB) (fun j _ => (modelCutGammaMoment_eq P X hB _).1) hb
+  have hcut : (A (n+2))^3 ≤ 27*A n*(A (n+3))^2 := by
+    convert hM using 1 <;> (unfold A; try congr 2; omega)
+  have Hfinal := firstMode_extrapolation_transfer 2 (C := 27) (κ := 4)
+    (a := A (n+2)) (b := A n) (d := A (n+3)) (A := I (n+2)) (B := I n) (D := I (n+3))
+    (by norm_num) (by norm_num) H2.2.1.le H3.1.le H0.2.1.le H2.2.2.2
+    (by linarith only [H0.2.2.1]) (by linarith only [H3.2.2.1])
+    (by simpa only [Nat.reduceAdd] using hcut)
+  have h2 : n+2=P-2 := by dsimp [n]; omega
+  have h3 : n+3=P-1 := by dsimp [n]; omega
+  refine ⟨H0.2.1, h2 ▸ H2.2.1, h3 ▸ H3.2.1, ?_⟩
+  rw [← h2, ← h3]
+  norm_num at Hfinal
+  exact Hfinal
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.modelCutGammaMoment_eq
@@ -290,3 +339,5 @@ end Nuttall.LimitTwo
 #print axioms Nuttall.LimitTwo.firstModel_baseCutMoment_sandwich
 
 #print axioms Nuttall.LimitTwo.firstModel_low_cofactor_extrapolation_eventually_compact
+
+#print axioms Nuttall.LimitTwo.firstModel_two_deficit_cofactor_extrapolation_eventually_compact

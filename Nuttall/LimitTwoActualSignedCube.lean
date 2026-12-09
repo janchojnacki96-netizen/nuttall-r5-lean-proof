@@ -121,6 +121,40 @@ theorem eventually_actual_signedDensity_central_compare :
   simpa only [Nat.add_sub_cancel, F, G] using And.intro h₁.1
     (And.intro h₁.2.1 (And.intro h₁.2.2 h₂.2.2))
 
+/-- The consecutive family at any admissible rank also has the
+genuine signed central comparison, with no extra omitted-family degree. -/
+theorem eventually_actual_consecutiveBaseDensity_central_compare :
+    ∀ᶠ r : ℕ in atTop, ∀ P : ℕ, 0 < P → P ≤ r → ∀ X : ℝ, ∀ u : Fin P → ℝ,
+      (∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      (Function.Injective u → ∀ i, u i ∉ range thetaKnot) →
+      let F := fullModeCofactorIntegrand X (2*r-P-2) (0 : Fin (P+1)) u
+      let G := modeCofactorSignedDensity X (2*r-P-2) (0 : Fin (P+1)) u
+      0 ≤ F ∧ 0 ≤ G ∧ F ≤ Real.exp 104000*G ∧ G ≤ Real.exp 104000*F ∧
+        (Function.Injective u → 0 < F ∧ 0 < G) := by
+  filter_upwards [eventually_actualCanonicalFullAndOmission_compare, eventually_ge_atTop (10^11:ℕ)]
+    with r hComp hr P hP hPr X u hu hKn
+  let B := shiftCriticalCutoff r
+  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
+  have hB : 0 < B := by
+    have H := (shiftCriticalCutoff_large_rank_bounds hr').1
+    dsimp [B]
+    linarith
+  let F (i : Fin P) := shiftedMoment (2*r-P-1+i.val)
+  let G (i : Fin P) := tailMomentWeight (2*r-P-1+i.val)
+  obtain ⟨p, hp⟩ := Nat.exists_eq_succ_of_ne_zero (hP.ne')
+  subst P
+  have hidx (i : Fin p.succ) : 2*r-p.succ-2+(i.val+1)=2*r-p.succ-1+i.val := by omega
+  dsimp only
+  rw [modeCofactorSignedDensity_eq_orthant, fullModeCofactorIntegrand]
+  simp only [Fin.zero_succAbove, Fin.val_succ, hidx]
+  apply signedOrthantPair_central_compare_of_eval X F G _ u hu hKn
+  intro v hv hvJ hvK
+  obtain ⟨b,hb,hbB,hub⟩ := exists_shared_upper hB v hvJ
+  have H := (hComp p (2*r-p.succ) (by omega) (by omega) b hb hbB).1
+  have h₁ := H.1 v hv hub hvK
+  have h₂ := H.2 v hv hub hvK
+  exact ⟨h₁.1,h₁.2.1,h₁.2.2,h₂.2.2⟩
+
 /-- The critical consecutive zero-deficit denominator also has the
 genuine signed central comparison, with no extra omitted-family degree. -/
 theorem eventually_actual_criticalBaseDensity_central_compare :
@@ -131,29 +165,9 @@ theorem eventually_actual_criticalBaseDensity_central_compare :
       let G := modeCofactorSignedDensity X (r-2) (0 : Fin (r+1)) u
       0 ≤ F ∧ 0 ≤ G ∧ F ≤ Real.exp 104000*G ∧ G ≤ Real.exp 104000*F ∧
         (Function.Injective u → 0 < F ∧ 0 < G) := by
-  filter_upwards [eventually_actualCanonicalFullAndOmission_compare, eventually_ge_atTop (10^11:ℕ)]
-    with r hComp hr X u hu hKn
-  let B := shiftCriticalCutoff r
-  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
-  have hB : 0 < B := by
-    have H := (shiftCriticalCutoff_large_rank_bounds hr').1
-    dsimp [B]
-    linarith
-  let F (i : Fin r) := shiftedMoment (r-1+i.val)
-  let G (i : Fin r) := tailMomentWeight (r-1+i.val)
-  obtain ⟨p, hp⟩ := Nat.exists_eq_succ_of_ne_zero (show r ≠ 0 by omega)
-  subst r
-  have hidx (i : Fin p.succ) : p.succ-2+(i.val+1)=p.succ-1+i.val := by omega
-  dsimp only
-  rw [modeCofactorSignedDensity_eq_orthant, fullModeCofactorIntegrand]
-  simp only [Fin.zero_succAbove, Fin.val_succ, hidx]
-  apply signedOrthantPair_central_compare_of_eval X F G _ u hu hKn
-  intro v hv hvJ hvK
-  obtain ⟨b,hb,hbB,hub⟩ := exists_shared_upper hB v hvJ
-  have H := (hComp p p.succ le_rfl le_rfl b hb hbB).1
-  have h₁ := H.1 v hv hub hvK
-  have h₂ := H.2 v hv hub hvK
-  exact ⟨h₁.1,h₁.2.1,h₁.2.2,h₂.2.2⟩
+  filter_upwards [eventually_actual_consecutiveBaseDensity_central_compare,
+    eventually_ge_atTop (4:ℕ)] with r H hr X u hu hKn
+  simpa only [show 2*r-r-2 = r-2 by omega] using H r (by omega) le_rfl X u hu hKn
 
 /-- Restricting the positive orthant to the open cube gives ordinary
 Lebesgue measure on that cube; replacing it by its closure changes
@@ -319,6 +333,24 @@ theorem eventually_actual_signedCore_compare :
   have hB : 0 < shiftCriticalCutoff r := by linarith [(shiftCriticalCutoff_large_rank_bounds hr').1]
   exact actual_signedCore_compare_of_density (by omega) hB hX q (hComp n a hnr hra X q)
 
+/-- The consecutive families at every admissible rank on their common
+cutoff gives strictly positive, two-sided comparable core masses. -/
+theorem eventually_actual_consecutiveBaseCore_compare :
+    ∀ᶠ r : ℕ in atTop, ∀ P : ℕ, 0 < P → P ≤ r → ∀ X : ℝ, Real.pi ≤ X →
+      let B := shiftCriticalCutoff r
+      let F := fullModeCofactorIntegrand X (2*r-P-2) (0 : Fin (P+1))
+      let G := modeCofactorSignedDensity X (2*r-P-2) (0 : Fin (P+1))
+      let C := fullModeSignedCore X B (2*r-P-2) (0 : Fin (P+1))
+      let D := modelModeSignedCore X B (2*r-P-2) (0 : Fin (P+1))
+      (∀ᵐ u ∂(positiveOrthant P).restrict (thetaCentralCube P B), 0 ≤ F u ∧ 0 ≤ G u) ∧
+      0 < C ∧ 0 < D ∧ C ≤ Real.exp 104000*D ∧ D ≤ Real.exp 104000*C ∧
+      D = modeCofactorCompactMass X B (2*r-P-2) (0 : Fin (P+1)) := by
+  filter_upwards [eventually_actual_consecutiveBaseDensity_central_compare, eventually_ge_atTop (10^11:ℕ)]
+    with r hComp hr P hP hPr X hX
+  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
+  have hB : 0 < shiftCriticalCutoff r := by linarith [(shiftCriticalCutoff_large_rank_bounds hr').1]
+  exact actual_signedCore_compare_of_density (by omega : 1 ≤ 2*r-P-2) hB hX 0 (hComp P hP hPr X)
+
 /-- The extra zero-deficit consecutive family available at the same
 cutoff gives strictly positive, two-sided comparable core masses. -/
 theorem eventually_actual_criticalBaseCore_compare :
@@ -331,11 +363,9 @@ theorem eventually_actual_criticalBaseCore_compare :
       (∀ᵐ u ∂(positiveOrthant r).restrict (thetaCentralCube r B), 0 ≤ F u ∧ 0 ≤ G u) ∧
       0 < C ∧ 0 < D ∧ C ≤ Real.exp 104000*D ∧ D ≤ Real.exp 104000*C ∧
       D = modeCofactorCompactMass X B (r-2) (0 : Fin (r+1)) := by
-  filter_upwards [eventually_actual_criticalBaseDensity_central_compare, eventually_ge_atTop (10^11:ℕ)]
-    with r hComp hr X hX
-  have hr' : (10^11:ℝ) ≤ r := by exact_mod_cast hr
-  have hB : 0 < shiftCriticalCutoff r := by linarith [(shiftCriticalCutoff_large_rank_bounds hr').1]
-  exact actual_signedCore_compare_of_density (by omega) hB hX 0 (hComp X)
+  filter_upwards [eventually_actual_consecutiveBaseCore_compare,
+    eventually_ge_atTop (4:ℕ)] with r H hr X hX
+  simpa only [show 2*r-r-2 = r-2 by omega] using H r (by omega) le_rfl X hX
 
 /-- Both actual cofactor integrals preserve their orientation after
 adding their own exterior. The relative inverse-column cofactor

@@ -65,7 +65,8 @@ private theorem cofactor_auxiliary_det_shift {p : ℕ} (u : Fin p → ℝ) (t : 
   unfold modeCofactorShiftScale
   ring
 
-private theorem firstMode_omitted_entry_det_eq_signed_integral {p : ℕ} (n : ℕ)
+/-- Signed Andréief identity for the separated entries, before choosing their physical tail levels. -/
+theorem firstMode_omitted_entry_det_eq_signed_integral {p : ℕ} (n : ℕ)
     (j : Fin (p+1)) {t : ℝ} (ht : 0 ≤ t) :
     (p.factorial : ℝ) *
       (Matrix.of (fun (i k : Fin p) => firstModeSeparatedEntry (n+(j.succAbove i).val) k.val t)).det =

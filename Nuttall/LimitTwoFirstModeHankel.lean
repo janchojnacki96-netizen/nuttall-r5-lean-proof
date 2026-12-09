@@ -10,7 +10,8 @@ namespace Nuttall.LimitTwo
 
 open MeasureTheory Set Matrix
 
-private theorem signed_firstMode_wronskian_eq_tail_det {p m : ℕ}
+/-- Reverse only one index to absorb the Hankel orientation, including the corner at tail level zero. -/
+theorem signed_firstMode_wronskian_eq_tail_det {p m : ℕ}
     (hm : 2*(p-1) ≤ m) (t : ℝ) :
     (-1 : ℝ)^(p*(p-1)/2) * wronskian (psiFirstMode m) p t =
       (Matrix.of (fun (i j : Fin p) => psiFirstMode (m-(p-1)+i.val-j.val) t)).det := by

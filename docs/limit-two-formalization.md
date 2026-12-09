@@ -859,6 +859,20 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   dodatnich podpisanych wyznaczników pierwszego modelu, także
   tego o rozmiarze \(q+1\). To nie jest porównanie pełnej theta.
 
+- [LimitTwoTodaThetaBound](../Nuttall/LimitTwoTodaThetaBound.lean)
+  zamyka pełne (8.1) przy przesłance RR na poziomie (2q)
+  i rzędzie (r>q+1), jednostajnie dla (1\le j\le q) i
+  (0<t\le T). Dla dodatnich rzędów do (q) obie rodziny
+  mają tę samą podpisaną kostkę i osobno kontrolowane ogony;
+  rząd zero jest dokładnie jeden. Dla licznika rzędu (q+1)
+  użyto dwukrokowej wklęsłości (6.1) i wypukłości dodatnich
+  momentów modelu na wspólnym obcięciu. Najniższy moment
+  to (\Psi_0), a nie (\Psi_1): osobny most dla kolejnych
+  kolumn uwzględnia to dokładnie przed odejmowaniem indeksów.
+  Pełnego niskiego wyznacznika nie utożsamiano z kofaktorem
+  z dodatnim poziomem minimalnym. Dodatniość przy deficycie 2
+  wynika z jawnej przesłanki RR, nie z porównania z modelem.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -876,9 +890,10 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    dla dowolnych deficytów i dowolnych zestawów pominiętych kolumn.
 3. **§§8–9:** dokładna tożsamość Toda i ilościowa krzywizna
    całego pierwszego modelu są sprawdzone wraz z oboma
-   względnymi ilorazami pochodnych centralnych. Pozostają
-   przeniesienie na pełną theta aż do indeksu q, utożsamienie symbolu z wielomianem
-   charakterystycznym i kontrola resolwenty.
+   względnymi ilorazami pochodnych centralnych. Pełne (8.1),
+   w tym przypadek brzegowy, jest sprawdzone przy RR.
+   Pozostają utożsamienie symbolu z wielomianem
+   charakterystycznym, kontrola resolwenty i dalsze (9.2)–(9.5).
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2). Pozostają jednostajne
