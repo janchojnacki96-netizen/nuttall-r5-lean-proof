@@ -9,6 +9,56 @@ namespace Nuttall.LimitTwo
 open Set Matrix MeasureTheory Filter
 open scoped BigOperators Topology
 
+/-- The extra row and leading column leave an anchored determinant
+unchanged. This is purely algebraic and works regardless of signs. -/
+theorem det_eval_eq_anchor_matrix {n : ℕ} (a : ℝ)
+    (g : Fin n → ℝ → ℝ) (u : Fin n → ℝ) (hzero : ∀ j, g j a = 0) :
+    (Matrix.of fun (i j : Fin n) => g j (u i)).det =
+      (Matrix.of fun (i j : Fin (n+1)) =>
+        (Fin.cons (α := fun _ => ℝ → ℝ) (fun _ => 1) g) j
+          ((Fin.cons (α := fun _ => ℝ) a u) i)).det := by
+  let w : Fin (n+1) → ℝ := Fin.cons a u
+  let f : Fin (n+1) → ℝ → ℝ := Fin.cons (fun _ => 1) g
+  let A : Matrix (Fin (n+1)) (Fin (n+1)) ℝ := Matrix.of fun i j => f j (w i)
+  change _ = A.det
+  symm
+  rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
+  have hrow (j : Fin n) : A 0 j.succ = 0 := by
+    simp only [A, Matrix.of_apply, f, w, Fin.cons_zero, Fin.cons_succ, hzero]
+  have hsub : A.submatrix Fin.succ Fin.succ = Matrix.of (fun (i j : Fin n) => g j (u i)) := by
+    ext i j
+    simp only [A, Matrix.submatrix_apply, Matrix.of_apply, f, Fin.cons_succ, w]
+  simp only [hrow, mul_zero, zero_mul, Finset.sum_const_zero, add_zero, Fin.val_zero,
+    pow_zero, one_mul, Fin.succAbove_zero, hsub]
+  simp only [A, Matrix.of_apply, f, Fin.cons_zero, one_mul]
+
+/-- Primitive version of the anchored step. The inner integrand
+can be any family with the stipulated interval difference formula. -/
+theorem det_eval_eq_integral_after_primitiveAnchor {n : ℕ} (a : ℝ)
+    (g h : Fin n → ℝ → ℝ) (u : Fin n → ℝ)
+    (hzero : ∀ j, g j a = 0)
+    (horder : Monotone (Fin.cons (α := fun _ => ℝ) a u))
+    (hI : ∀ (i j : Fin n), IntervalIntegrable (h j) volume
+      ((Fin.cons (α := fun _ => ℝ) a u) i.castSucc)
+      ((Fin.cons (α := fun _ => ℝ) a u) i.succ))
+    (hFTC : ∀ (i j : Fin n), ∫ x in
+      ((Fin.cons (α := fun _ => ℝ) a u) i.castSucc)..
+      ((Fin.cons (α := fun _ => ℝ) a u) i.succ), h j x =
+        g j ((Fin.cons (α := fun _ => ℝ) a u) i.succ) -
+        g j ((Fin.cons (α := fun _ => ℝ) a u) i.castSucc)) :
+    (Matrix.of fun (i j : Fin n) => g j (u i)).det =
+      ∫ x : Fin n → ℝ, (Matrix.of fun (i j : Fin n) => h j (x i)).det
+        ∂Measure.pi (fun i => volume.restrict
+          (Ioc ((Fin.cons (α := fun _ => ℝ) a u) i.castSucc)
+            ((Fin.cons (α := fun _ => ℝ) a u) i.succ))) := by
+  let w : Fin (n+1) → ℝ := Fin.cons a u
+  let f : Fin (n+1) → ℝ → ℝ := Fin.cons (fun _ => 1) g
+  rw [det_eval_eq_anchor_matrix a g u hzero]
+  change (Matrix.of fun (i j : Fin (n+1)) => f j (w i)).det = _
+  simpa only [f, w, Fin.cons_zero, Finset.prod_const_one, one_mul] using
+    (det_eval_eq_prod_mul_integral f w h horder (fun i => by simp [f]) hI
+      (fun i j => by simpa only [f, w, Fin.cons_succ, Fin.cons_zero, div_one] using hFTC i j))
+
 /-- Adjoining the normalized leading column 1 and an anchor row
 preserves the evaluation minor because every selected function
 is zero at the anchor. The consecutive-difference reduction then
@@ -24,26 +74,10 @@ theorem det_eval_eq_integral_after_anchor {n : ℕ} (a : ℝ)
       ∫ x : Fin n → ℝ, (Matrix.of fun (i j : Fin n) => deriv (g j) (x i)).det
         ∂Measure.pi (fun i => volume.restrict
           (Ioc ((Fin.cons (α := fun _ => ℝ) a u) i.castSucc)
-            ((Fin.cons (α := fun _ => ℝ) a u) i.succ))) := by
-  let w : Fin (n+1) → ℝ := Fin.cons a u
-  let f : Fin (n+1) → ℝ → ℝ := Fin.cons (fun _ => 1) g
-  let A : Matrix (Fin (n+1)) (Fin (n+1)) ℝ := Matrix.of fun i j => f j (w i)
-  have hA : A.det = (Matrix.of fun (i j : Fin n) => g j (u i)).det := by
-    rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
-    have hrow (j : Fin n) : A 0 j.succ = 0 := by
-      simp only [A, Matrix.of_apply, f, w, Fin.cons_zero, Fin.cons_succ, hzero]
-    have hsub : A.submatrix Fin.succ Fin.succ = Matrix.of (fun (i j : Fin n) => g j (u i)) := by
-      ext i j
-      simp only [A, Matrix.submatrix_apply, Matrix.of_apply, f, Fin.cons_succ, w]
-    simp only [hrow, mul_zero, zero_mul, Finset.sum_const_zero, add_zero, Fin.val_zero,
-      pow_zero, one_mul, Fin.succAbove_zero, hsub]
-    simp only [A, Matrix.of_apply, f, Fin.cons_zero, one_mul]
-  have H := det_eval_eq_prod_mul_integral_deriv f w horder
-    (fun i => by simp [f])
-    (fun i j => by simpa only [f, w, Fin.cons_succ, Fin.cons_zero, div_one] using hac i j)
-  change A.det = _ at H
-  rw [hA] at H
-  simpa only [f, w, Fin.cons_zero, Fin.cons_succ, div_one, Finset.prod_const_one, one_mul] using H
+            ((Fin.cons (α := fun _ => ℝ) a u) i.succ))) :=
+  det_eval_eq_integral_after_primitiveAnchor a g (fun j => deriv (g j)) u hzero horder
+    (fun i j => (hac i j).intervalIntegrable_deriv)
+    (fun i j => (hac i j).integral_deriv_eq_sub)
 
 /-- The extension of the first-stage model quotient to u=0. Unlike the
 raw ratio, the common vanishing power is already canceled. -/
@@ -104,3 +138,5 @@ end Nuttall.LimitTwo
 #print axioms Nuttall.LimitTwo.det_eval_eq_integral_after_anchor
 
 #print axioms Nuttall.LimitTwo.canonical_initial_quotients_tendsto_zero
+
+#print axioms Nuttall.LimitTwo.det_eval_eq_integral_after_primitiveAnchor

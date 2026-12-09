@@ -2,6 +2,7 @@ import Nuttall.LimitTwoCanonicalLogBudget
 import Nuttall.LimitTwoShiftEntrySummation
 import Nuttall.ShiftCriticalMargin
 import Nuttall.ShiftCriticalCutoffQuantitative
+import Nuttall.ShiftedMomentWronskianAtKnots
 
 /-! The cutoff in §3 is spatial. A rank-uniform weighted prefix comparison
 must keep the decay in the prefix deficit before summing. -/
@@ -407,6 +408,46 @@ theorem eventually_weighted_fullTheta_prefix_logWronskians_le :
           ring
     · simpa only [mul_zero] using (show 0 ≤ U i by dsimp [U]; positivity)
 
+/-- For the same common spatial cutoff, the full and model prefixes
+have positive signs off knots, and across knots when the full prefix
+has not yet used its last possibly discontinuous derivative. -/
+theorem eventually_fullModel_prefix_pos :
+    ∀ᶠ r : ℕ in atTop, ∀ L k : ℕ, r ≤ L → 1 ≤ k → k ≤ r →
+      ∀ u : ℝ, 0 < u → u ≤ shiftCriticalCutoff r →
+        0 < modelTailWeightWronskian L k u ∧
+        ((k < L ∨ (∀ n : ℕ, 0 < n → u ≠ thetaKnot n)) →
+          0 < shiftedMomentWronskian L k u) := by
+  have hroot : 1/Real.sqrt 2 ≤ 3/4 := by
+    apply (div_le_iff₀ (Real.sqrt_pos.mpr (by norm_num : 0 < (2:ℝ)))).mpr
+    have Hs : (4/3:ℝ) ≤ Real.sqrt 2 := by
+      apply (sq_le_sq₀ (by norm_num) (Real.sqrt_nonneg _)).mp
+      rw [Real.sq_sqrt (by norm_num)]
+      norm_num
+    linarith
+  have hcast := tendsto_natCast_atTop_atTop (R := ℝ)
+  filter_upwards [hcast.eventually eventually_critical_scalar_small, eventually_ge_atTop (2:ℕ),
+    eventually_shiftCriticalMargin (1/8) (by norm_num)] with r hcorr hr hmargin L k hL hk hkr u hu huB
+  let M := L+k-2
+  have hMr : r-1 ≤ M := by dsimp [M]; omega
+  have hdim : 2*(k-1) ≤ M := by dsimp [M]; omega
+  have hMr' : (r:ℝ) ≤ (M:ℝ)+1 := by exact_mod_cast (show r ≤ M+1 by omega)
+  have hR : 0 < (r:ℝ) := by exact_mod_cast (show 0 < r by omega)
+  have hModel : ‖correctedShiftCore M k u 0-shiftSignMatrix k‖ < 1 := by
+    rw [← shiftCore_zero M k (by omega)]
+    have hbase := norm_correctedShiftCore_sub_le_uniform hdim hR hMr' hu.le huB
+      (d := 0) le_rfl zero_le_one
+    have H := hbase.trans ((mul_le_mul_of_nonneg_right hcorr (norm_nonneg _)).trans
+      (mul_le_of_le_one_right (by norm_num : (0:ℝ) ≤ 1/8)
+        (norm_shiftCore_le_one (d := 0) le_rfl zero_le_one hdim)))
+    linarith
+  have hFull : ‖summedCorrectedShiftCore M k u-shiftSignMatrix k‖ < 1 := by
+    have h := hmargin M k hMr hkr hdim u hu huB
+    linarith only [h, hroot]
+  refine ⟨modelTailWeightWronskian_pos_of_norm_margin (hkr.trans hL) hu hModel, ?_⟩
+  rintro (hkL | hkn)
+  · exact shiftedMomentWronskian_pos_at_knots_of_norm_margin hkL hdim hu hFull
+  · exact shiftedMomentWronskian_pos_of_norm_margin (hkr.trans hL) hu hkn hFull
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.weighted_rank_deficit_exp_le
@@ -417,3 +458,5 @@ end Nuttall.LimitTwo
 #print axioms Nuttall.LimitTwo.weighted_logErrors_le
 
 #print axioms Nuttall.LimitTwo.eventually_weighted_fullTheta_prefix_logWronskians_le
+
+#print axioms Nuttall.LimitTwo.eventually_fullModel_prefix_pos

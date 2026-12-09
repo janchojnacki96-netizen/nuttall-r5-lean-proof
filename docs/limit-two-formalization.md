@@ -417,6 +417,28 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   najwyższych pochodnych w dodatnich węzłach.
   Kompilacja obu nowych celów: 3799 zadań; wyłącznie
   standardowe aksjomaty w raportach nowych deklaracji.
+  [LimitTwoActualCanonicalWeights](../Nuttall/LimitTwoActualCanonicalWeights.lean)
+  utożsamia rzeczywiste wagi tej operacji z ilorazami
+  trzech wrońskianów. Wyprowadza dodatniość wag poza
+  dodatnimi węzłami i jednorodny budżet
+  `Σᵢ(p−i)Vᵢ≤104000` ich logarytmicznych różnic.
+  Wrońskiany modelu są dodatnie także w węzłach, a
+  właściwe pełne prefiksy pozostają tam dodatnie, gdy
+  `k<L` i potrzebne pochodne są ciągłe.
+  [LimitTwoCanonicalOneOmission](../Nuttall/LimitTwoCanonicalOneOmission.lean)
+  dowodzi trzech dokładnych kroków całkowych dla
+  rodziny z relacją pierwotnych. Gdy pominięty indeks
+  jest dodatni, w mniejszej macierzy przechodzi on do
+  poprzednika; gdy jest 0, po dołożeniu kotwicy
+  pozostaje pełna rodzina, bez zmiany liczby zmiennych
+  i bez dodatkowego znaku. Osobno sprawdzono krok
+  bez pominięcia. Do złożonego porównania pozostaje
+  zbudować iterację oraz wykazać wymaganą relację
+  pierwotnych rzeczywistych rodzin przez dodatnie
+  węzły; fakt zaników przy zerze nie zastępuje
+  regularności na tych węzłach.
+  Wspólny build nowych celów zakończony pomyślnie
+  (3807 zadań), wyłącznie standardowe aksjomaty.
   Dla licznika deficytu 1 (`m=2P−1`) ostatni blok ma
   `g=m−P−k=−1` przy `k=P`, podczas gdy osłona przesunięć
   w (3.4) zakłada `g≥0`. Zamiast jej rozszerzać bez dowodu,

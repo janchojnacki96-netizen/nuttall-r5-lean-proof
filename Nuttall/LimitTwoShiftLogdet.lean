@@ -204,6 +204,48 @@ private theorem signed_modelTailWeightWronskian_eq_hankel {L k : ℕ}
   change (-1:ℝ)^(k*(k-1)/2)*A.det = _
   rw [← E, Matrix.det_permute', he]
 
+/-- The first-mode prefix has the exact same signed congruence
+factor as the full prefix. This version does not require avoiding
+theta knots, since the model is polynomial. -/
+theorem modelTailWeightWronskian_eq_signed_shiftDet {L k : ℕ} (hL : k ≤ L)
+    {u : ℝ} (hu : 0 < u) :
+    let M := L+k-2
+    let S := shiftHankelBasis M k u
+    let U := (u^M/(M.factorial:ℝ))^k
+    let ε := (-1:ℝ)^(k*(k-1)/2)
+    modelTailWeightWronskian L k u = (U/(S.det^2)*ε)*(correctedShiftCore M k u 0).det := by
+  intro M S U ε
+  let H := Matrix.of fun (i j : Fin k) => tailMomentWeight (M-(i.val+j.val)) u
+  let A := correctedShiftCore M k u 0
+  have hk : 2*(k-1) ≤ M := by unfold M; omega
+  have hS : 0 < S.det := det_shiftHankelBasis_pos (by omega) hu
+  have hε : ε ≠ 0 := by unfold ε; positivity
+  have hε₂ : ε*ε = 1 := by unfold ε; rw [← mul_pow]; norm_num
+  have hG := congrArg Matrix.det (shiftHankel_single_congruence hk u 0)
+  rw [show u*(1-0) = u by ring] at hG
+  simp only [Matrix.det_mul, Matrix.det_transpose, Matrix.det_smul, Fintype.card_fin] at hG
+  change S.det*H.det*S.det = U*A.det at hG
+  have E := signed_modelTailWeightWronskian_eq_hankel hL u
+  change ε*modelTailWeightWronskian L k u = H.det at E
+  apply (mul_left_cancel₀ hε)
+  rw [E, show ε*((U/(S.det^2)*ε)*A.det) = U*A.det / S.det^2 by
+    calc
+      _ = (ε*ε)*(U*A.det / S.det^2) := by ring
+      _ = _ := by rw [hε₂, one_mul]]
+  apply (eq_div_iff (pow_ne_zero _ hS.ne')).mpr
+  linear_combination hG
+
+/-- Positivity of every model prefix follows from the same signed
+operator margin, including at the knots of the full theta family. -/
+theorem modelTailWeightWronskian_pos_of_norm_margin {L k : ℕ} (hL : k ≤ L)
+    {u : ℝ} (hu : 0 < u)
+    (h : ‖correctedShiftCore (L+k-2) k u 0-shiftSignMatrix k‖ < 1) :
+    0 < modelTailWeightWronskian L k u := by
+  have hs := signed_det_pos_of_norm_sub_shiftSignMatrix_lt _ h
+  have hb : 0 < (shiftHankelBasis (L+k-2) k u).det := det_shiftHankelBasis_pos (by omega) hu
+  rw [modelTailWeightWronskian_eq_signed_shiftDet hL hu, mul_assoc]
+  exact mul_pos (by positivity) hs
+
 /-- At every regular node, the common congruence normalizer cancels
 literally in the logarithmic comparison of the actual prefix Wronskians.
 The entry mass of the real shift sum is the only quantitative input. -/
@@ -217,7 +259,6 @@ theorem shiftedWeightWronskian_log_abs_le_of_margin {L k : ℕ} (hL : k ≤ L)
         (summedCorrectedShiftCore (L+k-2) k u - correctedShiftCore (L+k-2) k u 0) := by
   let M := L+k-2
   let H := shiftedMomentHankel M k u
-  let H₀ := Matrix.of fun (i j : Fin k) => tailMomentWeight (M-(i.val+j.val)) u
   let A := summedCorrectedShiftCore M k u
   let A₀ := correctedShiftCore M k u 0
   let ε := (-1:ℝ)^(k*(k-1)/2)
@@ -231,11 +272,8 @@ theorem shiftedWeightWronskian_log_abs_le_of_margin {L k : ℕ} (hL : k ≤ L)
   have hc : c ≠ 0 := by unfold c; positivity
   have hε₂ : ε*ε = 1 := by unfold ε; rw [← mul_pow]; norm_num
   have hF := congrArg Matrix.det (shiftHankel_congruence hk hu)
-  have hG := congrArg Matrix.det (shiftHankel_single_congruence hk u 0)
-  rw [show u*(1-0) = u by ring] at hG
-  simp only [Matrix.det_mul, Matrix.det_transpose, Matrix.det_smul, Fintype.card_fin] at hF hG
+  simp only [Matrix.det_mul, Matrix.det_transpose, Matrix.det_smul, Fintype.card_fin] at hF
   change S.det*H.det*S.det = U*A.det at hF
-  change S.det*H₀.det*S.det = U*A₀.det at hG
   have hW : shiftedMomentWronskian L k u = c*A.det := by
     have E := signed_shiftedMomentWronskian_eq_hankel hL huK
     change ε*shiftedMomentWronskian L k u = H.det at E
@@ -247,17 +285,8 @@ theorem shiftedWeightWronskian_log_abs_le_of_margin {L k : ℕ} (hL : k ≤ L)
         _ = _ := by rw [hε₂, one_mul]]
     apply (eq_div_iff (pow_ne_zero _ hS.ne')).mpr
     linear_combination hF
-  have hW₀ : modelTailWeightWronskian L k u = c*A₀.det := by
-    have E := signed_modelTailWeightWronskian_eq_hankel hL u
-    change ε*modelTailWeightWronskian L k u = H₀.det at E
-    apply (mul_left_cancel₀ hε)
-    rw [E, show ε*(c*A₀.det) = U*A₀.det / S.det^2 by
-      unfold c
-      calc
-        _ = (ε*ε)*(U*A₀.det / S.det^2) := by ring
-        _ = _ := by rw [hε₂, one_mul]]
-    apply (eq_div_iff (pow_ne_zero _ hS.ne')).mpr
-    linear_combination hG
+  have hW₀ : modelTailWeightWronskian L k u = c*A₀.det :=
+    modelTailWeightWronskian_eq_signed_shiftDet hL hu
   have hA := (shift_inverse_bound_of_sign_margin A hρ h₁).1
   have hA₀ := (shift_inverse_bound_of_sign_margin A₀ hρ h₀).1
   rw [hW, hW₀, Real.log_mul hc hA, Real.log_mul hc hA₀, add_sub_add_left_eq_sub]
@@ -299,3 +328,5 @@ end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.shiftDet_ratio_sign_pos
 #print axioms Nuttall.LimitTwo.shiftLog_absDet_le_of_sign_margin
+
+#print axioms Nuttall.LimitTwo.modelTailWeightWronskian_pos_of_norm_margin
