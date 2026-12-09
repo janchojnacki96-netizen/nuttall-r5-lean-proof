@@ -12,7 +12,7 @@ namespace Nuttall.LimitTwo
 open Matrix MeasureTheory Set
 open scoped BigOperators
 
-private theorem modeCorrected_eq_tailMomentWeight {p : ℕ} (n : ℕ) (j : Fin p) (x : ℝ) :
+theorem modeCorrected_eq_tailMomentWeight {p : ℕ} (n : ℕ) (j : Fin p) (x : ℝ) :
     modeCorrected n j x = tailMomentWeight (n+j.val) x := by
   unfold modeCorrected modeMonomial tailMomentWeight
   rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ, pow_succ]

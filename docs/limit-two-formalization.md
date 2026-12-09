@@ -267,10 +267,26 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   dodatnim mianownikiem do oszacowania względnego względem tej samej
   masy bazowej kostki. Cele kostki i ogona sprawdzono w kopii
   z zawężonymi importami dwóch zależności W5, tylko standardowe aksjomaty.
-  Pozostaje złożyć te skończone nierówności w docelową obwiednię
-  (5.1) dla ilorazów macierzowych, z odpowiednim asymptotycznym
-  odcięciem i stałymi. Transfer na oba bloki pełnej theta
-  oraz jej skalar w (7.4) pozostaje niezależnym obowiązkiem.
+  [LimitTwoModeCofactorAndreief](../Nuttall/LimitTwoModeCofactorAndreief.lean)
+  identyfikuje rzeczywisty minor z podpisaną całką Andréiefa.
+  Wspólny dodatni prefaktor przesunięcia węzłów i wspólny znak
+  odwrócenia indeksów są jawne. Dla pierwszej kolumny odwrotności
+  rozmiaru p+1 jest n=p, a dla wektora brzegowego rozmiaru p≥2
+  jest n=p−2: pomija się rozszerzoną kolumnę j+1, uzyskując
+  znak Cramera (−1)^j. Całka podpisana może być zerowa; przy
+  nieosobliwej macierzy zero licznika jest równoważne zeru
+  współrzędnej. W pierwszej kolumnie do znormalizowania
+  potrzeba dodatkowo niezerowego kofaktora bazowego. Dla obu
+  rozmiarów podpisana baza ma dodatnią część zwartą i
+  `I₀ ≥ C₀−T₀`, natomiast `|Iⱼ| ≤ Cⱼ+Tⱼ`, gdzie C i T są
+  masami bezwzględnymi badanymi powyżej. Z `T₀<C₀` wynika
+  niezerowanie bazy i ograniczenie ilorazu pierwszej kolumny.
+  Znak na całym obszarze nie jest zakładany. Sprawdzono cel
+  modułu wraz z raportami aksjomatów; tożsamość korzysta z
+  istniejącego `Literature.andreief`.
+  Pozostają asymptotyczne odcięcie, stałe i znaki liczników
+  w (5.1)–(5.2). Transfer na oba bloki pełnej theta oraz
+  jej skalar w (7.4) to niezależny obowiązek.
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.

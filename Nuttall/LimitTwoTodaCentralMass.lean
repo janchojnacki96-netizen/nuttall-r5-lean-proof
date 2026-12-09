@@ -6,7 +6,7 @@ namespace Nuttall.LimitTwo
 open MeasureTheory Set
 open scoped BigOperators Matrix
 
-private theorem vandermonde_exp_shift {p : ℕ} (u : Fin p → ℝ) (t : ℝ) :
+theorem vandermonde_exp_shift {p : ℕ} (u : Fin p → ℝ) (t : ℝ) :
     (Matrix.vandermonde fun i => Real.exp (4*(u i+t))).det =
       Real.exp (4*t*(∑ i : Fin p, (i.val:ℕ))) *
         (Matrix.vandermonde fun i => Real.exp (4*u i)).det := by
@@ -24,7 +24,7 @@ private theorem vandermonde_exp_shift {p : ℕ} (u : Fin p → ℝ) (t : ℝ) :
   congr 1
   ring
 
-private theorem vandermonde_exp_product_nonneg {p : ℕ} (u : Fin p → ℝ) :
+theorem vandermonde_exp_product_nonneg {p : ℕ} (u : Fin p → ℝ) :
     0 ≤ (Matrix.vandermonde u).det *
       (Matrix.vandermonde fun i => Real.exp (4*u i)).det := by
   rw [Matrix.det_vandermonde, Matrix.det_vandermonde, ← Finset.prod_mul_distrib]
