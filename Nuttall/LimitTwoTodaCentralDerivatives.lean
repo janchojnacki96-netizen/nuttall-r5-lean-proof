@@ -75,10 +75,10 @@ theorem todaCentralMass_hasDerivAt_twice {p n : ℕ} (hn : 2 < n)
     hi.mono' (hgm t) (hm.mono fun s H => by simpa only [Real.norm_eq_abs] using (H t ht).2.1),
     hi.mono' (hhm t) (hm.mono fun s H => by simpa only [Real.norm_eq_abs] using (H t ht).2.2)⟩
 
-/-- The genuine central first-mode curvature under the explicit
+/-- The genuine central first-mode curvature and two ordinary-derivative bounds under the explicit
 logarithmic-cutoff inequalities used in §8.2. This covers the
 critical boundary rank p+1=q+1 as well as all lower positive ranks. -/
-theorem todaCentralMass_neg_log_curvature_le {p q : ℕ} (hq : 6 ≤ q) (hp : p ≤ q)
+theorem todaCentralMass_jets_and_neg_log_curvature_le {p q : ℕ} (hq : 6 ≤ q) (hp : p ≤ q)
     {t B : ℝ} (ht : 0 < t) (hB : 2 ≤ B-t)
     (h4 : (Real.pi*Real.exp (4*t))*Real.exp 4 ≤ q)
     (h8 : 8*(Real.pi*Real.exp (4*t)) ≤ q) (hXX : (Real.pi*Real.exp (4*t))^2 ≤ q)
@@ -88,7 +88,10 @@ theorem todaCentralMass_neg_log_curvature_le {p q : ℕ} (hq : 6 ≤ q) (hp : p 
     (hhalf : 3*(B-t)/((2*q-(p+1)-1:ℕ):ℝ) ≤ 1/2) :
     let n := 2*q-(p+1)-1
     let Z := todaCentralMass (p+1) n B
-    0 < Z t ∧ -deriv (deriv (fun x => Real.log (Z x))) t ≤
+    let K := ((p:ℝ)+1)*(inverseMomentBound 2 q).toReal
+    let D := 100*((n:ℝ)+1)^2*((p:ℝ)+2)*(1+K)
+    0 < Z t ∧ |deriv Z t| ≤ D*Z t ∧ |deriv (deriv Z) t| ≤ D*Z t ∧
+      -deriv (deriv (fun x => Real.log (Z x))) t ≤
       (n:ℝ)*((p:ℝ)+1)*(inverseMomentBound 2 q).toReal+192 := by
   intro n Z
   let C := Icc (fun _ : Fin (p+1) => (0:ℝ)) (fun _ => B)
@@ -169,9 +172,50 @@ theorem todaCentralMass_neg_log_curvature_le {p q : ℕ} (hq : 6 ≤ q) (hp : p 
   have hNear : ∀ᶠ x in 𝓝 t, DifferentiableAt ℝ Z x := by
     filter_upwards [Ioi_mem_nhds ht] with x hx
     exact (todaCentralMass_hasDerivAt_twice hn hx).1.differentiableAt
-  obtain ⟨H1,H2,i1,i2⟩ := todaCentralMass_hasDerivAt_twice hn ht
-  refine ⟨hpos,(log_mass_curvature_of_pointwise hf i1 i2 hWf hZ hpos H1 H2 hNear hPoint).trans ?_⟩
+  obtain ⟨H1,H2,i1,i2⟩ := todaCentralMass_hasDerivAt_twice (p := p) (B := B) hn ht
+  let D := 100*((n:ℝ)+1)^2*((p:ℝ)+2)
+  let major := fun s => D*((1+w0 s)*f s)
+  have hMajor : Integrable major ν := by
+    unfold major
+    simp only [add_mul,one_mul]
+    exact (hf.add hInv.1).const_mul _
+  have hAbs : ∀ᵐ s ∂ν, |f1 s| ≤ major s ∧ |f2 s| ≤ major s := by
+    filter_upwards [ae_restrict_mem (μ := volume) (s := C) measurableSet_Icc,hNodes] with s hs hne
+    by_cases hbelow : ∃ i, s i < t
+    · obtain ⟨H0,H1,H2⟩ := todaCentralNode_jets_zero_of_lt (by omega : 0 < n) hbelow
+      simp only [f,f1,f2,H0,H1,H2,abs_zero,major,mul_zero,le_refl,and_self]
+    · have hright (i : Fin (p+1)) : t < s i :=
+        lt_of_le_of_ne (le_of_not_gt fun h => hbelow ⟨i,h⟩) (hne i).symm
+      obtain ⟨hN,H1,H2⟩ := todaCentralNodeDensity_derivatives_le s hright hq
+        (by omega : p+1 ≤ q+1) (by linarith only [hB] : 0 ≤ B-t)
+        (fun i => sub_le_sub_right (hs.2 i) t) hBq hcut
+      have EE : 100*((n:ℝ)+1)^2*(((p+1:ℕ):ℝ)+1)*(1+w0 s)*f s=major s := by
+        unfold major D
+        push_cast
+        ring
+      constructor
+      · rw [← EE]
+        exact H1
+      · rw [← EE]
+        exact H2
   have HInv : (∫ s, w0 s*f s ∂ν) ≤ K*Z t := hInv.2
+  have hLin : (∫ s, major s ∂ν) ≤ (D*(1+K))*Z t := by
+    unfold major
+    simp only [add_mul,one_mul]
+    rw [integral_const_mul,integral_add hf hInv.1,← hZ]
+    calc
+      _ ≤ D*(Z t+K*Z t) := mul_le_mul_of_nonneg_left (add_le_add le_rfl HInv) (by
+        unfold D; positivity)
+      _ = _ := by ring
+  have hFirst : |deriv Z t| ≤ (D*(1+K))*Z t := by
+    rw [H1.deriv]
+    exact abs_integral_le_integral_abs.trans ((integral_mono_ae i1.abs hMajor
+      (hAbs.mono fun s hs => hs.1)).trans hLin)
+  have hSecond : |deriv (deriv Z) t| ≤ (D*(1+K))*Z t := by
+    rw [H2.deriv]
+    exact abs_integral_le_integral_abs.trans ((integral_mono_ae i2.abs hMajor
+      (hAbs.mono fun s hs => hs.2)).trans hLin)
+  refine ⟨hpos,hFirst,hSecond,(log_mass_curvature_of_pointwise hf i1 i2 hWf hZ hpos H1 H2 hNear hPoint).trans ?_⟩
   simp only [w,add_mul,mul_assoc]
   rw [integral_add (hInv.1.const_mul _) (hf.const_mul _),integral_const_mul,integral_const_mul,← hZ]
   apply (div_le_iff₀ hpos).mpr
@@ -180,8 +224,28 @@ theorem todaCentralMass_neg_log_curvature_le {p q : ℕ} (hq : 6 ≤ q) (hp : p 
     _ ≤ (n:ℝ)*(K*Z t)+192*Z t := add_le_add H le_rfl
     _ = _ := by unfold K; ring
 
+/-- The genuine central first-mode curvature under the explicit
+logarithmic-cutoff inequalities used in §8.2. This covers the
+critical boundary rank p+1=q+1 as well as all lower positive ranks. -/
+theorem todaCentralMass_neg_log_curvature_le {p q : ℕ} (hq : 6 ≤ q) (hp : p ≤ q)
+    {t B : ℝ} (ht : 0 < t) (hB : 2 ≤ B-t)
+    (h4 : (Real.pi*Real.exp (4*t))*Real.exp 4 ≤ q)
+    (h8 : 8*(Real.pi*Real.exp (4*t)) ≤ q) (hXX : (Real.pi*Real.exp (4*t))^2 ≤ q)
+    (hBlo : 2*(Real.log ((q:ℝ)/(Real.pi*Real.exp (4*t)))/4)/3 ≤ B-t)
+    (hBq : B-t ≤ ((q:ℝ)-1)/2)
+    (hcut : B-t ≤ (((2*q)-2 : ℕ):ℝ)/4*Real.exp (-2))
+    (hhalf : 3*(B-t)/((2*q-(p+1)-1:ℕ):ℝ) ≤ 1/2) :
+    let n := 2*q-(p+1)-1
+    let Z := todaCentralMass (p+1) n B
+    0 < Z t ∧ -deriv (deriv (fun x => Real.log (Z x))) t ≤
+      (n:ℝ)*((p:ℝ)+1)*(inverseMomentBound 2 q).toReal+192 := by
+  exact ⟨(todaCentralMass_jets_and_neg_log_curvature_le hq hp ht hB h4 h8 hXX hBlo hBq hcut hhalf).1,
+    (todaCentralMass_jets_and_neg_log_curvature_le hq hp ht hB h4 h8 hXX hBlo hBq hcut hhalf).2.2.2⟩
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.todaCentralMass_hasDerivAt_twice
 
 #print axioms Nuttall.LimitTwo.todaCentralMass_neg_log_curvature_le
+
+#print axioms Nuttall.LimitTwo.todaCentralMass_jets_and_neg_log_curvature_le

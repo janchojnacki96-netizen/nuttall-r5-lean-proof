@@ -847,6 +847,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   rzeczywistej funkcji oraz pozostałe założenia siodłowe nadal
   trzeba wykazać w §§10–12.
 
+- [LimitTwoTodaFirstModelBound](../Nuttall/LimitTwoTodaFirstModelBound.lean)
+  zamyka rzeczywiste modelowe (8.1) po \(2q\) całkowaniach,
+  jednostajnie dla \(1\le j\le q\) i \(0<t\le T\), bez hipotezy RR.
+  Delecje jednego i dwóch czynników gamma dają względne granice
+  odpowiednio 12 i 48. Cauchy–Schwarz sprowadza kwadrat sumy
+  odwrotności do istniejącego ważonego momentu odwrotnych
+  kwadratów. Obie względne pochodne centralne mają jedno
+  oszacowanie \(Dq^4\); po uwzględnieniu ogona \(e^{-q^4}\)
+  błąd pełnej krzywizny jest najwyżej 1. Dokładna Toda używa
+  dodatnich podpisanych wyznaczników pierwszego modelu, także
+  tego o rozmiarze \(q+1\). To nie jest porównanie pełnej theta.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -863,9 +875,9 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    Nie wyprowadzano tu silniejszej wersji porównania (6.1)
    dla dowolnych deficytów i dowolnych zestawów pominiętych kolumn.
 3. **§§8–9:** dokładna tożsamość Toda i ilościowa krzywizna
-   centralnej masy modelu są sprawdzone. Pozostają kontrola
-   dwóch względnych ilorazów pochodnych centralnej
-   masy (M) i przeniesienie na pełną theta aż do indeksu q; utożsamienie symbolu z wielomianem
+   całego pierwszego modelu są sprawdzone wraz z oboma
+   względnymi ilorazami pochodnych centralnych. Pozostają
+   przeniesienie na pełną theta aż do indeksu q, utożsamienie symbolu z wielomianem
    charakterystycznym i kontrola resolwenty.
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i

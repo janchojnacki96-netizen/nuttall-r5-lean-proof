@@ -149,7 +149,235 @@ theorem todaCentralNodeDensity_jets_continuous (p n : ℕ) (hn : 2 < n) :
   · fun_prop
   · constructor <;> fun_prop
 
+private theorem gamma_jets_le {p q : ℕ} (s : Fin p → ℝ) {t B : ℝ}
+    (hq : 3 ≤ q) (hp : p ≤ q+1) (hB : 0 ≤ B) (h0 : ∀ i, 0 ≤ s i-t)
+    (hU : ∀ i, s i-t ≤ B) (hBq : B ≤ ((q:ℝ)-1)/2)
+    (hcut : B ≤ (((2*q)-2:ℕ):ℝ)/4*Real.exp (-2)) :
+    let n := 2*q-p-1
+    0 < gamma0 n s t ∧ 0 ≤ gamma1 n s t ∧ 0 ≤ gamma2 n s t ∧
+      gamma1 n s t ≤ 12*gamma0 n s t ∧ gamma2 n s t ≤ 48*gamma0 n s t := by
+  intro n
+  let d := (n:ℝ)+1-B
+  have hN : n+p+1=2*q := by dsimp [n]; omega
+  have hNR : (n:ℝ)+p+1=2*q := by exact_mod_cast hN
+  have hqR : (3:ℝ) ≤ q := by exact_mod_cast hq
+  have hpR : (p:ℝ) ≤ (q:ℝ)+1 := by exact_mod_cast hp
+  have hd : 0 < d := by dsimp [d]; linarith only [hNR,hqR,hpR,hBq]
+  have hdiv : (p:ℝ)/d ≤ 4 := (div_le_iff₀ hd).mpr (by dsimp [d]; linarith only [hNR,hqR,hpR,hBq])
+  obtain ⟨hg,ha,hb,haL,hbL⟩ := subsetGamma_derivative_sums hB
+    (Finset.univ : Finset (Fin p)) (fun i => s i-t) (fun i _ => h0 i) (fun i _ => hU i)
+    n (by dsimp [d] at hd; linarith) (by
+      intro U _ hU
+      simp only [Finset.card_univ,Fintype.card_fin] at hU
+      apply hcut.trans
+      apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
+      apply div_le_div_of_nonneg_right _ (by norm_num)
+      exact_mod_cast (show 2*q-2 ≤ n+U.card+1 by omega))
+  let c : ℝ := (n+p).factorial
+  have hc : 0 < c := by unfold c; positivity
+  have f1 : 3*(p:ℝ)/d ≤ 12 := by rw [mul_div_assoc]; linarith only [hdiv]
+  have f2 : 3*(p:ℝ)^2/d^2 ≤ 48 := by
+    rw [mul_div_assoc, ← div_pow]
+    linarith only [pow_le_pow_left₀ (by positivity : 0 ≤ (p:ℝ)/d) hdiv 2]
+  simp only [Finset.card_univ,Fintype.card_fin] at haL hbL
+  refine ⟨div_pos hg hc,div_nonneg ha hc.le,div_nonneg hb hc.le,?_,?_⟩
+  · unfold gamma1 gamma0 normalizedGammaFactor
+    rw [← mul_div_assoc]
+    exact div_le_div_of_nonneg_right
+      (haL.trans (mul_le_mul_of_nonneg_right f1 hg.le)) hc.le
+  · unfold gamma2 gamma0 normalizedGammaFactor
+    rw [← mul_div_assoc]
+    exact div_le_div_of_nonneg_right
+      (hbL.trans (mul_le_mul_of_nonneg_right f2 hg.le)) hc.le
+
+private theorem power_drop_mul {p n k : ℕ} (hk : k ≤ n) (I : Finset (Fin p))
+    {i : Fin p} (hi : i ∈ I) (s : Fin p → ℝ) (t : ℝ) (hs : ∀ i, t < s i) :
+    todaTailPower (n-k) (s i) t * power0 (I.erase i) n s t =
+      (s i-t)⁻¹^k*power0 I n s t := by
+  have hu : 0 < s i-t := sub_pos.mpr (hs i)
+  have HH : power0 I n s t = (s i-t)^n * power0 (I.erase i) n s t := by
+    conv_lhs => unfold power0; rw [← Finset.insert_erase hi,Finset.prod_insert (Finset.notMem_erase _ _)]
+    rw [todaTailPower,max_eq_right hu.le]
+    rfl
+  rw [HH,todaTailPower,max_eq_right hu.le]
+  have H : (s i-t)^n = (s i-t)^k*(s i-t)^(n-k) := by
+    rw [← pow_add,show k+(n-k)=n by omega]
+  rw [H,inv_pow]
+  field_simp
+
+private theorem power1_positive_formula {p n : ℕ} (hn : 0 < n) (I : Finset (Fin p))
+    (s : Fin p → ℝ) (t : ℝ) (hs : ∀ i, t < s i) :
+    power1 I n s t = (-(n:ℝ)*(∑ i ∈ I, (s i-t)⁻¹))*power0 I n s t := by
+  unfold power1
+  rw [Finset.mul_sum,Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [mul_assoc,power_drop_mul (k := 1) (by omega) I hi s t hs,pow_one,← mul_assoc]
+
+private theorem power2_positive_bound {p n : ℕ} (hn : 2 < n) (I : Finset (Fin p))
+    (s : Fin p → ℝ) (t : ℝ) (hs : ∀ i, t < s i) :
+    0 ≤ power2 I n s t ∧ power2 I n s t ≤
+      (n:ℝ)^2*(∑ i ∈ I, (s i-t)⁻¹)^2*power0 I n s t := by
+  let b (i : Fin p) := (s i-t)⁻¹
+  let P := power0 I n s t
+  let A := ∑ i ∈ I, b i
+  have hb (i) : 0 ≤ b i := inv_nonneg.mpr (sub_pos.mpr (hs i)).le
+  have hP : 0 ≤ P := Finset.prod_nonneg fun i _ => pow_nonneg (le_max_left 0 _) _
+  have E (i : Fin p) (hi : i ∈ I) :
+      (((n:ℝ)*((n-1:ℕ):ℝ)*todaTailPower (n-2) (s i) t)*power0 (I.erase i) n s t+
+      (-(n:ℝ)*todaTailPower (n-1) (s i) t)*power1 (I.erase i) n s t) =
+      ((n:ℝ)*((n-1:ℕ):ℝ)*(b i)^2+(n:ℝ)^2*b i*(∑ j ∈ I.erase i,b j))*P := by
+    rw [power1_positive_formula (by omega : 0 < n) _ s t hs]
+    have F := power_drop_mul (n := n) (k := 1) (by omega) I hi s t hs
+    have G := power_drop_mul (n := n) (k := 2) (by omega) I hi s t hs
+    rw [pow_one] at F
+    change todaTailPower (n-1) (s i) t * power0 (I.erase i) n s t = b i*P at F
+    change todaTailPower (n-2) (s i) t * power0 (I.erase i) n s t = (b i)^2*P at G
+    calc
+      _ = ((n:ℝ)*((n-1:ℕ):ℝ))*
+          (todaTailPower (n-2) (s i) t*power0 (I.erase i) n s t) +
+          (n:ℝ)^2*(∑ j ∈ I.erase i,b j)*
+          (todaTailPower (n-1) (s i) t*power0 (I.erase i) n s t) := by unfold b; ring
+      _ = _ := by rw [F,G]; ring
+  unfold power2
+  rw [Finset.sum_congr rfl E]
+  constructor
+  · exact Finset.sum_nonneg fun i _ => mul_nonneg
+      (add_nonneg (by positivity)
+        (mul_nonneg (mul_nonneg (sq_nonneg (n:ℝ)) (hb i))
+          (Finset.sum_nonneg fun j _ => hb j))) hP
+  · have E' (i : Fin p) (hi : i ∈ I) : A = b i+(∑ j ∈ I.erase i,b j) := by
+      unfold A
+      nth_rw 1 [← Finset.insert_erase hi]
+      rw [Finset.sum_insert (Finset.notMem_erase _ _)]
+    have ht (i : Fin p) (hi : i ∈ I) :
+        ((n:ℝ)*((n-1:ℕ):ℝ)*(b i)^2+(n:ℝ)^2*b i*(∑ j ∈ I.erase i,b j))*P ≤
+          ((n:ℝ)^2*b i*A)*P := by
+      rw [E' i hi]
+      apply mul_le_mul_of_nonneg_right _ hP
+      have hn' : ((n-1:ℕ):ℝ) ≤ n := by exact_mod_cast Nat.sub_le n 1
+      have H := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hn' (Nat.cast_nonneg n : 0 ≤ (n:ℝ))) (sq_nonneg (b i))
+      nlinarith only [H]
+    calc
+      _ ≤ ∑ i ∈ I, ((n:ℝ)^2*b i*A)*P := Finset.sum_le_sum ht
+      _ = _ := by simp only [← Finset.sum_mul,← Finset.mul_sum,A,b,P]; ring
+
+/-- Both actual positive-node derivatives are controlled by the very
+same inverse-square weight used for curvature; no inverse fourth
+moment and no derivative of the nonnegative prefactor is needed. -/
+theorem todaCentralNodeDensity_derivatives_le {p q : ℕ} (s : Fin p → ℝ) {t B : ℝ}
+    (hs : ∀ i, t < s i) (hq : 6 ≤ q) (hp : p ≤ q+1)
+    (hB : 0 ≤ B) (huB : ∀ i, s i-t ≤ B) (hBq : B ≤ ((q:ℝ)-1)/2)
+    (hcut : B ≤ (((2*q)-2:ℕ):ℝ)/4*Real.exp (-2)) :
+    let n := 2*q-p-1
+    let F := todaCentralNodeDensity s n
+    let W := ∑ i : Fin p, (s i-t)^(-2:ℤ)
+    let K := 100*((n:ℝ)+1)^2*((p:ℝ)+1)
+    0 ≤ F t ∧ |deriv F t| ≤ K*(1+W)*F t ∧
+      |deriv (deriv F) t| ≤ K*(1+W)*F t := by
+  intro n F W K
+  let A := ∑ i : Fin p, (s i-t)⁻¹
+  let P := power0 Finset.univ n s t
+  let G := gamma0 n s t
+  let c := todaCentralNodePrefactor s
+  have hn : 2 < n := by dsimp [n]; omega
+  have hc : 0 ≤ c := todaCentralNodePrefactor_nonneg s
+  have hP : 0 ≤ P := Finset.prod_nonneg fun i _ => pow_nonneg (le_max_left 0 _) _
+  obtain ⟨hG,h1,h2,h12,h48⟩ := gamma_jets_le s (by omega : 3 ≤ q) hp hB
+    (fun i => (sub_pos.mpr (hs i)).le) huB hBq hcut
+  change 0 < G at hG
+  change 0 ≤ gamma1 n s t at h1
+  change 0 ≤ gamma2 n s t at h2
+  change gamma1 n s t ≤ 12*G at h12
+  change gamma2 n s t ≤ 48*G at h48
+  have hA : 0 ≤ A := Finset.sum_nonneg fun i _ => inv_nonneg.mpr (sub_pos.mpr (hs i)).le
+  have E (i : Fin p) : ((s i-t)⁻¹)^2=(s i-t)^(-2:ℤ) := by rw [zpow_neg,zpow_ofNat,inv_pow]
+  have hA2 : A^2 ≤ (p:ℝ)*W := by
+    have J := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin p))
+      (fun i => (1:ℝ)) (fun i => (s i-t)⁻¹)
+    simpa only [one_mul,one_pow,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
+      nsmul_eq_mul,mul_one,E] using J
+  have hA1 : A ≤ (p:ℝ)+W := by
+    unfold A W
+    rw [show (p:ℝ) = ∑ _ : Fin p, (1:ℝ) by simp,← Finset.sum_add_distrib]
+    exact Finset.sum_le_sum fun i _ => by rw [← E]; nlinarith only [sq_nonneg ((s i-t)⁻¹-1)]
+  have hW : 0 ≤ W := Finset.sum_nonneg fun i _ => by rw [← E]; positivity
+  have F0 : F t=c*(P*G) := by
+    unfold F c P G todaCentralNodeDensity todaShiftedGammaWeight gamma0 power0 todaTailPower
+    simp only [add_zero]
+    ring
+  have F1 : deriv F t=todaCentralNodeD1 n s t := (todaCentralNode_hasDerivAt hn s t).deriv
+  have F2 : deriv (deriv F) t=todaCentralNodeD2 n s t := by
+    have H : deriv F = todaCentralNodeD1 n s :=
+      funext fun x => (todaCentralNode_hasDerivAt hn s x).deriv
+    rw [H,(todaCentralNodeD1_hasDerivAt hn s t).deriv]
+  have H1 : power1 Finset.univ n s t = (-(n:ℝ)*A)*P :=
+    power1_positive_formula (by omega) _ s t hs
+  have hp10 : power1 Finset.univ n s t ≤ 0 := by
+    rw [H1]
+    exact mul_nonpos_of_nonpos_of_nonneg
+      (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (Nat.cast_nonneg n)) hA) hP
+  have hp1 : |power1 Finset.univ n s t| = (n:ℝ)*A*P := by
+    rw [abs_of_nonpos hp10,H1]
+    ring
+  obtain ⟨hp20,hp2⟩ := power2_positive_bound hn Finset.univ s t hs
+  have E1 : |deriv F t| ≤ ((n:ℝ)*A+12)*F t := by
+    rw [F1,todaCentralNodeD1,abs_mul,abs_of_nonneg hc,F0]
+    calc
+      _ ≤ c*(|power1 Finset.univ n s t| *G+P*gamma1 n s t) := by
+        apply mul_le_mul_of_nonneg_left _ hc
+        exact (abs_add_le _ _).trans_eq (by rw [abs_mul,abs_mul,abs_of_nonneg hG.le,
+          abs_of_nonneg hP,abs_of_nonneg h1])
+      _ ≤ c*((n:ℝ)*A*P*G+P*(12*G)) := by
+        rw [hp1]
+        exact mul_le_mul_of_nonneg_left (add_le_add le_rfl
+          (mul_le_mul_of_nonneg_left h12 hP)) hc
+      _ = _ := by ring
+  have E2 : |deriv (deriv F) t| ≤ ((n:ℝ)^2*A^2+24*(n:ℝ)*A+48)*F t := by
+    rw [F2,todaCentralNodeD2,abs_mul,abs_of_nonneg hc,F0]
+    calc
+      _ ≤ c*(power2 Finset.univ n s t*G+2*|power1 Finset.univ n s t| *gamma1 n s t+
+             P*gamma2 n s t) := by
+        apply mul_le_mul_of_nonneg_left _ hc
+        apply (abs_add_le _ _).trans
+        rw [abs_mul,abs_of_nonneg hP,abs_of_nonneg h2]
+        refine add_le_add ?_ le_rfl
+        exact (abs_add_le _ _).trans_eq (by
+          rw [abs_mul,abs_mul,abs_mul,abs_of_nonneg hG.le,abs_of_nonneg hp20,
+            abs_of_nonneg h1,abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)])
+      _ ≤ c*((n:ℝ)^2*A^2*P*G+2*((n:ℝ)*A*P)*(12*G)+P*(48*G)) := by
+        rw [hp1]
+        apply mul_le_mul_of_nonneg_left _ hc
+        exact add_le_add (add_le_add (mul_le_mul_of_nonneg_right hp2 hG.le)
+          (mul_le_mul_of_nonneg_left h12 (by positivity))) (mul_le_mul_of_nonneg_left h48 hP)
+      _ = _ := by ring
+  have hF : 0 ≤ F t := by rw [F0]; exact mul_nonneg hc (mul_nonneg hP hG.le)
+  have hN : 0 ≤ (n:ℝ) := Nat.cast_nonneg _
+  have hP' : 0 ≤ (p:ℝ) := Nat.cast_nonneg _
+  have hL : (n:ℝ)^2*A^2+24*(n:ℝ)*A+48 ≤ K*(1+W) := by
+    have J := mul_le_mul_of_nonneg_left hA2 (sq_nonneg (n:ℝ))
+    have H := mul_le_mul_of_nonneg_left hA1 (by positivity : 0 ≤ 24*(n:ℝ))
+    unfold K
+    calc
+      _ ≤ (n:ℝ)^2*((p:ℝ)*W)+24*(n:ℝ)*((p:ℝ)+W)+48 := by linarith only [J,H]
+      _ ≤ 100*((n:ℝ)+1)^2*((p:ℝ)+1)*(1+W) := by
+        have he : 100*((n:ℝ)+1)^2*((p:ℝ)+1)*(1+W) -
+          ((n:ℝ)^2*((p:ℝ)*W)+24*(n:ℝ)*((p:ℝ)+W)+48) =
+          99*(n:ℝ)^2*(p:ℝ)*W+100*(n:ℝ)^2*((p:ℝ)+W+1)+
+          (n:ℝ)*(200*(p:ℝ)*W+176*(p:ℝ)+176*W+200)+
+          100*(p:ℝ)*W+100*(p:ℝ)+100*W+52 := by ring
+        apply sub_nonneg.mp
+        rw [he]
+        positivity
+  have hL1 : (n:ℝ)*A+12 ≤ (n:ℝ)^2*A^2+24*(n:ℝ)*A+48 := by
+    nlinarith only [mul_nonneg hN hA,mul_nonneg (sq_nonneg (n:ℝ)) (sq_nonneg A)]
+  exact ⟨hF,E1.trans (mul_le_mul_of_nonneg_right (hL1.trans hL) hF),
+    E2.trans (mul_le_mul_of_nonneg_right hL hF)⟩
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.todaCentralNodeDensity_hasDerivAt_twice
 #print axioms Nuttall.LimitTwo.todaCentralNodeDensity_jets_continuous
+
+#print axioms Nuttall.LimitTwo.todaCentralNodeDensity_derivatives_le

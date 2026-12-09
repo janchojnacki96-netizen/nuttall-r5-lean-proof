@@ -6,14 +6,15 @@ namespace Nuttall.LimitTwo
 open MeasureTheory Set Filter
 open scoped Topology ENNReal
 
-/-- Central (8.2) with explicit uniform q²/log²q scale over
+/-- Central (8.2) and polynomial relative derivative bounds over
 all p+1≤q+1 and 0<t≤T. The spatial cutoff is log q and
 is independent of the evaluation point t. -/
-theorem exists_eventually_todaCentralMass_neg_log_curvature_le (T : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ q : ℕ in atTop,
+theorem exists_eventually_todaCentralMass_jets_and_neg_log_curvature_le (T : ℝ) :
+    ∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∀ᶠ q : ℕ in atTop,
       ∀ p : ℕ, p ≤ q → ∀ t ∈ Ioc (0:ℝ) T,
         let Z := todaCentralMass (p+1) (2*q-(p+1)-1) (Real.log q)
-        0 < Z t ∧ -deriv (deriv (fun x => Real.log (Z x))) t ≤ C*(q:ℝ)^2/(Real.log q)^2 := by
+        0 < Z t ∧ |deriv Z t| ≤ (D*(q:ℝ)^4)*Z t ∧
+          |deriv (deriv Z) t| ≤ (D*(q:ℝ)^4)*Z t ∧ -deriv (deriv (fun x => Real.log (Z x))) t ≤ C*(q:ℝ)^2/(Real.log q)^2 := by
   let δ : ℝ := (Real.exp (-(1+2*(12-Real.log (4/15))))/3)/8
   let C₀ := 4/δ^2
   let X₀ := Real.pi*Real.exp (4*T)
@@ -24,7 +25,7 @@ theorem exists_eventually_todaCentralMass_neg_log_curvature_le (T : ℝ) :
   have hCast : Tendsto (fun q : ℕ => (q:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   have hLog := Real.tendsto_log_atTop.comp hCast
   have hSmall := Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp hCast
-  refine ⟨4*C₀+192,by positivity,?_⟩
+  refine ⟨4*C₀+192,2700*(1+2*C₀),by positivity,by positivity,?_⟩
   filter_upwards [eventually_ge_atTop (6:ℕ),
     hCast.eventually (eventually_ge_atTop (max (X₀*Real.exp 4) (max (8*X₀) (X₀^2)))),
     hLog.eventually (eventually_ge_atTop (max 1 (2*|T|+2))),
@@ -69,18 +70,39 @@ theorem exists_eventually_todaCentralMass_neg_log_curvature_le (T : ℝ) :
   have hn₀ : (0:ℝ) < n := by linarith only [hn,hq₀]
   have hhalf : 3*(L-t)/(n:ℝ) ≤ 1/2 := (div_le_iff₀ hn₀).mpr (by linarith only [HS₁,hn,ht.1])
   have e : X=Real.pi*Real.exp (4*t) := rfl
-  obtain ⟨hZ,H⟩ := todaCentralMass_neg_log_curvature_le hq hp ht.1 hB
+  obtain ⟨hZ,H1,H2,H⟩ := todaCentralMass_jets_and_neg_log_curvature_le hq hp ht.1 hB
     ((mul_le_mul_of_nonneg_right hX (Real.exp_pos 4).le).trans ((le_max_left ..).trans hX₀))
     ((mul_le_mul_of_nonneg_left hX (by norm_num)).trans ((le_max_left ..).trans
       ((le_max_right ..).trans hX₀)))
     ((pow_le_pow_left₀ hXt.le hX 2).trans ((le_max_right ..).trans
       ((le_max_right ..).trans hX₀))) hBlo hBq hcut hhalf
-  refine ⟨hZ,H.trans ?_⟩
   have hK : (inverseMomentBound 2 (q:ℝ)).toReal = C₀/L^2 := by
     unfold inverseMomentBound C₀
     change (ENNReal.ofReal (4*((δ*L)^2)⁻¹)).toReal = _
     rw [ENNReal.toReal_ofReal (by positivity)]
     field_simp
+  have hKbound : (inverseMomentBound 2 (q:ℝ)).toReal ≤ C₀ := by
+    rw [hK,div_le_iff₀ (by positivity)]
+    exact le_mul_of_one_le_right (by positivity) (by nlinarith only [hL1,sq_nonneg (L-1)])
+  have hqn : (n:ℝ) ≤ 2*(q:ℝ) := by
+    exact_mod_cast (show n ≤ 2*q by dsimp [n]; omega)
+  have hpq : (p:ℝ) ≤ q := by exact_mod_cast hp
+  have hD : 100*((n:ℝ)+1)^2*((p:ℝ)+2)*
+      (1+((p:ℝ)+1)*(inverseMomentBound 2 (q:ℝ)).toReal)
+        ≤ (2700*(1+2*C₀))*(q:ℝ)^4 := by
+    have hR : 1+((p:ℝ)+1)*(inverseMomentBound 2 (q:ℝ)).toReal ≤ (1+2*C₀)*(q:ℝ) := by
+      have E := mul_le_mul (show (p:ℝ)+1 ≤ 2*(q:ℝ) by linarith only [hpq,hqR])
+        hKbound (by positivity : 0 ≤ (inverseMomentBound 2 (q:ℝ)).toReal)
+        (by positivity : 0 ≤ 2*(q:ℝ))
+      linarith only [E,hqR]
+    have J := pow_le_pow_left₀ (by positivity : 0 ≤ (n:ℝ)+1)
+      (show (n:ℝ)+1 ≤ 3*(q:ℝ) by linarith only [hqn,hqR]) 2
+    have P : (p:ℝ)+2 ≤ 3*(q:ℝ) := by linarith only [hpq,hqR]
+    calc
+      _ ≤ 100*(3*(q:ℝ))^2*(3*(q:ℝ))*((1+2*C₀)*(q:ℝ)) := by gcongr
+      _ = _ := by ring
+  refine ⟨hZ,H1.trans (mul_le_mul_of_nonneg_right hD hZ.le),
+    H2.trans (mul_le_mul_of_nonneg_right hD hZ.le),H.trans ?_⟩
   rw [hK]
   have hnp : (n:ℝ)*((p:ℝ)+1) ≤ 4*(q:ℝ)^2 := by
     have hp2 : ((p:ℝ)+1) ≤ 2*(q:ℝ) := by exact_mod_cast (show p+1 ≤ 2*q by omega)
@@ -96,6 +118,19 @@ theorem exists_eventually_todaCentralMass_neg_log_curvature_le (T : ℝ) :
         (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hRatio (by norm_num : (0:ℝ) ≤ 192))
     _ = _ := by ring
 
+/-- Central (8.2) with explicit uniform q²/log²q scale over
+all p+1≤q+1 and 0<t≤T. The spatial cutoff is log q and
+is independent of the evaluation point t. -/
+theorem exists_eventually_todaCentralMass_neg_log_curvature_le (T : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ q : ℕ in atTop,
+      ∀ p : ℕ, p ≤ q → ∀ t ∈ Ioc (0:ℝ) T,
+        let Z := todaCentralMass (p+1) (2*q-(p+1)-1) (Real.log q)
+        0 < Z t ∧ -deriv (deriv (fun x => Real.log (Z x))) t ≤ C*(q:ℝ)^2/(Real.log q)^2 := by
+  obtain ⟨C,D,hC,_,H⟩ := exists_eventually_todaCentralMass_jets_and_neg_log_curvature_le T
+  exact ⟨C,hC,H.mono fun q H p hp t ht => ⟨(H p hp t ht).1,(H p hp t ht).2.2.2⟩⟩
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.exists_eventually_todaCentralMass_neg_log_curvature_le
+
+#print axioms Nuttall.LimitTwo.exists_eventually_todaCentralMass_jets_and_neg_log_curvature_le

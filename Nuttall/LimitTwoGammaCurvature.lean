@@ -126,18 +126,19 @@ private theorem subsetGamma_log_formula {f : ℝ → ℝ} {a b : ℝ}
   rw [H, h.deriv]
   field_simp
 
-/-- Explicit §8.2 bound for the gamma factor alone. The normalization by the
-constant gamma integral has zero second log derivative. This does not control
-the other terms in the Toda curvature. -/
-theorem subsetGamma_shift_log_curvature {B : ℝ} (hB : 0 ≤ B) (s : Finset ι)
+/-- Uniform relative bounds for the one- and two-factor deletion sums
+in the exact common-shift derivatives. The estimates retain their signs. -/
+theorem subsetGamma_derivative_sums {B : ℝ} (hB : 0 ≤ B) (s : Finset ι)
     (v : ι → ℝ) (hv0 : ∀ i ∈ s, 0 ≤ v i) (hvB : ∀ i ∈ s, v i ≤ B) (n : ℕ)
     (hgap : B < (n+1 : ℝ))
     (hcut : ∀ t ⊆ s, s.card ≤ t.card+2 →
       B ≤ ((n+t.card+1 : ℕ):ℝ)/4 * Real.exp (-2)) :
-    let f := fun h => subsetGamma 0 s (fun i => v i+h) n
-    0 < f 0 ∧
-      |deriv (deriv (fun x => Real.log (f x))) 0| ≤
-        12 * (s.card : ℝ)^2 / ((n+1 : ℝ)-B)^2 := by
+    let A := subsetGamma 0 s v n
+    let a := ∑ j ∈ s, subsetGamma 0 (s.erase j) v n
+    let b := ∑ j ∈ s, ∑ i ∈ s.erase j, subsetGamma 0 ((s.erase j).erase i) v n
+    0 < A ∧ 0 ≤ a ∧ 0 ≤ b ∧
+      a ≤ (3*(s.card:ℝ)/((n+1:ℝ)-B))*A ∧
+      b ≤ (3*(s.card:ℝ)^2/((n+1:ℝ)-B)^2)*A := by
   dsimp only
   let d := (n+1 : ℝ)-B
   have hd : 0 < d := sub_pos.mpr hgap
@@ -193,16 +194,28 @@ theorem subsetGamma_shift_log_curvature {B : ℝ} (hB : 0 ≤ B) (s : Finset ι)
       (show ((s.erase j).card : ℝ) ≤ s.card by
         exact_mod_cast (Finset.card_erase_le (s := s) (a := j)))
       (show 0 ≤ 3*A s/d^2 by positivity))
-  have da : a/A s ≤ 3*(s.card:ℝ)/d := by
-    apply (div_le_iff₀ hAs).mpr
-    calc
-      a ≤ (s.card : ℝ)*(3*A s/d) := ha
-      _ = (3*(s.card:ℝ)/d)*A s := by ring_nf
-  have db : b/A s ≤ 3*(s.card:ℝ)^2/d^2 := by
-    apply (div_le_iff₀ hAs).mpr
-    calc
-      b ≤ (s.card : ℝ)*((s.card : ℝ)*(3*A s/d^2)) := hb
-      _ = (3*(s.card:ℝ)^2/d^2)*A s := by ring_nf
+  refine ⟨hAs,ha0,hb0,ha.trans ?_,hb.trans ?_⟩ <;> (dsimp [A,d]; ring_nf; rfl)
+
+/-- Explicit §8.2 bound for the gamma factor alone. The normalization by the
+constant gamma integral has zero second log derivative. This does not control
+the other terms in the Toda curvature. -/
+theorem subsetGamma_shift_log_curvature {B : ℝ} (hB : 0 ≤ B) (s : Finset ι)
+    (v : ι → ℝ) (hv0 : ∀ i ∈ s, 0 ≤ v i) (hvB : ∀ i ∈ s, v i ≤ B) (n : ℕ)
+    (hgap : B < (n+1 : ℝ))
+    (hcut : ∀ t ⊆ s, s.card ≤ t.card+2 →
+      B ≤ ((n+t.card+1 : ℕ):ℝ)/4 * Real.exp (-2)) :
+    let f := fun h => subsetGamma 0 s (fun i => v i+h) n
+    0 < f 0 ∧
+      |deriv (deriv (fun x => Real.log (f x))) 0| ≤
+        12 * (s.card : ℝ)^2 / ((n+1 : ℝ)-B)^2 := by
+  dsimp only
+  let d := (n+1:ℝ)-B
+  let A (t : Finset ι) := subsetGamma 0 t v n
+  let a := ∑ j ∈ s, A (s.erase j)
+  let b := ∑ j ∈ s, ∑ i ∈ s.erase j, A ((s.erase j).erase i)
+  obtain ⟨hAs,ha0,hb0,ha,hb⟩ := subsetGamma_derivative_sums hB s v hv0 hvB n hgap hcut
+  have da : a/A s ≤ 3*(s.card:ℝ)/d := (div_le_iff₀ hAs).mpr ha
+  have db : b/A s ≤ 3*(s.card:ℝ)^2/d^2 := (div_le_iff₀ hAs).mpr hb
   have hd1 := subsetGamma_shift_hasDerivAt (B := 0) le_rfl s v n 0
   have hd2 := subsetGamma_shift_deriv_hasDerivAt (B := 0) le_rfl s v n 0
   simp only [add_zero] at hd1 hd2
@@ -307,6 +320,7 @@ theorem normalizedGammaFactor_log_curvature_critical {p q : ℕ} (u : Fin p → 
 #print axioms correctedVandermonde_eq_normalizedGammaFactor
 #print axioms normalizedGammaFactor_log_curvature_critical
 #print axioms normalizedGammaFactor_log_curvature
+#print axioms subsetGamma_derivative_sums
 #print axioms subsetGamma_shift_log_curvature
 #print axioms subsetGamma_full_sandwich
 #print axioms subsetGamma_tail_insert_lower
