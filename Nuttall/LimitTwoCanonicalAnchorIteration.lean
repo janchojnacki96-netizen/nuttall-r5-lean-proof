@@ -86,13 +86,15 @@ theorem canonicalAnchor_zero_of_germ {b : ℕ} (f : ℕ → ℝ → ℝ)
   rw [hz] at ht
   exact ht.congr' (canonical_quotient_germ f hg hg₀ hg_eq hh_eq).symm
 
-/-- Every iterated normalization of the real shifted and first-mode families
-has zero anchor for every selected positive-index quotient. -/
-theorem canonicalAnchor_actual_iterated_zero (b d j : ℕ) :
-    Tendsto (fun u => (canonicalReduce^[d] (fun k => shiftedMoment (b+k))) (j+1) u /
-        (canonicalReduce^[d] (fun k => shiftedMoment (b+k))) 0 u) (𝓝[>] (0:ℝ)) (𝓝 0) ∧
-    Tendsto (fun u => (canonicalReduce^[d] (fun k => tailMomentWeight (b+k))) (j+1) u /
-        (canonicalReduce^[d] (fun k => tailMomentWeight (b+k))) 0 u) (𝓝[>] (0:ℝ)) (𝓝 0) := by
+/-- The actual full and single-mode canonical families have the
+triangular analytic germs at every finite reduction depth. -/
+theorem canonicalAnchor_actual_iterated_germs (b d : ℕ) :
+    (∀ k, ∃ h : ℝ → ℝ, AnalyticAt ℝ h 0 ∧ 0 < h 0 ∧
+      (canonicalReduce^[d] (fun k => shiftedMoment (b+k))) k =ᶠ[𝓝[>] (0:ℝ)]
+        fun u => u^((if d=0 then b else 0)+k)*h u) ∧
+    (∀ k, ∃ h : ℝ → ℝ, AnalyticAt ℝ h 0 ∧ 0 < h 0 ∧
+      (canonicalReduce^[d] (fun k => tailMomentWeight (b+k))) k =ᶠ[𝓝[>] (0:ℝ)]
+        fun u => u^((if d=0 then b else 0)+k)*h u) := by
   have hinit (k : ℕ) : ∃ h : ℝ → ℝ, AnalyticAt ℝ h 0 ∧ 0 < h 0 ∧
       (tailMomentWeight (b+k) =ᶠ[𝓝[>] (0:ℝ)] fun u => u^(b+k)*h u) ∧
       (shiftedMoment (b+k) =ᶠ[𝓝[>] (0:ℝ)] fun u => u^(b+k)*h u) := by
@@ -116,18 +118,14 @@ theorem canonicalAnchor_actual_iterated_zero (b d j : ℕ) :
   have H (f : ℕ → ℝ → ℝ)
       (hf : ∀ k, ∃ h : ℝ → ℝ, AnalyticAt ℝ h 0 ∧ 0 < h 0 ∧
         f k =ᶠ[𝓝[>] (0:ℝ)] fun u => u^(b+k)*h u) :
-      ∀ d, Tendsto (fun u => (canonicalReduce^[d] f) (j+1) u /
-        (canonicalReduce^[d] f) 0 u) (𝓝[>] (0:ℝ)) (𝓝 0) := by
-    have hG (d : ℕ) :
-        ∀ k, ∃ h : ℝ → ℝ, AnalyticAt ℝ h 0 ∧ 0 < h 0 ∧
+      ∀ d k, ∃ h : ℝ → ℝ, AnalyticAt ℝ h 0 ∧ 0 < h 0 ∧
         (canonicalReduce^[d] f) k =ᶠ[𝓝[>] (0:ℝ)] (fun u => u^((if d=0 then b else 0)+k)*h u) := by
-      induction d with
-      | zero => simpa using hf
-      | succ d ih =>
-        rw [Function.iterate_succ_apply']
-        simpa using canonicalReduce_anchor_germ _ ih
     intro d
-    exact canonicalAnchor_zero_of_germ _ (hG d) _
+    induction d with
+    | zero => simpa using hf
+    | succ d ih =>
+      rw [Function.iterate_succ_apply']
+      simpa using canonicalReduce_anchor_germ _ ih
   constructor
   · apply H _ _ d
     intro k
@@ -138,7 +136,33 @@ theorem canonicalAnchor_actual_iterated_zero (b d j : ℕ) :
     obtain ⟨h, ha, hp, hf, _⟩ := hinit k
     exact ⟨h, ha, hp, hf⟩
 
+/-- All positive-index quotients of the actual families vanish at
+the anchor, independently of the depth of the normalized family. -/
+theorem canonicalAnchor_actual_iterated_zero (b d j : ℕ) :
+    Tendsto (fun u => (canonicalReduce^[d] (fun k => shiftedMoment (b+k))) (j+1) u /
+        (canonicalReduce^[d] (fun k => shiftedMoment (b+k))) 0 u) (𝓝[>] (0:ℝ)) (𝓝 0) ∧
+    Tendsto (fun u => (canonicalReduce^[d] (fun k => tailMomentWeight (b+k))) (j+1) u /
+        (canonicalReduce^[d] (fun k => tailMomentWeight (b+k))) 0 u) (𝓝[>] (0:ℝ)) (𝓝 0) := by
+  obtain ⟨hf, hg⟩ := canonicalAnchor_actual_iterated_germs b d
+  exact ⟨canonicalAnchor_zero_of_germ _ hf _, canonicalAnchor_zero_of_germ _ hg _⟩
+
+/-- A normalized positive-index column agrees with an analytic germ
+whose value at zero is exactly zero. -/
+theorem canonicalQuotient_analytic_anchor {b : ℕ} (f : ℕ → ℝ → ℝ)
+    (hf : ∀ j, ∃ h : ℝ → ℝ, AnalyticAt ℝ h 0 ∧ 0 < h 0 ∧
+      f j =ᶠ[𝓝[>] (0:ℝ)] fun u => u^(b+j)*h u) (j : ℕ) :
+    ∃ Q : ℝ → ℝ, AnalyticAt ℝ Q 0 ∧ Q 0 = 0 ∧
+      (fun u => f (j+1) u / f 0 u) =ᶠ[𝓝[>] (0:ℝ)] Q := by
+  obtain ⟨g, hg, hg₀, hg_eq⟩ := hf 0
+  obtain ⟨h, hh, _, hh_eq⟩ := hf (j+1)
+  let Q := fun u => u^(j+1)*(h u/g u)
+  have hQ : AnalyticAt ℝ Q 0 := (analyticAt_id.pow _).mul (hh.div hg hg₀.ne')
+  exact ⟨Q, hQ, by simp [Q], canonical_quotient_germ f hg hg₀ hg_eq hh_eq⟩
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.canonicalReduce_anchor_germ
 #print axioms Nuttall.LimitTwo.canonicalAnchor_actual_iterated_zero
+
+#print axioms Nuttall.LimitTwo.canonicalAnchor_actual_iterated_germs
+#print axioms Nuttall.LimitTwo.canonicalQuotient_analytic_anchor

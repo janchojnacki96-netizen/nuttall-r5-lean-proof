@@ -15,16 +15,21 @@ open scoped BigOperators ContDiff Topology
 noncomputable def canonicalWeight (f : ℕ → ℝ → ℝ) (i : ℕ) (u : ℝ) : ℝ :=
   (canonicalReduce^[i] f) 0 u
 
-private theorem canonicalWeight_pos_of_prefix {n i : ℕ} (f : ℕ → ℝ → ℝ) (u : ℝ)
-    (hi : i < n) (hf : ∀ j < n, ContDiffAt ℝ ∞ (f j) u)
+theorem canonicalWeight_pos_of_finitePrefix {n i : ℕ} (f : ℕ → ℝ → ℝ) (u : ℝ)
+    (hi : i < n) (hf : ∀ j < n, ContDiffAt ℝ ((n-1:ℕ):ℕ∞ω) (f j) u)
     (hW : ∀ k ≤ n, 0 < canonicalPrefix f k u) : 0 < canonicalWeight f i u := by
   unfold canonicalWeight
-  rw [canonicalLeading_eq_prefix_quotient i n f u hi hf hW]
+  rw [canonicalLeading_eq_prefix_quotient_of_finiteJet i n f u hi hf hW]
   split_ifs
   · exact hW 1 (by omega)
   · exact div_pos (mul_pos (hW _ (by omega)) (hW _ (by omega))) (pow_pos (hW _ (by omega)) _)
 
-private theorem full_prefix_shiftedMoment {L k : ℕ} (hL : 1 ≤ L) (u : ℝ) :
+private theorem canonicalWeight_pos_of_prefix {n i : ℕ} (f : ℕ → ℝ → ℝ) (u : ℝ)
+    (hi : i < n) (hf : ∀ j < n, ContDiffAt ℝ ∞ (f j) u)
+    (hW : ∀ k ≤ n, 0 < canonicalPrefix f k u) : 0 < canonicalWeight f i u :=
+  canonicalWeight_pos_of_finitePrefix f u hi (fun j hj => (hf j hj).of_le (by simp)) hW
+
+theorem full_prefix_shiftedMoment {L k : ℕ} (hL : 1 ≤ L) (u : ℝ) :
     canonicalPrefix (fun j => shiftedMoment (L-1+j)) k u = shiftedMomentWronskian L k u := by
   unfold canonicalPrefix familyWronskian shiftedMomentWronskian
   congr 1
@@ -32,7 +37,7 @@ private theorem full_prefix_shiftedMoment {L k : ℕ} (hL : 1 ≤ L) (u : ℝ) :
   have h : L-1+j.val = L+j.val-1 := by omega
   simp only [Matrix.of_apply, h]
 
-private theorem model_prefix_tailMomentWeight {L k : ℕ} (hL : 1 ≤ L) (u : ℝ) :
+theorem model_prefix_tailMomentWeight {L k : ℕ} (hL : 1 ≤ L) (u : ℝ) :
     canonicalPrefix (fun j => tailMomentWeight (L-1+j)) k u = modelTailWeightWronskian L k u := by
   unfold canonicalPrefix familyWronskian modelTailWeightWronskian
   congr 1

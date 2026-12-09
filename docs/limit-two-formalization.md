@@ -453,13 +453,33 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   poprzednika; gdy jest 0, po dołożeniu kotwicy
   pozostaje pełna rodzina, bez zmiany liczby zmiennych
   i bez dodatkowego znaku. Osobno sprawdzono krok
-  bez pominięcia. Do złożonego porównania pozostaje
-  zbudować iterację oraz wykazać wymaganą relację
-  pierwotnych rzeczywistych rodzin przez dodatnie
-  węzły; fakt zaników przy zerze nie zastępuje
-  regularności na tych węzłach.
-  Wspólny build nowych celów zakończony pomyślnie
-  (3807 zadań), wyłącznie standardowe aksjomaty.
+  bez pominięcia.
+  [LimitTwoActualCanonicalPrimitives](../Nuttall/LimitTwoActualCanonicalPrimitives.lean)
+  dowodzi wymaganej relacji pierwotnych rzeczywistych
+  rodzin przez dodatnie węzły: właściwe mianowniki są
+  dodatnie także w węźle, a znormalizowane ilorazy
+  są lokalnie lipschitzowskie i przedłużone analitycznie
+  przy zerze. Najwyższa pochodna pod całką może mieć
+  skok; iloraz całkowany nie ma brakującego skoku.
+  [LimitTwoActualCanonicalComparison](../Nuttall/LimitTwoActualCanonicalComparison.lean)
+  składa oba przypadki jednej usuniętej kolumny oraz
+  krok pełny. Daje oba kierunki porównania z czynnikiem
+  `exp(104000)` i właściwe ścisłe znaki na regularnym
+  uporządkowanym wektorze węzłów.
+  [LimitTwoActualSignedCube](../Nuttall/LimitTwoActualSignedCube.lean)
+  przenosi to na rzeczywiste podpisane gęstości i masy.
+  Permutacja nadaje ten sam znak obu wyznacznikom;
+  na przekątnej obie gęstości są dokładnie zerowe.
+  Dodatnie węzły i ściany kostki są zerowej miary,
+  a masa obu rodzin na kostce jest ściśle dodatnia.
+  Po dodaniu obu ogonów otrzymano rzeczywisty transfer
+  zorientowanych ilorazów kofaktorów z mnożnikiem
+  `4*exp(104000)^2`, bez zastępowania mas podpisanych
+  masami bezwzględnymi poza kostką. Dotyczy dokładnej
+  skali odwracanej kolumny (m.in. `n+2=r=a+1`),
+  nie jeszcze wszystkich wyrazów (7.4) ani skalaru.
+  Wspólny build nowych i uogólnionych starych celów:
+  3950 zadań, w raportach wyłącznie standardowe aksjomaty.
   Dla licznika deficytu 1 (`m=2P−1`) ostatni blok ma
   `g=m−P−k=−1` przy `k=P`, podczas gdy osłona przesunięć
   w (3.4) zakłada `g≥0`. Zamiast jej rozszerzać bez dowodu,

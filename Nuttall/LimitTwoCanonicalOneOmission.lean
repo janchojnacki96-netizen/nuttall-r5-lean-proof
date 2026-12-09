@@ -26,7 +26,7 @@ def CanonicalPrimitiveData (f : ℕ → ℕ → ℝ → ℝ) (p : ℕ) (a b : �
 noncomputable def canonicalPrimitiveBudget (p : ℕ) (E : ℕ → ℝ) : ℝ :=
   ∑ i ∈ Finset.range p, ((p-i:ℕ):ℝ)*E i
 
-private theorem canonicalPrimitiveBudget_succ (p : ℕ) (E : ℕ → ℝ) :
+theorem canonicalPrimitiveBudget_succ (p : ℕ) (E : ℕ → ℝ) :
     canonicalPrimitiveBudget (p+1) E =
       ((p:ℝ)+1)*E 0 + canonicalPrimitiveBudget p (fun i => E (i+1)) := by
   unfold canonicalPrimitiveBudget

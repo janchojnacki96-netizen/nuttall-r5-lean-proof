@@ -75,13 +75,12 @@ theorem firstModelSlice_relative_tail_le {r n L : ℕ} (hr : 2 ≤ r) (hpr : n+2
       abs_modelMoment_linearCombination_le_envelope (by omega : 1 ≤ L) (m := 2*r)
         (by omega) c hu hF hmax
 
-private theorem mode_density_eq_abs_orthant {p : ℕ} (X : ℝ) (a : ℕ) (j : Fin (p+1))
+/-- The model's signed Andreief density has the same determinant
+orientation as the general orthant integrand. -/
+theorem modeCofactorSignedDensity_eq_orthant {p : ℕ} (X : ℝ) (a : ℕ) (j : Fin (p+1))
     (u : Fin p → ℝ) :
-    modeCofactorDensity X a j u =
-      |shiftedOrthantIntegrand X (fun k _ => tailMomentWeight (a+(j.succAbove k).val)) u| := by
-  symm
-  rw [← abs_modeCofactorSignedDensity]
-  congr 1
+    modeCofactorSignedDensity X a j u =
+      shiftedOrthantIntegrand X (fun k _ => tailMomentWeight (a+(j.succAbove k).val)) u := by
   unfold modeCofactorSignedDensity shiftedOrthantIntegrand thetaOrthantWeight
   have E : physicalOmittedModeMinor u a j =
       (Matrix.of fun (k l : Fin p) => tailMomentWeight (a+(j.succAbove k).val) (u l)).det := by
@@ -96,6 +95,12 @@ private theorem mode_density_eq_abs_orthant {p : ℕ} (X : ℝ) (a : ℕ) (j : F
     exact modeCorrected_eq_tailMomentWeight a _ _
   rw [E]
   ring
+
+private theorem mode_density_eq_abs_orthant {p : ℕ} (X : ℝ) (a : ℕ) (j : Fin (p+1))
+    (u : Fin p → ℝ) :
+    modeCofactorDensity X a j u =
+      |shiftedOrthantIntegrand X (fun k _ => tailMomentWeight (a+(j.succAbove k).val)) u| := by
+  rw [← abs_modeCofactorSignedDensity, modeCofactorSignedDensity_eq_orthant]
 
 private theorem positive_restrict_cube_compl {B : ℝ} (hB : 0 < B) :
     (volume.restrict (Ioi (0:ℝ))).restrict (Ioo 0 B)ᶜ = volume.restrict (Ioi B) := by
