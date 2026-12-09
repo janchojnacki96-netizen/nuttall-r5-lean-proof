@@ -132,7 +132,18 @@ only the common positive normalization Γ(m). -/
 noncomputable def inverseMomentCubeDensity {p : ℕ} (X : ℝ) (a : ℕ) (u : Fin p → ℝ) : ℝ :=
   inverseMomentNodeMass X a u * polyGammaIntegral 0 (nodePolynomial u) a
 
-private theorem inverseMomentCubeDensity_continuous (p a : ℕ) (X : ℝ) :
+/-- The factorization used to compare with the physical cofactor density. -/
+theorem inverseMomentCubeDensity_eq_explicit {p : ℕ} (X : ℝ) (a : ℕ)
+    (u : Fin p → ℝ) :
+    inverseMomentCubeDensity X a u =
+      ((∏ i : Fin p, u i ^ a) * (∏ i : Fin p, Real.exp (5*u i-X*Real.exp (4*u i)))) *
+        (|(Matrix.vandermonde u).det| *
+          |(Matrix.vandermonde (fun i => Real.exp (4*u i))).det|) *
+        polyGammaIntegral 0 (nodePolynomial u) a := by
+  simp only [inverseMomentCubeDensity, inverseMomentNodeMass, inverseMomentBase,
+    inverseMomentVandermondes, Finset.prod_mul_distrib]
+
+theorem inverseMomentCubeDensity_continuous (p a : ℕ) (X : ℝ) :
     Continuous (inverseMomentCubeDensity (p := p) X a) := by
   have E (u : Fin p → ℝ) : polyGammaIntegral 0 (nodePolynomial u) a = gammaNodeMoment a u := by
     unfold polyGammaIntegral gammaNodeMoment
@@ -203,7 +214,7 @@ private theorem inverseMomentCubeDensity_insert {p a : ℕ} (X : ℝ) (i : Fin (
 noncomputable def inverseMomentInv (k : ℕ) (u : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal ((u^k)⁻¹)
 
-private theorem inverseMomentInv_measurable (k : ℕ) : Measurable (inverseMomentInv k) := by
+theorem inverseMomentInv_measurable (k : ℕ) : Measurable (inverseMomentInv k) := by
   unfold inverseMomentInv
   fun_prop
 

@@ -252,8 +252,25 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   ale nie jeszcze kolumny odwrotności po całkowaniu. Oba nowe cele
   `lake build` przeszły w zwykłym checkoutcie, z samymi standardowymi
   aksjomatami.
-  Nadal trzeba zintegrować obwiednię, oszacować ogony kofaktorów
-  i przenieść szacunki na oba bloki pełnej theta oraz jej skalar.
+- **§5, całkowy budżet pierwszomodowych kofaktorów.**
+  [LimitTwoModeCofactorMass](../Nuttall/LimitTwoModeCofactorMass.lean)
+  utożsamia masę bazowego kofaktora z dodatnią stałą razy
+  `inverseMomentCubeDensity` wykładnika `n+1`. Punktowa obwiednia
+  obowiązuje na całej kostce, nie tylko dla uporządkowanych węzłów.
+  [LimitTwoModeCofactorCube](../Nuttall/LimitTwoModeCofactorCube.lean)
+  całkuje ją przez `inverseMoment_cube_elementary`: dla `κ`
+  z oszacowania odwrotnego momentu, budżet zawiera jawne składniki
+  `(n+l+1)!/n! · (binom(p,l+1) κ^(l+1) + 3/(n+1)·binom(p,l) κ^l)`.
+  [LimitTwoModeCofactorTail](../Nuttall/LimitTwoModeCofactorTail.lean)
+  niezależnie od ilorazów dowodzi bezwzględnego ogona wszystkich
+  kofaktorów: `p!·p·J·U^(p−1)` przy `D=n+p+1+5+8p`, z jawnym
+  dodatnim mianownikiem do oszacowania względnego względem tej samej
+  masy bazowej kostki. Cele kostki i ogona sprawdzono w kopii
+  z zawężonymi importami dwóch zależności W5, tylko standardowe aksjomaty.
+  Pozostaje złożyć te skończone nierówności w docelową obwiednię
+  (5.1) dla ilorazów macierzowych, z odpowiednim asymptotycznym
+  odcięciem i stałymi. Transfer na oba bloki pełnej theta
+  oraz jej skalar w (7.4) pozostaje niezależnym obowiązkiem.
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.

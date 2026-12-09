@@ -55,7 +55,7 @@ noncomputable def physicalOmittedModeMinor {p : ℕ} (u : Fin p → ℝ) (n : �
     (j : Fin (p+1)) : ℝ :=
   (Matrix.of fun (i k : Fin p) => modeCorrected n (j.succAbove k) (u i)).det
 
-private noncomputable def physicalOmittedCommonScale {p : ℕ} (u : Fin p → ℝ) (n : ℕ) : ℝ :=
+noncomputable def physicalOmittedCommonScale {p : ℕ} (u : Fin p → ℝ) (n : ℕ) : ℝ :=
   (∏ i : Fin p, (u i)^n) * ∏ l : Fin (p+1), (((n+l.val).factorial : ℝ)⁻¹)
 
 theorem physicalOmittedModeMinor_eq_scale {p : ℕ} (u : Fin p → ℝ) (n : ℕ)
