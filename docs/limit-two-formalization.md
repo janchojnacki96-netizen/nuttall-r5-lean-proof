@@ -540,6 +540,17 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   336 modeCofactorShapeConst q³/log q.
   Weryfikacja: 3966 zadań w kopii testowej, standardowe
   aksjomaty i istniejąca tożsamość Andréiefa.
+  [LimitTwoThetaScalarBound](../Nuttall/LimitTwoThetaScalarBound.lean)
+  składa dokładnie cztery fizyczne bloki: (q+1,2q+1),
+  (q,2q+1), (q−1,2q) oraz (q,2q), gdzie drugi indeks
+  to poziom całkowania. Znak niskiego licznika pochodzi
+  osobno z RR. Moduł pełnego iloczynu jest najwyżej
+  768 K⁶ razy modelowy. Po połączeniu z obiema prawdziwymi
+  kolumnami Cramera Lean dowodzi (7.4) dla pełnej theta:
+  E ≤ q³, skala 8 modeCofactorShapeConst q²/log q,
+  dostatecznie duże q jednostajnie dla 0<t≤T, pod RR
+  funkcji ψ_(2q) rzędu r>q+1. Nie założono modelowej
+  obwiedni dla pełnej theta ani nie zmieniono poziomu.
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.
@@ -644,8 +655,9 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   [LimitTwoIntegratedThetaBound](../Nuttall/LimitTwoIntegratedThetaBound.lean)
   dowodzi `|ψ_k(t)| ≤ 64 (log q)^k/k!` dla `t ≥ 0`,
   `1 ≤ k ≤ q` i `log q ≥ 1`, a następnie podstawia tę granicę
-  do skończonego oszacowania części całkowej. Nadal potrzebne są
-  granice współczynników z §7 oraz asymptotyczne wnioski (10.1)–(10.3).
+  do skończonego oszacowania części całkowej. Obwiednia
+  współczynników (7.4) jest zweryfikowana pod RR; nadal
+  trzeba ją podłączyć do asymptotycznych wniosków (10.1)–(10.2).
 
 - **§10.3–10.4, sumowanie dalekich modów.**
   [LimitTwoFarModeSum](../Nuttall/LimitTwoFarModeSum.lean) stosuje
@@ -680,10 +692,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   `exists_eventually_far_theta_weighted_sum_le_exp_decay` daje już
   `C Aₐ exp(−ηa)` zarówno dla sumy modułów, jak i dla modułu
   rzeczywistej sumy ze znakami, jednostajnie w t i dopuszczalnych
-  współczynnikach. Dowód (10.4) jest warunkowy względem obwiedni współczynników
-  z (7.4), której ten wynik nie dowodzi. Oba nowe moduły sprawdzono
-  w tej samej kopii z zawężonymi importami dwóch zależności W5;
-  ich raporty zawierają wyłącznie standardowe aksjomaty.
+  współczynnikach. [LimitTwoThetaActualFarModes](../Nuttall/LimitTwoThetaActualFarModes.lean)
+  podstawia sprawdzoną obwiednię (7.4) dla dokładnych
+  rzeczywistych współczynników pełnej theta. Wyraz l=0
+  ma współczynnik 1, a dla l≥1 jest to (−1)^(l+1)c_(l−1).
+  Maska dalekości pozostaje przy pierwotnym rzędzie a,
+  także przy różniczkowaniu rzędu a−l. (10.4) obejmuje
+  wszystkie zachowane l≤B, zarówno sumę modułów, jak
+  i rzeczywistą sumę ze znakiem. Działa pod RR dla
+  ψ_(2q) rzędu r>q+1, na dowolnym stałym [t₀,T] z t₀>0;
+  nie rozstrzyga t=0 ani bliskich modów. Złożony build
+  w kopii testowej: 3994 zadania, istniejąca tożsamość
+  Andréiefa i standardowe aksjomaty, bez nowych aksjomatów.
 
 - **§11, pionowe oszacowanie i czynnik gamma.**
   [LimitTwoMellinGamma](../Nuttall/LimitTwoMellinGamma.lean) dowodzi
@@ -740,15 +760,17 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
 1. **§2:** sprawdzono (2.1) i potrzebną dalej wersję (2.2) dla różnych
    dodatnich zer g_a. Nie formalizowano tu ogólniejszego twierdzenia
    o liczeniu zer z krotnościami dla wszystkich kombinacji.
-2. **§§3–7:** porównanie krytyczne dla determinantu i odpowiednich kofaktorów,
-   dolna granica dodatniej masy oraz względne ograniczenie ogona,
-   analityczne wejścia porównania (6.1) i transferu (7.4).
+2. **§§3–7:** sprawdzono konkretne krytyczne porównania niezbędne dla (7.4),
+   w tym jednostronny niski licznik pod RR i oba prawdziwe mianowniki.
+   Nie wyprowadzano tu silniejszej wersji porównania (6.1)
+   dla dowolnych deficytów i dowolnych zestawów pominiętych kolumn.
 3. **§§8–9:** tożsamość Toda i ilościowa kontrola krzywizn do indeksu q
    włącznie; utożsamienie symbolu z wielomianem charakterystycznym
    i kontrola resolwenty.
-4. **§§10–12:** jednostajne oszacowania zaburzonej całki Mellina,
-   porównanie bliskich i dalekich modów oraz więcej niż a zmian znaku
-   na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
+4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
+   w podanym zakresie. Pozostają (10.1)–(10.2), jednostajne
+   oszacowania zaburzonej całki Mellina, bliskie mody i
+   więcej niż a zmian znaku na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
 
 **Status:** granica 2 pozostaje w Lean wnioskiem warunkowym. Nie ma
