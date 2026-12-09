@@ -40,7 +40,7 @@ theorem analyticAt_mellinPerturbedPhase_of_margin {q : ℕ} {t x c : ℝ} (hc : 
     analyticAt_const
   exact HB.add (HL.sub HC).div_const
 
-private theorem iteratedDeriv_mellinPerturbedPhase {q : ℕ} {t x c : ℝ} (hc : 0<c)
+theorem iteratedDeriv_mellinPerturbedPhase {q : ℕ} {t x c : ℝ} (hc : 0<c)
     (ha : 0<(criticalWindowRadius q:ℝ)) {z : ℂ} (hz : c≤|z.im|)
     (HS : ∀ ρ ∈ (thetaJacobi q t).charpoly.roots, |ρ.im| ≤ (criticalWindowRadius q:ℝ)*c/4)
     {k : ℕ} (hk : 0<k) :
@@ -57,7 +57,7 @@ private theorem iteratedDeriv_mellinPerturbedPhase {q : ℕ} {t x c : ℝ} (hc :
   rw [iteratedDeriv_fun_add HB HN,iteratedDeriv_div_const,iteratedDeriv_fun_sub HL contDiffAt_const,
     iteratedDeriv_const,ite_eq_right hk.ne',sub_zero]
 
-private theorem iteratedDeriv_mellinBasePhase_two {z : ℂ} (hz : z.im≠0) (x : ℝ) :
+theorem iteratedDeriv_mellinBasePhase_two {z : ℂ} (hz : z.im≠0) (x : ℝ) :
     iteratedDeriv 2 (fun z => mellinBasePhase z x) z = mellinBasePhaseZZ z := by
   rw [show (2:ℕ)=1+1 by norm_num,iteratedDeriv_succ',iteratedDeriv_one]
   have HE : deriv (fun z => mellinBasePhase z x) =ᶠ[𝓝 z] fun w => mellinBasePhaseZ w x := by
@@ -66,7 +66,7 @@ private theorem iteratedDeriv_mellinBasePhase_two {z : ℂ} (hz : z.im≠0) (x :
     exact (mellinBasePhase_hasDerivAt hw x).deriv
   rw [HE.deriv_eq,(mellinBasePhaseZ_hasDerivAt hz x).deriv]
 
-private theorem mellinBasePhaseZZ_hasDerivAt {z : ℂ} (hz : z≠0) :
+theorem mellinBasePhaseZZ_hasDerivAt {z : ℂ} (hz : z≠0) :
     HasDerivAt mellinBasePhaseZZ (2*z⁻¹^3+z⁻¹^2/4) z := by
   have HI := (hasDerivAt_id z).inv hz
   have H := (HI.pow 2).neg.sub (HI.div_const 4)

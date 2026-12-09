@@ -1032,6 +1032,29 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   bez odcinania dużych wysokości i niezależnie od \(x\).
   Nie zastępuje to osłony całki po tych częściach konturu.
 
+- [LimitTwoMellinAmplitudeLimit](../Nuttall/LimitTwoMellinAmplitudeLimit.lean)
+  podłącza rzeczywistą amplitudę: niezerowa granica przy
+  (a	oinfty), (z	o z_+), (x\to0) i jednostajna
+  lokalna osłona błędu przesuniętego Stirlinga.
+- [LimitTwoMellinLocalGaussian](../Nuttall/LimitTwoMellinLocalGaussian.lean)
+  dowodzi jawnej, niezerowej granicy lokalnej całki
+  w rzeczywistym górnym punkcie stacjonarnym przy (x\to0).
+  Przy fizycznym RR zbieżność hesjanu wynika z osłony masy
+  pierwiastków; nie jest oddzielnym założeniem.
+- [LimitTwoMellinAxialTail](../Nuttall/LimitTwoMellinAxialTail.lean)
+  całkuje ogon na całej dodatniej osi urojonej z pominięciem
+  ustalonego otoczenia siodła. Wielomianową osłonę amplitudy
+  pochłania całkowalna waga wykładnicza. Ten wynik nie
+  nakłada skończonej górnej granicy wysokości.
+- [LimitTwoMellinDetourBound](../Nuttall/LimitTwoMellinDetourBound.lean)
+  dowodzi ubytku wykładniczego na małym lewym obejściu kwadratowym.
+  Oszacowanie dotyczy też całki po trzech odcinkach
+  przeskalowanego konturu, nie tylko samej wartości podcałkowej.
+- [LimitTwoMellinContour](../Nuttall/LimitTwoMellinContour.lean)
+  sprawdza skończone przesunięcie prostokątne poza osią
+  rzeczywistą bez ograniczenia jego części rzeczywistej;
+  wyklucza bieguny Gamma przez niezerową część urojoną.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -1061,9 +1084,12 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    odrzucanych pochodnych (10.2) i dokładną inwersję (11.1)
    dla bliskiego modu na ustalonej prostej. Dla rzeczywistego
    symbolu sprawdzono też istnienie, jednoznaczność i jednostajne
-   przesunięcie górnego siodła. Pozostają jednostajne
-   oszacowania zaburzonej całki dla rosnących rzędów i przesuwanego konturu
-   oraz więcej niż a zmian znaku na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
+   przesunięcie górnego siodła, jego lokalna całka Gaussa przy \(x\to0\)
+   oraz wykładniczy ubytek na obejściu i osi poza otoczeniem siodła.
+   Pozostają osłony krótkich poziomych łączników i złożenie
+   lokalnej i odległej części w jednostajne (11.3), ruchome maksimum,
+   kontrola fazy i pozostałych modów oraz więcej niż a zmian znaku
+   na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
 
 **Status:** granica 2 pozostaje w Lean wnioskiem warunkowym. Nie ma

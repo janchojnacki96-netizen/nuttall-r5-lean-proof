@@ -12,8 +12,9 @@ open scoped Interval
 noncomputable def frozenMellinIntegrand (S : Finset ℕ) (q a : ℕ) (t Z : ℝ) (z : ℂ) : ℂ :=
   z^a*frozenThetaInverseSymbol S q t z*mellinModeFactor Z z*Complex.exp (z*(t:ℂ))
 
-theorem differentiableAt_frozenMellinIntegrand {S : Finset ℕ} {q a : ℕ} {t Z : ℝ}
-    (hZ : 0<Z) {z : ℂ} (hz : z≠0) (hRe : z.re<5) :
+private theorem differentiableAt_frozenMellinIntegrand_of_GammaRegular {S : Finset ℕ} {q a : ℕ} {t Z : ℝ}
+    (hZ : 0<Z) {z : ℂ} (hz : z≠0)
+    (hReg : ∀ n : ℕ, (5-z)/4≠-(n:ℂ)) :
     DifferentiableAt ℂ (frozenMellinIntegrand S q a t Z) z := by
   have HP : DifferentiableAt ℂ (fun z : ℂ => z^a) z := by fun_prop
   have hInv : DifferentiableAt ℂ (fun z : ℂ => z⁻¹) z := differentiableAt_id.inv hz
@@ -24,13 +25,7 @@ theorem differentiableAt_frozenMellinIntegrand {S : Finset ℕ} {q a : ℕ} {t Z
     exact (hInv.pow l).const_mul _
   have hA : DifferentiableAt ℂ (fun z : ℂ => -(1+z)/8) z := by fun_prop
   have hB : DifferentiableAt ℂ (fun z : ℂ => (5-z)/4) z := by fun_prop
-  have hGamma : DifferentiableAt ℂ Complex.Gamma ((5-z)/4) := by
-    apply Complex.differentiableAt_Gamma
-    intro n hn
-    have H := congrArg Complex.re hn
-    have J : 0 ≤ (n:ℝ) := by positivity
-    simp at H
-    linarith only [H,J,hRe]
+  have hGamma : DifferentiableAt ℂ Complex.Gamma ((5-z)/4) := Complex.differentiableAt_Gamma _ hReg
   have hC : DifferentiableAt ℂ (fun z : ℂ => (Z:ℂ)^((z-1)/4)) z := by
     have E : ∀ z : ℂ, (Z:ℂ)^((z-1)/4) = Complex.exp (Complex.log (Z:ℂ)*((z-1)/4)) :=
       fun _ => Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr hZ.ne') _
@@ -38,6 +33,28 @@ theorem differentiableAt_frozenMellinIntegrand {S : Finset ℕ} {q a : ℕ} {t Z
     fun_prop
   have HT : DifferentiableAt ℂ (fun z : ℂ => Complex.exp (z*(t:ℂ))) z := by fun_prop
   exact ((HP.mul HS).mul ((hA.mul (hGamma.comp z hB)).mul hC)).mul HT
+
+theorem differentiableAt_frozenMellinIntegrand {S : Finset ℕ} {q a : ℕ} {t Z : ℝ}
+    (hZ : 0<Z) {z : ℂ} (hz : z≠0) (hRe : z.re<5) :
+    DifferentiableAt ℂ (frozenMellinIntegrand S q a t Z) z := by
+  apply differentiableAt_frozenMellinIntegrand_of_GammaRegular hZ hz
+  intro n hn
+  have H := congrArg Complex.re hn
+  have J : 0 ≤ (n:ℝ) := by positivity
+  simp at H
+  linarith only [H,J,hRe]
+
+/-- At nonreal heights no Gamma pole can be met, even far to the right
+of the vertical strip used in the initial deformation. -/
+theorem differentiableAt_frozenMellinIntegrand_of_im_ne_zero {S : Finset ℕ} {q a : ℕ}
+    {t Z : ℝ} (hZ : 0<Z) {z : ℂ} (hz : z.im≠0) :
+    DifferentiableAt ℂ (frozenMellinIntegrand S q a t Z) z := by
+  have h₀ : z≠0 := fun H => hz (by simp [H])
+  apply differentiableAt_frozenMellinIntegrand_of_GammaRegular hZ h₀
+  intro n hn
+  have H := congrArg Complex.im hn
+  simp at H
+  exact hz H
 
 noncomputable def mellinHorizontal (f : ℂ → ℂ) (u v Y : ℝ) : ℂ :=
   ∫ x : ℝ in u..v, f ((x:ℂ)+(Y:ℂ)*Complex.I)
@@ -66,6 +83,22 @@ theorem frozenMellin_rectangle_eq_zero {S : Finset ℕ} {q a : ℕ} {t Z : ℝ} 
     exact (differentiableAt_frozenMellinIntegrand hZ hξ₀ hRe).differentiableWithinAt
   exact Complex.integral_boundary_rect_eq_zero_of_differentiableOn f z w HD
 
+
+/-- The finite rectangular adjustment through a nonreal saddle
+does not need any restriction on the real endpoints. -/
+theorem frozenMellin_rectangle_eq_zero_off_real {S : Finset ℕ} {q a : ℕ} {t Z : ℝ}
+    (hZ : 0<Z) {u v lo hi : ℝ} (h₀ : 0 ∉ uIcc lo hi) :
+    let f := frozenMellinIntegrand S q a t Z
+    mellinHorizontal f u v lo - mellinHorizontal f u v hi +
+      Complex.I • mellinVertical f v lo hi - Complex.I • mellinVertical f u lo hi = 0 := by
+  intro f
+  let z : ℂ := ⟨u,lo⟩
+  let w : ℂ := ⟨v,hi⟩
+  have HD : DifferentiableOn ℂ f (uIcc z.re w.re ×ℂ uIcc z.im w.im) := by
+    intro ξ hξ
+    have hIm : ξ.im ≠ 0 := fun H => h₀ (H ▸ hξ.2)
+    exact (differentiableAt_frozenMellinIntegrand_of_im_ne_zero hZ hIm).differentiableWithinAt
+  exact Complex.integral_boundary_rect_eq_zero_of_differentiableOn f z w HD
 
 private theorem uIcc_not_zero_of_neg {a b : ℝ} (ha : a<0) (hb : b<0) :
     0 ∉ uIcc a b := by
@@ -154,3 +187,5 @@ end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.frozenMellin_rectangle_eq_zero
 #print axioms Nuttall.LimitTwo.frozenMellin_contour_left_detour_finite
+
+#print axioms Nuttall.LimitTwo.frozenMellin_rectangle_eq_zero_off_real
