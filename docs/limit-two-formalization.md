@@ -999,6 +999,21 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   współczynnikami. To przesunięcie dla ustalonych parametrów,
   nie jednostajna asymptotyka siodłowa (11.3).
 
+- [LimitTwoMellinPhaseFactor](../Nuttall/LimitTwoMellinPhaseFactor.lean)
+  rozkłada dokładny rzeczywisty integrand bliskiego modu
+  na zamrożony symbol w bazowym siodle, zaburzoną fazę oraz
+  jawną amplitudę. Przesunięty Stirling (offset \(5/4\)) ma
+  kontrolowany błąd i zgodną gałąź logarytmu. Wykładnik
+  potęgi \(a\) w całce jest policzony przed zamianą miary
+  oraz przed całką Gaussa.
+- [LimitTwoGaussianSaddle](../Nuttall/LimitTwoGaussianSaddle.lean)
+  sprawdza ogólny lokalny limit Gaussa na pionowej
+  prostej po skalowaniu \(u=\sqrt{a}\,y\). Wynik wymaga
+  osłony rzeczywistej krzywizny, jednostajnego resztowego
+  wyrazu sześciennego i kontroli amplitudy. Nie podłączono
+  w nim jeszcze tych przesłanek do rzeczywistego konturu
+  ani nie oszacowano pozostałej części całki w (11.3).
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
