@@ -22,7 +22,7 @@ theorem sign_revPerm (p : ℕ) :
       simp only [Fin.revPerm_apply, Fin.rev_lt_rev, if_neg (not_lt_of_ge hij.le)]
     _ = _ := by rw [Finset.prod_pow_eq_pow_sum, sum_fin_indices]
 
-private theorem det_remove_entry_signs {p : ℕ} (A : Matrix (Fin p) (Fin p) ℝ) :
+theorem det_remove_entry_signs {p : ℕ} (A : Matrix (Fin p) (Fin p) ℝ) :
     (Matrix.of (fun (i j : Fin p) => (-1 : ℝ)^(i.val+j.val) * A i j)).det = A.det := by
   let v : Fin p → ℝ := fun i => (-1)^i.val
   have hmat :

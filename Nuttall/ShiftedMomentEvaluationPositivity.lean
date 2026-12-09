@@ -7,14 +7,14 @@ open Filter Set
 
 /-- Pointwise Wronskian hypotheses suffice for the central evaluation determinant,
 including nodes at the theta knots. -/
-theorem shiftedMoment_evaluation_det_pos_of_wronskians {r : ℕ} (hr : 2 ≤ r)
+theorem shiftedMoment_evaluation_det_pos_of_wronskians_at_cutoff {r : ℕ} {B : ℝ} (hr : 2 ≤ r)
     (hkn : ∀ p k : ℕ, 1 ≤ k → k ≤ p → p ≤ r → k < 2*r-p →
-      ∀ u : ℝ, 0 < u → u ≤ shiftCriticalCutoff r → 0 < shiftedMomentWronskian (2*r-p) k u)
+      ∀ u : ℝ, 0 < u → u ≤ B → 0 < shiftedMomentWronskian (2*r-p) k u)
     (hoff : ∀ p k : ℕ, 1 ≤ k → k ≤ p → p ≤ r →
-      ∀ u : ℝ, 0 < u → u ≤ shiftCriticalCutoff r →
+      ∀ u : ℝ, 0 < u → u ≤ B →
       (∀ n : ℕ, 0 < n → u ≠ thetaKnot n) → 0 < shiftedMomentWronskian (2*r-p) k u)
     (p : ℕ) (hp : 1 ≤ p) (hpr : p ≤ r) (u : Fin p → ℝ) (hu : StrictMono u)
-    (huJ : ∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) :
+    (huJ : ∀ i, u i ∈ Ioo 0 B) :
     0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (u i))).det := by
   cases p with
   | zero => omega
@@ -45,6 +45,17 @@ theorem shiftedMoment_evaluation_det_pos_of_wronskians {r : ℕ} (hr : 2 ≤ r)
         · exact hoff (n+1) (k+1) (by omega) (by omega) hpr x hx.1 hx.2.le
             (fun l _ heq => hxS hke ⟨l, heq.symm⟩)
         · exact hkn (n+1) (k+1) (by omega) (by omega) hpr (by omega) x hx.1 hx.2.le
+
+theorem shiftedMoment_evaluation_det_pos_of_wronskians {r : ℕ} (hr : 2 ≤ r)
+    (hkn : ∀ p k : ℕ, 1 ≤ k → k ≤ p → p ≤ r → k < 2*r-p →
+      ∀ u : ℝ, 0 < u → u ≤ shiftCriticalCutoff r → 0 < shiftedMomentWronskian (2*r-p) k u)
+    (hoff : ∀ p k : ℕ, 1 ≤ k → k ≤ p → p ≤ r →
+      ∀ u : ℝ, 0 < u → u ≤ shiftCriticalCutoff r →
+      (∀ n : ℕ, 0 < n → u ≠ thetaKnot n) → 0 < shiftedMomentWronskian (2*r-p) k u)
+    (p : ℕ) (hp : 1 ≤ p) (hpr : p ≤ r) (u : Fin p → ℝ) (hu : StrictMono u)
+    (huJ : ∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) :
+    0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (u i))).det :=
+  shiftedMoment_evaluation_det_pos_of_wronskians_at_cutoff hr hkn hoff p hp hpr u hu huJ
 
 /-- For all sufficiently large parent ranks, the evaluation determinant of the
 shifted moments is positive for every smaller rank and every strictly ordered

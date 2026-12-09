@@ -20,16 +20,16 @@ theorem shiftSliceDensity_nonneg {p n : ℕ} (L : ℕ) (c : Fin p → ℝ)
   unfold shiftSliceDensity thetaOrthantWeight
   positivity
 
-/-- The short interval contributes the explicit central mass from §4.1.
-Here `j₀` is any maximal normalized cofactor index. -/
-theorem shiftSlice_central_mass_lower {p n L : ℕ} (hL : 2 ≤ L) (hn : n ≤ p)
+/-- The lower mass is already contributed by the common core
+(0<u≤1/3), where the full and first-mode polynomial weights agree. -/
+theorem shiftSlice_central_core_mass_lower {p n L : ℕ} (hL : 2 ≤ L) (hn : n ≤ p)
     (c : Fin p → ℝ) (j₀ : Fin p)
     (hmax : ∀ j, |c j / ((L+j.val).factorial:ℝ)| ≤ |c j₀ / ((L+j₀.val).factorial:ℝ)|)
     (v : Fin n → ℝ) (hv : ∀ i, 0 ≤ v i) {X : ℝ} (hX : 0 ≤ X)
-    (hInt : IntegrableOn (shiftSliceDensity L c v X) (Ioi 0)) :
+    (hInt : IntegrableOn (shiftSliceDensity L c v X) (Ioc 0 (1/3))) :
     (|c j₀ / ((L+j₀.val).factorial:ℝ)| * ∏ i, (1+Real.exp (4*v i))) *
         (1/8:ℝ)^(L-1) * (1/(192*(p:ℝ)))^(2*p) * Real.exp (-Real.exp 1*X) / 16 ≤
-      ∫ u in Ioi 0, shiftSliceDensity L c v X u := by
+      ∫ u in Ioc 0 (1/3), shiftSliceDensity L c v X u := by
   classical
   let b (j : Fin p) := c j / ((L+j.val).factorial:ℝ)
   let Q := shiftCentralSlicePolynomial L b
@@ -92,7 +92,7 @@ theorem shiftSlice_central_mass_lower {p n L : ℕ} (hL : 2 ≤ L) (hn : n ≤ p
         (abs_le_abs_shiftCentralSlicePolynomial_coeff_of_max hL b j₀ hmax) (pow_nonneg hd _)).trans h
     have hM : (1/8:ℝ)^(L-1) * (|b j₀| * d^p) ≤
         |∑ j : Fin p, c j * shiftedMoment (L+j.val-1) u| := by
-      rw [shiftedMoment_linearCombination_eq_polynomial (by omega) c hu₀ hu₁,
+      rw [shiftedMoment_linearCombination_eq_polynomial (by omega) c hu₀ (hu₁.trans (by norm_num)),
         abs_mul, abs_of_nonneg (pow_nonneg hu₀.le _)]
       exact mul_le_mul (pow_le_pow_left₀ (by norm_num) hu.1.1 _) hQ (by positivity)
         (pow_nonneg hu₀.le _)
@@ -117,7 +117,10 @@ theorem shiftSlice_central_mass_lower {p n L : ℕ} (hL : 2 ≤ L) (hn : n ≤ p
               (d^p*d^n) * Real.exp (-Real.exp 1*X) := by gcongr
           _ = _ := by ring
       _ ≤ _ := by unfold shiftSliceDensity; gcongr
-  have hIntS := hInt.mono_set hsub
+  have hcore : s ⊆ Ioc (0:ℝ) (1/3) := by
+    intro u hu
+    exact ⟨hsub hu, hu.1.2.trans (by norm_num)⟩
+  have hIntS := hInt.mono_set hcore
   have hSf : volume s ≠ ⊤ := measure_ne_top_of_subset (fun _ hu => hu.1) (by simp)
   have hConst : IntegrableOn (fun _ : ℝ => K) s := integrableOn_const hSf
   rw [← hd_eq]
@@ -128,7 +131,25 @@ theorem shiftSlice_central_mass_lower {p n L : ℕ} (hL : 2 ≤ L) (hn : n ≤ p
     _ ≤ ∫ u in s, shiftSliceDensity L c v X u :=
       integral_mono_ae hConst hIntS ((ae_restrict_mem hs).mono hpoint)
     _ ≤ _ := setIntegral_mono_set hInt (Eventually.of_forall (shiftSliceDensity_nonneg _ _ _ _))
-      (Eventually.of_forall hsub)
+      (Eventually.of_forall hcore)
+
+/-- The short interval contributes the explicit central mass from §4.1.
+Here `j₀` is any maximal normalized cofactor index. -/
+theorem shiftSlice_central_mass_lower {p n L : ℕ} (hL : 2 ≤ L) (hn : n ≤ p)
+    (c : Fin p → ℝ) (j₀ : Fin p)
+    (hmax : ∀ j, |c j / ((L+j.val).factorial:ℝ)| ≤ |c j₀ / ((L+j₀.val).factorial:ℝ)|)
+    (v : Fin n → ℝ) (hv : ∀ i, 0 ≤ v i) {X : ℝ} (hX : 0 ≤ X)
+    (hInt : IntegrableOn (shiftSliceDensity L c v X) (Ioi 0)) :
+    (|c j₀ / ((L+j₀.val).factorial:ℝ)| * ∏ i, (1+Real.exp (4*v i))) *
+        (1/8:ℝ)^(L-1) * (1/(192*(p:ℝ)))^(2*p) * Real.exp (-Real.exp 1*X) / 16 ≤
+      ∫ u in Ioi 0, shiftSliceDensity L c v X u := by
+  have hsub : Ioc (0:ℝ) (1/3) ⊆ Ioi 0 := fun _ hx => hx.1
+  exact (shiftSlice_central_core_mass_lower hL hn c j₀ hmax v hv hX
+    (hInt.mono_set hsub)).trans
+    (setIntegral_mono_set hInt (Eventually.of_forall (shiftSliceDensity_nonneg _ _ _ _))
+      (Eventually.of_forall hsub))
+
+#print axioms shiftSlice_central_core_mass_lower
 
 #print axioms shiftSlice_central_mass_lower
 

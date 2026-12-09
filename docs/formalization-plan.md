@@ -4,15 +4,17 @@ Gałąź robocza: `formalization/preprint`. Źródła: [artykuł EN](../papers/l
 
 ## Stan i kolejność pracy
 
+**Aktualizacja z 5 grudnia 2026.** Dla §4.1 Lean sprawdził znaki na całej półosi osobno dla wszystkich rzędów, w tym 32; [raport pokrycia](theorem-4-1-replay-status.md) podaje zakresy i zależności. Wspólna deklaracja i pełny build nadal wymagają odtworzenia. Dla §5 zweryfikowano dokładne odcięcia ogonów dla rzędów 142 i 500 oraz co najmniej 84 z 232 przedziałów pochodnych dla rzędu 500, w tym [złożenie pierwszych 80](../Nuttall/PointWitnessRank500NegativeJetsPrefix80.lean) i [krótszy sprawdzian pozostałych](../Nuttall/PointWitnessRank500NegativeJetShortReplay.lean). Dla rzędu 142 [kompletne świadectwo lokalne](rank-142-local-verification.md) daje m(142)≥197; przenośne odtworzenie i publikacja tej deklaracji są nadal w toku. Najnowszy checkpoint przenośnej siatki jest w osobnej notatce o rzędzie 142. Dla §6.2 sprawdzono iloczyn kanoniczny funkcji ξ nad znacznikami faktycznych zer ζ, skończoną tożsamość dla wyznacznika Toeplitza, oszacowanie nieskończonej reszty Schura, względny błąd skończonego wyznacznika, drugie momenty par liter po zsumowaniu rozłącznych włókien i jawne przejście od oszacowania funkcji zliczającej do drugiego momentu wysokości. Sprawdzono także osobne przejścia do wyznaczników momentów na ścieżkach [Cauchy’ego](../Nuttall/MomentSchurCauchyXiMoment.lean) i [sektorowej](../Nuttall/MomentSectorXiUniform.lean). Te przejścia nadal wymagają wykazania przesłanek dla faktycznych obcięć; nie zastępują końcowych wierszy twierdzenia. Szczegóły: [audyt wersji 7](formalization-audit-v7.md).
+
 | Etap | Zależności | Stan i warunek ukończenia |
 |---|---|---|
 | B. Istniejące R5 | przypięta rewizja | **Zweryfikowany.** [W5.nuttall_r5](../W5/NuttallR5.lean), rewizja `dfaede6d`, [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/45486606898). Ścisłe znaki dla pierwszej całki na całej półosi. Audyt wykazuje 228 aksjomatów obliczeń natywnych obok trzech standardowych. |
 | A. Definicje i przejście od wrońskianów do RR | W5.Statement, CentralEvaluationPositivity | **Częściowo.** [ReverseSignRegularity.lean](../Nuttall/ReverseSignRegularity.lean) definiuje słabe RR i m(r) oraz przenosi ścisły test na wyznaczniki jądra dla każdego m. [WronskianObstruction.lean](../Nuttall/WronskianObstruction.lean) wyklucza słabe RR przez zły znak wrońskianu i wyprowadza dolną granicę m(r). Słabe RR zachowuje się przy całkowaniu ogonowym. Ścisłe znaki wrońskianów na otwartej półosi zachowują się przy całkowaniu ogonowym. |
 | U. Analityczny dowód dla dużych rzędów, tw. 1.2 | A; U1–U4 poniżej | **Zweryfikowany w Lean.** [AnalyticUpperBound.lean](../Nuttall/AnalyticUpperBound.lean) dowodzi istnienia skutecznego poziomu dla każdego r oraz m(r)≤2r dla dostatecznie dużych r, w słabej konwencji z preprintu. |
-| F. Jawna granica 2r dla wszystkich r, tw. 4.1 | U, wspólny checker, §2.4 i dod. A | **Otwarte.** Dodatniość wrońskianu w komórce K=97 jest zweryfikowana. Pozostają pełne certyfikaty skończonych zakresów z §4.2. |
+| F. Jawna granica 2r dla wszystkich r, tw. 4.1 | U, wspólny checker, §2.4 i dod. A | **Wszystkie zakresy zweryfikowano osobno.** Lean potwierdził ścisłe znaki na całej półosi przy 2r całkowaniach, również dla ostatniego brakującego [rzędu 32](../Nuttall/CenteredRank32OrderGridClosure.lean). Pozostała wspólna deklaracja dla dowolnego rzędu oraz pełny build na tej samej rewizji. |
 | S. Dokładne minima do 8, tw. 2.1 | A, B, checker, §2.4 | **Zweryfikowane.** Ścisłe znaki na t≥0 do rzędów 4, 7 i 8 odpowiednio dla Φ, Ψ₁ i Ψ₂. Dokładne minima 0 dla 1≤r≤4, 1 dla 5≤r≤7 oraz 2 dla r=8. [CI `2916047`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46154942551/job/141009437162). |
 | L. Dolna granica asymptotyczna, tw. 3.1 | A, §3; niezależne od U/F | `eventually_phiOscillationAtRate` i `eventually_kernelIntegrationOrder_lower` zebrane w [PhiOscillationRate.lean](../Nuttall/PhiOscillationRate.lean). **Zweryfikowane.** [CI `61f35e5`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46181185421/job/141090860899). |
-| H. Świadkowie 142 i 500, tw. 5.1 i wn. 5.2 | A, checker i dane §5; F dla górnych granic | **Otwarte.** Udowodnić znaki w konkretnych punktach i wykluczyć niższe poziomy. |
+| H. Świadkowie 142 i 500, tw. 5.1 i wn. 5.2 | A, checker i dane §5; F dla górnych granic | **Rząd 142 zweryfikowano lokalnie; rząd 500 otwarty.** Ukończyć przenośny replay i publikację rzędu 142 oraz końcowy dowód znaku rzędu 500. |
 | D. Wyznaczniki momentów, tw. 6.2 i dod. C | F dla pierwszego wiersza; pozostałe ścieżki z dod. C | **Otwarte.** Sześć wierszy z właściwymi warunkami i progami. |
 | K. Wnioski i pierwszy węzeł, wn. 6.1 i tw. 6.3 | L+U dla asymptotyki; osobny dowód dla węzła | **Tw. 6.3 zweryfikowane.** Lokalna zmiana znaku dla każdego nieparzystego r≥3. [CI `6428494`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46157460378/job/141017228454). **Wn. 6.1 zweryfikowany.** [CI `f9b2426`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46181536951/job/141091974331). |
 | Z. Audyt końcowy | A–K | **Otwarte.** Zbudować wszystkie eksportowane twierdzenia i wykonać procedurę odbioru poniżej. |
@@ -393,8 +395,9 @@ Proponowane liczniki wierszy dolnego trójkąta macierzy U w pierwszej komórce.
 |---|---|
 | 1–32 | Z `historical32/` odtwórz 459+1845+8615=10 919 komórek, w tym dodatkową zmianę skali dla 3017 komórek. Sprawdź złączenia przedziałów t i X, dwa końce każdego zakresu, ogon i osobne przypadki 1,2. |
 | 33–649 | Warstwy parzystości dla h≥1. Dla centralnego p=k=r użyj podpisanego skalarnego dopełnienia Schura z §4.3. |
-| 650–1449 | Warstwy pokrywają wszystkie h≥0. Sprawdź granice warstw i przynależność przypadków brzegowych. |
-| 1450–10¹¹−1 | Pokrycie 116 bloków rang zweryfikowane. Dla 99 bloków skalarnych zweryfikowano końce K i geometrię tablicy w pełnym CI. Dane i kod: `upper/`, w tym `upper/kod/verify.py`. |
+| 650–1311 | Warstwy pokrywają wszystkie h≥0. Do sprawdzenia pozostają granice warstw i przynależność przypadków brzegowych. |
+| 1312–1449 | Zweryfikowano trzy dodatkowe bloki skalarne wraz z oszacowaniem ogona. |
+| 1450–10¹¹−1 | Wszystkie 116 bloków mają ścisły znak. Certyfikaty skalarne obejmują 99 bloków, a certyfikaty analityczne pozostałe 17. Wspólne oszacowanie ogona zamyka cały zakres. Dane w `upper/` oraz `upper/kod/verify.py`. |
 | Od 10¹¹ | `kernelIntegrationOrder_le_two_mul_of_large_rank` dowodzi jawnego progu. Pełne CI potwierdziło wszystkie przypadki K<2, u≤4 i u>4. |
 
 ## Wspólna weryfikacja danych i pozostałe wyniki
@@ -516,3 +519,1134 @@ Jawny próg od 10¹¹ został zweryfikowany. Pozostałe zakresy wymagają ścis�
 **F — przedziały tablicy dla całego pierwszego bloku.** `scalarFirstBlock_lookup` obejmuje każde K od 2 do 97 i każdy aktywny n od 2 do K, używając sprawdzonych logarytmów. `scalarFirstBlockBins_lower` zawęża potrzebne wpisy do indeksów od 619 do 4095. Kompilacja modułu i audyt przeszły lokalnie. Pełne [CI `7b176ae`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46242183807/job/141281245622) potwierdziło kompilację i standardowe aksjomaty. Obliczenie `#eval` dało maksymalną sumę całkowitą 1037021 przy skali 1048576. Jedno sprawdzenie całej sumy przez jądro przekroczyło pamięć. Jądro sprawdziło próbkę 128 dokładnych wartości tablicy. Następna deklaracja to `firstScalarBlockScoreMax_checked`, po sprawdzeniu porcji tablicy i przeliczeniu wszystkich komórek z użyciem tych wartości.
 
 **F — analityczne pokrycie pierwszych dwóch komórek.** Deklaracje z `FiniteScalarInitialCells.lean` stosują istniejące oszacowanie ostatniego wyrazu. Dla r≥256 oraz K≤2 kontrolują pełną normę, skąd wynika dodatniość poza węzłami oraz w węzłach przy k<2r−p. Pełne [CI `3a8965d`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46242920461/job/141283557993) potwierdziło kompilację i standardowe aksjomaty. W pierwszym bloku pozostają sumy dla 3≤K≤96.
+
+
+**F — pierwszy blok skalarny i poziom 2r dla r≤8, oczekuje na CI.** `FiniteScalarFirstEnvelope` sprawdza granicę normy korzystając z tablicy rzadkich maksimów. `FiniteScalarFirstBlock` sprawdza wyniki dla 3≤K≤96 i składa części centralne na 0<u≤2,29, włącznie z węzłami dla k<2r−p. `signRegularWronskians_two_mul_of_rank_le_eight` podnosi poziom całkowania do dokładnie 2r, włącznie z t=0. Do `r=1450…1454` pozostaje skończone oszacowanie ogona całki. Status tw. 4.1 pozostaje otwarty.
+
+
+**F — obliczenie sum pierwszego bloku.** Zamiast ręcznie zmaterializowanej obwiedni użyto tablicy rzadkich maksimów z `FiniteScalarSparseTable`. `firstScalarNormTable_le_rangeNormBound` przeszedł lokalny build i korzysta wyłącznie z trzech standardowych aksjomatów Lean. Obliczenie dla 3≤K≤96 przeszło lokalnie z jedną zależnością od `native_decide`. Warianty jądrowe przekraczały pamięć i głębokość redukcji. Pełny build z przejściem do wrońskianu oczekuje na CI.
+
+
+**F — odcięcia ogonów i średnia logarytmiczna.** `preprintFiniteSliceCutoff_checked` sprawdza 116 odcięć z `upper/wyniki/1450.log`, a `finiteSliceCutoff_sound` dowodzi obu rzeczywistych nierówności z §4.3. `integral_log_clipped_distance_lower` i `exp_setAverage_log_le_setAverage` dają dolną granicę średniej logarytmicznej odległości i krok Jensena. `lake build Nuttall.FiniteSliceCutoffs Nuttall.ShiftSliceLogDistance` przeszedł lokalnie, a audyt wykazał trzy standardowe aksjomaty. Pełne CI w toku. Pozostaje powiązać te lematy z czynnikami w gęstości przekroju i oszacować masę zewnętrzną.
+
+
+**F — czynniki w przekroju centralnym.** Pełny [CI `3c77202`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46311837154) zweryfikował 116 odcięć i lematy logarytmiczne. `clippedDistance_mul_rootScale_le` i `clippedDistance_mul_vandermondeScale_le` łączą odległości obcięte w 1/3 z unormowanymi czynnikami pierwiastków i Vandermonde’a. Oba lematy przeszły kontrolę Lean z trzema standardowymi aksjomatami. Następny krok to złożenie iloczynów czynników i całkowanie logarytmu, aby uzyskać względną granicę masy ogona.
+
+
+**F — składanie czynników i jednostajna granica prefaktora.** [Pełne CI `fc78997`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46312547915) zweryfikowało znormalizowane nierówności czynników. `integral_prod_lower_of_log_integrals` i `log_scaled_clipped_distance` składają średnie logarytmiczne. `coeff_norm_mul_prod_le_eval_norm` przenosi tę kontrolę na wielomian z osobnym ograniczeniem dla każdego pierwiastka. `exists_preprintFiniteSliceCutoff` wybiera sprawdzone odcięcie dla każdego rzędu w zakresie 1450≤r<10¹¹, a `finiteTail_prefactor_lt` przenosi nierówność na każdą skalę X≥π. Wszystkie wymienione deklaracje przeszły lokalną kontrolę z trzema standardowymi aksjomatami. Pozostaje złożyć je na rzeczywistej gęstości przekroju.
+
+
+**F — wspólny dowód ogona i pełny pierwszy zakres, zweryfikowane.** [Pełne CI `194cf15`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46313141065) zweryfikowało dodatniość centralną na 0<u≤2,29 i ścisłe znaki dla r≤8 przy 2r całkowaniach. Jedna skończona kontrola sum polega na `native_decide`. [Pełne CI `edadbfd`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46313143763) zweryfikowało obliczenia odcięć, prefaktor i składanie średnich logarytmicznych. `shiftSlice_finite_central_mass_lower` i `shiftSlice_finite_tail_mass_upper` wiążą oszacowania z gęstością przekroju. `shiftedOrthant_finite_relative_tail_le` składa przekroje, a `signRegularWronskians_two_mul_of_firstFiniteRankBlock` domyka zakres 1450≤r≤1504, ponieważ pierwszych 11 bloków ma to samo odcięcie 2,29. Pozostałe skończone zakresy wymagają certyfikatów znaku.
+
+[Pełne `lake build Nuttall` dla rewizji `3c28d9a`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46314403038/job/141507856093) potwierdza ścisłe znaki przy poziomie 2r oraz `kernelIntegrationOrder_le_two_mul_of_firstFiniteRankBlock`. Audyt tej deklaracji wykazał trzy standardowe aksjomaty Lean, przyjętą tożsamość Andréiefa oraz jeden certyfikat sum obliczony przez `native_decide`. `shiftedOrthant_finite_relative_tail_le` stosuje się do wszystkich bloków z `preprintFiniteSliceCutoffs`. Następny brakujący przypadek skalarny ponownie sprawdza złączenie K=97 i dodaje K=98,99 do odcięcia 2,30. Pełne twierdzenie 4.1 pozostaje otwarte dla pozostałych rang.
+
+**F — certyfikaty wszystkich 99 bloków skalarnych.** `FiniteScalarRowCertificate` sprawdza przedziały logarytmów i ważone sumy dla grup aktywnych indeksów theta. `FiniteScalarRowReplay` dowodzi, że każdy dodatni wynik checkera daje ścisły margines macierzy. `signRegularWronskians_two_mul_of_scalarRankBlocks` składa część centralną i ogon dla wszystkich 1450≤r≤16 405 452, wszystkich 1≤p≤r i t≥0. `kernelIntegrationOrder_le_two_mul_of_scalarRankBlocks` daje m(r)≤2r na tym przedziale. [Pełne CI commita `f676a86`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46319010674/job/141522526768) potwierdziło kompilację i audyt. Końcowy dowód zależy od trzech standardowych aksjomatów Lean, tożsamości Andréiefa i dwóch obliczeń `native_decide` dla przedziałów logarytmów oraz całkowitoliczbowych sum.
+
+**F — wszystkie rzędy od 1450.** `FiniteAnalyticShiftBound` kontroluje ścisły margines ostatnich 17 skończonych bloków przez granice sum ważonych, a `FiniteAnalyticRankCertificates` sprawdza potrzebne nierówności wymierne na tych blokach. `signRegularWronskians_two_mul_of_rank_ge_1450` obejmuje każdy r≥1450 i wszystkie 1≤p≤r oraz t≥0. Z niego `kernelIntegrationOrder_le_two_mul_of_rank_ge_1450` daje m(r)≤2r. [Pełne CI commita `785606e`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46320585973/job/141527532761) potwierdziło kompilację i audyt. Końcowy wynik korzysta z trzech standardowych aksjomatów Lean, tożsamości Andréiefa oraz trzech testów `native_decide`.
+
+**F — odcięcia i dwie początkowe komórki dla małych rzędów.** `shiftedOrthant_smallRank_relative_tail_le` kontroluje względną masę ogona dla każdego 9≤r≤32. `shiftedMomentWronskian_pos_of_smallRank_initialCells` i wariant w węzłach dają ścisły znak przy K≤2 dla r≥9. `signRegularWronskians_two_mul_of_smallRank_centralCells` składa te wyniki i wskazuje brakujące przypadki K≥3 aż do sprawdzonego odcięcia. [Pełne CI commita `a4fa56c`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46321323659/job/141529868153) potwierdziło kompilację. Oszacowanie ogona i pierwsze dwie komórki korzystają wyłącznie z trzech standardowych aksjomatów Lean, a twierdzenie składające korzysta również z tożsamości Andréiefa.
+
+**F — trzy dodatkowe bloki skalarne.** Dla mniejszych rzędów siatka okien w oszacowaniu parzystości obejmuje kolejne wartości całkowite, a rozgałęzienie stosuje próg deficytu 16. Checker i oszacowanie ogona dają `signRegularWronskians_two_mul_of_lowerScalarRankBlocks` dla 1312≤r≤1449. `kernelIntegrationOrder_le_two_mul_of_rank_ge_1312` składa ten zakres z wynikiem dla r≥1450. [Pełne CI commita `8c8a1c5`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46322459666/job/141533509980) potwierdziło kompilację i audyt. Końcowy dowód dla r≥1312 korzysta z trzech standardowych aksjomatów Lean, tożsamości Andréiefa i czterech sprawdzeń `native_decide`.
+
+**F — wzór do sprawdzenia komórek dla małych rzędów.** [`bilinearCoeff_eq_chooseSum`](../Nuttall/ShiftCoefficientFormula.lean) oblicza współczynnik z sumy dwumianowej. `correctedShiftCore_apply_chooseSums` wyraża wpis macierzy poprawionej przez dwie sumy prefiksowe dla k≤M+1 i dowolnych rzeczywistych u oraz d. Obie deklaracje przeszły lokalny `lake build Nuttall.ShiftCoefficientFormula` oraz [pełny CI commita `7338069`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46369032267/job/141681335154).
+
+**F — checker komórek dla małych rzędów.** `SmallShiftMatrix.score_sound` wiąże całkowitoliczbowy wynik z normą operatorową i obejmuje wszystkie mniejsze wiodące bloki tej samej macierzy. `SmallRankCentralGrid.signs_of_checked_grid` sprowadza przypadek 9≤r≤32 do sprawdzenia siatki do ustalonego odcięcia. Siatka dzieli komórki do wskazanej głębokości i ogranicza każdą z nich wymiernymi oszacowaniami sąsiednich węzłów. Oba moduły przeszły [pełny CI commita `9e17a0d`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46370821271/job/141686974698).
+
+**F — certyfikat r=9, zweryfikowane.** `signRegularWronskians_two_mul_rank_nine` daje wynik dla 18 całkowań, wszystkich 1≤p≤9 i t≥0. Dane to odcięcie u≤1, maksymalny indeks K=7 i siatka 1/128 z maksymalnie pięcioma podziałami każdej komórki. `kernelIntegrationOrder_le_two_mul_of_rank_le_nine` składa tę deklarację z wcześniejszym zakresem r≤8. [Pełny CI commita `9e17a0d`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46370821271/job/141686974698) potwierdził trzy standardowe aksjomaty Lean, przyjętą tożsamość Andréiefa i jeden test siatki przez `native_decide`. Następny skończony przypadek to r=10, dla którego dotychczasowe odcięcie również wynosi u≤1.
+
+**F — centralny wpis w teście Schura.** [`shiftCore_last_diag_eq_shiftedLegendre`](../Nuttall/ShiftLegendreCentral.lean) utożsamia podpisany centralny wpis macierzy bez poprawki z wielomianem Legendre’a rzędu ℓ w punkcie 1−2d², gdzie ℓ=r−1 w przypadku p=k=r. Dowód korzysta ze wzoru dwumianowego, reguły Leibniza i wzoru Rodriguesa z Mathlib. [Pełne CI commita `d766595`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46372322377/job/141691775931) potwierdziło trzy standardowe aksjomaty Lean. Do domknięcia przypadków Schura pozostają ograniczenia kolumny sprzęgającej i pozostałych bloków, test nierówności Schura oraz sprawdzenie przedziałów.
+
+**F — rząd 10 i szybszy rachunek przedziałowy.** Checker buduje tablice potęg przyrostowo, dzieli przez skalę dwójkową przez przesunięcie bitowe i mnoży przez całkowite współczynniki dwumianowe bez dodatkowych zaokrągleń. `signRegularWronskians_two_mul_rank_ten` używa siatki początkowej 1/128 z odcięciem u≤1 i K≤7. Dopuszcza maksymalnie siedem dyadycznych podziałów komórki. [Pełne CI commita `db1b933`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46372779254/job/141693256304) zweryfikowało certyfikat dla 20 całkowań oraz ponownie certyfikat dla 18 całkowań. `kernelIntegrationOrder_le_two_mul_of_rank_le_ten` korzysta z trzech standardowych aksjomatów Lean, tożsamości Andréiefa i dwóch sprawdzeń siatek przez `native_decide`. Następny przypadek to r=11 z tym samym odcięciem u≤1.
+
+**F — liczbowa nierówność Schura i macierz porównawcza.** [`det_pos_of_symmetricPart_preprintParitySchur`](../Nuttall/ShiftScalarSchur.lean) wyprowadza dodatni wyznacznik z trzech testów §4.4 pod warunkiem podanych oszacowań bloków, sprzężenia i centralnego wpisu. `quadraticLower_sub_one_of_symmetricPart_error_le` uzasadnia odjęcie e₁I na podstawie granicy normy pominiętej poprawki. [`sum_firstCorrectedShift_last_off_sq_le`](../Nuttall/ShiftSchurFirstColumn.lean) daje oszacowanie g₀² dla pierwszego wyrazu theta, a `firstCorrected_add_uncorrected_central_diag` daje dokładnie 1−u/N+Sℓ na przekątnej macierzy porównawczej. `norm_shiftSchurComparison_error_le` ogranicza jej błąd sumą norm poprawek wyrazów n≥2. [Pełne CI commita `8ca9567`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46375067614/job/141700552391) potwierdziło kompilację oraz trzy standardowe aksjomaty Lean.
+
+**F — oszacowanie e₁ i rozkład na parzystości.** [`norm_shiftSchurComparison_error_le_budget`](../Nuttall/ShiftSchurComparisonEstimate.lean) podstawia dokładną sumę e₁ z §4.4, wykorzystując udowodnione wcześniej oszacowanie dwóch składników poprawki. `shiftSchurComparison_cross_parity_zero` wykazuje zera pomiędzy indeksami różnej parzystości, również po zachowaniu poprawki pierwszego wyrazu theta. [Pełne CI commita `d4e56b5`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46375529790/job/141702035800) potwierdziło obie deklaracje z trzema standardowymi aksjomatami Lean.
+
+**F — odcięcie centralnego indeksu.** `shiftSchurComparison_leading_submatrix` pozwala usunąć centralny wiersz i kolumnę, zachowując stopień M i otrzymując macierz porównawczą dla mniejszego wiodącego bloku. [Pełne CI commita `fbb5271`](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46375989025/job/141703505491) potwierdziło kompilację i trzy standardowe aksjomaty Lean. Pozostają granice norm obu bloków i kolumny sprzęgającej dla pozostałych wyrazów oraz skończone sprawdzenia wartości wielomianów Legendre’a na przedziałach.
+
+**F — warstwy parzystości.** [Pełne CI 78ff9c3](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/46921122505) przeszło. `ShiftParityLayerWeights` formalizuje dokładne sumowanie po maksimum dwóch indeksów i geometryczną granicę pominiętych warstw. `norm_shiftLayerParity_le` składa warstwy w ograniczenie normy pojedynczego bloku; `norm_signedShiftCore_le_of_layerParity` składa oba bloki. `abs_shiftReflectionPower_entry_gaussianMean` przenosi pełną średnią kątową na wpisy macierzy bez zastępowania jej wspólnym ograniczeniem odwrotnego pierwiastka. Lokalny Lean zweryfikował wymienione deklaracje z trzema standardowymi aksjomatami. Następny krok: skończona tablica wartości średniej, łącznie z zaokrągleniami.
+
+**F — średnia Gaussa, kompresje i odcięcia, oczekuje na CI.** `ShiftParityLayerBucket` sprowadza blok do czterech możliwych odległości początkowych. `ShiftParityGaussian` wiąże go z parametrami Gaussa, `ShiftGaussianTaylor` daje wymierny górny majorant, a `ShiftParityLayerScore` potwierdza monotoniczność sumy. `PreciseFiniteSliceCutoff` pozwala sprawdzać dokładniejsze odcięcia za pomocą jawnego oszacowania logarytmu prefaktora. Te lematy przeszły celowane sprawdzenia Lean; pozostają skończone tablice i złożenie twierdzenia.
+
+**F — rzędy 11–13, oczekują na sprawdzenie CI.** Certyfikaty Lean otrzymały siatkę H=128 i głębokości 9, 11 i 13; niezależne testy całkowitoliczbowe przeszły odpowiednio 63, 65 i 69 komórek bazowych. Wynik obliczeń pomocniczych nie zastępuje formalnego sprawdzenia.
+
+**F — odcięcia 33–1311 i rachunek w węzłach Schura, oczekuje na CI.** `exists_middlePreciseSliceCutoff` sprawdza 99 wymiernych wierszy bez przyjmowania dodatkowych aksjomatów. `ShiftGaussianBin` zamienia średnią Gaussa na sprawdzony wpis tablicy z zaokrągleniem w górę. `shiftedLegendre_eval_recurrence` formalizuje trójwyrazową rekurencję na podstawie współczynników Mathlib, a `SchurInterpolationMargin` daje lokalny błąd interpolacji równy najwyżej K·h²/8 i odzyskuje globalne oszacowanie z zakresu próbek. `PolynomialUnitLipschitz` daje niezależne oszacowanie pochodnej dla ograniczonych wielomianów na [0,1]. Celowane kontrole Lean przeszły; formalizacja znaków dla całego zakresu pozostaje otwarta.
+
+**F — dokładne wielomiany dla małych rzędów, oczekuje na CI.** `scaledShiftCoeffInt_eq_coeff` identyfikuje wykonywalną całkowitoliczbową sumę ze współczynnikiem przeskalowanego wielomianu. `centeredIntegerCoeff_eq_taylor` i `eval₂_sub_eval_center_le_integerRemainder` sprawdzają przesunięcie środka i błąd na przedziale. Lean potwierdził te deklaracje z trzema standardowymi aksjomatami. Oszacowania nie sprawdzają jeszcze znaków dla żadnego dodatkowego rzędu.
+
+**F — geometria deficytu warstw, oczekuje na CI.** `parityBucketMinimumDimension_le` wyprowadza minimalny stopień wielomianu z dolnej granicy rzędu i górnej granicy deficytu. `parityDeficit_bucket_cover` sprawdza pokrycie trzech dokładnych deficytów, szerszego przedziału i jego dopełnienia. Celowane kontrole Lean przeszły. Pozostaje złożyć sprawdzenie skończonych tablic i przypadek Schura.
+
+**F — węzły Schura i stabilność rekurencji, oczekuje na CI.** `abs_schurCosineNode_error` ogranicza błąd wymiernego węzła cosinusowego przez 2⁻⁶⁰, a `abs_legendre_error_le_degree_bound` kontroluje przyrost błędu rekurencji Legendre’a na całym przedziale domkniętym. `norm_eval_cosine_substitution_le` daje oszacowanie dla podstawienia zespolonego używanego w dowodzie interpolacji. Lean potwierdził te deklaracje z trzema standardowymi aksjomatami. Próby znaku dla całej tablicy Schura jeszcze nie są formalnie potwierdzone.
+
+**F — logarytmiczne ćwiartki i normalizacja, oczekuje na CI.** `exists_parityWindow_real` obejmuje wszystkie punkty czterema wymiernymi przedziałami, a `parityWindow_lookup_bounds` poprawnie ogranicza indeks tablicy dla aktywnego składnika aż do prawego węzła. `wideReciprocalSqrtFloor_sound` sprawdza dowolną dodatnią skalę całkowitoliczbową. Celowane kontrole Lean przeszły. Pozostaje sprawdzenie skończonych tablic norm i znaków.
+
+**F — błąd węzłowy i druga pochodna, oczekuje na CI.** `abs_shiftedLegendre_node_error` łączy błąd argumentu i lokalne błędy rachunkowe z błędem wartości wielomianu. `norm_iteratedDeriv_two_eval_complex_cos_le` ogranicza drugą pochodną przez 4n² razy równomierne ograniczenie wielomianu, korzystając z oszacowania Cauchy’ego na promieniu 2/n. Celowane kontrole Lean potwierdziły obie deklaracje bez dodatkowych aksjomatów. Pozostaje zastosować je do pełnej tablicy węzłów.
+
+**H — algebra testu kongruencji dla świadków punktowych, oczekuje na CI.** `abs_pointCongruence_total_residual_le` dowodzi, że reszta dolnego trójkąta i błąd momentów dają wspólny promień UR+EU². `pointCongruence_det_sign_of_residual` przenosi znak iloczynu przekątnych na wyznacznik po sprawdzeniu marginesu przekątniowego i niezerowej przekątnej bazy. Pozostają formalna kontrola współczynników momentowych, liczbowe sprawdzenie danych i podstawienie do świadków 142 i 500. Nie wyprowadzono jeszcze nowych granic m(r).
+
+
+**Lemat ogonowy §2.4 dla dowolnego rzędu: część skalarna zweryfikowana w Lean.** [`PhiGeneralTailEnvelope.lean`](../Nuttall/PhiGeneralTailEnvelope.lean) daje margines logarytmiczny dla q≥4, kontrolę spadku współczynnika Gaussa dla X≥p i sumowalne ograniczenie 27X∑ₙ≥₂ n⁴ exp(−n²X/12)<1 dla X≥144. Sprawdzenie modułu i audyt potwierdziły tylko trzy standardowe aksjomaty Lean. Pozostają ogólny szacunek normy macierzy współczynników i przeniesienie dowolnego wymiaru do wrońskianu. Nie jest to jeszcze pełny lemat ogonowy ani dowód twierdzenia 4.1.
+
+
+**F — sprawdzony rdzeń tabeli norm dla warstw parzystości.** `ShiftParityGaussianReplay` i `ShiftParityNormTable` dowodzą ograniczeń Gaussa oraz przejścia od kwadratowego wyniku dla binu do normy. Moduły sprawdzono lokalnie z trzema standardowymi aksjomatami. Nadal brakuje końcowej tabeli i sprawdzenia znaków kolejnych rang. `MatrixPivotSign` dowodzi, jak wyznaczyć znak iloczynu z samych znaków pivotów, dla certyfikatów z §5; nie dowodzi ich wartości numerycznych.
+
+
+**F — korekta, koszty komórek i przedziały deficytu sprawdzone w Lean.** `ShiftParityCorrectedTable`, `ShiftParityCellCost` i `ShiftParityBinEnvelope` łączą zapas warstw z korektą i certyfikowanymi zaokrągleniami. `ShiftParityNormTable` używa krótszego pomocniczego lematu o pierwiastku, bez zmieniania sprawdzanych wyrażeń. Nadal nie ma certyfikatu znaku dla nowej rangi. Dla ogólnego lematu ogonowego §2.4 `MatrixQuadraticOperatorMargin` udowadnia przejście od normy euklidesowej perturbacji do znaku wyznacznika bez straty zależnej od wymiaru. Wszystkie te moduły przeszły kontrolę Lean z trzema standardowymi aksjomatami.
+
+
+**F — sprawdzono poprawność kontrolera okien, pokrycie blokami i przedziały scentrowane.** `ShiftParityWindowScore` przechodzi od sprawdzonej tabeli do ścisłej normy sumy w każdym oknie. `MiddleParityRowData` sprawdza samo pokrycie rang 33–1311 i zgodność odcięć, nie znaki. Oba wykorzystują jawnie oznaczone obliczenia `native_decide`. `CenteredShiftInterval` dowodzi zawierania współczynników dla translacji całkowitoliczbowej i mnożenia przez przedział odwrotności pierwiastka; opiera się tylko na standardowych aksjomatach Lean. Sprawdzanie konkretnych nowych znaków pozostaje otwarte.
+
+
+**F — ścisłe przyspieszenie checkera i lemat dla świadków.** `ShiftParityFastScore` oblicza przez rekurencję dokładnie ten sam wynik wymierny; `ShiftParityNormTable` używa nowego obliczenia bez zmiany tezy. Dla świadków z §5 `PointWitnessMixedJet` dowodzi tożsamości wrońskianu z macierzą mieszaną oraz zachowania znaku przy dodatnich skalowaniach. Ten lemat nie dowodzi jeszcze oszacowań wpisów ani znaku konkretnego świadka. Oba kroki przeszły sprawdzenie Lean z trzema standardowymi aksjomatami.
+
+
+**F — pierwszy środkowy certyfikat liczbowy przeszedł Lean.** `MiddleFirstParityRow` sprawdził blok rang 33–34 z dodatnim deficytem. To nadal nie obejmuje zerowego deficytu ani złożenia ścisłych znaków wrońskianów. `ShiftParityIntegerScore` dowodzi równości szybszej rekurencji całkowitoliczbowej i oryginalnego oszacowania wymiernego z trzema standardowymi aksjomatami. `ShiftGaussianTaylorReplay` porównuje wszystkie 1025 liczb statycznej tabeli z wcześniejszym wzorem. `ShiftParityWindowScore` buduje tablicę przed utworzeniem funkcji odczytującej; na tej wersji pierwsza weryfikacja zajęła 9 sekund. Dla statycznej tabeli, tabeli logarytmów i pierwszego bloku audyt jawnie wykazuje `native_decide`. `MiddleParityReplayChunks` dowodzi zwykłym jądrem podziału wszystkich 87 wierszy i połączenia wyników, ale nie stwierdza jeszcze, że wszystkie ich wartości przeszły sprawdzenie.
+
+
+**F — w Lean sprawdzono komplet wartości tabeli parzystości.** `MiddleParityReplayAll` składa 22 przebiegi dla 87 wierszy rang 33–1311. Sprawdzono dodatni deficyt dla rang 33–649 oraz oba przypadki, w tym zerowy deficyt, dla 650–1311. Końcowy audyt tabeli wskazuje trzy standardowe aksjomaty i 22 wyraźnie oznaczone sprawdzenia `native_decide`; twierdzenie składające nie powtarza obliczeń. Kolejny krok to analityczne przejście od tych ściśle sprawdzonych marginesów do znaków wrońskianów oraz pozostały przypadek Schura dla 33–649. Nie jest to jeszcze pełne twierdzenie 4.1.
+
+**F — ścisłe znaki i granica m(r)≤2r dla 11–16.** Moduł [`UpperBoundRank11To16`](../Nuttall/UpperBoundRank11To16.lean) obejmuje całą półprostą, w tym węzły. Dla 11–13 zastosowano przedziały scentrowane, a dla 14–16 obliczanie współczynników z wykorzystaniem symetrii macierzy. Audyt celowanego sprawdzenia ujawnia `Literature.andreief` i dwa fakty `native_decide`. Niezależnie domknięto ścisłe znaki na całej półprostej dla r=33 oraz 312–1311; zob. [`UpperBoundRank312To1311`](../Nuttall/UpperBoundRank312To1311.lean). Pełny build tej rewizji jest jeszcze do potwierdzenia.
+
+**F — rząd 34.** [`MiddleSchurFineRank34Checked`](../Nuttall/MiddleSchurFineRank34Checked.lean) daje ścisłe znaki na całej półprostej oraz m(34)≤68. Wspólny kontroler wybiera krótki test bezwzględny, a gdzie trzeba, sprawdza podpisaną sumę wielomianów Legendre’a przy ścisłym błędzie interpolacji. Lokalne sprawdzenie Lean przeszło; pełny CI jeszcze otwarty.
+
+**F — rząd 17.** [`UpperBoundRank17`](../Nuttall/UpperBoundRank17.lean) daje ścisłe znaki i m(17)≤34 na całej półprostej. Celowane sprawdzenie Lean ujawnia `Literature.andreief` i jedno sprawdzenie `native_decide`.
+
+**D — pierwszy wiersz §6.2 sprowadzony do §4.1.** [`thetaMomentDeterminant_pos_of_wedge_of_signs`](../Nuttall/MomentDeterminantWedge.lean) daje ścisłą dodatniość dla \(n\ge r\ge1\), jeżeli ścisłe znaki z §4.1 są znane w rzędach do \(r\). Kryterium zwartych podwyznaczników jest udowodnione w Lean przez różnice sąsiednich wierszy i skończone rozwinięcie multilinearne, nie jako dodatkowy aksjomat. Audyt celowanego sprawdzenia wskazuje tylko trzy standardowe aksjomaty Lean. Bezwarunkowe twierdzenie dla całego pierwszego wiersza nadal wymaga domknięcia §4.1.
+
+**F — rząd 35.** [`MiddleSchurFineRank35Checked`](../Nuttall/MiddleSchurFineRank35Checked.lean) potwierdza w Lean ścisłe znaki na całej półprostej i m(35)≤70. Audyt zachowuje jawną zależność od Andréiefa i obliczeń `native_decide`.
+
+**F — rząd 36.** [`MiddleSchurFineRank36BatchedChecked`](../Nuttall/MiddleSchurFineRank36BatchedChecked.lean) daje ścisłe znaki na całej półprostej i m(36)≤72. Sprawdzony w Lean wariant dzieli obliczenia węzłów i rekurencji Legendre’a bez zmiany predykatu certyfikatu.
+
+**D — przypadki brzegowe §6.2.** [`MomentDeterminantBoundary`](../Nuttall/MomentDeterminantBoundary.lean) daje bezwarunkowo \(D(0,r)=\beta_0^r>0\) oraz \(D(n,1)=\beta_n>0\). Audyt celowanego sprawdzenia pokazuje tylko trzy standardowe aksjomaty Lean.
+
+**F — rząd 18.** [`UpperBoundRank18`](../Nuttall/UpperBoundRank18.lean) daje ścisłe znaki i m(18)≤36 na całej półprostej. Trzy osobno sprawdzone pasma aktywnych wyrazów theta składają się w pełny certyfikat w Lean. Audyt ujawnia jawną zależność od Andréiefa i trzech sprawdzeń `native_decide`.
+
+**F — rzędy 37–38.** [`MiddleSchurFineGroup37To38FastChecked`](../Nuttall/MiddleSchurFineGroup37To38FastChecked.lean) daje ścisłe znaki i granicę `m(r)≤2r` na całej półprostej. Sprawdzanie węzłów liczy tabelę kolejnych stopni Legendre’a raz dla każdego argumentu, a zweryfikowana nierówność odtwarza granice dla każdego rzędu w bloku. Celowana kompilacja przeszła lokalnie, wraz z audytem zależności od Andréiefa i sprawdzeń `native_decide`; pełny build jest osobnym krokiem.
+
+**H — wzory na wejścia świadków.** Celowany Lean potwierdził w [PointWitnessInputFormula.lean](../Nuttall/PointWitnessInputFormula.lean) wzory na dodatnie indeksy jako momenty ogonowe i na ujemne indeksy jako przeskalowane pochodne Φ, wraz z punktem przejścia, bez nowych aksjomatów. To nie jest jeszcze certyfikat liczbowy żadnego ze świadków.
+
+**D — znaki i całkowalność w podwójnej całce z §6.2.** Celowany Lean potwierdził dodatniość iloczynu trzech wyznaczników dla uporządkowanych węzłów przy założeniu ścisłej całkowitej dodatniości użytej gęstości. [TripleDeterminantIntegrability.lean](../Nuttall/TripleDeterminantIntegrability.lean) uzasadnia całkowalność rozwinięcia iloczynu przy bezwzględnej całkowalności par czynników z gęstością. Moduły te używają tylko trzech standardowych aksjomatów Lean. Nadal trzeba podstawić konkretną gęstość, powiązać jej momenty z odwrotnością i sprawdzić pozostałe warunki twierdzenia.
+
+**H — algebra kwadratury Fouriera.** [FourierHalfPeriodQuadrature.lean](../Nuttall/FourierHalfPeriodQuadrature.lean) integruje skończony wielomian Fouriera na półokresie i oddzielnie szacuje aliasy oraz pominięte częstotliwości przy założeniu geometrycznego ograniczenia współczynników. Dokładna zależność od wag jest zachowana. Audyt: tylko trzy standardowe aksjomaty Lean. Nadal trzeba udowodnić szczególne granice współczynników, periodyzacji i arytmetyki dla funkcji theta użytych przez świadków.
+
+**D — granica momentowa Laplace’a.** [LaplaceDensityMomentLimit.lean](../Nuttall/LaplaceDensityMomentLimit.lean) różniczkuje transformatę gęstości dla s>0 i przez zbieżność monotoniczną odzyskuje niezdyskontowany moment z granicy jednostronnej, nie zakładając z góry jego skończoności. Pozostaje powiązanie konkretnej transformaty z odwrotnością i z odpowiednimi współczynnikami determinantu. Audyt: tylko trzy standardowe aksjomaty Lean.
+
+**§5, arytmetyka certyfikatów.** Lean sprawdza pakowanie współczynników całkowitych z obu znakami, dekodowanie ciągów, splot wielomianowy oraz ograniczenie rozmiaru współczynnika przez normę wiersza i ograniczenie danych. Nie jest to jeszcze odtworzenie konkretnych świadków ani dowód oszacowania błędów rzeczywistych współczynników.
+
+**§6, współczynniki odwrotności.** Jeśli transformata Laplace’a zgadza się po prawej stronie z gładką funkcją, Lean wyprowadza podpisane momenty z jej znormalizowanych pochodnych w zerze. Lokalna tożsamość iloczynu funkcji odwrotnych daje dokładny splot Toeplitza. Sprawdzone lematy korzystają tylko z trzech standardowych aksjomatów Lean. Nadal trzeba zastosować je do konkretnej gęstości i wykazać warunki całkowania oraz ostre znaki.
+
+**§5, rząd 142.** Lean odtworzył dokładny test reszt i znaków pivotów dla propozycji przy r=142, m=196. Dane do odtworzenia są w `papers/linear-bounds/lean-witness-data/`; skrót SHA-256 pliku to `d98e37eeee694e6d8537377ec874324b4ea9ab7d5e8b0e8c1264c3f767843b90`. Audyt odnotowuje jedno zaufane wywołanie `native_decide` dla przeliczenia całkowitoliczbowego i trzy standardowe aksjomaty. Nadal nie ma formalnej kontroli różnicy między propozycją a rzeczywistymi wpisami Hankela, więc wynik nie dowodzi jeszcze m(142)≥197.
+
+**§6, całka beta.** Lean sprawdza rachunek z dwoma czynnikami wielomianowymi na trójkącie, w tym dokładne czynniki silniowe. Pozostaje dostarczenie warunków całkowalności dla używanej gęstości.
+
+**Dodatek C, próg z tożsamości Cauchy’ego.** Lean sprawdza rachunek skalarnego ograniczenia względnego błędu: z ustalonej szczeliny q<1 i skończonej listy ilorazów dostajemy ograniczenie wykładnicze oraz ścisły próg r+1>12M/(1−q)². Nie jest to jeszcze zastosowanie do wielomianów Schura ani do zer ξ. Trzy standardowe aksjomaty Lean.
+
+**§5, propagacja błędu FFT.** Lean sprawdza akumulację błędu ze wskazanego modelu etapów oraz równoważność szybkiego pakowania i dekodowania dyadycznego z wersją opartą na dzieleniu. Konkretne ograniczenia błędów węzłów i prawdziwych momentów wymagają osobnych dowodów.
+
+**Dodatek C, ucięcie szeregu.** Lean sprawdza karę za pominięcie wyrazów od ustalonego stopnia oraz przejście jednostajnego błędu względnego do granicy. Jeśli czynnik porównawczy jest dodatni, błąd mniejszy od niego zachowuje dodatniość części rzeczywistej. Nie użyto tu jeszcze tożsamości Schura ani informacji o zerach.
+
+**§5, pojedynczy krok FFT i szybszy test reszt.** Lean sprawdza przenoszenie błędu przez operacje dodawania i odejmowania w pojedynczym kroku FFT. Sprawdza też, że szybsza wersja testu reszt, używająca przesunięć bitowych, daje dokładnie ten sam wynik co dotychczasowe obliczenie. To nadal nie zastępuje oszacowania rzeczywistych danych wejściowych.
+
+**§6, całkowalność na trójkącie i kwadrancie.** Lean wyprowadza całkowalność bezwzględną iloczynów w podwójnej całce z odpowiedniego skończonego momentu skalarnego, najpierw na trójkącie, a następnie przez zmianę zmiennych zachowującą miarę. Pozostaje zastosowanie do konkretnej gęstości i domknięcie wyznacznika.
+
+**§4.1, częściowa kontrola obliczeń rzędu 19.** Niezależny moduł całkowitoliczbowy sprawdza pierwsze fragmenty dla pojedynczych kwadratów q=18 i q=19. Te pomocnicze moduły można odtworzyć osobno, np. `lake build Nuttall.CenteredRank19Order19K5Cells104To106`. Każdy test odnotowuje jedno wywołanie `native_decide`. Nie jest to jeszcze certyfikat żadnego nowego pełnego zakresu: pozostaje powiązanie tego wykonania z kryterium analitycznym i dokończenie wszystkich fragmentów.
+
+**§6, analityczna odwrotność.** Z analityczności funkcji i niezerowej wartości w zerze Lean wyprowadza regularność jej odwrotności, splot znormalizowanych współczynników i skończoność momentów gęstości. Dowód nadal potrzebuje identyfikacji konkretnej transformaty oraz warunku o znakach wyznaczników gęstości.
+
+**§4.1, dalsze pomocnicze fragmenty.** Sprawdzono też komórki 107–109 dla q=19 oraz 103–105 dla q=17 w tym samym oknie i rzędzie 19. Nadal nie domyka to żadnego nowego pełnego rzędu.
+
+**§5, propagacja błędu potęg podzielonych przez silnię.** Lean uzyskał czynnik exp(a) dla dwukrokowej rekurencji z ograniczonym błędem lokalnym. Zastosowanie do danych użytych w świadkach pozostaje osobnym krokiem.
+
+**Dodatek C, liczbowy próg sektora.** Lean sprawdził ścisłą nierówność kąta dla r≤9 561 277 002 984 i wysokości 3 000 175 332 800, z jednym dokładnym testem wymiernym dla górnego ograniczenia logarytmu. Nie jest to dowód, że oszacowanie kąta dotyczy wszystkich zer, ani dowód znaku wyznaczników.
+
+**§4.1, łączenie komórek.** Osobne testy rzędu 19 wiodącego bloku q=19 połączono w ciąg komórek 103–109 bez nowego obliczenia natywnego. Nie obejmuje to jeszcze pozostałych bloków ani całego rzędu.
+
+**§6, iterowane całki.** Lean sprawdza dwukrotne użycie istniejącej tożsamości Andréiefa oraz całkowalność przesuniętego momentu po wewnętrznej zmiennej. Audyt całki wyznacznikowej jawnie wskazuje istniejącą tożsamość Andréiefa z literatury; nie dodano nowego aksjomatu. Nadal potrzeba konkretnej identyfikacji gęstości i domknięcia twierdzenia o zakresie dodatniości.
+
+**§4.1, szybsze przesuwanie wielomianu.** Lean sprawdził ścisłą równoważność metody Hornera z poprzednim testem całkowitoliczbowym dla pojedynczego bloku. Pozwala to odtwarzać kolejne fragmenty bez zmiany testu. Analityczne powiązanie i pełny zakres pozostają do sprawdzenia.
+
+**§6, przejście między minorami.** Lean wyprowadza tożsamość dla przesuniętych minorów Toeplitza z jawnych macierzy blokowych i odwrotności. Sprawdza też znak po stronie całki z gęstości, przy zadanych warunkach całkowalności, znakach gęstości i zgodności momentów. Ten ostatni krok korzysta z istniejącej tożsamości Andréiefa; nie zastępuje weryfikacji warunków dla konkretnej gęstości.
+
+**Dodatek C, ograniczenie fazy.** Lean sprawdza zanikanie wkładów nieparzystych pod symetrią skończonych danych, rozwinięcie drugiego momentu fazy przy zanikających wyrazach mieszanych i ograniczenie średniej cosinusa. Nie jest to jeszcze identyfikacja tych danych z rozkładem z funkcji Schura.
+
+**§4.1, obcięty Horner.** Sprawdzono składnik błędu poza zachowanymi współczynnikami i symetrię wielomianu macierzy. Powiązanie ze znakiem wrońskianu wymaga dalszej kontroli zakresów.
+
+**§4.1, sprawdzone całe siatki dla poszczególnych bloków.** Dla r=19 Lean odtworzył wszystkie komórki i okna dla q=1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17. Kod Hornera dzieli wspólny bank współczynników w obrębie jednego bloku. Moduły pomocnicze dokumentują zaufane decyzje natywne. Nie oznacza to jeszcze ścisłych znaków pełnego rzędu 19: potrzeba pozostałych bloków i sprawdzonego połączenia z dowodem analitycznym.
+
+**§4.1, wszystkie siatki całkowitoliczbowe dla rzędu 19.** Lean odtworzył wszystkie komórki we wszystkich oknach dla każdego q od 1 do 19. Wyniki w modułach `CenteredRank19Order*CompleteGrid` nie są jeszcze ścisłymi znakami: trwa sprawdzanie twierdzenia łączącego wykonany test z kryterium analitycznym, węzłami i ogonem. Dla rzędu 20 gotowe są osobne siatki dla q=1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 17.
+
+**§6, pełny schemat dla danej gęstości.** Lean sprawdza przeniesienie od analitycznego odwrotnego przekształcenia Laplace’a do dodatniości przesuniętego minora dla n≤r, z jawnym założeniem ścisłej dodatniości odpowiednich minorów gęstości. Używa istniejącej tożsamości Andréiefa. Do konkretnego wiersza potrzeba jeszcze identyfikacji współczynników i warunków rzeczywistej gęstości.
+
+**§4.1, składanie wyników całkowitoliczbowych.** Moduł `CenteredRank19AllIntegerGrids` łączy osobne wyniki rzędu 19 bez nowego `native_decide`. Lean potwierdził też wszystkie osobne siatki q=1–20 dla rzędu 20. Przejście od obliczeń do znaków na całej półosi pozostaje do sprawdzenia.
+
+**§5, skrócenie dekodowania.** `SignedRadixDyadicSkip` dowodzi, że pominięcie zadanej liczby początkowych cyfr za pomocą pojedynczego przesunięcia bitowego zachowuje wszystkie cyfry potrzebne dalej. Moduł używa tylko standardowych aksjomatów Lean. Lean zweryfikował równoważność skróconego testu wierszy. Nadal potrzeba wykonania pozostałych bloków całkowitoliczbowych i kontroli rzeczywistych wpisów macierzy Hankela.
+
+**§4.1, rząd 21.** Lean potwierdził wszystkie siatki całkowitoliczbowe dla kolejnych bloków q=1–21. Razem z rzędami 19 i 20 daje to trzy kompletne zestawy testów obliczeniowych. Dowód znaków na całej półosi nadal wymaga formalnego połączenia tych testów z kryterium analitycznym.
+
+**§5, od reszt do wyznaczników.** `PointWitnessArithmeticLeading` przenosi wynik całkowitoliczbowy na wszystkie wiodące wyznaczniki pod warunkiem oszacowania rzeczywistych wpisów. `PointWitnessDyadicRowsTrim` pomija współczynniki, które nie mogą wejść do danego wiersza testu. Oba twierdzenia korzystają tylko ze standardowych aksjomatów Lean. Nadal nie dowodzą dolnych ograniczeń dla m(142) ani m(500), bo wymagają oszacowań rzeczywistych wpisów.
+
+**§4.1, złożenie siatek rzędu 21.** Moduł `CenteredRank21AllIntegerGrids` łączy wszystkie sprawdzone przypadki q=1–21 w jedno twierdzenie o wyniku testu całkowitoliczbowego. Nie korzysta z nowego `native_decide` i nie stwierdza jeszcze znaków wrońskianów.
+
+**§5, rozdzielenie błędów kwadratury.** `FourierHalfPeriodError` wyznacza dokładne wagi półokresu i sumuje osobno błędy od pominiętych częstotliwości, aliasów i zaokrągleń. `FourierTailPeriodizationError` przenosi te oszacowania na całkę po półosi przy znanych granicach ogona i obrazów periodycznych. `WitnessTailScalarBound` sprawdza skalarną nierówność wykładniczą używaną w oszacowaniu rzeczywistego ogona. Nadal pozostaje zastosowanie granic do właściwej funkcji theta i do danych użytych w obu świadkach.
+
+**§4.1, rząd 22 i zgodność rachunku.** Lean potwierdził wszystkie siatki q=1–22 i złożył je w `CenteredRank22AllIntegerGrids`. `CenteredRankScoreInterop` dowodzi, że dokładny wynik rachunku całkowitoliczbowego jest równy wynikowi wersji przedziałowej dla tych samych wejść. Nadal nie dowodzi to znaków wrońskianów na całej półosi.
+
+**§5, szereg i parzystość.** `FourierInfiniteAliasError` ogranicza aliasy dla bezwzględnie zbieżnego szeregu przy geometrycznym oszacowaniu współczynników. `WitnessParity` dowodzi zaniku nieparzystych pochodnych funkcji parzystej w zerze, a `WitnessBarePhiGaussian` oszacowania ogona dla sumy określonej wzorem theta. Trwa formalne połączenie z właściwą funkcją theta oraz pozostałymi warunkami odtworzenia świadków.
+
+**§4.1 i §5, składanie sprawdzonych fragmentów.** `CenteredRankGridGeometry` potwierdza zgodność dyskretnych przedziałów oraz zaokrąglonych przesunięć przed użyciem dowodu analitycznego. `PointWitnessDyadicCoverage` składa sąsiednie grupy wierszy w pełny test arytmetyczny po dostarczeniu dowodu dla każdego wiersza. Żaden moduł nie zastępuje odpowiedniego oszacowania analitycznego.
+
+**§5, część zespolona kwadratury.** Lean potwierdził zbieżność szeregu theta na pasie `|Im z| ≤ 1/4`, jego analityczność wewnątrz pasa i oszacowanie sumy po stronie `Re z ≥ 0`. Sprawdził też zasadę przedłużania parzystości z osi rzeczywistej oraz osobne oszacowanie przesuniętych kopii funkcji z wykładniczym ogonem. Nadal trzeba połączyć te części z rzeczywistymi danymi świadków i oszacowaniem współczynników Fouriera.
+
+**§5, dane świadka rzędu 500.** Testy całkowitoliczbowe są zapisywane w osobnych modułach. Lean złożył wiersze 50–234 bez ponownego wykonywania obliczeń; odtworzenie pozostałych bloków i sprawdzenie rzeczywistych wpisów nadal trwają.
+
+**Audyt wersji 7.** [Osobna tabela](formalization-audit-v7.md) zestawia wszystkie 14 oznaczonych twierdzeń, lematów i wniosków oraz sześć przypadków dodatniości wyznaczników z §6.2. Oddziela wynik w tej samej postaci od redukcji warunkowej i podaje zaufane zależności.
+
+**§5, przesunięcie konturu.** Lean potwierdził tożsamość dla prostokąta, jawne oszacowanie boków i przejście do całki po prostej, gdy te oszacowania zanikają. Sprawdził także okresowość fazy dla całkowitych częstotliwości i tożsamość całki po jednym okresie z całką funkcji pierwotnej po całej prostej, przy założeniu całkowalności. Zastosowanie wszystkich hipotez do konkretnego wejścia kwadratury nadal trwa.
+
+**§5, oszacowanie transformaty i węzły FFT.** Lean potwierdził dla właściwej zespolonej funkcji momentowej oszacowanie transformaty po przesunięciu konturu, pod założeniem parzystości na osi rzeczywistej. Sprawdził także dokładną fazę w węzłach, wzór na promień zaniku geometrycznego, stałe wykładnika w obu okresach oraz całkowanie sumowalnego szeregu modów. Pozostaje połączyć składniki z rekonstruowanymi momentami i zaokrągleniami konkretnych danych.
+
+**§4.1, dalsze siatki rzędu 24.** Odtworzono osobne siatki całkowitoliczbowe dla q=17–24, łącznie 24 z 24. To nadal nie daje ścisłych znaków na całej półosi.
+
+**§5, wspólne oszacowanie błędu kwadratury i dane całkowitoliczbowe.** `WitnessFourierQuadratureBudget` sprawdza rachunek ze stałą `10^9` dla błędu pominiętych częstotliwości i aliasów, pozostawiając osobny składnik zaokrągleń. Odtworzono 435 z 500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
+
+**§4.1, rząd 25.** Lean potwierdził dwanaście pierwszych siatek całkowitoliczbowe. Nie daje to jeszcze znaków dla całego rzędu.
+
+**§5, współczynniki i mnożenie FFT.** `PointWitnessFourierCoefficient` oszacowuje właściwe znormalizowane współczynniki przy hipotezie parzystości na osi rzeczywistej. `FourierRoundedProduct` kontroluje błąd mnożenia na stałej siatce całkowitoliczbowej w obu wynikach kroku FFT. Nadal trzeba zweryfikować pełny algorytm i wejściowe przedziały danych.
+
+**Kompilacja kontrolna.** W [poprzednim przebiegu](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/47037348507/job/144016759020) celowane testy przeszły, a starszy moduł `SmallRankGridCertificates` przekroczył limit przed pełnym `lake build Nuttall`. Kolejny przebieg obejmuje też nowe sprawdzone moduły Fouriera i obliczenia najwyższego bloku rzędów 9 i 10. Te obliczenia są pierwszym etapem przyspieszenia, nie zamiennikiem całego starego modułu.
+
+**§5, próbkowanie i margines danych.** `FourierInfiniteSampleAlias` ogranicza błąd skończonej transformaty próbek szeregu o geometrycznie malejących współczynnikach. `PointWitnessPositiveCenterGuard` przenosi sprawdzone marginesy całkowitoliczbowe na dotychczasowe przedziały wpisów, jeśli rzeczywisty wpis jest dostatecznie blisko obliczonego środka. To nie jest jeszcze dowód tej bliskości dla obu świadków.
+
+**§4.1, starszy test rzędu 9.** Lean potwierdził również niższe bloki w szybszej wersji testów rzędów 9 i 10. Trwa sprawdzenie, czy szybsza wersja zachowuje wszystkie wnioski starego modułu.
+
+**§5, ciągłość i stałe świadków.** `FourierPeriodizedContinuity` dowodzi ciągłości funkcji zsumowanej po przesunięciach o okres pod wykładniczym ograniczeniem. `WitnessFourierDyadicBudget` sprawdza górne ograniczenia dwóch wyrażeń na promienie błędów: 2⁻³⁵⁷⁹ i 2⁻⁶⁴⁴⁷. Trzeba jeszcze wykazać, że te składniki rzeczywiście ograniczają błąd obliczeń z użytymi danymi.
+
+**§5, odtwarzanie szeregu i marginesy świadka 142.** `FourierContinuousRecovery` dowodzi odzyskania ciągłej funkcji okresowej z bezwzględnie sumowalnych współczynników Fouriera. Lean sprawdził też 196 marginesów całkowitoliczbowych dla zaproponowanych środków rzędu 142 i znakowaną rekurencję współczynników wielomianów pochodnych. Przedziały rzeczywistych wpisów nadal nie są zamknięte.
+
+**§4.1, składanie zakresów.** `RankIntervalPartition` sprawdza, że trzy potwierdzone zakresy wraz z dwiema brakującymi częściami pokrywają wszystkie dodatnie rzędy. Jest to podział przypadków, nie dowód znaków w brakujących zakresach.
+
+**§5, dane w punkcie zero.** `PointWitnessRank142OriginData` potwierdza skalę całkowitoliczbową oraz dokładne zera we wszystkich 43 zapisanych pozycjach odpowiadających nieparzystym pochodnym. Powiązanie z pochodnymi rzeczywistej funkcji wymaga lematu o jej parzystości, a pozostałe wpisy nadal wymagają osobnych przedziałów.
+
+**§4.1, szybsze sprawdzanie jednej siatki.** Lean dowiódł, że algorytm Hornera z ponownym użyciem tablicy współczynników zwraca dokładnie ten sam wynik co dotychczasowy test. Nie zmieniono siatki, przedziałów ani głębokości podziału.
+
+**§5, rachunek przedziałowy.** Lean sprawdził błąd szeregu Taylora dla wykładniczej oraz jej części trygonometrycznych. Sprawdził też ostrzejsze ograniczenia wyrażeń na promienie pod warunkiem zmniejszenia składnika błędu zaokrąglenia o jeden bit. Ocena tego składnika dla rzeczywistych obliczeń nadal jest niezależnym zadaniem.
+
+**§5, dalsze granice błędu Fouriera.** `FourierRoundedTightStageBudget` ogranicza przyrost błędu części obliczeniowej transformaty przy dostatecznie drobnej skali. `PointWitnessComplexSpatialError` ogranicza różnicę między całką po półosi a całką z funkcji okresowej, przy założonej parzystości jądra na osi rzeczywistej. Nie zastępują one sprawdzenia danych wejściowych i samych środków.
+
+**§4.1, rząd 26.** Pierwsze siedem siatek przeszło sprawdzenie z ponownie używaną tablicą współczynników. Dowód znaków na całej półosi nie jest jeszcze gotowy.
+
+**§5, transformata na siatce.** `FourierRoundedRadixTwo` łączy błąd zaokrąglonych potęg z błędem kroków rekurencyjnej FFT. Wynik wymaga sprawdzenia wejściowych próbek i pierwiastków z jedności na właściwej skali.
+
+**§5, wejście do transformaty.** `FourierRoundedOddSeed` dowodzi, że zaokrąglone nieparzyste współczynniki wejściowe różnią się od dokładnych o najwyżej jedną jednostkę siatki. Pozostałe warunki transformaty i ocena błędu momentów nadal są w trakcie.
+
+**§5, sprawdzenie wektora FFT i odzyskanie szeregu.** `FourierRoundedRadixVector` sprawdza, że wydajna wersja tablicowa daje te same wartości całkowitoliczbowe co rekurencyjna specyfikacja. `PointWitnessFourierRecovery` odzyskuje okresową funkcję momentów w rzeczywistych punktach oraz w węzłach FFT, pod założeniem parzystości jądra na osi rzeczywistej. Nie są to jeszcze sprawdzone przedziały rzeczywistych wpisów.
+
+**§4.1, sprawdzanie pasm osobno.** `CenteredRankSharedBandSlices` pozwala rozdzielić test na kolejne pasma i potem złożyć ich wyniki bez powtarzania obliczeń.
+
+**§5, niezależne odtwarzanie środków.** `PointWitnessIndependentReplay` przenosi granicę błędu niezależnie wyliczonego środka na wcześniejszy certyfikat, jeśli dokładne porównanie całkowitoliczbowe potwierdza zapas. Nie stwierdza jeszcze, że dane obu świadków spełniają te warunki.
+
+**§5, całkowanie pełnego szeregu Fouriera.** `FourierInfiniteHalfQuadrature` uzasadnia całkowanie bezwzględnie sumowalnego szeregu po połowie okresu i ogranicza wkład wszystkich pominiętych częstotliwości. Nie zakłada, że pominięte współczynniki są zerowe.
+
+**§4.1, złożony certyfikat siatki rzędu 24.** `CenteredRank24AllIntegerGrids` łączy wszystkie 24 kontrole całkowitoliczbowe w jedną deklarację Lean. Sprawdzono też rząd 25 do parametru 13 i rząd 26 do parametru 8. Przejście do ścisłych znaków na całej półosi pozostaje odrębnym krokiem.
+
+**§5, dalsze oceny błędu Fouriera.** `FourierRoundedOddWeightError` ogranicza błąd FFT po uwzględnieniu zaokrąglenia nieparzystych wag wejściowych. `FourierExactInfiniteError` porównuje funkcjonał skończonej siatki ze znormalizowaną całką, rozliczając aliasing pełnego szeregu. Osobno pozostają rzeczywiste dane wejściowe obu świadków i ostateczne przedziały wpisów.
+
+**§5, parzystość rzeczywistego jądra.** `WeightedThetaDerivativeDirect.phi_even_direct` wyprowadza parzystość Φ z transformacji Jacobiego i różniczkowania sumy. Audyt Lean wykazał wyłącznie trzy standardowe aksjomaty. Jest to brakujące uzasadnienie zerowania nieparzystych pochodnych w zerze, nie kontrola parzystych pochodnych.
+
+**§§4.1 i 5, kolejne dane całkowitoliczbowe.** Sprawdzono parametr 14 rzędu 25, parametr 9 rzędu 26 i wiersze 375–379 świadka 500 (łącznie 440 z 500). Nie zamyka to oszacowań rzeczywistych.
+
+**§4.1, dalsze kontrole siatek.** Sprawdzono parametr 15 rzędu 25 i parametr 10 rzędu 26.
+
+**§5, znak składowych nieparzystych.** `FourierRoundedOddSeedPairs` sprawdza przeciwny znak pary urojonych wag i daje dokładną rzeczywistą składową `2 sin / k` w węźle. Nie sprawdza jeszcze całego wektora wag dla obu świadków.
+
+**§4.1, wspólny test dla rzędu 19.** `CenteredRank19SharedCompleteGrid` potwierdza w jednej deklaracji wszystkie 19 testów całkowitoliczbowych; oszacowania na całej półosi nadal wymagają osobnego mostu analitycznego.
+
+**§5, suma wag i wiersze 380–384.** `FourierHalfWeightBudget` ogranicza sumę norm wag po całkowaniu do `600*T` przy częstotliwościach używanych w świadkach. Sprawdzono także 445 z 500 wierszy całkowitoliczbowych, lecz nadal nie domknięto oszacowań rzeczywistych wpisów.
+
+**§4.1, dalsze kontrole siatek.** Sprawdzono pierwszych 16 parametrów dla rzędu 25 i pierwszych 12 dla rzędu 26. Nie oznacza to jeszcze pełnego dowodu znaków.
+
+**§5, końcowe dzielenie wag FFT.** `FourierRoundedSineWeights` sprawdza rachunek błędu także po pomnożeniu przez przybliżenie `2/π` i zaokrągleniu ilorazu. Zweryfikowano 450/500 wierszy całkowitoliczbowych; rzeczywiste wpisy obu świadków są nadal w trakcie.
+
+**§6.2, wariancja pary Schura.** `MomentSchurPairVariance` dowodzi, że średni kwadrat wartości `−d, −d+2, …, d` jest dokładnie `d(d+2)/3`, i ogranicza go przez całkowity wykładnik pary. Nie dowodzi jeszcze rozkładu uwarunkowanego ani granicy wyznacznika.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 17 rzędu 25 i parametr 13 rzędu 26.
+
+**§6.2, korelacja na skończonym prostokącie.** `MomentSchurProductCorrelation` dowodzi warunku kratowego dla iloczynu wag i niedodatniej kowariancji funkcji rosnącej z funkcją malejącą ograniczoną przez 1. Przejście do nieograniczonych zmiennych geometrycznych pozostaje do formalizacji.
+
+**§5, rzeczywiste wartości jądra i dokładna kwadratura.** `PointWitnessComplexActual` identyfikuje szereg zespolony na osi rzeczywistej z oryginalnym Φ. `PointWitnessFourierAnalyticError` sprawdza składnik błędu dokładnej siatki po periodyzacji, przy przesłance parzystości, a `FourierExactNodeWeights` sprawdza wzór na wagi kwadratury i znak pary sinusowej. Nie jest to jeszcze sprawdzenie błędu zaokrąglonych danych rzeczywistych.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 14 rzędu 26.
+
+**§5, propagacja błędu w węźle.** `WitnessFourierSeedError` łączy błąd masy i wagi z rekurencją silniową oraz sumowaniem błędów po węzłach. Zakłada osobno sprawdzone wartości lokalne. Zweryfikowano 455 z 500 wierszy całkowitoliczbowych.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 18 rzędu 25 i parametr 15 rzędu 26.
+
+**§5, wspólny promień błędu.** `PointWitnessPositiveFourierBudget` składa kontrolę ogona i obrazów z kontrolą pominiętych częstotliwości. `WitnessFourierNodeRoundBudget` przelicza sumę błędów węzłowych na promienie dyadyczne obu siatek. Nadal trzeba sprawdzić, czy rzeczywiste wartości użyte w obu świadkach spełniają warunki tych lematów.
+
+**Kompilacja.** Przebieg `47047419122` dla `c56e225` zatrzymał się na starszym teście po limicie 65 minut i zapisał skompilowane zależności. Kolejny przebieg najpierw sprawdza nowe lematy, a starszy test uruchamia w ramach pełnego `lake build Nuttall`, zamiast blokować nim inne moduły.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 19 rzędu 25.
+
+**§5, dane na półosi.** `PointWitnessRank142ExactOddJets` sprawdza dokładną zgodność 43 nieparzystych pochodnych w zerze z zerami zapisanymi w certyfikacie. `WitnessNegativePolynomialArray` identyfikuje tablicową rekurencję współczynników z wielomianem formalnym. `FourierFiniteBandPairs` składa przeciwległe częstotliwości. Sprawdzono 460/500 wierszy całkowitoliczbowych; pełne oszacowania rzeczywistych wpisów nadal otwarte.
+
+**§6.2, przejście graniczne korelacji.** `MomentSchurCorrelationLimit` przenosi nierówność z warunkowanych przybliżeń na granicę, jeśli cztery sumy mają odpowiednie granice. Zbieżność dla konkretnego modelu pozostaje osobnym krokiem.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 16 rzędu 26.
+
+**§5, porównanie dwóch tablic środków.** `PointWitnessIndependentReplayData` sprawdza dokładnie, że 196 i 767 środków z niezależnego obliczenia zakodowanych jako różnice od danych certyfikatu mieszczą się w dyadycznym limicie różnicy. To porównanie danych całkowitoliczbowych, nie dowód, że wprowadzone środki pochodzą ze zweryfikowanego FFT ani że odpowiadają rzeczywistym wpisom.
+
+**§5, model akumulatora całkowitoliczbowego.** `WitnessNativeNodeAccumulator` zapisuje dwie rekurencje z suplementu i sprawdza jednostkowe błędy zarówno przy zaokrągleniu w dół, jak i przy obcięciu do zera. To nie jest jeszcze odtworzenie całych danych z węzłów. Sprawdzono 465/500 wierszy całkowitoliczbowych.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 20 rzędu 25.
+
+**§5, powiązanie pary wag ze ścisłym FFT.** `FourierExactPackedNodePair` identyfikuje wkład przeciwległych nieparzystych częstotliwości w dokładnej kwadraturze z odpowiednią parą zapakowanej transformaty. Cała suma i dane wejściowe pozostają odrębnymi krokami.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 17 rzędu 26.
+
+**§5, zapas w obu certyfikatach.** `WitnessFourierReplayHeadroom` sprawdza promienie po dodatkowym bicie dokładności i wykazuje, że pozostaje zapas na potwierdzoną różnicę między dwiema tablicami. Rzeczywiste błędy wejściowe nadal wymagają osobnego sprawdzenia.
+
+**§5, propagacja wartości i zmiana skali.** Sprawdzono indeksowanie par w tablicy FFT, obliczanie prefiksu rekurencji i błąd jednego kroku zwykłego zaokrąglenia w dół. `PointWitnessIndependentReplayScale` przenosi niezależne oszacowanie na przedział certyfikatu przy potwierdzonym zapasie. Odtworzono 470/500 wierszy całkowitoliczbowych; oszacowania rzeczywistych wpisów nadal nie są zamknięte.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 21 rzędu 25 i parametr 18 rzędu 26.
+
+**§5, rzeczywiste wartości na siatce.** `PointWitnessFourierRecoveryActual` usuwa przesłankę parzystości z odtworzenia wartości po periodyzacji, wyprowadzając ją z transformacji Jacobiego dla konkretnego Φ. To nie jest jeszcze kontrola zaokrąglonych przybliżeń tych wartości.
+
+**§5, oszacowania dodatnich wpisów.** `PointWitnessIndependentPositiveEntries` wiąże promień niezależnego obliczenia bezpośrednio z całkowitoliczbowym przedziałem używanym w dowodzie znaku dla rzędów 142 i 500. Warunkiem pozostaje sprawdzenie błędu konkretnych środków. `WitnessNativeNodeRow` i `WitnessNativeNodeArraySum` sprawdzają wydajne tworzenie wiersza i sumowanie węzłów.
+
+**§5, dokładniejszy budżet zaokrągleń.** `WitnessNativeNodeRoundHeadroom` uzasadnia, że oszacowania sumy błędów węzłowych mieszczą się także w węższym budżecie pozostawiającym zapas na różnicę między odtworzoną i zapisaną tablicą. Konkretne dane węzłowe nadal czekają na sprawdzenie.
+
+**§5, wydajne odtworzenie całych wektorów.** `WitnessNativePositiveVector` sprawdza poprawność jednoprzebiegowego sumowania dla obu siatek. Samo odtworzenie na danych zewnętrznych nie dowodzi ich zgodności z rzeczywistym jądrem.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 19 rzędu 26.
+
+**§5, korzenie i pomijane próbki.** `WitnessRootAnalyticError` wiąże błąd kąta oraz współrzędnych z błędem korzenia i kontroluje zaburzenie współczynnika `2/π`. `PointWitnessZeroNodeTail` sprawdza, że odcięte próbki jądra mieszczą się poniżej jednostki siatki również przy 16000 bitach. Odtworzono 475/500 wierszy całkowitoliczbowych; pozostałe rzeczywiste wartości nadal wymagają osobnych przedziałów.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 22 rzędu 25.
+
+**§5, niezależne oszacowania analityczne.** `WitnessMachinPi` daje dokładny wzór na promień przybliżenia π. `WitnessNativeThetaTail` ogranicza ogon szeregu geometrycznie od pierwszego pominiętego składnika. Odtworzenie środka w obliczeniu numerycznym nie dowodzi jeszcze obejmowania prawdziwych wartości przez rachunek przedziałowy.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 20 rzędu 26.
+
+**§5, niezależne porównanie obliczeń.** Uruchomione w Lean obliczenie tablicy rzędu 142 odtworzyło dokładnie wszystkie 196 środków obliczonych przez natywny kod suplementu. To test odtwarzalności, a nie twierdzenie o przedziałach rzeczywistych próbek.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 23 rzędu 25. Pozostałe kontrole siatki i przejście do pełnej półosi są osobnymi krokami.
+
+**§5, niezależne odtworzenie i kontrola danych.** Lean potwierdził ogólny checker porównujący wykonywalne tablice w ich właściwej kolejności. Uruchomione niezależnie obliczenie tablicy rzędu 500 odtworzyło wszystkie 767 środków obliczonych przez natywny kod suplementu. To, wraz ze zgodnością 196 środków rzędu 142, potwierdza odtwarzalność rachunku całkowitoliczbowego, ale nie jest jeszcze dowodem przedziałów dla rzeczywistych wpisów.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 21 rzędu 26. Nie domyka to jeszcze pełnej półosi dla tego rzędu.
+
+**§6.2, rekurencja wyznacznika.** Lean potwierdził rekurencję dla macierzy trójdiagonalnej. To składnik planowanego dowodu dodatniości minorów czynnika kwadratowego, a nie jeszcze dowód dodatniości ani wyniku z §6.2.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 24 rzędu 25; pozostaje parametr 25 i przeniesienie na pełną półoś.
+
+**§5, trzy początkowe etapy FFT.** `WitnessExactSmallRoots` identyfikuje dokładne początki ciągu pierwiastków, bez przybliżania π. Dalsze etapy nadal wymagają osobnych przedziałów.
+
+**§6.2, permutacje w minorach.** `MomentSectorPermutationBlocks` dowodzi, że para odwróconych sąsiadów z sąsiednimi obrazami zamienia dokładnie własne miejsca, jeśli wszystkie inwersje spełniają te warunki. To krok do rozbicia minorów, nie dowód ich dodatniości.
+
+**§5, dalszy certyfikat wierszy.** Lean potwierdził wiersze 430–434 świadka 500, co daje 480/500 wierszy. Rzeczywiste wpisy macierzy nadal wymagają osobnych przedziałów.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 22 rzędu 26. Nie domyka to jeszcze pełnej półosi.
+
+**§5, waga FFT i siatka π.** Lean potwierdził tożsamość rzeczywistej wagi kwadratury z dokładną postacią FFT dla upakowanych częstotliwości. `WitnessMachinFixed` dodaje ścisły błąd odcięcia i zaokrąglenia wzoru Machina na siatce całkowitoliczbowej. Nadal potrzebna jest weryfikacja rzeczywistych danych wejściowych.
+
+**§5, dalszy certyfikat wierszy.** Po podzieleniu grupy Lean sprawdził również wiersz 415, co daje 481/500 sprawdzonych wierszy.
+
+**§6.2, porządek w paśmie.** Lean potwierdził, że inwersja podparta w paśmie trójdiagonalnym może obejmować tylko sąsiednie współrzędne. Nie domyka to jeszcze dodatniości minorów.
+
+**§4.1, komplet kontroli siatki rzędu 25.** Lean osobno sprawdził ostatni parametr 25. Agregacja tych kontroli oraz analityczne przejście na pełną półoś pozostają osobnymi krokami.
+
+**§5, rzeczywista całka na półosi.** Lean potwierdził identyfikację rzeczywistej wartości momentu z częścią rzeczywistą całki zespolonej. To nie jest jeszcze oszacowanie konkretnych próbek ani dowód znaku świadka.
+
+**§6.2, blok trójkątny i kontinuant.** Lean potwierdził rozkład wyznacznika przy zerowym narożniku oraz dodatniość znormalizowanej rekurencji pod warunkiem kąta `(n+1)θ<π`. Przypadek wybranych minorów i powiązanie z momentami pozostają osobne.
+
+**§4.1, złożenie siatek rzędu 25.** Lean połączył wszystkie 25 sprawdzeń siatki w jedną deklarację. Potwierdził też parametr 23 rzędu 26 i pierwszy parametr rzędu 27. Most do znaków na całej półosi pozostaje odrębny.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 2 rzędu 27. Diagnostyka pełnej kompilacji wskazała, że limit czasu pochłania wspólny moduł starszych certyfikatów rzędów 9–13, nie pozostałe celowane sprawdzenia.
+
+**§5, składanie wierszy.** Sprawdzono wiersz 416, co daje 482/500 sprawdzonych wierszy. Zweryfikowany lemat składa wybrane bloki pod czterema jawnymi przesłankami o pozostałych blokach testu; nadal nie daje przedziałów dla rzeczywistych wpisów.
+
+**§6.2, monotoniczność ograniczenia kąta.** Lean potwierdził monotoniczność obwiedni kątowej na zakresie logarytmu co najmniej 1. Dane o zerach pozostają oddzielnym warunkiem.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 24 rzędu 26. Nie domyka to jeszcze pełnej półosi.
+
+**Lemat o całce ogonowej.** Lean potwierdził zachowanie ścisłych znaków wrońskianów przez całkowanie ogonowe na domkniętej półosi przy globalnej klasie `C^(2r−2)` oraz odpowiednich warunkach całkowalności i zaniku. Nie używa nowych aksjomatów. Pozostaje wersja przy założeniach ograniczonych do półosi, jeżeli taki jest zamierzony zakres ogólnego lematu.
+
+**Świadek rzędu 500.** Lean potwierdził osobno wiersze 417–419 i złożył blok 415–419 bez nowej decyzji natywnej w module scalającym. Nadal pozostają inne bloki i rzeczywiste oszacowania wpisów macierzy.
+
+**§4.1, rząd 26.** Lean odtworzył wszystkie 26 siatek całkowitoliczbowych dla rzędu 26 i złożył je bez nowej decyzji natywnej. Przeniesienie rachunku na całą półoś nadal trwa.
+
+**§5, rachunek wierszowy.** Osobne testy Lean objęły wszystkie 500 wierszy całkowitoliczbowych; trwa ich ponowne złożenie w jedno sprawdzenie danych. Nadal nie dowodzi to, że dane obejmują rzeczywiste wpisy macierzy Hankela. Moduł `WitnessNativeExpMesh` potwierdza przenoszenie przedziałów dla wykładnika w węzłach oraz transformację do zmiennej theta, przy zadanych przedziałach początkowych.
+
+**§6, czynnik kwadratowy w metodzie sektorowej.** Lean potwierdził rozkład wybranego minora macierzy trójdiagonalnej na kolejne bloki główne i wpisy na przekątnej. Lemat daje odpowiedni znak przy założeniu dodatnich wyznaczników bloków głównych; nie jest jeszcze dowodem zakresu sektorowego z tabeli.
+
+**Lemat ogonowy, wersja lokalna.** Lean potwierdził ścisłe znaki po całkowaniu we wnętrzu półosi przy gładkości tylko na otwartej półosi. Używa gładkiego ucięcia po lewej stronie punktu testu i zachowuje ten sam całkowany ogon. Wersja przy tych założeniach celowo nie obejmuje punktu brzegowego.
+
+**§4.1, najwyższy parametr rzędu 27.** Lean osobno sprawdził pasma 5–6 i 7–8, uzupełniając już zweryfikowane pasma 9–11. Nie jest to jeszcze złożone sprawdzenie parametru 27 ani dowód znaku na pełnej półosi.
+
+**§6.2, czynnik kwadratowy.** Lean przeniósł rozkład minorów trójdiagonalnych na zwykłą macierz Toeplitza współczynników czynnika kwadratowego. Sprawdził nieujemność wybranych minorów i ścisłą dodatniość, gdy ich przekątna jest dodatnia, przy założeniu kąta `(R+1)θ<π`. Nie jest to jeszcze sektorowe twierdzenie o momentach.
+
+**§4.1, dalsze siatki rzędu 27.** Lean potwierdził parametr 10 i złożył pięć sprawdzonych pasm parametru 27 bez nowej decyzji natywnej w module scalającym. Pozostałe parametry i przejście na pełną półoś nie wynikają z tego rachunku.
+
+**§6.2, składanie czynników i granica.** Wspólne kryterium znaków obejmuje oba rodzaje czynników: liniowy i sprzężony kwadratowy. Lean potwierdził, że współczynniki skończonych iloczynów odpowiadają mnożeniu macierzy Toeplitza oraz że ustalony minor zachowuje dodatniość w granicy, jeśli ma jednostajne dodatnie ograniczenie od dołu. Nie jest to dowód istnienia takiego ograniczenia dla współczynników funkcji `ξ`.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 11 rzędu 27. Nie zmienia to zakresu dowodu znaków na pełnej półosi.
+
+**§6.2, współczynniki z pary zer.** Lean potwierdził wzory na część rzeczywistą i kwadrat modułu zmiennej przypisanej zeru oraz dodatniość współczynnika liniowego na prostej krytycznej. Wzory nie wymagają wyboru gałęzi argumentu zespolonego. Pozostaje weryfikacja przesłanek dla rzeczywistej listy zer i granicznych współczynników funkcji `ξ`.
+
+**§4.1, dalsze siatki.** Lean potwierdził parametr 12 rzędu 27 oraz parametry 1–3 rzędu 28. Te wyniki nie potwierdzają jeszcze znaków na pełnej półosi.
+
+**§6.2, czynnik z pary zer oraz stała kątowa.** Lean sprawdził zgodność dwóch współczynników czynnika kwadratowego z częścią rzeczywistą i kwadratem modułu zmiennej oraz przeniesienie jawną przesłanką kątową. Ten sam rachunek stałej końcowej ma krótszy ścisły certyfikat, z 80 zamiast 120 wyrazów wykładniczych. Nadal potrzebne są fakty o rzeczywistej liście zer i zbieżność jej unormowanego iloczynu.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 13 rzędu 27 i parametr 4 rzędu 28.
+
+**§5, rachunek przedziałowy.** Lean potwierdził schemat Hornera z zaokrągleniem na siatce oraz dowód przedziału dla rzeczywistej funkcji wykładniczej ze skracaniem argumentu. Oddzielny checker potwierdza odcięcie ogona z przedziałów podanych z większą precyzją. Nie są to jeszcze zweryfikowane rzeczywiste wartości dla danych obu świadków.
+
+**Lemat ogonowy, punkt brzegowy.** Lean potwierdził ścisłe znaki również w punkcie brzegowym, jeśli funkcja jest gładka w otwartym otoczeniu domkniętej półosi. Sama całkowalność i wyjściowe znaki są nadal potrzebne tylko na półosi. Nie dodano aksjomatów.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 14 rzędu 27 oraz parametry 5–6 rzędu 28.
+
+**§6.2, redukcje.** Lean połączył skrócony certyfikat granicy kątowej z elementarną redukcją do dwóch nierówności o części rzeczywistej zera. Sprawdził też identyfikację przesuniętego bloku momentowego z prostokątnym wyborem w skończonej macierzy Toeplitza. Fakty o położeniu zer i zbieżność do właściwych współczynników nie wynikają z tych redukcji.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 7 rzędu 28.
+
+**§6.2, czynnik z zera ponad progiem.** Lean połączył jawną symetryczną nierówność dla części rzeczywistej zera z sektorową dopuszczalnością czynnika kwadratowego. Nie dowodzi to samej nierówności o zerach. Zaktualizowano też audyt preprintu o zamknięty brzeg lematu ogonowego, siatki i odtworzenie wierszy świadka.
+
+**§4.1, dalsze siatki.** Sprawdzono parametry 15–16 rzędu 27 oraz parametry 8–9 rzędu 28. Nie zmienia to pokrycia pełnej półosi.
+
+**§5, logarytmiczna kontrola odcięcia.** Lean potwierdził test wykorzystujący górną wymierną granicę logarytmu 2. Umożliwia dowód małego ogona bez reprezentowania wartości wykładniczej poniżej rozdzielczości roboczej. Test wymaga podania rzeczywistego przedziału węzła.
+
+**Lemat ogonowy Φ, część gaussowska.** Lean potwierdził wzór po uzupełnieniu kwadratu w jednym wymiarze oraz iloczyn dwóch takich całek. Nie jest to jeszcze oszacowanie normy macierzy współczynników.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 10 rzędu 28.
+
+**Lemat ogonowy Φ, usuwanie wag.** Lean potwierdził, że na bloku p na p ograniczenie ważonego sumowania kwadratów przenosi się na sumę nieważoną z dokładnym czynnikiem `ρ⁻²⁽ᵖ⁻¹⁾`. Nadal potrzebny jest dowód samej ważonej granicy dla współczynników wykładnika.
+
+**Kompilacja.** Przed pełnym `lake build Nuttall` dodano celowane sprawdzenia aktualnych lematów sektorowych, ogonowych, gaussowskich i przedziałowych; nie zastępują one kompilacji całej biblioteki.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 17 rzędu 27 i parametr 11 rzędu 28.
+
+**Lemat ogonowy Φ, dokładne oszacowanie skalarne.** Lean potwierdził równanie modułu zespolonego wykładnika po wstawieniu gęstości Gaussa oraz przejście od formuły z promieniem `9/(10q)` do granicy używanej w istniejącym oszacowaniu skalarnym. Wymaga to nadal ważonej granicy dla rzeczywistych współczynników macierzy.
+
+**§6.2, prostokątny minor iloczynu.** Lean potwierdził ścisłą dodatniość prostokątnego minora w granicy dla dopuszczalnych czynników, przy jawnej zbieżności współczynników. Dowód zachowuje jeden dodatni składnik Cauchy'ego–Bineta, a po osiągnięciu przesunięcia kolejne wyznaczniki główne tego składnika są równe jeden. Kod tożsamości Cauchy'ego–Bineta ma osobną licencję i wskazanie pochodzenia. Pozostaje wykazać założenia dla rzeczywistej listy zer funkcji `ξ` oraz ukończyć przeniesienie na właściwe momenty.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 12 rzędu 28.
+
+**Lemat ogonowy Φ, margines bez straty zależnej od wymiaru.** Lean połączył ważone oszacowanie współczynników z właściwą normą Frobeniusa. Potwierdził też, że zaburzenie o normie Frobeniusa mniejszej niż dodatni margines formy kwadratowej zachowuje dodatni wyznacznik. Nadal trzeba uzasadnić ważone oszacowanie dla wykładnika w dwóch zmiennych i przyłożyć oba lematy do rzeczywistej macierzy ogona.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 18 rzędu 27.
+
+**Lemat ogonowy Φ, moment radialny.** Lean potwierdził całkę radialną Gaussa dającą silnię. W dowodzie z dwoma okręgami ten krok odpowiada za normalizację współczynników odpowiednimi silniami; reprezentacja współczynników i złożenie całki pozostają osobne.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 13 rzędu 28.
+
+**§5, skończona suma theta.** Lean potwierdził, że przedziały dla argumentu i pierwszej wartości gaussowskiej przenoszą się na skończoną sumę przez całkowitoliczbową rekurencję. Osobne pozostają oszacowanie reszty, sprawdzenie danych węzłowych obu świadków i złożenie z przedziałami wpisów macierzy.
+
+**Status kompilacji poprzedniej rewizji.** Dla `a075891` sprawdzenia celowane przeszły. Pełne `lake build Nuttall` przekroczyło limit czasu w `SmallRankGridCertificates` (kod 137); zapisano częściowy cache. Nie uznano tego za zaliczenie pełnej kompilacji.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 19 rzędu 27, parametr 14 rzędu 28 i ostatnie pasmo parametru 28 rzędu 28. Nie rozszerza to jeszcze zakresu dowodu na całej półosi.
+
+**Lemat ogonowy Φ, moduły gaussowskie.** Lean obliczył iterowaną całkę z czterech rzeczywistych współrzędnych, potwierdził skończoną nierówność Bessela dla iloczynu dwóch okręgów oraz dwie całki radialne. Sprawdził też skalarny margines dla perturbacji przy jawnym założeniu o normie iloczynu macierzy. Nadal trzeba powiązać rzeczywiste współczynniki z projekcjami i przenieść całość na wrońskian.
+
+**§4.1, dalszy certyfikat.** Sprawdzono parametr 15 rzędu 28.
+
+**§5, końcowy odcinek siatki.** Lean potwierdził kontrolę węzłów z wpisem zerowym po odcięciu, przy jawnych hipotezach o początku siatki i dokładności we wcześniejszych węzłach. Nie sprawdza to samych wcześniejszych danych.
+
+**Lemat ogonowy Φ, moduły analityczne i normy.** Lean potwierdził unormowaną wartość całki gaussowskiej, wybór skończonego zbioru składników w potrójnym rozwinięciu wykładniczym, oszacowanie normy operatorowej czynnika przesunięcia w przestrzeni euklidesowej i poprawne użycie tej normy przy ograniczaniu normy Frobeniusa iloczynu. Powiązanie ze współczynnikami i pełna tożsamość wrońskianowa dla dowolnego rzędu pozostają otwarte w Lean.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 20 rzędu 27, parametr 16 rzędu 28 i pasma 9–10 parametru 28 rzędu 28.
+
+**Lemat ogonowy Φ, algebra okręgowa.** Lean potwierdził mnożenie i potęgowanie modów kątowych oraz ich zachowanie pod skalowaniem. Jest to część identyfikacji współczynników wykładnika, nie jeszcze dowód całej identyfikacji.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 21 rzędu 27, parametr 17 rzędu 28 i pasma 7–8 parametru 28 rzędu 28.
+
+**Lemat ogonowy Φ, współczynniki i skala.** Lean potwierdził ciągły funkcjonał wybierający mod iloczynu dwóch okręgów oraz zasadę, że w zbieżnym szeregu wkład dają tylko wyrazy o właściwej parze częstotliwości. Sprawdził też specjalizację całki Gaussa do promienia 9/(10q). Nie zakończono jeszcze identyfikacji współczynników konkretnego iloczynu wykładników ani ogólnego dowodu znaków na ogonie.
+
+**§4.1, dalsze siatki.** Lean sprawdził pasma 5–6 parametru 28 rzędu 28 oraz pierwszy parametr rzędu 29. Są to obliczenia siatkowe, jeszcze nie pełne dowody znaków na półosi.
+
+**§4.1, dalsze siatki.** Sprawdzono parametr 22 rzędu 27 i parametr 18 rzędu 28. Nie rozszerza to jeszcze zakresu znaków dowiedzionych na całej półosi.
+
+**Status kompilacji `fa41e0a`.** Sprawdzenia celowane przeszły. Pełne `lake build Nuttall` ponownie przekroczyło limit czasu w `SmallRankGridCertificates` (kod 137). [W przebiegu 47128281261](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/47128281261/job/144330624958) zapisano częściowy cache. Nie uznano tego za zaliczenie pełnej kompilacji. Kolejny pełny test powinien uwzględnić uprzednio sprawdzony podział lub zamianę tego modułu.
+
+**Lemat ogonowy Φ, szereg na torusie.** Lean potwierdził zbieżność szeregu Taylora pojedynczego modu kątowego do wykładnika w normie supremum oraz sumowalność norm wyrazów. Pozostaje złożyć trzy szeregi i wydzielić właściwy współczynnik iloczynu.
+
+**§4.1, rząd 28.** Lean sprawdził pasma 3–4 dla parametru 28. Wszystkie pasma tego parametru sprawdzono osobno; trwa złożenie certyfikatu. Nie jest to dowód znaku na całej półosi.
+
+**Lemat ogonowy Φ, czynniki radialne.** Lean potwierdził, że każdy składnik wyróżnionego współczynnika ma te same potęgi promieni i że można je wynieść przed skończoną sumę. Nie jest to jeszcze oszacowanie ważonej sumy kwadratów.
+
+**§4.1, rząd 30.** Lean potwierdził test całkowitoliczbowy dla pierwszego parametru. Pozostałe parametry i przejście od siatki do ścisłych znaków na półosi wymagają osobnego sprawdzenia.
+
+**§4.1, dalsze siatki.** Lean potwierdził parametr 23 rzędu 27 i parametr 19 rzędu 28, a także złożył pięć pasm w jeden certyfikat dla parametru 28 rzędu 28. Nie wykazano jeszcze wszystkich ścisłych znaków na półosi dla tych rzędów.
+
+**§4.1, dalsze siatki.** Lean potwierdził test całkowitoliczbowy dla parametru 24 rzędu 27.
+
+**Lemat ogonowy Φ, zmiana współrzędnych.** Lean sprawdził całkowalność gaussowskich czynników po uzupełnieniu kwadratu, wartość nieujemnej całki dla pary współrzędnych, normalizację kątową względem miary Haara oraz formalną zamianę logarytmu i wykładnika. To kroki pośrednie; nie zamykają oszacowania ogona ani przeniesienia znaku na wrońskian.
+
+**§4.1, rząd 27.** Lean potwierdził test całkowitoliczbowy dla parametru 25. Nie daje on samodzielnie ścisłych znaków na całej półosi.
+
+**Lemat ogonowy Φ, iloczyn szeregów i całka sprzężona.** Lean potwierdził rozwinięcie iloczynu trzech wykładników jako zbieżny szereg trójindeksowy oraz wartość nieujemnej całki gaussowskiej po dwóch współrzędnych z członem mieszanym. Identyfikacja odpowiednich współczynników i przejście do pełnego oszacowania ogona pozostają osobnymi krokami.
+
+**§5, ujemny wykładnik.** Lean potwierdził przedział zewnętrzny dla wykładnika ujemnego na siatce dyadycznej, w tym szybką gałąź z przedziałem o szerokości jednej jednostki. Do użycia w certyfikacie trzeba jeszcze wykazać hipotezy o wejściowych przedziałach i odpowiednio złożyć błędy.
+
+**Lemat ogonowy Φ, wybór współczynnika.** Lean potwierdził skończony wzór trójkątny na każdy nieujemny współczynnik Fouriera iloczynu trzech wykładników. Pozostaje połączyć wzór z pełnym oszacowaniem ważonej sumy kwadratów.
+
+**Lemat ogonowy Φ, masa na promieniu 9/(10q).** Lean potwierdził oszacowanie sprzężonej całki Gaussa na promieniu użytym w preprincie. Pozostaje powiązać tę całkę ze skończonymi sumami kwadratów przez rozkład na współrzędne biegunowe i nierówność Bessela.
+
+**Lemat ogonowy Φ, Bessel i współrzędne biegunowe.** Lean potwierdził identyfikację unormowanego współczynnika Fouriera z wielomianem symetrycznym, ograniczenie skończonej energii kątowej oraz rozkład całki na dwa promienie i dwa kąty. Sprawdził też obie całki radialne dla skończonej sumy monomów. Pozostaje złożyć te wyniki w oszacowanie ważonej sumy dla konkretnego jądra.
+
+**§4.1, od siatki do półosi.** Lean potwierdził wspólny lemat przejścia od niezależnych siatek poszczególnych rzędów macierzy do znaków na całej półosi. Sprawdził też szybsze dowody dla rzędów 9 i 10. Ich włączenie do kompilacji całej biblioteki jest jeszcze sprawdzane.
+
+**Lemat ogonowy Φ, porównanie energii.** Lean potwierdził zgodność gęstości w zapisie prostokątnym i biegunowym oraz punktowe porównanie skończonej energii współczynników z całką kątową. Całkowanie tego porównania po promieniach to osobny krok.
+
+**Lemat ogonowy Φ, normalizacja energii.** Lean potwierdził, że dwa czynniki silni z całek radialnych dokładnie przekształcają kwadrat zwykłego współczynnika Taylora w kwadrat współczynnika znormalizowanego.
+
+**§4.1, rząd 19.** Lean potwierdził ścisłe znaki dla całej półosi, wszystkich rzędów macierzy od 1 do 19 i dokładnie 38 całkowań. Dowód używa tożsamości Andréiefa oraz sprawdzenia całkowitoliczbowego przez native_decide. Osobna deklaracja o minimalnej liczbie całkowań jest w trakcie sprawdzania.
+
+**§4.1, rząd 27.** Lean potwierdził test całkowitoliczbowy parametru 26 i złożył komplet testów dla wszystkich 27 parametrów. Przejście do ścisłych znaków na całej półosi jest sprawdzane osobno.
+
+**Lemat ogonowy Φ, masa a współczynniki.** Lean potwierdził całkowanie skończonego porównania energii kątowej po dwóch promieniach oraz jednorodność wielomianu symetrycznego przy skalowaniu obu zmiennych. Nadal osobno sprawdzane jest połączenie z unormowaną masą i zastosowanie do ścisłych znaków na ogonie.
+
+**Lemat ogonowy Φ, unormowana energia.** Lean potwierdził skończone oszacowanie sumy kwadratów unormowanych współczynników przez sprzężoną masę Gaussa oraz dokładne wagi powstające przy skalowaniu obu zmiennych. Sprawdzane jest zastosowanie do konkretnego bloku macierzy w preprincie.
+
+**§4.1, rząd 19.** Lean potwierdził również końcową deklarację `kernelIntegrationOrder_le_two_mul_rank_19_shared_grid`, czyli `m(19) ≤ 38`. Jej jawne zależności są takie same jak w dowodzie ścisłych znaków; nie ustala ona dokładnego minimum.
+
+**Lemat ogonowy Φ, działanie macierzy.** Lean potwierdził, że przekształcenie macierzy z lewej i jej transpozycją z prawej powiększa normę Frobeniusa co najwyżej czterokrotnie. Zweryfikował też działanie skończonej macierzy jetów dla podstawienia logarytmu i mnożenia przez dodatni czynnik. Pozostaje połączyć to z konkretnymi jetami szeregu theta.
+
+**§4.1, rząd 27.** Lean połączył komplet siatek z analitycznym przejściem do ścisłych znaków na całej półosi i potwierdził `m(27) ≤ 54`. Rzędy 20–26, 28–32 oraz 39–311 nie są przez ten wynik objęte.
+
+**Lemat ogonowy Φ, blok Gaussa.** Lean potwierdził żądaną granicę normy Frobeniusa dla skończonego bloku unormowanych współczynników wykładnika. Powiązanie z rzeczywistą macierzą jetów funkcji Φ i sumowanie zaburzenia są osobnymi krokami.
+
+**§5, wejścia na siatce.** Lean potwierdził, że z przedziałów wejściowych dla π i dwóch wartości wykładnika da się wyprowadzić przedziały dla wszystkich trzech wielkości na jednolitej siatce, przy jawnym warunku dla gałęzi Taylora. Nie jest to jeszcze certyfikat wpisów macierzy świadka.
+
+**Lemat ogonowy Φ, zaburzenie.** Lean potwierdził oszacowanie dla rzeczywistej części bloku Gaussa oraz zbieżność bezwzględną i normę sumy zaburzeń poniżej jedności, przy jawnych hipotezach o macierzach wejściowych. Pozostaje utożsamić blok z konkretnymi współczynnikami szeregu theta.
+
+**§4.1, rząd 24.** Lean potwierdził ścisłe znaki na całej półosi i `m(24) ≤ 48`. Pozostały rzędy 20–23, 25–26, 28–32 i 39–311.
+
+**§4.1, rząd 25.** Lean potwierdził ścisłe znaki na całej półosi i `m(25) ≤ 50`, składając analityczne przejście z kompletem siatek.
+
+**Lemat ogonowy Φ, identyfikacja bloku.** Lean potwierdził, że współczynniki otrzymane metodą Gaussa są dokładnie współczynnikami rzeczywistego bloku użytego w obliczeniu jetów. Składanie znaku wyznacznika i przejście do pełnego szeregu Φ są sprawdzane osobno.
+
+**§4.1, rzędy 20 i 26.** Lean potwierdził ścisłe znaki na całej półosi i `m(26) ≤ 52`. Dla rzędu 20 przeszła wspólna kontrola całkowitoliczbowa wszystkich siatek, a przejście do półosi jest sprawdzane osobno.
+
+**Lemat ogonowy Φ, wyznacznik bloku unormowanego.** Lean potwierdził dodatniość wyznacznika ze znakiem w normalizacji Gaussa przy ogólnym progu. Brakuje jeszcze utożsamienia tego bloku z pełną macierzą jetów funkcji Φ dla dowolnego rzędu.
+
+**§4.1, rząd 20.** Lean połączył wspólny certyfikat siatkowy z argumentem analitycznym i potwierdził ścisłe znaki na całej półosi oraz `m(20) ≤ 40`.
+
+**Lemat ogonowy Φ, formalne różniczkowanie.** Lean potwierdził równania różniczkowe formalnego szeregu współrzędnej i czynnika wykładniczego. To podstawa utożsamienia współczynników z jetami dowolnego rzędu, nie gotowa tożsamość dwóch zmiennych.
+
+**Lemat ogonowy Φ, postać formalna pojedynczego składnika.** Lean potwierdził, że kombinacja pochodnej i wykładniczej wagi jest dokładnie iloczynem tej wagi i liniowego wielomianu w przekształconej współrzędnej. Pozostaje zmiana obu współrzędnych i odczyt mieszanych współczynników.
+
+**Lemat ogonowy Φ, dwie zmienne.** Lean potwierdził tożsamość wykładnika sumy dwóch wolnych zmiennych współczynnik po współczynniku. Osobno sprawdzane jest przeniesienie jej przez podstawienie szeregów.
+
+**Lemat ogonowy Φ, wykładnik po podstawieniu.** Lean potwierdził, że tożsamość dwóch wolnych zmiennych przenosi się na dowolne formalne szeregi o zerowym wyrazie stałym przez homomorfizm podstawienia.
+
+**Lemat ogonowy Φ, podstawienie logarytmiczne.** Lean potwierdził, że podstawienie formalnego logarytmu przekształca wykładniczą współrzędną w funkcję afiniczną. Nie jest to jeszcze pełne podstawienie dwóch zmiennych ani dowód znaku oryginalnego wrońskianu.
+
+**Lemat ogonowy Φ, odczyt współczynnika.** Lean potwierdził, że po podstawieniu monomu do formalnego wykładnika tylko jeden wyraz Taylora daje wskazany współczynnik na jego wielokrotnościach, a poza nimi współczynnik znika. Ten krok obsługuje czynnik mieszany w dwóch zmiennych.
+
+**Lemat ogonowy Φ, jety i przeniesienie znaku.** Lean potwierdził tożsamość każdego współczynnika formalnego szeregu z odpowiednim wielomianem pochodnej. Sprawdził też przejście od lokalnej tożsamości macierzy pojedynczego składnika, przez zbieżny szereg i tożsamość wyznaczników, do znaku pełnego wrońskianu. Lokalna tożsamość macierzy pozostaje jawną hipotezą; nie jest to jeszcze dowód znaku oryginalnego wrońskianu.
+
+**§4.1, rzędy 39–41.** Lean potwierdził ścisłe znaki i granicę `m(r) ≤ 2r` na całej półosi dla wszystkich trzech rzędów. W dowodzie połączono sprawdzenia parzystości, pasma testu Schura i warunki odcięcia. To nie ustala dokładnych minimów ani znaków dla dalszych rzędów.
+
+**Lemat ogonowy Φ, mnożenie szeregów.** Lean potwierdził skończony splot z szeregiem wspartym na przekątnej oraz iloczyn współczynników dwóch niezależnych wykładników. Pozostaje złożyć te wyniki dla konkretnej funkcji Gaussa.
+
+**Lemat ogonowy Φ, współczynniki mieszane.** Lean potwierdził z jednej strony zależność nieskalowanego współczynnika dwóch zmiennych od wielomianu pochodnej rzędu `i+j`, z drugiej zaś skończony wzór na współczynniki wykładnika Gaussa. Pozostaje połączyć obie formy przez podstawienie logarytmów i normalizację macierzy.
+
+**Lemat ogonowy Φ, dwie współrzędne po podstawieniu.** Lean potwierdził, że wykładnik sumy dwóch formalnych kroków logarytmicznych daje iloczyn `(1+u)(1+v)`. Pozostaje złożyć tę tożsamość z czynnikami normalizującymi i przeniesieniem współczynników na rzeczywistą macierz.
+
+**Lemat ogonowy Φ, skrócenie wykładnika.** Lean potwierdził, że oba czynniki normalizujące usuwają składniki logarytmiczne z wykładnika. Pozostaje złożyć tę tożsamość z formalnym szeregiem pojedynczego składnika i odczytać z niego macierz.
+
+**Lemat ogonowy Φ, cztery przesunięcia.** Lean potwierdził wzór na współczynnik po pomnożeniu przez wielomianowy czynnik normalizacji. Obejmuje także zanik odpowiednich składników przy indeksie zerowym.
+
+### 2026-12-03 20:03 UTC: independent formal axis coefficients
+
+Lean checked arbitrary formal one-variable series embedded in separate variables: their mixed coefficient is the product of the individual coefficients, and embedding commutes with the gauge and every power. Only standard axioms are reported. This is an algebraic input to the all-rank single-term congruence, not yet that congruence or a new sign conclusion.
+
+### 2026-12-03 20:12 UTC: exact bivariate gauged kernel
+
+Lean verified the all-order bivariate logarithmic substitution with both exponential gauges, including its polynomial prefactor and mixed Gaussian exponent. The dependency audit reports only the three standard axioms. The finite triangular row congruence and the analytic sign transfer still need to be assembled against this identity.
+
+### 2026-12-03 20:20 UTC: exact finite rectangular substitution
+
+Lean checked that two independent gauged substitutions act on arbitrary formal bivariate coefficients through a finite rectangular convolution. Each gauge-times-power coefficient vanishes above its degree bound, and the proof uses a discrete formal-series expansion with no analytic sign assumption. Only standard axioms are reported. This supplies the triangular coefficient step; the exact jet congruence and actual theta sign transfer remain under verification.
+
+### 2026-12-03 20:20 UTC: whole-half-line strict signs, rank 21
+
+The native shared integer grid for rank 21 passed first. Lean subsequently checked the analytic bridge and exact declaration `signs_two_mul_rank21_shared_grid : signRegularWronskians (2*21) 21`, which covers knots, the intervals between them, and the unbounded tail. The trusted dependencies are the three standard axioms, the existing explicit Andréief identity, and the named exact shared-grid replay. The separate minimum-order bound declaration and exact public CI are still under verification.
+
+### 2026-12-03 20:33 UTC: formal composition of the two log steps
+
+Lean checked that each axis embedding carries the one-variable gauge to the corresponding bivariate gauge, and that independently substituting the two logarithmic steps into the mixed jet equals substitution at their sum. The axiom prints show only the three standard axioms. The finite row congruence and analytic sign conclusion are separate.
+
+### 2026-12-03 20:36 UTC: exact rank 21 bound and scale
+
+Lean checked the separate bound declaration `kernelIntegrationOrder_le_two_mul_rank_21_shared_grid`, hence `m(21) ≤ 42` with the same explicit dependencies as the strict whole-half-line signs. It also checked the actual theta-summand scalar normalization and positivity of the determinant of the diagonal-scaled all-order jet rows. The Gaussian term scaling theorem was also replayed; it does not yet establish the general jet congruence or a new sign conclusion.
+
+### 2026-12-03 20:37 UTC: compact polynomial coefficient
+
+Lean identified the prefactor-times-Gaussian coefficient with the compact polynomial after multiplication by the square-index parameter, without dividing by that parameter. The theorem includes the zero index and reports only standard axioms. The finite row congruence is now undergoing a separate exact replay.
+
+### 2026-12-03 20:46 UTC: separate rank 42 last band
+
+After the grouped replay for ranks 42–44 failed in the fourth quarter of active-knot band 14, Lean checked the single-rank certificate for rank 42 on band 14. This is a finite certificate, not the standalone whole-half-line theorem. Lean also checked transport of a verified full-quarter signed interpolation bound through a shorter Schur log window when an analytic upper cutoff is available. The conditional transport makes no positivity claim without the exact score premise.
+
+### 2026-12-03 20:49 UTC: rank 28 grids through order 26
+
+The exact shared-envelope checker passed orders 20 through 26, with the latest order 26 replay verified at 20:48:49. Orders 1–19 and the split arithmetic certificate for order 28 were checked earlier. The remaining exact order-27 computation and the analytic whole-axis closure are still pending. These finite checks do not assert signed positivity on the entire half-line.
+
+### 2026-12-03 20:51 UTC: coverage lemma for refined exact score panels
+
+Lean checked that adjacent closed panels with integer endpoints cover any real point between the first and last endpoints. This is a geometric input to splitting the fourth quarter of the last grouped Schur band; the arithmetic score checks and the whole-axis bound are separate.
+
+### 2026-12-03 20:52 UTC: rank 43 final-band exact replay
+
+Lean also checked the single-rank certificate for rank 43 on the final active-knot band. This exact finite arithmetic test uses the same split-rank remedy as rank 42. The conditional analytic assembly must still verify before any new global sign statement is asserted.
+
+### 2026-12-03 20:53 UTC: all-rank formal row congruence and one-band transport
+
+Lean checked the full compact polynomial identity for every finite rank by the rectangular formal coefficient action and the two factorial-scaled jet rows. It uses only standard axioms. The transport from this exact formula to the actual analytic Wronskian is under a separate check. Lean also checked that a single accepted grouped Schur band implies the analytic sign wherever the band hypothesis holds, so different rank groupings can be combined without replaying the other bands.
+
+### 2026-12-03 21:01 UTC: verified grouped prefix and refined-window transport
+
+Lean checked analytic assembly of all existing grouped bands up through index 13 for ranks 42–44, with band 14 up to the exact cutoff retained as an explicit premise. Lean separately checked that the whole-quarter interpolation certificate remains valid when narrowed log windows are used in the Schur inequalities. Neither conditional declaration replaces the final-band test.
+
+### 2026-12-03 21:01 UTC: individual final bands for ranks 42–44
+
+The exact split-rank computation also passed at rank 44. Every last-band certificate is now checked separately. The three full-axis Lean modules that apply the grouped-prefix theorem to the separate last-band witnesses are undergoing independent verification.
+
+### Exact integer threshold diagnostic
+
+Lean verifies that once the two unsigned Schur slacks are strictly positive, the final integer score is accepted exactly when the supplied signed Legendre lower bound is at least the computed integer threshold. The division term is the floor of a nonnegative squared coupling divided by the positive gap. This is a diagnostic for refining failed bands, not an assertion that any additional rank is positive on the whole half-axis.
+
+### 2026-12-03 21:30 UTC: whole-axis signs for ranks 42–44
+
+Lean checked each rank's full analytic assembly and the aggregate for ranks 39–44. In particular, it now proves strict signs over the whole half-axis for ranks 42, 43 and 44 and yields the bounds m(42) ≤ 84, m(43) ≤ 86 and m(44) ≤ 88, not their exact minima. The proof combines the previously verified prefix with independently checked final-band certificates. It depends on the existing Andréief identity and native exact certificate computations. The remaining §4.1 ranks are 22–23, 28–32 and 45–311; the unified statement and full build are still pending.
+
+### 2026-12-03 21:46 UTC: actual analytic Φ tail and two arithmetic checkpoints
+
+Lean verifies the actual signed Wronskian of Φ at each finite rank p when X ≥ 144 and X ≥ p+2. The proof uses exact termwise congruence with the normalized Gaussian matrix, whose signed determinant has already been checked, and only the standard Lean axioms. The simultaneous p≤r wrapper remains a separate build target.
+
+The last previously unverified individual rank-28 leading-order replay also passed (q=27); the already split q=28 and earlier orders are exact arithmetic results. Whole-half-axis assembly for rank 28 still requires the separate coherent analytic bridge and exact checks.
+
+The coarse integer replay succeeds for ranks 307–311. The generic analytic transport from such a coarse certificate is also verified, but a separate actual assembly checking the row cutoff and covering the whole half-axis in this specific block remains a target.
+
+### 2026-12-03 21:59 UTC: whole-axis signs through the top of the gap
+
+Lean checked the analytic assembly for every rank 307–311. The proof combines the coarse arithmetic certificate with the independently checked cutoff to give whole-half-axis signs and m(r) ≤ 2r. The existing Andréief identity and named exact computations remain the nonstandard dependencies. The preceding ranges are still separate proof targets.
+
+### 2026-12-03 22:16 UTC: additional exact arithmetic coverage
+
+Lean checked the full shared grid at rank 22, every grouped Schur band for ranks 45–47, and the coarse test through K=42 for ranks 304–306. Each result here is a finite exact computation. The separate analytic assemblies still need to pass before any of these ranks are added to the whole-axis status.
+
+### 2026-12-03 22:31 UTC: analytic assembly for rank 22 and ranks 45–47
+
+Lean verified actual strict whole-half-axis signs for rank 22 and for the three ranks 45–47, using the earlier exact checks and the analytic bridges. The numerical bound follows from strict sign regularity; these results do not identify exact minima. The separate rank-22 exported inequality is still a build target. The remaining whole-axis ranks are 23, 28–32, and 48–306.
+
+The simultaneous Φ tail lemma is now also verified: at X ≥ max(144,r+2), every order p ≤ r has the strictly signed Wronskian of the original kernel. The theorem uses only standard Lean axioms.
+
+### 2026-12-03 22:46 UTC: whole-axis signs for ranks 304–306
+
+Lean checked the analytic assembly for every rank 304–306 using a coarse Schur certificate and exact cutoff. Together with the already verified ranks above, this covers every rank at least 304. It yields strict signs on the whole half-axis and m(r) ≤ 2r, not exact minima.
+
+The coarse-prefix transport and the independent final-band computation for ranks 301–303 are also verified. They still require the separate full analytic assembly including the exact cutoff before any claim for ranks 301–303.
+
+### 2026-12-03 23:01 UTC: whole-axis signs for ranks 296–300
+
+Lean checked the complete analytic assembly for every rank 296–300, establishing strict signs on the whole half-axis and m(r) ≤ 2r using the coarse Schur certificate and exact cutoff. It also checked the exact coarse arithmetic for ranks 288–289 and the exact prefix and final-band arithmetic for ranks 290–295. The latter blocks are not yet whole-axis results.
+
+### 2026-12-03 23:16 UTC: further whole-axis proofs
+
+Lean checked the full analytic assemblies for ranks 288–289 and 301–303. Together with the preceding proofs, the entire range from rank 296 upward is covered; rank 22 also has a separately checked export m(22) ≤ 44. A generic theorem now verifies how to combine a coarse certificate outside a finite exception list with separate signed proofs on those exceptions. It does not by itself establish any further whole-axis ranks.
+
+The separate exact analytic assembly for ranks 290–295 passed at 23:16 UTC, joining all verified upper blocks into complete coverage from rank 288 upward.
+
+### 2026-12-03 23:31 UTC: coverage from rank 285 upward
+
+Lean checked the exact coarse and exceptional-band arithmetic for ranks 285–287, then checked the full analytic assembly including the exact cutoff. These ranks now have strict whole-half-axis signs and m(r) ≤ 2r, not exact minima. Together with preceding results, every rank at least 285 is covered.
+
+### 2026-12-03 23:46 UTC: whole-axis signs for 23, 28 and 48–53
+
+The exact Lean builds checked strict signs on the whole half-axis for ranks 23, 28 and 48 through 53. They also checked m(23) ≤ 46 and m(28) ≤ 56. The rank-28 proof uses the split arithmetic certificate for its order-28 grid; the tested aggregate imports that split version. These results leave only ranks 29–32 and 54–284 in Theorem 4.1.
+
+### 2026-12-04 00:01 UTC: verified through rank 279
+
+Lean checked two independently certified exceptional bands and the coarse check on the remaining bands at ranks 279–284, then verified the complete analytic assembly. The proof gives strict whole-half-axis signs and m(r) ≤ 2r for these ranks. The verified upper coverage now starts at rank 279.
+
+### 2026-12-04 00:16 UTC: signed coarse-exception closure for ranks 276–278
+
+Lean verified the exact finite check and the actual whole-half-axis Wronskian
+sign theorem for ranks 276–278 (at integration level 2r and all orders p ≤ r).
+The coarse check excludes the K39 band, which is covered by independently
+signed enclosures, and the proof includes the checked cutoff and analytic tail.
+The whole-axis rank coverage is now 1–28, 33–53, and all ranks ≥276; gaps
+remain at 29–32 and 54–275. Full-library CI has not yet been verified.
+
+### 2026-12-04 00:31 UTC: whole-half-axis signs for ranks 54–56 and 273–275
+
+The exact fine chunks and the actual sign closure for 54–56 passed in Lean.
+The coarse-exception closure for 273–275 (with a separate K39 certificate)
+also passed after its exact finite certificate. Both include the checked
+analytic tail and yield the integration-order bound. Coverage now consists of
+1–28, 33–56, and ≥273; gaps are 29–32 and 57–272. Full CI is still open.
+
+### 2026-12-04 00:32 UTC: whole-half-axis signs for ranks 57–59
+
+Lean verified all fine chunks and the actual sign closure for 57–59. This
+covers all Wronskian orders and includes the tail; the integration-order
+bound follows in the same module. Coverage is 1–28, 33–59 and ≥273; gaps are
+29–32 and 60–272. Full CI has not yet been verified.
+
+### 2026-12-04 01:17 UTC: whole-half-axis signs for ranks 60–62, 256–258 and 269–272
+
+Lean verified actual signs for 256–258 using the signed K37 and K38 bands,
+the coarse check elsewhere, and the analytic tail. This also establishes
+the integration-order bound for those three ranks. The same proof scheme
+covers ranks 269–272 with independently signed K38 and K39 bands. Coverage
+is 1–28, 33–62, 256–258 and ≥269; gaps are 29–32, 63–255 and 259–268.
+The full fine-chunk closure for ranks 60–62 also passed, establishing
+strict signs and the integration-order bound across the entire half-axis. Full CI
+has not yet been verified.
+
+### 2026-12-04 01:31 UTC: whole-half-axis signs for ranks 253–255 and 266–268
+
+Lean verified actual whole-half-axis signs for ranks 253–255 and 266–268,
+with signed exceptions K36–38 and K38 respectively. Both proofs also
+establish the integration-order bound. Coverage is 1–28, 33–62,
+253–258 and ≥266; gaps are 29–32, 63–252 and 259–265. Full CI is open.
+
+### 2026-12-04 01:46 UTC: shifted determinant wedge
+
+Lean checked a conditional extension of the §6.2 wedge: at shift n ≥ r,
+each order p ≤ r may use any verified order q ≥ p with
+2q ≤ 2p+2(n−r)+1. Strict tail persistence supplies the contiguous minor
+and the already-proved minor criterion selects the even rows and columns.
+The theorem depends only on the standard Lean axioms. In particular no
+strict sign of an unverified rank is asserted at the original 2p level.
+
+### 2026-12-04 02:01 UTC: whole-half-axis signs for ranks 262–265
+
+Lean verified actual whole-half-axis signs for ranks 262–265, using the
+signed K37 and K38 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–62, 253–258 and ≥262; gaps are 29–32, 63–252 and 259–261. Full CI
+has not yet been verified.
+
+### 2026-12-04 02:16 UTC: whole-half-axis signs for ranks 250–252
+
+Lean verified actual whole-half-axis signs for ranks 250–252, using the
+signed K36–K38 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–62, 250–258 and ≥262; gaps are 29–32, 63–249 and 259–261. Full CI
+has not yet been verified.
+
+### 2026-12-04 02:32 UTC: whole-half-axis signs for ranks 63–65 and 259–261
+
+Lean verified the exact fine chunks and whole-half-axis sign closure for
+ranks 63–65, including the analytic tail, and the integration-order bound.
+The coarse-exception closure for ranks 259–261 also passed: separate
+K37 and K38 signed certificates cover the coarse exceptions. Coverage is
+1–28, 33–65 and ≥250. Gaps are 29–32 and 66–249. Full CI remains open.
+
+### 2026-12-04 02:46 UTC: whole-half-axis signs for ranks 247–249
+
+Lean verified actual whole-half-axis signs for ranks 247–249, using the
+signed K35–K37 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–65 and ≥247; gaps are 29–32 and 66–246. Full CI
+has not yet been verified.
+
+### 2026-12-04 03:01 UTC: whole-half-axis signs for ranks 66–68
+
+Lean verified the exact fine chunks and whole-half-axis sign closure for
+ranks 66–68, including the analytic tail, and the integration-order bound.
+Coverage is 1–28, 33–68 and ≥247; gaps are 29–32 and 69–246.
+Full CI has not yet been verified.
+
+### 2026-12-04 03:17 UTC: whole-half-axis signs for ranks 244–246
+
+Lean verified actual whole-half-axis signs for ranks 244–246, using the
+signed K35–K37 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–68 and ≥244; gaps are 29–32 and 69–243. Full CI
+has not yet been verified.
+
+### 2026-12-04 04:02 UTC: whole-half-axis signs for ranks 241–243
+
+Lean verified actual whole-half-axis signs for ranks 241–243, using the
+signed K35–K37 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–68 and ≥241; gaps are 29–32 and 69–240. Full CI
+has not yet been verified.
+
+### 2026-12-04 04:31 UTC: whole-half-axis signs for ranks 238–240
+
+Lean verified actual whole-half-axis signs for ranks 238–240, using the
+signed K34–K36 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–68 and ≥238; gaps are 29–32 and 69–237. Full CI
+has not yet been verified.
+
+### 2026-12-04 04:45 UTC: whole-half-axis signs for ranks 69–71
+
+Lean verified the exact fine chunks and whole-half-axis sign closure for
+ranks 69–71, including the analytic tail, and the integration-order bound.
+Coverage is 1–28, 33–71 and ≥238; gaps are 29–32 and 72–237.
+Full CI has not yet been verified.
+
+### 2026-12-04 05:02 UTC: whole-half-axis signs for ranks 72–74
+
+Lean verified the exact fine chunks and whole-half-axis sign closure for
+ranks 72–74, including the analytic tail, and the integration-order bound.
+Coverage is 1–28, 33–74 and ≥238; gaps are 29–32 and 75–237.
+Full CI has not yet been verified.
+
+### 2026-12-04 05:02 UTC: literal oscillation liminf (Lemma 3.2)
+
+Verified phi_derivative_sign_variation_liminf: the supremum count of strict,
+finite sign-alternating samples of the derivatives of the actual Φ on
+(0,∞), normalized by k log k, has liminf at least 2/π². All transitive
+Lean source dependencies agree with the exact base commit.
+
+Lean axiom trace: 'Nuttall.phi_derivative_sign_variation_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+The previously published inference to a lower bound on m(r) is separate and
+retains its stated literature dependence. Full CI is still pending.
+
+### 2026-12-04 05:16 UTC: whole-half-axis signs for ranks 235–237
+
+Lean verified actual whole-half-axis signs for ranks 235–237, using the
+signed K34–K36 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. Coverage is 1–28,
+33–74 and ≥235; gaps are 29–32 and 75–234. Full CI
+has not yet been verified.
+
+### 2026-12-04 05:31 UTC: whole-half-axis signs for ranks 78–80
+
+Lean verified actual signs on the whole half-axis for ranks 78–80, combining
+the signed fine bands K14–K20, coarse replay on the remaining bands, and
+the analytic tail. This also establishes the integration-order bound.
+Full CI has not yet been verified.
+
+### 2026-12-04 05:46 UTC: whole-half-axis signs for ranks 75–77
+
+Lean verified the exact fine chunks and whole-half-axis sign closure for
+ranks 75–77, including the analytic tail, and the integration-order bound.
+Coverage is 1–28, 33–80 and ≥235; gaps are 29–32 and 81–234.
+Full CI has not yet been verified.
+
+### 2026-12-04 05:46 UTC: whole-half-axis signs for ranks 232–234
+
+Lean verified actual whole-half-axis signs for ranks 232–234, using the
+signed K34–K36 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. The upper proved range is now ≥232. Full CI
+has not yet been verified.
+
+### 2026-12-04 06:01 UTC: whole-half-axis signs for ranks 81–83
+
+Lean verified actual signs on the whole half-axis for ranks 81–83, combining
+the signed fine bands K14–K20, coarse replay on the remaining bands, and
+the analytic tail. This also establishes the integration-order bound.
+Full CI has not yet been verified.
+
+### 2026-12-04 06:02 UTC: theta differential and boundary estimates for §6.2
+
+Lean verified the second-derivative identity for the actual decaying weighted
+theta half, including the factor 8 multiplying Φ, its derivative −1/2 at zero,
+and a common exponential envelope for its value and first derivative on
+the nonnegative half-line. The relevant axiom traces contain only propext,
+Classical.choice and Quot.sound. These are prerequisites for identifying
+the actual ξ coefficients; the Mellin identification and the sector
+positivity claim are not yet established.
+
+### 2026-12-04 06:17 UTC: conditional origin-witness and sector bridges
+
+Lean verified the rank-142 origin transfer: bounds on the 196 positive
+moment entries and the even derivative entries suffice for the exact signed
+witness; parity handles odd derivative entries exactly. The bounds on the
+actual moments and even derivatives are still missing.
+
+Lean also checked that a positive normalized Toeplitz section transfers to
+the preprint's actual moment determinant, using the existing canonical moment
+definitions and only standard axioms. Identifying the normalized coefficients
+of ξ and showing strict positivity of those sections remain separate.
+
+### 2026-12-04 06:18 UTC: whole-half-axis signs for ranks 229–231
+
+Lean verified actual whole-half-axis signs for ranks 229–231, using the
+signed K33–K35 bands, the coarse check elsewhere, and the analytic tail.
+This also establishes the integration-order bound. The upper proved range is now ≥229. Full CI
+has not yet been verified.
+
+### 2026-12-04 06:32 UTC: whole-half-axis signs for ranks 84–86
+
+Lean verified actual signs on the whole half-axis for ranks 84–86, combining
+the signed fine bands K14–K21, coarse replay on the remaining bands, and
+the analytic tail. This also establishes the integration-order bound.
+Full CI has not yet been verified.
+
+### 2026-12-04 06:32 UTC: analytic reductions for §5 and §6.2
+
+Lean verified two integrations by parts for the weighted theta transform
+under explicit integrability and boundary hypotheses, and a separate
+Gaussian and superexponential majorant. The synthesis of these estimates
+and identification with the completed zeta transform remain separate.
+
+Lean also verified positive-entry error transfer for the actual integrals
+in both rank-142 and rank-500 witnesses, conditional on their mesh error
+budgets. This is not a replay of the required mesh enclosures. The statements
+above have only the standard Lean axioms in their recorded traces.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 141–143, 226–228
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–86, 141–143, and ≥226. Open ranks: 29–32, 87–140 i 144–225. Full CI remains pending.
+
+### 2026-12-04 07:02 UTC: integrability and boundary terms from a tail bound
+
+Lean verified that an explicit superexponential envelope gives integrability
+and vanishing boundary terms for the weighted theta integration by parts.
+The remaining work is to instantiate the stated bounds for the actual
+kernels and identify the resulting integral with the completed zeta
+function. This is not a proof of coefficient positivity.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 87–89
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–89, 141–143, and ≥226. Open ranks: 29–32, 90–140 i 144–225. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 138–140, 223–225
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–89, 138–143, and ≥223. Open ranks: 29–32, 90–137 i 144–222. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 90–92
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–92, 138–143, and ≥223. Open ranks: 29–32, 93–137 i 144–222. Full CI remains pending.
+
+### 2026-12-04 07:46 UTC: actual weighted theta on the half-axis
+- Lean verified `momentXiTheta_actual_integral` for every real frequency, including all three unconditional integrability and infinity boundary estimates for the actual kernel. The independent majorant `phi_le_witness_doubleExp` is part of this verification. Both proofs use only standard Lean axioms.
+- This is the analytic integration-by-parts step of the §6.2 completed-zeta identification. The Mellin change of variables to Mathlib's completed zeta and the resulting Taylor coefficient identification are not yet verified.
+
+### 2026-12-04 08:01 UTC: finite arithmetic plus rigorous theta remainder
+- `witness_native_theta_dyadic_cut` verifies one grid unit of error from an explicit dyadic Gaussian stopping condition. `witnessNativeThetaState_total_containsReal` propagates this into a directed interval for the full infinite theta mass at one node. Lean reports only standard axioms for both.
+- This is not a replay of the concrete rank-142 or rank-500 arrays. The parameter-specific mass, transform, and derivative enclosures for §5 remain open.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 93–95, 135–137, 220–222
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–95, 135–143, and ≥220. Open ranks: 29–32, 96–134 i 144–219. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 132–134, 217–219
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–28, 33–95, 132–143, and ≥217. Open ranks: 29–32, 96–131 i 144–216. Full CI remains pending.
+
+### 2026-12-04 08:46 UTC: match the two Mellin kernel conventions
+- Lean verified `zeta_modified_mellin_kernel_exp_pos` and `zeta_modified_mellin_kernel_exp_neg`. For positive t, the actual half-axis kernel J matches the modified zeta Mellin kernel at exp(±4t), with their respective factors 2 exp(∓t). Both use only standard Lean axioms.
+- This is pointwise identification; the logarithmic integrals and coefficient relation in §6.2 have not yet passed.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 29–29, 96–98
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–29, 33–98, 132–143, and ≥217. Open ranks: 30–32, 99–131 i 144–216. Full CI remains pending.
+
+### 2026-12-04 09:01 UTC: split the completed-zeta Mellin integral
+- Lean verified `completedRiemannZeta₀_eq_logarithmic_halves`, identifying Mathlib's completed zeta regularization on the real axis with two half-axis integrals of the actual weighted theta series. The logarithmic change of variables, reflection, and normalization are checked with standard axioms only.
+- Combining into the cosh transform and connecting to the Taylor coefficients still require verified results.
+
+### 2026-12-04 09:16 UTC: uniform mass mesh checker soundness
+- Lean verified `witnessNativeMassMeshReplay_sound`. For any exact Boolean success and the stated input enclosures, every checked mass on the uniform mesh is within the stated dyadic error of its actual sampled kernel value. This includes the analytic tail at each node and uses only standard axioms.
+- No concrete Lean replay of the rank-142 or rank-500 arrays is claimed by this generic result. Their positive Fourier and remaining even-derivative enclosures are still open.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 99–101, 129–131, 214–216
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–29, 33–101, 129–143, and ≥214. Open ranks: 30–32, 102–128 i 144–213. Full CI remains pending.
+
+### 2026-12-04 09:46 UTC: directed rank-142 theta mesh inputs
+- Lean verified the starting interval and the exp(6/32768) and π boxes at the actual rank-142 working precision. The fast checker is definitionally equivalent to the original sound checker, with the exponential grid materialized once rather than per sample.
+- The concrete first eight arithmetic comparisons are running. No claim is made for all input masses, the Fourier moment enclosures, or the even negative-index jets.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 102–104, 126–128, 211–213
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–29, 33–104, 126–143, and ≥211. Open ranks: 30–32, 105–125 i 144–210. Full CI remains pending.
+
+### 2026-12-04 10:01 UTC: actual theta transform equals regularized xi
+- Lean verified `completedRiemannZeta₀_eq_momentXiTheta` and `momentXiPhi_eq_regularized_xi` for every real argument. The exact factors come from the earlier log substitution and two integrations by parts; only standard Lean axioms are used.
+- The remaining coefficient-series formalization is a separate argument, as are the sector and determinant positivity results. The actual rank-142 first-eight positive mass comparisons also passed in a local fixture, not a full mass replay.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 105–107, 123–125, 208–210
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–29, 33–107, 123–143, and ≥208. Open ranks: 30–32, 108–122 i 144–207. Full CI remains pending.
+
+### Real Xi series
+Lean has checked the interchange of the half-axis Phi integral with the real
+cosh Taylor series, using the established analytic superexponential majorant.
+The resulting moment series is unconditional on the real axis; identification
+with the convention for ξ coefficients and strict sector positivity are separate.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 30–30
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–107, 123–143, and ≥208. Open ranks: 31–32, 108–122 i 144–207. Full CI remains pending.
+
+### Identification with Riemann ξ
+Lean has checked the exact real Taylor series of the regularized ξ expression
+centered at 1/2, with coefficients 8·4^j times the normalized even theta moments.
+For complex s outside 0 and 1, the regularized expression agrees with the
+classical completed-zeta formula. This does not yet prove the sector signs.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 108–110, 120–122
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–110, 120–143, and ≥208. Open ranks: 31–32, 111–119 i 144–207. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 205–207
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–110, 120–143, and ≥205. Open ranks: 31–32, 111–119 i 144–204. Full CI remains pending.
+
+### Xi normalized minors and witness arithmetic
+Lean checked that the genuine real-axis xi coefficients equal the canonical
+normalized theta moments times the geometric factors. Positivity of the
+shifted minor is equivalent under that scaling; sector positivity is a
+separate obligation. Lean also checked that preparing fixed-point Taylor
+coefficients once preserves the exact exponential interval computation.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 111–113, 202–204
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–113, 120–143, and ≥202. Open ranks: 31–32, 114–119 i 144–201. Full CI remains pending.
+
+### Higher-precision witness machinery
+Lean has checked the actual Cauchy bound and strict omission budget for the
+negative-index origin theta jets, giving a rigorous conversion from the
+infinite even derivative sum to a finite one. The retained finite sum still
+requires exact interval replay. The prepared fixed-point mesh scan is now
+proved equivalent to the original scan, but has not yet been replayed on the
+entire witness mesh. The lower-endpoint certificate is not yet closed.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 144–146
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–113, 120–146, and ≥202. Open ranks: 31–32, 114–119 i 147–201. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 114–116, 147–149, 201–201
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–116, 120–149, and ≥201. Open ranks: 31–32, 117–119 i 150–200. Full CI remains pending.
+
+### Retained even origin jets
+Lean identified the integer polynomials with the actual even derivative
+terms at the origin and proved that the directed fixed-point sum encloses the
+retained terms. A separate exact test of the certificate-specific boxes and
+assembly with the analytic tail is still needed.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 117–119, 150–152, 198–200
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–152, and ≥198. Open ranks: 31–32 i 153–197. Full CI remains pending.
+
+### Origin jet enclosure
+Lean connected a checked finite box with the analytic error for omitted
+theta terms to bound the actual even derivative. Concrete certificate boxes
+and the positive Fourier branch remain separate obligations.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 162–164, 195–197
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–152, 162–164, and ≥195. Open ranks: 31–32, 153–161 i 165–194. Full CI remains pending.
+
+### Rank-142 mass transport and root enclosures
+Lean specialized the exact scan soundness to the actual kernel values on
+the 16,384-node grid. A local scan of the archived inputs passed; production
+Fourier enclosure and the final witness assembly still remain. Directed
+sine and cosine Taylor interval correctness has also been checked.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 153–155
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–155, 162–164, and ≥195. Open ranks: 31–32, 156–161 i 165–194. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 165–167
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–155, 162–167, and ≥195. Open ranks: 31–32, 156–161 i 168–194. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 156–158, 192–194
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–158, 162–167, and ≥192. Open ranks: 31–32, 159–161 i 168–191. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 159–161, 168–170, 189–191
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–30, 33–170, and ≥189. Open ranks: 31–32 i 171–188. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 31–31
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–31, 33–170, and ≥189. Open ranks: 32 i 171–188. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 186–188
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–31, 33–170, and ≥186. Open ranks: 32 i 171–185. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 171–173, 174–176
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–31, 33–176, and ≥186. Open ranks: 32 i 177–185. Full CI remains pending.
+
+
+### 2026-12-04: Rank-142 even origin derivative enclosures
+
+Lean replayed all 44 finite boxes and transported the bounds to actual even derivatives of the theta kernel at the origin, including the analytic theta-series tail. Odd jets are already handled by parity. The positive Fourier entries and final matrix certificate remain a separate task.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 177–179, 183–185
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–31, 33–179, and ≥183. Open ranks: 32 i 180–182. Full CI remains pending.
+
+
+### 2026-12-04: whole-half-axis signs for ranks 180–182
+
+Lean verified the exact replay and analytic transport on the whole half-axis.
+Coverage: 1–31, and ≥33. Open ranks: 32. Full CI remains pending.
+
+
+### 2026-12-04: Rank-142 witness reduced to positive moments
+
+Lean composed the even-jet enclosure, the parity proof for the odd jets and the determinant witness transfer. The resulting conditional theorem needs only the 196 positive moment enclosures to prove the rank-142 lower bound.
+
+
+### 2026-12-04: Rank-142 Fourier node weights
+
+Lean checked the concrete grid roots and scaling factor, the radix-two propagation, and the difference between each rounded weight and the exact six-unit-period quadrature weight. It also checked the one-unit error for both floor and truncation-toward-zero in signed rational products. The final moment recurrences and their archive comparison are still open.

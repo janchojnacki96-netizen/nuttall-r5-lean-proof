@@ -7,11 +7,13 @@ namespace Nuttall
 open Filter Set
 open scoped BigOperators
 
-private theorem shiftedOrthantIntegrand_perm {p : ℕ} (X : ℝ) (k : Fin p → ℕ)
+/-- The two alternating factors acquire the same sign under a node
+permutation, for any supplied moment family. -/
+theorem shiftedOrthantIntegrand_supplied_perm {p : ℕ} (X : ℝ) (f : Fin p → ℝ → ℝ)
     (u : Fin p → ℝ) (σ : Equiv.Perm (Fin p)) :
-    shiftedOrthantIntegrand X (fun i _ => shiftedMoment (k i)) (u ∘ σ) =
-      shiftedOrthantIntegrand X (fun i _ => shiftedMoment (k i)) u := by
-  let A := Matrix.of (fun i j : Fin p => shiftedMoment (k i) (u j))
+    shiftedOrthantIntegrand X (fun i _ => f i) (u ∘ σ) =
+      shiftedOrthantIntegrand X (fun i _ => f i) u := by
+  let A := Matrix.of (fun i j : Fin p => f i (u j))
   let V := Matrix.vandermonde (fun j => Real.exp (4*u j))
   have hV : Matrix.vandermonde (fun j => Real.exp (4*(u ∘ σ) j)) =
       V.submatrix σ id := by
@@ -31,10 +33,10 @@ private theorem shiftedOrthantIntegrand_perm {p : ℕ} (X : ℝ) (k : Fin p → 
   rw [show (ε * A.det) * (ε * V.det) = ε^2 * (A.det * V.det) by ring, he', one_mul]
 
 /-- On increasing nodes the Vandermonde and weight factors have positive sign. -/
-private theorem shiftedOrthantIntegrand_pos_of_eval {p : ℕ} {X : ℝ} {k : Fin p → ℕ}
+theorem shiftedOrthantIntegrand_supplied_pos_of_eval {p : ℕ} {X : ℝ} {f : Fin p → ℝ → ℝ}
     {u : Fin p → ℝ} (hu : StrictMono u)
-    (hdet : 0 < (Matrix.of (fun i j => shiftedMoment (k j) (u i))).det) :
-    0 < shiftedOrthantIntegrand X (fun i _ => shiftedMoment (k i)) u := by
+    (hdet : 0 < (Matrix.of (fun i j => f j (u i))).det) :
+    0 < shiftedOrthantIntegrand X (fun i _ => f i) u := by
   unfold shiftedOrthantIntegrand
   have hV : 0 < (Matrix.vandermonde (fun j => Real.exp (4*u j))).det := by
     rw [Matrix.det_vandermonde]
@@ -42,7 +44,7 @@ private theorem shiftedOrthantIntegrand_pos_of_eval {p : ℕ} {X : ℝ} {k : Fin
     exact sub_pos.2 (Real.exp_lt_exp.2 (by
       have := hu (Finset.mem_Ioi.1 hj)
       linarith))
-  have hA : 0 < (Matrix.of (fun i j => shiftedMoment (k i) (u j))).det := by
+  have hA : 0 < (Matrix.of (fun i j => f i (u j))).det := by
     rw [← Matrix.det_transpose]
     exact hdet
   have hwt : 0 < ∏ j, thetaOrthantWeight X (u j) := by
@@ -53,11 +55,11 @@ private theorem shiftedOrthantIntegrand_pos_of_eval {p : ℕ} {X : ℝ} {k : Fin
   exact mul_pos (mul_pos hA hV) hwt
 
 /-- The determinant signs in the central cube follow from the signs at strictly ordered nodes. -/
-theorem shiftedOrthantIntegrand_central_sign_of_evaluation {r p : ℕ}
+theorem shiftedOrthantIntegrand_central_sign_of_evaluation_at_cutoff {r p : ℕ} {B : ℝ}
     (heval : ∀ v : Fin p → ℝ, StrictMono v →
-      (∀ i, v i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      (∀ i, v i ∈ Ioo 0 B) →
       0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (v i))).det)
-    (X : ℝ) (u : Fin p → ℝ) (hu : ∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) :
+    (X : ℝ) (u : Fin p → ℝ) (hu : ∀ i, u i ∈ Ioo 0 B) :
     0 ≤ shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u ∧
     (Function.Injective u →
       0 < shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u) := by
@@ -65,9 +67,9 @@ theorem shiftedOrthantIntegrand_central_sign_of_evaluation {r p : ℕ}
   · let σ := Tuple.sort u
     have hstrict : StrictMono (u ∘ σ) :=
       (Tuple.monotone_sort u).strictMono_of_injective (hinj.comp σ.injective)
-    have hpos := shiftedOrthantIntegrand_pos_of_eval (X := X) hstrict
+    have hpos := shiftedOrthantIntegrand_supplied_pos_of_eval (X := X) hstrict
       (heval _ hstrict (fun i => hu (σ i)))
-    rw [shiftedOrthantIntegrand_perm] at hpos
+    rw [shiftedOrthantIntegrand_supplied_perm] at hpos
     exact ⟨hpos.le, fun _ => hpos⟩
   · have hV : (Matrix.vandermonde (fun j => Real.exp (4*u j))).det = 0 := by
       by_contra hv
@@ -77,6 +79,16 @@ theorem shiftedOrthantIntegrand_central_sign_of_evaluation {r p : ℕ}
     constructor
     · simp [shiftedOrthantIntegrand, hV]
     · exact fun h => (hinj h).elim
+
+theorem shiftedOrthantIntegrand_central_sign_of_evaluation {r p : ℕ}
+    (heval : ∀ v : Fin p → ℝ, StrictMono v →
+      (∀ i, v i ∈ Ioo 0 (shiftCriticalCutoff r)) →
+      0 < (Matrix.of (fun i j => shiftedMoment (2*r-p+j.val-1) (v i))).det)
+    (X : ℝ) (u : Fin p → ℝ) (hu : ∀ i, u i ∈ Ioo 0 (shiftCriticalCutoff r)) :
+    0 ≤ shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u ∧
+    (Function.Injective u →
+      0 < shiftedOrthantIntegrand X (fun i _ => shiftedMoment (2*r-p+i.val-1)) u) :=
+  shiftedOrthantIntegrand_central_sign_of_evaluation_at_cutoff heval X u hu
 
 /-- The central orthant integrand has the same positive sign for every
 injective tuple of nodes, independent of its ordering. On collisions it vanishes. -/

@@ -1,0 +1,79 @@
+import Nuttall.PointWitnessSharpRealTail
+import W5.PhiPositivity
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
+
+namespace Nuttall
+
+open scoped BigOperators
+
+private theorem rank142_cutoff_coordinate :
+    (3477:ℝ) ≤ Real.pi*Real.exp (4*(9570*(6/32768):ℝ)) := by
+  let c : ℝ := 4*(9570*(6/32768))
+  have hc : 0≤c := by norm_num [c]
+  have H := Real.sum_le_exp_of_nonneg hc 20
+  calc
+    _ ≤ (3.14159:ℝ)*(∑ j ∈ Finset.range 20, c^j/(j.factorial:ℝ)) := by
+      norm_num [c,Finset.sum_range_succ]
+    _ ≤ (3.14159:ℝ)*Real.exp c := mul_le_mul_of_nonneg_left H (by norm_num)
+    _ ≤ _ := mul_le_mul_of_nonneg_right
+      ((by norm_num : (3.14159:ℝ)≤3.14159265358979323846).trans Real.pi_gt_d20.le)
+      (Real.exp_nonneg _)
+
+private theorem rank142_cutoff_prefactor :
+    (6/32768:ℝ)*(4*(3477:ℝ)^3) ≤ Real.exp 18 := by
+  refine le_trans ?_ (Real.sum_le_exp_of_nonneg (by norm_num : (0:ℝ)≤18) 24)
+  norm_num [Finset.sum_range_succ]
+
+/-- At the first zero entry of the proposed rank-142 mass archive,
+an analytic bound already fits the actual grid-check allowance. The
+lemma itself requires no archive entries or machine computations. -/
+theorem rank142_mass_small_from_exact_cutoff {j : ℕ} (hj : 9570≤j) :
+    |(6/32768:ℝ)*W5.Phi ((j:ℝ)*(6/32768))| ≤ 1024/(2:ℝ)^5000 := by
+  let u := (j:ℝ)*(6/32768)
+  have hu : 0≤u := by dsimp [u]; positivity
+  have H : (9570:ℝ) ≤ (j:ℝ) := by exact_mod_cast hj
+  have hu' : (9570:ℝ)*(6/32768) ≤ u :=
+    mul_le_mul_of_nonneg_right H (by norm_num)
+  have hx : (3477:ℝ)≤Real.pi*Real.exp (4*u) :=
+    rank142_cutoff_coordinate.trans (mul_le_mul_of_nonneg_left
+      (Real.exp_le_exp.mpr (by linarith only [hu'])) Real.pi_pos.le)
+  have he : Real.exp (-3459) ≤ (2:ℝ)^(-4990:ℤ) := by
+    rw [← Real.rpow_intCast, Real.rpow_def_of_pos (by norm_num : (0:ℝ)<2)]
+    push_cast
+    apply Real.exp_le_exp.mpr
+    linarith only [Real.log_two_lt_d9]
+  rw [abs_of_nonneg (mul_nonneg (by norm_num) (W5.Phi_pos u hu).le)]
+  calc
+    _ ≤ (6/32768:ℝ)*(4*(3477:ℝ)^3*Real.exp (-3477)) :=
+      mul_le_mul_of_nonneg_left
+        (witness_phi_le_cubic_exp_of_coordinate_ge hu (by norm_num) hx) (by norm_num)
+    _ ≤ Real.exp 18*Real.exp (-3477) := by
+      rw [← mul_assoc]
+      exact mul_le_mul_of_nonneg_right rank142_cutoff_prefactor (Real.exp_nonneg _)
+    _ = Real.exp (-3459) := by rw [← Real.exp_add]; norm_num
+    _ ≤ (2:ℝ)^(-4990:ℤ) := he
+    _ = 1024/(2:ℝ)^5000 := by
+      rw [show (-4990:ℤ)=10-5000 by decide,zpow_sub₀ (by norm_num : (2:ℝ)≠0)]
+      rw [show (2:ℝ)^(10:ℤ)=1024 by norm_num]
+      exact congrArg (fun z : ℝ => 1024/z) (zpow_natCast (2:ℝ) 5000)
+
+theorem rank142_mass_zero_suffix_exact_cutoff (mass : ℕ → ℤ)
+    (hprefix : ∀ j<9570,
+      |(mass j:ℝ)/(2:ℝ)^5000-(6/32768:ℝ)*W5.Phi ((j:ℝ)*(6/32768))| ≤
+        1024/(2:ℝ)^5000)
+    (hzero : ∀ j, 9570≤j → j<16384 → mass j=0) :
+    ∀ j<16384,
+      |(mass j:ℝ)/(2:ℝ)^5000-(6/32768:ℝ)*W5.Phi ((j:ℝ)*(6/32768))| ≤
+        1024/(2:ℝ)^5000 := by
+  intro j hj
+  by_cases h : j<9570
+  · exact hprefix j h
+  · have H := le_of_not_gt h
+    rw [hzero j H hj, Int.cast_zero, zero_div, zero_sub, abs_neg]
+    exact rank142_mass_small_from_exact_cutoff H
+
+#print axioms rank142_mass_small_from_exact_cutoff
+#print axioms rank142_mass_zero_suffix_exact_cutoff
+
+end Nuttall

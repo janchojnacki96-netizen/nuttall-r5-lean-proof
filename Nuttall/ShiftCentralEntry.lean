@@ -200,9 +200,24 @@ theorem abs_shiftReflectionPower_entry_scalar_central_le_585 {M k : ℕ} {d t : 
     (fun {m} hm ht n => norm_scalar_central_shift_coeff_le_585 hm ht hsize hc hd
       (shiftCosine_sq_add_sq hd.le hd₁.le) hlarge n)
 
+/-- The angular mean version needed for individual parity layers.
+Unlike the inverse-root bounds, this applies to any layer size. -/
+theorem abs_shiftReflectionPower_entry_gaussianMean {M k : ℕ} {d t : ℝ}
+    (hd : 0 < d) (hd₁ : d < 1) (hk : 2*(k-1) ≤ M) (i j : Fin k)
+    (hi : (M:ℝ)/2-i.val ≤ t) (hj : (M:ℝ)/2-j.val ≤ t) :
+    |shiftReflectionPower M k d i j| ≤
+      shiftAngularGaussianMean (((M:ℝ)-2*t-2*t^2)*(shiftCosine d*d)^2) := by
+  have hc : 0 < shiftCosine d := by
+    apply Real.sqrt_pos.2
+    nlinarith [mul_pos (sub_pos.2 hd₁) (show 0 < 1+d by linarith)]
+  exact abs_shiftReflectionPower_entry_scalar_of_coeff hk i j hi hj
+    (fun {m} hm ht n => norm_scalar_central_shift_coeff_le_gaussianMean hm ht hc hd
+      (shiftCosine_sq_add_sq hd.le hd₁.le) n)
+
 #print axioms bilinearCoeff_symm
 #print axioms abs_shiftReflectionPower_entry_central
 #print axioms abs_shiftReflectionPower_entry_scalar_central
 #print axioms abs_shiftReflectionPower_entry_scalar_central_le_585
+#print axioms abs_shiftReflectionPower_entry_gaussianMean
 
 end Nuttall
