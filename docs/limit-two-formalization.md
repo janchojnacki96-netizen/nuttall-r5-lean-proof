@@ -1055,6 +1055,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   rzeczywistą bez ograniczenia jego części rzeczywistej;
   wyklucza bieguny Gamma przez niezerową część urojoną.
 
+- [LimitTwoMellinSaddleError](../Nuttall/LimitTwoMellinSaddleError.lean)
+  składa całą rzeczywistą zamrożoną całkę na prostej
+  z dwóch sprzężonych pionowych fragmentów i reszty.
+  Dla (x) i (z-z_+) w wystarczająco małym stałym
+  otoczeniu reszta w przeskalowanej mierze spełnia
+  (|E|le C e^{P+a(S_0-kappa)}), gdzie
+  (P=(a+3/2)log a+t, S_0=Re S(z_+,0)).
+  Obejmuje ruchomy dopełniający ogon osi, oba poziome
+  łączniki i kwadratowe obejście; nie korzysta z ich kompensacji.
+  Czynnik zmiany miary (a) i faza fragmentów są dokładne.
+  To jeszcze nie jest względne (o(1)) rzeczywistego modu.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -1086,8 +1098,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    symbolu sprawdzono też istnienie, jednoznaczność i jednostajne
    przesunięcie górnego siodła, jego lokalna całka Gaussa przy \(x\to0\)
    oraz wykładniczy ubytek na obejściu i osi poza otoczeniem siodła.
-   Pozostają osłony krótkich poziomych łączników i złożenie
-   lokalnej i odległej części w jednostajne (11.3), ruchome maksimum,
+   Po dokładnym złożeniu konturu z osłonami łączników pozostają
+   względna normalizacja w (11.3), ruchome maksimum,
    kontrola fazy i pozostałych modów oraz więcej niż a zmian znaku
    na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.

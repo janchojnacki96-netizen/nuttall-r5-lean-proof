@@ -90,9 +90,9 @@ theorem tendsto_actual_upper_phase_hessian {ι : Type*} {l : Filter ι}
 tending to the upper base saddle. Expanding factors are normalized
 out before integration. The assumptions name exactly the physical
 RR, critical scale, and limiting Hessian. -/
-theorem tendsto_actual_upper_local_gaussian {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
+private theorem tendsto_actual_upper_local_gaussian_small_radius {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (T : ℝ) :
-    ∃ δ > (0:ℝ), ∀ {q r : ι → ℕ} {t x : ι → ℝ} {w : ι → ℂ},
+    ∃ δ > (0:ℝ), δ≤mellinSaddleHeight/8 ∧ ∀ {q r : ι → ℕ} {t x : ι → ℝ} {w : ι → ℂ},
       Tendsto q l atTop → Tendsto (fun i => criticalWindowRadius (q i)) l atTop →
       Tendsto x l (𝓝 0) → Tendsto w l (𝓝 mellinBaseUpperSaddle) →
       (∀ᶠ i in l, q i+1<r i ∧ reverseSignRegular (psi (2*q i)) (r i) ∧
@@ -114,7 +114,7 @@ theorem tendsto_actual_upper_local_gaussian {ι : Type*} {l : Filter ι} [l.IsCo
   have hc : 0<c := half_pos mellinSaddleHeight_pos
   have hRdisk : 0<mellinSaddleHeight/8 := by positivity [mellinSaddleHeight_pos]
   have hδ : 0<δ := lt_min hδ₀ hRdisk
-  refine ⟨δ,hδ,?_⟩
+  refine ⟨δ,hδ,min_le_right ..,?_⟩
   intro q r t x w hq ha hx hw hRR hess
   let a : ι → ℕ := fun i => criticalWindowRadius (q i)
   let D : ℂ := mellinBasePhaseZZ mellinBaseUpperSaddle/2
@@ -213,8 +213,52 @@ theorem tendsto_actual_upper_local_gaussian {ι : Type*} {l : Filter ι} [l.IsCo
     A i y*Complex.exp ((a i:ℂ)*E i y)
   rw [indicator_of_mem hy,indicator_of_mem hy]
 
+/-- The local limit with the physical Hessian identified independently. -/
+theorem tendsto_actual_upper_local_gaussian {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
+    (T : ℝ) :
+    ∃ δ > (0:ℝ), ∀ {q r : ι → ℕ} {t x : ι → ℝ} {w : ι → ℂ},
+      Tendsto q l atTop → Tendsto (fun i => criticalWindowRadius (q i)) l atTop →
+      Tendsto x l (𝓝 0) → Tendsto w l (𝓝 mellinBaseUpperSaddle) →
+      (∀ᶠ i in l, q i+1<r i ∧ reverseSignRegular (psi (2*q i)) (r i) ∧
+        t i∈Ioc (0:ℝ) T ∧ mellinPerturbedPhaseZ (q i) (t i) (x i) (w i)=0) →
+      Tendsto (fun i => iteratedDeriv 2 (mellinPerturbedPhase (q i) (t i) (x i)) (w i)/2)
+        l (𝓝 (mellinBasePhaseZZ mellinBaseUpperSaddle/2)) →
+      Tendsto (fun i =>
+        let a := criticalWindowRadius (q i)
+        let F := mellinPerturbedPhase (q i) (t i) (x i)
+        (Real.sqrt (a:ℝ)) • (∫ y : ℝ in -δ..δ,
+          mellinLocalAmplitude a (w i+(y:ℂ)*Complex.I) (x i)*
+            Complex.exp ((a:ℂ)*(F (w i+(y:ℂ)*Complex.I)-F (w i))))) l
+        (𝓝 (mellinAmplitudeCenter*
+          ((Real.pi:ℂ)/(mellinBasePhaseZZ mellinBaseUpperSaddle/2))^(1/2:ℂ))) := by
+  obtain ⟨δ,hδ,_,H⟩ := tendsto_actual_upper_local_gaussian_small_radius (l:=l) T
+  exact ⟨δ,hδ,H⟩
+
 /-- The actual local Gaussian under physical RR, with the scale and
 limiting Hessian discharged by the independent checked estimates. -/
+theorem tendsto_actual_upper_local_gaussian_of_RR_small_radius {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
+    (T : ℝ) :
+    ∃ δ > (0:ℝ), δ≤mellinSaddleHeight/8 ∧ ∀ {q r : ι → ℕ} {t x : ι → ℝ} {w : ι → ℂ},
+      Tendsto q l atTop →
+      Tendsto x l (𝓝 0) → Tendsto w l (𝓝 mellinBaseUpperSaddle) →
+      (∀ᶠ i in l, q i+1<r i ∧ reverseSignRegular (psi (2*q i)) (r i) ∧
+        t i∈Ioc (0:ℝ) T ∧ mellinPerturbedPhaseZ (q i) (t i) (x i) (w i)=0) →
+      Tendsto (fun i =>
+        let a := criticalWindowRadius (q i)
+        let F := mellinPerturbedPhase (q i) (t i) (x i)
+        (Real.sqrt (a:ℝ)) • (∫ y : ℝ in -δ..δ,
+          mellinLocalAmplitude a (w i+(y:ℂ)*Complex.I) (x i)*
+            Complex.exp ((a:ℂ)*(F (w i+(y:ℂ)*Complex.I)-F (w i))))) l
+        (𝓝 (mellinAmplitudeCenter*
+          ((Real.pi:ℂ)/(mellinBasePhaseZZ mellinBaseUpperSaddle/2))^(1/2:ℂ))) := by
+  obtain ⟨δ,hδ,hδ',H⟩ := tendsto_actual_upper_local_gaussian_small_radius (l:=l) T
+  refine ⟨δ,hδ,hδ',?_⟩
+  intro q r t x w hq hx hw hRR
+  exact H hq (tendsto_criticalWindowRadius_atTop.comp hq) hx hw hRR
+    (tendsto_actual_upper_phase_hessian (x:=x) T hq hw
+      (hRR.mono (fun _ h => ⟨h.1,h.2.1,h.2.2.1⟩)))
+
+/-- The local limit with both scale and Hessian supplied by the physical estimates. -/
 theorem tendsto_actual_upper_local_gaussian_of_RR {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (T : ℝ) :
     ∃ δ > (0:ℝ), ∀ {q r : ι → ℕ} {t x : ι → ℝ} {w : ι → ℂ},
@@ -230,15 +274,13 @@ theorem tendsto_actual_upper_local_gaussian_of_RR {ι : Type*} {l : Filter ι} [
             Complex.exp ((a:ℂ)*(F (w i+(y:ℂ)*Complex.I)-F (w i))))) l
         (𝓝 (mellinAmplitudeCenter*
           ((Real.pi:ℂ)/(mellinBasePhaseZZ mellinBaseUpperSaddle/2))^(1/2:ℂ))) := by
-  obtain ⟨δ,hδ,H⟩ := tendsto_actual_upper_local_gaussian (l:=l) T
-  refine ⟨δ,hδ,?_⟩
-  intro q r t x w hq hx hw hRR
-  exact H hq (tendsto_criticalWindowRadius_atTop.comp hq) hx hw hRR
-    (tendsto_actual_upper_phase_hessian (x:=x) T hq hw
-      (hRR.mono (fun _ h => ⟨h.1,h.2.1,h.2.2.1⟩)))
+  obtain ⟨δ,hδ,_,H⟩ := tendsto_actual_upper_local_gaussian_of_RR_small_radius (l:=l) T
+  exact ⟨δ,hδ,H⟩
 
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.tendsto_actual_upper_local_gaussian
 
 #print axioms Nuttall.LimitTwo.tendsto_actual_upper_local_gaussian_of_RR
+
+#print axioms Nuttall.LimitTwo.tendsto_actual_upper_local_gaussian_of_RR_small_radius

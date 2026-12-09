@@ -60,14 +60,15 @@ private theorem axialWeight_integrable :
 smaller than the reference exp(a*S(z₊)). The original scalar
 normalization is kept explicit. No finite truncation of the tail is
 assumed. -/
-theorem eventually_frozenMellin_positive_axial_tail_of_RR (T b X δ : ℝ)
+theorem eventually_frozenMellin_positive_axial_subset_of_RR (T b X δ : ℝ)
     (hb : 0<b) (hδ : 0<δ) (hδ' : δ<mellinSaddleHeight) :
     ∃ C κ : ℝ, 0<C ∧ 0<κ ∧ ∀ᶠ q : ℕ in atTop,
       ∀ r>q+1, reverseSignRegular (psi (2*q)) r →
         ∀ t∈Ioc (0:ℝ) T, ∀ Z > (0:ℝ),
           let a := criticalWindowRadius q
           |mellinModePhaseCoordinate a Z t|≤X →
-          ‖∫ y in {y : ℝ | b≤y ∧ δ≤|y-mellinSaddleHeight|},
+          ∀ V : Set ℝ, MeasurableSet V → V⊆{y : ℝ | b≤y ∧ δ≤|y-mellinSaddleHeight|} →
+          ‖∫ y in V,
              frozenMellinIntegrand (Finset.range (q+1)) q a t Z ((a:ℂ)*((y:ℂ)*Complex.I))‖ ≤
             C*Real.exp (((a:ℝ)+3/2)*Real.log (a:ℝ)+t+
               (a:ℝ)*((mellinBasePhase mellinBaseUpperSaddle 0).re-κ)) := by
@@ -91,7 +92,7 @@ theorem eventually_frozenMellin_positive_axial_tail_of_RR (T b X δ : ℝ)
   filter_upwards [hA.eventually HC,
     hA.eventually ((tendsto_natCast_atTop_atTop (R:=ℝ)).eventually (eventually_ge_atTop (10/b))),
     eventually_frozenThetaInverseSymbol_exp_small_of_RR T b κ hb hκ,eventually_criticalFloor_bounds]
-      with q HA HL HS HF r hr hRR t ht Z hZ a hx
+      with q HA HL HS HF r hr hRR t ht Z hZ a hx V hVm hVU
   let x := mellinModePhaseCoordinate a Z t
   let P := ((a:ℝ)+3/2)*Real.log (a:ℝ)+t
   let F (y : ℝ) := frozenMellinIntegrand (Finset.range (q+1)) q a t Z ((a:ℂ)*((y:ℂ)*Complex.I))
@@ -158,17 +159,43 @@ theorem eventually_frozenMellin_positive_axial_tail_of_RR (T b X δ : ℝ)
         unfold B g
         rw [← HBex]
         ring
-  have HGae : ∀ᵐ y ∂volume.restrict U, ‖F y‖≤B*g y :=
-    (ae_restrict_iff' hUm).mpr (Eventually.of_forall Hnorm)
-  change ‖∫ y in U, F y‖≤_
-  have Hn := norm_integral_le_of_norm_le (hGU.const_mul B) HGae
+  have HGae : ∀ᵐ y ∂volume.restrict V, ‖F y‖≤B*g y :=
+    (ae_restrict_iff' hVm).mpr (Eventually.of_forall (fun y hy => Hnorm y (hVU hy)))
+  change ‖∫ y in V, F y‖≤_
+  have Hn := norm_integral_le_of_norm_le ((hGU.mono_set hVU).const_mul B) HGae
   rw [integral_const_mul] at Hn
-  refine Hn.trans ?_
+  have hg₀ : 0≤ᵐ[volume.restrict U] g :=
+    (ae_restrict_iff' hUm).mpr (Eventually.of_forall (fun y hy => by
+      have hy₀ : 0<y := hb.trans_le hy.1
+      unfold g; positivity))
+  have HJ : (∫ y in V, g y) ≤ J := setIntegral_mono_set hGU hg₀ (Eventually.of_forall hVU)
+  refine Hn.trans ((mul_le_mul_of_nonneg_left HJ hB.le).trans ?_)
   change B*J≤C'*Real.exp (P+(a:ℝ)*(S₀-κ))
   calc
     _ ≤ B*(1+|J|) := mul_le_mul_of_nonneg_left (by linarith only [le_abs_self J]) hB.le
     _ = _ := by unfold B C'; rw [Real.exp_sub,Real.exp_neg]; ring
 
+theorem eventually_frozenMellin_positive_axial_tail_of_RR (T b X δ : ℝ)
+    (hb : 0<b) (hδ : 0<δ) (hδ' : δ<mellinSaddleHeight) :
+    ∃ C κ : ℝ, 0<C ∧ 0<κ ∧ ∀ᶠ q : ℕ in atTop,
+      ∀ r>q+1, reverseSignRegular (psi (2*q)) r →
+        ∀ t∈Ioc (0:ℝ) T, ∀ Z > (0:ℝ),
+          let a := criticalWindowRadius q
+          |mellinModePhaseCoordinate a Z t|≤X →
+          ‖∫ y in {y : ℝ | b≤y ∧ δ≤|y-mellinSaddleHeight|},
+             frozenMellinIntegrand (Finset.range (q+1)) q a t Z ((a:ℂ)*((y:ℂ)*Complex.I))‖ ≤
+            C*Real.exp (((a:ℝ)+3/2)*Real.log (a:ℝ)+t+
+              (a:ℝ)*((mellinBasePhase mellinBaseUpperSaddle 0).re-κ)) := by
+  obtain ⟨C,κ,hC,hκ,H⟩ := eventually_frozenMellin_positive_axial_subset_of_RR T b X δ hb hδ hδ'
+  refine ⟨C,κ,hC,hκ,?_⟩
+  filter_upwards [H] with q HQ r hr hRR t ht Z hZ a hx
+  have HH : Measurable (fun y : ℝ => |y-mellinSaddleHeight|) := by fun_prop
+  exact HQ r hr hRR t ht Z hZ hx _
+    ((measurableSet_le measurable_const measurable_id).inter (measurableSet_le measurable_const HH))
+    (Subset.rfl)
+
 end Nuttall.LimitTwo
 
 #print axioms Nuttall.LimitTwo.eventually_frozenMellin_positive_axial_tail_of_RR
+
+#print axioms Nuttall.LimitTwo.eventually_frozenMellin_positive_axial_subset_of_RR
