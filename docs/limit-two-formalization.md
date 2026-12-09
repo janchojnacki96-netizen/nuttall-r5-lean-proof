@@ -949,8 +949,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   W fazie chodzi o część urojoną wybranej sumy logarytmów,
   bez redukcji modulo \(2\pi\); zachowuje osłonę \(D_vM_q\).
   Moduł ma dolną osłonę \(\exp(-4qR_q/(av))\)
-  i górną \(E_q\exp(K_q/(av))\). Pozostaje osobno
-  ciągłość wyboru tej samej gałęzi względem \(t\).
+  i górną \(E_q\exp(K_q/(av))\).
+- [LimitTwoJacobiLogContinuity](../Nuttall/LimitTwoJacobiLogContinuity.lean)
+  dowodzi ciągłości względem czasu tej samej kanonicznej gałęzi
+  z (9.4). Jej wartość jest całką z radialnego ilorazu
+  pochodnej i wielomianu z rzeczywistymi współczynnikami
+  Cramera. Na zwartym promieniu i lokalnie zwartym przedziale
+  czasu zachodzi wspólna dominacja; nie zakładamy etykiet
+  pierwiastków ani ich prostoty.
+- [LimitTwoJacobiCanonicalTime](../Nuttall/LimitTwoJacobiCanonicalTime.lean)
+  identyfikuje iloraz z (9.5) z rzeczywistą pochodną w czasie
+  wybranej gałęzi. Lokalnie różnica ciągłego logarytmu mieści
+  się w pasie logarytmu głównego, więc nie ma skoku o okres.
 
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
@@ -974,8 +984,8 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    (9.1) i utożsamienie z rzeczywistym symbolem są sprawdzone.
    Ilościowe (9.5), liczenie pierwiastków i wniosek \(M_q=o(a)\) z (9.2)
    są sprawdzone. Pochodne i gałąź względem położenia z (9.3) są sprawdzone.
-   Osłony osiowe z (9.4) są sprawdzone. Pozostaje ciągłość
-   wybranej gałęzi względem czasu.
+   Osłony osiowe i ciągłość wybranej gałęzi z (9.4) są sprawdzone;
+   sprawdzono jej identyfikację z pochodną w (9.5).
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2) i dokładną inwersję (11.1)
