@@ -9,7 +9,7 @@ namespace Nuttall.LimitTwo
 open MeasureTheory Filter
 open scoped Topology
 
-private theorem deriv_deriv_log_of_pos {Z : ℝ → ℝ} {t A B : ℝ}
+theorem deriv_deriv_log_of_pos {Z : ℝ → ℝ} {t A B : ℝ}
     (ht : 0 < Z t) (h1 : HasDerivAt Z A t) (h2 : HasDerivAt (deriv Z) B t)
     (hnear : ∀ᶠ x in 𝓝 t, DifferentiableAt ℝ Z x) :
     deriv (deriv (fun x => Real.log (Z x))) t = B/Z t-(A/Z t)^2 := by

@@ -602,9 +602,21 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   masy Z_c, z tym samym dodatnim prefaktorem w obu
   całkach. Tu sprawdzono także dokładne zerowanie masy
   poza przesuniętym obszarem. Build 2889 zadań,
-  tylko standardowe aksjomaty. Pozostają dwukrotne
-  różniczkowanie masy pod całką, przypadek zer w
-  pochodnych gęstości oraz złożenie całej (8.2).
+  tylko standardowe aksjomaty.
+  [LimitTwoTodaCentralNodeJets](../Nuttall/LimitTwoTodaCentralNodeJets.lean)
+  dowodzi istnienia i łącznej ciągłości dwóch pochodnych
+  fizycznej gęstości także na jej ruchomych ścianach.
+  [LimitTwoTodaCentralDerivatives](../Nuttall/LimitTwoTodaCentralDerivatives.lean)
+  wykonuje dwukrotne różniczkowanie pod całką, po czym
+  składa pełne centralne (8.2), kontrolując osobno
+  zera prefaktora i węzły poza nośnikiem; ściany
+  równości mają zerową miarę. [LimitTwoTodaCentralScale](../Nuttall/LimitTwoTodaCentralScale.lean)
+  następnie ustala wspólne B=log q, niezależne od t,
+  i daje −(log Z_c)″ ≤ C q²/log²q jednostajnie dla
+  0<t≤T i wszystkich rozmiarów od 1 do q+1, bez RR.
+  Build 2892 zadania, tylko standardowe aksjomaty.
+  To oszacowanie dotyczy centralnej masy pierwszego
+  modelu; pełna masa z ogonem i pełna theta osobno.
 - **§8, ogon po przesunięciu współrzędnych.**
   [LimitTwoTodaTailDerivative](../Nuttall/LimitTwoTodaTailDerivative.lean)
   sprawdza pierwsze dwie pochodne czynnika
