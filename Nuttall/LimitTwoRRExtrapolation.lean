@@ -6,7 +6,8 @@ import Nuttall.LimitTwoDiscreteConcavity
 /-! The full theta side of (6.2), with no division by a possible zero. -/
 namespace Nuttall.LimitTwo
 
-private theorem kSign_sq (n : ℕ) : kernelMinorSign n ^ 2 = 1 := by
+/-- The Hankel orientation has square one. -/
+theorem kSign_sq (n : ℕ) : kernelMinorSign n ^ 2 = 1 := by
   unfold kernelMinorSign
   rw [← pow_mul]
   simp
@@ -17,7 +18,8 @@ private theorem kSign_succ (n : ℕ) :
   simp only [← Nat.choose_two_right]
   rw [show (n+1).choose 2 = n + n.choose 2 by simp [Nat.choose_succ_succ' n 1], pow_add]
 
-private theorem kSign_adjacent_mul (k : ℕ) :
+/-- Neighboring Hankel orientations in the Toda relation have product −1. -/
+theorem kSign_adjacent_mul (k : ℕ) :
     kernelMinorSign k * kernelMinorSign (k+2) = -1 := by
   rw [kSign_succ (k+1), kSign_succ k, pow_succ]
   calc

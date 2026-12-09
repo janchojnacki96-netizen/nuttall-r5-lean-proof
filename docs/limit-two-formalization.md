@@ -579,6 +579,21 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   `m=2q`, `q≥3`, `p≤q+1` i pod podanymi warunkami na B.
   Nie jest to oszacowanie drugiej pochodnej logarytmu całej całki
   centralnej ani jej ogona.
+- **§8, dokładna tożsamość Toda.**
+  [LimitTwoTodaJetDerivatives](../Nuttall/LimitTwoTodaJetDerivatives.lean)
+  oblicza dwie pochodne dokładnie: najpierw wymiana
+  ostatniej kolumny, potem ostatniego wiersza, bo
+  inne składniki znikają przez powtórzenie kolumny
+  lub wiersza. [LimitTwoTodaJetCondensation](../Nuttall/LimitTwoTodaJetCondensation.lean)
+  używa już zweryfikowanego Desnanota–Jacobiego.
+  [LimitTwoSignedToda](../Nuttall/LimitTwoSignedToda.lean)
+  daje λ=−(log P)″ z właściwą orientacją i wymaga
+  dodatniego P przed przejściem do logarytmu. Dla
+  pełnej theta w założonym zakresie ścisły znak i
+  niezerowanie wynikają z RR na rzeczywistym poziomie m.
+  Wykazano też gładkość wszystkich całek pierwszego modu.
+  Build 3723 zadania, tylko standardowe aksjomaty.
+  Nie jest to jeszcze ilościowa osłona (8.1).
 - **§8.2, przeniesienie punktowej krzywizny na całkę.**
   [LimitTwoTodaCurvatureIntegral](../Nuttall/LimitTwoTodaCurvatureIntegral.lean)
   dowodzi dolnego oszacowania drugiej pochodnej logarytmu
@@ -830,9 +845,11 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    w tym jednostronny niski licznik pod RR i oba prawdziwe mianowniki.
    Nie wyprowadzano tu silniejszej wersji porównania (6.1)
    dla dowolnych deficytów i dowolnych zestawów pominiętych kolumn.
-3. **§§8–9:** tożsamość Toda i ilościowa kontrola krzywizn do indeksu q
-   włącznie; utożsamienie symbolu z wielomianem charakterystycznym
-   i kontrola resolwenty.
+3. **§§8–9:** dokładna tożsamość Toda i ilościowa krzywizna
+   centralnej masy modelu są sprawdzone. Pozostają kontrola
+   pełnej masy z ogonem i przeniesienie na pełną theta
+   aż do indeksu q, utożsamienie symbolu z wielomianem
+   charakterystycznym i kontrola resolwenty.
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2). Pozostają jednostajne
