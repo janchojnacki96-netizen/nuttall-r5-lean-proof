@@ -89,7 +89,9 @@ private theorem shiftCorrection_rowsum {M k : ℕ} (hk : 2*(k-1) ≤ M)
   have hg := hfinite.trans (sum_shift_gaussian_le k (show (0:ℝ) < (M:ℝ)+1 by positivity))
   linarith only [hg, hd]
 
-private theorem shiftCorrection_colsum {M k : ℕ} (hk : 2*(k-1) ≤ M)
+/-- The column sum also controls entrywise perturbations of the
+corrected shifted core, in addition to the operator norm. -/
+theorem shiftCorrection_colsum {M k : ℕ} (hk : 2*(k-1) ≤ M)
     {d : ℝ} (hd : 0 ≤ d) (j : Fin k) :
     (∑ i : Fin k, shiftCorrectionMatrix M k d i j) ≤
       (1+Real.sqrt (Real.pi*((M:ℝ)+1)))/2 := by

@@ -347,9 +347,19 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   jednowymiarowego. Na ogonie dodatkowy czynnik jest ≥2
   i skraca koszt ×2 osłony. Dolna masa odniesienia używa
   oryginalnej sekcji, bez dodatkowego węzła.
-  Nadal potrzebna jest ilościowa kontrola podpisanych mas
-  na wspólnej kostce; margines operatorowy gwarantuje znak,
-  lecz sam z siebie nie daje potrzebnej jednostajnej stałej.
+  [LimitTwoShiftEntryMass](../Nuttall/LimitTwoShiftEntryMass.lean)
+  daje rzeczywistą wersję (3.4) dla sumy modułów wpisów:
+  przy `g=M−2(k−1)≥0` osłona ma czynnik
+  `16 b⁻² exp(−bg/2)` razy
+  `exp(−b√M/32)+2/(√(1−b²)b√M)`. Zachowano poprawkę
+  dokładnie przez czynnik `1+u(1+√(π(M+1)))/(M+1)`,
+  używając istniejącej gaussowskiej sumy po kolumnach.
+  Osłona obejmuje wszystkie początkowe bloki odpowiedniej
+  pełnej rodziny potrzebnej kofaktorom, nie samo dowolne
+  pominięcie w macierzy ewaluacyjnej. Nadal potrzebne są:
+  porównanie logarytmów wyznaczników, odzyskanie pominiętych
+  minorów przez wagi kanoniczne i ilościowa kontrola
+  podpisanych mas na wspólnej kostce.
   Dla licznika deficytu 1 (`m=2P−1`) ostatni blok ma
   `g=m−P−k=−1` przy `k=P`, podczas gdy osłona przesunięć
   w (3.4) zakłada `g≥0`. Zamiast jej rozszerzać bez dowodu,
