@@ -284,6 +284,17 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   Znak na całym obszarze nie jest zakładany. Sprawdzono cel
   modułu wraz z raportami aksjomatów; tożsamość korzysta z
   istniejącego `Literature.andreief`.
+  [LimitTwoModeCofactorBudget](../Nuttall/LimitTwoModeCofactorBudget.lean)
+  przekształca budżet kostki na rzeczywisty i składa go z ogonem
+  w iloraz `(Hⱼ+ε)/(1−ε)`. Jedną listę jawnych warunków
+  podstawia zarówno do kolumny `C_{q,j}/C_{q,0}`
+  (P=q−1, n=q−1), jak i do brzegowego `d_j`
+  (P=q, n=q−2, wykładnik budżetu j+1).
+  Pełny budżet ma łatwiejszą obwiednię
+  `[1+(1+αU)j]·K^j/j!`, gdzie `U=n+P`, `α=3/(n+1)`,
+  `κ` to oszacowanie odwrotnego momentu, a `K=max(P,PUκ)`.
+  Lokalny cel tego modułu przeszedł, a sam budżet i jego
+  skrót używają wyłącznie aksjomatów standardowych.
   Pozostają asymptotyczne odcięcie, stałe i znaki liczników
   w (5.1)–(5.2). Transfer na oba bloki pełnej theta oraz
   jej skalar w (7.4) to niezależny obowiązek.

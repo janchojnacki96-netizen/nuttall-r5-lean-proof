@@ -293,7 +293,7 @@ noncomputable def modeCofactorExteriorMass {p : ℕ} (X B : ℝ) (n : ℕ) (j : 
   ∫ u in {u : Fin p → ℝ | ∃ i, B < u i}, modeCofactorDensity X n j u
     ∂(Measure.pi (fun _ : Fin p => volume.restrict (Ioi (0:ℝ))))
 
-private theorem modeCofactor_restrict_cube (p : ℕ) (B : ℝ) :
+theorem modeCofactor_restrict_cube (p : ℕ) (B : ℝ) :
     (Measure.pi (fun _ : Fin p => volume.restrict (Ioi (0:ℝ)))).restrict (Iic fun _ => B) =
       volume.restrict (Icc (fun _ : Fin p => (0:ℝ)) (fun _ => B)) := by
   have hμ : (Measure.pi (fun _ : Fin p => volume.restrict (Ioi (0:ℝ)))) =
