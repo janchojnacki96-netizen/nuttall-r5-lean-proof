@@ -11,7 +11,7 @@ open scoped BigOperators
 noncomputable def firstModeSignedAuxJet (j : ℕ) (s : ℝ) : ℝ :=
   auxiliaryWeightedSummand (auxiliaryDerivativePolynomial j) 1 s
 
-private theorem firstMode_power_pair_integrable (k j : ℕ) {t : ℝ} (ht : 0 ≤ t) :
+theorem firstMode_power_pair_integrable (k j : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     IntegrableOn (fun s => (s-t)^k * firstModeSignedAuxJet j s) (Ici t) := by
   obtain ⟨C, hC⟩ : ∃ C : ℝ, ∀ s ≥ 0, ‖firstModeSignedAuxJet j s‖ ≤ C * Real.exp (-s) := by
     exact ⟨_, fun s hs => auxiliaryWeightedSummand_le_exponential

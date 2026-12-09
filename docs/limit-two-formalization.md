@@ -300,9 +300,22 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   sprawdza całkowalność wszystkich par i przenosi tę samą
   normalizację na wyznacznik rozdzielonych momentów pierwszego
   modu (z czynnikiem `p!` po stronie wyznacznika). Korzysta
-  z istniejącej tożsamości `Literature.andreief`. Pozostało
-  utożsamienie tych momentów z pochodnymi rzeczywistej całki
-  jądra pierwszego modu, również w zakresie `p=q+1`.
+  z istniejącej tożsamości `Literature.andreief`.
+  [LimitTwoFirstModeJetParts](../Nuttall/LimitTwoFirstModeJetParts.lean)
+  zachowuje niezerowy wyraz brzegowy wagi `R₀(u)=1−u`; dwa przypadki
+  narożne dają dokładnie `2 I Φ₁` i `2 Φ₁`.
+  [LimitTwoFirstModeTailMoment](../Nuttall/LimitTwoFirstModeTailMoment.lean)
+  utożsamia wszystkie wpisy z faktycznymi iterowanymi całkami pierwszego modu.
+  [LimitTwoFirstModeHankel](../Nuttall/LimitTwoFirstModeHankel.lean)
+  daje (4.1) dla rzeczywistego wrońskianu modelu, pod technicznym
+  warunkiem `m−p−1>2` i przy `m≥2(p−1)`, w tym dla potrzebnych
+  stałych deficytów 1 i 2. Przenosi też jawne oszacowanie względnego
+  ogona na faktyczny wrońskian przy warunkach odcięcia.
+  Dowody wpisów mają tylko standardowe aksjomaty; przejście do całki
+  wyznacznika dziedziczy wyłącznie istniejący `Literature.andreief`.
+  Sprawdzono cel `lake build Nuttall.LimitTwoFirstModeHankel`
+  w tej samej kopii z zawężonymi importami dwóch zależności W5.
+  Nie jest to jeszcze porównanie kofaktorów pełnej theta ani (7.4).
 - **§9.** [LimitTwoSpectralStrip](../Nuttall/LimitTwoSpectralStrip.lean) dowodzi pasa
   |Im ρ|≤2R z równania wektora własnego dla rzeczywistej przekątnej
   i co najwyżej dwóch wyrazów pozaprzekątniowych w każdym wierszu,
