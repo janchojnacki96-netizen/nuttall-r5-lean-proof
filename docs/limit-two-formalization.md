@@ -480,6 +480,20 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   nie jeszcze wszystkich wyrazów (7.4) ani skalaru.
   Wspólny build nowych i uogólnionych starych celów:
   3950 zadań, w raportach wyłącznie standardowe aksjomaty.
+  [LimitTwoThetaInverseColumnBound](../Nuttall/LimitTwoThetaInverseColumnBound.lean)
+  podstawia podpisane ilorazy do wzoru Cramera i
+  zweryfikowanej obwiedni modelu. Pełna theta ma teraz
+  rzeczywiste ilościowe oszacowanie obu kolumn
+  we wzorze (7.4), osobno od skalaru Geronimusa:
+  wspólne `A·K^j/j!` dla rozmiarów q i q+1, z
+  `A=336 exp(104000)^2 q` i
+  `K=4 modeCofactorShapeConst q²/log q`.
+  Dla pojedynczej kolumny zakłada się tylko
+  nieosobliwość macierzy; dla obu jednocześnie wynika
+  ona, wraz z niezerowaniem pierwszych współczynników,
+  z RR dla `ψ_(2q)` rzędu `r>q+1` przy `0<t≤T`.
+  Weryfikacja: 3954 zadania; użyto istniejącej
+  tożsamości `Literature.andreief`, bez nowego aksjomatu.
   Dla licznika deficytu 1 (`m=2P−1`) ostatni blok ma
   `g=m−P−k=−1` przy `k=P`, podczas gdy osłona przesunięć
   w (3.4) zakłada `g≥0`. Zamiast jej rozszerzać bez dowodu,

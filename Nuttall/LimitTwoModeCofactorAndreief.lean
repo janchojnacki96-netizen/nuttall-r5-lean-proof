@@ -168,15 +168,15 @@ theorem firstModeShiftedMoment_minor_eq_augmented {p : ℕ} (hp : 0 < p)
     psiFirstMode (p+2-(p-1)+i.val+(j.succAbove k).val) t
   exact congrArg (fun m => psiFirstMode m t) (by omega)
 
-/-- Cramer's formula for the physical first inverse column. Zero numerator
-is allowed; the inverse matrix hypothesis is explicit. -/
-theorem firstModeFirstInverseColumn_eq_cofactor {p : ℕ} (j : Fin (p+1)) (t : ℝ)
-    (hdet : (shiftedMomentMatrix (firstModeMoment t) (p+1)).det ≠ 0) :
-    firstInverseColumn (firstModeMoment t) (p+1) j =
+/-- Cramer's formula for any shifted moment matrix. A zero numerator
+is allowed; the determinant of the matrix itself must be nonzero. -/
+theorem firstInverseColumn_eq_cofactor {p : ℕ} (j : Fin (p+1)) (h : ℕ → ℝ)
+    (hdet : (shiftedMomentMatrix h (p+1)).det ≠ 0) :
+    firstInverseColumn h (p+1) j =
       (-1 : ℝ)^j.val *
-        ((shiftedMomentMatrix (firstModeMoment t) (p+1)).submatrix Fin.succ j.succAbove).det /
-        (shiftedMomentMatrix (firstModeMoment t) (p+1)).det := by
-  let A := shiftedMomentMatrix (firstModeMoment t) (p+1)
+        ((shiftedMomentMatrix h (p+1)).submatrix Fin.succ j.succAbove).det /
+        (shiftedMomentMatrix h (p+1)).det := by
+  let A := shiftedMomentMatrix h (p+1)
   let e : Fin (p+1) → ℝ := fun z => if z.val = 0 then 1 else 0
   let U := A.updateCol j e
   have hU : U.submatrix Fin.succ j.succAbove = A.submatrix Fin.succ j.succAbove := by
@@ -189,11 +189,21 @@ theorem firstModeFirstInverseColumn_eq_cofactor {p : ℕ} (j : Fin (p+1)) (t : �
       Fin.succAbove_zero, hU]
     simp [U,e]
   have E := congrFun (Matrix.det_smul_inv_mulVec_eq_cramer A e (isUnit_iff_ne_zero.mpr hdet)) j
-  change A.det * firstInverseColumn (firstModeMoment t) (p+1) j = Matrix.cramer A e j at E
+  change A.det * firstInverseColumn h (p+1) j = Matrix.cramer A e j at E
   rw [Matrix.cramer_apply] at E
   change _ = U.det at E
   rw [hUD] at E
   exact (eq_div_iff hdet).mpr (by simpa only [mul_comm] using E)
+
+/-- Cramer's formula for the physical first inverse column. Zero numerator
+is allowed; the inverse matrix hypothesis is explicit. -/
+theorem firstModeFirstInverseColumn_eq_cofactor {p : ℕ} (j : Fin (p+1)) (t : ℝ)
+    (hdet : (shiftedMomentMatrix (firstModeMoment t) (p+1)).det ≠ 0) :
+    firstInverseColumn (firstModeMoment t) (p+1) j =
+      (-1 : ℝ)^j.val *
+        ((shiftedMomentMatrix (firstModeMoment t) (p+1)).submatrix Fin.succ j.succAbove).det /
+        (shiftedMomentMatrix (firstModeMoment t) (p+1)).det :=
+  firstInverseColumn_eq_cofactor j (firstModeMoment t) hdet
 
 /-- Finite-dimensional functional used for both the inverse column and the
 border vector. The integral is signed even when an individual cofactor
