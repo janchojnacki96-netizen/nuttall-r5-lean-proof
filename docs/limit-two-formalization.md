@@ -873,6 +873,18 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   z dodatnim poziomem minimalnym. Dodatniość przy deficycie 2
   wynika z jawnej przesłanki RR, nie z porównania z modelem.
 
+- [LimitTwoNumericalRange](../Nuttall/LimitTwoNumericalRange.lean)
+  i [LimitTwoThetaJacobi](../Nuttall/LimitTwoThetaJacobi.lean)
+  dowodzą pasma oraz (9.1) dla rzeczywistej macierzy Jacobi
+  z współczynnikami Toda. Norma euklidesowa części
+  pozadiagonalnej nie przekracza \(2R\): w każdym wierszu
+  i kolumnie są najwyżej dwa odpowiednie wpisy. Część
+  urojona formy kwadratowej daje odwracalność oraz oszacowanie
+  normy resolwenty bez założenia normalności. Przy RR na
+  poziomie \(2q\) można wziąć \(R=Cq/\log q\).
+  Pas dotyczy pierwiastków wielomianu charakterystycznego;
+  jego utożsamienie z symbolem operatora pozostaje osobnym krokiem.
+
 Powyższe nowe deklaracje sprawdzono w Lean osobno wraz z `#print axioms`.
 W raportach występują standardowe `propext`, `Classical.choice`, `Quot.sound`.
 Adapter do górnego ograniczenia dziedziczy też istniejący aksjomat
@@ -892,8 +904,9 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    całego pierwszego modelu są sprawdzone wraz z oboma
    względnymi ilorazami pochodnych centralnych. Pełne (8.1),
    w tym przypadek brzegowy, jest sprawdzone przy RR.
+   Pas i norma resolwenty (9.1) rzeczywistej macierzy są sprawdzone.
    Pozostają utożsamienie symbolu z wielomianem
-   charakterystycznym, kontrola resolwenty i dalsze (9.2)–(9.5).
+   charakterystycznym i dalsze (9.2)–(9.5).
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
    w podanym zakresie. Sprawdzono też zanik części całkowej (10.1) i
    odrzucanych pochodnych (10.2). Pozostają jednostajne
