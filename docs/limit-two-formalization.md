@@ -295,9 +295,20 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   `κ` to oszacowanie odwrotnego momentu, a `K=max(P,PUκ)`.
   Lokalny cel tego modułu przeszedł, a sam budżet i jego
   skrót używają wyłącznie aksjomatów standardowych.
-  Pozostają asymptotyczne odcięcie, stałe i znaki liczników
-  w (5.1)–(5.2). Transfer na oba bloki pełnej theta oraz
-  jej skalar w (7.4) to niezależny obowiązek.
+  [LimitTwoModeCofactorBudgetAsymptotic](../Nuttall/LimitTwoModeCofactorBudgetAsymptotic.lean)
+  sprawdza niezależne przestrzenne odcięcie `B=log Q` dla
+  pierwszego modelu, jednostajnie po `X∈[1,M]`.
+  Jawny logarytmiczny budżet ogona jest najwyżej
+  `(120+M exp(8))Q³−3Q⁴/4`; dla dostatecznie dużego Q błąd
+  względny jest najwyżej 1/2. Na każdym stałym `0≤t≤T`
+  daje to obwiednie modułów (5.1) i (5.2) z prefaktorem
+  `42Q` i skalą `C Q²/log Q` dla jawnego stałego C,
+  przy nieosobliwości odpowiedniej macierzy. Potrzebne
+  wykładniki to odpowiednio j i j+1. Sprawdzono cel modułu
+  wraz z raportami aksjomatów.
+  Nie jest to dowód wszystkich znaków liczników w (5.1)–(5.2)
+  ani przeniesienie odcięcia na pełną theta. Porównanie
+  z pełną theta i jej skalar w (7.4) pozostają niezależne.
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.
