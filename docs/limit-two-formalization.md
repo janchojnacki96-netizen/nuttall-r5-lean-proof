@@ -655,9 +655,20 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   [LimitTwoIntegratedThetaBound](../Nuttall/LimitTwoIntegratedThetaBound.lean)
   dowodzi `|ψ_k(t)| ≤ 64 (log q)^k/k!` dla `t ≥ 0`,
   `1 ≤ k ≤ q` i `log q ≥ 1`, a następnie podstawia tę granicę
-  do skończonego oszacowania części całkowej. Obwiednia
-  współczynników (7.4) jest zweryfikowana pod RR; nadal
-  trzeba ją podłączyć do asymptotycznych wniosków (10.1)–(10.2).
+  do skończonego oszacowania części całkowej.
+  [LimitTwoActualIntegratedCorrection](../Nuttall/LimitTwoActualIntegratedCorrection.lean)
+  identyfikuje rzeczywiste wyrazy całkowe przez k=l−a>0
+  (l=a pozostaje po stronie pochodnych) i podstawia
+  obwiednię (7.4) pod dokładnie tym samym RR funkcji
+  ψ_(2q) rzędu r>q+1, dla 0<t≤T.
+  [LimitTwoIntegratedScales](../Nuttall/LimitTwoIntegratedScales.lean)
+  wraz z tym podstawieniem daje (10.1) w postaci
+  jawnej osłony (A_a \exp(-q\sqrt{\log\log q}/8))
+  dla sumy modułów wszystkich wyrazów całkowych,
+  przy dokładnej podłodze a z rękopisu i dostatecznie
+  dużym q. Stała 1/8 nie jest ostra i wystarcza do
+  asymptotycznego pominięcia tej części. Sprawdzenie:
+  4001 zadań, bez nowych aksjomatów; (10.2) nadal osobno.
 
 - **§10.3–10.4, sumowanie dalekich modów.**
   [LimitTwoFarModeSum](../Nuttall/LimitTwoFarModeSum.lean) stosuje
@@ -768,7 +779,7 @@ Nie jest to wynik pełnego `lake build Nuttall` na złożonej rewizji.
    włącznie; utożsamienie symbolu z wielomianem charakterystycznym
    i kontrola resolwenty.
 4. **§§10–12:** (10.3) i rzeczywiste (10.4) sprawdzono
-   w podanym zakresie. Pozostają (10.1)–(10.2), jednostajne
+   w podanym zakresie. Sprawdzono też zanik części całkowej (10.1). Pozostają (10.2), jednostajne
    oszacowania zaburzonej całki Mellina, bliskie mody i
    więcej niż a zmian znaku na rozłącznych oknach dla rzeczywistej funkcji. Sprawdzony most
    z §2 przenosi takie zmiany znaku na wykluczenie RR z §13.
