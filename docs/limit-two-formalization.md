@@ -238,7 +238,22 @@ Zakres to główny projekt, nie osobne oszacowanie rosnącego deficytu.
   algebra daje obwiednię `A(1+M A)(2K)^l/l!` dla rzeczywistego
   współczynnika poprawki. Osobny lemat pierwszego współczynnika
   ogranicza skalar modelu, jeśli ten ma właściwe znaki.
-  Analityczne oszacowania kolumn i skalara nadal trzeba dostarczyć.
+  [LimitTwoModeCofactorPolynomial](../Nuttall/LimitTwoModeCofactorPolynomial.lean)
+  rozwija wyznacznik pierwszego modelu po dopisanym zmiennym wierszu.
+  Znormalizowany wielomian to dokładnie
+  `∏ᵢ(1−x/uᵢ)(1−x H/A)`. Stały i najwyższy współczynnik są
+  sprawdzone osobno. [LimitTwoFirstModeCofactorRatio](../Nuttall/LimitTwoFirstModeCofactorRatio.lean)
+  przywraca silnie fizycznych pomijanych kolumn i dowodzi rekurencji
+  `Rⱼ + Rⱼ₋₁ = ((n+j)!/n!)·(eⱼ+(H/A)eⱼ₋₁)` dla `1≤j≤p`,
+  gdzie `eⱼ=eⱼ(1/u)` i `R₀=1`. Na uporządkowanej dodatniej kostce
+  bazowy minor jest ściśle dodatni, a `|Rⱼ|` ogranicza suma tych
+  wyrazów od 0 do j po podstawieniu `H/A≤3/(n+1)`. Wynik
+  dotyczy rzeczywistych punktowych minorów pierwszego modelu,
+  ale nie jeszcze kolumny odwrotności po całkowaniu. Oba nowe cele
+  `lake build` przeszły w zwykłym checkoutcie, z samymi standardowymi
+  aksjomatami.
+  Nadal trzeba zintegrować obwiednię, oszacować ogony kofaktorów
+  i przenieść szacunki na oba bloki pełnej theta oraz jej skalar.
 - **§4.2, odwrotne momenty jednej współrzędnej na kostce.**
   [LimitTwoInverseMomentReference](../Nuttall/LimitTwoInverseMomentReference.lean)
   liczy dokładny koszt jednej obciętej osobliwości logarytmicznej.
