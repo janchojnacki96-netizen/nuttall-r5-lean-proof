@@ -35,7 +35,7 @@ theorem d8CurveUnitTangent_sub_norm_le {z w : ℂ} (hz : z ≠ 0) (hw : w ≠ 0)
   rw [hnorm, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hwn)]
   calc
     _ ≤ ‖w‖⁻¹ * ‖z-w‖ + ‖z-w‖ / ‖w‖ := by
-      refine add_le_add_left (div_le_div_of_nonneg_right ?_ hwn.le) _
+      refine add_le_add (le_refl _) (div_le_div_of_nonneg_right ?_ hwn.le)
       simpa only [norm_sub_rev w z] using abs_norm_sub_norm_le w z
     _ = _ := by ring
 

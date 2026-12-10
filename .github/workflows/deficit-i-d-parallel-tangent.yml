@@ -70,7 +70,7 @@ jobs:
           stage "$support/Nuttall/DeficitICauchyLensPhysicalTurn.lean" "Nuttall/DeficitICauchyLensPhysicalTurn.lean" daf578962826a4f54ee5801c72362e4f9bc256d5
           stage "$support/Nuttall/DeficitICauchyLensTurnParallelJoin.lean" "Nuttall/DeficitICauchyLensTurnParallelJoin.lean" ca568915ab1dc6bf18aaca05cd15a54017543658
           tangent=".ci-parallel-tangent/ci/deficit-i-d-parallel-tangent/Nuttall/DeficitICauchyLensParallelTangent.lean"
-          stage "$tangent" "Nuttall/DeficitICauchyLensParallelTangent.lean" 2898bc33e355ac586a7707aee5ae2981ae3fcfeb
+          stage "$tangent" "Nuttall/DeficitICauchyLensParallelTangent.lean" 78e7d2b8a22f95f993f9067d6570defd15f49f26
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
@@ -90,7 +90,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-parallel-tangent-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-parallel-tangent-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
