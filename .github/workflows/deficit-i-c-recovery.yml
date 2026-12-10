@@ -1,0 +1,53 @@
+name: Lean Deficit I C recovery
+on:
+  push:
+    branches: [work/deficit-i-targeted-ci]
+    paths: ['.github/workflows/deficit-i-c-recovery.yml']
+permissions:
+  contents: read
+concurrency:
+  group: deficit-i-c-recovery
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Audit C recovered Mellin budget and exit sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5fbbe2525ab7b382fded5177013478374d30f771
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
+          path: .ci-b
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 56a68806d39e06d86f0d8fca7c60dd1a56ad1789
+          path: .ci-source
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore project compilation cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-C-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-5fbbe2525ab7b382fded5177013478374d30f771-recovery-v1
+          restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-C-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+      - name: Resolve pinned dependencies and download compiled Mathlib
+        run: |
+          set -euo pipefail
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          lake exe cache get Mathlib
+          if [[ -d "$HOME/.cache/mathlib" ]]; then find "$HOME/.cache/mathlib" -type f -name '*.ltar' -delete; fi
+      - name: Check exact overlay, build both targets, and audit fresh import
+        run: |
+          set -euo pipefail
+          support=".ci-source/ci/deficit-i-overlays/C"
+          bash "$support/c-recovery-next-test.sh" "$PWD" "$PWD/.ci-b" "$PWD/$support" "$RUNNER_TEMP/deficit-i-c-audit"
