@@ -19,21 +19,45 @@ jobs:
         include:
           - lane: B
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
-            module: Nuttall.DeficitICauchyGraphWeightedResidue
-            decl: Nuttall.DeficitI.graphStrip_weighted_residue
-          - lane: C
-            sha: 5fbbe2525ab7b382fded5177013478374d30f771
-            module: Nuttall.DeficitILensEndpointJoins
-            decl: Nuttall.DeficitI.LensEndpointAngles.lensTransition_right_join
+            module: Nuttall.DeficitICauchyEndpointSubpoleFlux
+            decls: Nuttall.DeficitI.closingArcIntegral_tendsto_zero_at_node_of_mass Nuttall.DeficitI.closingArcIntegral_tendsto_zero_at_node_of_subpole
           - lane: D
             sha: d2c23e4e53d43cee8f6fde20bd205283438d7a61
-            module: Nuttall.DeficitICauchyEndpointFramePair
-            decl: Nuttall.DeficitI.d8PhysicalEndpointFrames_cross_gap
+            module: Nuttall.DeficitICauchyBoundaryEquation
+            decls: Nuttall.DeficitI.d8RepresentedRow_boundary_equation Nuttall.DeficitI.d8RepresentedTrace_padded
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ matrix.sha }}
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 51174d2f1259adc5cb34121a7521b7129e466458
+          path: .ci-source
+          persist-credentials: false
+      - name: Stage exact recovered sources
+        env:
+          AUDIT_LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          stage() {
+            local name="$1" hash="$2" src target
+            target="Nuttall/$name.lean"
+            src=".ci-source/ci/deficit-i-overlays/$AUDIT_LANE/$target"
+            test ! -e "$target"
+            test "$(git hash-object "$src")" = "$hash"
+            cp "$src" "$target"
+          }
+          case "$AUDIT_LANE" in
+            B)
+              stage DeficitICauchyEndpointSubpoleFlux dadb46a8c52b02261fc025a381e49108c5ce9d04
+              ;;
+            D)
+              stage DeficitID8RowNorm 80e97a04a7ee063ed5958072dd886750738640de
+              stage DeficitICauchyBoundaryEquation d2485d8d04bd1f793fd575c65807ebe6a17f9323
+              ;;
+            *) exit 1 ;;
+          esac
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
@@ -53,22 +77,36 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-recovery-v1
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
           set -euo pipefail
-          if [[ ! -s lake-manifest.json || ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -s lake-manifest.json || ! -d .lake/packages/mathlib ]]; then MATHLIB_NO_CACHE_ON_UPDATE=1 lake update; fi
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
           lake exe cache get Mathlib
           if [[ -d "$HOME/.cache/mathlib" ]]; then find "$HOME/.cache/mathlib" -type f -name '*.ltar' -delete; fi
       - name: Build module and verify an independent import
         env:
           LEAN_MODULE: ${{ matrix.module }}
-          LEAN_DECL: ${{ matrix.decl }}
+          LEAN_DECLS: ${{ matrix.decls }}
         run: |
           set -euo pipefail
           lake build "$LEAN_MODULE"
-          printf 'import %s\n#check %s\n#print axioms %s\n' "$LEAN_MODULE" "$LEAN_DECL" "$LEAN_DECL" > DeficitIAuditFresh.lean
+          {
+            printf 'import %s\n' "$LEAN_MODULE"
+            for decl in $LEAN_DECLS; do
+              printf '#check %s\n#print axioms %s\n' "$decl" "$decl"
+            done
+          } > DeficitIAuditFresh.lean
           lake env lean DeficitIAuditFresh.lean | tee deficit-i-axioms.log
-          if grep -Fq 'sorryAx' deficit-i-axioms.log; then exit 1; fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          log = Path("deficit-i-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in os.environ["LEAN_DECLS"].split():
+              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
+              assert len(hits) == 1, (name, hits)
+              assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
+          PY
