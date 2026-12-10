@@ -17,7 +17,7 @@ namespace Nuttall.DeficitI
 open MeasureTheory Set
 open scoped FourierTransform
 
-def hilbertTruncatedKernel (ε R : ℝ) : ℝ → ℂ :=
+@[expose] def hilbertTruncatedKernel (ε R : ℝ) : ℝ → ℂ :=
   (Icc ε R ∪ Icc (-R) (-ε)).indicator
     (fun x : ℝ => (x : ℂ)⁻¹)
 
