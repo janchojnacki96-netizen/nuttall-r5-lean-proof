@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: ff7ab8a8290b2dc037eb23706a3927c4a11c7143
+          ref: c66a60e55d73445bfd5b6b7343b792174fca11eb
           path: .ci-source
           persist-credentials: false
       - name: Stage exact recovered sources
@@ -46,7 +46,7 @@ jobs:
           }
           test "$AUDIT_LANE" = B
           stage DeficitICauchyCommonTipRow 5f5dbd48ae61590a47eb2aebe7234d6545c562cb
-          stage DeficitICauchyCommonTipRowBound fc40ee96fe5592b2d47c17a62c2ea2b7b1a32b03
+          stage DeficitICauchyCommonTipRowBound 08e8cf1ce0bcc0c259f54b7db0ed2eb5ea1b2367
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
@@ -66,7 +66,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-common-tip-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-common-tip-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
