@@ -15,7 +15,7 @@ open MeasureTheory Set FourierTransform
 open scoped FourierTransform ENNReal
 
 /-- Common exponential decay of the normal multipliers. -/
-def cauchyNormalDecay (h ξ : ℝ) : ℂ :=
+@[expose] def cauchyNormalDecay (h ξ : ℝ) : ℂ :=
   (Real.exp (-(2 * Real.pi * h) * |ξ|) : ℂ)
 
 private theorem cauchyNormalHalfSymbol_pos
