@@ -14,8 +14,12 @@ namespace Nuttall.DeficitI
 
 open MeasureTheory Set
 
-def hilbertAbelIntegral (a : ℝ) : ℝ :=
+@[expose] def hilbertAbelIntegral (a : ℝ) : ℝ :=
   ∫ x in Ioi (0 : ℝ), Real.exp (-a * x) * Real.sinc x
+
+theorem hilbertAbelIntegral_def (a : ℝ) :
+    hilbertAbelIntegral a =
+      ∫ x in Ioi (0 : ℝ), Real.exp (-a * x) * Real.sinc x := rfl
 
 theorem hilbertAbel_integrable {a : ℝ} (ha : 0 < a) :
     IntegrableOn (fun x : ℝ => Real.exp (-a * x) * Real.sinc x)
