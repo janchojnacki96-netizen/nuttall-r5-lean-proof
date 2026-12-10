@@ -241,7 +241,7 @@ theorem cauchyArcError_bounds_of_norm_le
         ring
 
 /-- Local straight normal denominator, u=t-s. -/
-def cauchyArcNormalZ (u h : ℝ) : ℂ :=
+@[expose] def cauchyArcNormalZ (u h : ℝ) : ℂ :=
   (u : ℂ) - (h : ℂ) * Complex.I
 
 theorem cauchyArcNormalZ_sq_norm (u h : ℝ) :
