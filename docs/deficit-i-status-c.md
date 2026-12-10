@@ -32,3 +32,9 @@ Build completed successfully (2215 jobs).
 Osobny plik z `import Nuttall.DeficitIAiryJumps`, `#check airy_jump`, `#check sectorMatrix_det` i `#print axioms` dla deklaracji obu modułów przeszedł przez `lake env lean` z kodem 0. `airyColumn_connection`, `sectorMatrix_jump`, `jump_det`, `sectorMatrix_det` i `airy_jump` zależą wyłącznie od `propext, Classical.choice, Quot.sound`. Brak dodatkowych aksjomatów. Niezależny CI dla nowych modułów pozostaje do potwierdzenia.
 
 **Następna deklaracja:** `endpoint_matching_bound` w `Nuttall/DeficitIEndpointMatching.lean`. Z rozkładu modelowego z kontrolą reszty, dolnego oszacowania karty i norm czynników zewnętrznych należy wyprowadzić jednostajny błąd `C/(qρ²)` na obu brzegach okręgu.
+
+## D7 — algebra dopasowania: LOCAL GREEN
+
+`Nuttall.DeficitI.Airy.matching_identity` oraz `endpoint_matching_bound` w `DeficitIEndpointMatching.lean` są sprawdzone. Przy jawnym modelu sektorowym z resztą, dolnej granicy modułu karty i osłonach czynników zewnętrznych otrzymujemy jednostajny błąd `C'/(qρ²)`. Nie dowodzi to jeszcze fizycznych przesłanek Airy ani ukończenia D7.
+
+`lake build Nuttall.DeficitIAiryJumps Nuttall.DeficitIEndpointMatching`: 2540 zadań, kod 0. Oddzielny import, `#check` i `#print axioms`: `propext`, `Classical.choice`, `Quot.sound` dla obu deklaracji. CI niezweryfikowane. Następna deklaracja: `airy_vertical_integral_independent`, następnie różniczkowanie pod całką i równanie Airy’ego, a osobno weryfikacja rzeczywistych założeń dopasowania.
