@@ -35,12 +35,12 @@ theorem commonTip_weighted_graph_row_bound
   have h₂ := intervalIntegral.norm_integral_le_of_norm_le_const (a := c) (b := b) hM₂
   rw [abs_of_nonneg (sub_nonneg.mpr hac)] at h₁
   rw [abs_of_nonneg (sub_nonneg.mpr hcb)] at h₂
-  have hB : 0 ≤ B := (add_nonneg (norm_nonneg _) (norm_nonneg _)).trans (hLogs σ hσ)
+  have hG : 0 ≤ G := (norm_nonneg _).trans hF
   rw [H]
   refine (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add h₁ h₂)) ?_)
   rw [norm_mul]
   exact mul_le_mul hF
-    ((norm_sub_le _ _).trans ((le_of_eq (add_comm _ _)).trans (hLogs σ hσ))) (norm_nonneg _) hB
+    ((norm_sub_le _ _).trans ((le_of_eq (add_comm _ _)).trans (hLogs σ hσ))) (norm_nonneg _) hG
 
 end
 end Nuttall.DeficitI
