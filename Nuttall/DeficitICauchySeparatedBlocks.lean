@@ -417,7 +417,7 @@ private theorem separatedLine_continuous (o d : ℂ) : Continuous (cauchySeparat
   unfold cauchySeparatedLine
   fun_prop
 
-private theorem separatedFiniteLine_product_sq
+theorem separatedFiniteLine_product_sq
     {γ v : ℝ → ℂ} {L δ : ℝ} (A : CauchyFiniteArcData γ v L) (hδ : 0 < δ)
     {R : Set ℝ} (hR : MeasurableSet R) {o d σ : ℂ} (hd : ‖d‖ = 1) (hσ : ‖σ‖ = 1)
     (hsep : ∀ s ∈ Icc 0 L, ∀ t ∈ R, δ ≤ ‖cauchySeparatedLine o d t - γ s‖) :
