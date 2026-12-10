@@ -123,7 +123,7 @@ theorem cauchyNormal_kernel_split
 
 /-- Positive-frequency exponential symbol.
 The value at zero is irrelevant in L². -/
-def cauchyNormalHalfSymbol (h : ℝ) : ℝ → ℂ :=
+@[expose] def cauchyNormalHalfSymbol (h : ℝ) : ℝ → ℂ :=
   (Ioi (0 : ℝ)).indicator
     (fun ξ : ℝ =>
       Complex.exp
