@@ -108,7 +108,7 @@ theorem hilbertJointCutoffFilter_eventually_valid :
   exact ⟨hp.1.1, hp.1.2.le.trans hp.2⟩
 
 /-- Outside the eventual valid set use the zero multiplier. -/
-def hilbertCutoffMultiplier (a : ℂ) (p : ℝ × ℝ) : ℝ → ℂ :=
+@[expose] def hilbertCutoffMultiplier (a : ℂ) (p : ℝ × ℝ) : ℝ → ℂ :=
   if 0 < p.1 ∧ p.1 ≤ p.2 then
     fun ξ => a * 𝓕 (hilbertTruncatedKernel p.1 p.2) ξ
   else 0
@@ -137,7 +137,7 @@ theorem hilbertCutoffMultiplier_norm_le
   · simp [hilbertCutoffMultiplier, hp,
       mul_nonneg (by norm_num : (0 : ℝ) ≤ 6) (norm_nonneg a)]
 
-def hilbertLimitMultiplier (a : ℂ) (D : ℝ) : ℝ → ℂ :=
+@[expose] def hilbertLimitMultiplier (a : ℂ) (D : ℝ) : ℝ → ℂ :=
   fun ξ => a * (-(2 * Complex.I) * (↑(Real.sign ξ * D) : ℂ))
 
 theorem hilbertLimitMultiplier_norm_le
