@@ -222,12 +222,12 @@ jobs:
           test "$(git hash-object "$src")" = 864e51ff62c74fe0830325bdac249f8e218fc757
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperWedgePhysicalPullback.lean"
-          src=".ci-source/ci/deficit-i-b-upper-actual-h-both-presentations/$path"
+          src=".ci-source/ci/deficit-i-b-upper-actual-h-neighborhood/$path"
           test ! -e "$path"
           test "$(git hash-object "$src")" = eea60e38ba969c41feae77190847c82e46bcae64
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperVerticalActualHNeighborhood.lean"
-          src=".ci-source/ci/deficit-i-b-upper-actual-h-neighborhood/$path"
+          src=".ci-source/ci/deficit-i-b-upper-actual-h-both-presentations/$path"
           test ! -e "$path"
           test "$(git hash-object "$src")" = 8d19483d9e822af56598774383a23d3e85db46ef
           cp -- "$src" "$path"
