@@ -52,6 +52,7 @@ theorem d8GuardedGraph_arclength_chord_lower
   · rw [abs_sub_comm,norm_sub_rev]
     exact hord t ht s hs hts
 
+set_option maxHeartbeats 800000 in
 /-- Actual equal cells on the same guarded graph. Each cell is short
 in the exact unit-speed parametrization and is ready for the existing
 short-arc diagonal. The touching estimate is zero at the true common
