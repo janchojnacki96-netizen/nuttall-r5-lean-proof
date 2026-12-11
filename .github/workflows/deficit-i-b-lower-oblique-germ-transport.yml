@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           pins=".ci-source/ci/deficit-i-b-lower-oblique-germ-transport/PINS.tsv"
-          test "$(git hash-object "$pins")" = 8e9647780dac803f5e8db8074de56edb065d7811
+          test "$(git hash-object "$pins")" = 0f84dcc27c421b39d2dce56d7f0ebabd61cabd8d
           test "$(wc -l < "$pins")" = 60
           while IFS=$'\t' read -r path sha location; do
             [[ "$path" =~ ^Nuttall/DeficitI[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]

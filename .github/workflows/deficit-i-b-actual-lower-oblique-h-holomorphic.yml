@@ -197,7 +197,7 @@ jobs:
           test "$(git hash-object "$src")" = 4e9ec8451f0015328eedf3046f68a56e1ea9e8b6
           cp -- "$src" "$path"
           extra=".ci-source/ci/deficit-i-b-actual-lower-oblique-h-holomorphic/LOWER-OBLIQUE-TERMINAL-ADD.tsv"
-          test "$(git hash-object "$extra")" = 84d737956020e5dbdb728eed385017eb387983ad
+          test "$(git hash-object "$extra")" = 3c293bd0aa431ad944377d1a7d4aba73c980b354
           test "$(wc -l < "$extra")" = 15
           while IFS=$'\t' read -r path sha location; do
             [[ "$path" =~ ^Nuttall/DeficitI[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]

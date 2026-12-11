@@ -83,7 +83,8 @@ theorem physical_lower_oblique_H_holomorphic_germ_of_upper
       have hZ : Zl (conj (conj l)) = conj (Zu (conj l)) := by
         change conj (Zu (conj (conj (conj l)))) = conj (Zu (conj l))
         rw [Complex.conj_conj]
-      have H := physical_lower_oblique_H_pointwise_reflection hu hb hχ hends hRight hEven hχd
+      have H := physical_lower_oblique_H_pointwise_reflection
+        (h := h) (R := R) (eps := eps) (τ := τ) hu hb hχ hends hRight hEven hχd
         hd p hq c hZ hGuardl.1 hGuardl.2.1 hGuardl.2.2 _ (hDetl side)
       change Sl (conj (conj l))*(d7Reflection false (Pu side (conj l)))⁻¹ =
         k • ((Su (conj l)*(Pu side (conj l))⁻¹).map conj) at H
