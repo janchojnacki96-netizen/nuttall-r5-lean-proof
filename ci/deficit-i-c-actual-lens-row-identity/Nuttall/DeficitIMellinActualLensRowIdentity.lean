@@ -59,9 +59,11 @@ theorem actualMellin_rawY₂_eq_physicalY₂
     128≤d*a →
     ∀ w : ℂ, physicalHomogeneousY c a b χ q t d w 1=physicalMellinY₂ q p a b d ε χ c w := by
   intro ε d ha w
-  have hD := actualMellin_rawDensity_eq_physicalDensity hq t hX c hRight ha
+  have hD : physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c) (scaledMellinWeight q t d)=
+      physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c) (physicalMellinExpWeight q d ε) :=
+    actualMellin_rawDensity_eq_physicalDensity hq t hX c hRight ha
   rw [physicalHomogeneousY_second,hD,physicalMellinY₂,cauchySourceTransform,cauchyArcCauchyScale]
-  simp [Complex.ofReal_mul,one_div]
+  simp [Complex.ofReal_mul,one_div] <;> rfl
 
 /-- One canonical C lens row in a selected open region. none is
 the exterior, some true/false are the two signed physical strips.
