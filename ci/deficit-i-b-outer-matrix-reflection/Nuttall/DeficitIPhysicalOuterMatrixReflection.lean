@@ -26,11 +26,12 @@ basis defining the literal outer model. In particular the reflected
 quarter root is reciprocal to the conjugated one. -/
 theorem outer0_reflection_reciprocal (g : ℂ) :
     (outer0 g).map conj = outer0 ((conj g)⁻¹) := by
+  have hTwo : conj (2:ℂ) = 2 := by norm_num
   apply Matrix.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
     simp [outer0, outerBasis, outerBasisInv, JumpAlgebra.gaugeInv, Matrix.mul_fin_two,
-      Matrix.map_apply, Complex.conj_inv, Complex.conj_ofReal] <;> ring
+      Matrix.map_apply, Complex.conj_inv, Complex.conj_ofReal, hTwo] <;> ring
 
 theorem outerModel_reflection_reciprocal (dinf g d : ℂ) :
     (outerModel dinf g d).map conj =
