@@ -26,6 +26,8 @@ theorem CauchyEndpointBlockRep.congrOn
   · rw [indicator_of_mem hS,indicator_of_mem hS]
     apply setIntegral_congr_fun hR
     intro t ht
+    change (cauchyArcCauchyScale σ * (v t/(η t-γ s)))*f t =
+      (cauchyArcCauchyScale σ * (v' t/(η' t-γ' s)))*f t
     rw [hγ hS,hη ht,hv ht]
   · rw [indicator_of_notMem hS,indicator_of_notMem hS]
 
