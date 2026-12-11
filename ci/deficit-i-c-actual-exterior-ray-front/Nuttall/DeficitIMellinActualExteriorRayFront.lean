@@ -52,6 +52,7 @@ private theorem continuous_affine_in_Lp_on_compact
     apply hVBound.mono'
       (hV.aestronglyMeasurable.mul (hB.aestronglyMeasurable measurableSet_Icc))
     filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Icc (a:=r) (b:=T))] with s hs
+    change ‖(v : ℝ → ℂ) s * B s‖ ≤ CB * ‖(v : ℝ → ℂ) s‖
     rw [norm_mul,mul_comm CB]
     exact mul_le_mul_of_nonneg_left (hCB s hs) (norm_nonneg _)
   exact hALp.add hVBLp
