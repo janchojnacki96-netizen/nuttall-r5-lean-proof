@@ -83,7 +83,6 @@ theorem physicalSources_inter_subset_nodes
   · subst q
     have hin : i ≠ j := fun e => hij (by cases e; rfl)
     apply Or.inr (mem_iUnion_of_mem p (mem_iUnion_of_mem i (mem_iUnion_of_mem j ?_)))
-    simpa only [localContact,if_neg hin] using hz
   · exact Or.inl (hP p q hpq
       ⟨(R p).source_subset_parent i hz.1,(R q).source_subset_parent j hz.2⟩)
 
