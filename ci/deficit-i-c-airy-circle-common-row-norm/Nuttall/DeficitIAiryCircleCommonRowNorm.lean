@@ -25,7 +25,9 @@ private theorem d7_row_sum_norm_mul_le (y : Row2) (A : Mat) :
     _ ≤ ‖Matrix.replicateRow (Fin 1) y‖*‖A‖ := by
       rw [hEq]
       exact Matrix.linfty_opNorm_mul _ _
-    _ = (∑ j, ‖y j‖)*‖A‖ := by rw [Matrix.linfty_opNorm_replicateRow]
+    _ = (∑ j, ‖y j‖)*‖A‖ :=
+      congrArg (fun x : ℝ => x*‖A‖)
+        (Matrix.linfty_opNorm_replicateRow y : ‖Matrix.replicateRow (Fin 1) y‖=(∑ j, ‖y j‖))
 
 /-- The two ordinary side values of the *same* physical row are
 bounded by its S amplitude, in the same row `ℓ¹` norm as the

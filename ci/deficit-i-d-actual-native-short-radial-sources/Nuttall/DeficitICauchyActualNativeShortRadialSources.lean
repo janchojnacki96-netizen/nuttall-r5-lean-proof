@@ -9,6 +9,7 @@ translated arclength coordinates as its physical operator. -/
 noncomputable section
 
 open Complex Set
+open Nuttall.DeficitI.LensEndpointAngles
 
 namespace Nuttall.DeficitI
 
@@ -44,11 +45,17 @@ def d8NativeShortSubdivision_of_existing
     apply (cauchyArcSubdivision_mem_closed_iff κ L i (start i+s)).mpr
     simpa only [start,add_sub_cancel_left] using hs
   have hPt (i : Fin (cauchyArcSubdivision_count κ L)) :
-      EqOn (P i).point (fun s => γ (start i+s)) (P i).support :=
-    fun _ hs => indicator_of_mem hs _
+      EqOn (P i).point (fun s => γ (start i+s)) (P i).support := by
+    intro s hs
+    change (Icc (0:ℝ) len).indicator (fun t => γ (start i+t)) s = γ (start i+s)
+    have hs' : s ∈ Icc 0 len := hs
+    exact indicator_of_mem hs' _
   have hV (i : Fin (cauchyArcSubdivision_count κ L)) :
-      EqOn (P i).tangent (fun s => v (start i+s)) (P i).support :=
-    fun _ hs => indicator_of_mem hs _
+      EqOn (P i).tangent (fun s => v (start i+s)) (P i).support := by
+    intro s hs
+    change (Icc (0:ℝ) len).indicator (fun t => v (start i+t)) s = v (start i+s)
+    have hs' : s ∈ Icc 0 len := hs
+    exact indicator_of_mem hs' _
   have hClosed (i : Fin (cauchyArcSubdivision_count κ L)) :
       (P i).closedSource = γ '' cauchyArcSubdivision_closed κ L i := by
     have hC : IsClosed ((fun s => γ (start i+s)) '' Icc 0 len) :=
@@ -64,7 +71,7 @@ def d8NativeShortSubdivision_of_existing
     · rintro ⟨t,ht,rfl⟩
       have hs := (cauchyArcSubdivision_mem_closed_iff κ L i t).mp ht
       have he : start i+(t-start i)=t := by ring
-      exact ⟨t-start i,hs,by rw [he]⟩
+      exact ⟨t-start i,hs,congrArg γ he⟩
   refine ⟨P,fun _ => rfl,hPt,hV,hClosed,?_,?_,?_,?_⟩
   · simp_rw [hClosed]
     rw [← Set.image_iUnion,cauchyArcSubdivision_closed_union κ hL]
@@ -110,12 +117,13 @@ theorem PhysicalEndpointInverseCertificate.nativeTurn_shortSources
   have hd : 0 ≤ d := mul_nonneg hC.le hρ.le
   have RT := D.regular_lensTurn bank hρ hc hC hSmall hdlo hdhi hCap
   have hLT : 0 ≤ L := RT.arclengthParam.toFiniteArcData.length_nonneg
-  have hψ : InjOn ψ (Icc d (2*d)) := D.lensTransition_injOn bank hd hCap.le
+  have hψ : InjOn ψ (Icc d (2*d)) :=
+    D.lensTransition_injOn (ρ := ρ) (c₁ := c₁) (C₁ := C₁) (start := d) (stop := 2*d) bank hd hCap.le
   have hγ : InjOn γ (Icc 0 L) := by
     intro s hs t ht he
     exact RT.inverse_strictMonoOn.injOn hs ht (hψ (RT.inverse_mem hs) (RT.inverse_mem ht) he)
   have H := D.lensTurn_shortSubdivision bank hρ hc hC hSmall hdlo hdhi hCap
-  exact ⟨H.1,⟨d8NativeShortSubdivision_of_existing hLT hγ H.2⟩⟩
+  exact ⟨H.1,⟨d8NativeShortSubdivision_of_existing (γ := γ) (v := v) (κ := κ) (L := L) hLT hγ H.2⟩⟩
 
 /-- Actual short-cell sources for the chosen clipped parallel parent,
 with the existing O(1/ρ) count and real upper radial stop. -/
@@ -138,11 +146,12 @@ theorem PhysicalEndpointInverseCertificate.nativeParallel_shortSources
   have hd : 0 ≤ 2*d := by dsimp only [d]; positivity
   have RP := D.regular_lensParallel bank hρ hc hC hSmall hdlo hdhi hStop hS
   have hLP : 0 ≤ L := RP.arclengthParam.toFiniteArcData.length_nonneg
-  have hψ : InjOn ψ (Icc (2*d) stop) := D.lensTransition_injOn bank hd hS.le
+  have hψ : InjOn ψ (Icc (2*d) stop) :=
+    D.lensTransition_injOn (ρ := ρ) (c₁ := c₁) (C₁ := C₁) (start := 2*d) (stop := stop) bank hd hS.le
   have hγ : InjOn γ (Icc 0 L) := by
     intro s hs t ht he
     exact RP.inverse_strictMonoOn.injOn hs ht (hψ (RP.inverse_mem hs) (RP.inverse_mem ht) he)
   have H := D.lensParallel_shortSubdivision bank hρ hc hC hSmall hdlo hdhi hStop hS
-  exact ⟨H.1,⟨d8NativeShortSubdivision_of_existing hLP hγ H.2⟩⟩
+  exact ⟨H.1,⟨d8NativeShortSubdivision_of_existing (γ := γ) (v := v) (κ := κ) (L := L) hLP hγ H.2⟩⟩
 
 end Nuttall.DeficitI
