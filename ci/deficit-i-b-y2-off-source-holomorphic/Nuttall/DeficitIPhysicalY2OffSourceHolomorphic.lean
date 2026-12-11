@@ -61,7 +61,9 @@ private theorem physical_integral_kernel_hasDerivAt
     rw [norm_div,norm_pow]
     calc
       _ ≤ ‖g y‖/((δ/2)^2) := div_le_div_of_nonneg_left (norm_nonneg _) (by positivity) hSq
-      _ = _ := by rw [M,div_eq_mul_inv,mul_comm]
+      _ = _ := by
+        change ‖g y‖/((δ/2)^2)=((δ/2)^2)⁻¹*‖g y‖
+        rw [div_eq_mul_inv,mul_comm]
   have hM : Integrable M := hg.norm.const_mul _
   have hD : ∀ᵐ y ∂volume, ∀ w ∈ B, HasDerivAt (A · y) (A' w y) w := by
     refine Filter.Eventually.of_forall ?_

@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitICauchyWholeGraphComparison.lean"
           src=".ci-source/ci/deficit-i-d-whole-graph-comparison/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = a7da34c7beb9b8e521cedfc4df1b964726410831
+          test "$(git hash-object "$src")" = a96f3aa53f548eb3197ce383874224f4a948b988
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitICauchyArcGeometry.lean)" = 9bc526c3b847d970232365077a805f10451cd538
           test "$(git hash-object Nuttall/DeficitICauchyNormalKernels.lean)" = 722cf14cb2780147f3bc82420c0e0f5f6119e176

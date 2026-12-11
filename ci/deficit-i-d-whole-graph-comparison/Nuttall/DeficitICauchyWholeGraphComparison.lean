@@ -20,7 +20,7 @@ Both denominators retain their full complex signs. -/
 theorem cauchyHeightKernel_remainder_le
     {u K V : ℝ} {p q v₀ v₁ : ℂ} (hu : u ≠ 0)
     (hK : 0 ≤ K) (hV : 0 ≤ V) (hp : |u| ≤ ‖p‖) (hq : |u| ≤ ‖q‖)
-    (hv : ‖v₀‖ ≤ V) (hv' : ‖v₁-v₀‖ ≤ K*|u|) (hr : ‖q-p‖ ≤ K*u^2/2) :
+    (hv : ‖v₀‖ ≤ V) (hv' : ‖v₁-v₀‖ ≤ K * |u|) (hr : ‖q-p‖ ≤ K*u^2/2) :
     ‖v₁/p-v₀/q‖ ≤ K+V*K/2 := by
   have hu' : 0 < |u| := abs_pos.2 hu
   have hp' : 0 < ‖p‖ := hu'.trans_le hp
@@ -33,12 +33,12 @@ theorem cauchyHeightKernel_remainder_le
     rw [norm_div]
     exact (div_le_iff₀ hp').2 (hv'.trans (mul_le_mul_of_nonneg_left hp hK))
   have h₂ : ‖v₀*(q-p)/(p*q)‖ ≤ V*K/2 := by
-    have hsq : |u|*|u| = u^2 := by rw [← pow_two, sq_abs]
+    have hsq : |u| * |u| = u^2 := by rw [← pow_two, sq_abs]
     rw [norm_div,norm_mul,norm_mul]
     apply (div_le_iff₀ (mul_pos hp' hq')).2
     calc
       ‖v₀‖*‖q-p‖ ≤ V*(K*u^2/2) := mul_le_mul hv hr (norm_nonneg _) hV
-      _ = (V*K/2)*(|u|*|u|) := by rw [hsq]; ring
+      _ = (V*K/2)*(|u| * |u|) := by rw [hsq]; ring
       _ ≤ _ := mul_le_mul_of_nonneg_left
         (mul_le_mul hp hq (abs_nonneg _) (norm_nonneg _)) (by positivity)
   rw [hs]
@@ -51,7 +51,7 @@ At t=s, the subtraction is zero, including the totalized diagonal. -/
 theorem cauchyHeightGraph_signedKernel_remainder_le
     {g g₁ : ℝ → ℝ} {s t d K V : ℝ}
     (hK : 0 ≤ K) (hV : 0 ≤ V) (hv : ‖((g₁ s : ℝ) : ℂ)+Complex.I‖ ≤ V)
-    (hv' : |g₁ t-g₁ s| ≤ K*|t-s|)
+    (hv' : |g₁ t-g₁ s| ≤ K * |t-s|)
     (hr : |g t-g s-(t-s)*g₁ s| ≤ K*(t-s)^2/2) :
     let u := t-s
     let p : ℂ := ((g t-g s-d : ℝ) : ℂ)+(u : ℂ)*Complex.I
@@ -67,7 +67,7 @@ theorem cauchyHeightGraph_signedKernel_remainder_le
     positivity
   have hp : p.im = u := by simp [p,Complex.add_im,Complex.mul_im]
   have hq : q.im = u := by simp [q,Complex.add_im,Complex.mul_im]
-  have hlin : ‖v₁-v₀‖ ≤ K*|u| := by
+  have hlin : ‖v₁-v₀‖ ≤ K * |u| := by
     have H : v₁-v₀ = ((g₁ t-g₁ s : ℝ) : ℂ) := by
       simp only [v₁,v₀,Complex.ofReal_sub]
       ring
