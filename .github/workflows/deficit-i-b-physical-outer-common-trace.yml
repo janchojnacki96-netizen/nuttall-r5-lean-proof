@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalOuterCommonTrace.lean"
           src=".ci-source/ci/deficit-i-b-physical-outer-common-trace/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c7407e10a0da3431b9f602e0349fb9c540ef7c95
+          test "$(git hash-object "$src")" = abde456747d8f4d3503dba8604bdd7b9cd26fa74
           test "$(git hash-object Nuttall/DeficitIOuterModel.lean)" = 3c323e7379f06bccc5e45d2259954c7fc1152a8f
           test "$(git hash-object Nuttall/DeficitISzegoLocalInfinity.lean)" = f40aeccff64f83f52298183ce683b60a38f0108a
           test "$(git hash-object Nuttall/DeficitISzegoLocalTubeBound.lean)" = c358bf4a6635169f06fd530919882edbe638819e
