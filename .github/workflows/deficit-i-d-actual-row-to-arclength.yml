@@ -55,7 +55,7 @@ jobs:
           path="Nuttall/DeficitICauchyActualRowToArclength.lean"
           src=".ci-source/ci/deficit-i-d-actual-row-to-arclength/Nuttall/DeficitICauchyActualRowToArclength.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = a20e4c24d8ab22f0be97497a02b13b3dbdc89739
+          test "$(git hash-object "$src")" = 838de858dec1d2e6bc76dec1997f951f7bad5992
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

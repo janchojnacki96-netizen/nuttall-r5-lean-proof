@@ -91,12 +91,12 @@ theorem cauchyPhysicalRow_toArclength
   rw [hR]
   apply integral_congr_ae
   filter_upwards [hνS] with t ht
-  have hSt : qS t ∈ Icc aS bS := (HS.2.2.2.1 t ht).1
-  have hTs : qT s ∈ Icc aT bT := (HT.2.2.2.1 s hs).1
+  have hSt : cauchyCurveArclengthInv vS aS loS hiS t ∈ Icc aS bS := DS.inverse_mem ht
+  have hTs : cauchyCurveArclengthInv vT aT loT hiT s ∈ Icc aT bT := DT.inverse_mem hs
   change d8SpeedParamUnitKernel γSc γTc vSc σ (qT s) (qS t)*f t =
     (cauchyArcCauchyScale σ*(uS t/(zS t-zT s)))*f t
-  simp only [d8SpeedParamUnitKernel,γSc,γTc,vSc,d8HeightClamp_eq hSt,d8HeightClamp_eq hTs,
-    qS,qT,d8HeightClamp_eq ht,d8HeightClamp_eq hs,zS,zT,uS,
+  simp only [d8SpeedParamUnitKernel,γSc,γTc,vSc,qS,qT,d8HeightClamp_eq ht,d8HeightClamp_eq hs,
+    d8HeightClamp_eq hSt,d8HeightClamp_eq hTs,zS,zT,uS,
     cauchyCurveArclengthParam,cauchyCurveArclengthTangent]
 
 end Nuttall.DeficitI
