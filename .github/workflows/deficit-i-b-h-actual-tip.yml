@@ -42,7 +42,7 @@ jobs:
           test "$(git -C .ci-c rev-parse HEAD)" = 5fbbe2525ab7b382fded5177013478374d30f771
           test "$(git hash-object Nuttall/DeficitIOuterPhysicalPrefactor.lean)" = 29b3f6e23d2ed957d1f3537dd58123fae103a6ad
           pins=.ci-source/ci/deficit-i-b-h-actual-tip/ACTUAL-H-C-PINS.tsv
-          test "$(git hash-object "$pins")" = b95540eb2e3461f199d53395015b2f1343d4d3e634
+          test "$(git hash-object "$pins")" = b95540eb2e3461f199d53395015b2f1343d4d3e6
           test "$(wc -l < "$pins")" = 34
           test "$(cut -f2 "$pins" | sort -u | wc -l)" = 34
           while IFS=$'\t' read -r blob path; do
