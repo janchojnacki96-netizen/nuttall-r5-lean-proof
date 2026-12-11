@@ -31,7 +31,7 @@ theorem graphHorizontal_tendsto_of_compact_regular_box
     simpa only [X,R,Complex.ofReal_sub] using hP
   have hg₀ : ∀ t∈Icc (0:ℝ) 1, X₀ t∈Q := by
     simpa only [X₀,R₀,Complex.ofReal_sub] using hP₀
-  obtain ⟨C,hC⟩ := hQ.exists_bound_of_continuousOn' hf
+  obtain ⟨C,hC⟩ := hQ.exists_bound_of_continuousOn hf
   have hC₀ : 0≤C := (norm_nonneg _).trans (hC _ (hg₀ 0 (by norm_num)))
   have hRt : Tendsto R l (𝓝 R₀) := Complex.continuous_ofReal.continuousAt.tendsto.comp (hb.sub ha)
   have hR : ∀ᶠ i in l, ‖R i‖≤‖R₀‖+1 :=

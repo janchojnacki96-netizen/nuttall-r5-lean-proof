@@ -59,9 +59,9 @@ theorem actual_mellin_exterior_turn_shrinking_horizontal_flux
   have hF (r : Option Bool) : ContinuousOn (F r) Q :=
     (hH r).div (continuous_id.continuousOn.sub continuousOn_const)
       (fun z hz => sub_ne_zero.mpr (fun e => hw (e ▸ hz)))
-  obtain ⟨C₀,hC₀⟩ := hComp.exists_bound_of_continuousOn' (hF none)
-  obtain ⟨C₁,hC₁⟩ := hComp.exists_bound_of_continuousOn' (hF (some true))
-  obtain ⟨C₂,hC₂⟩ := hComp.exists_bound_of_continuousOn' (hF (some false))
+  obtain ⟨C₀,hC₀⟩ := hComp.exists_bound_of_continuousOn (hF none)
+  obtain ⟨C₁,hC₁⟩ := hComp.exists_bound_of_continuousOn (hF (some true))
+  obtain ⟨C₂,hC₂⟩ := hComp.exists_bound_of_continuousOn (hF (some false))
   let C := max C₀ (max C₁ C₂)
   have hCap (r : Option Bool) (z : ℂ) (hz : z∈Q) : ‖F r z‖≤C := by
     cases r with

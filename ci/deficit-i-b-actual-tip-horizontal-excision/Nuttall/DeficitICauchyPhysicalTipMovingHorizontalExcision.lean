@@ -52,7 +52,7 @@ theorem physical_tip_horizontal_halfcap_weighted_flux_tendsto_zero
     exact physical_horizontal_tip_halfcap_weighted_flux_bound A w (H i) (η i) (r i)
       C d right hiR hC hd hFi hSep hHi
   have hRoot : Tendsto (fun i => (r i)^(1/2:ℝ)) l (𝓝 0) := by
-    simpa only [← Real.sqrt_eq_rpow,Real.sqrt_zero] using
+    simpa only [Function.comp_def, Real.sqrt_zero] using
       (Real.continuous_sqrt.continuousAt.tendsto.comp hr)
   have hTo : Tendsto (fun i => (2*C/d)*(r i)^(1/2:ℝ)) l (𝓝 (0:ℝ)) := by
     simpa only [mul_zero] using tendsto_const_nhds.mul hRoot
