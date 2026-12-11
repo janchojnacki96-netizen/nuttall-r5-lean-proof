@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Dowolna para składników theta i granica 2},pdfauthor={Jan Chojnacki -- nota projektu}]{hyperref}
+\definecolor{navy}{RGB}{26,49,71}
+\definecolor{slate}{RGB}{76,89,101}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{slate} Jądro theta Riemanna}
+\fancyhead[R]{\small\color{slate} Nota do recenzji}\fancyfoot[L]{\small\color{slate} 11 grudnia 2026}
+\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Twierdzenie}\newtheorem{lem}{Lemat}
+\newcommand{\RR}{\mathrm{RR}}\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm{d}}\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\eps}{\varepsilon}\newcommand{\ph}{\phi_1}
+\begin{document}
+{\small\bfseries\color{slate} PROJEKT BADAŃ JANA CHOJNACKIEGO \hfill UOGÓLNIENIE CZĘŚCI I--II}\par
+\vspace{7mm}
+{\color{navy}\LARGE\bfseries Dowolna para składników theta\\[3pt] i uniwersalna granica $2$\par}
+\vspace{3mm}
+{\large Dowód redukcji dla wszystkich ustalonych par indeksów}\par
+{\small 11 grudnia 2026 \;|\; Projekt argumentu matematycznego do niezależnego audytu}
+\vspace{5mm}
+\begin{abstract}
+Badamy minimalną liczbę całkowań ogonowych, po której suma dwóch różnych składników jądra theta ma regularność znakową do rzędu $r$. Dla każdej ustalonej pary $1\le a<b$ przenosimy metodę dwóch sprzężonych punktów siodłowych z części I--II projektu. Kluczowy nowy lemat arytmetyczny zapewnia dobór całkowitego rzędu dla dowolnego odstępu $2\log(b/a)$, nie tylko $2\log 2$. Otrzymujemy warunkową asymptotykę $m_{ab}(r)/r\to2$ i dokładniejsze tempo deficytu. Niezależnie od oszacowań zespolonych dowodzimy górnej granicy $m_{ab}(r)\le2r+1$ dla wszystkich dostatecznie dużych $r$. Nie zakładamy hipotezy Riemanna.
+\end{abstract}
+\section{Teza, definicje i status}
+Niech $I f(t)=\int_t^\infty f(s)\dd s$ i
+\[
+ \phi_j(t)=e^t X_j(2X_j-3)e^{-X_j},\qquad X_j=\pi j^2e^{4t},
+ \qquad S_{ab}=\phi_a+\phi_b.
+\]
+Piszemy $\sigma_p=(-1)^{p(p-1)/2}$ oraz
+\begin{equation}
+ D_{p,m}(f;t)=\sigma_p\det\big[(I^mf)^{(i+j)}(t)\big]_{0\le i,j<p}.\label{eq:D}
+\end{equation}
+Warunek $\RR_r(g)$ oznacza, że dla każdego $1\le p\le r$ i każdej pary ściśle rosnących list dodatnich argumentów $(x_i),(y_j)$ mamy $\sigma_p\det[g(x_i+y_j)]\ge0$. Definiujemy $m_{ab}(r)=\min\{m\in\mathbb Z_{\ge0}:\RR_r(I^m S_{ab})\}$, z wartością $+\infty$, gdy zbiór jest pusty. Wszystkie logarytmy są naturalne.
+\begin{thm}[Główna teza; zależność analityczna]\label{thm:main}
+Przy poprawności oszacowań konturowych części I--II \cite{I,II} wskazanych w sekcjach \ref{sec:upperRH} i \ref{sec:saddle}, dla każdej ustalonej pary całkowitej $1\le a<b$ zachodzi
+\begin{equation}
+\boxed{\frac{2r}{2r-m_{ab}(r)}=\log r-\log\log r+1-\log(\pi a^2)+o(1).}\label{eq:asym}
+\end{equation}
+W szczególności
+\begin{equation}
+\boxed{\lim_{r\to\infty}\frac{m_{ab}(r)}r=2,\qquad
+\lim_{r\to\infty}\frac{(2r-m_{ab}(r))\log r}{r}=2.}\label{eq:lim}
+\end{equation}
+\end{thm}
+\textbf{Status.} Nowe sprowadzenie algebraiczne, dobór fazy i rzeczywista górna granica z sekcji \ref{sec:realupper} są dowodzone w tej nocie. Oszacowania Riemanna--Hilberta i redukcja wyznacznika do dwóch siodeł są wejściem z wcześniejszych projektów dowodów, a nie niezależnie zweryfikowanym tutaj twierdzeniem. Teza \ref{thm:main} pozostaje względem nich warunkowa. Nie twierdzimy, że $m_{ab}(r)=2r$ ani że minima dwóch par różnią się o ograniczoną liczbę kroków. Nie uzyskujemy jednostajnego progu po wszystkich $a,b$ naraz.
+
+\section{Dokładne sprowadzenie do jednego odstępu}
+Ustalmy $a<b$. Połóżmy
+\begin{equation}
+ X_0=\pi a^2,\quad h=\tfrac12\log(b/a),\quad c=\sqrt{a/b},\quad B=4h=2\log(b/a)>0.\label{eq:params}
+\end{equation}
+Bezpośrednio z definicji, $\phi_b(t)=c\phi_a(t+h)$. Zatem $S_{ab}=\phi_a+c\phi_a(\cdot+h)$. Dla $X=X_0e^{4t}$ i $G(t)=e^tXe^{-X}$ mamy $2\phi_a=-(\partial_t+1)G$. Podstawienie $X=X_0e^{4t}$ do dwustronnej transformaty Laplace'a daje, dla $\Rea z>0$,
+\begin{align}
+ \int_{\mathbb R}e^{zt}G(t)\dd t&=\frac{\Gamma((z+5)/4)}{4X_0^{(z+1)/4}},\\
+ \int_{\mathbb R}e^{zt}S_{ab}(t)\dd t&=\frac{(z-1)\Gamma((z+5)/4)}{8X_0^{(z+1)/4}}(1+ce^{-hz}).\label{eq:transform}
+\end{align}
+Całkowanie przez części nie wnosi wyrazu brzegowego. Każde całkowanie ogonowe mnoży transformatę przez $z^{-1}$: wynika to z Fubiniego i $\int_{-\infty}^s e^{zt}\dd t=e^{zs}/z$. Pochodna fizyczna mnoży przez $-z$. Na każdym pionie $\Rea z>1$ odwrotna transformata i wszystkie potrzebne pochodne zbiegają bezwzględnie dzięki zanikowi funkcji gamma.
+
+Zachowanie $\RR_r$ przez $I$ jest bezwarunkowe: $(Ig)(x+y)=\int_0^\infty g(x+s)\mathbf1_{s>y}\dd s$. Ciągły wzór Cauchy'ego--Bineta po uporządkowanych węzłach $s$ daje właściwy podpis, ponieważ minory jądra wskaźnikowego dla rosnących węzłów są zerem lub jednością. Ponadto ujemne $D_{p,m}(f;t)$ przy $t>0$ wyklucza $\RR_p$ przez zlewanie węzłów. Ścisła dodatniość wszystkich $D_{p,m}$ do rzędu $r$ na $t>0$ wystarcza do $\RR_r$: stosujemy dwukrotnie kryterium wrońskianowe układu Czebyszewa, najpierw do kolejnych pochodnych w zmiennej jednej rodziny węzłów, następnie do drugiej (część I, lemat 1).
+
+\section{Rzeczywista górna granica}\label{sec:realupper}
+\begin{thm}[Bez oszacowań konturowych]\label{thm:real}
+Dla dowolnej ustalonej pary $a<b$, dla wszystkich dostatecznie dużych $r$, zachodzi $m_{ab}(r)\le 2r+1$.
+\end{thm}
+\begin{proof}
+Przyjmijmy $m=2r+1$, $p\le r$, $L=m-p$ i zdefiniujmy, dla $N\ge1$,
+\[
+ R_N(u)=\sum_{s\in\{0,h\}}c_s\left(\frac{(u-s)_+^{N-1}}{(N-1)!}-\frac{(u-s)_+^N}{N!}\right),
+ \quad c_0=1,\quad c_h=c,
+\]
+gdzie dla wykładnika zero rozumiemy wskaźnik $u>s$. Stosując $2\phi_a=-(\partial_t+1)G$ i całkując przez części, otrzymujemy
+\[
+ 2(I^m S_{ab})^{(i+j)}(t)=(-1)^i\int_0^\infty R_{m-i-1}(u)G^{(j)}(t+u)\dd u.
+\]
+Wzór Andréiefa, odwrócenie kolejności pierwszego układu funkcji i wyłączenie wiodących współczynników wielomianów $G^{(j)}/G$ w zmiennej $e^{4u}$ dają dokładnie
+\begin{multline}
+ D_{p,m}(S_{ab};t)=\frac{(e^tX)^p(4X)^{p(p-1)/2}}{2^p}\times\\
+ \int_{0<u_1<\cdots<u_p}
+ \det[R_{L+j}(u_i)]_{\substack{1\le i\le p\\0\le j<p}}
+ \prod_{i<j}(e^{4u_j}-e^{4u_i})\prod_{i=1}^p e^{5u_i-Xe^{4u_i}}\dd\mathbf u.\label{eq:andreief}
+\end{multline}
+Wszystkie zewnętrzne czynniki są dodatnie. Wystarczy wykazać znak całki.
+
+\emph{Wrońskiany na rosnącym przedziale.} Rozważmy prefiks długości $j\le p$ rodziny $R_L,\ldots,R_{L+p-1}$, dla $0<u\le U_r:=\log r$. Po odwróceniu kolumn jego wrońskian jest Hanklem pochodnych $R_N$, gdzie $N=L+j-1$, $M=N-1$ oraz $g=M-2(j-1)=m-p-j\ge1$. Równość $R'_N=R_{N-1}$ działa także w progu $h$ dla używanych pochodnych, ponieważ $M>2(j-1)$.
+
+Kongruencję zapisujemy jako wybranie współczynników $w^i z^\ell$ z
+\[
+ \frac{M!}{u^M}(1-w)^M(1-z)^M
+ R_N\!\left(u+\frac{uw}{1-w}+\frac{uz}{1-z}\right),\qquad 0\le i,\ell<j,
+\]
+i podzielenie ich przez $\sqrt{\binom Mi\binom M\ell}$. Macierz tej zmiany jest dolnotrójkątna z dodatnią przekątną w obu indeksach. Dla aktywnego przesunięcia $s<u$ oznaczmy $\theta=s/u$ oraz $\eta=\sqrt{(1-\theta)/(1+\theta)}$. Wkład bez wagi $c_s$ ma postać
+\begin{equation}
+ C_\theta-\frac{u}{N}(V_\theta C_\theta+C_\theta V_\theta^T),\qquad
+ V_\theta=T-\tfrac12(1+\theta)I_j,\label{eq:cong}
+\end{equation}
+gdzie $T_{i\ell}=\mathbf1_{\ell\le i}\sqrt{\binom M\ell/\binom Mi}$, a $C_\theta$ jest znormalizowaną tablicą współczynników $[1-wz-\theta(1-w)(1-z)]^M$.
+
+Istotnie, wyraz stopnia $M+1$ po wyłączeniu wyrazu stopnia $M$ wnosi mnożnik $\frac1{1-w}+\frac1{1-z}-(1+\theta)$, z czynnikiem $-u/N$. Zatem \eqref{eq:cong} jest tożsamością. Macierz $C_\theta=D_\eta O_{[j]}D_\eta$ jest kongruencją początkowego bloku potęgi symetrycznej stopnia $M$ macierzy ortogonalnej
+\[
+ \begin{pmatrix}\sqrt{1-\theta^2}&\theta\\\theta&-\sqrt{1-\theta^2}\end{pmatrix},\qquad
+ D_\eta=\operatorname{diag}(\eta^{M/2-i})_{0\le i<j}.
+\]
+Wynika to z rozwinięcia formy dwuliniowej do potęgi $M$ w bazie dwumianowej. Ponieważ $g\ge1$, dostajemy $\norm{C_\theta}\le\eta^g\le1$, a dla $\theta=0$ mamy $C_0=J_j=\operatorname{diag}((-1)^i)$. Granica w progu $\theta=1$ wynosi zero dla użytych współczynników.
+
+Dla $i\le M/2$ i $k=i-\ell\ge0$ zachodzi
+\[
+ \frac{\binom M{i-k}}{\binom Mi}
+ =\prod_{v=0}^{k-1}\frac{i-v}{M-i+v+1}
+ \le\exp[-k^2/(M+1)].
+\]
+W każdym czynniku stosujemy $1-x\le e^{-x}$ do różnicy licznika i mianownika, co najmniej $2v+1$. Sumy wierszowe i kolumnowe $T$ są więc $O(\sqrt{M+1})$, a stąd $\norm T=O(\sqrt r)$. Jednocześnie $N\ge r+1$ i $M=O(r)$. Cały przekształcony Hankel jest równy
+\[
+ J_j+c\mathbf1_{u>h}C_{h/u}+E_r,
+ \qquad \norm{E_r}=O\!\left(\frac{\log r}{\sqrt r}\right),
+\]
+jednostajnie w $j,p,u$ z podanego zakresu. Dla dużego $r$ norma sumy dwóch ostatnich składników jest mniejsza od $1$, ponieważ $c<1$. Odcinek od $J_j$ do tej macierzy nie zawiera macierzy osobliwej. Znak wyznacznika jest więc $\sigma_j$, a po odwróceniu kolumn wrońskian jest dodatni. Kryterium wrońskianowe daje dodatniość pierwszego wyznacznika w \eqref{eq:andreief} na $0<u_1<\cdots<u_p\le U_r$.
+
+\emph{Kontrola całego ogona.} Po symetryzacji całki zamrażamy wszystkie zmienne poza jedną. Pierwszy wyznacznik staje się sumą dwóch przesuniętych kopii pewnego wielomianu $Q$ stopnia co najwyżej $m$, z drugą kopią aktywną dla $u>h$. Jeśli $Q$ jest zerowy, przekrój jest zerowy. W przeciwnym razie wyłączamy jego czynnik wiodący i normalizujemy każdy czynnik przez $1+|z|$, gdzie $z$ jest odpowiednim pierwiastkiem. Analogicznie normalizujemy czynniki $e^{4u}-e^{4u_i}$ drugiego wyznacznika. Te same wyłączone czynniki występują w liczniku i mianowniku porównania mas.
+
+Wybierzmy stały przedział $[d_0,d_1]\subset(0,h)$. Na nim występuje wyłącznie $Q(u)$. Średnia logarytmu modułu każdego znormalizowanego czynnika ma dolne ograniczenie zależne wyłącznie od tego przedziału (całkowalność $\log|u-z|$ i oddzielny przypadek dużego $|z|$). Tak samo dla zmiennej $e^{4u}$. Z nierówności Jensena wynika dolna granica masy modułu przekroju $\exp(-C r-Xe^{4d_1})$. Poza przedziałem $u>U_r$ górna majoranta wynosi $\exp(Cr(1+u)-Xe^{4u})$; przesunięcie $u-h$ nie zwiększa potrzebnych osłon. Dla $X\ge X_0$ i dużego $r$ iloraz całki ogona do dolnej granicy jest najwyżej $e^{-c_1Xr^4}$, z pewnym $c_1>0$. Istotnie, dla $u\ge\log r$ czynnik $Xe^{4u}$ pochłania $Cr(1+u)+Cr+Xe^{4d_1}$, pozostawiając co najmniej $Xe^{4u}/2$; całkę tego zaniku ograniczamy przez podstawienie $v=e^{4u}$. Zsumowanie po $p\le r$ zmiennych daje $o(1)$ całej masy modułu poza kostką. W kostce znak jest dodatni, zatem całka jest ściśle dodatnia. Z \eqref{eq:D} i kryterium wrońskianowego wynika teza.
+\end{proof}
+
+\section{Górna granica dokładnego deficytu}\label{sec:upperRH}
+Aby uzyskać dokładniejsze tempo z \eqref{eq:asym}, przenosimy część I (w szczególności jej \S10). Piszemy $L_x=\log x-\log\log x-\log X_0$. Potrzebna wersja wniosku I brzmi: dla każdego $\delta>0$ i wszystkich dużych $q$, po $2q$ całkowaniach podpisane wrońskiany są dodatnie dla $t\ge0$ oraz $p\le q+q/(L_q+\delta)$. Poniżej rozliczamy zmiany względem I; przyjmujemy poprawność jej konstrukcji konturowej.
+
+W dwóch obszarach rzeczywistych argument I, \S\S2--3, działa z tą samą reprezentacją \eqref{eq:andreief}, z $m=2q$. Dla $X\ge A_0q$ i $p\le4q/3$ odcinamy przy stałym $U<h$. Porównanie przekrojów jak w dowodzie twierdzenia \ref{thm:real} pozwala dobrać $A_0$ tak, by ogon miał względną masę $o(1)$. Na kostce działa tylko pierwszy składnik; po podzieleniu wyznacznika przez dodatni Vandermonde pozostaje $\mathbb E\prod_i(1-u_i/Y)$ dla $Y\sim\Gamma(2q,1)$ (I, \S2). Dla $Y\ge q$ ma on dodatnią dolną osłonę $(1-U/q)^p$, a koszt $Y<U$ jest najwyżej $U^{2q}/((2q-p)\Gamma(2q))$. Dla $p\le q/2$ odcinamy przy $U=\log(C_*q\log q)/4$; $M-2(j-1)\ge q$, $\norm T=O(1)$, a drugi składnik w kongruencji ma normę $O(e^{-qh/U})$. Dodatniość zachodzi więc także na tej kostce; metoda przekrojów usuwa ogon.
+
+W środkowym zakresie $X_0\le X\le A_0q$ używamy dokładnego skalowania z \eqref{eq:transform}:
+\begin{equation}
+ We^W=\frac{e^{5/4}q}{4X},\quad \eps=W^{-1},\quad d=4q\eps,\quad \lambda=p/q,\quad C=9/4-\log4.\label{eq:scale}
+\end{equation}
+W zmiennej $z=dw$ waga bazowa ma postać $F(w)=f(w)e^{-qV(w)}$, gdzie
+\[
+ V(w)=2\log w-w-\eps w(\log w-C),\quad
+ f(w)=w^{7/4}\left(1-\frac1{dw}\right)
+ \frac{\Gamma(v+5/4)e^v}{\sqrt{2\pi}\,v^{v+3/4}},\qquad v=dw/4.
+\]
+Jedyna zmiana względem I to czynnik $\mathcal Z(dw)=1+ce^{-hdw}$ zamiast pełnego szeregu Dirichleta. Na prawo od osi ma osłonę
+\[
+ |\mathcal Z(dw)-1|\le c\exp(-h d\Rea w).
+\]
+W szczególności w rurce o szerokości $\rho=(\log q)^{-3}$, gdzie $\Rea w\ge c_2/(\log q)^2$ przy progu z I, \S10, błąd jest $O(e^{-c_3q/(\log q)^3})$. To zapewnia niezerowość amplitudy i te same osłony pochodnych przez wzór Cauchy'ego. Geometria fazy i konstrukcja modelu Airy'ego nie zależą od $\mathcal Z$. W bilansie I, \S9--10, pozostaje
+\[
+ O((\log q)^{12}/q)+O((\log q)^{15/2}e^{-c_4q/(\log q)^{11/2}})=o(1).
+\]
+Zatem przy poprawności tej konstrukcji dowód nieosobliwości przenosi się, a ciągłość od prawego końca ustala znak.
+
+Dokładniej, w oznaczeniach I definiujemy $R,u,v_1$ przez
+\[
+ v_1=\frac{\lambda R}{2+\eps R},\qquad u=R-v_1,\qquad 2/R=1+\eps(\log u+1-C),
+\]
+a rzeczywista współrzędna końca łuku wynosi $\alpha=u-v_1$. Warunek $\alpha>0$ ma postać $\lambda<1+\eps R/2$. Przy $X\ge X_0$, maksymalna wartość $W$ wynosi $\log q-\log\log q+5/4-\log(4X_0)+o(1)$. Z tożsamości $\eps R/2=(W+\log u+1-C)^{-1}$ i argumentu zwartości I, \S10, otrzymujemy $\alpha\ge c_\delta/(\log q)^2$ dla $\lambda\le1+1/(L_q+\delta)$; $u\to1$ na potencjalnie granicznych ciągach. To uzasadnia wspomnianą rurkę. Wybierając $q=\lfloor r-r/(L_r+1+\eta/2)\rfloor$ (lub dowolne zaokrąglenie o błędzie $O(1)$) i $\delta=\eta/4$, dostajemy $r\le q+q/(L_q+\delta)$ od pewnego miejsca. Dla każdego ustalonego $\eta>0$ mamy więc
+\begin{equation}
+ 2r-m_{ab}(r)\ge \frac{2r}{L_r+1+\eta}.\label{eq:one}
+\end{equation}
+To użycie I daje silniejszy wniosek niż twierdzenie \ref{thm:real}, ale nie jest od niego niezależnym dowodem konturowym.
+
+\section{Dwa punkty siodłowe i ich wspólny model}\label{sec:saddle}
+Przyjmujemy wejście analityczne II, \S\S3--8, dotyczące pojedynczej wagi $F$ i ilorazu wyznaczników. Nie zakładamy jego wniosku o minimach. Dla $p/q=\lambda=1+\eps+O(\eps^2)$, przy $|\alpha|\le C_B\eps^3$, macierz momentów $F$ jest odwracalna, a konstrukcja zewnętrzna z dwoma końcami $A=\alpha+i b_0$, $\bar A$, $b_0=2\sqrt{uv_1}\to2$, przybliża jądro reprodukujące z błędami $O(q^{-1}\log^M q)$ poza odpowiednimi soczewkami i dyskami. Stała $C_B$ może być dowolna ustalona, dostatecznie duża dla danej pary. Znak ilorazu odpowiada różnicy między jądrem dwuskładnikowym i pierwszym składnikiem, z tym samym $p,q,t$.
+
+Po \eqref{eq:scale} dokładny czynnik perturbacji jest
+\begin{equation}
+ J(w)=ce^{-Bq\eps w}.\label{eq:J}
+\end{equation}
+Tożsamość Fredholma z II, \S4, ma zatem postać
+\begin{equation}
+ \mathcal Q=\frac{D_p[F(1+J)]}{D_p[F]}
+ =\sum_{j=0}^p\frac1{j!}\int_{\Gamma^j}\det[K_q(w_i,w_\ell)]_{i,\ell=1}^j\prod_{i=1}^j f(w_i)J(w_i)e^{q\varphi(w_i)}\frac{\dd w_i}{2\pi i},\label{eq:fred}
+\end{equation}
+gdzie $D_p$ oznacza niepodpisany wyznacznik momentów na konturze, a $\varphi=2G-V-\ell$ jest fazą bazową II (symbol $G$ w tej formule oznacza zespoloną funkcję fazową, nie rzeczywiste jądro z sekcji 2). Wzór jest skończonym rozwinięciem wyznacznika perturbacji, nie przybliżeniem pojedynczych wpisów. W II, \S6, oddzielenie dalszego ogona dawało $J=2^{-1/2}e^{-Bq\eps w}(1+O(e^{-c_5q\eps^4}))$. Dla pary \eqref{eq:J} jest dokładne; błąd ogona znika. Geometria fazy $S=\varphi-B\eps w$ zależy od pary jedynie przez $B$.
+
+Z rozwinięcia lokalnej fazy II, \S5, otrzymujemy (dla $|\alpha|=O_B(\eps^3)$)
+\begin{align}
+ w_*&=A+i\tau_*,& \Rea\tau_*&=B^2\eps^2(1+O_B(\eps)),&
+ \Ima\tau_*&=-2B^2\eps^3+O_B(\eps^4),\\
+ \Rea S_*&=-B\eps\alpha-\tfrac23 B^3\eps^4+O_B(\eps^5),&
+ \Ima S_*&=-B\eps b_0+O_B(\eps^3),\label{eq:saddleexp}\\
+ S''(w_*)&=-\frac{i}{2B\eps}(1+O_B(\eps)).
+\end{align}
+Dla przejścia do tych wzorów nie jest potrzebna wartość $B=2\log 2$: lokalnie $\varphi'(A+i\tau)=\sqrt\tau\,H_0(\tau)$ z $H_0(0)=1+O(\eps)$ oraz $\Ima H_0(0)=\eps+O(\eps^2)$. Równanie $\sqrt{\tau_*}H_0(\tau_*)=B\eps$ rozwiązuje twierdzenie o funkcji uwikłanej. Całkowanie daje $S_*=-B\eps A-\frac{i}{3}(B\eps)^3H_0(0)^{-2}+O_B(\eps^5)$; stąd \eqref{eq:saddleexp}. Częściowe pochodne fazy po $\eps,\lambda$ są uzyskiwane z tych analitycznych rozwinięć, przed ograniczeniem do wąskiego pasa, jak w II, (9).
+
+Na krzywej modułu $\alpha=-\frac23B^2\eps^3+O_B(\eps^4)$ mamy $x_*:=\Rea w_*=\frac43B^2\eps^3+O_B(\eps^4)>0$. Na pionie $x_*+iy$ podstawienie $y=b_0+\eps^2v$ prowadzi do profilu II, (12),
+\begin{equation}
+ f_B(v)=2B^2\sqrt v-\tfrac23v^{3/2}-\tfrac43B^3,
+ \qquad v\ge0.\label{eq:profile}
+\end{equation}
+Po $v=B^2u$ zachodzi $f_B(v)=B^3(2\sqrt u-\frac23u^{3/2}-\frac43)$. Dla każdego ustalonego $B>0$ jest dokładnie jedno maksimum zero w $v=B^2$ oraz $f_B''(B^2)=-1/B$. Dolna granica $x_*>0$ jest rzędu $\eps^3$ ze stałą zależną od $B$. Argument II, \S6, zachowuje zatem separację od łuku, ujemną stratę $c_B\eps^4$ poza otoczeniami siodeł i daleki zanik na pionach. W razie potrzeby powiększamy stałe przedziałów w zmiennej $v$ i pas $C_B$; nie żądamy jednostajności gdy $B\to0$ lub $B\to\infty$.
+
+W II, \S7, odcinki długości $2q^{-2/5}$ wokół sprzężonych siodeł niosą masy $m_+$ i $m_- =\overline{m_+}$. Dla $|Z|\asymp1$ warunek normalizacyjny jest $\exp(q\Rea S_*)\asymp_B\sqrt q\,\eps^{3/2}$. Zastępujemy w II jego prefaktor $2^{-1/2}$ przez $c$; masa górna wynosi
+\[
+ m_+=\frac{c f_0(w_*)e^{qS_*}}{\sqrt{2\pi qS''(w_*)}},\qquad f_0(w)=w^{7/4}.
+\]
+Oszacowanie wariacji i jądra jest potęgowe w $\log q$, a część poza dwoma odcinkami ma koszt wykładniczo mały. Odejmowanie powtarzających się wierszy w \eqref{eq:fred} dla $j\ge3$ daje, dokładnie jak w II, \S7, sumę $O_B(q^{-2/5}\log^M q)$. Koszt lokalnej zamiany mas i jądra to $O_B(q^{-1/5}\log^{M'}q)=o(\eps^2)$. Zewnętrzny model II, \S8, daje po zgrupowaniu pozostałych dwóch punktów
+\begin{equation}
+ \boxed{\mathcal Q=|1+Z|^2-\beta^2|Z|^2+o(\eps^2),\qquad \beta=B\eps(1+O_B(\eps)).}\label{eq:model}
+\end{equation}
+Tu $Z=m_+K_*(w_*,w_*)$. Ujemny wyraz pochodzi z kwadratu sprzężonego elementu pozadiagonalnego macierzy $2\times2$; $\beta=|K_*(w_*,\bar w_*)|/|K_*(w_*,w_*)|$ nie zależy od wagi $c$. W szczególności w II, (19), prefaktor $P$ wystarczy pomnożyć przez $c\sqrt2$:
+\[
+ Z=\frac{e^{qS_*}}{\sqrt q\,\eps^{3/2}}P_{B,c}(\eps,\lambda),
+ \qquad P_{B,c}(0,1)\ne0.
+\]
+Jest gładki w użytej karcie pierwiastkowej, z lokalnym gładkim logarytmem. Wszystkie koszty pozostają tej samej skali dla ustalonych $B,c$. To jest kontrola przeniesienia przesłanek II, a nie nowy niezależny dowód jego lematów Riemanna--Hilberta.
+
+\section{Nowy lemat arytmetyczny: dobór fazy dla dowolnej pary}
+\begin{lem}\label{lem:irr}
+Dla całkowitych $1\le a<b$ liczba $B/\pi=2\log(b/a)/\pi$ jest niewymierna.
+\end{lem}
+\begin{proof}
+Gdyby $B/\pi=s\in\mathbb Q_{>0}$, to $b/a=e^{\pi s/2}$ byłoby wartością potęgi $(-1)^{-is/2}$ przy logarytmie $i\pi$. Podstawa $-1$ jest algebraiczna, różna od $0$ i $1$, a wykładnik $-is/2$ jest algebraiczny i niewymierny. Twierdzenie Gelfonda--Schneidera \cite{GS} mówi, że każda taka wartość potęgi jest przestępna. To przeczy wymierności $b/a$.
+\end{proof}
+\begin{lem}[Skończona sieć faz]\label{lem:net}
+Dla każdej takiej pary istnieje $N=N(a,b)<\infty$ i $d_*<B$ takie, że dla dowolnego obrotu początkowego $\theta$ jeden z kątów $\theta-2Bj$, $0\le j<N$, ma odległość kołową od $\pi$ nie większą niż $d_*$.
+\end{lem}
+\begin{proof}
+Z lematu \ref{lem:irr} obrót o $2B$ jest niewymierny. Jego nieujemna orbita jest gęsta na okręgu. Przedziały otwarte o promieniu $B/2$ wokół punktów orbity pokrywają okrąg; zwartość daje skończone podpokrycie. Bierzemy $N$ większe od wszystkich użytych indeksów i, na przykład, $d_*=B/2$. Obrót i odbicie zachowują własność sieci. Dla skończonego $N$ błędy faz $o(1)$ również zostawiają ścisłą lukę do $B$.
+\end{proof}
+Ilustracja: dla konkretnej siatki $\{2Bj\bmod 2\pi:0\le j<N\}$ promień pokrycia jest połową największej luki kołowej. Poniższe wartości obliczono bez macierzy Hankela; są jedynie ilustracją lematu, a nie numerycznym certyfikatem minimum.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Para $(a,b)$ & $B$ & wystarczające $N$ & promień $d_*$ & $B^2-d_*^2$\\\midrule
+$(1,2)$ & 1,386294 & 5 & 1,017290 & 0,886932\\
+$(2,3)$ & 0,810930 & 7 & 0,708802 & 0,155208\\
+$(3,4)$ & 0,575364 & 11 & 0,310592 & 0,234576\\
+$(4,5)$ & 0,446287 & 15 & 0,428704 & 0,015385\\
+$(100,101)$ & 0,019901 & 315 & 0,017189 & 0,000101\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Wymuszenie złego znaku przy każdym dużym poziomie}
+Ustalmy $t_0>0$ oraz całkowite duże $q$. Niech $\eps_0=\eps(q,t_0)$ i $\lambda_0$ będzie bliskim jedności rozwiązaniem $\alpha(\eps_0,\lambda_0)=0$. Używamy kolejnych $N$ całkowitych rzędów
+\[
+ p_0=\lfloor q\lambda_0\rfloor,\quad p=p_0+j,\quad 0\le j<N.
+\]
+W pomocniczych, ciągłych współrzędnych fazowych (nie interpolujemy wyznaczników) piszemy
+\[
+ H=q\Rea S_* -\tfrac12\log q-\tfrac32\log\eps+\Rea\log P_{B,c},\qquad
+ \Theta=q\Ima S_*+\Ima\log P_{B,c}.
+\]
+Z II, (9), (19)--(20), po zmianie parametrów, wynikają jednostajnie w użytej karcie
+\begin{align}
+ H_\eps&=-2Bq\eps(1+O_B(\eps)),& H_\lambda&=2Bq\eps(1+O_B(\eps)),\\
+ \Theta_\eps&=-2Bq(1+O_B(\eps)),& \Theta_\lambda&=O_B(q\eps).\label{eq:derivatives}
+\end{align}
+Dla $p=p_0+O(N)$ przy $\eps=\eps_0$ mamy $\alpha=O(N/q)$, więc \eqref{eq:saddleexp} daje $H<0$ od pewnego miejsca, bo $q\eps_0^4\gg\log q$. Przy $\eps=\eps_0-2B^2\eps_0^3$ mamy $\alpha=(-4B^2+o(1))\eps_0^3$, stąd $H>0$. Z \eqref{eq:derivatives} istnieje jedyne lokalne rozwiązanie $\eps_c(\lambda)=\eps_0+O_B(\eps_0^3)$ równania $H=0$. Na tej krzywej $\alpha=-\frac23B^2\eps^3+O_B(\eps^4)$, jak potrzeba w sekcji \ref{sec:saddle}. Ponieważ $\dd\eps/\dd t=4\eps^2/(1+\eps)$, odpowiadający argument fizyczny pozostaje $t_0+O_B(\eps_0)>0$.
+
+Różniczkując $H=0$ po $\lambda$, dostajemy $\eps_c'=1+O_B(\eps_0)$, a zatem
+\[
+ \frac{\dd}{\dd\lambda}\Theta(\eps_c(\lambda),\lambda)=-2Bq+O_B(q\eps_0).
+\]
+Między kolejnymi rzędami przy module $|Z|=1$ faza zmienia się o $-2B+O_B(\eps_0)$. Lemat \ref{lem:net}, ze stałym $N$ dla tej pary, wybiera rząd z fazą odległą od nieparzystej wielokrotności $\pi$ o najwyżej $d_*+o(1)<B$. Zmieniamy teraz tylko $\eps$ o $O_B(q^{-1})$, przy ustalonym całkowitym $p$, aby dokładnie trafić w tę wielokrotność. Z \eqref{eq:derivatives}, $\dd H/\dd\Theta=\eps_0(1+O_B(\eps_0))$. W wybranym punkcie mamy więc $Z=-e^H$ oraz $|H|\le(d_*+o(1))\eps_0$. Warunki redukcji siodłowej zachowują się podczas tej zmiany. Wstawiając do \eqref{eq:model}, otrzymujemy
+\begin{equation}
+ \mathcal Q=(1-e^H)^2-\beta^2e^{2H}+o(\eps_0^2)
+ \le(d_*^2-B^2+o(1))\eps_0^2<0.\label{eq:negative}
+\end{equation}
+Przesunięcie $\eps$ o dalsze $O_B(q^{-1})$ pozwala trafić w parzystą wielokrotność $\pi$, przy $H=O_B(\eps_0)$, więc $\mathcal Q=4+o(1)>0$. Bazowy podpisany wyznacznik jest ciągły i niezerowy na całym tym krótkim odcinku dzięki wejściu analitycznemu II, \S3. Wobec przeciwnych znaków ilorazu jeden z dwóch podpisanych wyznaczników $D_{p,2q}(S_{ab};t)$ jest ujemny. Nie trzeba ustalać znaku mianownika. Dla każdego dostatecznie dużego $q$ znaleziono więc rzeczywisty dodatni argument i całkowity $p$ z tego skończonego zbioru, przy których $I^{2q}S_{ab}$ nie spełnia $\RR_p$.
+
+\section{Przejście do granicy i dokładnego tempa}
+Na krzywej $\alpha=0$ zachodzi dokładnie
+\[
+ \lambda_0=1+\eps_0R/2=1+\frac1{W(q,t_0)+\log u+1-C},\qquad u=R/2\to1.
+\]
+Równanie \eqref{eq:scale} daje $W+\log W=\log q+5/4-\log(4X_0)-4t_0$, skąd
+\[
+ W+\log u+1-C=\log q-\log\log q-\log X_0-4t_0+o(1)=L_q-4t_0+o(1).
+\]
+Dodanie ograniczonej liczby $N$ do rzędu zmienia mianownik o $O_B((\log q)^2/q)=o(1)$. Stąd rząd świadczący o złym znaku ma postać
+\begin{equation}
+ p=q+\frac{q}{L_q-4t_0+o(1)}.\label{eq:p}
+\end{equation}
+Z zachowania $\RR$ przez całkowanie wynika $m_{ab}(r)>2q$ dla wszystkich $r\ge p$. W szczególności wybór $q=\lfloor(1-\delta)r\rfloor$ z dowolnym ustalonym $0<\delta<1$ daje $p\le r$ dla dużych $r$, ponieważ $p/q\to1$. Otrzymujemy $\liminf m_{ab}(r)/r\ge2(1-\delta)$; puszczając $\delta\downarrow0$ i stosując twierdzenie \ref{thm:real}, dostajemy pierwszą granicę \eqref{eq:lim}, przy wejściu z sekcji \ref{sec:saddle}.
+
+Dla dokładniejszej tezy ustalmy $\eta>0$, wybierzmy $0<4t_0<\eta/2$ oraz
+\[
+ q=\left\lfloor r-\frac{r}{L_r+1-\eta/2}\right\rfloor.
+\]
+Mamy $L_q=L_r+o(1)$ oraz $r-q\ge r/(L_r+1-\eta/2)$. Przez \eqref{eq:p} jest to więcej niż potrzeba do $p\le r$, tj. $r-q\ge r/(L_q+1-4t_0+o(1))$. Zatem
+\begin{equation}
+ 2r-m_{ab}(r)<2(r-q)\le\frac{2r}{L_r+1-\eta/2}+2\le\frac{2r}{L_r+1-\eta}\label{eq:other}
+\end{equation}
+dla wszystkich dużych $r$. Łącząc \eqref{eq:one} i \eqref{eq:other} i korzystając z dowolności $\eta$, otrzymujemy \eqref{eq:asym} i drugą granicę \eqref{eq:lim}. To kończy warunkowy dowód twierdzenia \ref{thm:main}.
+
+\section{Konsekwencje i granice wyniku}
+Dla par $1+2$ oraz $a+b$ ze stałym $a>1$ porównanie \eqref{eq:asym} daje
+\begin{equation}
+ m_{12}(r)-m_{ab}(r)\sim\frac{2r\log(a^2)}{(\log r)^2}.\label{eq:diff}
+\end{equation}
+W szczególności dla $2+3$ współczynnik to $2\log4$, a dla $3+4$ jest to $2\log9$. Gdy dwa modele mają ten sam pierwszy indeks, różnica jest $o(r/(\log r)^2)$; z tej asymptotyki nie wynika ograniczenie różnicy przez stałą. Drugi indeks decyduje o skali dostrojenia, lecz nie występuje w pokazanym wyrazie stałym mianownika.
+
+\textbf{Kwantyfikatory.} Dla każdej pary $a<b$ i każdego $\eta>0$ istnieje próg $r_0(a,b,\eta)$, od którego działają odpowiednie oszacowania. Nie zamieniamy kolejności kwantyfikatorów; stałe mogą pogarszać się gdy $b/a\to1$, gdy $a\to\infty$ lub $b/a\to\infty$. Wniosek nie obejmuje indeksów $a=a(r),b=b(r)$ rosnących wraz z $r$.
+
+\textbf{Zakres niezależnego audytu.} Należy sprawdzić w I--II szczególnie: (i) jednostajność konstrukcji fazy i lokalnego modelu Airy'ego, (ii) osłonę operatora Cauchy'ego, (iii) dokładność redukcji Fredholma $o(\eps^2)$ przy rosnącym wymiarze, oraz (iv) niezerowość gładkiego prefaktora. W tym dokumencie wyodrębniono wszystkie zależności od pary, zmiany parametrów i dobór całkowitych rzędów. Rzeczywista górna granica (twierdzenie \ref{thm:real}) nie używa tych czterech wejść. Nie formalizowano dowodu w Lean i nie wykonano nowego certyfikatu znaków dla wielkich macierzy. Dokument nie rozstrzyga silnej hipotezy $|m_\Phi-m_{12}|\le1$ ani RH.
+
+\begin{thebibliography}{9}
+\bibitem{I} J. Chojnacki, \emph{Dolne ograniczenie deficytu liczby całkowań w problemie Nuttalla.} Wersja 2 do recenzji, 4 XII 2026, w szczególności \S\S1--10. \href{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/deficit-asymptotics/Dowod_deficytu.pdf}{Dowod\_deficytu.pdf}.
+\bibitem{II} J. Chojnacki, \emph{Tempo zbieżności w problemie Nuttalla. Dwa sprzężone punkty siodłowe i zmiana znaku wyznacznika.} Część II do recenzji, 4 XII 2026, \S\S2--10, zwłaszcza (5)--(20). \href{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/deficit-asymptotics/Tempo_Nuttalla.pdf}{Tempo\_Nuttalla.pdf}.
+\bibitem{GS} Twierdzenie Gelfonda--Schneidera: jeśli $\alpha,\beta$ są algebraiczne, $\alpha\ne0,1$ oraz $\beta\notin\mathbb Q$, każda wartość $\alpha^\beta$ jest przestępna. Klasyczne twierdzenie rozwiązujące siódmy problem Hilberta.
+\end{thebibliography}
+\end{document}
