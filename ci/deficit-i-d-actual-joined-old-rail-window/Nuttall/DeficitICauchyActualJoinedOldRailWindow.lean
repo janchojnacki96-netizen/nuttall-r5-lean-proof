@@ -38,7 +38,9 @@ theorem Chart.actual_old_rails_share_open_axis_window
         horizontalImage q Z tip right ρ := by
   obtain ⟨lo,hlo⟩ := D.axis_strip_has_interior
   have hY : axisHeights q Z ∈ 𝓝 lo := mem_interior_iff_mem_nhds.mp hlo
-  exact ⟨lo,hlo,hY.mono fun _ hy => ⟨hy,D.actual_old_horizontal_rails_on_axis hχ hρ hy⟩⟩
+  refine ⟨lo, hlo, ?_⟩
+  filter_upwards [hY] with y hy
+  exact ⟨hy, D.actual_old_horizontal_rails_on_axis hχ hρ hy⟩
 
 set_option maxHeartbeats 1000000 in
 /-- At a literal old join in that chart's interior, both joined
@@ -64,8 +66,10 @@ theorem Chart.actual_joined_old_rails_eventually_admit_axis_strip
           2*(q.C₁*ρ)<‖F (shiftedPoint χ y e)‖ := by
   intro xLeft xRight
   have hY : axisHeights q Z ∈ 𝓝 lo := mem_interior_iff_mem_nhds.mp hInt
-  exact D.joined_rails_eventually_admit_axis_strip χ xLeft xRight hχ hρ hWidth hLo hHi hInt
-    (hY.mono fun _ hy => D.actual_old_horizontal_rails_on_axis hχ hρ hy false)
-    (hY.mono fun _ hy => D.actual_old_horizontal_rails_on_axis hχ hρ hy true)
+  refine D.joined_rails_eventually_admit_axis_strip χ xLeft xRight hχ hρ hWidth hLo hHi hInt ?_ ?_
+  · filter_upwards [hY] with y hy
+    exact D.actual_old_horizontal_rails_on_axis hχ hρ hy false
+  · filter_upwards [hY] with y hy
+    exact D.actual_old_horizontal_rails_on_axis hχ hρ hy true
 
 end Nuttall.DeficitI.LensCommonCollar

@@ -77,8 +77,8 @@ theorem actual_physical_strict_max_turn_exterior_samples_above_native_graph
     rw [Metric.mem_ball,Real.dist_eq,abs_of_pos (sub_pos.mpr hv₁)]
     have e₁ : v<r y+dr := hv₂.trans_le (min_le_right _ _)
     linarith only [e₁]
-  have hXu : |X u-X (l y)|<e := by simpa only [Metric.mem_ball,Real.dist_eq] using hFitL huB
-  have hXv : |X v-X (r y)|<e := by simpa only [Metric.mem_ball,Real.dist_eq] using hFitR hvB
+  have hXu : |X u-X (l y)|<e := by simpa only [Metric.mem_ball,Real.dist_eq,Set.mem_setOf_eq] using hFitL huB
+  have hXv : |X v-X (r y)|<e := by simpa only [Metric.mem_ball,Real.dist_eq,Set.mem_setOf_eq] using hFitR hvB
   refine ⟨u,⟨huL,hu₂⟩,v,⟨hv₁,hvR⟩,huH,hvH,hXu,hXv,?_⟩
   rcases hReal with h|h
   · exact Or.inl ⟨h hu hll hu₂,h hll hrr hlr,h hrr hv hv₁⟩
