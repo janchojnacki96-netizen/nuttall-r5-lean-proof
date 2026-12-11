@@ -52,7 +52,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalY2OffSourceHolomorphic.lean"
           src=".ci-source/ci/deficit-i-b-y2-off-source-holomorphic/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c47bc4117fede86047fd20ce8a17bebcc3b588b7
+          test "$(git hash-object "$src")" = b92e5fb3afe5c5f6ee4994d2f76cebd6cf24c5e1
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

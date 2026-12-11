@@ -42,18 +42,23 @@ private theorem physical_integral_kernel_hasDerivAt
     intro w
     have H : AEStronglyMeasurable (g * (fun y => (γ y-w)⁻¹)) volume :=
       hg.aestronglyMeasurable.mul (hMeas w).aestronglyMeasurable
-    simpa only [A,div_eq_mul_inv,Pi.mul_apply] using H
+    simp_rw [A,div_eq_mul_inv]
+    change AEStronglyMeasurable (g * (fun y => (γ y-w)⁻¹)) volume
+    exact H
   have hA' : AEStronglyMeasurable (A' w₀) volume := by
     have H : AEStronglyMeasurable (g * (fun y => ((γ y-w₀)⁻¹)^2)) volume :=
       hg.aestronglyMeasurable.mul ((hMeas w₀).pow_const 2).aestronglyMeasurable
-    simpa only [A',div_eq_mul_inv,Pi.mul_apply,inv_pow] using H
+    simp_rw [A',div_eq_mul_inv,← inv_pow]
+    change AEStronglyMeasurable (g * (fun y => ((γ y-w₀)⁻¹)^2)) volume
+    exact H
   have hBd : ∀ᵐ y ∂volume, ∀ w ∈ B, ‖A' w y‖ ≤ M y := by
     refine Filter.Eventually.of_forall ?_
     intro y w hw
     have hPos : 0 < δ/2 := by positivity
     have hSq : (δ/2)^2 ≤ ‖γ y-w‖^2 :=
       pow_le_pow_left₀ hPos.le (hGap w hw y) _
-    rw [A',norm_div,norm_pow]
+    change ‖g y/(γ y-w)^2‖ ≤ _
+    rw [norm_div,norm_pow]
     calc
       _ ≤ ‖g y‖/((δ/2)^2) := div_le_div_of_nonneg_left (norm_nonneg _) (by positivity) hSq
       _ = _ := by rw [M,div_eq_mul_inv,mul_comm]
@@ -61,11 +66,10 @@ private theorem physical_integral_kernel_hasDerivAt
   have hD : ∀ᵐ y ∂volume, ∀ w ∈ B, HasDerivAt (A · y) (A' w y) w := by
     refine Filter.Eventually.of_forall ?_
     intro y w hw
-    have h₁ : HasDerivAt (fun _ : ℂ => g y) 0 w := hasDerivAt_const _ _
-    have h₂ : HasDerivAt (fun x : ℂ => γ y-x) (-1) w := by
-      simpa using (hasDerivAt_const w (γ y)).sub (hasDerivAt_id w)
-    have H := h₁.fun_div h₂ (hNZ w hw y)
-    simpa only [A,A',zero_mul,mul_neg,mul_one,sub_neg_eq_add,zero_add] using H
+    have H := (((hasDerivAt_const w (γ y)).sub (hasDerivAt_id w)).inv
+      (hNZ w hw y)).const_mul (g y)
+    simpa only [A,A',zero_sub,neg_neg,div_eq_mul_inv,neg_div,mul_comm (g y),
+      Pi.sub_apply,id_eq,Pi.inv_apply,one_mul] using H
   exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ:=volume)
       (F:=A) (F':=A') (bound:=M) hB hA hInt hA' hBd hM hD).2
 
