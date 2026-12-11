@@ -77,7 +77,7 @@ theorem d8ChartHeightGraph_levelJet_bounds
   have hSlope : |xD y| ≤ q.U/q.m := by
     apply (le_div_iff₀ q.m_pos).2
     calc
-      |xD y|*q.m ≤ |xD y|*|(F₁ w).im| := mul_le_mul_of_nonneg_left hqim (abs_nonneg _)
+      |xD y| * q.m ≤ |xD y| * |(F₁ w).im| := mul_le_mul_of_nonneg_left hqim (abs_nonneg _)
       _ = |(F₁ w).re| := by rw [← abs_mul,he₁,abs_neg]
       _ ≤ ‖F₁ w‖ := Complex.abs_re_le_norm _
       _ ≤ q.U := h₁
@@ -105,7 +105,7 @@ theorem d8ChartHeightGraph_levelJet_bounds
   have hCurv : |xDD| ≤ q.K*(1+(q.U/q.m)^2)/q.m := by
     apply (le_div_iff₀ q.m_pos).2
     calc
-      |xDD|*q.m ≤ |xDD|*|(F₁ w).im| := mul_le_mul_of_nonneg_left hqim (abs_nonneg _)
+      |xDD| * q.m ≤ |xDD| * |(F₁ w).im| := mul_le_mul_of_nonneg_left hqim (abs_nonneg _)
       _ = |Q.im| := by rw [← abs_mul,he₂,abs_neg]
       _ ≤ ‖Q‖ := Complex.abs_im_le_norm Q
       _ = ‖F₂ w‖*(1+(xD y)^2) := by
