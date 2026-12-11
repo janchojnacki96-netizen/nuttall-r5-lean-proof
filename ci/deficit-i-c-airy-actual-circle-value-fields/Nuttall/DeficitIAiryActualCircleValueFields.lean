@@ -121,13 +121,17 @@ private theorem actualD7Circle_tip_distances
     rw [sub_add_sub_cancel,hAD,norm_sub_rev A w] at H
     exact H
   change ρ≤‖w-A‖ ∧ ρ≤‖w-D‖ ∧ ‖w-A‖≤3*B ∧ ‖w-D‖≤3*B
+  have hOwnCap : ρ≤3*B := by linarith only [hρ,hρb,hbB]
+  have hOtherCap : ρ+2*b≤3*B := by linarith only [hρb,hbB]
   rcases hσ with h|h
   · have H : ‖w-A‖=ρ := by simpa [A,h] using hw
-    exact ⟨H.ge,by linarith only [hLo,H,hρb],by linarith only [H,hρb,hbB],
-      by linarith only [hD,H,hρb,hbB]⟩
+    have hlo : ρ≤‖w-D‖ := by rw [H] at hLo; linarith only [hLo,hρb]
+    have hhi : ‖w-D‖≤ρ+2*b := by simpa only [H] using hD
+    exact ⟨H.ge,hlo,H.trans_le hOwnCap,hhi.trans hOtherCap⟩
   · have H : ‖w-D‖=ρ := by simpa [D,h] using hw
-    exact ⟨by linarith only [hLo,H,hρb],H.ge,by linarith only [hU,H,hρb,hbB],
-      by linarith only [H,hρb,hbB]⟩
+    have hlo : ρ≤‖w-A‖ := by rw [H] at hLo; linarith only [hLo,hρb]
+    have hhi : ‖w-A‖≤ρ+2*b := by simpa only [H] using hU
+    exact ⟨hlo,H.ge,hhi.trans hOtherCap,H.trans_le hOwnCap⟩
 
 /-- Actual C51 pointwise positive value caps on either physical
 circle, with the same HT/HS. The unit identities above and these
