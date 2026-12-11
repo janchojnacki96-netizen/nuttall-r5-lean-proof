@@ -38,3 +38,4 @@ O bf81fe8f339fc34a33d4a048b39806dfb8427dd5 Nuttall/DeficitICauchySubcellCompress
 O 713c0d7274e8c9cafe06900896377ce20842f7c9 Nuttall/DeficitICauchyLensCollarTurnWholeSchur.lean .ci-source/ci/deficit-i-d-collar-turn-whole-schur/Nuttall/DeficitICauchyLensCollarTurnWholeSchur.lean
 O a0d1484bb3381e1bedd4b44ed943893c3ec68a06 Nuttall/DeficitICauchyLensCollarParallelWholeArc.lean .ci-source/ci/deficit-i-d-whole-arc/Nuttall/DeficitICauchyLensCollarParallelWholeArc.lean
 O afdc2b80b5945d32e46b7358bf7b11f8b9877207 Nuttall/DeficitICauchyActualOwnCollarRadialBlocks.lean .ci-source/ci/deficit-i-d-own-collar-radial-native/Nuttall/DeficitICauchyActualOwnCollarRadialBlocks.lean
+O ce390f73e286133fb1f716a8fbb47bfa76b0427b Nuttall/DeficitICauchyLensCollarParallelSeparated.lean .ci-source/ci/deficit-i-d-whole-arc/Nuttall/DeficitICauchyLensCollarParallelSeparated.lean

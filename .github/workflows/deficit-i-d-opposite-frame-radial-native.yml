@@ -45,8 +45,8 @@ jobs:
         run: |
           set -euo pipefail
           pins=".ci-source/ci/deficit-i-d-opposite-frame-radial-native/closure.sha1"
-          test "$(git hash-object "$pins")" = 163fc2561d1535762f22cccadefd61fb433add0d
-          test "$(wc -l < "$pins")" = 44
+          test "$(git hash-object "$pins")" = ff635350b0b093d10835f0151d6d57d6f977f3e5
+          test "$(wc -l < "$pins")" = 45
           while read -r kind sha path src; do
             [[ "$sha" =~ ^[0-9a-f]{40}$ && "$path" =~ ^Nuttall/[A-Za-z0-9_]+\.lean$ ]]
             case "$kind" in
