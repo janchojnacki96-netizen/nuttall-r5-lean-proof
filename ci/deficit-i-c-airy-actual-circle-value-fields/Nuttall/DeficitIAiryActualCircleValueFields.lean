@@ -120,6 +120,7 @@ private theorem actualD7Circle_tip_distances
     have H := norm_add_le (A-w) (w-D)
     rw [sub_add_sub_cancel,hAD,norm_sub_rev A w] at H
     exact H
+  change ρ≤‖w-A‖ ∧ ρ≤‖w-D‖ ∧ ‖w-A‖≤3*B ∧ ‖w-D‖≤3*B
   rcases hσ with h|h
   · have H : ‖w-A‖=ρ := by simpa [A,h] using hw
     exact ⟨H.ge,by linarith only [hLo,H,hρb],by linarith only [H,hρb,hbB],
