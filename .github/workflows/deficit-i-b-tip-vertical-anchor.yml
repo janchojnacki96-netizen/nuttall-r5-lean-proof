@@ -42,7 +42,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalTipVerticalAnchor.lean"
           src=".ci-source/ci/deficit-i-b-tip-vertical-anchor/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "317fba5b326db32f9b4ff0594bfb44eee35884e0"
+          test "$(git hash-object "$src")" = "f842bb8d394028a567c10fd1919c0132d689922a"
           test "$(git hash-object Nuttall/DeficitILowerEndpointGraph.lean)" = 53b811ca4f5351961cd094f1a885c82687bf49a0
           test "$(git hash-object Nuttall/DeficitICurvedRoot.lean)" = 1e2e77f8c783e0bde0d4fd702d888d3c0bf11fcf
           cp -- "$src" "$path"

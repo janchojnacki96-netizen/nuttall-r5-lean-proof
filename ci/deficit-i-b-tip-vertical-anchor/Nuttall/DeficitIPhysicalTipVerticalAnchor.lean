@@ -41,7 +41,10 @@ theorem physicalTip_curvedRoot_upper_vertical_anchor
   have hU : w ∉ betweenCuts a b χ := fun h => (not_lt_of_ge hIm.le) h.1.2
   have hGamma : curvedGamma a b χ w = (Real.exp (Real.log x/4):ℂ) := by
     have hlog4 : Complex.log (x:ℂ)/4 = ((Real.log x/4:ℝ):ℂ) := by
-      rw [Complex.ofReal_div,Complex.ofReal_log hx.le] <;> norm_num
+      calc
+        _ = (Real.log x:ℂ)/4 :=
+          congrArg (fun z : ℂ => z/4) (Complex.ofReal_log hx.le).symm
+        _ = _ := by rw [Complex.ofReal_div] <;> norm_num
     rw [gamma_outside_cuts hb hJ hU,hRatio,principalQuarter,hlog4,← Complex.ofReal_exp]
   have hRoot : curvedRoot a b χ w = I*(((2*b+t)*(Real.exp (Real.log x/4))^2:ℝ):ℂ) := by
     rw [curvedRoot,hDen,hGamma]
