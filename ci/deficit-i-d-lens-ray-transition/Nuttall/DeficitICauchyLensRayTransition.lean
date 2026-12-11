@@ -43,7 +43,8 @@ private theorem d8LensRay_axis_mul {a : ℂ} (ha : a ≠ 0) (z : ℂ) :
   let v := cauchyCurveUnitTangent a
   have hv : ‖v‖ = 1 := cauchyCurveUnitTangent_norm _ ha
   have hscale : (‖a‖ : ℝ) • v = a := by
-    rw [v,cauchyCurveUnitTangent,smul_smul,mul_inv_cancel₀ (norm_ne_zero_iff.mpr ha),one_smul]
+    change (‖a‖ : ℝ) • cauchyCurveUnitTangent a = a
+    rw [cauchyCurveUnitTangent,smul_smul,mul_inv_cancel₀ (norm_ne_zero_iff.mpr ha),one_smul]
   have hrot : cauchyArcUnitProjection v (v*z) = z.re := by
     change (((starRingEnd ℂ) v)*(v*z)).re = z.re
     rw [← mul_assoc,Complex.conj_mul',hv,pow_two,Complex.ofReal_one,one_mul,one_mul]
@@ -149,12 +150,14 @@ theorem CauchyLensEndpointAssemblyData.ray_transition_crossOperators
     let i := cauchyCurveArclengthInv v a (d/2) S s
     have hi : i ∈ Icc a b := H.inverse_mem hs
     have hi' : i ∈ Icc (C₁*E.ρ) S := ⟨ha.trans hi.1,hi.2.trans H.right_open.le⟩
-    have Hgap := E.ray_transition_distance D hLinear hdhi hc hC hsmall j hi' ht.le
+    have ht_pos : 0 < t := ht
+    have ht_nonneg : 0 ≤ t := ht_pos.le
+    have Hgap := E.ray_transition_distance D hLinear hdhi hc hC hsmall j hi' ht_nonneg
     have hprod : 0 ≤ (3/8 : ℝ)*‖D.Z₁ 0‖*i :=
       mul_nonneg (by positivity) ((mul_nonneg hC.le E.ρ_pos.le).trans hi'.1)
     rw [← hAff]
     change E.ρ/2 ≤ ‖E.outRay t-D.Z (lensTransition E.ρ c₁ C₁ j i)‖
-    linarith only [Hgap,hprod,ht.le]
+    linarith only [Hgap,hprod,ht_nonneg]
   obtain ⟨T,U,hT,hU,hTr,hUr⟩ := cauchySeparated_finite_line_both hL
     (by positivity [E.ρ_pos] : 0 < E.ρ/2) measurableSet_Ioi E.o_unit hσ hτ hsep
   rw [← hAff] at hTr hUr

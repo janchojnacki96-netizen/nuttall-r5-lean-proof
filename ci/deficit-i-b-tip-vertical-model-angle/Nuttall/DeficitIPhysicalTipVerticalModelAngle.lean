@@ -45,18 +45,22 @@ theorem physical_upper_tip_phaseM_im_strict
     have he : J.im = ∫ t in (0:ℝ)..1, ((D t)⁻¹).im := by
       symm
       simpa only [J,Complex.imCLM_apply] using Complex.imCLM.intervalIntegral_comp_comm hInt
-    rw [he]
-    apply intervalIntegral.integral_nonpos (by norm_num)
-    intro t ht
-    rw [Complex.inv_im,hDi]
-    exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (mul_nonneg ht.1 hb.le))
-      (Complex.normSq_nonneg _)
+    have hNeg : 0 ≤ ∫ t in (0:ℝ)..1, -(((D t)⁻¹).im) := by
+      apply intervalIntegral.integral_nonneg (by norm_num)
+      intro t ht
+      apply neg_nonneg.mpr
+      rw [Complex.inv_im,hDi]
+      exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (mul_nonneg ht.1 hb.le))
+        (Complex.normSq_nonneg _)
+    rw [intervalIntegral.integral_neg] at hNeg
+    exact he.trans_le (neg_nonneg.mp hNeg)
   have hAi : (A⁻¹).im < 0 := by
     rw [Complex.inv_im,hA]
     exact div_neg_of_neg_of_pos (neg_lt_zero.mpr hb) (Complex.normSq_pos.mpr hA₀)
   change ((((2/R:ℝ):ℂ)*A⁻¹+(ε:ℂ)*J).im) < 0
-  simp only [Complex.add_im,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,mul_zero,add_zero]
-  exact add_neg_of_neg_of_nonpos (mul_neg_of_pos_of_neg (by positivity) hAi)
+  simp only [Complex.add_im,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero]
+  have hCo : 0 < (2:ℝ)/R := div_pos (by norm_num) hR
+  exact add_neg_of_neg_of_nonpos (mul_neg_of_pos_of_neg hCo hAi)
     (mul_nonpos_of_nonneg_of_nonpos hε hJ)
 
 theorem physical_upper_chart_vertical_im_neg
@@ -101,7 +105,7 @@ theorem physical_upper_chart_vertical_below_auxiliary
     let A := endpointPoint a b 1
     let H := endpointH (2*(A-(a:ℂ))) (endpointFactor b 1)
       (fun ξ => phaseM u h R ε (A+ξ))
-    ∃ s > 0, ∀ t ∈ Ioo 0 s,
+    ∃ s : ℝ, 0 < s ∧ ∀ t : ℝ, t ∈ Ioo 0 s →
       let l := chartL H ((Real.pi:ℂ)*I) (I*(t:ℂ))
       0 < l.re ∧ l.im < 0 := by
   intro A H
