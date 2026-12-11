@@ -46,7 +46,7 @@ theorem physicalMellinExpWeight_weighted_strip
   have hraw : AnalyticOnNhd ℂ Raw S ∧
       ∃ A : ℝ, 0≤A ∧ ∀ z∈S, 1≤|z.im| → ‖Raw z‖≤A/|z.im|^2 := by
     have hOne : 1<d*(a-r) := (by norm_num : (1:ℝ)<128).trans hClear
-    simpa only [Raw,S,Complex.ofReal_re] using
+    simpa only [Raw,S,Set.mem_ofPred_eq,Complex.ofReal_re] using
       cauchyRay_scaledMellinWeight_weighted_strip P j q t (o:=(a:ℂ)) hd hr
         (by simpa only [Complex.ofReal_re] using hOne)
   obtain ⟨hAnal,A,hA,hBound⟩ := hraw
@@ -69,13 +69,13 @@ private theorem actual_upward_tail_carrier_subset {a b : ℝ} {χ : ℝ→ℝ}
   intro z hz
   right
   rcases hz with ⟨s,hs,rfl⟩ | ⟨s,hs,rfl⟩
-  · have hs₀ : 0≤s := hs
+  · have hs₀ : (0:ℝ) ≤ s := hs
     have he : cauchySeparatedLine (cauchyD7VerticalPoint a b) I s=cartPoint a (b+s) := by
       unfold cauchySeparatedLine cauchyD7VerticalPoint cartPoint
       push_cast <;> ring
     rw [he]
     exact ⟨cartPoint_re _ _,Or.inr (by rw [cartPoint_im]; linarith only [hs₀])⟩
-  · have hs₀ : 0≤s := hs
+  · have hs₀ : (0:ℝ) ≤ s := hs
     have he : cauchySeparatedLine (cauchyD7VerticalPoint a (-b)) (-I) s=cartPoint a (-b-s) := by
       unfold cauchySeparatedLine cauchyD7VerticalPoint cartPoint
       push_cast <;> ring

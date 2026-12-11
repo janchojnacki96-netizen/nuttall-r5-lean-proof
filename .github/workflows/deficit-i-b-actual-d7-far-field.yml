@@ -46,8 +46,8 @@ jobs:
           set -euo pipefail
           test "$(git -C .ci-A rev-parse HEAD)" = 895570968c57965a6c737aaa8d3f1c33126c8977
           support=".ci-source/ci/deficit-i-b-actual-d7-far-field"
-          manifest="$support/actual-d7-farfield-full-closure.sha1"
-          test "$(git hash-object "$manifest")" = 21c96b5d38bc0b76964e06e6763b4cbc9eb4624f
+          manifest="$support/actual-d7-farfield-full-closure-v2.sha1"
+          test "$(git hash-object "$manifest")" = 99a396ab1467daa8baef7586975a87e62cdc7037
           test "$(grep -c '^A ' "$manifest" || true)" = 0
           test "$(grep -c '^B ' "$manifest")" = 104
           test "$(grep -c '^O ' "$manifest")" = 7
