@@ -98,7 +98,8 @@ theorem physical_lower_regular_H_of_upper_exterior_completion
     have hUpperEq : HU (conj z) = Uraw (conj z) :=
       hagree ⟨hmap z hz.1, hcz'⟩
     have H := physicalLowerRegularExteriorH_height_reflection
-      (w:=conj z) hu hb hzw hχ hχd hd hdw p hq (fun j => conj (c j)) P (hD _ hzη)
+      (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (lam:=lam) (eps:=eps) (τ:=τ) (d:=d)
+      (χ:=χ) (w:=conj z) hu hb hzw hχ hχd hd hdw p hq (fun j => conj (c j)) P (hD _ hzη)
     dsimp only at H
     simp only [Complex.conj_conj] at H
     change HL z = Vraw z

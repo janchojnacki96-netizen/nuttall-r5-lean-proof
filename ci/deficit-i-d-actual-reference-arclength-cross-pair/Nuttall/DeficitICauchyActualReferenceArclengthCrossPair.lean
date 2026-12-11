@@ -67,20 +67,28 @@ theorem d8ActualReference_arclengthCrossPair
   have hC : 0 ≤ 2*β := mul_nonneg (by norm_num) (zero_le_one.trans (le_max_right _ _))
   have hP := d8ActualReference_windowHasDerivAt D hχ hρ true
   have hM := d8ActualReference_windowHasDerivAt D hχ hρ false
+  have hGapP : ∀ s ∈ Icc l r, (2*α)*ρ ≤ (1 : ℝ)*(P s-M s) ∧
+      (1 : ℝ)*(P s-M s) ≤ (2*β)*ρ := by
+    intro s hs
+    simp only [one_mul]
+    exact ⟨(H.2.2.2.2 s hs).1,(H.2.2.2.2 s hs).2.1⟩
+  have hGapM : ∀ s ∈ Icc l r, (2*α)*ρ ≤ (-1 : ℝ)*(M s-P s) ∧
+      (-1 : ℝ)*(M s-P s) ≤ (2*β)*ρ := by
+    intro s hs
+    simp only [neg_one_mul,neg_sub]
+    exact ⟨(H.2.2.2.2 s hs).1,(H.2.2.2.2 s hs).2.1⟩
   obtain ⟨TMP,hMP,hMPRow⟩ := cauchyPhysicalHeightPair_of_jets
     (g := M) (k := P) (ε := 1) hL hρ.1 hc hC hBP hKP (Or.inl rfl) σM
     (fun s hs => (hM s hs).1) (fun s hs => (hM s hs).2) (fun s hs => (hP s hs).1)
     (fun s hs => ⟨(H.2.2.2.2 s hs).2.2.2.1,(H.2.2.2.2 s hs).2.2.1⟩)
     (fun s hs => (H.2.2.2.2 s hs).2.2.2.2.2)
-    (fun s hs => by simpa only [one_mul] using
-      And.intro (H.2.2.2.2 s hs).1 (H.2.2.2.2 s hs).2.1)
+    hGapP
   obtain ⟨TPM,hPM,hPMRow⟩ := cauchyPhysicalHeightPair_of_jets
     (g := P) (k := M) (ε := -1) hL hρ.1 hc hC hBP hKP (Or.inr rfl) σP
     (fun s hs => (hP s hs).1) (fun s hs => (hP s hs).2) (fun s hs => (hM s hs).1)
     (fun s hs => ⟨(H.2.2.2.2 s hs).2.2.1,(H.2.2.2.2 s hs).2.2.2.1⟩)
     (fun s hs => (H.2.2.2.2 s hs).2.2.2.2.1)
-    (fun s hs => by simpa only [neg_one_mul,neg_sub] using
-      And.intro (H.2.2.2.2 s hs).1 (H.2.2.2.2 s hs).2.1)
+    hGapM
   exact ⟨TMP,TPM,hMP,hPM,hMPRow,hPMRow⟩
 
 end Nuttall.DeficitI

@@ -399,9 +399,9 @@ jobs:
           set -euo pipefail
           path="Nuttall/DeficitIPhysicalLowerHReflectionTransport.lean"
           src=".ci-source/ci/deficit-i-b-actual-lower-h-holomorphic/Nuttall/DeficitIPhysicalLowerHReflectionTransport.lean"
-          test "$(git hash-object "$src")" = d54bdfe0df0ce208a7eed97aa72b0711725b70f8
+          test "$(git hash-object "$src")" = 35129b6575caab3d844842d6751833d8f3d22327
           if test -e "$path"; then
-            test "$(git hash-object "$path")" = d54bdfe0df0ce208a7eed97aa72b0711725b70f8
+            test "$(git hash-object "$path")" = 35129b6575caab3d844842d6751833d8f3d22327
           else
             cp -- "$src" "$path"
           fi
