@@ -22,9 +22,9 @@ theorem actual_mellin_native_turn_selected_horizontal_intervalIntegrable
     {Q : LensCommonCollar.Scales} {A₀ : ℂ} {F F₁ F₂ Z Z₁ : ℂ→ℂ}
     (D : LensCommonCollar.Chart Q A₀ F F₁ F₂ Z Z₁ σ)
     (tipUpper right : Bool)
-    (hu : 0<u) (hh : 0<h) (hb : 0<b) (hρ : 0<ρ) (hsmall : 2*Q.c₁≤Q.C₁)
+    (hu : 0<u) (hh : 0<h) (hb : 0<b) (hρ : 0<ρ) (hsmall : 2*Q.c₁ ≤ Q.C₁)
     (ha : a=u-h) (hb₂ : b^2=4*u*h) (hDegree : (q:ℝ)*lam=(p:ℝ))
-    (hOrd : s₀≤s₁)
+    (hOrd : s₀ ≤ s₁)
     (HT : PhysicalCutTubeClearance a δ Kmax dTube ρ M 128 (curvedCut b χ))
     (HS : SzegoLocalTubeData a b Xr L η B Gcap χ (deriv χ) (weightLog dTube) U V W)
     (ell z : ℂ) :
@@ -34,10 +34,10 @@ theorem actual_mellin_native_turn_selected_horizontal_intervalIntegrable
     let P := fun x : ℝ => (x:ℂ)+(y:ℂ)*I
     let raw := fun r w => physicalMellinLensRow r q p a b u h R lam d ε χ c ell w
       ᵥ* physicalMellinOuterModelInv a b d χ w
-    (∀ x∈Icc s₀ s₁, P x∈closedBall A₀ Q.R ∧ F (P x)∈Complex.slitPlane ∧
+    (∀ x∈Icc s₀ s₁, P x∈Metric.closedBall A₀ Q.R ∧ F (P x)∈Complex.slitPlane ∧
       ‖F (P x)‖∈Icc (Q.C₁*ρ) (2*(Q.C₁*ρ))) →
-    (∀ x∈Icc s₀ s₁, P x∉range (physicalMomentPoint a b χ) ∧ P x≠z ∧ 128≤d*(P x).re) →
-    dTube=d → 128≤d*a →
+    (∀ x∈Icc s₀ s₁, P x∉range (physicalMomentPoint a b χ) ∧ P x≠z ∧ 128 ≤ d*(P x).re) →
+    dTube=d → 128 ≤ d*a →
     Integrable (physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c) (scaledMellinWeight q t d)) →
     ∀ k : Fin 2, IntervalIntegrable (fun x =>
       raw (endpointTwoLipAngularRegion tipUpper θ (F (P x))) (P x) k/(P x-z)) volume s₀ s₁ := by
@@ -74,7 +74,9 @@ theorem actual_mellin_native_turn_selected_horizontal_intervalIntegrable
   let cut := fun x : ℝ => θ (‖F (P x)‖^2)
   have hArg : ContinuousOn arg J := by
     intro x hx
-    exact (Complex.continuousAt_arg (hChart x hx).2.1).comp_continuousWithinAt (hF x hx)
+    have hA : ContinuousAt Complex.arg ((F ∘ P) x) := Complex.continuousAt_arg (hChart x hx).2.1
+    change ContinuousWithinAt (Complex.arg ∘ (F ∘ P)) J x
+    exact hA.comp_continuousWithinAt (hF x hx)
   have hCut : ContinuousOn cut J := by
     intro x hx
     let r := ‖F (P x)‖
@@ -89,7 +91,9 @@ theorem actual_mellin_native_turn_selected_horizontal_intervalIntegrable
       simpa only [hNorm] using (actual_lensTransition_arg_anchor hB tipUpper right).2.1
     have hInner : ContinuousWithinAt (fun s : ℝ => ‖F (P s)‖^2) J x :=
       ((hF.norm).pow 2) x hx
-    exact hAt.comp_continuousWithinAt hInner
+    have hAt' : ContinuousAt θ ((fun s : ℝ => ‖F (P s)‖^2) x) := hAt
+    change ContinuousWithinAt (θ ∘ (fun s : ℝ => ‖F (P s)‖^2)) J x
+    exact hAt'.comp_continuousWithinAt hInner
   let arg₀ := J.piecewise arg (fun _ => (0:ℝ))
   let cut₀ := J.piecewise cut (fun _ => (0:ℝ))
   have hAm : Measurable arg₀ := hArg.measurable_piecewise continuousOn_const hJ
@@ -100,7 +104,7 @@ theorem actual_mellin_native_turn_selected_horizontal_intervalIntegrable
   have hNeg : MeasurableSet Neg := measurableSet_lt hAm hCm.neg
   let F₀ := fun r => J.indicator (f r)
   have hFi (r : Option Bool) : Integrable (F₀ r) volume :=
-    ((hFixed r).integrableOn_isCompact isCompact_Icc).integrable_indicator hJ
+    ((hFixed r).integrableOn_Icc).integrable_indicator hJ
   let lower := Neg.piecewise (F₀ (some (!tipUpper))) (F₀ none)
   have hLi : Integrable lower volume :=
     Integrable.piecewise hNeg.nullMeasurableSet (hFi _).integrableOn (hFi _).integrableOn
@@ -147,7 +151,7 @@ open-interval congruence lemma. -/
 theorem actual_mellin_native_turn_horizontal_flux_split_at_two_contacts
     (tipUpper : Bool) (θ : ℝ→ℝ) (F : ℂ→ℂ)
     (q p : ℕ) (a b u h R lam d ε : ℝ) (χ : ℝ→ℝ) (c : Fin p→ℂ) (ell z : ℂ) (k : Fin 2)
-    (y s₀ l r s₁ : ℝ) (h₀ : s₀≤l) (h₁ : l≤r) (h₂ : r≤s₁) (outside : Option Bool) :
+    (y s₀ l r s₁ : ℝ) (h₀ : s₀ ≤ l) (h₁ : l ≤ r) (h₂ : r ≤ s₁) (outside : Option Bool) :
     let raw := fun tag w => physicalMellinLensRow tag q p a b u h R lam d ε χ c ell w
       ᵥ* physicalMellinOuterModelInv a b d χ w
     let fh := fun tag w => raw tag w k/(w-z)
@@ -163,7 +167,7 @@ theorem actual_mellin_native_turn_horizontal_flux_split_at_two_contacts
   let f := fun x : ℝ => selected ((x:ℂ)+(y:ℂ)*I)
   let g := fun x : ℝ => fh outside ((x:ℂ)+(y:ℂ)*I)
   change IntervalIntegrable f volume s₀ s₁ at hInt
-  have hWide : s₀≤s₁ := h₀.trans (h₁.trans h₂)
+  have hWide : s₀ ≤ s₁ := h₀.trans (h₁.trans h₂)
   have hIntL : IntervalIntegrable f volume s₀ l := hInt.mono_set (by
     rw [uIcc_of_le h₀,uIcc_of_le hWide]
     exact Icc_subset_Icc_right (h₁.trans h₂))
