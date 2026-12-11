@@ -48,7 +48,7 @@ jobs:
           case "$AUDIT_TARGET" in
             regular-cut-split)
               stage deficit-i-b-c-physical-rows DeficitIPhysicalY2TipSplit b1932d407a06227ffa26e2f512ef6e6de4c40ce6
-              stage deficit-i-b-y2-regular-cut-split DeficitIPhysicalY2RegularCutSplit a09915d9c0ee55fc00cb354bd3e927a8424f6058
+              stage deficit-i-b-y2-regular-cut-split DeficitIPhysicalY2RegularCutSplit b393b7ba1cb9e91e8cce59dd0c260e57dcac916b
               ;;
             *) exit 1 ;;
           esac

@@ -79,7 +79,7 @@ theorem physicalY2_regular_cut_split
     apply setIntegral_congr_fun measurableSet_Ioc
     intro y hy
     have hy' : y ∈ Ioo (-b) b := ⟨hLower.trans hy.1, hy.2.trans_lt hUpper⟩
-    simp only [physicalMomentDensity,physicalMomentPoint,physicalMomentTangent,if_pos hy',F]
+    simp only [physicalMomentDensity,physicalMomentPoint,physicalMomentTangent,if_pos hy',F,cartPoint]
     ring
   rw [← hloc,← mul_add,integral_add_compl measurableSet_Ioc hRow]
 
