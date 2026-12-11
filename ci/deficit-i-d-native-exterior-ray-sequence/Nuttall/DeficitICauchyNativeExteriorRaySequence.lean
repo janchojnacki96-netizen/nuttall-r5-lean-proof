@@ -71,7 +71,7 @@ theorem d8NativeExteriorRay_signed_normal_eq
   have hN :
       ((((physicalMellinBankSign i*physicalMellinBankSign j)*h:ℝ):ℂ)*I)*(E i).o =
         ((-physicalMellinBankSign j*h:ℝ):ℂ) := by
-    cases i <;> apply Complex.ext <;>
+    cases i <;> cases j <;> apply Complex.ext <;>
       simp [hOut,physicalMellinBankSign,Complex.mul_re,Complex.mul_im] <;> ring
   have hP (x : ℝ) :
       physicalMellinTailPoint a b (physicalMellinBankSign i) x (s+ρ) =
@@ -163,8 +163,8 @@ theorem d8NativeExteriorRay_pullback_same_sequence
     have hh := ht.1 i j
     simp only [hZ]
     fin_cases m
-    · simpa [S,d8ExteriorPairRow] using (continuous_fst.tendsto _).comp hh
-    · simpa [S,d8ExteriorPairRow] using (continuous_snd.tendsto _).comp hh
+    · simpa [S,d8ExteriorPairRow,Function.comp_def] using (continuous_fst.tendsto _).comp hh
+    · simpa [S,d8ExteriorPairRow,Function.comp_def] using (continuous_snd.tendsto _).comp hh
   · intro i j
     rw [hAs i]
     exact d8ExteriorPairRow_memLp ((hLp i j).1.comp_measurePreserving hMP)

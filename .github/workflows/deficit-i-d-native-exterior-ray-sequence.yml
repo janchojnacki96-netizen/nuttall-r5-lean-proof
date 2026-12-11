@@ -60,7 +60,7 @@ jobs:
           test "$(git -C .ci-C rev-parse HEAD)" = 5fbbe2525ab7b382fded5177013478374d30f771
           test "$(git -C .ci-D rev-parse HEAD)" = d2c23e4e53d43cee8f6fde20bd205283438d7a61
           pins=".ci-source/ci/deficit-i-d-native-exterior-ray-sequence/closure.sha1"
-          test "$(git hash-object "$pins")" = 9a785de59937073c87ab932829173915f04329c1
+          test "$(git hash-object "$pins")" = ef5186260aa7101d72f3d4d8b05cbbd3658db85c
           test "$(wc -l < "$pins")" = 334
           test "$(awk '{print $3}' "$pins" | sort -u | wc -l)" = 334
           while read -r kind sha dest src; do

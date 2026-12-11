@@ -281,7 +281,7 @@ O 40126899b7b5b2039a26ec2bfe7fea21ebb011f3 Nuttall/DeficitICauchyActualCentralRe
 O 4438bb138c3b25b97e003db87cf21063dce72cfd Nuttall/DeficitIPhysicalMomentSourceGeometry.lean .ci-source/ci/deficit-i-b-actual-d7-far-field/Nuttall/DeficitIPhysicalMomentSourceGeometry.lean
 O 47f5b9cb1351cc1a526d1af5d6162bc77ea0542b Nuttall/DeficitICauchyActualReferenceJoinedDerivatives.lean .ci-source/ci/deficit-i-d-actual-reference-joined-derivatives/Nuttall/DeficitICauchyActualReferenceJoinedDerivatives.lean
 O 4a83cd4331ac237aae11c45d658cc5aa5a52426b Nuttall/DeficitIMellinActualGaugeContinuity.lean .ci-source/ci/deficit-i-c-actual-ray-gauge-continuity/Nuttall/DeficitIMellinActualGaugeContinuity.lean
-O 519b8b1f2518901b3c01d8e43fcb6c41dd71533e Nuttall/DeficitICauchyNativeExteriorRaySequence.lean .ci-source/ci/deficit-i-d-native-exterior-ray-sequence/Nuttall/DeficitICauchyNativeExteriorRaySequence.lean
+O 6bd281b7120e0e1592653b85e9a00c2ff9c8e637 Nuttall/DeficitICauchyNativeExteriorRaySequence.lean .ci-source/ci/deficit-i-d-native-exterior-ray-sequence/Nuttall/DeficitICauchyNativeExteriorRaySequence.lean
 O 5291f2ed98dcf0288efb07ed7d6a50db498f62af Nuttall/DeficitICauchyNativeEndpointInjective.lean .ci-source/ci/deficit-i-d-native-endpoint-injective/Nuttall/DeficitICauchyNativeEndpointInjective.lean
 O 54a4dacd3a5e0f31c38acc3dfe0ddc2ad484e455 Nuttall/DeficitIMellinActualExteriorWeightPhase.lean .ci-source/ci/deficit-i-c-actual-exterior-weight-phase/Nuttall/DeficitIMellinActualExteriorWeightPhase.lean
 O 58313d3c3e14f5ccd870dd88baca2bdfbb51e407 Nuttall/DeficitICauchyNativeFrameDiagonalRow.lean .ci-source/ci/deficit-i-d-actual-native-row-and-cell-count/Nuttall/DeficitICauchyNativeFrameDiagonalRow.lean

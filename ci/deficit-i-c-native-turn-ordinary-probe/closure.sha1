@@ -78,11 +78,8 @@ B b47471d950f7a8b48fabad273f914f091e82ebc1 Nuttall/DeficitISlitDeformation.lean 
 B 62cf3da15def4f51c777aeac1c771c3892791fe7 Nuttall/DeficitIVerticalSlit.lean .ci-B/Nuttall/DeficitIVerticalSlit.lean
 B b1e02bf9067e0c20e8d0b4f771a542c203015cd7 Nuttall/DeficitIStraightSlit.lean .ci-B/Nuttall/DeficitIStraightSlit.lean
 B b9c59da3279a3012ca90e83e82baf11ff989433b Nuttall/DeficitICauchyInverseRoot.lean .ci-B/Nuttall/DeficitICauchyInverseRoot.lean
-O 438916a55f1cd24c98f291eb65c64600bedb7f7d Nuttall/DeficitIActualTurnConformalLipBanks.lean .ci-source/ci/deficit-i-c-native-turn-angular-selection/Nuttall/DeficitIActualTurnConformalLipBanks.lean
-O 4e27bfe3f1231163e260775f0c3a22b5f13d5e1a Nuttall/DeficitIEndpointPolarLipArgRegion.lean .ci-source/ci/deficit-i-c-native-turn-angular-selection/Nuttall/DeficitIEndpointPolarLipArgRegion.lean
 O 11a7baa8adf0c342274b58f7f387ef627543e1f6 Nuttall/DeficitIEndpointTwoLipAngularRegions.lean .ci-source/ci/deficit-i-c-native-turn-angular-selection/Nuttall/DeficitIEndpointTwoLipAngularRegions.lean
 O d7b6002fb32e5085fe2615a32d76d87ef6f19a99 Nuttall/DeficitILensTransitionArgAnchor.lean .ci-source/ci/deficit-i-c-native-turn-angular-selection/Nuttall/DeficitILensTransitionArgAnchor.lean
-O 23c5fec04f22cfbf12c33651a75ade3a131ee2ff Nuttall/DeficitILensNativeTurnAngularSelection.lean .ci-source/ci/deficit-i-c-native-turn-angular-selection/Nuttall/DeficitILensNativeTurnAngularSelection.lean
 B a020a24a0541cb924b1d3656109392f55eea048b Nuttall/DeficitICurvedCauchyAnalytic.lean .ci-B/Nuttall/DeficitICurvedCauchyAnalytic.lean
 B 6bec725da7b839b0ed535b33120b9ef1fd6b082c Nuttall/DeficitICurvedCauchyDeformation.lean .ci-B/Nuttall/DeficitICurvedCauchyDeformation.lean
 B 1a7db249acf607bec4a66c8b0c91253d230d2d6c Nuttall/DeficitICurvedCauchyValue.lean .ci-B/Nuttall/DeficitICurvedCauchyValue.lean
@@ -95,4 +92,8 @@ O c58d2e4116597cbc6590507da5108969005d27d0 Nuttall/DeficitILensEndpointActualOri
 B b4ab4d795602e22c11f7ae73abb4346957d544e3 Nuttall/DeficitIPhysicalMomentContour.lean .ci-B/Nuttall/DeficitIPhysicalMomentContour.lean
 O 4438bb138c3b25b97e003db87cf21063dce72cfd Nuttall/DeficitIPhysicalMomentSourceGeometry.lean .ci-source/ci/deficit-i-b-actual-d7-far-field/Nuttall/DeficitIPhysicalMomentSourceGeometry.lean
 B 714a1957e884bf396819525614c9dd9b555f8d11 Nuttall/DeficitISzegoRegularizedTrace.lean .ci-B/Nuttall/DeficitISzegoRegularizedTrace.lean
-O 83dd63132f6abc7ee81c936e566533b5b634232e Nuttall/DeficitILensNativeTurnOrdinaryProbe.lean .ci-source/ci/deficit-i-c-native-turn-ordinary-probe/Nuttall/DeficitILensNativeTurnOrdinaryProbe.lean
+O 32d4e018c893557b2cdc8130291fdfd7b051420b Nuttall/DeficitINativeTurnPhysicalChartData.lean .ci-source/ci/deficit-i-c-native-turn-physical-chart/Nuttall/DeficitINativeTurnPhysicalChartData.lean
+O eb1b447c758aadf480475990bb626271a4b4b0ec Nuttall/DeficitIActualTurnConformalLipBanks.lean .ci-source/ci/deficit-i-c-native-turn-conformal-split/Nuttall/DeficitIActualTurnConformalLipBanks.lean
+O 651ae0fca32c282e6dbfd17bc89b15883b33a8a9 Nuttall/DeficitIEndpointPolarLipArgRegion.lean .ci-source/ci/deficit-i-c-endpoint-polar-arg-v7/Nuttall/DeficitIEndpointPolarLipArgRegion.lean
+O 3167e5d1547d9d9ca40d5fdfef77d6d3e0fe7c65 Nuttall/DeficitILensNativeTurnAngularSelection.lean .ci-source/ci/deficit-i-c-native-turn-angular-selection/Nuttall/DeficitILensNativeTurnAngularSelection.lean
+O 43b129a0c01f7c54c527d0b9a16e632b18b75313 Nuttall/DeficitILensNativeTurnOrdinaryProbe.lean .ci-source/ci/deficit-i-c-native-turn-ordinary-probe/Nuttall/DeficitILensNativeTurnOrdinaryProbe.lean

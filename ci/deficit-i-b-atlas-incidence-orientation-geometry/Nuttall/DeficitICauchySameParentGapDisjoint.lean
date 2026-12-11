@@ -1,4 +1,5 @@
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Data.Real.Basic
 
 namespace Nuttall.DeficitI
 open Set
