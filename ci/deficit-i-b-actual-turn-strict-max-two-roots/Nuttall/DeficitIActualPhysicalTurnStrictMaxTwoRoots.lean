@@ -66,11 +66,21 @@ theorem actual_physical_turn_two_roots_near_strict_max
     exact (htLi.2.trans htRi.1).ne (ml.1.symm.trans ((congrArg (fun z : ℂ => ‖z‖) hf).trans mr.1))
   refine ⟨tL,⟨htLi,hLy,tR,⟨htRi,hRy,hSeparate⟩,?_⟩,?_⟩
   · intro s hs
-    exact hDec.injectiveOn ⟨hs.1.1.le,hs.1.2.le.trans hr.2⟩
-      ⟨htRi.1.le,htRi.2.le.trans hr.2⟩ (hs.2.1.trans hRy.symm)
+    have hsI : s∈Icc t₀ R := ⟨hs.1.1.le,hs.1.2.le.trans hr.2⟩
+    have htI : tR∈Icc t₀ R := ⟨htRi.1.le,htRi.2.le.trans hr.2⟩
+    have he : H s=H tR := hs.2.1.trans hRy.symm
+    rcases lt_trichotomy s tR with hlt|hEq|hgt
+    · exact False.elim ((hDec hsI htI hlt).ne he.symm)
+    · exact hEq
+    · exact False.elim ((hDec htI hsI hgt).ne he)
   · intro s hs
-    exact hInc.injectiveOn ⟨hl.1.trans hs.1.1.le,hs.1.2.le⟩
-      ⟨hl.1.trans htLi.1.le,htLi.2.le⟩ (hs.2.1.trans hLy.symm)
+    have hsI : s∈Icc L t₀ := ⟨hl.1.trans hs.1.1.le,hs.1.2.le⟩
+    have htI : tL∈Icc L t₀ := ⟨hl.1.trans htLi.1.le,htLi.2.le⟩
+    have he : H s=H tL := hs.2.1.trans hLy.symm
+    rcases lt_trichotomy s tL with hlt|hEq|hgt
+    · exact False.elim ((hInc hsI htI hlt).ne he)
+    · exact hEq
+    · exact False.elim ((hInc htI hsI hgt).ne he.symm)
 
 end
 end Nuttall.DeficitI
