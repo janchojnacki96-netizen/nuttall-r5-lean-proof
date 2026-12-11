@@ -81,9 +81,13 @@ theorem physicalTip_inverse_angular_sides
       rw [mem_ball,Real.dist_eq,sub_zero,abs_of_neg hθ.2]
       exact (by linarith [hθ.1] : -θ < δ).trans_le (min_le_right _ _)
     have hneg := hNearL θ hB hθ.2
+    have hθ0 : θ < 0 := hθ.2
+    have hθinvneg : θ⁻¹ < 0 := by
+      rw [← one_div]
+      exact div_neg_of_pos_of_neg (by norm_num : (0:ℝ)<1) hθ0
     have hsub : 0 < F θ-F 0 := by
       by_contra! hn
-      exact (not_lt_of_ge (mul_nonneg_of_nonpos_of_nonpos (inv_neg.mpr hθ.2).le hn)) hneg
+      exact (not_lt_of_ge (mul_nonneg_of_nonpos_of_nonpos hθinvneg.le hn)) hneg
     change a < F θ
     linarith
 

@@ -36,8 +36,9 @@ theorem physical_upper_vertical_radial_growth
     simpa only [ξ,Complex.ofRealCLM_apply,Complex.ofReal_one,mul_one] using
       (Complex.ofRealCLM.hasDerivAt (x := x)).const_mul I
   have hLder : HasDerivAt L p 0 := hA.differentiableAt.hasDerivAt
+  have hLAt : HasDerivAt L p (ξ 0) := by rw [hξ₀]; exact hLder
   have hλ : HasDerivAt λ (I*p) 0 := by
-    simpa only [λ,ξ,Function.comp_def,smul_eq_mul] using hLder.scomp_of_eq (hLine 0) hξ₀.symm
+    simpa only [λ,ξ,Function.comp_def,smul_eq_mul] using hLAt.scomp (0:ℝ) (hLine 0)
   have hλLim : Tendsto λ (𝓝[>] (0:ℝ)) (𝓝 0) := by
     rw [← hλ₀]
     exact hλ.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
@@ -76,7 +77,9 @@ theorem physical_upper_vertical_radial_growth
       rw [Complex.real_smul]
       ring
     rw [he,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero] at hPosT
-    exact (mul_pos_iff_of_pos_left (inv_pos.mpr ht₀)).mp hPosT
+    by_contra! hn
+    have hh := mul_nonpos_of_nonneg_of_nonpos (inv_pos.mpr ht₀).le hn
+    exact (not_lt_of_ge hh) hPosT
   let w := cartPoint a (b+t)
   have hξe : w-cartPoint a b=ξ t := by unfold w cartPoint ξ; push_cast; ring
   have hwB : w ∈ closedBall (cartPoint a b) r := by

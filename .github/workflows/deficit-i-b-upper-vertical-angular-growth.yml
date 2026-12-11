@@ -37,12 +37,12 @@ jobs:
           dep="Nuttall/DeficitIPhysicalTipAngularDerivative.lean"
           srcdep=".ci-source/ci/deficit-i-b-upper-vertical-angular-growth/$dep"
           test ! -e "$dep"
-          test "$(git hash-object "$srcdep")" = 75fb9675dd52a605391e1d2adf58050ac2d53b99
+          test "$(git hash-object "$srcdep")" = 5117d17da083c0c39b99498073aeaadeb73e88cb
           cp -- "$srcdep" "$dep"
           path="Nuttall/DeficitIPhysicalUpperVerticalRadialGrowth.lean"
           src=".ci-source/ci/deficit-i-b-upper-vertical-angular-growth/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "fc2144c87b52d5070642ae5483753ab292d87640"
+          test "$(git hash-object "$src")" = "e73b53c9bc3a03ed5e568a0e6d5e56ec9db27cd6"
           test "$(git hash-object Nuttall/DeficitIPhysicalChartQuantitativeInverse.lean)" = 02b0ebc38fe53f97552a30003c9523183d4b4db6
           test "$(git hash-object Nuttall/DeficitITruncatedDeformation.lean)" = 20f1d93caa259e188f4574f33bfaa9463e885bf7
           cp -- "$src" "$path"
