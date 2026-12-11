@@ -73,7 +73,7 @@ jobs:
           stage "$tangent" "Nuttall/DeficitICauchyLensParallelTangent.lean" 78e7d2b8a22f95f993f9067d6570defd15f49f26
           stage ".ci-parallel-tangent/ci/deficit-i-d-tangent-pair-pointwise/Nuttall/DeficitICauchyTangentPairPointwise.lean" "Nuttall/DeficitICauchyTangentPairPointwise.lean" f988808e4c6b48e29007b1e7af6deef917946aad
           stage ".ci-parallel-tangent/ci/deficit-i-d-whole-arc-normal-bound/Nuttall/DeficitICauchyWholeArcNormalBound.lean" "Nuttall/DeficitICauchyWholeArcNormalBound.lean" d42fe880eb8066a52471a55d29215b65f8a99005
-          stage ".ci-parallel-tangent/ci/deficit-i-d-lens-parallel-whole-normal/Nuttall/DeficitICauchyLensParallelWholeNormal.lean" "Nuttall/DeficitICauchyLensParallelWholeNormal.lean" bbf1a2a51622237d456b00c66fd578b50d01c003
+          stage ".ci-parallel-tangent/ci/deficit-i-d-lens-parallel-whole-normal/Nuttall/DeficitICauchyLensParallelWholeNormal.lean" "Nuttall/DeficitICauchyLensParallelWholeNormal.lean" efbd41e8cfadae8b24d5688ee4705d79ae7d2bda
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}

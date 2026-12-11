@@ -57,8 +57,8 @@ theorem PhysicalEndpointInverseCertificate.lensParallel_wholeNormalOp_norm_le
       (by unfold d8LensTurnSpeedCap; positivity))
   have hn := d8WholeArcNormalOp_norm_le Q hσ hτ h
   have hΛ := Q.lip_nonneg
-  exact hn.trans (add_le_add_left
-    (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hL (by positivity)) (by positivity)) 1)
+  refine hn.trans (add_le_add le_rfl ?_)
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hL (by positivity)) (by positivity)
 
 end
 end Nuttall.DeficitI
