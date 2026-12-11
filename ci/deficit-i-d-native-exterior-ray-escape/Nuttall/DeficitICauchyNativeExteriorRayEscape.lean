@@ -138,7 +138,7 @@ theorem d8NativeExteriorRay_eventually_unbounded_component
     (hClose.isOpen_compl.mem_nhds (show O s ∈ Bᶜ from hTail s hs))
   let P := O '' Ici s
   let U := Metric.ball (O s) ε ∪ P
-  have hP₀ : O s ∈ P := mem_image_of_mem _ le_rfl
+  have hP₀ : O s ∈ P := mem_image_of_mem O (Set.mem_Ici.mpr le_rfl)
   have hPsub : P ⊆ Bᶜ := by
     rintro z ⟨t,ht,rfl⟩
     exact hTail t (hs.trans_le ht)

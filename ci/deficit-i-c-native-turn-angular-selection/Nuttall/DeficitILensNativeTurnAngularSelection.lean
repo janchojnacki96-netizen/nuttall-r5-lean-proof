@@ -60,7 +60,13 @@ theorem PhysicalEndpointInverseCertificate.actual_lensTurn_angular_banks
       Tendsto (T.normalProbe A L tipUpper s τ) (𝓝[>] (0:ℝ)) (𝓝 z₀) := by
     have H := ht.continuousAt.tendsto.comp
       (openedLipPhysicalNormal_tendsto (T.point s) (T.tangent s) (ε*τ))
-    simpa only [Function.comp_apply,NativeLensTurnFrame.normalProbe,ε,hBase] using H
+    have hFun : ((fun z : ℂ => L (z-A)) ∘
+        openedLipPhysicalNormal (T.point s) (T.tangent s) (ε*τ)) =
+          T.normalProbe A L tipUpper s τ := by
+      funext k
+      rfl
+    rw [hFun,hBase] at H
+    exact H
   obtain ⟨hp,hm⟩ := D.actual_lensTurn_native_banks (s:=s) tipUpper right
     hρ hc hC hSmall hdlo hdhi hCap hF hs
   constructor

@@ -304,7 +304,7 @@ O 7fdac7caaecc115a2b52b47c97f96d4d0c1a16a9 Nuttall/DeficitICauchyJoinedPhysicalD
 O 835cbcd25e4a712cc9d5db1320723a9ac030273b Nuttall/DeficitIMellinActualD1ExteriorRayTrace.lean .ci-source/ci/deficit-i-c-actual-d1-exterior-ray-trace/Nuttall/DeficitIMellinActualD1ExteriorRayTrace.lean
 O 88d224ee791f0c0ed0138630a8677d7c10e19334 Nuttall/DeficitIMellinScalarSaddle.lean .ci-source/ci/deficit-i-b-actual-exterior-row/Nuttall/DeficitIMellinScalarSaddle.lean
 O 8c097ed74159389461f7b3a9b8ca8815f3b0082f Nuttall/DeficitIMellinActualExteriorFourBankTrace.lean .ci-source/ci/deficit-i-c-actual-exterior-four-bank-trace/Nuttall/DeficitIMellinActualExteriorFourBankTrace.lean
-O 8e2af26465d296fbb5df681ee1cff63a88d50e89 Nuttall/DeficitICauchyNativeExteriorRayEscape.lean .ci-source/ci/deficit-i-d-native-exterior-ray-escape/Nuttall/DeficitICauchyNativeExteriorRayEscape.lean
+O 02104d5bf5104b7a2234d74ff0e44b32b1f66c5c Nuttall/DeficitICauchyNativeExteriorRayEscape.lean .ci-source/ci/deficit-i-d-native-exterior-ray-escape/Nuttall/DeficitICauchyNativeExteriorRayEscape.lean
 O 8f34602c6fac8c207c21313d31a38af6cc9170db Nuttall/DeficitICauchyActualReferenceTameFromChart.lean .ci-source/ci/deficit-i-d-actual-reference-tame-from-chart/Nuttall/DeficitICauchyActualReferenceTameFromChart.lean
 O 9ae74a5b198be4c17814488c0cc27fb3ca37b715 Nuttall/DeficitIComplexActualMellinTube.lean .ci-source/ci/deficit-i-b-actual-exterior-row/Nuttall/DeficitIComplexActualMellinTube.lean
 O ab9f786c0e1802b1e26a98634effb6a93ed3cf07 Nuttall/DeficitICauchyActualOldHorizontalBankJets.lean .ci-source/ci/deficit-i-d-actual-old-horizontal-bank-jets/Nuttall/DeficitICauchyActualOldHorizontalBankJets.lean
