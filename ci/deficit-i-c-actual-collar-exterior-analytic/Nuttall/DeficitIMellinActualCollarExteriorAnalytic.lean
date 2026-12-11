@@ -16,7 +16,10 @@ noncomputable section
 set_option autoImplicit false
 
 set_option maxHeartbeats 450000 in
-private theorem nativeCollar_analytic_geometry
+/-- Same-collar physical tube, sign, and original-source clearance.
+The numerical reach bound implies pointwise tube membership on the
+open native collar; no new chart or tube is selected. -/
+theorem CauchyLensEndpointCollar.actual_collar_analytic_geometry
     {A : ℂ} {L L₁ L₂ : ℂ→ℂ} {C : CauchyLensEndpointChart}
     {dlo dhi ρ s a b σ M : ℝ} {χ : ℝ→ℝ}
     (q : Scales)
@@ -122,7 +125,7 @@ theorem CauchyLensEndpointCollar.actual_mellin_exterior_H_fixed_labels_analytic
         ᵥ* physicalMellinOuterModelInv a b d χ z) j) (P.point s) := by
   intro ε d hdEq ha hInt j
   obtain ⟨hOff,hSign,hTubeW⟩ :=
-    nativeCollar_analytic_geometry sc D DC P hZ hA hb hStop hDepth hTube hs hEnds hCutSlit
+    CauchyLensEndpointCollar.actual_collar_analytic_geometry sc D DC P hZ hA hb hStop hDepth hTube hs hEnds hCutSlit
   have hi : (P.point s).im≠0 := by
     intro hzero
     rw [hzero,mul_zero] at hSign
@@ -139,3 +142,5 @@ end
 end Nuttall.DeficitI
 
 #print axioms Nuttall.DeficitI.CauchyLensEndpointCollar.actual_mellin_exterior_H_fixed_labels_analytic
+
+#print axioms Nuttall.DeficitI.CauchyLensEndpointCollar.actual_collar_analytic_geometry
