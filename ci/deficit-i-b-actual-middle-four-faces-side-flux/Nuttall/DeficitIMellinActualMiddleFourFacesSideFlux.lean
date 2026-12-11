@@ -58,10 +58,10 @@ theorem actual_mellin_middle_four_faces_side_flux
   have hK := (actual_mellin_middle_closed_faces_cancel_K_flux
     hq τ hX c hu hh hb hρ hαβ ha hb₂ hDegree hY hLeft hχm hχ₁ hχ₁C hχ₂
     HS hdEq hClearA hCal hg j).2 w
-  have hL := (actual_mellin_middle_inner_completed_lip_matches_raw
+  have hL := (actual_mellin_middle_inner_completed_lip_matches_raw (R:=R)
     hq τ hX c hu hh hb hρ hαβ ha hb₂ hDegree hY hLeft HT HS ell true
     hdEq hClearA hg j).2 w
-  have hR := (actual_mellin_middle_inner_completed_lip_matches_raw
+  have hR := (actual_mellin_middle_inner_completed_lip_matches_raw (R:=R)
     hq τ hX c hu hh hb hρ hαβ ha hb₂ hDegree hY hLeft HT HS ell false
     hdEq hClearA hg j).2 w
   change F AL χ=F AR χ at hK
