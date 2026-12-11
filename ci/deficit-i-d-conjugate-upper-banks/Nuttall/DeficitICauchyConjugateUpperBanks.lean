@@ -46,9 +46,11 @@ theorem d8ConjChart_axisHeights (q : Scales) (Z : ℂ → ℂ) :
   constructor
   · rintro ⟨t,ht,rfl⟩
     refine ⟨(Z (-(t : ℂ))).im,⟨t,ht,rfl⟩,?_⟩
+    change -(Z (-(t : ℂ))).im = (d8ConjugateChartFn Z (-(t : ℂ))).im
     rw [d8ConjChart_negativeAxis,Complex.conj_im]
   · rintro ⟨y,⟨t,ht,rfl⟩,rfl⟩
     refine ⟨t,ht,?_⟩
+    change (d8ConjugateChartFn Z (-(t : ℂ))).im = -(Z (-(t : ℂ))).im
     rw [d8ConjChart_negativeAxis,Complex.conj_im]
 
 /-- On the attained reflected axis band, the canonical reference

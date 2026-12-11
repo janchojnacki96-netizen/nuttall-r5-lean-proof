@@ -42,7 +42,7 @@ jobs:
           path="Nuttall/DeficitICauchyConjugateUpperBanks.lean"
           src=".ci-source/ci/deficit-i-d-conjugate-upper-banks/Nuttall/DeficitICauchyConjugateUpperBanks.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 153b50c40e49f62650275f02e64a71e8de586c6d
+          test "$(git hash-object "$src")" = 163cff0969a1ad5e77731c366ad631b5c4291af2
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchyActualReferenceTameFromChart.lean"
           src=".ci-source/ci/deficit-i-d-actual-reference-tame-from-chart/Nuttall/DeficitICauchyActualReferenceTameFromChart.lean"
