@@ -1,0 +1,219 @@
+import Nuttall.DeficitIAiryActualNativeCircleHNormal
+import Nuttall.DeficitINativeCircleRegularAnglePullback
+import Nuttall.DeficitIMellinActualCircleSRegularAngles
+import Nuttall.DeficitIAiryActualD7RegularAngles
+import Nuttall.DeficitIAiryActualUpperCutFinite
+import Nuttall.DeficitIAiryActualCircleDelta
+
+/-! On the actual Fin 24 circle cells, both physical normal
+banks exist at almost every arclength point and obey their
+actual jump. Node exceptions come from the real P/S analysis
+and native circle geometry, not an assumed a.e. trace. -/
+namespace Nuttall.DeficitI
+
+open Complex Set Metric Filter MeasureTheory
+open Nuttall.DeficitI.HomogeneousRow Nuttall.DeficitI.TruncatedDeformation
+open Nuttall.DeficitI.CurvedRoot Nuttall.DeficitI.LowerEndpointGraph
+open Nuttall.DeficitI.PhysicalPhaseAdapter Nuttall.DeficitI.OuterLog
+open Nuttall.DeficitI.RightStripBoundary Nuttall.DeficitI.RightStripGlobalGraph
+open Nuttall.DeficitI.RightStripGlobalGraphEnds Nuttall.DeficitI.RightStripGlobalGraphRegular
+open Nuttall.DeficitI.OuterReflection Nuttall.DeficitI.OuterPhysicalPrefactor
+open Nuttall.DeficitI.SzegoLocalTubeBound Nuttall.DeficitI.SzegoPhysicalTube
+open Nuttall.DeficitI.PhysicalCutClearance
+open Nuttall.DeficitI.LensCommonCollar Nuttall.DeficitI.LensEndpointAngles
+open Nuttall.DeficitI.Airy Nuttall.DeficitI.Airy.Saddle
+open scoped Topology Matrix Matrix.Norms.Operator ComplexConjugate
+
+noncomputable section
+
+set_option autoImplicit false
+
+set_option maxHeartbeats 2000000 in
+/-- One contact radius works for both actual native circle
+families. At each cell's regular arclength points the true E
+normal and its signed jump are those of the same physical H,
+on both directed banks. No conclusion at an excluded node. -/
+theorem exists_actual_d7_native_circle_family_normal_ae (C E : ℝ) (hE : 0≤E) :
+    ∃ η>0, ∀ {n k : ℕ} (hn : 0<n) (hn₁ : 1<n)
+      (t : ℝ) (hx : 0<Real.pi*Real.exp (4*t))
+      (p : PhaseParameterVector) (hp : p∈saddleParamDomain C E)
+      (Xr : ℝ) (hX : RightAnchor C E Xr)
+      {χ : ℝ→ℝ}
+      (hχ : χ=closedZeroCoordinate (p 0) (p 1) (p 2) (p 3) (p 4) (p 5) (p 6) Xr)
+      (c : Fin k→ℂ) (ell : ℂ)
+      {δ L M dlo dhi : ℝ} {chartUpper chartLower LcU LcL F₁U F₂U F₁L F₂L : ℂ→ℂ}
+      (Q : Scales) (lower : Bool) (F : CauchyLensEndpointAssemblyData) (orientation : ℝ),
+      let a := p 0
+      let b := p 1
+      let u := p 2
+      let h := p 3
+      let R := p 4
+      let lam := p 5
+      let ε := (mellinW n (Real.pi*Real.exp (4*t)) hn hx)⁻¹
+      let d := 4*(n:ℝ)*ε
+      let ρ := 1/(Real.log (n:ℝ))^2
+      let Kmax := Xr+endpointRMax (9/4-2*Real.log 2)
+      let A := exteriorPhaseRayPoint a b 1 0
+      let G := physicalSzegoValueCap δ Kmax
+      let K := 2*Real.exp (szegoInfinityExponentCap G L)*
+        Real.exp (physicalSzegoExponentCap δ Kmax L)*Real.sqrt (Real.sqrt (3*endpointRMax C))
+      let κ := exteriorRayDecayCoeff (endpointUMin C) (2*endpointRMax C)
+        (endpointBMin C E) (endpointRMax C)/(Q.U*Q.V)^(3/2:ℝ)
+      let φ := fun z : ℂ => phaseWithRoot a u h R lam ε z (curvedRoot a b χ z)
+      let γ := if lower then cauchyD8LowerCircle a b ρ else cauchyD8UpperCircle a b ρ
+      let chart := if lower then chartLower else chartUpper
+      let PU := actualD7UpperCircleValue (n:ℝ) ρ a b d χ (deriv χ) chartUpper φ
+      let P := if lower then lowerParametrixReflection PU else PU
+      let S := fun z : ℂ => physicalMellinLensRow (endpointCircleLensRegion (!lower) (chart z))
+        n k a b u h R lam d ε χ c ell z
+      let Aphys := cartPoint a (if lower then -b else b)
+      let N := fun z : ℂ => (actualD7OuterUnit a b d χ (deriv χ) z : Mat)
+      let H := fun z : ℂ => if ‖z-Aphys‖<ρ then S z ᵥ* (P z)⁻¹ else S z ᵥ* (N z)⁻¹
+      let bank (τ : ℝ) (z : ℂ) := if orientation*τ=1 then S z ᵥ* (P z)⁻¹ else S z ᵥ* (N z)⁻¹
+      F.chart.tip=d8CircleCenter a b (!lower) → F.o=d8CircleRadial (!lower) → F.ρ=ρ →
+      (orientation=1 ∨ orientation= -1) → p 6=ε → ρ≤η → ρ<b → 2*ρ≤Q.R → Q.U*(2*ρ)≤Q.S → 2*ρ≤1 →
+      Q.U=(10/9:ℝ)*dhi → 0<dhi → 2*dhi≤Q.C₁ → Q.C₁*ρ≤Q.S →
+      Q.K*(2*ρ)≤Q.V⁻¹/8 → 0≤L → 1<M →
+      PhysicalCutTubeClearance a δ Kmax d ρ M 128 (curvedCut b χ) →
+      SzegoLocalTubeData a b Xr L (δ/2) (physicalSzegoDerivativeCap δ)
+        (physicalSzegoValueCap δ Kmax) χ (deriv χ) (weightLog d)
+        (physicalCutTube (curvedCut b χ) (M*ρ)) (physicalWeightLogDomain d) (physicalSzegoGuard a) →
+      D7CircleBudget (n:ℝ) ρ κ ε Q.V⁻¹ K (Real.exp (G/2)) (Real.exp G) →
+      ∀ (DU : PhysicalEndpointInverseCertificate A LcU Q.R Q.S dlo dhi Q.K)
+        (_DCU : Chart Q A chartUpper F₁U F₂U DU.Z DU.Z₁ 1)
+        (DL : PhysicalEndpointInverseCertificate (cartPoint a (-b)) LcL Q.R Q.S dlo dhi Q.K)
+        (_DCL : Chart Q (cartPoint a (-b)) chartLower F₁L F₂L DL.Z DL.Z₁ (-1)),
+        (∀ l∈closedBall (0:ℂ) Q.S ∩ Complex.slitPlane, φ (DU.Z l)= -(4/3:ℂ)*l^(3/2:ℂ)) →
+        (∀ r∈Icc 0 Q.S, DU.Z (-(r:ℂ))∈curvedCut b χ) →
+        (∀ r∈Icc 0 Q.S, DL.Z (-(r:ℂ))∈curvedCut b χ) →
+        ∀ i : Fin 24, ∀ᵐ s ∂volume.restrict (F.support (.inl i)),
+          s∈Ioo 0 (F.cellLen i) ∧
+          F.point (.inl i) s∉range (physicalMomentPoint a b χ) ∧
+          (∀ τ : ℝ, τ=1 ∨ τ= -1 →
+            Tendsto (fun r : ℝ => H
+              (F.point (.inl i) s+(((orientation*τ)*r:ℝ):ℂ)*Complex.I*F.velocity (.inl i) s))
+              (𝓝[>] (0:ℝ)) (𝓝 (bank τ (F.point (.inl i) s)))) ∧
+          bank 1 (F.point (.inl i) s)=bank (-1) (F.point (.inl i) s) ᵥ*
+            (actualD7CircleDelta (n:ℝ) ρ a b d χ chartUpper φ lower (decide (orientation=1))
+              (F.point (.inl i) s)+1) := by
+  classical
+  obtain ⟨ηC,hηC,hC⟩ := exists_actual_d7_upper_cut_finite C E hE
+  obtain ⟨ηS,hηS,hSrc⟩ := exists_actual_original_source_circle_finite_angles C E hE
+  refine ⟨min ηC ηS,lt_min hηC hηS,?_⟩
+  intro n k hn hn₁ t hx p hp Xr hX χ hχ c ell δ L M dlo dhi chartUpper chartLower
+    LcU LcL F₁U F₂U F₁L F₂L Q lower F orientation a b u h R lam ε d ρ Kmax A G K κ φ γ chart PU P S
+    Aphys N H bank hFrameTip hFrameAxis hFrameRadius hOri hPε hρη hρb hρR hρS hρ₁ hU hdhi hC₁ hCutρ hSmall hL hM HT HS B
+    DU DCU DL DCL hBranch hAxisU hAxisL
+  let turn := Ico (0:ℝ) (2*Real.pi)
+  let source := range (physicalMomentPoint a b χ)
+  have hnR : (1:ℝ)<n := by exact_mod_cast hn₁
+  have hρ : 0<ρ := div_pos zero_lt_one (sq_pos_of_pos (Real.log_pos hnR))
+  have hR' : ρ<Q.R := by linarith only [hρ,hρR]
+  have hε : 0<ε := inv_pos.mpr (mellinW_spec hn hx).1
+  have hd : 0<d := mul_pos (mul_pos (by norm_num) (zero_lt_one.trans hnR)) hε
+  have hda : 128≤d*a := by
+    have H := HT.guarded_disk_margin
+    nlinarith only [H,mul_nonneg hd.le hρ.le]
+  obtain ⟨PD,haMax,_,_⟩ := saddleParamDomain_inputs hE hp
+  have hPD : PhaseData a b u h R lam ε := by rw [←hPε]; exact PD
+  have hCircleEq :
+      cauchyCirclePoint (d8CircleCenter a b (!lower)) (d8CircleRadial (!lower)) ρ=γ := by
+    funext θ
+    cases lower <;> rfl
+  have hSource : (turn ∩ γ ⁻¹' source).Finite := by
+    rw [←hCircleEq]
+    have H := hSrc p Xr hp hX (!lower) ρ hρ (hρη.trans (min_le_right _ _))
+    change (turn ∩ (cauchyCirclePoint (d8CircleCenter a b (!lower)) (d8CircleRadial (!lower)) ρ) ⁻¹'
+      range (physicalMomentPoint a b χ)).Finite
+    rw [hχ]
+    exact H
+  have hCut := hC p Xr χ hp hX hχ ρ hρ (hρη.trans (min_le_left _ _))
+  have hCenter : A=cartPoint a b := by simp [A,exteriorPhaseRayPoint,cartPoint,mul_comm]
+  let φp := fun z : ℂ => phaseWithRoot a u h R lam (p 6) z (curvedRoot a b χ z)
+  have hBranchp : ∀ l∈closedBall (0:ℂ) Q.S ∩ Complex.slitPlane,
+      φp (DU.Z l)= -(4/3:ℂ)*l^(3/2:ℂ) := by
+    intro l hl
+    simpa only [φp,hPε] using hBranch l hl
+  have hεp : 0<p 6 := hPε.symm ▸ hε
+  obtain ⟨badP,hBP,hRegP⟩ := actual_d7_circle_regular_angles Q n hn hE hX hp hχ hd hda
+    DU DCU HT HS hL hρ hρb.le hρR hρS hU hρ₁ hεp hM hdhi hC₁ hCutρ hSmall hCut lower
+    hBranchp hAxisU
+  have hChooseS {σ : ℝ} {Lc F F₁ F₂ : ℂ→ℂ} {A' : ℂ}
+      (tip : Bool) (hσ : σ=(if tip then 1 else -1)) (hA' : A'=cartPoint a (σ*b))
+      (DT : PhysicalEndpointInverseCertificate A' Lc Q.R Q.S dlo dhi Q.K)
+      (DCT : Chart Q A' F F₁ F₂ DT.Z DT.Z₁ σ)
+      (hAxis : ∀ r∈Icc 0 Q.S, DT.Z (-(r:ℂ))∈curvedCut b χ)
+      (hΓ : cauchyCirclePoint (d8CircleCenter a b tip) (d8CircleRadial tip) ρ=γ)
+      (hSdef : (fun z : ℂ => physicalMellinLensRow (endpointCircleLensRegion tip (F z))
+        n k a b u h R lam d ε χ c ell z)=S) :
+      ∃ badS : Set ℝ, badS.Finite ∧ ∀ θ∈turn \ badS, γ θ∉source ∧ ContinuousAt S (γ θ) := by
+    subst A'
+    have hSrc' :
+        (turn ∩ (cauchyCirclePoint (d8CircleCenter a b tip) (d8CircleRadial tip) ρ) ⁻¹' source).Finite := by
+      rw [hΓ]
+      exact hSource
+    obtain ⟨bs,hbs,hLocal⟩ := actual_mellin_circle_S_finite_regular_angles
+      hn hn₁ t hx c ell tip hσ Q DT DCT hU hdhi hC₁ hAxis hPD HT HS hρb hR' hCutρ hSrc'
+    refine ⟨bs,hbs,fun θ hθ => ?_⟩
+    have H := hLocal θ hθ
+    change cauchyCirclePoint (d8CircleCenter a b tip) (d8CircleRadial tip) ρ θ∉source ∧
+      ContinuousAt (fun z : ℂ => physicalMellinLensRow (endpointCircleLensRegion tip (F z))
+        n k a b u h R lam d ε χ c ell z)
+        (cauchyCirclePoint (d8CircleCenter a b tip) (d8CircleRadial tip) ρ θ) at H
+    have hAt : cauchyCirclePoint (d8CircleCenter a b tip) (d8CircleRadial tip) ρ θ=γ θ :=
+      congrFun hΓ θ
+    rw [hAt,hSdef] at H
+    exact H
+  have hST : ∃ badS : Set ℝ, badS.Finite ∧
+      ∀ θ∈turn \ badS, γ θ∉source ∧ ContinuousAt S (γ θ) := by
+    cases lower
+    · have hA' : A=cartPoint a ((1:ℝ)*b) := by simpa only [one_mul] using hCenter
+      exact hChooseS true rfl hA' DU DCU hAxisU hCircleEq rfl
+    · have hA' : cartPoint a (-b)=cartPoint a ((-1:ℝ)*b) := by rw [neg_one_mul]
+      exact hChooseS false rfl hA' DL DCL hAxisL hCircleEq rfl
+  obtain ⟨badS,hBS,hRegS⟩ := hST
+  let bad := badP ∪ badS
+  have hBad : bad.Finite := hBP.union hBS
+  intro i
+  let θ (s : ℝ) := cauchyLensCircleCut F.α F.β i.val+s/ρ
+  have hAE : ∀ᵐ s ∂volume.restrict (F.support (.inl i)),
+      s∈Ioo 0 (F.cellLen i) ∧ θ s∈turn \ bad := by
+    have HH := F.cell_parameter_regular_angles_ae i bad hBad
+    dsimp only at HH
+    rw [hFrameRadius] at HH
+    exact HH
+  filter_upwards [hAE] with s hs
+  have hAngleP : θ s∈turn \ badP := ⟨hs.2.1,fun h => hs.2.2 (Or.inl h)⟩
+  have hAngleS : θ s∈turn \ badS := ⟨hs.2.1,fun h => hs.2.2 (Or.inr h)⟩
+  let v := γ (θ s)
+  let w := if lower then conj v else v
+  have hPt : F.point (.inl i) s=v := by
+    have HH := F.cellPoint_eq_D8_circle_at_angular_parameter a b ρ s (!lower) i
+      hFrameTip hFrameAxis hFrameRadius
+    cases lower <;> exact HH
+  have hPair : (if lower then conj w else w)=v := by cases lower <;> simp [w]
+  have hSc : ContinuousAt S v := (hRegS (θ s) hAngleS).2
+  have hL' := hRegP (θ s) hAngleP
+  rw [hPε] at hL'
+  obtain ⟨hOff,hPc,T,hNu,hNl,hPu,hPl⟩ := hL'
+  have HH := actual_d7_circle_H_native_normal_and_sector
+    (u:=u) (h:=h) (R:=R) (lam:=lam) (ε:=ε) (chartUpper:=chartUpper) (chartLower:=chartLower)
+    c ell lower T B F i s orientation hOri hFrameTip hFrameAxis hFrameRadius hd hρ HT HS
+    hNu hNl hPu hPl hOff hPc hSc
+  obtain ⟨hNormal,_,_,hJump⟩ := HH
+  refine ⟨hs.1,?_,?_,?_⟩
+  · rw [hPt]
+    exact (hRegS (θ s) hAngleS).1
+  · intro τ hτ
+    simpa only [hPt] using hNormal τ hτ
+  · have hΔ := actual_d7_circle_delta_eq_paired (w:=w) T lower (decide (orientation=1))
+      hNu hNl hPu hPl
+    rw [hPair] at hΔ
+    rw [hPt,hΔ,sub_add_cancel]
+    exact hJump
+
+end
+
+#print axioms Nuttall.DeficitI.exists_actual_d7_native_circle_family_normal_ae
+
+end Nuttall.DeficitI
