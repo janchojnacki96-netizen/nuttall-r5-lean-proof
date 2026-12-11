@@ -88,6 +88,7 @@ theorem d8ActualParallel_oppositeNearestSplice_nativeCells_blocks
   have hBank : endpointLensUpper tip (!bank) = !j := by cases tip <;> cases bank <;> rfl
   have hJoin : graphPoint g Z₀.im = D.Z (lensHorizontal (q.c₁*ρ) (!j) other) := by
     rw [hSeam,hOtherSeam,hBank]
+  change c*ρ ≤ ‖P (a+s)-G (b+t)‖
   rw [hG,norm_sub_rev]
   have he : c*ρ = ((2*(q.c₁*ρ))/((10/9 : ℝ)*dhi))/(1+d8LensTurnSpeedCap dlo/q.my+VG) := by
     dsimp only [c]
