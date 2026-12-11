@@ -172,6 +172,7 @@ theorem actual_turn_fixed_horizontal_clip_exterior_has_upper_label
   obtain ⟨t,ht,hXt,hHt⟩ :=
     (actual_physical_turn_exterior_open_intervals_iff_above_native_graph D side
       hρ hsmall hCap hRange hl hr hly hry hInc hDec hReal x).mp hInt
+  change X t=x at hXt
   have hle : y≤Y := hYnear.2.le
   have hVx (h : ℝ) : V t h=(x:ℂ)+(h:ℂ)*I := by dsimp only [V]; rw [hXt]
   have hSeg (h : ℝ) (hh : h∈Icc y Y) : V t h∈B := by
