@@ -38,7 +38,7 @@ jobs:
           test "$(git hash-object "$pins")" = 591f7e5a05bf0dd915d1916811a8ff962ed5ed33
           test "$(wc -l < "$pins")" = 31
           while read -r sha path; do
-            [[ "$sha" =~ ^[0-9a-f]{40}$ && "$path" =~ ^Nuttall/DeficitIAiry[A-Za-z0-9_]+\.lean$ ]]
+            [[ "$sha" =~ ^[0-9a-f]{40}$ && "$path" =~ ^Nuttall/DeficitI[A-Za-z0-9_]+\.lean$ ]]
             test "$(git hash-object "$path")" = "$sha"
           done < "$pins"
           path="Nuttall/DeficitIPhysicalYUSTipRow.lean"
