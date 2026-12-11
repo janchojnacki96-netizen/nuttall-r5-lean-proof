@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalGTipPair.lean"
           src=".ci-source/ci/deficit-i-b-physical-g-tip-pair/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "8c45bfd6038ab22d1f9d0964d01d882ca3812927"
+          test "$(git hash-object "$src")" = "12ef036bb6d16edda9770e001a4df308cf589241"
           test "$(git hash-object Nuttall/DeficitIRightStripPhase.lean)" = 86c89308952b4ceebf16d848a80df7faedc4263a
           test "$(git hash-object Nuttall/DeficitICurvedRoot.lean)" = 1e2e77f8c783e0bde0d4fd702d888d3c0bf11fcf
           cp -- "$src" "$path"
@@ -60,7 +60,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-physical-g-tip-pair-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-physical-g-tip-pair-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
