@@ -12,14 +12,14 @@ edge assigned to its physical left and right incident faces. A
 non-physical edge is kept in the incidence set until its two banks
 are shown equal; outer arcs and node excisions remain separate. -/
 theorem oriented_face_cauchy_sum_with_closing_flux
-    {Face Edge : Type*} [Fintype Face] [Fintype Edge]
+    {Face Edge : Type*} [Fintype Face] [DecidableEq Face] [Fintype Edge]
     (f₀ : Face) (left right : Edge→Face) (Jplus Jminus : Edge→ℂ)
     (outer node : Face→ℂ) (H : ℂ)
     (hFace : ∀ f : Face,
       (if f=f₀ then H else 0) =
         (∑ e : Edge, if left e=f then Jplus e else 0) -
         (∑ e : Edge, if right e=f then Jminus e else 0) + outer f + node f) :
-    H = (∑ e, Jplus e-Jminus e) + (∑ f, outer f) + ∑ f, node f := by
+    H = (∑ e : Edge, (Jplus e - Jminus e)) + (∑ f, outer f) + ∑ f, node f := by
   classical
   have hL : (∑ f : Face, ∑ e : Edge, if left e=f then Jplus e else 0) = ∑ e, Jplus e := by
     rw [Finset.sum_comm]
@@ -35,14 +35,15 @@ theorem oriented_face_cauchy_sum_with_closing_flux
       ∑ f : Face, ((∑ e : Edge, if left e=f then Jplus e else 0) -
         (∑ e : Edge, if right e=f then Jminus e else 0) + outer f + node f) :=
     Finset.sum_congr rfl (fun f _ => hFace f)
-  simpa only [Finset.sum_ite_eq',Finset.mem_univ,if_true,Finset.sum_add_distrib,
-    Finset.sum_sub_distrib,hL,hR] using hSum
+  have hPick : (∑ f : Face, if f=f₀ then H else 0) = H := by simp
+  rw [hPick] at hSum
+  simpa only [Finset.sum_add_distrib,Finset.sum_sub_distrib,hL,hR] using hSum
 
 /-- A finite contour exhaustion keeps actual directed edge limits
 separate from infinity/node flux. C's compact transformed contour
 has no K term only after its shared bank values have been proved equal. -/
 theorem oriented_face_cauchy_sum_limit
-    {Face Edge I : Type*} [Fintype Face] [Fintype Edge] {l : Filter I} [l.NeBot]
+    {Face Edge I : Type*} [Fintype Face] [DecidableEq Face] [Fintype Edge] {l : Filter I} [l.NeBot]
     (f₀ : Face) (left right : Edge→Face) (Jplus Jminus : I→Edge→ℂ)
     (outer node : I→Face→ℂ) (H : ℂ) (J : Edge→ℂ)
     (hFace : ∀ᶠ i in l, ∀ f : Face,
@@ -55,10 +56,10 @@ theorem oriented_face_cauchy_sum_limit
     H = ∑ e, J e := by
   classical
   have hEq : (fun _ : I => H) =ᶠ[l] fun i =>
-      (∑ e, Jplus i e-Jminus i e) + (∑ f, outer i f) + ∑ f, node i f :=
+      (∑ e : Edge, (Jplus i e - Jminus i e)) + (∑ f, outer i f) + ∑ f, node i f :=
     hFace.mono (fun i hi => oriented_face_cauchy_sum_with_closing_flux f₀ left right
       (Jplus i) (Jminus i) (outer i) (node i) H hi)
-  have hA : Tendsto (fun i => ∑ e, Jplus i e-Jminus i e) l (𝓝 (∑ e, J e)) :=
+  have hA : Tendsto (fun i => ∑ e : Edge, (Jplus i e - Jminus i e)) l (𝓝 (∑ e, J e)) :=
     tendsto_finsetSum _ (fun e _ => hJ e)
   have hO : Tendsto (fun i => ∑ f, outer i f) l (𝓝 0) := by
     simpa only [Finset.sum_const_zero] using
@@ -75,7 +76,7 @@ theorem oriented_face_cauchy_sum_limit
 The artificial side contains K, chart seams, and closing cuts:
 its integrated jump must tend to zero before it is removed. -/
 theorem actual_native_hRep_of_oriented_face_receipts
-    {Parents Artificial Face I : Type*} [Fintype Parents] [Fintype Artificial] [Fintype Face]
+    {Parents Artificial Face I : Type*} [Fintype Parents] [Fintype Artificial] [Fintype Face] [DecidableEq Face]
     {Q : Parents → CauchyAnalyticSource}
     (RR : ∀ j, CauchyPhysicalNativeCells (Q j))
     {l : Filter I} [l.NeBot] (f₀ : Face)
