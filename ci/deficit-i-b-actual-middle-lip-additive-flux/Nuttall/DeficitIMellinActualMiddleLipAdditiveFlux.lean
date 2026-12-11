@@ -9,7 +9,7 @@ open SzegoLocalTubeBound JumpAlgebra
 open scoped Topology Matrix Interval
 noncomputable section
 
-set_option maxHeartbeats 1300000 in
+set_option maxHeartbeats 2500000 in
 /-- Entire weighted upward jump at either *true* physical middle lip.
 This uses both its ordinary exterior and lens banks, not the
 single lens bank from the two inner faces. Physical upward Plus is
@@ -107,21 +107,28 @@ theorem actual_mellin_middle_lip_weighted_additive_flux
       (hClearA.trans (mul_le_mul_of_nonneg_left hA hd.le)) hg
   have hJ (r : Option Bool) :
       IntervalIntegrable (fun y => (((deriv χ y:ℝ):ℂ)+I)*(H r (P y) j/(P y-w))) volume α β := by
-    rw [← uIcc_of_le hαβ]
-    have hP' : ContinuousOn P (uIcc α β) := by rwa [uIcc_of_le hαβ]
-    have hD' : ContinuousOn (fun y => (((deriv χ y:ℝ):ℂ)+I)) (uIcc α β) := by
-      rw [uIcc_of_le hαβ]
-      exact (Complex.continuous_ofReal.comp_continuousOn hχ₁C).add continuousOn_const
-    have hHr : ContinuousOn (fun y => H r (P y) j) (uIcc α β) := by
+    apply ContinuousOn.intervalIntegrable_of_Icc hαβ
+    have hD' : ContinuousOn (fun y => (((deriv χ y:ℝ):ℂ)+I)) (Icc α β) :=
+      (Complex.continuous_ofReal.comp_continuousOn hχ₁C).add continuousOn_const
+    have hHr : ContinuousOn (fun y => H r (P y) j) (Icc α β) := by
       intro y hy
-      have hy' : y∈Icc α β := (uIcc_of_le hαβ) ▸ hy
-      exact ((continuous_apply j).continuousAt.comp (hHC r y hy')).comp_continuousWithinAt (hP' y hy)
-    exact (hD'.mul (hHr.div (hP'.sub continuousOn_const)
-      (fun y hy => sub_ne_zero.mpr (hw y ((uIcc_of_le hαβ) ▸ hy))))).intervalIntegrable
-  rw [graphFlux_upward_bank_pair _ _ _ _ _ _ (hJ rP) (hJ rM)]
+      exact ((continuous_apply j).continuousAt.comp (hHC r y hy)).comp_continuousWithinAt (hP y hy)
+    have hQ : ContinuousOn (fun y => H r (P y) j/(P y-w)) (Icc α β) :=
+      hHr.div (hP.sub continuousOn_const) (fun y hy => sub_ne_zero.mpr (hw y hy))
+    exact hD'.mul hQ
+  let fP : ℂ→ℂ := fun z => H rP z j/(z-w)
+  let fM : ℂ→ℂ := fun z => H rM z j/(z-w)
+  have hBank : graphUpward fP α β χd (deriv χ) - graphUpward fM α β χd (deriv χ) =
+      ∫ y in α..β, (((deriv χ y:ℝ):ℂ)+I)*(fP (P y)-fM (P y)) :=
+    graphFlux_upward_bank_pair fP fM α β χd (deriv χ) (hJ rP) (hJ rM)
+  change graphUpward fP α β χd (deriv χ) - graphUpward fM α β χd (deriv χ) =
+    ∫ y in α..β, (((deriv χ y:ℝ):ℂ)+I)*((H rM (P y) ᵥ* D (P y)) j/(P y-w))
+  rw [hBank]
   apply intervalIntegral.integral_congr
   intro y _
-  change (((deriv χ y:ℝ):ℂ)+I)*(H rP (P y) j/(P y-w)-H rM (P y) j/(P y-w)) = _
+  let z := P y
+  change (((deriv χ y:ℝ):ℂ)+I)*(H rP z j/(z-w)-H rM z j/(z-w)) =
+    (((deriv χ y:ℝ):ℂ)+I)*((H rM z ᵥ* D z) j/(z-w))
   rw [← sub_div,hAdd]
 
 end

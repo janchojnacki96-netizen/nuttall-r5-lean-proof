@@ -108,7 +108,17 @@ theorem actual_mellin_middle_exterior_closed_panel_flux
   have T := physical_closed_height_band_face_weighted_flux hαβ.le x x₁ x₂
     (fun _ z => H z j) w hD hc hD₂ hOrder (fun i => (hHg.mono (hPanel i)).continuousOn)
     hDiff hwβ hwα hEdge (0:Fin 1)
-  simpa only [hS] using T
+  constructor
+  · intro hw
+    have hw' : w∈physicalHorizontalStripFace x α β (0:Fin 1) := by rwa [hS]
+    have hV := T.1 hw'
+    change flux=(2*(Real.pi:ℂ)*I)*H w j at hV
+    exact hV
+  · intro hw
+    have hw' : w∉physicalHorizontalStripFace x α β (0:Fin 1) := by rwa [hS]
+    have hV := T.2 hw'
+    change flux=0 at hV
+    exact hV
 
 end
 end Nuttall.DeficitI
