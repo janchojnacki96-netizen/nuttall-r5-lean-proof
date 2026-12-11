@@ -102,7 +102,7 @@ theorem graphStrip_closed_face_weighted_residue
       have hi := congrArg Complex.im h
       rw [hZi] at hi
       exact hOff (by simpa only [hZr,hi] using congrArg Complex.re h)
-    exact weighted_path_split hJ hZ hAc (fun y _ => hn y)
+    exact closed_face_weighted_path_split hJ hZ hAc (fun y _ => hn y)
   have hH (y : ℝ) (hy : y ∈ Icc a b) (hne : y ≠ w.im) :
       graphHorizontal f y (L y) (R y) =
         graphHorizontal A y (L y) (R y) + F w*graphHorizontal B y (L y) (R y) := by
@@ -114,7 +114,7 @@ theorem graphStrip_closed_face_weighted_residue
     have hn (x : ℝ) : Z x y ≠ w := by
       intro h
       exact hne (by simpa only [hZi] using congrArg Complex.im h)
-    have H := weighted_path_split (J := fun _ => 1) continuousOn_const hZ.continuousOn hAc
+    have H := closed_face_weighted_path_split (J := fun _ => 1) continuousOn_const hZ.continuousOn hAc
       (fun x _ => hn x)
     simpa only [graphHorizontal,f,A,B,Z,one_mul] using H
   have hG1 := graphStrip_inv_residue hlo hhi hLw hRw hDL hDR hl hr
