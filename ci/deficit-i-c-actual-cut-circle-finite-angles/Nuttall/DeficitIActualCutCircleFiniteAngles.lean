@@ -24,11 +24,13 @@ theorem cauchyCircle_finite_contact_angles {z o : ℂ} {ρ : ℝ} {K : Set ℂ}
     (ho : ‖o‖=1) (hρ : 0<ρ)
     (hf : (K ∩ {w : ℂ | ‖w-z‖=ρ}).Finite) :
     (Ico 0 (2*Real.pi) ∩ (cauchyCirclePoint z o ρ) ⁻¹' K).Finite := by
-  apply Set.Finite.of_finite_image _ ((cauchyLensCirclePoint_Ico_injOn ho hρ).mono
-    (inter_subset_left))
-  apply hf.subset
-  rintro w ⟨t,ht,rfl⟩
-  exact ⟨ht.2,cauchyCirclePoint_norm_sub_center ho hρ.le z t⟩
+  let T := Ico 0 (2*Real.pi) ∩ (cauchyCirclePoint z o ρ) ⁻¹' K
+  have hInj : InjOn (cauchyCirclePoint z o ρ) T :=
+    (cauchyLensCirclePoint_Ico_injOn ho hρ).mono (fun _ ht => ht.1)
+  have hSub : cauchyCirclePoint z o ρ '' T ⊆ K ∩ {w : ℂ | ‖w-z‖=ρ} := by
+    rintro w ⟨t,ht,rfl⟩
+    exact ⟨ht.2,cauchyCirclePoint_norm_sub_center ho hρ.le z t⟩
+  exact Set.Finite.of_finite_image (hf.subset hSub) hInj
 
 /-- One radius cap works for both circles on the actual indexed
 phase graph. Every point of the **whole** cut on either circle
@@ -73,9 +75,11 @@ theorem exists_actual_cut_circle_singleton (C E : ℝ) (hE : 0≤E) :
       cauchyPhaseTipPoint z (-σ) x₀ r=d8PhaseGraphPoint χ (σ*b-σ*r) := by
     have H : x r=χ (σ*b-σ*r) := (hx r ⟨hr.1,hr.2.trans hη'⟩).1
     apply Complex.ext
-    · simp only [cauchyPhaseTipPoint,d8PhaseGraphPoint,Complex.add_re,Complex.mk_re,hzR,x₀,H]
+    · change z.re+(x r-a)=χ (σ*b-σ*r)
+      rw [hzR,H]
       ring
-    · simp only [cauchyPhaseTipPoint,d8PhaseGraphPoint,Complex.add_im,Complex.mk_im,hzI]
+    · change z.im+(-σ)*r=σ*b-σ*r
+      rw [hzI]
       ring
   obtain ⟨r,hr,_,_,hc,hUnique⟩ := D.circle_intersection hIn z hρ hρη
   let w := cauchyPhaseTipPoint z (-σ) x₀ r
@@ -112,7 +116,7 @@ theorem exists_actual_cut_circle_singleton (C E : ℝ) (hE : 0≤E) :
       rw [hGraph s hs,hsHeight]
       exact Complex.ext hyCut.2.symm rfl
     have hsr : s=r := hUnique s hs (by rw [hEq,hyCircle])
-    exact mem_singleton_iff.mpr (by rw [←hEq,hsr]; rfl)
+    exact mem_singleton_iff.mpr (by rw [←hEq,hsr])
   · intro y hy
     rw [mem_singleton_iff.mp hy]
     exact hContact

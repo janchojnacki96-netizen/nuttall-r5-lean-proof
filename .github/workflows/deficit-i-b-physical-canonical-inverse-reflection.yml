@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalCanonicalInverseReflection.lean"
           src=".ci-source/ci/deficit-i-b-physical-canonical-inverse-reflection/Nuttall/DeficitIPhysicalCanonicalInverseReflection.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = b757ec7b904803136c81998f611175f7b87ddf4c
+          test "$(git hash-object "$src")" = f7a2a4bb2a84c99333f7d6913050a49f2b86a3fe
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalEndpointChartReflectionNeighborhood.lean"
           src=".ci-source/ci/deficit-i-b-physical-endpoint-chart-reflection-neighborhood/Nuttall/DeficitIPhysicalEndpointChartReflectionNeighborhood.lean"

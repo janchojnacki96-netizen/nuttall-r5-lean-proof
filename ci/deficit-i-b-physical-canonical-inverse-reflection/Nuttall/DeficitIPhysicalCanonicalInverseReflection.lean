@@ -32,10 +32,12 @@ theorem physical_canonical_endpoint_inverse_height_reflection
     physical_endpoint_chart_height_reflection_eventually ha hb hu hh hR he
   let L' : PhysicalEndpointInverseCertificate (conj A) (chartL Hm (-κ))
       rl sl dloL dhiL KL := hConj ▸ L
-  have hZ (x : ℂ) : L'.Z x = L.Z x := by
-    dsimp only [L']
-    cases hConj
+  have projectCast {X Y : ℂ} (hXY : X = Y) {G : ℂ → ℂ}
+      (T : PhysicalEndpointInverseCertificate X G rl sl dloL dhiL KL) :
+      ((hXY ▸ T : PhysicalEndpointInverseCertificate Y G rl sl dloL dhiL KL)).Z = T.Z := by
+    cases hXY
     rfl
+  have hZ (x : ℂ) : L'.Z x = L.Z x := congrFun (projectCast hConj L) x
   have hEv := physicalEndpointInverse_height_reflection_eventually U L' hsu hsl hrl hc
   have hEv' : ∀ᶠ x in 𝓝 (0:ℂ), L.Z (conj x) = conj (U.Z x) := by
     filter_upwards [hEv] with x hx
