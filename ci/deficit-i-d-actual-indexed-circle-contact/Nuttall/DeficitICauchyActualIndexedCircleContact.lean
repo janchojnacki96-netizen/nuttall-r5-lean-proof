@@ -46,10 +46,12 @@ theorem d8ActualStoppedLip_each_nativeCircle_contact
     have H := (E.collar ownBank).circle_exit
     rw [E.side ownBank] at H
     change ‖E.chart.Z (cauchyAiryLensDirection ownBank*(r:ℂ))-E.chart.tip‖ = E.ρ at H
-    rwa [hZ,d8AiryModelRay_eq] at H
-  have hContact := d8ActualStoppedLip_circle_eq_nativeExit E D DOpp ownBank oppBank
-    hTips hDepth hTip hMid hρ₁ hρ₂ hdhi hSmall hC hOwnEnd hOwnCut
-    hOpp₀ hOppStart hOppEnd hOppCut ⟨⟨hr₀,hrS⟩,hHit⟩
+    rw [d8AiryModelRay_eq]
+    simpa only [hZ] using H
+  have hContact : lip ∩ {w : ℂ | ‖w-E.chart.tip‖ = E.ρ} = {D.Z (lensRay ownBank r)} :=
+    d8ActualStoppedLip_circle_eq_nativeExit E D DOpp (G := G) (rNative := r) ownBank oppBank
+      hTips hDepth hTip hMid hρ₁ hρ₂ hdhi hSmall hC hOwnEnd hOwnCut
+      hOpp₀ hOppStart hOppEnd hOppCut ⟨⟨hr₀,hrS⟩,hHit⟩
   have hc : z ∈ {w : ℂ | ‖w-E.chart.tip‖ = E.ρ} := by
     rw [← E.circle_closedSources]
     exact mem_iUnion_of_mem i hz.1
