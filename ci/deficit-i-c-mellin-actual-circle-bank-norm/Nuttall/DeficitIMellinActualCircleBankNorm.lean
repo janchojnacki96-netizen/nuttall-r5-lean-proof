@@ -47,7 +47,8 @@ theorem actual_mellin_circle_bank_norm_bounds_of_sameY₂
       (∑ j, ‖(S ᵥ* (↑N⁻¹ : Mat)) j‖)≤ L ∧
         (∑ j, ‖(S ᵥ* P⁻¹) j‖)≤2*L := by
   intro ε d G φ f S L hClear hPoly hY₂ hAm hAp hφ T B P N
-  have hS := actualMellin_lensRow_eq_rawYUSRow hn t hX (χ:=χ) c hRight hClear region ell w
+  have hS := actualMellin_lensRow_eq_rawYUSRow hn t hX (u:=u) (h:=h) (R:=R) (lam:=lam)
+    (χ:=χ) c hRight hClear region ell w
   have hY₁ : physicalHomogeneousY c a b χ n t d w 0=(kernelPolynomial c).eval w :=
     physicalHomogeneousY_first c a b χ n t d w
   have hy₂ : physicalHomogeneousY c a b χ n t d w 1=physicalMellinY₂ n p a b d ε χ c w :=

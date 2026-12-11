@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-mellin-actual-circle-bank-norm/actual-mellin-circle-bank-norm-closure.sha1"
-          test "$(git hash-object "$manifest")" = 2b44226e48c2404f90f4573de2d96518d84e0aa7
+          test "$(git hash-object "$manifest")" = 196fb0e165e11f6cb6620fa2c1fb75014435f2bc
           test "$(grep -c '^B ' "$manifest")" = 191
           test "$(grep -c '^C ' "$manifest")" = 34
           test "$(grep -c '^D ' "$manifest")" = 46

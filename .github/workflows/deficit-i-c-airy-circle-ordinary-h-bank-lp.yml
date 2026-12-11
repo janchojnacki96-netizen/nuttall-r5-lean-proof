@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           path="Nuttall/DeficitIAiryCircleOrdinaryHBankLp.lean"
           src=".ci-source/ci/deficit-i-c-airy-circle-ordinary-h-bank-lp/Nuttall/DeficitIAiryCircleOrdinaryHBankLp.lean"
-          test "$(git hash-object "$src")" = 10535330d445b44584a73e45ab6fa6f558d0f280
+          test "$(git hash-object "$src")" = dc50e6692d1d863a49d61f9b99e61a37059bc384
           test ! -e "$path"
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean

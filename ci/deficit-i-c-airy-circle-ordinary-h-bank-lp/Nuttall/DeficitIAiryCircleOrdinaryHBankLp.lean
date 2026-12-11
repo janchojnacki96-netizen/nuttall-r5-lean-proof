@@ -39,6 +39,7 @@ theorem circle_ordinary_H_bank_memLp_of_sum_norm
     (∀ θ∈good, ContinuousAt S (γ θ) ∧ ContinuousAt Pinv (γ θ) ∧ ContinuousAt Ninv (γ θ)) →
     (∀ θ∈good, (∑ j, ‖inner θ j‖)≤C ∧ (∑ j, ‖outer θ j‖)≤C) →
     MemLp inner 2 μ ∧ MemLp outer 2 μ := by
+  classical
   intro turn good μ inner outer hLocal hBound
   let μ₀ : Measure ℝ := volume.restrict turn
   have hTurn : MeasurableSet turn := measurableSet_Ico
