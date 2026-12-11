@@ -2,6 +2,7 @@ import Nuttall.DeficitIMellinPhysicalWeightIdentity
 import Nuttall.DeficitISzegoPhysicalTube
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import Mathlib.Analysis.Analytic.Polynomial
 
 /-! The actual (unapproximated) D1 source density is analytic on the
 right physical domain. This is the F used in the finite vertical
@@ -28,7 +29,7 @@ theorem physicalMellinPolynomial_analytic_right
   have ho : IsOpen (physicalWeightLogDomain d) :=
     isOpen_lt continuous_const (continuous_const.mul Complex.continuous_re)
   have hlog : AnalyticAt ℂ Complex.log w := by
-    apply Complex.analyticAt_clog
+    apply analyticAt_clog
     apply Complex.mem_slitPlane_iff.mpr
     left
     change 128 < d*w.re at hw
@@ -40,7 +41,8 @@ theorem physicalMellinPolynomial_analytic_right
   have hl := weightLog_analyticOnNhd_physical_domain hd w hw
   have hA : AnalyticAt ℂ (fun z => P.eval z*
       Complex.exp (weightLog d z-(q:ℂ)*physicalMellinPotential eps z)) w := by
-    have hP : AnalyticAt ℂ (fun z => P.eval z) w := by fun_prop
+    have hP : AnalyticAt ℂ (fun z => P.eval z) w :=
+      (AnalyticOnNhd.eval_polynomial (𝕜:=ℂ) P) w (Set.mem_univ w)
     exact hP.mul (hl.sub (analyticAt_const.mul hV)).cexp
   apply hA.congr
   filter_upwards [ho.mem_nhds hw] with z hz

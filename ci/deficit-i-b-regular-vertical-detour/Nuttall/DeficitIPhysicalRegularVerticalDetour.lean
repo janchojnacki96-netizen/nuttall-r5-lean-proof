@@ -97,7 +97,9 @@ theorem physical_regular_vertical_detour_continuous
       graphUpward (fun z => F z/(z-w)) (c-η) (c+η) (fun _ => a+δ) (fun _ => 0)) w₀ := by
     have hv := regular_detour_path_continuous hC hC' hδ hGap
     have hcI : ContinuousAt (fun _ : ℂ => (I:ℂ)) w₀ := continuousAt_const
-    simpa [Z,graphUpward,intervalIntegral.integral_const_mul] using hcI.mul hv
+    have hI : ContinuousAt (fun w : ℂ => I*
+        (∫ y in (c-η)..(c+η), F (Z (y:ℂ))/(Z (y:ℂ)-w))) w₀ := hcI.mul hv
+    simpa [Z,graphUpward,intervalIntegral.integral_const_mul] using hI
   exact continuousAt_const.mul ((hBot.sub hTop).add hThree)
 
 end

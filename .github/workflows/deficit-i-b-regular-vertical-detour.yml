@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalRegularVerticalDetour.lean"
           src=".ci-source/ci/deficit-i-b-regular-vertical-detour/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = aa6507caf68e23745d1062fd5db0f33ae301d468
+          test "$(git hash-object "$src")" = 3dabad5471e4d1b6bbf6cccf13e83ca792855b2c
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

@@ -47,7 +47,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalMellinPolynomialAnalytic.lean"
           src=".ci-source/ci/deficit-i-b-physical-mellin-polynomial-analytic/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = dc958f15695e7ad6fd3509c4b94fc276cf6f0d6c
+          test "$(git hash-object "$src")" = f8b06c09db7fbe713206c529876396c6795e696d
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
