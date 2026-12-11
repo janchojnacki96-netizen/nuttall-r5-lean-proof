@@ -107,7 +107,8 @@ theorem actual_mellin_adjacent_middle_four_pane_flux
         (fun y _ => hLW y) (by simpa only [uIcc_of_le (hLW μ).le] using hx)
     exact actual_mellin_middle_lens_shared_horizontal_flux (R:=R) hq τ hX c
       hu hh hb hρ ha hb₂ hDegree (hY hμ) (hLeft μ hμ) HT HS ell w true
-      (fun x hx => by simpa only [uIcc_of_le (hLW μ).le] using hx)
+      (fun x hx => by
+        simpa only [if_true, lipL, uIcc_of_le (hLW μ).le] using hx)
       hB hU hdEq hA hg j
   have eR : hor (AR α μ) μ χ lipR = hor (AR μ β) μ χ lipR := by
     have hB (x : ℝ) (hx : x∈uIcc (χ μ) (lipR μ)) :
@@ -120,7 +121,8 @@ theorem actual_mellin_adjacent_middle_four_pane_flux
         (fun y _ => hRW y) (by simpa only [uIcc_of_le (hRW μ).le] using hx)
     exact actual_mellin_middle_lens_shared_horizontal_flux (R:=R) hq τ hX c
       hu hh hb hρ ha hb₂ hDegree (hY hμ) (hLeft μ hμ) HT HS ell w false
-      (fun x hx => by simpa only [uIcc_of_le (hRW μ).le] using hx)
+      (fun x hx => by
+        simpa only [Bool.false_eq_true, if_false, lipR, uIcc_of_le (hRW μ).le] using hx)
       hB hU hdEq hA hg j
   have Hμ : hor4 α μ μ = hor4 μ β μ := by
     change hor (raw none) μ gL lipL + hor (AL α μ) μ lipL χ +
