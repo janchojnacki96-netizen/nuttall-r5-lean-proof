@@ -15,7 +15,7 @@ theorem nativeArcRefinement_parameter_partition
     (hCont : ContinuousOn W.parentPoint (Icc 0 W.parentLength))
     (hInj : InjOn W.parentPoint (Icc 0 W.parentLength)) :
     let K : Fin W.cells.count → Set ℝ := fun i => Icc (W.start i) (W.start i+W.length)
-    (⋃ i, K i)=Icc 0 W.parentLength ∧ Pairwise (AEDisjoint (volume : Measure ℝ) on K) := by
+    (⋃ i, K i)=Icc 0 W.parentLength ∧ Pairwise (fun i j => AEDisjoint (volume : Measure ℝ) (K i) (K j)) := by
   intro K
   have hSub (i : Fin W.cells.count) : K i ⊆ Icc 0 W.parentLength := by
     intro x hx
