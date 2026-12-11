@@ -17,6 +17,7 @@ noncomputable section
 
 set_option autoImplicit false
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The existing physical inward-ray derivative bound acts all
 the way from zero depth to any interior axis parameter. -/
 theorem PhysicalInwardRayData.inwardHeight_lower
@@ -29,7 +30,8 @@ theorem PhysicalInwardRayData.inwardHeight_lower
   have hY (x : ℝ) (hx : x∈S) :
       HasDerivAt Y (-σ*(v x).im) x := by
     have H := Complex.imCLM.hasFDerivAt.comp_hasDerivAt x (D.deriv x hx)
-    simpa only [Y,physicalInwardHeight,Complex.imCLM_apply,Function.comp_def,mul_neg,neg_mul] using
+    change HasDerivAt (fun y : ℝ => σ*(A.im-(γ y).im)) (-σ*(v x).im) x
+    simpa only [Complex.imCLM_apply,Function.comp_def,mul_neg,neg_mul] using
       (H.const_sub A.im).const_mul σ
   have h0 : (0:ℝ)∈S := ⟨by linarith only [D.radius_pos],D.radius_pos⟩
   have hS : t∈S := ⟨by linarith only [D.radius_pos,ht],htT⟩
@@ -83,10 +85,11 @@ theorem actual_joined_lip_away_from_endpoint_circles
   have hv : v.im=y := rfl
   have hU := Complex.abs_im_le_norm (v-A)
   have hL := Complex.abs_im_le_norm (v-B)
-  rw [Complex.sub_im,hv,hA,abs_of_nonpos (by linarith only [hyB.2,
-    mul_pos q.my_pos q.t₀_pos] : y-b≤0)] at hU
-  rw [Complex.sub_im,hv,hB,abs_of_nonneg (by linarith only [hyB.1,
-    mul_pos q.my_pos q.t₀_pos] : 0≤y-(-b))] at hL
+  have hMargin : 0 < q.my*q.t₀ := mul_pos q.my_pos q.t₀_pos
+  have hyTop : y-b≤0 := by linarith only [hyB.2,hMargin]
+  have hyBot : 0≤y-(-b) := by linarith only [hyB.1,hMargin]
+  rw [Complex.sub_im,hv,hA,abs_of_nonpos hyTop] at hU
+  rw [Complex.sub_im,hv,hB,abs_of_nonneg hyBot] at hL
   exact ⟨lt_of_lt_of_le hρ (by linarith only [hyB.2,hU]),
     lt_of_lt_of_le hρ (by linarith only [hyB.1,hL])⟩
 
