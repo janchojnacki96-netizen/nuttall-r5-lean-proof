@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitICauchyCommonChartGraphJet.lean"
           src=".ci-source/ci/deficit-i-d-actual-common-chart-graph-jet/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c89e0162c8d51bec950433ec8ce8e03ed1cb33d1
+          test "$(git hash-object "$src")" = 1d6b03491aac7de12317c9bc086aec0131b49d32
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitILensCommonCollar.lean)" = 3f00de897ed3f584388475672f7988c0c61b8253
       - name: Confirm exact source and install Lean

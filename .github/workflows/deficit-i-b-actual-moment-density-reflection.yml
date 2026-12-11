@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalMomentDensityReflection.lean"
           src=".ci-source/ci/deficit-i-b-actual-moment-density-reflection/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = dbc73f43d6a9fd4a566399c5cde988b239beabdd
+          test "$(git hash-object "$src")" = 785af1aa40a60564a24891ea8b84f08bf865d144
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitIPhysicalMomentContour.lean)" = b4ab4d795602e22c11f7ae73abb4346957d544e3
       - name: Confirm exact source and install Lean

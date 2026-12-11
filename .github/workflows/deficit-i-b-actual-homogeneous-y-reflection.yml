@@ -47,12 +47,12 @@ jobs:
           path="Nuttall/DeficitIPhysicalMellinSchwarz.lean"
           src=".ci-source/ci/deficit-i-b-physical-mellin-schwarz/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = f26b37a1062cca9ca22dbf364705588883924685
+          test "$(git hash-object "$src")" = d903caaea9bdf8cf6a40526d67e27e08b379f732
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalMomentDensityReflection.lean"
           src=".ci-source/ci/deficit-i-b-actual-moment-density-reflection/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = dbc73f43d6a9fd4a566399c5cde988b239beabdd
+          test "$(git hash-object "$src")" = 785af1aa40a60564a24891ea8b84f08bf865d144
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

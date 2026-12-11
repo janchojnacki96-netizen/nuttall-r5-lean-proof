@@ -96,7 +96,7 @@ theorem d8ChartHeightGraph_levelJet_bounds
     simp only [Complex.add_im,Complex.mul_im,Complex.ofReal_im,Complex.ofReal_re,
       mul_zero,zero_add] at H
     nlinarith only [H]
-  have hV² : ‖v‖*‖v‖ = 1+(xD y)^2 := by
+  have hVelSq : ‖v‖ * ‖v‖ = 1+(xD y)^2 := by
     rw [← pow_two,Complex.sq_norm,Complex.normSq_apply]
     simp [v] <;> ring
   have hSq : (xD y)^2 ≤ (q.U/q.m)^2 := by
@@ -108,9 +108,9 @@ theorem d8ChartHeightGraph_levelJet_bounds
       |xDD| * q.m ≤ |xDD| * |(F₁ w).im| := mul_le_mul_of_nonneg_left hqim (abs_nonneg _)
       _ = |Q.im| := by rw [← abs_mul,he₂,abs_neg]
       _ ≤ ‖Q‖ := Complex.abs_im_le_norm Q
-      _ = ‖F₂ w‖*(1+(xD y)^2) := by
+      _ = ‖F₂ w‖ * (1+(xD y)^2) := by
         dsimp only [Q]
-        rw [norm_mul,norm_mul,mul_assoc,hV²]
+        rw [norm_mul,norm_mul,mul_assoc,hVelSq]
       _ ≤ q.K*(1+(q.U/q.m)^2) :=
         mul_le_mul h₂ (add_le_add le_rfl hSq) (by positivity) q.K_nonneg
   exact ⟨hWvel,by simp [v],hSign,hSlope,hCurv⟩

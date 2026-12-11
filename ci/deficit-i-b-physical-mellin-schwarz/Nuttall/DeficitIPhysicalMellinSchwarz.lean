@@ -11,13 +11,13 @@ private theorem realNonneg_cpow_conj {x : ℝ} (hx : 0 ≤ x) (z : ℂ) :
     (x : ℂ) ^ conj z = conj ((x : ℂ) ^ z) := by
   have harg : Complex.arg (x : ℂ) ≠ Real.pi := by
     rw [Complex.arg_ofReal_of_nonneg hx]
-    exact Real.pi_pos.ne'
+    exact Real.pi_pos.ne
   simpa only [Complex.conj_ofReal] using Complex.cpow_conj (x : ℂ) z harg
 
 theorem dirichletTerm_schwarz (n : ℕ) (z : ℂ) :
     dirichletTerm n (conj z) = conj (dirichletTerm n z) := by
   unfold dirichletTerm
-  rw [show (-(1 + conj z) / 2 : ℂ) = conj (-(1 + z) / 2) by simp]
+  rw [show (-(1 + conj z) / 2 : ℂ) = conj (-(1 + z) / 2) by simp [Complex.conj_ofNat]]
   simpa only [Complex.ofReal_natCast] using
     realNonneg_cpow_conj (Nat.cast_nonneg (α := ℝ) (n+1)) (-(1+z)/2)
 
@@ -28,10 +28,10 @@ theorem mellinZ_schwarz (z : ℂ) :
 theorem mellinWeight_schwarz (m : ℕ) (z : ℂ) :
     mellinWeight m (conj z) = conj (mellinWeight m z) := by
   unfold mellinWeight
-  rw [show (conj z + 5) / 4 = conj ((z+5)/4) by simp,
-    show (-(conj z+1)/4 : ℂ) = conj (-(z+1)/4) by simp,
+  rw [show (conj z + 5) / 4 = conj ((z+5)/4) by simp [Complex.conj_ofNat],
+    show (-(conj z+1)/4 : ℂ) = conj (-(z+1)/4) by simp [Complex.conj_ofNat],
     Complex.Gamma_conj, realNonneg_cpow_conj Real.pi_pos.le, mellinZ_schwarz]
-  simp [map_mul, map_div₀, Complex.conj_inv, map_pow]
+  simp [map_mul, map_div₀, map_pow, Complex.conj_ofNat]
 
 /-- The full, normalized physical weight: Gamma and the entire theta
 Dirichlet series are both retained. -/

@@ -27,6 +27,7 @@ theorem physicalMomentPoint_height_reflection {a b : ℝ} {χ : ℝ → ℝ}
 
 /-- Interior derivative parity follows locally from true height reflection.
 The derivative at either endpoint is not used in the physical tangent. -/
+set_option backward.isDefEq.respectTransparency false in
 theorem physicalHeightDeriv_reflection {b y : ℝ} {χ χ' : ℝ → ℝ}
     (he : ∀ t ∈ Ioo (-b) b, χ (-t) = χ t)
     (hd : ∀ t ∈ Ioo (-b) b, HasDerivAt χ (χ' t) t)
@@ -34,9 +35,12 @@ theorem physicalHeightDeriv_reflection {b y : ℝ} {χ χ' : ℝ → ℝ}
     χ' (-y) = -χ' y := by
   have hm := (neg_mem_physical_height).mpr hy
   have hn : HasDerivAt (fun x : ℝ => -x) (-1) y := by
-    simpa using (hasDerivAt_id y).neg
+    change HasDerivAt (-(id : ℝ → ℝ)) (-1) y
+    exact (hasDerivAt_id (𝕜 := ℝ) y).neg
   have hp : HasDerivAt (fun x : ℝ => χ (-x)) (-χ' (-y)) y := by
-    simpa only [mul_neg, mul_one] using (hd (-y) hm).comp y hn
+    have H := (hd (-y) hm).comp y hn
+    rw [mul_neg, mul_one] at H
+    exact H
   have hev : (fun x : ℝ => χ x) =ᶠ[𝓝 y] (fun x : ℝ => χ (-x)) := by
     filter_upwards [Ioo_mem_nhds hy.1 hy.2] with t ht
     exact (he t ht).symm
@@ -74,7 +78,7 @@ theorem physicalMomentDensity_height_reflection {n : ℕ}
       conj (ω (physicalMomentPoint a b χ y))) (c : Fin n → ℂ) (y : ℝ) :
     physicalMomentDensity a b χ χ' (kernelPolynomial (fun j => conj (c j))) ω (-y) =
       -conj (physicalMomentDensity a b χ χ' (kernelPolynomial c) ω y) := by
-  unfold physicalMomentDensity
+  dsimp only [physicalMomentDensity]
   rw [physicalMomentPoint_height_reflection he y,
     physicalMomentTangent_height_reflection he hd y,
     kernelPolynomial_eval_height_reflection, hω]

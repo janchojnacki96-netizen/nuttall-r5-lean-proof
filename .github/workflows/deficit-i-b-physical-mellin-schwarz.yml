@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalMellinSchwarz.lean"
           src=".ci-source/ci/deficit-i-b-physical-mellin-schwarz/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = f26b37a1062cca9ca22dbf364705588883924685
+          test "$(git hash-object "$src")" = d903caaea9bdf8cf6a40526d67e27e08b379f732
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitIMellinMoments.lean)" = 339250368b2d6c57639b2e4c2468e0b14e8c05dc
       - name: Confirm exact source and install Lean
