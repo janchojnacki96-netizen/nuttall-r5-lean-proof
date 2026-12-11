@@ -112,7 +112,7 @@ theorem endpointTwoLipAngularRegion_profile_horizontal
         _ ↔ _ := by constructor <;> intro H <;> linarith only [H]
     simp only [hNo,hLower,him,not_lt.mpr him.le,false_and,and_true,if_false]
   · have harg : z.arg = Real.pi-Real.arcsin (z.im/‖z‖) := by
-      rw [Complex.arg_of_re_neg_of_im_nonneg hre him.le,Complex.neg_im,←neg_div,Real.arcsin_neg]
+      rw [Complex.arg_of_re_neg_of_im_nonneg hre him.le,Complex.neg_im,neg_div,Real.arcsin_neg]
       ring
     have hNo : ¬ z.arg < -A := by
       have hz : 0 ≤ z.arg := Complex.arg_nonneg_iff.mpr him.le
