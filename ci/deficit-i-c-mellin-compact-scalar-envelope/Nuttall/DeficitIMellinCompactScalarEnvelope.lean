@@ -113,7 +113,14 @@ theorem exists_actual_mellin_scalar_caps_on_compact
   obtain ⟨D,hdp⟩ := hE.bddAbove_image hph
   refine ⟨Am,Ap,D,?_⟩
   intro w hw T G Φ F
-  have H : (w,T)∈E := hMember w hw T (curvedRoot_square (hKphys w hw).2.1 (hKphys w hw).2.2.1)
+  have hTsq : T^2=radicand a b w := by
+    have hP : T^2=(w-cartPoint a b)*(w-cartPoint a (-b)) :=
+      curvedRoot_square (χ:=χ) (hKphys w hw).2.1 (hKphys w hw).2.2.1
+    rw [hP]
+    unfold radicand cartPoint
+    simp only [Complex.ofReal_neg]
+    linear_combination -((b:ℂ)^2)*Complex.I_sq
+  have H : (w,T)∈E := hMember w hw T hTsq
   exact ⟨ham (mem_image_of_mem _ H),hap (mem_image_of_mem _ H),hdp (mem_image_of_mem _ H)⟩
 
 end
