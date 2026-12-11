@@ -17,7 +17,7 @@ theorem real_arcsin_analyticAt_interior {x : ℝ}
     nlinarith only [h]
   have hS : AnalyticAt ℝ S x := by
     have hL : AnalyticAt ℝ (fun t : ℝ => Real.log (1-t^2)) x :=
-      (Real.analyticAt_log (hPos x hx)).comp (by fun_prop)
+      (analyticAt_log (hPos x hx)).comp (by fun_prop)
     exact (hL.mul analyticAt_const).rexp'
   have hW : AnalyticAt ℝ W x := by
     have hC : AnalyticAt ℝ (fun t : ℝ => (S t:ℂ)) x :=
@@ -26,11 +26,19 @@ theorem real_arcsin_analyticAt_interior {x : ℝ}
   have hWs : W x ∈ Complex.slitPlane := by
     apply Complex.mem_slitPlane_iff.mpr
     left
-    simpa [W,Complex.mul_re,S] using Real.exp_pos (Real.log (1-x^2)*(1/2:ℝ))
+    have hRe : (W x).re = S x := by
+      simp only [W,Complex.add_re,Complex.ofReal_re,Complex.mul_re,Complex.ofReal_im,
+        Complex.I_re,Complex.I_im,mul_zero,zero_mul,sub_zero,add_zero]
+    rw [hRe]
+    exact Real.exp_pos _
   have hL : AnalyticAt ℝ (fun t => Complex.log (W t)) x :=
     ((analyticAt_clog hWs).restrictScalars).comp hW
-  have hA : AnalyticAt ℝ (fun t => (Complex.log (W t)).im) x :=
-    (Complex.imCLM.analyticAt (Complex.log (W x))).comp hL
+  have hA : AnalyticAt ℝ (fun t => (Complex.log (W t)).im) x := by
+    let logW : ℝ→ℂ := fun t => Complex.log (W t)
+    have hI : AnalyticAt ℝ (fun z : ℂ => z.im) (logW x) := Complex.imCLM.analyticAt _
+    change AnalyticAt ℝ ((fun z : ℂ => z.im) ∘ logW) x
+    have hLW : AnalyticAt ℝ logW x := hL
+    exact hI.comp hLW
   apply hA.congr
   filter_upwards [Ioo_mem_nhds hx.1 hx.2] with t ht
   have hSqrt : S t=Real.sqrt (1-t^2) := by
@@ -40,7 +48,8 @@ theorem real_arcsin_analyticAt_interior {x : ℝ}
   have hExp : W t=Complex.exp v := by
     rw [Complex.exp_eq_exp_re_mul_sin_add_cos,hv]
     have hvr : v.re=0 := by simp [v,Complex.mul_re]
-    simp [W,hvr,hSqrt,Real.cos_arcsin,Real.sin_arcsin ht.1.le ht.2.le]
+    simp only [W,hvr,Real.exp_zero,ofReal_one,one_mul,hSqrt,
+      ← Complex.ofReal_cos,← Complex.ofReal_sin,Real.cos_arcsin,Real.sin_arcsin ht.1.le ht.2.le]
   have hLow : -Real.pi < v.im := by
     rw [hv]
     linarith [Real.neg_pi_div_two_le_arcsin t,Real.pi_pos]
