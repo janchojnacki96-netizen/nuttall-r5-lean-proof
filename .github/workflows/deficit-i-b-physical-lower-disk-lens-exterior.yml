@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalLowerDiskLensExterior.lean"
           src=".ci-source/ci/deficit-i-b-physical-lower-disk-lens-exterior/Nuttall/DeficitIPhysicalLowerDiskLensExterior.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 20d1c76bbba56c57b11a0caef79fbfc540fd7702
+          test "$(git hash-object "$src")" = 04104f7d9165e809e51f1f18fc41f1893c196257
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperDiskLensExterior.lean"
           src=".ci-source/ci/deficit-i-b-upper-disk-lens-exterior/Nuttall/DeficitIPhysicalUpperDiskLensExterior.lean"

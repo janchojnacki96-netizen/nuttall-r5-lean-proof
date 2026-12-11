@@ -52,25 +52,26 @@ def d7LowerCorrectedBlock (z : ℂ) (θ : ℝ) : Mat :=
     (d7B0Inverse z θ * physicalAiryMatrix z .upperRight * d7RightInverse z θ) *
     d7ReflectionGauge true
 
-set_option maxHeartbeats 1000000 in
+private theorem d7_remove_double_reflection_gauge (A : Mat) :
+    d7ReflectionGauge true * d7Reflection true A * d7ReflectionGauge true =
+      d7EntryConj A := by
+  let D : Mat := d7ReflectionGauge true
+  let B : Mat := d7EntryConj A
+  have hD : D*D = 1 := d7ReflectionGauge_sq true
+  change D*(D*B*D)*D = B
+  calc
+    D*(D*B*D)*D = (D*D)*B*(D*D) := by simp only [mul_assoc]
+    _ = B := by rw [hD,one_mul,mul_one]
+
 theorem d7LowerCorrectedBlock_reflection (z : ℂ) (θ : ℝ) :
     d7LowerCorrectedBlock (conj z) (-θ) =
       d7EntryConj (d7B0Inverse z θ * physicalAiryMatrix z .lowerRight *
         d7RightInverse z θ) := by
   unfold d7LowerCorrectedBlock
   rw [physical_d7B0Inverse_height_reflection, physicalAiryMatrix_reflect_lowerRight,
-    physical_d7RightInverse_height_reflection, ← d7Reflection_mul, ← d7Reflection_mul]
-  unfold d7Reflection
-  let D := d7ReflectionGauge true
-  have hD : D*D = 1 := d7ReflectionGauge_sq true
-  let B := d7EntryConj (d7B0Inverse z θ * (physicalAiryMatrix z .lowerRight * d7RightInverse z θ))
-  change D*(D*B*D)*D = d7EntryConj (d7B0Inverse z θ * physicalAiryMatrix z .lowerRight * d7RightInverse z θ)
-  have hB : B = d7EntryConj (d7B0Inverse z θ * physicalAiryMatrix z .lowerRight * d7RightInverse z θ) := by
-    simp only [B, mul_assoc]
-  rw [← hB]
-  calc
-    D*(D*B*D)*D = (D*D)*B*(D*D) := by simp only [mul_assoc]
-    _ = B := by rw [hD,one_mul,mul_one]
+    physical_d7RightInverse_height_reflection, ← d7Reflection_mul, ← d7Reflection_mul,
+    d7_remove_double_reflection_gauge]
+  simp only [mul_assoc]
 
 end
 end Nuttall.DeficitI.Airy.Saddle

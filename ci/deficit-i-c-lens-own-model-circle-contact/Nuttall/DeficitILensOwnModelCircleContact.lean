@@ -33,7 +33,7 @@ theorem CauchyLensEndpointAssemblyData.transition_mem_not_circle
   obtain ⟨j,hj⟩ := mem_iUnion.mp hW
   rw [←cauchyLensCircleCellPatch_image E.ρ_pos j] at hj
   obtain ⟨s,_,hs⟩ := hj
-  have hDist := E.cell_transition_distance D hdhi hC₁ upper j s hr
+  have hDist := E.cell_transition_distance (c₁:=c₁) D hdhi hC₁ upper j s hr
   change E.cellPoint j s=w at hs
   rw [hs] at hDist
   change (4/5:ℝ)*E.ρ≤‖w-w‖ at hDist

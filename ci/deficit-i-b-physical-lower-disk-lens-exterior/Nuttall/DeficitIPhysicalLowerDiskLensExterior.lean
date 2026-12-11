@@ -34,10 +34,11 @@ theorem physicalLowerDiskLens_regular_exterior_ball
   let chart := fun z : ℂ => Ll (z-B)
   have htrans : ContinuousAt (fun z : ℂ => z-B) z₀ :=
     continuousAt_id.sub continuousAt_const
-  have hLl : ContinuousAt Ll ((fun z : ℂ => z-B) z₀) := hL
+  have hT₁ : Tendsto (fun z : ℂ => z-B) (𝓝 z₀) (𝓝 (z₀-B)) := htrans
+  have hT₂ : Tendsto Ll (𝓝 (z₀-B)) (𝓝 (Ll (z₀-B))) := hL
   have hChart : ContinuousAt chart z₀ := by
-    change ContinuousAt (Ll ∘ (fun z : ℂ => z-B)) z₀
-    exact hLl.comp htrans
+    change Tendsto (Ll ∘ (fun z : ℂ => z-B)) (𝓝 z₀) (𝓝 (Ll (z₀-B)))
+    exact hT₂.comp hT₁
   have hCRe : ContinuousAt (fun z => (chart z).re) z₀ :=
     Complex.continuous_re.continuousAt.comp hChart
   have hright : ∀ᶠ z in 𝓝 z₀, 0 < (chart z).re :=
