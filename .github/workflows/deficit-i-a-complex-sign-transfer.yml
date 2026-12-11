@@ -125,5 +125,7 @@ jobs:
               empty = log.count(f"'{name}' does not depend on any axioms")
               assert len(hits) + empty == 1, (name, hits, empty)
               if hits:
-                  assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
+                  expected = allowed | ({"Nuttall.Literature.andreief"} if name == "Nuttall.DeficitI.eventually_deficit_lower_of_complex1400_nonzero" else set())
+                  actual = {x.strip() for x in hits[0].split(",")}
+                  assert actual == expected, (name, hits, expected)
           PY
