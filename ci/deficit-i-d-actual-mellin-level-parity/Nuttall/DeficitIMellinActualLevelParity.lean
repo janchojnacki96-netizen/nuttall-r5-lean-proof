@@ -12,6 +12,7 @@ noncomputable section
 open Complex
 open Nuttall.DeficitI.HomogeneousRow Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.PhysicalPhaseAdapter Nuttall.DeficitI.CurvedRoot Nuttall.DeficitI.OuterLog
+open Nuttall.DeficitI.LowerEndpointGraph
 open scoped Matrix
 
 namespace Nuttall.DeficitI
@@ -74,6 +75,7 @@ private theorem physicalMellinGaugeDivide_upper_level
   rw [physicalMellinOuterExponential_upper_level hu hh hp]
   change P/((-1:ℂ)^p*E)=(-1:ℂ)^p*(P/E)
   apply (div_eq_iff (mul_ne_zero hs hE)).2
+  symm
   calc
     _ = ((-1:ℂ)^p * (-1:ℂ)^p)*(P/E*E) := by ring
     _ = _ := by rw [mellinParity_mul_self,div_mul_cancel₀ _ hE,one_mul]
@@ -121,7 +123,9 @@ theorem physicalMellinExteriorRow_upper_level
       (calibratedMellinLevel a u h R lam ε) w
     (((-1:ℂ)^p)*H.1,((-1:ℂ)^p)*H.2) := by
   simpa only [physicalMellinExteriorRowWithY₂_eq_literal] using
-    (physicalMellinExteriorRowWithY₂_upper_level hu hh hp c w
+    (physicalMellinExteriorRowWithY₂_upper_level
+      (q:=q) (p:=p) (a:=a) (b:=b) (u:=u) (h:=h) (R:=R)
+      (lam:=lam) (d:=d) (ε:=ε) (χ:=χ) hu hh hp c w
       (physicalMellinY₂ q p a b d ε χ c w))
 
 theorem physicalMellinLensRow_upper_level

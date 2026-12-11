@@ -34,7 +34,7 @@ theorem d8PhysicalOuterLensDelta_eq_actual_mellin_jump_sub_one
   change (N:Mat2) = OuterModel.outerModel I₀ γ D₀ at hN
   change (↑N⁻¹:Mat2) = OuterModel.outerModelInv I₀ γ D₀ at hNi
   rw [hN,hNi]
-  simpa only [physicalOuterLensDelta,Complex.ofReal_natCast] using h
+  simpa only [physicalOuterLensDelta,Complex.ofReal_natCast,I₀,γ,D₀,f,coeff,neg_mul] using h
 
 theorem d8ActualMellinLipRawRow_jump_physicalDelta
     (q p : ℕ) (a b u h R lam d ε : ℝ) (χ : ℝ → ℝ)
