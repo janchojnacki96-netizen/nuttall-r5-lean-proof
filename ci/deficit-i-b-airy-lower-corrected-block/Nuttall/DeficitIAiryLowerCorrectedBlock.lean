@@ -20,7 +20,7 @@ private theorem reflected_diagonal (a b : ℂ) :
   apply Matrix.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [d7Reflection, d7ReflectionGauge, d7EntryConj, Matrix.mul_apply,
+    simp [d7Reflection, d7ReflectionGauge, d7EntryConj, Matrix.mul_apply, Matrix.vecMul, dotProduct,
       Matrix.map_apply, Matrix.diagonal_apply, Fin.sum_univ_two]
 
 theorem physical_d7B0Inverse_height_reflection (z : ℂ) (θ : ℝ) :
@@ -30,7 +30,7 @@ theorem physical_d7B0Inverse_height_reflection (z : ℂ) (θ : ℝ) :
     intro i j
     fin_cases i <;> fin_cases j <;>
       simp [d7ConstantInverse, d7Scale, d7Reflection, d7ReflectionGauge, d7EntryConj,
-        Matrix.mul_apply, Matrix.map_apply, Fin.sum_univ_two, Complex.conj_I, map_div₀]
+        Matrix.mul_apply, Matrix.vecMul, dotProduct, Matrix.map_apply, Fin.sum_univ_two, Complex.conj_I, map_div₀]
   unfold d7B0Inverse d7LeftInverse
   rw [d7Reflection_mul, ← hc, reflected_diagonal, Complex.norm_conj,
     d7PolarPower_reflect, d7PolarPower_reflect]
@@ -39,7 +39,7 @@ theorem physical_d7RightInverse_height_reflection (z : ℂ) (θ : ℝ) :
     d7RightInverse (conj z) (-θ) = d7Reflection true (d7RightInverse z θ) := by
   have H (b : Bool) : d7ColumnExp (conj z) (-θ) b = conj (d7ColumnExp z θ b) := by
     cases b <;>
-      simp [d7ColumnExp, Complex.norm_conj, d7PolarPower_reflect, Complex.exp_conj,
+      simp [d7ColumnExp, Complex.norm_conj, d7PolarPower_reflect, ← Complex.exp_conj, map_neg,
         map_mul, map_div₀, Complex.conj_ofNat]
   unfold d7RightInverse
   rw [reflected_diagonal, H true, H false]
@@ -62,10 +62,14 @@ theorem d7LowerCorrectedBlock_reflection (z : ℂ) (θ : ℝ) :
   unfold d7Reflection
   let D := d7ReflectionGauge true
   have hD : D*D = 1 := d7ReflectionGauge_sq true
-  change D*(D*_ *D)*D = _
+  let B := d7EntryConj (d7B0Inverse z θ * (physicalAiryMatrix z .lowerRight * d7RightInverse z θ))
+  change D*(D*B*D)*D = d7EntryConj (d7B0Inverse z θ * physicalAiryMatrix z .lowerRight * d7RightInverse z θ)
+  have hB : B = d7EntryConj (d7B0Inverse z θ * physicalAiryMatrix z .lowerRight * d7RightInverse z θ) := by
+    simp only [B, mul_assoc]
+  rw [← hB]
   calc
-    _ = (D*D)*_*(D*D) := by simp only [mul_assoc]
-    _ = _ := by rw [hD,one_mul,mul_one]
+    D*(D*B*D)*D = (D*D)*B*(D*D) := by simp only [mul_assoc]
+    _ = B := by rw [hD,one_mul,mul_one]
 
 end
 end Nuttall.DeficitI.Airy.Saddle
