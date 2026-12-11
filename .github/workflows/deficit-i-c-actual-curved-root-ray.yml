@@ -43,7 +43,7 @@ jobs:
           path="Nuttall/DeficitICurvedRootExteriorPhaseRay.lean"
           src=".ci-source/ci/deficit-i-c-actual-curved-root-ray/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = f2560e9a6afbace6bde46b90ebba638f52b0673f
+          test "$(git hash-object "$src")" = c370f38ef11117ee4de71f94f10d8634959169f1
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
