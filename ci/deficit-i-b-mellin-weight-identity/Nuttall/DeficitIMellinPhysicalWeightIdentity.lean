@@ -130,7 +130,8 @@ theorem scaledMellinWeight_eq_physical_exp
       Complex.exp ((Real.log Real.pi:ℂ)*(-(z+1)/4)) := by
     rw [Complex.cpow_def_of_ne_zero hπ₀,←Complex.ofReal_log Real.pi_pos.le]
   have hTail : (z⁻¹)^(2*q)=Complex.exp (Complex.log z*(-(2*(q:ℂ)))) := by
-    rw [←inv_pow,←Complex.cpow_natCast,←Complex.cpow_neg,Complex.cpow_def_of_ne_zero hz₀]
+    rw [inv_pow z (2*q),←Complex.cpow_natCast z (2*q),
+      ←Complex.cpow_neg z ((2*q:ℕ):ℂ),Complex.cpow_def_of_ne_zero hz₀]
     push_cast <;> ring
   have hRaw : scaledMellinWeight q t d w=A*G*Complex.exp T := by
     unfold scaledMellinWeight

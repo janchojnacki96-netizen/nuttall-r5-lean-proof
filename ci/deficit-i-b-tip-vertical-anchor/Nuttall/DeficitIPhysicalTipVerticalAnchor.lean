@@ -40,8 +40,9 @@ theorem physicalTip_curvedRoot_upper_vertical_anchor
   have hJ : w ∉ oldSlit a b := fun h => (not_lt_of_ge hIm.le) h.2.2
   have hU : w ∉ betweenCuts a b χ := fun h => (not_lt_of_ge hIm.le) h.1.2
   have hGamma : curvedGamma a b χ w = (Real.exp (Real.log x/4):ℂ) := by
-    rw [gamma_outside_cuts hb hJ hU,hRatio,principalQuarter,← Complex.ofReal_exp,
-      Complex.ofReal_div,Complex.ofReal_log hx.le] <;> norm_num
+    have hlog4 : Complex.log (x:ℂ)/4 = ((Real.log x/4:ℝ):ℂ) := by
+      rw [Complex.ofReal_div,Complex.ofReal_log hx.le] <;> norm_num
+    rw [gamma_outside_cuts hb hJ hU,hRatio,principalQuarter,hlog4,← Complex.ofReal_exp]
   have hRoot : curvedRoot a b χ w = I*(((2*b+t)*(Real.exp (Real.log x/4))^2:ℝ):ℂ) := by
     rw [curvedRoot,hDen,hGamma]
     push_cast
@@ -97,7 +98,9 @@ theorem physicalTip_upper_vertical_anchor_chart_root
   let m := Real.exp (Real.log x/2)
   have hFac : F = B₀*(m:ℂ) := by
     unfold F rootFactor m
-    rw [hry,← Complex.ofReal_exp,Complex.ofReal_div,Complex.ofReal_log hx.le] <;> norm_num
+    have hlog2 : Complex.log (x:ℂ)/2 = ((Real.log x/2:ℝ):ℂ) := by
+      rw [Complex.ofReal_div,Complex.ofReal_log hx.le] <;> norm_num
+    rw [hry,hlog2,← Complex.ofReal_exp]
   have hF₁ : F.re = Real.sqrt b*m := by
     rw [hFac,Complex.mul_re]
     simp [B₀,endpointFactor]
