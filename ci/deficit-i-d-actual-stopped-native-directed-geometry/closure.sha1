@@ -164,3 +164,4 @@ O f69e925053e8b886afeb161c605230600a6c8565 Nuttall/DeficitICauchyPhysicalNativeR
 O f965391bcbc6b9489edebce6527e73a27e448e4a Nuttall/DeficitICauchyScaledSubdivisionBlocks.lean .ci-source/ci/deficit-i-d-scaled-subdivision/Nuttall/DeficitICauchyScaledSubdivisionBlocks.lean
 O fb41316e12013e45858e55f4b364af9918082c64 Nuttall/DeficitICauchyLensPhysicalSubdivision.lean .ci-source/ci/deficit-i-d-whole-arc/Nuttall/DeficitICauchyLensPhysicalSubdivision.lean
 O fd90da244391237115e9851bb1644cf74e335ec3 Nuttall/DeficitICauchyActualStoppedLipRefinements.lean .ci-source/ci/deficit-i-d-actual-stopped-lip-refinements/Nuttall/DeficitICauchyActualStoppedLipRefinements.lean
+D 7997c666ea9dd0b5a70fa10a4af4e653f3b029bc Nuttall/DeficitICauchyEndpointFramePair.lean .ci-D/Nuttall/DeficitICauchyEndpointFramePair.lean
