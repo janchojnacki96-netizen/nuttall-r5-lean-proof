@@ -153,9 +153,9 @@ theorem actual_offcut_support_lift
     · simp [hχL]
   have hσabs : |σ|=1 := by rcases hσ with e|e <;> simp [e]
   have hA : A=cartPoint a (σ*b) := by
-    apply Complex.ext <;> simp [A,supportTip,endpointPoint]
+    apply Complex.ext <;> simp [A,a,b,supportTip,endpointPoint]
   have hAI : A-(a:ℂ)=((σ*b:ℝ):ℂ)*I := by
-    apply Complex.ext <;> simp [A,supportTip,endpointPoint,Complex.mul_re,Complex.mul_im]
+    apply Complex.ext <;> simp [A,a,b,supportTip,endpointPoint,Complex.mul_re,Complex.mul_im]
   have hcp : ‖c‖=2*b := by
     change ‖(2:ℂ)*(A-(a:ℂ))‖=2*b
     rw [hAI,norm_mul,norm_mul,Complex.norm_I,mul_one,Complex.norm_two,
@@ -187,7 +187,10 @@ theorem actual_offcut_support_lift
   have hLogC : ContinuousOn (fun l => Complex.log (1+ξ l/c)) P := by
     have hIn : ContinuousOn (fun l => 1+ξ l/c) P :=
       continuousOn_const.add (hξ.div_const c)
-    exact fun l hl => (continuousAt_clog (hLog l hl)).comp_continuousWithinAt (hIn l hl)
+    intro l hl
+    change ContinuousWithinAt (Complex.log ∘ (fun x : ℂ => 1+ξ x/c)) P l
+    exact (continuousAt_clog (hLog l hl)).comp_continuousWithinAt
+      (f:=fun x : ℂ => 1+ξ x/c) (hIn l hl)
   have hFC : ContinuousOn Fct P :=
     continuousOn_const.mul (Complex.continuous_exp.comp_continuousOn (hLogC.div_const 2))
   have hTC : ContinuousOn Tcurve P :=

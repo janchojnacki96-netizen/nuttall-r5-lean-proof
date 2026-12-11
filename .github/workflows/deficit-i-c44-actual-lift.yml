@@ -43,7 +43,7 @@ jobs:
             cp -- "$src" "$target"
           }
           stage deficit-i-c44-off-cut-support DeficitILensEndpointOffCutSupport 9342be6f1a4e34d0b120f48116d651341a6120db
-          stage deficit-i-c44-actual-lift DeficitILensEndpointActualLift da8c64e1e03a4533617801e33b4fcd10c9aa0fe6
+          stage deficit-i-c44-actual-lift DeficitILensEndpointActualLift 74628f630b1ba261b18f588910511e847418d089
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
@@ -63,7 +63,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-c44-actual-lift-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-c44-actual-lift-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
