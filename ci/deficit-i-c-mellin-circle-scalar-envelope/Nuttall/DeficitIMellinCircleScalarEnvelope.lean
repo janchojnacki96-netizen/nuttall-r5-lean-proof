@@ -46,7 +46,7 @@ theorem exists_actual_mellin_scalar_caps_on_circle
     · intro he
       rcases hσ with hσ|hσ
       · rw [he,hσ,one_mul,sub_self,norm_zero] at hwρ
-        exact hρ.ne' hwρ
+        exact hρ.ne' hwρ.symm
       · rw [he,cartPoint_im,hσ,neg_one_mul,abs_of_nonneg (by linarith only [hb] : 0≤b- -b)] at him
         linarith only [him,hρb,hb]
     · intro he
@@ -54,7 +54,7 @@ theorem exists_actual_mellin_scalar_caps_on_circle
       · rw [he,cartPoint_im,hσ,one_mul,abs_of_nonpos (by linarith only [hb] : -b-b≤0)] at him
         linarith only [him,hρb,hb]
       · rw [he,hσ,neg_one_mul,sub_self,norm_zero] at hwρ
-        exact hρ.ne' hwρ
+        exact hρ.ne' hwρ.symm
   obtain ⟨Am,Ap,Bφ,hh⟩ :=
     exists_actual_mellin_scalar_caps_on_compact (χ:=χ) (h:=h) (R:=R) (lam:=lam) (ε:=ε)
       q ell hK hu hb hd hKphys
