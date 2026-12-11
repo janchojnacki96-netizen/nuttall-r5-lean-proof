@@ -50,7 +50,12 @@ theorem mellinMoment_eq_physical_vertical
   filter_upwards with y
   have hWy : 128≤d*(mellinLinePoint a y).re := by
     simpa only [mellinLinePoint_re] using hA
-  simp only [scaledMellinWeight_eq_physical_exp hq t hX hWy]
+  have hWeight :
+      scaledMellinWeight q t d (mellinLinePoint a y) =
+        Complex.exp (weightLog d (mellinLinePoint a y)-
+          (q:ℂ)*physicalMellinPotential ε (mellinLinePoint a y)) :=
+    scaledMellinWeight_eq_physical_exp (w:=mellinLinePoint a y) hq t hX hWy
+  exact congrArg (fun F : ℂ => (mellinLinePoint a y)^j*F) hWeight
 
 /-- Combine exact vertical moment replacement with the already
 proved determinant equivalence. The Hankel size is still p and
@@ -62,9 +67,9 @@ theorem wronskian_eq_zero_iff_physical_vertical_det_eq_zero
     let ε := (mellinW q X hq hX)⁻¹
     let d := 4*(q:ℝ)*ε
     128≤d*a →
-      wronskian (psi (2*q)) p t=0 ↔
+      (wronskian (psi (2*q)) p t=0 ↔
         (Matrix.of fun i j : Fin p =>
-          physicalVerticalMellinMoment q (i.val+j.val) a d ε).det=0 := by
+          physicalVerticalMellinMoment q (i.val+j.val) a d ε).det=0) := by
   intro X ε d hA
   have hε : 0<ε := inv_pos.mpr (mellinW_spec hq hX).1
   have hqR : 0<(q:ℝ) := by exact_mod_cast hq
@@ -97,9 +102,9 @@ theorem wronskian_eq_zero_iff_actual_mellin_tube_vertical
     let χ := closedZeroCoordinate a b u h R lam ε Xr
     PhysicalCutTubeClearance a δ (Xr+endpointRMax (9/4-2*Real.log 2))
       d ρ M 128 (curvedCut b χ) →
-      wronskian (psi (2*q)) p t=0 ↔
+      (wronskian (psi (2*q)) p t=0 ↔
         (Matrix.of fun i j : Fin p =>
-          physicalVerticalMellinMoment q (i.val+j.val) a d ε).det=0 := by
+          physicalVerticalMellinMoment q (i.val+j.val) a d ε).det=0) := by
   intro X lam ε d ρ χ HT
   have hε : 0<ε := inv_pos.mpr (mellinW_spec hq hX).1
   have hqR : 0<(q:ℝ) := by exact_mod_cast hq
