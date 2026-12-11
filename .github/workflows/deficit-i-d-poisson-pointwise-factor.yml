@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitICauchyPoissonPointwiseFactor.lean"
           src=".ci-source/ci/deficit-i-d-poisson-pointwise-factor/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 6c1dbaccd02867f317920166e5b79c8be5945c16
+          test "$(git hash-object "$src")" = 55aac0f431d0dd69440eefff661cd66543c6e4ec
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitICauchyNormalStrongLimit.lean)" = 1e2a63c687ba666ed8581dc8fa5f45b4491c85ae
       - name: Confirm exact source and install Lean

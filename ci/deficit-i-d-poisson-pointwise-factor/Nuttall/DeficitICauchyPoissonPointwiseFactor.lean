@@ -23,7 +23,7 @@ kernel and L² density. Translate the density and use the checked
 fixed-row Lipschitz bound in that density. -/
 theorem cauchyL2Kernel_convolution_continuous {k : ℝ → ℂ}
     (hk : MemLp k 2 volume) (F : Lp ℂ 2 (volume : Measure ℝ)) :
-    Continuous (k ⋆[lsmul ℂ ℂ] (F : ℝ → ℂ)) := by
+    Continuous (k ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (F : ℝ → ℂ)) := by
   let tr (s : ℝ) : C(ℝ, ℝ) := ⟨fun t => s+t, continuous_const.add continuous_id⟩
   have htr : Continuous tr := ContinuousMap.continuous_of_continuous_uncurry tr (by
     change Continuous (fun p : ℝ × ℝ => p.1+p.2)
@@ -35,9 +35,9 @@ theorem cauchyL2Kernel_convolution_continuous {k : ℝ → ℂ}
     (continuous_const : Continuous (fun _ : ℝ => F)).compMeasurePreservingLp htr hpres
       ENNReal.ofNat_ne_top
   let H (f : Lp ℂ 2 (volume : Measure ℝ)) :=
-    (k ⋆[lsmul ℂ ℂ] (f : ℝ → ℂ)) 0
+    (k ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (f : ℝ → ℂ)) 0
   have hH : Continuous H := (l2Kernel_convolution_eval_lipschitz (E := ℂ) hk 0).continuous
-  have he (s : ℝ) : H (U s) = (k ⋆[lsmul ℂ ℂ] (F : ℝ → ℂ)) s := by
+  have he (s : ℝ) : H (U s) = (k ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (F : ℝ → ℂ)) s := by
     have hU : (U s : ℝ → ℂ) =ᵐ[volume] fun t => F (s+t) :=
       Lp.coeFn_compMeasurePreserving F (hpres s)
     change (∫ t, k (0-t) • U s t) = ∫ t, k (s-t) • F t
@@ -52,7 +52,7 @@ theorem cauchyL2Kernel_convolution_continuous {k : ℝ → ℂ}
         change (∫ t, k (s-(s+t)) • F (s+t)) = ∫ t, k (s-t) • F t at he'
         have hs (t : ℝ) : s-(s+t) = -t := by ring
         simpa only [hs] using he'
-  have hE : H ∘ U = k ⋆[lsmul ℂ ℂ] (F : ℝ → ℂ) := funext he
+  have hE : H ∘ U = k ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (F : ℝ → ℂ) := funext he
   rw [← hE]
   exact hH.comp hUc
 
@@ -94,11 +94,11 @@ theorem cauchyNormal_full_eq_twicePoisson_pointwise {h : ℝ} (hh : 0 < h)
         (-(u : ℂ)-(↑(τ*h) : ℂ)*Complex.I)⁻¹
     let p : ℝ → ℂ := fun u => (cauchyNormalPoisson h u : ℂ)
     let G := cauchyNormalOperator 0 (σ*(τ : ℂ)) σ F
-    ∀ x : ℝ, (k ⋆[lsmul ℂ ℂ] (F : ℝ → ℂ)) x =
-      (2 : ℂ) • (p ⋆[lsmul ℂ ℂ] (G : ℝ → ℂ)) x := by
+    ∀ x : ℝ, (k ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (F : ℝ → ℂ)) x =
+      (2 : ℂ) • (p ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (G : ℝ → ℂ)) x := by
   intro k p G
-  let X : ℝ → ℂ := k ⋆[lsmul ℂ ℂ] (F : ℝ → ℂ)
-  let Y : ℝ → ℂ := p ⋆[lsmul ℂ ℂ] (G : ℝ → ℂ)
+  let X : ℝ → ℂ := k ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (F : ℝ → ℂ)
+  let Y : ℝ → ℂ := p ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (G : ℝ → ℂ)
   obtain ⟨hk,_⟩ := cauchyNormal_full_fourier_L2 hh σ τ hτ
   obtain ⟨hp,_⟩ := cauchyNormalPoisson_fourier_L2 hh
   obtain ⟨hx,hX⟩ := (cauchyNormal_full_physical hh σ τ hτ F).2
