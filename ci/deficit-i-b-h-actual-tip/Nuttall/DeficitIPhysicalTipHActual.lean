@@ -14,6 +14,7 @@ open Complex
 open Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.CurvedQuarterRoot
 open Nuttall.DeficitI.OuterLog
+open Nuttall.DeficitI.JumpAlgebra
 open Nuttall.DeficitI.LowerEndpointGraph
 open Nuttall.DeficitI.OuterModel
 open Nuttall.DeficitI.OuterPhysicalPrefactor
@@ -28,9 +29,9 @@ def physicalTipOuterUnit (dinf γ D : ℂ) (hi : dinf ≠ 0) (hg : γ ≠ 0) (hD
     (outerModel_inverse dinf γ D hi hg hD).1,(outerModel_inverse dinf γ D hi hg hD).2⟩
 
 def physicalTipHalfWeightUnit (d : ℝ) (w : ℂ) : Matˣ :=
-  let x := weightLog d w / 2
-  d7PairDiagonalUnit (Complex.exp x) (Complex.exp (-x)) (by
-    rw [← Complex.exp_add,add_neg_cancel,Complex.exp_zero])
+  let t := Complex.exp (weightLog d w / 2)
+  let h := gauge_inverse t (Complex.exp_ne_zero _)
+  ⟨gaugeInv t,gauge t,h.2,h.1⟩
 
 /-- For lower=true the exact local parametrix uses the reflected upper
 model of the manuscript. The region used for the lower lens shear in
@@ -123,7 +124,16 @@ theorem physicalTip_H_halfPower_bound
         gcongr
         exact Matrix.linfty_opNorm_mul _ _
       _ ≤ _ := by
-        gcongr <;> first | assumption | positivity
+        have hE' : ‖E‖ ≤ CE := hE
+        have hF' : ‖(F:Mat)‖ ≤ CF := hF
+        have hT' : ‖T‖ ≤ CT := hT
+        have hAi : ‖Ai‖ ≤ CA := hA
+        have hCE : 0 ≤ CE := (norm_nonneg _).trans hE'
+        have hCF : 0 ≤ CF := (norm_nonneg _).trans hF'
+        have hCT : 0 ≤ CT := (norm_nonneg _).trans hT'
+        have hEF := mul_le_mul hE' hF' (norm_nonneg _) hCE
+        have hEFT := mul_le_mul hEF hT' (norm_nonneg _) (mul_nonneg hCE hCF)
+        exact mul_le_mul hEFT hAi (norm_nonneg _) (mul_nonneg (mul_nonneg hCE hCF) hCT)
   have hPi : Pi = L*B*Fi*Ni := by simp only [Pi,L,mul_assoc]
   have hPbound : ‖P⁻¹‖ ≤ (CE*CF*CT*CA)*(CB/r^(1/4:ℝ))*CFI*(CN/r^(1/4:ℝ)) := by
     rw [hPinorm,hPi]
@@ -135,7 +145,13 @@ theorem physicalTip_H_halfPower_bound
         gcongr
         exact Matrix.linfty_opNorm_mul _ _
       _ ≤ _ := by
-        gcongr <;> first | assumption | positivity
+        have hFi' : ‖Fi‖ ≤ CFI := hFi
+        have hL₀ : 0 ≤ CE*CF*CT*CA := (norm_nonneg _).trans hL
+        have hB₀ : 0 ≤ CB/r^(1/4:ℝ) := (norm_nonneg _).trans hB
+        have hFi₀ : 0 ≤ CFI := (norm_nonneg _).trans hFi'
+        have hLB := mul_le_mul hL hB (norm_nonneg _) hL₀
+        have hLBF := mul_le_mul hLB hFi' (norm_nonneg _) (mul_nonneg hL₀ hB₀)
+        exact mul_le_mul hLBF hN (norm_nonneg _) (mul_nonneg (mul_nonneg hL₀ hB₀) hFi₀)
   refine ((physicalTip_row_mul_norm_le S P⁻¹).trans
     (mul_le_mul hW hPbound (norm_nonneg _) ((add_nonneg (norm_nonneg _) (norm_nonneg _)).trans hW))).trans_eq ?_
   rw [show (1/2:ℝ) = 1/4+1/4 by norm_num,Real.rpow_add hr]
