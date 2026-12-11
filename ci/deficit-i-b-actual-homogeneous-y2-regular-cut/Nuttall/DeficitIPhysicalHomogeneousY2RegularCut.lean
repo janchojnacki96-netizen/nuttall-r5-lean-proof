@@ -65,7 +65,7 @@ theorem physical_homogeneousY₂_regular_cut_locally_bounded
   have hSmall' : ∀ y ∈ Icc (c-η) (c+η), |χ y-χ c| < δ/4 := by
     intro y hy
     apply hSmall y
-    rw [Real.mem_ball]
+    rw [Metric.mem_ball,Real.dist_eq]
     have hdist : |y-c| ≤ η := abs_le.mpr ⟨by linarith [hy.1],by linarith [hy.2]⟩
     exact hdist.trans_lt ((min_le_right η₀ (r/2)).trans_lt (by linarith))
   have hF : AnalyticOnNhd ℂ (fun z => P.eval z * ω z) U :=
