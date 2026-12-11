@@ -78,7 +78,7 @@ jobs:
             if [[ "$kind" != B ]]; then
               if [[ "$dest" == Nuttall/DeficitISzegoPhysicalTube.lean ]]; then
                 test "$kind" = O
-                test "$(git hash-object "$dest")" = 5e980672ee425788d7d307c3cfbea68b68e7bf9d
+                test "$(git hash-object "$dest")" = de926f831d7d62d7592e603f88c8543de986be13
               else
                 test ! -e "$dest"
               fi
