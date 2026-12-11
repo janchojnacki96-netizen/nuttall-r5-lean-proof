@@ -8,7 +8,7 @@ pointwise matrix shear.  No representation of H by global
 Cauchy operators is assumed or constructed here. -/
 namespace Nuttall.DeficitI
 
-open Complex Set Filter MeasureTheory TruncatedDeformation HomogeneousRow JumpAlgebra
+open Complex Set Metric Filter MeasureTheory TruncatedDeformation HomogeneousRow JumpAlgebra
 open CurvedRoot OuterLog LowerEndpointGraph PhysicalPhaseAdapter
 open PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube
 open LensCommonCollar LensHorizontalOverlap LensEndpointAngles
@@ -50,9 +50,9 @@ theorem PhysicalEndpointInverseCertificate.actual_mellin_native_turn_H_normal_an
     (D : PhysicalEndpointInverseCertificate A L sc.R sc.S dlo dhi sc.K)
     (DC : Chart sc A (fun z => L (z-A)) L₁ L₂ D.Z D.Z₁ (sideSign tipUpper))
     (hTip : A=cartPoint a (sideSign tipUpper*b))
-    (hρ : 0<ρ) (hρb : ρ<b) (hSmall : 2*sc.c₁≤sc.C₁)
-    (hdlo : 0<dlo) (hdhi : 0<dhi) (hDhi : 2*dhi≤sc.C₁)
-    (hCap : 2*(sc.C₁*ρ)<sc.S) (hDepth : sc.V*sc.S≤b)
+    (hρ : 0<ρ) (hρb : ρ<b) (hSmall : 2*sc.c₁ ≤ sc.C₁)
+    (hdlo : 0<dlo) (hdhi : 0<dhi) (hDhi : 2*dhi ≤ sc.C₁)
+    (hCap : 2*(sc.C₁*ρ) < sc.S) (hDepth : sc.V*sc.S≤b)
     (hF : AnalyticOnNhd ℂ L (ball (0:ℂ) sc.R))
     (hu : 0<u) (hh : 0<h) (ha : a=u-h)
     (hb₂ : b^2=4*u*h) (hDegree : (q:ℝ)*lam=(p:ℝ))
