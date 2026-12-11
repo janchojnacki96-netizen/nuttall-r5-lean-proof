@@ -198,7 +198,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperObliqueHolomorphicGerm.lean"
           src=".ci-source/ci/deficit-i-b-actual-upper-oblique-h-holomorphic/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = e9eb59896c48ab7895b7241b5c6366684b6b5a1e
+          test "$(git hash-object "$src")" = 4e9ec8451f0015328eedf3046f68a56e1ea9e8b6
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

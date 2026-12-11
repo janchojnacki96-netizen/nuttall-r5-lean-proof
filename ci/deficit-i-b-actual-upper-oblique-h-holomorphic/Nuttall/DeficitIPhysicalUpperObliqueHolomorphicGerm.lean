@@ -62,7 +62,7 @@ theorem physical_upper_oblique_actual_H_holomorphic_germ
     hphase l₀ ⟨hc,hSlit⟩
   have h0 := physical_upper_oblique_actual_H_analytic_branches c₀
     (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (lam:=lam) (eps:=eps) (τ:=τ)
-    hq hu hd hρ HT HS Z hc hSlit hK hOff hIm hClear hg upper ell hPoint
+    hq hu hd hρ HT HS Z hc hSlit hK hOff hIm hClear hg upper ell hθ hPoint
   let R₀ := fun v : ℝ => (1+(v:ℂ))*l₀
   have hR₀ : Continuous R₀ :=
     (continuous_const.add Complex.continuous_ofReal).mul continuous_const
@@ -113,7 +113,9 @@ theorem physical_upper_oblique_actual_H_holomorphic_germ
     · exact hl0
     · exact hl1
   refine ⟨Hminus,h0.1 false,?_⟩
-  filter_upwards [hE',h0.2.2] with l he hraw
+  have hRaw : ∀ᶠ l in 𝓝 l₀, ∀ side : Bool, physicalUpperObliqueOpenSide upper side l →
+      Sraw l*(P side l)⁻¹ = S side l*(P side l)⁻¹ := h0.2.2
+  filter_upwards [hE',hRaw] with l he hraw
   intro side hside
   cases side
   · exact (hraw false hside).symm
