@@ -5,7 +5,7 @@ import Nuttall.DeficitIPhysicalTipHRowNorm
 
 namespace Nuttall.DeficitI
 open Complex TruncatedDeformation OuterLog Airy Airy.Saddle OuterReflection
-open scoped Matrix Matrix.Norms.Operator
+open scoped ComplexConjugate Matrix Matrix.Norms.Operator
 noncomputable section
 
 private theorem reflected_actualParam_inv_norm
@@ -15,6 +15,7 @@ private theorem reflected_actualParam_inv_norm
     Matrix.inv_eq_left_inv (by rw [← d7Reflection_mul,h,d7Reflection_one])
   rw [hI,d7Reflection_norm]
 
+set_option maxHeartbeats 1200000 in
 /-- Bound the actual selected and shifted Airy inverse using the
 literal factors, valid also as the chart approaches its negative real
 axis. No continuity of the chosen sector is required. -/
@@ -59,12 +60,17 @@ theorem actual_selected_D7_inverse_norm_of_factors
   have hP : P wp = d7ShiftExit inside U v := rfl
   have hInv : ‖(if lower then lowerParametrixReflection P w else P w)⁻¹‖ = ‖Pi‖ := by
     cases lower
-    · change ‖(P wp)⁻¹‖ = ‖Pi‖
-      rw [hP,Matrix.inv_eq_left_inv hLocal]
-    · change ‖((P wp).map conj)⁻¹‖ = ‖Pi‖
-      have hParity : d7Reflection false (P wp) = (P wp).map conj := by
+    · change ‖(P w)⁻¹‖ = ‖Pi‖
+      have hP' : P w = d7ShiftExit inside U v := hP
+      rw [hP',Matrix.inv_eq_left_inv hLocal]
+    · change ‖(lowerParametrixReflection P w)⁻¹‖ = ‖Pi‖
+      rw [lowerParametrixReflection]
+      have hP' : P (conj w) = d7ShiftExit inside U v := hP
+      rw [hP']
+      have hParity : d7Reflection false (d7ShiftExit inside U v) =
+          (d7ShiftExit inside U v).map conj := by
         simp [d7Reflection,d7ReflectionGauge,d7EntryConj]
-      rw [← hParity,hP]
+      rw [← hParity]
       exact reflected_actualParam_inv_norm _ _ hLocal
   have hB := d7B0_forward_chart_bound z θ r κ T hr hκ hzlo hzhi
   have hEn : ‖Ei‖ ≤ E := hExit
