@@ -1,0 +1,110 @@
+name: Lean Deficit I C literal Airy four-sector table on actual circles
+on:
+  push:
+    branches: [work/deficit-i-targeted-ci]
+    paths: ['.github/workflows/deficit-i-c-airy-actual-circle-sector-table.yml', 'ci/deficit-i-c-airy-actual-circle-sector-table/**']
+permissions:
+  contents: read
+concurrency:
+  group: deficit-i-c-airy-actual-circle-sector-table
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Audit selected module and fresh import
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: C
+            sha: 5fbbe2525ab7b382fded5177013478374d30f771
+            module: Nuttall.DeficitIAiryActualCircleSectorTable
+            decls: Nuttall.DeficitI.d7CircleTableSector_angle Nuttall.DeficitI.d7CircleTableSector_eventually_const Nuttall.DeficitI.d7UpperModelPoint_slit_and_arg Nuttall.DeficitI.d7Circle_upper_model_scaled_table_guards
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .ci-source
+          persist-credentials: false
+      - name: Stage exact Airy sector table and resident definitions
+        run: |
+          set -euo pipefail
+          test "$(git hash-object ".ci-source/ci/deficit-i-c-airy-actual-circle-sector-table/airy-actual-circle-sector-table-closure.sha1")" = 3820cef23ed38dbe57cb119c0df63f0f79652f03
+          path="Nuttall/DeficitIAiryActualCircleSectorTable.lean"
+          src=".ci-source/ci/deficit-i-c-airy-actual-circle-sector-table/Nuttall/DeficitIAiryActualCircleSectorTable.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = c0856c84a9339428ea10af56393e1a725747b13c
+          cp -- "$src" "$path"
+          test "$(git hash-object Nuttall/DeficitIAirySaddleRelativeBounds.lean)" = 097548d9ff49c7f4903e7953a3c1cf54228a2e77
+          test "$(git hash-object Nuttall/DeficitIAiryModel.lean)" = 188c4039de80fa345c0f03d1f6467a1876bff50e
+          test "$(git hash-object Nuttall/DeficitIAirySaddle.lean)" = 1fad8bbf079e4fb9cadc937a3664b229d392c99b
+          test "$(git hash-object Nuttall/DeficitIAirySaddleRemainderBounds.lean)" = 3117bc448f19e9dbf99d021e3a4fd2c18e1560f7
+          test "$(git hash-object Nuttall/DeficitIAiryPositiveLine.lean)" = 6a0adec3db63ac7d94e8cd24e3e4aed84143feb1
+          test "$(git hash-object Nuttall/DeficitIAiryConnector.lean)" = 708fe68fbb20c16769feb5efcfecff53f6691e91
+          test "$(git hash-object Nuttall/DeficitIAiryPhysical.lean)" = 7673a06a20d98c75c5a197c6f4ed3b9f8b53126d
+          test "$(git hash-object Nuttall/DeficitIAiryMajorant.lean)" = 852ef08a6bc1d3e977d39412657180b16540656b
+          test "$(git hash-object Nuttall/DeficitIAirySaddlePrincipal.lean)" = a13c8924d7acb36ef3de908bb82e8e602832e1de
+          test "$(git hash-object Nuttall/DeficitIAiryContourFTC.lean)" = a5d23c8adb1824d28d0d45b88cec473c7bb7b4f2
+          test "$(git hash-object Nuttall/DeficitIAirySaddleParity.lean)" = adbf9b1399c1e4b3dbb634253876f1b1750b94cb
+          test "$(git hash-object Nuttall/DeficitIAirySaddleGaussianMoments.lean)" = d328203c8a9daf08cd196484dd4d80350b18a722
+          test "$(git hash-object Nuttall/DeficitIAiryVerticalShift.lean)" = dad3805de45731c748319c94af2659b10d94f899
+          test "$(git hash-object Nuttall/DeficitIAiryWideSectorBounds.lean)" = ee7b7971e0fd5856afd73941bbdaf3cbdeb8be02
+      - name: Confirm exact source and install Lean
+        env:
+          CHECKOUT_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_SHA"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mathlib at its pinned revision
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages
+            lake-manifest.json
+          key: w5-lake-sources-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
+      - name: Restore project compilation cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-deficit-i-c-airy-actual-circle-sector-table-v1
+          restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+      - name: Download compiled Mathlib and check its revision
+        run: |
+          set -euo pipefail
+          if [[ ! -s lake-manifest.json || ! -d .lake/packages/mathlib ]]; then MATHLIB_NO_CACHE_ON_UPDATE=1 lake update; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          lake exe cache get Mathlib
+          if [[ -d "$HOME/.cache/mathlib" ]]; then find "$HOME/.cache/mathlib" -type f -name '*.ltar' -delete; fi
+      - name: Build module and verify an independent import
+        env:
+          LEAN_MODULE: ${{ matrix.module }}
+          LEAN_DECLS: ${{ matrix.decls }}
+        run: |
+          set -euo pipefail
+          lake build "$LEAN_MODULE"
+          {
+            printf 'import %s\n' "$LEAN_MODULE"
+            for decl in $LEAN_DECLS; do
+              printf '#check %s\n#print axioms %s\n' "$decl" "$decl"
+            done
+          } > DeficitIAuditFresh.lean
+          lake env lean DeficitIAuditFresh.lean | tee deficit-i-axioms.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          log = Path("deficit-i-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in os.environ["LEAN_DECLS"].split():
+              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
+              empty = log.count(f"'{name}' does not depend on any axioms")
+              assert len(hits) + empty == 1, (name, hits, empty)
+              if hits:
+                  assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
+          PY
