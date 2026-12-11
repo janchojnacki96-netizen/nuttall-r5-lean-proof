@@ -37,8 +37,15 @@ theorem physicalMellinExteriorRowWithY₂_eq_literal
 
 private theorem physicalMatrixEntry_continuousAt
     {N : ℂ→Matrix (Fin 2) (Fin 2) ℂ} {w : ℂ} (hN : ContinuousAt N w) (i j : Fin 2) :
-    ContinuousAt (fun z => N z i j) w :=
-  ((continuous_apply j).comp (continuous_apply i)).continuousAt.comp hN
+    ContinuousAt (fun z => N z i j) w := by
+  have hRow : Continuous (fun M : Matrix (Fin 2) (Fin 2) ℂ => M i) :=
+    continuous_apply i
+  have hCoord : Continuous (fun f : Fin 2 → ℂ => f j) := continuous_apply j
+  have hEntry : Continuous (fun M : Matrix (Fin 2) (Fin 2) ℂ => M i j) :=
+    hCoord.comp hRow
+  have hEntryT : Tendsto (fun M : Matrix (Fin 2) (Fin 2) ℂ => M i j)
+      (𝓝 (N w)) (𝓝 (N w i j)) := hEntry.continuousAt.tendsto
+  exact hEntryT.comp hN.tendsto
 
 /-- With the same fixed physical data and exterior D7 row,
 a measurable a.e. sequential normal limit of the literal Y₂
