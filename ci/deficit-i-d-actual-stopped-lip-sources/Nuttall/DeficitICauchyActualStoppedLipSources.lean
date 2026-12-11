@@ -94,8 +94,10 @@ theorem d8ActualStoppedLip_nativeSourceCover
     d8ActualFixedWindow_middleData (ρ := ρ) DU DL hA hB hDepth χ right
   have hC : 0 < q.C₁ := by linarith only [q.c₁_pos,hSmall]
   have hSup : q.upper < q.S := by unfold Scales.upper; linarith only [q.t₁_lt_S]
-  have hStopL' : ((E false).collar jL).stop = q.C₁*(E false).ρ := by rwa [hρL]
-  have hStopU' : ((E true).collar jU).stop = q.C₁*(E true).ρ := by rwa [hρU]
+  have hStopL' : ((E false).collar jL).stop = q.C₁*(E false).ρ :=
+    hStopL.trans (congrArg (fun r : ℝ => q.C₁*r) hρL).symm
+  have hStopU' : ((E true).collar jU).stop = q.C₁*(E true).ρ :=
+    hStopU.trans (congrArg (fun r : ℝ => q.C₁*r) hρU).symm
   have hEndL : 2*(q.C₁*(E false).ρ) < stopL := by
     rw [hρL]
     exact hSL.2.1
@@ -110,8 +112,16 @@ theorem d8ActualStoppedLip_nativeSourceCover
       d8StoppedCollarCarrier E false right := (E false).collar_closedSource jL
   have hCollarU : ((E true).analyticSource (.inr (some jU))).closedSource =
       d8StoppedCollarCarrier E true right := (E true).collar_closedSource jU
-  rw [hCollarL,hρL] at hUnionL
-  rw [hCollarU,hρU] at hUnionU
+  rw [hCollarL] at hUnionL
+  rw [hCollarU] at hUnionU
+  have hRhoModelL : L.Z '' modelSupport (E false).ρ q.c₁ q.C₁ startL stopL jL =
+      L.Z '' modelSupport ρ q.c₁ q.C₁ startL stopL jL :=
+    congrArg (fun r : ℝ => L.Z '' modelSupport r q.c₁ q.C₁ startL stopL jL) hρL
+  have hRhoModelU : U.Z '' modelSupport (E true).ρ q.c₁ q.C₁ startU stopU jU =
+      U.Z '' modelSupport ρ q.c₁ q.C₁ startU stopU jU :=
+    congrArg (fun r : ℝ => U.Z '' modelSupport r q.c₁ q.C₁ startU stopU jU) hρU
+  have hUnionL' := hUnionL.trans hRhoModelL
+  have hUnionU' := hUnionU.trans hRhoModelU
   let M : D8StoppedLipParent → CauchyAnalyticSource
     | .inl (false,j) => ML j
     | .inl (true,j) => MU j
@@ -145,7 +155,7 @@ theorem d8ActualStoppedLip_nativeSourceCover
         (graphPoint gU '' Icc (-rU) (-lU)) = ⋃ j, (MM j).closedSource :=
       hMidData.image_union.symm.trans hMid.symm
     dsimp only at hWalk
-    rw [hWalk,hMidUnion,←hUnionL,←hUnionU,hRest]
+    rw [hWalk,hMidUnion,←hUnionL',←hUnionU',hRest]
     ext z
     simp only [Set.mem_union]
     tauto
