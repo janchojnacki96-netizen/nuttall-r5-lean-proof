@@ -91,7 +91,8 @@ theorem d8ActualStoppedContour_positive_real_exterior_tail
     change IsCompact (curvedCut b χ)
     rw [curvedCut_eq_horizontalGraph]
     exact isCompact_horizontalGraph hχ
-  have hD : IsCompact D := isCompact_iUnion (fun _ : Bool => isCompact_closedBall)
+  have hD : IsCompact D := isCompact_iUnion (fun tip : Bool =>
+      isCompact_closedBall ((E tip).chart.tip) ((E tip).ρ))
   have hL : IsCompact (⋃ bank, Lip bank) :=
     isCompact_iUnion (d8StoppedLip_actualRefinement_isCompact E M R Lip hLip)
   have hC : IsCompact C := hD.union (hL.union hK)
@@ -151,13 +152,13 @@ theorem d8ActualStoppedContour_positive_real_exterior_tail
     intro h
     obtain ⟨A, hA⟩ := isBounded_iff_forall_norm_le.mp h
     let x := max X₀ (A+1)
-    have hx : x ∈ Ici X₀ := le_max_left _ _
+    have hx : x ∈ Ici X₀ := mem_Ici.mpr (le_max_left X₀ (A+1))
     have hA' : A+1 ≤ x := le_max_right _ _
     have hz : (x : ℂ) ∈ P := mem_image_of_mem _ hx
     have hn := (le_abs_self ((x : ℂ)).re).trans ((Complex.abs_re_le_norm (x : ℂ)).trans (hA _ hz))
     rw [Complex.ofReal_re] at hn
     linarith only [hn, hA']
-  have hBase : (X₀ : ℂ) ∈ P := mem_image_of_mem _ (show X₀ ∈ Ici X₀ from le_rfl)
+  have hBase : (X₀ : ℂ) ∈ P := mem_image_of_mem _ (mem_Ici.mpr (le_refl X₀))
   have hSame : P ⊆ connectedComponentIn Bᶜ (X₀ : ℂ) := hPC.subset_connectedComponentIn hBase hP
   refine ⟨X₀, hX, (fun x hx => ⟨hTail x hx, hSame (mem_image_of_mem _ hx)⟩), ?_⟩
   intro hb

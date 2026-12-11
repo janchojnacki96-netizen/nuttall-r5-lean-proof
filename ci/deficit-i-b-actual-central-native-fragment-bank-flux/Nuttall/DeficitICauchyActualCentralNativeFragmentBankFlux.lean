@@ -46,7 +46,7 @@ theorem actual_central_native_fragment_literal_Cauchy_eq_graph_bank_flux
     let Hplus := raw rPlus
     let Hminus := raw rMinus
     let Δ := fun w => OuterPhysicalPrefactor.physicalOuterLensDelta a b d (q:ℝ) χ (deriv χ) w
-      (phaseWithRoot a u h R₀ lam ε w (curvedRoot a b χ w))
+      (LowerEndpointGraph.phaseWithRoot a u h R₀ lam ε w (curvedRoot a b χ w))
     let scale := cauchyArcCauchyScale ((d8StoppedContourOrientation circle (fun _ => d8StoppedLipParent_direction) j.1 : ℝ):ℂ)
     Icc sL sR ⊆ Ioo 0 W.length →
     α≤β → Icc α β⊆Ioo (-b+ρ) (b-ρ) →
