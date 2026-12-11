@@ -87,7 +87,7 @@ jobs:
           log = Path("deficit-i-axioms.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name in os.environ["LEAN_DECLS"].split():
-              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([#\]]*)\]", log)
+              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
               empty = log.count(f"'{name}' does not depend on any axioms")
               assert len(hits) + empty == 1, (name, hits, empty)
               if hits:
