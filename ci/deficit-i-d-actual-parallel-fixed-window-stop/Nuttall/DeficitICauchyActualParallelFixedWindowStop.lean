@@ -32,8 +32,12 @@ theorem d8ActualParallel_inwardHeight_strictMono
   intro s hs t ht hst
   have H := d8PhysicalParallelLens_signedHeight_increment D
     (endpointLensUpper tip right) hm.le hD hU hs ht hst.le
-  rw [mul_sub] at H
-  exact sub_pos.mp ((mul_pos q.my_pos (sub_pos.mpr hst)).trans_le H)
+  have H' : q.my*(t-s) ≤
+      (-sideSign tip)*(Z (lensHorizontal (q.c₁*ρ) (endpointLensUpper tip right) t)).im -
+        (-sideSign tip)*(Z (lensHorizontal (q.c₁*ρ) (endpointLensUpper tip right) s)).im := by
+    rw [← mul_sub]
+    exact H
+  exact sub_pos.mp ((mul_pos q.my_pos (sub_pos.mpr hst)).trans_le H')
 
 /-- The actual old physical bank has a unique radial parameter at a
 strict interior axis height. Testing the two attained band ends gives

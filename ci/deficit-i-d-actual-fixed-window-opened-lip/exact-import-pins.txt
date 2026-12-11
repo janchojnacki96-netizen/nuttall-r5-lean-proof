@@ -15,7 +15,7 @@ O 163cff0969a1ad5e77731c366ad631b5c4291af2 Nuttall/DeficitICauchyConjugateUpperB
 O e50e4155389be8ff3e463fbce5d54b6b08d568d5 Nuttall/DeficitICauchyHorizontalLevelAbscissa.lean .ci-source/ci/deficit-i-d-horizontal-level-abscissa/Nuttall/DeficitICauchyHorizontalLevelAbscissa.lean
 O b0b37d7b4987e8f5bb5cbed77ec78b1030079b2a Nuttall/DeficitICauchyJoinedBlendJetCaps.lean .ci-source/ci/deficit-i-d-joined-blend-jet-caps/Nuttall/DeficitICauchyJoinedBlendJetCaps.lean
 O 8443cc23ffe6b9f7376bc6558a5cd123126e5a8b Nuttall/DeficitICauchyLensParallelHeight.lean .ci-source/ci/deficit-i-d-parallel-joined-opposite/Nuttall/DeficitICauchyLensParallelHeight.lean
-O d93c5db37769ccada5a3384330ffad58e492ed58 Nuttall/DeficitICauchyActualParallelFixedWindowStop.lean .ci-source/ci/deficit-i-d-actual-parallel-fixed-window-stop/Nuttall/DeficitICauchyActualParallelFixedWindowStop.lean
+O 60e19e00c4f5d68f6e1e1d5aa99a63a322f96f53 Nuttall/DeficitICauchyActualParallelFixedWindowStop.lean .ci-source/ci/deficit-i-d-actual-parallel-fixed-window-stop/Nuttall/DeficitICauchyActualParallelFixedWindowStop.lean
 O 4548cb5355b31df72c65245666e7028a1a72d8b7 Nuttall/DeficitILensActualSeamOrder.lean .ci-source/ci/deficit-i-c-actual-seam-order/Nuttall/DeficitILensActualSeamOrder.lean
 O 68d94ac16bd7be2cdc468d66b6a77dca3075f441 Nuttall/DeficitICauchyFixedWindowMiddleCarrier.lean .ci-source/ci/deficit-i-d-fixed-window-middle-carrier/Nuttall/DeficitICauchyFixedWindowMiddleCarrier.lean
 O 99b29f64893cdd7b85f83b3183acc58ffe7e576b Nuttall/DeficitILensOpenedLipWalkCoverage.lean .ci-source/ci/deficit-i-c-opened-lip-walk-coverage/Nuttall/DeficitILensOpenedLipWalkCoverage.lean
