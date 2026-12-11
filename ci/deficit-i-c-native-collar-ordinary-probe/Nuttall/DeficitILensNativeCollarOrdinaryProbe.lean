@@ -96,11 +96,14 @@ theorem CauchyLensEndpointCollar.actual_native_collar_ordinary_probe
   have hω : ω₀=ω := by
     rw [show ω=Complex.exp (((-Θ (r^2):ℝ):ℂ)*Complex.I) from rfl,
       Complex.ofReal_neg,neg_mul] <;> rfl
+  have hBankRaw : P.ConformalPolarSides A L tipUpper right s :=
+    CauchyLensEndpointCollar.actual_native_conformal_banks (s:=s) D P tipUpper right
+      hZ hSide hStop hs' hF
   have hB : (∀ᶠ h in 𝓝[>] (0:ℝ), endpointPolarLipRegion tipUpper right
       (rotatedPolarLipGap Θ r (ω₀*Z 1 h))=(if right then some false else none)) ∧
       (∀ᶠ h in 𝓝[>] (0:ℝ), endpointPolarLipRegion tipUpper right
       (rotatedPolarLipGap Θ r (ω₀*Z (-1) h))=(if right then none else some true)) :=
-    P.actual_native_conformal_banks D tipUpper right hZ hSide hStop hs' hF
+    hBankRaw
   rw [hω] at hB
   have hb : 0<b := hρ.trans hρb
   have hClear (τ : ℝ) := DC.opened_lip_normal_off_original_source

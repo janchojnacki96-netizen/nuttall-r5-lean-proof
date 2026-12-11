@@ -28,12 +28,14 @@ theorem physical_closed_band_face_subset_closure
   have hX : ContinuousOn X J := hLU.add (continuous_fst.continuousOn.mul (hRU.sub hLU))
   have hZ : ContinuousOn Z J := by
     unfold Z cartPoint
+    have hSnd : ContinuousOn (fun q : ℝ×ℝ => (q.2:ℂ)) J :=
+      (Complex.continuous_ofReal.comp continuous_snd).continuousOn
     exact (Complex.continuous_ofReal.comp_continuousOn hX).add
-      ((Complex.continuous_ofReal.comp continuous_snd).continuousOn.mul continuousOn_const)
+      ((continuousOn_const (c:=I)).mul hSnd)
   have hUJ : U⊆J := fun _ h => ⟨Ioo_subset_Icc_self h.1,Ioo_subset_Icc_self h.2⟩
   have hCl : closure U=J := by
     unfold U J
-    rw [closure_prod_eq,closure_Ioo (by norm_num : (0:ℝ)<1),closure_Ioo hab]
+    rw [closure_prod_eq,closure_Ioo (by norm_num : (0:ℝ)≠1),closure_Ioo hab.ne]
   have hm : MapsTo Z U (physicalHorizontalStripFace x a b i) := by
     intro q hq
     have hd : 0<R q.2-L q.2 := sub_pos.mpr (hWidth q.2 (Ioo_subset_Icc_self hq.2))

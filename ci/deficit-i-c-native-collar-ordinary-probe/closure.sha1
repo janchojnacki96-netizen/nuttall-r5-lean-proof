@@ -90,5 +90,5 @@ O c58d2e4116597cbc6590507da5108969005d27d0 Nuttall/DeficitILensEndpointActualOri
 B b4ab4d795602e22c11f7ae73abb4346957d544e3 Nuttall/DeficitIPhysicalMomentContour.lean .ci-B/Nuttall/DeficitIPhysicalMomentContour.lean
 O 4438bb138c3b25b97e003db87cf21063dce72cfd Nuttall/DeficitIPhysicalMomentSourceGeometry.lean .ci-source/ci/deficit-i-b-actual-d7-far-field/Nuttall/DeficitIPhysicalMomentSourceGeometry.lean
 B 714a1957e884bf396819525614c9dd9b555f8d11 Nuttall/DeficitISzegoRegularizedTrace.lean .ci-B/Nuttall/DeficitISzegoRegularizedTrace.lean
-O 8f7e00991f3a8a56b97b19565a5d11bf8ea1e6ae Nuttall/DeficitIActualCollarConformalLipBanks.lean .ci-source/ci/deficit-i-c-native-collar-conformal/Nuttall/DeficitIActualCollarConformalLipBanks.lean
-O d3f5fddd4edf45347227e973824b533986c8f5ee Nuttall/DeficitILensNativeCollarOrdinaryProbe.lean .ci-source/ci/deficit-i-c-native-collar-ordinary-probe/Nuttall/DeficitILensNativeCollarOrdinaryProbe.lean
+O a18dfefbc49c5ad6aa3a46cbb219164334fcc7ba Nuttall/DeficitIActualCollarConformalLipBanks.lean .ci-source/ci/deficit-i-c-native-collar-conformal/Nuttall/DeficitIActualCollarConformalLipBanks.lean
+O 2e60320d4d972572d482ed92f8ffdfe5d3b622e6 Nuttall/DeficitILensNativeCollarOrdinaryProbe.lean .ci-source/ci/deficit-i-c-native-collar-ordinary-probe/Nuttall/DeficitILensNativeCollarOrdinaryProbe.lean

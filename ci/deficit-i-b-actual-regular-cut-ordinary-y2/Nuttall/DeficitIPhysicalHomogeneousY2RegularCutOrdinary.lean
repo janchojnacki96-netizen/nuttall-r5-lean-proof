@@ -111,13 +111,22 @@ theorem physical_homogeneousY₂_regular_cut_ordinary_limits
     hLower hUpper hχ hEnds (fun y hy => hDeriv y (hInterior hy))
     (hDerivCont.mono hInterior) (fun y hy => hSecond y (hInterior (Ioo_subset_Icc_self hy)))
     hU hWU hBand hF hFace hg hT'
+  have hReorder : (fun w => (T w-P.eval w*ω w)+C w) = fun w => E w-P.eval w*ω w := by
+    funext w
+    unfold E
+    ring
   have hEm' : AnalyticOnNhd ℂ (fun w => E w-P.eval w*ω w) W := by
-    simpa only [E,sub_add_eq_add_sub] using hEm
+    change AnalyticOnNhd ℂ (fun w => (T w-P.eval w*ω w)+C w) W at hEm
+    rwa [hReorder] at hEm
   have hZ : AnalyticOnNhd ℂ (fun _ : ℂ => (0:ℂ)) W := fun _ _ => analyticAt_const
   have H := actual_K_ordinary_literal_Y2_of_full_extensions (E:=E) (C:=fun _ => 0)
     hEnds hW hkW hE hEm' hZ
     (fun w hw hW hOff => by simpa only [E,add_zero] using hYa w hw hW hOff)
-    (fun w hw hW hOff => by simpa only [E,add_zero,sub_add_eq_add_sub] using hYb w hw hW hOff)
+    (fun w hw hW hOff => by
+      have H' := hYb w hw hW hOff
+      change _=(T w-P.eval w*ω w)+C w at H'
+      rw [show (T w-P.eval w*ω w)+C w=E w-P.eval w*ω w from congrFun hReorder w] at H'
+      simpa only [add_zero] using H')
   refine ⟨E k,?_⟩
   simpa only [Y,physicalHomogeneousY_second,P,add_zero] using H
 

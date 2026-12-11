@@ -20,7 +20,7 @@ jobs:
           - lane: C
             sha: 5fbbe2525ab7b382fded5177013478374d30f771
             module: Nuttall.DeficitIActualCollarConformalLipBanks
-            decls: Nuttall.DeficitI.CauchyLensEndpointCollar.actual_native_conformal_banks
+            decls: Nuttall.DeficitI.CauchyLensEndpointCollar.actual_native_conformal_banks Nuttall.DeficitI.CauchyLensEndpointCollar.native_forward_coordinate
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           pins=".ci-source/ci/deficit-i-c-native-collar-conformal/closure.sha1"
-          test "$(git hash-object "$pins")" = a97e2514623a3a272715bd2d921900c26853913c
+          test "$(git hash-object "$pins")" = 06cecc4044db758ab59910b205589f27680ceb0e
           test "$(wc -l < "$pins")" = 78
           while read -r kind sha path src; do
             [[ "$sha" =~ ^[0-9a-f]{40}$ && "$path" =~ ^Nuttall/[A-Za-z0-9_]+\.lean$ ]]
