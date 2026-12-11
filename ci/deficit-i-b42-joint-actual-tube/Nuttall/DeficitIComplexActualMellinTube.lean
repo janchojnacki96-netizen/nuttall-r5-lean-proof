@@ -34,7 +34,7 @@ theorem exists_complex1400_actual_mellin_tube {k M : ℝ}
     let C := (9/4:ℝ)-2*Real.log 2
     let E := mellinEpsilonUpper 1400
     ∃ (Xr δ L : ℝ) (n : ℕ),
-      0<δ ∧ 0<L ∧ RightAnchor C E Xr ∧ 0<n ∧
+      0<δ ∧ 0<L ∧ RightStripGlobalGraph.RightAnchor C E Xr ∧ 0<n ∧
       ∀ q : ℕ, n≤q →
         ∀ p : ℕ, q<p → p≤q+⌊k*(q:ℝ)/Real.log q⌋₊ →
           ∀ t : ℝ, 0≤t → thetaScale t≤(1400:ℝ)*(q:ℝ) →
