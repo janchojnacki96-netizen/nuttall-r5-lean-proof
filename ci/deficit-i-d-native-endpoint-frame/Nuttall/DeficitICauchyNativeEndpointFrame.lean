@@ -73,12 +73,14 @@ theorem d8NativeEndpoint_frame_from_physicalInverse
       C.point (T j).side (T j).start = cauchyCirclePoint A o ρ (cauchyLensCircleCut α β (node j)) := by
     change D.Z (cauchyAiryLensDirection j*(r j : ℂ)) =
       cauchyCirclePoint A o ρ (cauchyLensCircleCut α β (node j))
+    have h8val : (↑(8 : Fin 24) : ℕ) = 8 := by decide
+    have h16val : (↑(16 : Fin 24) : ℕ) = 16 := by decide
     have J₈ : D.Z (cauchyAiryLensDirection i*(r i : ℂ)) =
         cauchyCirclePoint A o ρ (cauchyLensCircleCut α β 8) := by
-      simpa only [cauchyLensCircleCellPatch_angular,zero_div,add_zero] using h8.symm
+      simpa only [cauchyLensCircleCellPatch_angular,zero_div,add_zero,h8val] using h8.symm
     have J₁₆ : D.Z (cauchyAiryLensDirection (!i)*(r (!i) : ℂ)) =
         cauchyCirclePoint A o ρ (cauchyLensCircleCut α β 16) := by
-      simpa only [cauchyLensCircleCellPatch_angular,zero_div,add_zero] using h16.symm
+      simpa only [cauchyLensCircleCellPatch_angular,zero_div,add_zero,h16val] using h16.symm
     by_cases hji : j=i
     · subst j
       simpa only [node,if_pos rfl] using J₈
