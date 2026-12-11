@@ -20,15 +20,18 @@ theorem physicalTip_inverse_angular_deriv
       (-(D.Z₁ l*l).im) (0:ℝ) := by
   let g : ℝ → ℂ := fun θ => l*Complex.exp ((θ:ℂ)*I)
   have hθ : HasDerivAt (fun θ : ℝ => (θ:ℂ)*I) I (0:ℝ) := by
-    simpa only [one_mul] using
+    simpa only [Complex.ofRealCLM_apply,Complex.ofReal_one,one_mul] using
       (Complex.ofRealCLM.hasDerivAt (x := (0:ℝ))).mul_const I
   have hE := (Complex.hasDerivAt_exp (((0:ℝ):ℂ)*I)).scomp (0:ℝ) hθ
   have hg : HasDerivAt g (l*I) (0:ℝ) := by
     simpa only [g,Function.comp_def,Complex.ofReal_zero,zero_mul,Complex.exp_zero,
       smul_eq_mul,mul_one] using hE.const_mul l
   have h0 : g 0 = l := by simp [g]
+  have hdAt : HasDerivAt D.Z (D.Z₁ l) (g 0) := by
+    rw [h0]
+    exact (D.first l hl).1
   have hd : HasDerivAt (D.Z ∘ g) ((l*I)*D.Z₁ l) (0:ℝ) := by
-    simpa only [smul_eq_mul] using (D.first l hl).1.scomp_of_eq hg h0.symm
+    simpa only [smul_eq_mul] using hdAt.scomp (0:ℝ) hg
   have hp := Complex.reCLM.hasFDerivAt.comp_hasDerivAt (0:ℝ) hd
   have he : (((l*I)*D.Z₁ l)).re = -(D.Z₁ l*l).im := by
     rw [show (l*I)*D.Z₁ l = (D.Z₁ l*l)*I by ring,Complex.mul_re]
@@ -68,7 +71,9 @@ theorem physicalTip_inverse_angular_sides
       rw [mem_ball,Real.dist_eq,sub_zero,abs_of_pos hθ.1]
       exact hθ.2.trans_le (min_le_left _ _)
     have hneg := hNearR θ hB hθ.1
-    have hsub : F θ-F 0 < 0 := (mul_neg_iff_of_pos_left (inv_pos.mpr hθ.1)).mp hneg
+    have hsub : F θ-F 0 < 0 := by
+      by_contra! hn
+      exact (not_lt_of_ge (mul_nonneg (inv_pos.mpr hθ.1).le hn)) hneg
     change F θ < a
     linarith
   · intro θ hθ
@@ -76,7 +81,9 @@ theorem physicalTip_inverse_angular_sides
       rw [mem_ball,Real.dist_eq,sub_zero,abs_of_neg hθ.2]
       exact (by linarith [hθ.1] : -θ < δ).trans_le (min_le_right _ _)
     have hneg := hNearL θ hB hθ.2
-    have hsub : 0 < F θ-F 0 := (mul_neg_iff_of_neg_left (inv_neg.mpr hθ.2)).mp hneg
+    have hsub : 0 < F θ-F 0 := by
+      by_contra! hn
+      exact (not_lt_of_ge (mul_nonneg_of_nonpos_of_nonpos (inv_neg.mpr hθ.2).le hn)) hneg
     change a < F θ
     linarith
 
