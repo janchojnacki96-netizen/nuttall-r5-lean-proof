@@ -69,10 +69,12 @@ theorem graphHorizontal_tendsto_of_compact_regular_box
         have hWithin : Tendsto (fun i => X i t) l (𝓝[Q] (X₀ t)) :=
           tendsto_nhdsWithin_iff.mpr ⟨hXt t,hg.mono (fun _ hi => hi t ht')⟩
         exact hRt.mul ((hf _ (hg₀ t ht')).tendsto.comp hWithin)
-  have he (i : ι) : (∫ t in (0:ℝ)..1, F i t) = graphHorizontal f (y i) (a i) (b i) :=
-    graphHorizontal_affine f (y i) (a i) (b i)
-  have he₀ : (∫ t in (0:ℝ)..1, F₀ t) = graphHorizontal f y₀ a₀ b₀ :=
-    graphHorizontal_affine f y₀ a₀ b₀
+  have he (i : ι) : (∫ t in (0:ℝ)..1, F i t) = graphHorizontal f (y i) (a i) (b i) := by
+    simpa only [F, X, R, Complex.ofReal_sub] using
+      graphHorizontal_affine f (y i) (a i) (b i)
+  have he₀ : (∫ t in (0:ℝ)..1, F₀ t) = graphHorizontal f y₀ a₀ b₀ := by
+    simpa only [F₀, X₀, R₀, Complex.ofReal_sub] using
+      graphHorizontal_affine f y₀ a₀ b₀
   simpa only [he,he₀] using hLimit
 
 /-- Apply ordinary event-slice convergence on the genuine compact
