@@ -10,7 +10,7 @@ open Complex Metric Set
 open Nuttall.DeficitI.CurvedRoot Nuttall.DeficitI.LensCommonCollar
 open Nuttall.DeficitI.RightStripGlobalGraph Nuttall.DeficitI.RightStripGlobalGraphEnds
 open Nuttall.DeficitI.LowerEndpointGraph Nuttall.DeficitI.RightStripBoundary
-open Nuttall.DeficitI.LensEndpointAngles
+open Nuttall.DeficitI.LensEndpointAngles Nuttall.DeficitI.TruncatedDeformation
 open scoped ComplexConjugate
 
 noncomputable section
@@ -91,14 +91,18 @@ theorem actual_circle_airy_finite_regular_angles
     · exact hw
     · change v∈conj '' upperBad
       exact ⟨w,hw,by simp [w]⟩
+  have hCenter (y : ℝ) : cauchyD8CircleCenter a y=cartPoint a y := by
+    apply Complex.ext <;> simp [cauchyD8CircleCenter]
   have hwRadius : ‖w-cartPoint a b‖=ρ := by
     cases lower
-    · change ‖cauchyCirclePoint (cartPoint a b) Complex.I ρ θ-cartPoint a b‖=ρ
+    · change ‖cauchyD8UpperCircle a b ρ θ-cartPoint a b‖=ρ
+      rw [←hCenter b]
       exact cauchyCirclePoint_norm_sub_center Complex.norm_I hρ.le _ _
-    · have H : ‖v-cartPoint a (-b)‖=ρ :=
+    · have H : ‖v-cauchyD8CircleCenter a (-b)‖=ρ :=
         cauchyCirclePoint_norm_sub_center (by simp : ‖-Complex.I‖=1) hρ.le _ _
-      have hc : conj (cartPoint a (-b))=cartPoint a b := by
-        apply Complex.ext <;> simp [cartPoint]
+      have hc : conj (cauchyD8CircleCenter a (-b))=cartPoint a b := by
+        rw [hCenter]
+        apply Complex.ext <;> simp
       change ‖conj v-cartPoint a b‖=ρ
       rw [←hc,←map_sub,Complex.norm_conj]
       exact H

@@ -8,7 +8,7 @@ namespace Nuttall.DeficitI
 open Set
 open Nuttall.DeficitI.CurvedRoot Nuttall.DeficitI.RightStripBoundary
 open Nuttall.DeficitI.RightStripGlobalGraph Nuttall.DeficitI.RightStripGlobalGraphEnds
-open Nuttall.DeficitI.LowerEndpointGraph
+open Nuttall.DeficitI.LowerEndpointGraph Nuttall.DeficitI.TruncatedDeformation
 
 set_option autoImplicit false
 
@@ -25,8 +25,10 @@ theorem exists_actual_d7_upper_cut_finite (C E : ℝ) (hE : 0≤E) :
   refine ⟨η,hη,?_⟩
   intro p Xr χ hp hX hχ ρ hρ hr
   obtain ⟨w,hw⟩ := hContact p Xr hp hX true ρ hρ hr
+  have hCenter : cauchyD8CircleCenter (p 0) (p 1)=cartPoint (p 0) (p 1) := by
+    apply Complex.ext <;> simp [cauchyD8CircleCenter]
   have hEq : curvedCut (p 1) χ ∩ {w : ℂ | ‖w-cartPoint (p 0) (p 1)‖=ρ}={w} := by
-    rw [hχ]
+    rw [hχ,←hCenter]
     exact hw
   rw [hEq]
   exact Set.finite_singleton w
