@@ -51,6 +51,7 @@ private theorem physicalMomentPoint_im (a b : ℝ) (χ : ℝ→ℝ) (y : ℝ) :
 derivative when the entire source has a common nonzero gap.
 The existing norm-of-gap lemma supplies the initial integrability;
 the derivative is dominated by the same L¹ density with δ/2 gap. -/
+set_option backward.isDefEq.respectTransparency.types false in
 private theorem cauchySourceTransform_hasDerivAt_of_gap_l1
     {μ : Measure ℝ} {γ g : ℝ→ℂ} (hγ : Measurable γ)
     (hg : Integrable g μ) {w : ℂ} {δ : ℝ} (hδ : 0<δ)
@@ -88,9 +89,12 @@ private theorem cauchySourceTransform_hasDerivAt_of_gap_l1
     have H := (((hasDerivAt_const z (γ y)).sub (hasDerivAt_id z)).inv hNZ).const_mul (g y)
     simpa only [F,F',zero_sub,neg_neg,div_eq_mul_inv,neg_div,mul_comm (g y),
       Pi.sub_apply,id_eq,Pi.inv_apply,one_mul] using H
-  have hMain := (hasDerivAt_integral_of_dominated_loc_of_deriv_le hB
-    (Eventually.of_forall hF) hI hF' hDom (hg.norm.div_const ((δ/2)^2)) hDeriv).2
-  simpa only [cauchySourceTransform,F,F'] using hMain
+  have hMain : Integrable (F' w) μ ∧
+      HasDerivAt (fun z : ℂ => ∫ y, F z y ∂μ) (∫ y, F' w y ∂μ) w :=
+    hasDerivAt_integral_of_dominated_loc_of_deriv_le hB
+      (Eventually.of_forall hF) hI hF' hDom (hg.norm.div_const ((δ/2)^2)) hDeriv
+  unfold cauchySourceTransform
+  exact hMain.2
 
 private theorem physicalMellinY₂_eq_parts_of_integrable
     {q p : ℕ} {a b d ε : ℝ} {χ : ℝ→ℝ} (c : Fin p → ℂ)
