@@ -56,16 +56,16 @@ theorem physical_upper_vertical_exit_trace_algebra
     let v := d7ExitCoefficient f φ q
     let F := physicalTipHalfWeightUnit d w
     let P₀ := d7PhysicalParametrix N F .lowerRight z z.arg
-    let P₊ := d7ShiftExit true P₀ v
-    let P₋ := d7ShiftExit false P₀ v
+    let Pplus := d7ShiftExit true P₀ v
+    let Pminus := d7ShiftExit false P₀ v
     d7SectorAngle .lowerRight z.arg ∧
     (d7TailInverse z z.arg t * Ray.positive.jump * d7Tail z z.arg t = d7ExitShear v) ∧
-    P₊ = P₋*d7ExitShear v ∧
-    P₊⁻¹ = d7ExitShear (-v)*P₋⁻¹ ∧
-    (∀ S₋ : Fin 2 → ℂ,
-      Matrix.vecMul (Matrix.vecMul S₋ (d7ExitShear v)) P₊⁻¹ =
-        Matrix.vecMul S₋ P₋⁻¹) := by
-  intro z f t v F P₀ P₊ P₋
+    Pplus = Pminus*d7ExitShear v ∧
+    Pplus⁻¹ = d7ExitShear (-v)*Pminus⁻¹ ∧
+    (∀ Sminus : Fin 2 → ℂ,
+      Matrix.vecMul (Matrix.vecMul Sminus (d7ExitShear v)) Pplus⁻¹ =
+        Matrix.vecMul Sminus Pminus⁻¹) := by
+  intro z f t v F P₀ Pplus Pminus
   have hl₀ : l ≠ 0 := by intro he; rw [he,Complex.zero_re] at hRe; linarith
   obtain ⟨hz,hphase⟩ := physical_scaled_chart_polar_phase hq hl₀ hφ
   have hq23 : 0 < q^(2/3:ℝ) := Real.rpow_pos_of_pos hq _
@@ -82,16 +82,16 @@ theorem physical_upper_vertical_exit_trace_algebra
     rw [pow_two,← Complex.exp_add]
     congr 1 <;> ring
   have hTail := d7_exit_tail_jump z z.arg t f φ q ht htf hphase
-  have hp : P₊ = P₋*d7ExitShear v := d7_exit_shift_new_trace P₀ P₀ v rfl
+  have hp : Pplus = Pminus*d7ExitShear v := d7_exit_shift_new_trace P₀ P₀ v rfl
   let Pi := (F:Mat)*d7Right z z.arg*(physicalAiryMatrix z .lowerRight)⁻¹*
     d7B0 z z.arg*(↑F⁻¹:Mat)*(↑N⁻¹:Mat)
   have hPair : P₀*Pi=1 ∧ Pi*P₀=1 := d7PhysicalParametrix_inverse_pair_tip N F .lowerRight z z.arg hz
-  have hm : P₋⁻¹ = Pi := Matrix.inv_eq_left_inv hPair.2
-  have hpp : P₊⁻¹ = d7ExitShear (-v)*Pi :=
+  have hm : Pminus⁻¹ = Pi := Matrix.inv_eq_left_inv hPair.2
+  have hpp : Pplus⁻¹ = d7ExitShear (-v)*Pi :=
     Matrix.inv_eq_left_inv (d7ShiftExit_inverse_pair_tip true P₀ Pi v hPair).2
-  have hinv : P₊⁻¹ = d7ExitShear (-v)*P₋⁻¹ := by rw [hpp,hm]
+  have hinv : Pplus⁻¹ = d7ExitShear (-v)*Pminus⁻¹ := by rw [hpp,hm]
   refine ⟨hSector,hTail,hp,hinv,?_⟩
-  intro S₋
+  intro Sminus
   rw [Matrix.vecMul_vecMul,hinv,←mul_assoc,(d7ExitShear_inverse v).1,one_mul]
 
 end
