@@ -41,7 +41,7 @@ private theorem nativeCollar_analytic_geometry
       P.regular.inverse_right] using H
   let l := lensPoint r P.side (Real.pi/3)
   have hR : cauchyAiryLensDirection P.side*(r:ℂ)=l := by
-    rw [d8AiryModelRay_eq]
+    rw [← d8AiryModelRay_eq]
     simp [l,lensRay,lensRayDir,lensPoint,Complex.exp_ofReal_mul_I]
   have hW : P.point s=D.Z l := by
     rw [P.point_index,CauchyLensEndpointChart.point,hZ]

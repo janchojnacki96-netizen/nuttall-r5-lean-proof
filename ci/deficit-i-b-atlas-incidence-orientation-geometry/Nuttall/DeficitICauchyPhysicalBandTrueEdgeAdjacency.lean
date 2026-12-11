@@ -31,10 +31,10 @@ theorem physical_ordered_band_true_edge_adjacent_faces
   let left := i.castSucc.castSucc
   let right := i.succ.succ
   have hLM : left<mid := by
-    change i.val<i.val+1
+    change i.val < i.val + 1
     omega
   have hMR : mid<right := by
-    change i.val+1<i.val+1+1
+    change i.val + 1 < i.val + 1 + 1
     omega
   have hm : w₀.im=y₀ := cartPoint_im _ _
   have hr : w₀.re=x mid y₀ := cartPoint_re _ _
@@ -74,13 +74,13 @@ theorem physical_ordered_band_true_edge_adjacent_faces
   · intro e he
     rcases lt_or_gt_of_ne he with h | h
     · have hle : e≤left := by
-        change e.val≤i.val
-        change e.val<i.val+1 at h
+        change e.val ≤ i.val
+        change e.val < i.val + 1 at h
         omega
       exact (((hOrder w.im hw).monotone hle).trans_lt hwl').ne'
     · have hle : right≤e := by
-        change i.val+1+1≤e.val
-        change i.val+1<e.val at h
+        change i.val + 1 + 1 ≤ e.val
+        change i.val + 1 < e.val at h
         omega
       exact (hwr'.trans_le ((hOrder w.im hw).monotone hle)).ne
 

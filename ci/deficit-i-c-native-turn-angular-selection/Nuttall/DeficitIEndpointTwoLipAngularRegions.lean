@@ -41,8 +41,17 @@ theorem endpointTwoLipAngularRegion_eventually_eq_gap
   intro Θ
   have hAng : ContinuousAt Θ (‖z₀‖^2) := by
     by_cases hs : endpointLensUpper tipUpper right = true
-    · simpa only [Θ,endpointSignedLipAngle,hs,if_true] using hA
-    · simpa only [Θ,endpointSignedLipAngle,if_neg hs] using hA.neg
+    · have hEq : Θ=angle := by
+        funext x
+        simp only [Θ,endpointSignedLipAngle,if_pos hs]
+      rw [hEq]
+      exact hA
+    · have hEq : Θ=-angle := by
+        funext x
+        change Θ x= -(angle x)
+        simp only [Θ,endpointSignedLipAngle,if_neg hs]
+      rw [hEq]
+      exact hA.neg
   have hGap := endpointArgLipRegion_eventually_eq_gap tipUpper right Θ r z₀ hSlit hAng hArg
   have hT : Tendsto (fun z : ℂ => angle (‖z‖^2)) (𝓝 z₀) (𝓝 (angle (‖z₀‖^2))) :=
     hA.tendsto.comp ((continuous_norm.pow 2).continuousAt.tendsto)

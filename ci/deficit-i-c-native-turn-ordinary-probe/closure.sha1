@@ -78,7 +78,7 @@ B b47471d950f7a8b48fabad273f914f091e82ebc1 Nuttall/DeficitISlitDeformation.lean 
 B 62cf3da15def4f51c777aeac1c771c3892791fe7 Nuttall/DeficitIVerticalSlit.lean .ci-B/Nuttall/DeficitIVerticalSlit.lean
 B b1e02bf9067e0c20e8d0b4f771a542c203015cd7 Nuttall/DeficitIStraightSlit.lean .ci-B/Nuttall/DeficitIStraightSlit.lean
 B b9c59da3279a3012ca90e83e82baf11ff989433b Nuttall/DeficitICauchyInverseRoot.lean .ci-B/Nuttall/DeficitICauchyInverseRoot.lean
-O 11a7baa8adf0c342274b58f7f387ef627543e1f6 Nuttall/DeficitIEndpointTwoLipAngularRegions.lean .ci-source/ci/deficit-i-c-native-turn-angular-selection/Nuttall/DeficitIEndpointTwoLipAngularRegions.lean
+O 08bf308807ade609829781cbabb903f8cbe54858 Nuttall/DeficitIEndpointTwoLipAngularRegions.lean .ci-source/ci/deficit-i-c-native-turn-angular-selection/Nuttall/DeficitIEndpointTwoLipAngularRegions.lean
 O d7b6002fb32e5085fe2615a32d76d87ef6f19a99 Nuttall/DeficitILensTransitionArgAnchor.lean .ci-source/ci/deficit-i-c-native-turn-angular-selection/Nuttall/DeficitILensTransitionArgAnchor.lean
 B a020a24a0541cb924b1d3656109392f55eea048b Nuttall/DeficitICurvedCauchyAnalytic.lean .ci-B/Nuttall/DeficitICurvedCauchyAnalytic.lean
 B 6bec725da7b839b0ed535b33120b9ef1fd6b082c Nuttall/DeficitICurvedCauchyDeformation.lean .ci-B/Nuttall/DeficitICurvedCauchyDeformation.lean
