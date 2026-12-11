@@ -26,6 +26,7 @@ def d8HorizontalLevelAbscissa (q : Scales) (Z : ℂ → ℂ) (ℓ y : ℝ) : ℝ
   (Z (d8HorizontalModel ℓ
     (invFunOn (d8HorizontalModelHeight Z ℓ) (d8HorizontalModelZone q ℓ) y))).re
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The chosen graph section is analytic at every physical height
 attained on the open certified model line, and it occupies the true
 chart level on a whole neighborhood of that height. -/
@@ -61,9 +62,11 @@ theorem d8HorizontalLevelAbscissa_local
       simpa only [Complex.ofReal_one] using (hasDerivAt_id' u).ofReal_comp
     exact H₀.add_const ((ℓ : ℂ)*Complex.I)
   have hHD : HasDerivAt H (Z₁ (L u)).im u := by
-    have H₀ := (D.inverse (L u) (ball_subset_closedBall hu')).1.comp u hLD
-    simpa only [mul_one,Complex.imCLM_apply,Function.comp_apply] using
-      Complex.imCLM.hasFDerivAt.comp_hasDerivAt u H₀
+    have H₀ : HasDerivAt (Z ∘ L) (Z₁ (L u)) u := by
+      simpa only [mul_one] using
+        (D.inverse (L u) (ball_subset_closedBall hu')).1.comp u hLD
+    change HasDerivAt (⇑Complex.imCLM ∘ Z ∘ L) (Z₁ (L u)).im u
+    exact Complex.imCLM.hasFDerivAt.comp_hasDerivAt u H₀
   have hHne : deriv H u ≠ 0 := by
     rw [hHD.deriv]
     intro he

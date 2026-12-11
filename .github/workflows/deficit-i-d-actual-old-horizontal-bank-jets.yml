@@ -42,7 +42,7 @@ jobs:
           path="Nuttall/DeficitICauchyHorizontalLevelAbscissa.lean"
           src=".ci-source/ci/deficit-i-d-horizontal-level-abscissa/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = b94c1dad5ea6447e3e6a306fa3520fd4f21fa8e7
+          test "$(git hash-object "$src")" = e50e4155389be8ff3e463fbce5d54b6b08d568d5
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchyCommonChartGraphJet.lean"
           src=".ci-source/ci/deficit-i-d-actual-common-chart-graph-jet/$path"
