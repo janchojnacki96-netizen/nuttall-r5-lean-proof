@@ -47,7 +47,7 @@ jobs:
           path="Nuttall/DeficitIAiryPhysicalSchwarz.lean"
           src=".ci-source/ci/deficit-i-b-physical-airy-schwarz/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 116d4d2cdd6b05b80418e24c35019b7ef120248a
+          test "$(git hash-object "$src")" = 981f3f8a50aacdc3ba9046d2b8ab32b372a06253
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitIAiryLowerReflection.lean)" = b71cd2b6d554ee21b85b0a3ae7037a9cd6c74e53
           test "$(git hash-object Nuttall/DeficitIAiryPhysicalModel.lean)" = 0c6c5c1e2dff4d4d7f00e17e0323aa8435a6daeb

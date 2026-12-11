@@ -12,7 +12,7 @@ theorem physicalVerticalGConstant_height_period (a u h R lam eps : ℝ) :
       conj (upperVerticalGConstant a u h R lam eps) +
         (2*(Real.pi:ℂ)*I)*(lam:ℂ) := by
   unfold upperVerticalGConstant
-  simp [map_add, map_mul, Complex.conj_ofReal, Complex.conj_I] <;>
+  simp [map_add, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.conj_ofNat] <;>
     push_cast <;> ring
 
 /-- With the literal upper normalization held fixed at both endpoints,

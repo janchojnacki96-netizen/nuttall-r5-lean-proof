@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalLinearGaugeReflection.lean"
           src=".ci-source/ci/deficit-i-b-physical-linear-gauge-reflection/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 9b3ccfbaf0693545590ad57ea173f2baa542271a
+          test "$(git hash-object "$src")" = 40b13131454fe4c3073d88a1cc4dce01eed7ae9b
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperVerticalGSum.lean"
           src=".ci-source/ci/deficit-i-b-upper-vertical-g-sum/$path"

@@ -22,7 +22,7 @@ private theorem kernel_height_reversal (z : ℂ) (t : ℝ) :
     Majorant.kernel (conj z) 1 (-t) = conj (Majorant.kernel z 1 t) := by
   unfold Majorant.kernel Majorant.phase
   rw [line_height_reversal, ← Complex.exp_conj]
-  simp [map_sub, map_mul, map_pow]
+  simp [map_sub, map_mul, map_pow, Complex.conj_ofNat]
 
 private theorem first_height_reversal (z : ℂ) (t : ℝ) :
     physicalFirstKernel (conj z) (-t) = conj (physicalFirstKernel z t) := by
