@@ -17,7 +17,7 @@ private theorem d9NativeApply_zero (A : CauchyAnalyticSource) (σ z : ℂ) :
     A.apply σ (0 : CauchyArcL2) z = 0 := by
   unfold CauchyAnalyticSource.apply
   apply integral_eq_zero_of_ae
-  have h0 : ((0 : CauchyArcL2) : ℝ → ℂ) =ᵐ[volume] 0 := Lp.coeFn_zero
+  have h0 : ((0 : CauchyArcL2) : ℝ → ℂ) =ᵐ[volume] 0 := Lp.coeFn_zero ℂ 2 volume
   filter_upwards [ae_restrict_of_ae h0] with s hs
   simp [hs]
 
@@ -86,6 +86,6 @@ theorem d9StoppedArcAssemble_physicalRow_vanish_of_manuscript
     refine (hpad i).trans ?_
     rw [hh]
     change ((0 : Lp D8Row 2 volume) : ℝ → D8Row) =ᵐ[volume] 0
-    exact Lp.coeFn_zero
+    exact Lp.coeFn_zero D8Row 2 volume
 
 end Nuttall.DeficitI
