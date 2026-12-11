@@ -55,12 +55,16 @@ theorem physical_upper_vertical_radial_growth
     calc
       _ = I*(p⁻¹*p) := by ring
       _ = _ := by rw [inv_mul_cancel₀ hNonzero,mul_one]
+  have hProd' : Tendsto (fun t => D.Z₁ (lam t)*(t⁻¹ • lam t))
+      (𝓝[>] (0:ℝ)) (𝓝 (D.Z₁ 0*(I*p))) := (hZlim.comp hlamLim).mul hSlope
   have hProd : Tendsto (fun t => D.Z₁ (lam t)*(t⁻¹ • lam t)) (𝓝[>] (0:ℝ)) (𝓝 I) := by
-    rw [← hP0]
-    exact (hZlim.comp hlamLim).mul hSlope
+    rw [hP0] at hProd'
+    exact hProd'
+  have hImag' : Tendsto Complex.im (𝓝 I) (𝓝 (Complex.im I)) :=
+    Complex.continuous_im.continuousAt
   have hImag : Tendsto Complex.im (𝓝 I) (𝓝 (1:ℝ)) := by
-    simpa only [Complex.I_im] using
-      (Complex.continuous_im.continuousAt : ContinuousAt Complex.im I)
+    rw [Complex.I_im] at hImag'
+    exact hImag'
   have hPos : ∀ᶠ t in 𝓝[>] (0:ℝ), 0 < (D.Z₁ (lam t)*(t⁻¹ • lam t)).im :=
     (hImag.comp hProd).eventually (Ioi_mem_nhds (by norm_num : (0:ℝ)<1))
   have hlamBall : ∀ᶠ t in 𝓝[>] (0:ℝ), lam t ∈ ball (0:ℂ) s :=
@@ -116,7 +120,8 @@ theorem physical_upper_vertical_radial_growth
   let c := 2*((lam t).im*m.re-(lam t).re*m.im)
   refine ⟨c,by dsimp [c]; positivity,?_⟩
   convert (hRder.pow 2).add (hIder.pow 2) using 1 <;>
-    simp [Function.comp_def,Complex.normSq_apply,Complex.mul_re,Complex.mul_im,c,pow_two] <;> ring
+    simp [Function.comp_def,Complex.normSq_apply,Complex.mul_re,Complex.mul_im,c,pow_two] <;>
+    first | rfl | (funext x; rfl) | ring
 
 end
 end Nuttall.DeficitI

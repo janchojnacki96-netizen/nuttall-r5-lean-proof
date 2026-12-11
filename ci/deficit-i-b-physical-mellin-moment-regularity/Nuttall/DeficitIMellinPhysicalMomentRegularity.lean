@@ -221,7 +221,7 @@ theorem actual_mellin_tube_hMom_of_wronskian_zero
     change 128<d*z.re
     nlinarith only [hz]
   refine ⟨fun k => physical_mellin_straight_monomial_integrable hq (j+k.val) t a hX hA.le,
-    physicalMoment_graph_intervalIntegrable hb.le HS.graph.graph_cont
+    physicalMoment_graph_intervalIntegrable (a:=a) hb.le HS.graph.graph_cont
       HS.graph.graph_deriv_cont HS.graph.graph_deriv_bound hPath hF.continuousOn,?_⟩
   exact physicalMoment_primitive_of_rightHalfPlane hD hDA haX hb.le hχRect hF'
 
