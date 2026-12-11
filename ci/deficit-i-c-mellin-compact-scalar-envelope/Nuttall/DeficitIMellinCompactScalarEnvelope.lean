@@ -18,6 +18,7 @@ noncomputable section
 
 set_option autoImplicit false
 
+set_option maxHeartbeats 1500000 in
 /-- On a fixed compact arc avoiding the real axis and both tips,
 the actual gauges and the actual signed coefficient have
 joint finite caps, even across a possible cut change in the root.
@@ -121,7 +122,11 @@ theorem exists_actual_mellin_scalar_caps_on_compact
     simp only [Complex.ofReal_neg]
     linear_combination -((b:ℂ)^2)*Complex.I_sq
   have H : (w,T)∈E := hMember w hw T hTsq
-  exact ⟨ham (mem_image_of_mem _ H),hap (mem_image_of_mem _ H),hdp (mem_image_of_mem _ H)⟩
+  change ‖Complex.exp (-gq (w,T))‖≤Am ∧ ‖Complex.exp (gq (w,T))‖≤Ap ∧
+    ‖(f (w,T))⁻¹*Complex.exp (-((q:ℂ)*φ (w,T)))‖≤D
+  exact ⟨ham (mem_image_of_mem (fun z : ℂ × ℂ => ‖Complex.exp (-gq z)‖) H),
+    hap (mem_image_of_mem (fun z : ℂ × ℂ => ‖Complex.exp (gq z)‖) H),
+    hdp (mem_image_of_mem (fun z : ℂ × ℂ => ‖(f z)⁻¹*Complex.exp (-((q:ℂ)*φ z))‖) H)⟩
 
 end
 

@@ -27,6 +27,8 @@ theorem middleSeamNodes_finite (c : ℝ → ℝ) (rL u₀ : ℝ) :
     (middleSeamNodes c rL u₀).Finite :=
   (finite_singleton _).insert _
 
+include H G
+
 theorem lowerCentral_closed_inter :
     (M (.inr (some false))).closedSource ∩ (M (.inr none)).closedSource =
       {graphPoint c rL} := by
