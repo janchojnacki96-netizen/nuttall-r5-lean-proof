@@ -178,7 +178,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperObliqueHOrdinary.lean"
           src=".ci-source/ci/deficit-i-b-actual-upper-oblique-h-holomorphic/Nuttall/DeficitIPhysicalUpperObliqueHOrdinary.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 85d74c81261da7fee5d008c075ffd42121956304
+          test "$(git hash-object "$src")" = 5e0d9011e62544903aca539e3b42cd0cec4d1201
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperExitHAnalyticBridge.lean"
           src=".ci-source/ci/deficit-i-b-upper-exit-h-analytic-bridge/$path"
@@ -193,7 +193,7 @@ jobs:
           path="Nuttall/DeficitIObliqueAnalyticGerm.lean"
           src=".ci-source/ci/deficit-i-b-oblique-analytic-germ/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c612357201cd62fdd4879225ad50b4cbb77d0017
+          test "$(git hash-object "$src")" = 6d8cc288d5db549a2e16010be8415a3b87399be3
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperObliqueHolomorphicGerm.lean"
           src=".ci-source/ci/deficit-i-b-actual-upper-oblique-h-holomorphic/$path"

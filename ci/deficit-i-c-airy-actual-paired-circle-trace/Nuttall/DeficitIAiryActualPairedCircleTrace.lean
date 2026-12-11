@@ -137,7 +137,7 @@ theorem actual_d7_paired_circle_trace
       (φ w).re≤ -(κ*ε*ρ^(3/2:ℝ)) := by
     have hIn' : physicalSameRadiusExitWedge chart A ((1:ℂ)*Complex.I) 1 (2*ρ) w := by
       simpa only [hCenter,one_mul] using hIn
-    exact actual_d7_phase_cap_on_true_wedge (Or.inl rfl : (1:ℝ)=1 ∨ 1= -1) D DC
+    exact actual_d7_phase_cap_on_true_wedge (σ:=1) hσU D DC
       hU hρ hρR hρS hρ₁ (endpointUMin_pos C) huMin PD.h_pos.le PD.R_pos hε PD.a_nonneg
       (endpointBMin_pos hE) hbMin hbMax hUmax PD.a_eq PD.b_sq PD.R_eq PD.lam_eq
       hBranch hAxis hwA hSlit hIn'

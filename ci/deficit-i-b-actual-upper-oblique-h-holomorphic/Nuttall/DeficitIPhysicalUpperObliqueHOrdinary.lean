@@ -200,7 +200,7 @@ theorem physical_upper_oblique_actual_H_continuousAt
   intro ray ζ Glog t f N P G φ Y S Sraw hphase
   have H := physical_upper_oblique_actual_H_analytic_branches c₀
     (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (lam:=lam) (eps:=eps) (τ:=τ)
-    hq hu hd hρ HT HS Z hl₀ hSlit hK hOff hIm hClear hg upper ell hphase
+    hq hu hd hρ HT HS Z hl₀ hSlit hK hOff hIm hClear hg upper ell hθ hphase
   refine ⟨?_,H.2⟩
   intro side
   apply continuousAt_pi.mpr

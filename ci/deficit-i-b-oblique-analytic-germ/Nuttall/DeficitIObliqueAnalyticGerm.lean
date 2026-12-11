@@ -16,7 +16,7 @@ principle is stronger and simpler than an additional Morera stitching. -/
 theorem oblique_analytic_germs_eq_of_radial_agreement
     {F G : ℂ → ℂ} {l : ℂ} (hl : l ≠ 0)
     (hF : AnalyticAt ℂ F l) (hG : AnalyticAt ℂ G l)
-    (hRay : ∀ᶠ t in 𝓝 (0:ℝ), F ((1+(t:ℂ))*l) = G ((1+(t:ℂ))*l)) :
+    (hRay : Filter.Eventually (fun t : ℝ => F ((1+(t:ℂ))*l) = G ((1+(t:ℂ))*l)) (𝓝 (0:ℝ))) :
     F =ᶠ[𝓝 l] G := by
   let ray := fun t : ℝ => (1+(t:ℂ))*l
   have hc : Continuous ray := (continuous_const.add Complex.continuous_ofReal).mul continuous_const
