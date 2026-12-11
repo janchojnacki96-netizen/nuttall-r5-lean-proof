@@ -1,0 +1,107 @@
+name: Lean Deficit I B physical regular K detour bound
+on:
+  push:
+    branches: [work/deficit-i-targeted-ci]
+    paths: ['.github/workflows/deficit-i-b-y2-regular-cut-bound.yml', 'ci/deficit-i-b-y2-regular-cut-bound/**']
+permissions:
+  contents: read
+concurrency:
+  group: deficit-i-b-y2-regular-cut-bound
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Audit ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: B
+            target: regular-bound
+            sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
+            module: Nuttall.DeficitIPhysicalY2RegularCutBound
+            decls: Nuttall.DeficitI.physicalY2_regular_cut_locally_bounded
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .ci-source
+          persist-credentials: false
+      - name: Stage exact Y2 candidates
+        env:
+          AUDIT_TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          stage() {
+            local dir="$1" name="$2" hash="$3" src target
+            target="Nuttall/$name.lean"
+            src=".ci-source/ci/$dir/$target"
+            test ! -e "$target"
+            test "$(git hash-object "$src")" = "$hash"
+            cp "$src" "$target"
+          }
+          case "$AUDIT_TARGET" in
+            regular-bound)
+              stage deficit-i-b-c-physical-rows DeficitIPhysicalY2TipSplit b1932d407a06227ffa26e2f512ef6e6de4c40ce6
+              stage deficit-i-b-y2-regular-cut-split DeficitIPhysicalY2RegularCutSplit a09915d9c0ee55fc00cb354bd3e927a8424f6058
+              stage deficit-i-b-y2-regular-cut-bound DeficitIPhysicalY2RegularCutBound c8bb31293aee3f46f9a14533c53d74b9bf53be98
+              ;;
+            *) exit 1 ;;
+          esac
+      - name: Confirm exact source and install Lean
+        env:
+          CHECKOUT_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_SHA"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mathlib at its pinned revision
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages
+            lake-manifest.json
+          key: w5-lake-sources-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
+      - name: Restore project compilation cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-y2-off-contour-v3
+          restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+      - name: Download compiled Mathlib and check its revision
+        run: |
+          set -euo pipefail
+          if [[ ! -s lake-manifest.json || ! -d .lake/packages/mathlib ]]; then MATHLIB_NO_CACHE_ON_UPDATE=1 lake update; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          lake exe cache get Mathlib
+          if [[ -d "$HOME/.cache/mathlib" ]]; then find "$HOME/.cache/mathlib" -type f -name '*.ltar' -delete; fi
+      - name: Build module and verify an independent import
+        env:
+          LEAN_MODULE: ${{ matrix.module }}
+          LEAN_DECLS: ${{ matrix.decls }}
+        run: |
+          set -euo pipefail
+          lake build "$LEAN_MODULE"
+          {
+            printf 'import %s\n' "$LEAN_MODULE"
+            for decl in $LEAN_DECLS; do
+              printf '#check %s\n#print axioms %s\n' "$decl" "$decl"
+            done
+          } > DeficitIAuditFresh.lean
+          lake env lean DeficitIAuditFresh.lean | tee deficit-i-axioms.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          log = Path("deficit-i-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in os.environ["LEAN_DECLS"].split():
+              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
+              assert len(hits) == 1, (name, hits)
+              assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
+          PY
