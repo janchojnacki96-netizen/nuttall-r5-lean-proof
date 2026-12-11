@@ -45,7 +45,7 @@ theorem actual_central_native_fragment_literal_Cauchy_eq_graph_bank_flux
     let rMinus : Option Bool := if right then none else some true
     let Hplus := raw rPlus
     let Hminus := raw rMinus
-    let Δ := fun w => physicalOuterLensDelta a b d (q:ℝ) χ (deriv χ) w
+    let Δ := fun w => OuterPhysicalPrefactor.physicalOuterLensDelta a b d (q:ℝ) χ (deriv χ) w
       (phaseWithRoot a u h R₀ lam ε w (curvedRoot a b χ w))
     let scale := cauchyArcCauchyScale ((d8StoppedContourOrientation circle (fun _ => d8StoppedLipParent_direction) j.1 : ℝ):ℂ)
     Icc sL sR ⊆ Ioo 0 W.length →
@@ -100,16 +100,18 @@ theorem actual_central_native_fragment_literal_Cauchy_eq_graph_bank_flux
         ᵥ* physicalMellinOuterModelInv a b d χ w) k) (P y)
       exact (continuous_apply k).continuousAt.comp hRawC
     exact hEntry.comp_continuousWithinAt (hPC y hy)
-  have hDC : ContinuousOn (fun y : ℝ => (deriv χ y:ℂ)+I) (Icc α β) :=
-    (Complex.continuous_ofReal.comp_continuousOn hχ₁).add continuousOn_const
-  have hJP : ContinuousOn (fun y => ((deriv χ y:ℂ)+I)*FP (P y)) (Icc α β) := hDC.mul (hFC rPlus)
-  have hJM : ContinuousOn (fun y => ((deriv χ y:ℂ)+I)*FM (P y)) (Icc α β) := hDC.mul (hFC rMinus)
-  have hF : ContinuousOn (fun y => ((deriv χ y:ℂ)+I)*(FP (P y)-FM (P y))) (Icc α β) :=
+  have hDC : ContinuousOn (fun y : ℝ => ((deriv χ y : ℝ) : ℂ)+I) (Icc α β) := by
+    let v : ℝ → ℂ := fun y => ((deriv χ y : ℝ) : ℂ)
+    have hv : ContinuousOn v (Icc α β) := Complex.continuous_ofReal.comp_continuousOn hχ₁
+    exact hv.add (continuousOn_const : ContinuousOn (fun _ : ℝ => Complex.I) (Icc α β))
+  have hJP : ContinuousOn (fun y => (((deriv χ y : ℝ) : ℂ)+I)*FP (P y)) (Icc α β) := hDC.mul (hFC rPlus)
+  have hJM : ContinuousOn (fun y => (((deriv χ y : ℝ) : ℂ)+I)*FM (P y)) (Icc α β) := hDC.mul (hFC rMinus)
+  have hF : ContinuousOn (fun y => (((deriv χ y : ℝ) : ℂ)+I)*(FP (P y)-FM (P y))) (Icc α β) :=
     hDC.mul ((hFC rPlus).sub (hFC rMinus))
   have hbanks := graphFlux_upward_bank_pair FP FM α β g (deriv χ)
     (hJP.intervalIntegrable_of_Icc hαβ) (hJM.intervalIntegrable_of_Icc hαβ)
   have hSub : uIcc sL sR=Icc sL sR := uIcc_of_le hs.le
-  have hGraphInt : ContinuousOn (fun y => ((deriv χ y:ℂ)+I)*(FP (P y)-FM (P y)))
+  have hGraphInt : ContinuousOn (fun y => (((deriv χ y : ℝ) : ℂ)+I)*(FP (P y)-FM (P y)))
       ((fun s => (A.point s).im) '' uIcc sL sR) := by
     apply hF.mono
     rintro _ ⟨s,hss,rfl⟩

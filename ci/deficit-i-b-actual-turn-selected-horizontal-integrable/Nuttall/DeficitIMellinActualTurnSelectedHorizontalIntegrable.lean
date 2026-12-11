@@ -93,7 +93,8 @@ theorem actual_mellin_native_turn_selected_horizontal_intervalIntegrable
       ((hF.norm).pow 2) x hx
     have hAt' : ContinuousAt θ ((fun s : ℝ => ‖F (P s)‖^2) x) := hAt
     change ContinuousWithinAt (θ ∘ (fun s : ℝ => ‖F (P s)‖^2)) J x
-    exact hAt'.comp_continuousWithinAt hInner
+    exact ContinuousAt.comp_continuousWithinAt
+      (f := fun s : ℝ => ‖F (P s)‖^2) (g := θ) (s := J) (x := x) hAt' hInner
   let arg₀ := J.piecewise arg (fun _ => (0:ℝ))
   let cut₀ := J.piecewise cut (fun _ => (0:ℝ))
   have hAm : Measurable arg₀ := hArg.measurable_piecewise continuousOn_const hJ
