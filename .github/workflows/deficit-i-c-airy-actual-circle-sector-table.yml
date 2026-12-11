@@ -34,11 +34,11 @@ jobs:
       - name: Stage exact Airy sector table and resident definitions
         run: |
           set -euo pipefail
-          test "$(git hash-object ".ci-source/ci/deficit-i-c-airy-actual-circle-sector-table/airy-actual-circle-sector-table-closure.sha1")" = 3820cef23ed38dbe57cb119c0df63f0f79652f03
+          test "$(git hash-object ".ci-source/ci/deficit-i-c-airy-actual-circle-sector-table/airy-actual-circle-sector-table-closure.sha1")" = 06c536867b62426cb802039180665ff6a7332fd5
           path="Nuttall/DeficitIAiryActualCircleSectorTable.lean"
           src=".ci-source/ci/deficit-i-c-airy-actual-circle-sector-table/Nuttall/DeficitIAiryActualCircleSectorTable.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c0856c84a9339428ea10af56393e1a725747b13c
+          test "$(git hash-object "$src")" = eb09887670945166d71d831833da81b84fa630f5
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitIAirySaddleRelativeBounds.lean)" = 097548d9ff49c7f4903e7953a3c1cf54228a2e77
           test "$(git hash-object Nuttall/DeficitIAiryModel.lean)" = 188c4039de80fa345c0f03d1f6467a1876bff50e

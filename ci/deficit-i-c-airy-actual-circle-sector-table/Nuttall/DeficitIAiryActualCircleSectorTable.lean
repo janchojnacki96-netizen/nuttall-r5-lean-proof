@@ -8,7 +8,7 @@ namespace Nuttall.DeficitI
 
 open Complex Set Filter
 open Nuttall.DeficitI.Airy Nuttall.DeficitI.Airy.Saddle
-open scoped Topology
+open scoped Topology ComplexConjugate
 
 noncomputable section
 
@@ -72,7 +72,7 @@ theorem d7UpperModelPoint_slit_and_arg (tipUpper : Bool) {l : ℂ}
   cases tipUpper with
   | false =>
     constructor
-    · simp only [d7UpperModelPoint,Bool.false_eq_true,if_false,Complex.mem_slitPlane_iff]
+    · simp only [d7UpperModelPoint,Bool.false_eq_true,ite_false,Complex.mem_slitPlane_iff]
       rcases Complex.mem_slitPlane_iff.1 hl with h|h
       · left; simpa using h
       · right; simpa using h

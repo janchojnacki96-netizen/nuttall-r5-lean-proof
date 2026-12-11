@@ -36,7 +36,7 @@ theorem actual_d7_phase_cap_on_true_wedge
     (hε : 0<ε) (ha₀ : 0≤a) (hb₀ : 0<b₀) (hb : b₀≤b)
     (hB : b≤B₀) (hU₀ : u+h+a≤U₀)
     (ha : a=u-h) (hb₂ : b^2=4*u*h) (hs : R=u+h)
-    (hλ : lam=h*(2/R+ε)) :
+    (hLam : lam=h*(2/R+ε)) :
     let A := exteriorPhaseRayPoint a b σ 0
     let η := (σ:ℂ)*Complex.I
     let φ := fun z : ℂ => phaseWithRoot a u h R lam ε z (curvedRoot a b χ z)
@@ -107,7 +107,7 @@ theorem actual_d7_phase_cap_on_true_wedge
       (curvedRoot a b χ (exteriorPhaseRayPoint a b σ t))).re ≤ _
     rw [curvedRoot_eq_exteriorPhaseRoot_on_ray hb' ht.1 hσ]
     exact exteriorPhysicalPhase_decay hu₀ hu hh hR hε.le ha₀ hσ hb₀ hb hB hU₀
-      ha hb₂ hs hλ ht.1.le
+      ha hb₂ hs hLam ht.1.le
   have hκ₀ : 0<exteriorRayDecayCoeff u₀ U₀ b₀ B₀ := by
     have hB₀ : 0≤B₀ := (hb'.trans_le hB).le
     exact exteriorRayDecayCoeff_pos hu₀ hb₀ hB₀
