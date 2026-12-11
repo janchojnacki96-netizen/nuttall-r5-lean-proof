@@ -92,7 +92,7 @@ theorem integrable_physicalMoment_div_of_off_source
   have hγ := physicalMomentPoint_continuous hχ hends
   have hm : AEStronglyMeasurable (fun y => f y/(physicalMomentPoint a b χ y-w)) volume :=
     by
-      simpa only [div_eq_mul_inv] using
+      simpa only [div_eq_mul_inv,Pi.mul_def,Pi.inv_apply,Pi.sub_apply] using
         hf.aestronglyMeasurable.mul ((hγ.sub continuous_const).measurable.inv.aestronglyMeasurable)
   refine (hf.norm.const_mul η⁻¹).mono' hm (ae_of_all _ fun y => ?_)
   rw [norm_div]

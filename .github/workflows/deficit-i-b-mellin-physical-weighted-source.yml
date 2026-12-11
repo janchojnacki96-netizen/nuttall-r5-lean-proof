@@ -41,8 +41,8 @@ jobs:
           set -euo pipefail
           test "$(git -C .ci-A rev-parse HEAD)" = 895570968c57965a6c737aaa8d3f1c33126c8977
           support=".ci-source/ci/deficit-i-b-mellin-physical-weighted-source"
-          manifest="$support/weighted-physical-source-full-closure-v2.sha1"
-          test "$(git hash-object "$manifest")" = e95eeae1188aa1540206fd3dba3b634a65764ba6
+          manifest="$support/weighted-physical-source-full-closure-v3.sha1"
+          test "$(git hash-object "$manifest")" = a04637af1fc66558dfca4b067a40adf8674ea5b0
           test "$(grep -c '^A ' "$manifest" || true)" = 0
           test "$(grep -c '^B ' "$manifest")" = 104
           test "$(grep -c '^O ' "$manifest")" = 6
