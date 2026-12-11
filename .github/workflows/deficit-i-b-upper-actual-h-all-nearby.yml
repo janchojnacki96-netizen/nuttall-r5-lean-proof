@@ -234,7 +234,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperNearbyCenterInputs.lean"
           src=".ci-source/ci/deficit-i-b-upper-actual-h-all-nearby/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 1288f8189c6c17e975a7b8ddc51f0eec9cfd3b52
+          test "$(git hash-object "$src")" = b4502e7691278f61abc272bba55376a0ed9279d5
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperVerticalAllNearbyH.lean"
           src=".ci-source/ci/deficit-i-b-upper-actual-h-all-nearby/$path"

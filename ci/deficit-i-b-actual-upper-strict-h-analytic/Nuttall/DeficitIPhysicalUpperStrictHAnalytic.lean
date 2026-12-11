@@ -166,12 +166,18 @@ theorem physical_upper_regular_H_strict_branches_analytic
       fin_cases j
       · have H (w : ℂ) : Urow w i 0=Y w 0*Complex.exp (-gau w) := by
           simpa [Urow,gau,physicalSLensCoefficient,Matrix.replicateRow] using (he w).1
-        simp_rw [H]
-        exact hY₁.mul hGau.neg.cexp
+        have ha : AnalyticAt ℂ (fun w : ℂ => Y w 0*Complex.exp (-gau w)) z :=
+          hY₁.mul hGau.neg.cexp
+        have hEq : (fun w : ℂ => Y w 0*Complex.exp (-gau w)) =ᶠ[𝓝 z]
+            (fun w : ℂ => Urow w i 0) := Filter.Eventually.of_forall (fun w => (H w).symm)
+        exact ha.congr hEq
       · have H (w : ℂ) : Urow w i 1=Y w 1*Complex.exp (gau w) := by
           simpa [Urow,gau,Matrix.replicateRow] using (he w).2
-        simp_rw [H]
-        exact hY₂.mul hGau.cexp
+        have ha : AnalyticAt ℂ (fun w : ℂ => Y w 1*Complex.exp (gau w)) z :=
+          hY₂.mul hGau.cexp
+        have hEq : (fun w : ℂ => Y w 1*Complex.exp (gau w)) =ᶠ[𝓝 z]
+            (fun w : ℂ => Urow w i 1) := Filter.Eventually.of_forall (fun w => (H w).symm)
+        exact ha.congr hEq
     exact upper_exit_H_entry_analyticAt_on_strict_side inside hS hPz hCz hdet i j
   obtain ⟨ε₀,hε,hNear⟩ := Metric.eventually_nhds_iff_ball.mp hLocal
   refine ⟨ε₀,hε,?_⟩

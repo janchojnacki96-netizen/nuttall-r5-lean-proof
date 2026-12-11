@@ -30,9 +30,11 @@ theorem physical_upper_regular_nearby_center_inputs
         ∃ c > 0, HasDerivAt (fun x => Complex.normSq (g x)) c v) := by
   let W₀ := fun t' : ℝ => cartPoint a (b+t')
   let A := cartPoint a b
+  have hcT := Filter.Eventually.self_of_nhds hCurve
   have hc : ContinuousAt g t ∧ Z.Z (g t)=W₀ t ∧
       ∃ c > 0, HasDerivAt (fun v => Complex.normSq (g v)) c t := by
-    exact Filter.Eventually.self_of_nhds hCurve
+    obtain ⟨hc₁,hc₂,hc₃⟩ := hcT
+    exact ⟨hc₁,by change Z.Z (g t)=cartPoint a (b+t); exact hc₂,hc₃⟩
   have hg : Tendsto g (𝓝 t) (𝓝 (g t)) := hc.1
   have hW : Continuous W₀ := by unfold W₀ cartPoint; fun_prop
   have hWT : Tendsto W₀ (𝓝 t) (𝓝 (W₀ t)) := hW.continuousAt
