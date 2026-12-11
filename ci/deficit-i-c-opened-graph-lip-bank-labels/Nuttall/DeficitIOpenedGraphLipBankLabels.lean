@@ -104,7 +104,8 @@ theorem openedGraphLip_normal_limit_of_fixed_label_germs
           (openedLipPhysicalNormal p v 1 t)) := by
       filter_upwards [hw] with t ht
       rw [ht]
-    simpa only [r,hs,if_pos rfl] using HH.congr' HE
+    have hp : (1:ℝ)=1 := rfl
+    simpa only [r,hs,if_pos hp,if_true] using HH.congr' HE
   · have hNeg : (-1:ℝ)≠1 := by norm_num
     have HH := hcM.tendsto.comp (openedLipPhysicalNormal_tendsto p v (-1))
     have HE : (fun t : ℝ => H (if leftLip then some true else none)
