@@ -10,4 +10,4 @@ B	Nuttall/DeficitIBranchCompatibility.lean	dffe714fda9de67ce5ac4bf18d911bf496d0e
 B	Nuttall/DeficitITruncatedDeformation.lean	20f1d93caa259e188f4574f33bfaa9463e885bf7	-
 B	Nuttall/DeficitICauchyGraphResidue.lean	12da095dc82e85e6aacda219f1f60806954f20b1	-
 O	Nuttall/DeficitICauchyClosedFaceResidue.lean	417b45a66f26a336f3e157f6d5e9320f183cf30c	ci/deficit-i-b-closed-face-ordinary/Nuttall/DeficitICauchyClosedFaceResidue.lean
-O	Nuttall/DeficitICauchyClosedFaceNoPole.lean	c2cfd9dfd814f2be90eb60b495a3357e22da85ad	ci/deficit-i-b-closed-face-ordinary/Nuttall/DeficitICauchyClosedFaceNoPole.lean
+O	Nuttall/DeficitICauchyClosedFaceNoPole.lean	4c395448bdf7e44f5cb04777b1fc4d2c3f25b1f9	ci/deficit-i-b-closed-face-ordinary/Nuttall/DeficitICauchyClosedFaceNoPole.lean

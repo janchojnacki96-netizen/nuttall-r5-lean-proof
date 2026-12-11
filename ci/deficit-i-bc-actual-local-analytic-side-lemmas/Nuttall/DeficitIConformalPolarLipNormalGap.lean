@@ -35,9 +35,9 @@ theorem rotatedPolarLipGap_hasDerivAt
     HasDerivAt (fun t : ℝ => rotatedPolarLipGap Θ r (Z t))
       (v.im-2*r^2*β*v.re) 0 := by
   have hRe : HasDerivAt (fun t : ℝ => (Z t).re) v.re 0 :=
-    Complex.reCLM.hasFDerivAt.comp_hasDerivAt hZ
+    Complex.reCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hZ
   have hIm : HasDerivAt (fun t : ℝ => (Z t).im) v.im 0 :=
-    Complex.imCLM.hasFDerivAt.comp_hasDerivAt hZ
+    Complex.imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hZ
   have hr0 : (Z 0).re=r := by rw [h0,Complex.ofReal_re]
   have hi0 : (Z 0).im=0 := by rw [h0,Complex.ofReal_im]
   let n (t : ℝ) := ‖Z t‖^2
@@ -69,7 +69,10 @@ theorem rotatedPolarLipGap_of_oriented_radial_tangent
     HasDerivAt (fun t : ℝ => rotatedPolarLipGap Θ r (Z t))
       (σ*speed*(1+(2*r^2*β)^2)) 0 := by
   have H := rotatedPolarLipGap_hasDerivAt hZ h0 hr hΘ
-  convert H using 1 <;> simp [Complex.mul_re,Complex.mul_im,Complex.sub_re,Complex.sub_im] <;> ring
+  have hre : ((r:ℂ)^2).re=r^2 := by rw [← Complex.ofReal_pow,Complex.ofReal_re]
+  have him : ((r:ℂ)^2).im=0 := by rw [← Complex.ofReal_pow,Complex.ofReal_im]
+  convert H using 1 <;>
+    simp [Complex.mul_re,Complex.mul_im,Complex.sub_re,Complex.sub_im,hre,him] <;> ring
 
 /-- Exact strict sign of the local polar face test along the
 actual signed radial-normal direction, with h approaching

@@ -6,7 +6,6 @@ open scoped Interval Topology
 noncomputable section
 
 /-- Same closed-face scope for the strips not containing the fixed target. -/
-theorem. -/
 theorem graphStrip_closed_face_weighted_no_pole
     {a b : ℝ} {L R l r l₂ r₂ : ℝ → ℝ} {w : ℂ} {F : ℂ → ℂ}
     (hab : a ≤ b)

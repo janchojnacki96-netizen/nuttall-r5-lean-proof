@@ -18,7 +18,8 @@ theorem finite_height_critical_on_compact_analytic_piece
     · exact False.elim (hn (hz ht₀))
     · exact hz
   have hMem : (g ⁻¹' ({0} : Set ℝ))ᶜ ∈ codiscreteWithin U := by
-    simpa only [mem_compl_iff,mem_preimage,mem_singleton_iff] using hEv
+    change ∀ᶠ t in codiscreteWithin U, t ∉ g ⁻¹' ({0} : Set ℝ)
+    simpa only [Set.mem_preimage,Set.mem_singleton_iff] using hEv
   have hD : IsDiscrete (g ⁻¹' ({0} : Set ℝ) ∩ U) :=
     isDiscrete_of_codiscreteWithin hMem
   have hSub : K ∩ g ⁻¹' ({0} : Set ℝ) ⊆ g ⁻¹' ({0} : Set ℝ) ∩ U :=

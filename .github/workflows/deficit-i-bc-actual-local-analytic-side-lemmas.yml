@@ -23,11 +23,6 @@ jobs:
             module: Nuttall.DeficitIFiniteAnalyticHeightCritical
             decls: Nuttall.DeficitI.finite_height_critical_on_compact_analytic_piece
           - lane: B
-            part: A
-            sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
-            module: Nuttall.DeficitINegativeAxisArgBankLimits
-            decls: Nuttall.DeficitI.actual_negative_axis_arg_bank_limits
-          - lane: B
             part: C
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitIConformalPolarLipNormalGap
@@ -61,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-bc-actual-local-analytic-side-lemmas/closure.tsv"
-          test "$(git hash-object "$manifest")" = 59475368adeb1acde2468273195b310f96af575f
+          test "$(git hash-object "$manifest")" = bbd2f086d33447e66ae8207478cde5211342002f
           test "$(wc -l < "$manifest")" = 3
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]

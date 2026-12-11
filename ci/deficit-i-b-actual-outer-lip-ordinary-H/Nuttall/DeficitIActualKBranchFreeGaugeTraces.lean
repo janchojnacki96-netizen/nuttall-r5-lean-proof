@@ -45,7 +45,7 @@ theorem actual_K_tendsto_exp_gauge_of_root
     exact ((tendsto_const_nhds.sub hwLim).add hLim).div_const _
   have hL : Tendsto (fun w => Complex.log (1-v w)) (𝓝[S] w₀)
       (𝓝 (Complex.log (1-v₀))) :=
-    (Complex.continuousAt_clog hvSlit).tendsto.comp (tendsto_const_nhds.sub hvLim)
+    (analyticAt_clog hvSlit).continuousAt.tendsto.comp (tendsto_const_nhds.sub hvLim)
   let A (w z l : ℂ) :=
     (((2/R-ε)*u:ℝ):ℂ)*z+(2-(ε:ℂ)*w)*l+(lam*Real.log h:ℝ)-(ε*h:ℝ)
   have hA' : Tendsto (fun w => A w (v w) (Complex.log (1-v w))) (𝓝[S] w₀)
