@@ -67,17 +67,19 @@ theorem chartScale_inward_quadrant {H : ℂ → ℂ} {σ : ℝ} {ξ : ℂ}
   · rw [hp] at hi ⊢
     have h0 : g.im < 0 := by linarith [Real.pi_pos]
     have h1 : -(Real.pi/2)<g.im := by linarith [Real.pi_pos]
-    exact ⟨mul_pos (Real.exp_pos _)
-      (Real.cos_pos_of_mem_Ioo ⟨h1,by linarith [Real.pi_pos]⟩),
-      by simpa using mul_neg_of_pos_of_neg (Real.exp_pos g.re)
-        (Real.sin_neg_of_neg_of_neg_pi_lt h0 (by linarith [Real.pi_pos]))⟩
+    have hsin : Real.sin g.im < 0 :=
+      Real.sin_neg_of_neg_of_neg_pi_lt h0 (by linarith [Real.pi_pos])
+    refine ⟨mul_pos (Real.exp_pos _) (Real.cos_pos_of_mem_Ioo ⟨h1,?_⟩),?_⟩
+    · linarith [Real.pi_pos]
+    · simpa only [one_mul] using (mul_neg_of_pos_of_neg (Real.exp_pos g.re) hsin)
   · rw [hp] at hi ⊢
     have h0 : 0 < g.im := by linarith [Real.pi_pos]
     have h1 : g.im < Real.pi/2 := by linarith [Real.pi_pos]
-    exact ⟨mul_pos (Real.exp_pos _)
-      (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos],h1⟩),
-      mul_neg_of_neg_of_pos (by norm_num)
-        (mul_pos (Real.exp_pos _) (Real.sin_pos_of_pos_of_lt_pi h0 (by linarith [Real.pi_pos])))⟩
+    have hsin : 0 < Real.sin g.im :=
+      Real.sin_pos_of_pos_of_lt_pi h0 (by linarith [Real.pi_pos])
+    refine ⟨mul_pos (Real.exp_pos _) (Real.cos_pos_of_mem_Ioo ⟨?_,h1⟩),?_⟩
+    · linarith [Real.pi_pos]
+    · exact mul_neg_of_neg_of_pos (by norm_num) (mul_pos (Real.exp_pos g.re) hsin)
 
 private theorem endpointRootFactor_quadrant
     {b σ : ℝ} {c ξ : ℂ}
@@ -231,7 +233,8 @@ theorem actual_bank_anchor_choice
     change v*chartScale H κ (v^2)=_
     rw [hvsq,hv,mul_assoc]
   have hpsq : p^2=l := by
-    rw [p,coverL_square,hvsq]
+    change (coverL H κ v)^2=l
+    rw [coverL_square,hvsq]
   have hSame : 0<(-σ*s)*p.im := by
     rw [hpval, Complex.im_ofReal_mul]
     have hm : (-σ*s)*(s*(V*S).im)=-(σ*(V*S).im) := by

@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitICauchyTangentPairPointwise.lean"
           src=".ci-source/ci/deficit-i-d-tangent-pair-pointwise/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "fa466fa9a524e3c0f1fb048ae53a444db5bb8e49"
+          test "$(git hash-object "$src")" = "f988808e4c6b48e29007b1e7af6deef917946aad"
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
@@ -58,7 +58,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-d-tangent-pair-pointwise-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-d-tangent-pair-pointwise-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |

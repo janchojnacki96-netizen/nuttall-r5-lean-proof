@@ -77,9 +77,9 @@ theorem d8ArcPhysicalError_bounds_of_tangent_pair
     have hEq : k₀*|t-s| = min (k*|t-s|) 1 := by
       dsimp only [k₀]
       rw [min_mul_of_nonneg _ _ hU.le, inv_mul_cancel₀ hU.ne']
-    rw [hEq]
+    rw [hEq, min_comm]
     refine (hv s hs t ht).trans (min_le_min (by norm_num) ?_)
-    dsimp only [k]
+    change Λ * |t-s| ≤ (2 * Λ) * |t-s|
     nlinarith only [mul_nonneg hΛ hU.le]
   have hr : ‖cauchyArcChordError γ v s t‖ ≤ k₀*(t-s)^2/2 := by
     rw [cauchyArcChordError, Complex.norm_div, hunit s hs, div_one]
