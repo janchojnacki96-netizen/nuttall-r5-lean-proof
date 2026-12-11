@@ -1,0 +1,69 @@
+import Nuttall.DeficitICauchyEndpointFramePair
+import Nuttall.DeficitILensCommonCollar
+import Nuttall.DeficitIPhysicalChartQuantitativeInverse
+
+/-! The final two native endpoint frames are disjoint on the same
+admissible C scale. This discharges the cross-frame reach budget
+using q.transition_radius, actual inverse speed, and the true
+common Mellin height, without choosing a second smaller contour. -/
+
+noncomputable section
+
+open Complex Set Metric
+open Nuttall.DeficitI.LensCommonCollar
+
+namespace Nuttall.DeficitI
+
+theorem d8ActualStoppedFrames_disjoint
+    {q : Scales} (E : Bool → CauchyLensEndpointAssemblyData)
+    {FU FUL FUU FL FLL FLU : ℂ → ℂ} {dhi dlo b ρ : ℝ}
+    (U : PhysicalEndpointInverseCertificate (E true).chart.tip FU q.R q.S dlo dhi q.K)
+    (L : PhysicalEndpointInverseCertificate (E false).chart.tip FL q.R q.S dlo dhi q.K)
+    (DU : Chart q (E true).chart.tip (fun z => FU (z-(E true).chart.tip)) FUL FUU U.Z U.Z₁ 1)
+    (DL : Chart q (E false).chart.tip (fun z => FL (z-(E false).chart.tip)) FLL FLU L.Z L.Z₁ (-1))
+    (hA : (E true).chart.tip.im = b) (hB : (E false).chart.tip.im = -b)
+    (hoU : (E true).o = I) (hoL : (E false).o = -I)
+    (hLinU : (E true).chart.linear = U.Z₁ 0) (hLinL : (E false).chart.linear = L.Z₁ 0)
+    (hρU : (E true).ρ = ρ) (hρL : (E false).ρ = ρ)
+    (hStopU : ∀ j, ((E true).collar j).stop = q.C₁*ρ)
+    (hStopL : ∀ j, ((E false).collar j).stop = q.C₁*ρ)
+    (hdhi : 0 < dhi) (hC : 2*dhi ≤ q.C₁)
+    (hρ : ρ ∈ Ioc 0 q.ρmax) (hDepth : q.V*q.S ≤ b) :
+    Disjoint (E true).closedEnvelope (E false).closedEnvelope := by
+  have hS : 0 < q.S := q.t₀_pos.trans (q.t₀_lt_t₁.trans q.t₁_lt_S)
+  have hb : 0 < b := (mul_pos q.V_pos hS).trans_le hDepth
+  have hUV : ‖U.Z₁ 0‖ ≤ q.V := DU.inverse_speed (mem_ball_self hS)
+  have hLV : ‖L.Z₁ 0‖ ≤ q.V := DL.inverse_speed (mem_ball_self hS)
+  let K := (9/8 : ℝ)*q.V*q.C₁
+  have hProd : 2 ≤ q.V*q.C₁ := by
+    calc
+      2 = dhi⁻¹*(2*dhi) := by field_simp [hdhi.ne'] <;> ring
+      _ ≤ q.V*q.C₁ :=
+        mul_le_mul (U.centerSpeedLower.trans hUV) hC (by positivity) q.V_pos.le
+  have hK : 1 ≤ K := by dsimp only [K]; nlinarith only [hProd]
+  have hKUp : (9/8 : ℝ)*‖(E true).chart.linear‖*q.C₁ ≤ K := by
+    rw [hLinU]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hUV (by norm_num)) q.C₁_nonneg
+  have hKDown : (9/8 : ℝ)*‖(E false).chart.linear‖*q.C₁ ≤ K := by
+    rw [hLinL]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hLV (by norm_num)) q.C₁_nonneg
+  have hEpU (j : Bool) : ((E true).collar j).stop ≤ q.C₁*(E true).ρ := by
+    rw [hStopU j,hρU]
+  have hEpL (j : Bool) : ((E false).collar j).stop ≤ q.C₁*(E false).ρ := by
+    rw [hStopL j,hρL]
+  have hRad := q.transition_radius hρ
+  unfold Scales.lower at hRad
+  have hRad' := mul_le_mul_of_nonneg_left hRad q.V_pos.le
+  have ht := mul_lt_mul_of_pos_left (q.t₀_lt_t₁.trans q.t₁_lt_S) q.V_pos
+  have hSmall : K*(E true).ρ+K*(E false).ρ ≤ b := by
+    rw [hρU,hρL]
+    dsimp only [K]
+    nlinarith only [hRad',ht,hDepth]
+  apply Set.disjoint_left.mpr
+  intro z hz hw
+  have H := d8PhysicalEndpointFrames_cross_gap (E true) (E false) hA hB hoU hoL
+    hEpU hEpL hK hK hKUp hKDown hSmall hz hw
+  rw [sub_self,norm_zero] at H
+  exact (not_le_of_gt hb) H
+
+end Nuttall.DeficitI
