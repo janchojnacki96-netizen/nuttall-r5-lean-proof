@@ -11,7 +11,7 @@ physical ordinate on turning pieces is used. -/
 namespace Nuttall.DeficitI
 
 open Complex Set Metric Filter
-open Nuttall.DeficitI.CurvedRoot Nuttall.DeficitI.LensCommonCollar
+open Nuttall.DeficitI.CurvedRoot Nuttall.DeficitI.LensCommonCollar Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.LensEndpointAngles
 open scoped Topology ComplexConjugate
 
@@ -44,7 +44,8 @@ theorem lensPoint_slit_left_cone (side : Bool) {r α : ℝ}
     · simpa [lensAngle] using hu.ne
   · rw [hNorm]
     have hz : (lensPoint r side α).re= -(r*Real.cos α) := by
-      cases side <;> simp [lensPoint,lensAngle,Complex.mul_re,Real.cos_neg,Real.cos_pi_sub]
+      cases side <;> simp [lensPoint,lensAngle,Complex.mul_re,Real.cos_neg,Real.cos_pi_sub,
+        ← Complex.ofReal_cos]
     rw [hz]
     linarith only [mul_le_mul_of_nonneg_left hCos hr.le]
 
@@ -62,6 +63,7 @@ theorem lensTransition_slit_left_cone
     B.hρ B.hc B.hC B.hsmall B.hlo hCut.1 hCut.2
   exact lensPoint_slit_left_cone side hr (hb.1.trans_le hb.2.1) hb.2.2
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Quantitative displacement in the actual same inverse chart.
 This is the short convex consequence of the already checked
 relative error on its derivative. -/
@@ -73,8 +75,11 @@ theorem LensCommonCollar.Chart.inverse_linearization_eighth
   have hS : 0≤q.S := (q.t₀_pos.trans (q.t₀_lt_t₁.trans q.t₁_lt_S)).le
   have hG (z : ℂ) (hz : z∈closedBall (0:ℂ) q.S) :
       HasDerivWithinAt G (Z₁ z-Z₁ 0) (closedBall (0:ℂ) q.S) z := by
-    have H := (D.inverse z hz).1.sub ((hasDerivAt_id' z).const_mul (Z₁ 0))
-    simpa only [G,mul_one] using H.hasDerivWithinAt
+    have hLin : HasDerivAt (fun w : ℂ => Z₁ 0*w) (Z₁ 0) z := by
+      simpa only [mul_one] using ((hasDerivAt_id' z).const_mul (Z₁ 0))
+    have H := (D.inverse z hz).1.sub hLin
+    change HasDerivAt G (Z₁ z-Z₁ 0) z at H
+    exact H.hasDerivWithinAt
   have H := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hG
     D.relativeFirst (convex_closedBall (0:ℂ) q.S) (mem_closedBall_self hS) hl
   have hEq : G l-G 0=Z l-A-Z₁ 0*l := by simp only [G,D.zero,mul_zero,sub_zero]; ring
@@ -110,7 +115,7 @@ theorem LensCommonCollar.Chart.model_cone_off_original_rays
   have hRE : (conj v*(w-A)).re=‖v‖^2*l.re+(conj v*e).re := by
     have HE : w-A=v*l+e := by dsimp [e]; ring
     rw [HE,mul_add,Complex.add_re,hmul]
-    simp [Complex.mul_re]
+    simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
   have hLeft : (conj v*(w-A)).re<0 := by
     have HC := mul_le_mul_of_nonneg_left hCone (sq_nonneg ‖v‖)
     have HS : 0<‖v‖^2*‖l‖ := mul_pos (pow_pos hvpos 2) hlpos
