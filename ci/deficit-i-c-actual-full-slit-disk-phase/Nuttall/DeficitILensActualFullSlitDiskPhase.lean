@@ -41,7 +41,7 @@ theorem closedModelBall_slit_isPreconnected {S : ℝ} (hS : 0<S) :
     · subst b
       have ha₁ : a=1 := by simpa only [add_zero] using hab
       simpa only [ha₁,one_smul,zero_smul,add_zero] using hCenter
-    have hb' : 0<b := lt_of_le_of_ne hb hb₀.symm
+    have hb' : 0<b := lt_of_le_of_ne hb (fun h => hb₀ h.symm)
     rw [Complex.mem_slitPlane_iff] at hz ⊢
     rcases hz with hz|hz
     · left

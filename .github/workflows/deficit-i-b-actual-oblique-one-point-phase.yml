@@ -76,7 +76,7 @@ jobs:
           path="Nuttall/DeficitILensEndpointObliquePhase.lean"
           src=".ci-source/ci/deficit-i-b-actual-oblique-one-point-phase/Nuttall/DeficitILensEndpointObliquePhase.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 481d33f7f525f2c8b799bd3914d3114ee2610b4b
+          test "$(git hash-object "$src")" = 6b065bff60214e3e7713c52ffb6e3c2794a5007a
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitILensEndpointJoins.lean)" = 803562346aee14e298b4247a11f19246a1bc61aa
       - name: Confirm exact source and install Lean

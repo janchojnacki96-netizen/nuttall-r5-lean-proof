@@ -59,7 +59,7 @@ theorem actual_initial_oblique_principal_phase_at
       AnalyticAt ℂ (supportPhase p (sideSign tipUpper)) v ∧
       coverL (supportH p (sideSign tipUpper)) (supportKappa (sideSign tipUpper)) v^3=
         -(3/4:ℂ)*supportPhase p (sideSign tipUpper) v)
-    (hQ : ∀ ξ∈closedBall (0:ℂ) q.R, 0<(chartQ (supportH p (sideSign tipUpper)) ξ).re) :
+    (hQ : ∀ ξ∈closedBall (0:ℂ) q.R, 0<(chartQ (supportH p (sideSign tipUpper)) ξ).re)
     {r : ℝ} (hr : r ∈ Ioc 0 (q.C₁*ρ)) :
     let upper := endpointLensUpper tipUpper right
     let l := lensRay upper r

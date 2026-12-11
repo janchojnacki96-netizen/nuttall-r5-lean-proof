@@ -1,10 +1,13 @@
 import Nuttall.DeficitIPhysicalTipFullSlitSupport
 import Nuttall.DeficitIPhysicalMomentContour
+import Nuttall.DeficitICurvedRoot
 import Mathlib.Tactic
 
 namespace Nuttall.DeficitI
 
-open Complex Metric Set TruncatedDeformation CurvedRoot AnalyticEndpointChart
+open Complex Metric Set
+open Nuttall.DeficitI.TruncatedDeformation Nuttall.DeficitI.CurvedRoot
+open Nuttall.DeficitI.AnalyticEndpointChart
 noncomputable section
 
 /-- Off the cut, a negative-real-part model point on an actual upper

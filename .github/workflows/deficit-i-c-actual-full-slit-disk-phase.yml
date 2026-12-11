@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-actual-full-slit-disk-phase/actual-full-slit-disk-phase-closure.sha1"
-          test "$(git hash-object "$manifest")" = 3590430dd98d30bc7582df2b6e96625b120609a3
+          test "$(git hash-object "$manifest")" = 6a13e3e3f3f941a097b3ff1a259540cd2f233b3e
           test "$(grep -c '^B ' "$manifest")" = 36
           test "$(grep -c '^C ' "$manifest")" = 7
           test "$(grep -c '^D ' "$manifest")" = 43
