@@ -89,10 +89,13 @@ theorem physicalMellin_inv_tail_memLp (C : ℝ) {T : ℝ} (hT : 0<T) :
     MemLp (fun s : ℝ => C/s) 2 (volume.restrict (Ioi T)) := by
   have hm : Measurable (fun s : ℝ => C/s) := measurable_const.div measurable_id
   apply (memLp_two_iff_integrable_sq hm.aestronglyMeasurable).2
-  have h := (integrableOn_Ioi_rpow_of_lt (by norm_num : (-2:ℝ)< -1) hT).const_mul (C^2)
-  refine h.congr_fun (fun s hs => ?_) measurableSet_Ioi
+  have hrpow : IntegrableOn (fun s : ℝ => C^2*s^(-2:ℝ)) (Ioi T) volume :=
+    (integrableOn_Ioi_rpow_of_lt (by norm_num : (-2:ℝ) < -1) hT).const_mul (C^2)
+  refine IntegrableOn.congr_fun hrpow ?_ measurableSet_Ioi
+  intro s hs
   have hs₀ : 0 ≤ s := hT.le.trans (mem_Ioi.mp hs).le
-  rw [show (-2:ℝ)=-(2:ℝ) by norm_num,Real.rpow_neg hs₀,Real.rpow_two,div_pow,div_eq_mul_inv]
+  change C^2*s^(-2:ℝ) = (C/s)^2
+  rw [show (-2:ℝ) = -(2:ℝ) by norm_num,Real.rpow_neg hs₀,Real.rpow_two,div_pow,div_eq_mul_inv]
 
 /-- Any genuine a.e. normal bank limit of the literal exterior row
 is L² on the far ray. One may use the subsequence from a strong
