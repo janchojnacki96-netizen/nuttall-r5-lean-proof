@@ -14,8 +14,9 @@ theorem physical_upper_angle_strictAnti_near
     (D : PhysicalEndpointInverseCertificate A L r s dlo dhi K)
     {l₀ : ℂ} (hl₀ : l₀ ∈ ball (0:ℂ) s)
     (hGrow : 0 < (D.Z₁ l₀*l₀).im) :
-    ∃ (B : Set ℂ), B ∈ 𝓝 l₀ ∧ ∃ (δ : ℝ), 0 < δ, ∀ l ∈ B,
-      StrictAntiOn (fun θ : ℝ => (D.Z (l*Complex.exp ((θ:ℂ)*I))).re) (Ioo (-δ) δ) := by
+    ∃ (B : Set ℂ), B ∈ 𝓝 l₀ ∧ ∃ (δ : ℝ), 0 < δ ∧
+      (∀ (l : ℂ), l ∈ B →
+        StrictAntiOn (fun θ : ℝ => (D.Z (l*Complex.exp ((θ:ℂ)*I))).re) (Ioo (-δ) δ)) := by
   let rot (l : ℂ) (θ : ℝ) := l*Complex.exp ((θ:ℂ)*I)
   have hc₁ : ContinuousAt D.Z₁ l₀ :=
     (D.second l₀ (ball_subset_closedBall hl₀)).1.continuousAt
@@ -78,9 +79,10 @@ theorem physical_upper_local_wedge_iff_west
     (D : PhysicalEndpointInverseCertificate A L r s dlo dhi K)
     {l₀ : ℂ} (hl₀ : l₀ ∈ ball (0:ℂ) s)
     (hGrow : 0 < (D.Z₁ l₀*l₀).im) :
-    ∃ (B : Set ℂ), B ∈ 𝓝 l₀ ∧ ∃ (δ : ℝ), 0 < δ, ∀ l ∈ B, ∀ a : ℝ, (D.Z l).re = a →
-      ∀ θ : ℝ, θ ∈ Ioo (-δ) δ →
-      (0 < θ ↔ (D.Z (l*Complex.exp ((θ:ℂ)*I))).re < a) := by
+    ∃ (B : Set ℂ), B ∈ 𝓝 l₀ ∧ ∃ (δ : ℝ), 0 < δ ∧
+      (∀ (l : ℂ), l ∈ B → ∀ (a : ℝ), (D.Z l).re = a →
+        ∀ (θ : ℝ), θ ∈ Ioo (-δ) δ →
+        (0 < θ ↔ (D.Z (l*Complex.exp ((θ:ℂ)*I))).re < a)) := by
   obtain ⟨B,hB,δ,hδ,hAnt⟩ := physical_upper_angle_strictAnti_near D hl₀ hGrow
   refine ⟨B,hB,δ,hδ,?_⟩
   intro l hl a ha θ hθ

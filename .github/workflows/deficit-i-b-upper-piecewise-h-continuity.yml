@@ -64,7 +64,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperExitPiecewiseHContinuity.lean"
           src=".ci-source/ci/deficit-i-b-upper-piecewise-h-continuity/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 34210238ebb8120dc39f94644412f935be261fcc
+          test "$(git hash-object "$src")" = 8a6f80efe80a1ee2022895b657bff44844198558
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

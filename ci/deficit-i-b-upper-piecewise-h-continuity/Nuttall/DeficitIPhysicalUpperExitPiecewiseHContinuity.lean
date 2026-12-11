@@ -72,8 +72,12 @@ theorem physical_upper_exit_piecewise_H_continuousAt
   filter_upwards [hpT.eventually hV,hmT.eventually hV] with x hp hm
   change west.piecewise Hp Hm x ∈ V
   by_cases hx : x ∈ west
-  · simpa only [Set.piecewise,if_pos hx] using hp
-  · simpa only [Set.piecewise,if_neg hx] using hm
+  · rw [Set.piecewise,if_pos hx]
+    change Hp x ∈ V at hp
+    exact hp
+  · rw [Set.piecewise,if_neg hx]
+    change Hm x ∈ V at hm
+    exact hm
 
 end
 end Nuttall.DeficitI
