@@ -36,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           pins=".ci-source/ci/deficit-i-b-actual-y2-circle-source-envelope/Y2-REGULAR-CIRCLE-PINS.tsv"
-          test "$(git hash-object "$pins")" = 3faded85fc028728524850c2af4480bfe1809303
+          test "$(git hash-object "$pins")" = 9a0f255d0cb47abca971c7375cce35a0251ee3c1
           test "$(wc -l < "$pins")" = 89
           while IFS=$'\t' read -r kind path sha origin; do
             [[ "$path" =~ ^Nuttall/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]

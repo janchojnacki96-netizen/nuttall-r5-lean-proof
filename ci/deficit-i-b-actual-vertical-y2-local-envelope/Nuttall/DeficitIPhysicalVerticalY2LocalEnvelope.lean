@@ -58,7 +58,7 @@ theorem physical_density_integrable_conjugate_coefficients
     apply hN.congr
     exact Eventually.of_forall fun y => (physicalMomentDensity_height_reflection hEven hDeriv
       (fun x => scaledMellinWeight_schwarz q τ d (physicalMomentPoint a b χ x)) c₀ y).symm
-  apply (Measure.integrable_comp_mul_left_iff g' (by norm_num : (-1:ℝ) ≠ 0)).mp
+  apply (MeasureTheory.integrable_comp_mul_left_iff g' (by norm_num : (-1:ℝ) ≠ 0)).mp
   simpa only [neg_mul,one_mul] using hG
 
 theorem physical_lower_vertical_Y₂_local_envelope
