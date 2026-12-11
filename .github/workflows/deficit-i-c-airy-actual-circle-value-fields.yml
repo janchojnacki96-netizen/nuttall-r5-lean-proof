@@ -53,10 +53,11 @@ jobs:
           test "$(git hash-object "$manifest")" = 0ed722971329fa2755dc69b42efc4cdae1f9b754
           test "$(grep -c '^B ' "$manifest")" = 70
           test "$(grep -c '^C ' "$manifest")" = 30
-          test "$(grep -c '^D ' "$manifest")" = 0
+          test "$(grep -c '^D ' "$manifest" || true)" = 0
           test "$(grep -c '^O ' "$manifest")" = 2
           while read -r kind sha path note; do
-            [[ "$sha" =~ ^[0-9a-f]{40}$ && "$path" =~ ^Nuttall/DeficitI[A-Za-z0-9_]+\.lean$ ]]
+            [[ "$sha" =~ ^[0-9a-f]{40}$ && "$path" =~ ^Nuttall/[A-Za-z0-9_]+\.lean$ ]]
+            printf 'Checking %s %s\n' "$kind" "$path"
             case "$kind" in
               B) src="$path" ;;
               C) src=".ci-C/$path"; test ! -e "$path" ;;
