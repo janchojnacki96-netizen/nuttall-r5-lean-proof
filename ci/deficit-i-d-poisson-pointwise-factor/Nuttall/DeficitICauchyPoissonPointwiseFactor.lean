@@ -40,7 +40,7 @@ theorem cauchyL2Kernel_convolution_continuous {k : ℝ → ℂ}
   have he (s : ℝ) : H (U s) = (k ⋆[ContinuousLinearMap.lsmul ℂ ℂ] (F : ℝ → ℂ)) s := by
     have hU : (U s : ℝ → ℂ) =ᵐ[volume] fun t => F (s+t) :=
       Lp.coeFn_compMeasurePreserving F (hpres s)
-    change (∫ t, k (0-t) • U s t) = ∫ t, k (s-t) • F t
+    simp only [H, convolution_lsmul_swap]
     calc
       _ = ∫ t, k (-t) • F (s+t) := by
         apply integral_congr_ae
@@ -124,6 +124,8 @@ theorem cauchyNormal_full_eq_twicePoisson_pointwise {h : ℝ} (hh : 0 < h)
       _ = (2 : ℂ) • Y x := congrArg ((2 : ℂ) • ·) hb
   have hXc : Continuous X := cauchyL2Kernel_convolution_continuous hk F
   have hYc : Continuous Y := cauchyL2Kernel_convolution_continuous hp G
-  exact congrFun (Measure.eq_of_ae_eq hEa hXc (continuous_const.smul hYc))
+  have hY₂c : Continuous (fun x : ℝ => (2 : ℂ) • Y x) := by
+    simpa only [Pi.smul_apply] using hYc.const_smul (2 : ℂ)
+  exact congrFun (Measure.eq_of_ae_eq hEa hXc hY₂c)
 
 end Nuttall.DeficitI
