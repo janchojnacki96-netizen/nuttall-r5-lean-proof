@@ -26,7 +26,7 @@ private theorem memLp_Ioi_from_compact_front_and_tail
     exact (le_or_gt s T).elim (fun h => Or.inl ⟨(mem_Ioi.mp hs).le,h⟩) Or.inr
   have hDom : volume.restrict (Ioi r) ≤
       volume.restrict (Icc r T)+volume.restrict (Ioi T) :=
-    (Measure.restrict_mono_set _ hSub).trans Measure.restrict_union_le
+    (Measure.restrict_mono_set _ hSub).trans (Measure.restrict_union_le (Icc r T) (Ioi T))
   exact MemLp.mono_measure hDom (hFront.add_measure hTail)
 
 private theorem physicalMellinExteriorRow_tendsto_given_Y₂
@@ -149,7 +149,8 @@ theorem actual_mellin_exterior_D8ray_memLp_of_D1_moments
   have hCoord (x s : ℝ) : physicalMellinTailPoint a b σ x (S s)=ZD s+(x:ℂ) := by
     rcases hσ with hσ|hσ
     · simpa [S,ZD,hσ,add_comm s ρ] using physicalMellinTailPoint_D8Upper a b ρ x s
-    · simpa [S,ZD,hσ,add_comm s ρ] using physicalMellinTailPoint_D8Lower a b ρ x s
+    · have hn : (-1:ℝ)≠1 := by norm_num
+      simpa [S,ZD,hσ,hn,add_comm s ρ] using physicalMellinTailPoint_D8Lower a b ρ x s
   refine ⟨v,k,hk,?_,?_,?_⟩
   · have hShiftLim := hShift.quasiMeasurePreserving.ae hLim
     filter_upwards [hShiftLim] with s hs
