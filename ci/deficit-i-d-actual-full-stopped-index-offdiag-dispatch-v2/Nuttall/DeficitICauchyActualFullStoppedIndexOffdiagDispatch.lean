@@ -180,7 +180,10 @@ theorem d8ActualStoppedContour_offdiagAssignment
     · have hfg : f ≠ g := by
         intro h
         subst g
-        have he : (ix : Fin 1) = jx := Subsingleton.elim _ _
+        have hc : (RR (.inl f)).count = 1 := rfl
+        have hi : ix.val < 1 := by simpa only [hc] using ix.isLt
+        have hj : jx.val < 1 := by simpa only [hc] using jx.isLt
+        have he : ix = jx := Fin.ext (by omega)
         exact hij (by cases he; rfl)
       obtain ⟨T,hT,hTR⟩ := hFF f g hfg
       exact ⟨T,hT.trans hCapFF,hTR⟩

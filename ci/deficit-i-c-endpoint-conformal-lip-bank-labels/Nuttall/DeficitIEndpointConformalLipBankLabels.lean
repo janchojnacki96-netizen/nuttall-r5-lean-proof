@@ -30,7 +30,7 @@ theorem conformalPolarLipNormal_hasDerivAt
   have hN : HasDerivAt (openedLipPhysicalNormal w v σ) (((σ:ℂ)*Complex.I)*v) 0 :=
     ((hMul.mul_const Complex.I).mul_const v).const_add w
   have h0 : w=openedLipPhysicalNormal w v σ 0 := by simp [openedLipPhysicalNormal]
-  have hC := (hF.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt_of_eq hN h0
+  have hC := (hF.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt_of_eq (0 : ℝ) hN h0
   change HasDerivAt (fun t : ℝ => F (openedLipPhysicalNormal w v σ t))
     ((((σ:ℂ)*Complex.I)*v)*derF) 0 at hC
   have hDer : ω*((((σ:ℂ)*Complex.I)*v)*derF)=

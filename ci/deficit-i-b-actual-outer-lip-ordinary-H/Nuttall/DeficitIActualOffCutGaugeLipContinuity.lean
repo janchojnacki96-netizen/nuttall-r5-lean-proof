@@ -53,15 +53,19 @@ theorem actual_off_cut_gauge_and_lip_coefficient_continuousAt
   have hTC : ContinuousAt T w₀ :=
     ((curvedRoot_holomorphic hb hχ hEnds.1 hEnds.2 hRight) w₀ hOff).continuousAt
   have hG : ContinuousAt g w₀ := by
-    exact (by simpa only [nhdsWithin_univ] using
+    change Tendsto g (𝓝 w₀) (𝓝 (g w₀))
+    simpa only [nhdsWithin_univ, g, G] using
       (actual_K_tendsto_exp_gauge_of_root (root:=T) (S:=univ) ell hu hh hRe ha hb₂
-        hDegree hSq (by simpa only [nhdsWithin_univ] using hTC.tendsto)))
+        hDegree hSq (by simpa only [nhdsWithin_univ] using hTC.tendsto))
   let gm := fun w => Complex.exp ((q:ℂ)*(G w (-T w)-ell/2))
   have hSq' : (-T w₀)^2=(w₀-(a:ℂ))^2+(b:ℂ)^2 := by rw [neg_sq,hSq]
   have hGM : ContinuousAt gm w₀ := by
-    exact (by simpa only [nhdsWithin_univ] using
+    change Tendsto gm (𝓝 w₀) (𝓝 (gm w₀))
+    have hnT : Tendsto (fun w => -T w) (𝓝[univ] w₀) (𝓝 (-T w₀)) := by
+      simpa only [nhdsWithin_univ, Pi.neg_apply] using hTC.neg.tendsto
+    simpa only [nhdsWithin_univ, gm, G] using
       (actual_K_tendsto_exp_gauge_of_root (root:=fun w => -T w) (S:=univ) ell hu hh hRe ha hb₂
-        hDegree hSq' (by simpa only [nhdsWithin_univ] using hTC.neg.tendsto)))
+        hDegree hSq' hnT)
   have hG0 : g w₀≠0 := Complex.exp_ne_zero _
   have hEq : β = fun w => (Complex.exp (weightLog d w))⁻¹ * (gm w/g w) := by
     funext w

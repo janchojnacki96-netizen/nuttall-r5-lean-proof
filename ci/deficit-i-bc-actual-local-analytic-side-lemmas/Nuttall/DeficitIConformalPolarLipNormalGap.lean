@@ -46,7 +46,9 @@ theorem rotatedPolarLipGap_hasDerivAt
     have H := (hRe.pow 2).add (hIm.pow 2)
     have hFn : n=(fun t : ℝ => (Z t).re^2+(Z t).im^2) := by
       funext t
-      simp only [n,Complex.sq_norm,Complex.normSq_apply,pow_two]
+      change ‖Z t‖^2=(Z t).re^2+(Z t).im^2
+      have H := Complex.sq_norm (Z t)
+      simpa only [Complex.normSq_apply,pow_two] using H
     rw [hFn]
     convert H using 1 <;> simp only [hr0,hi0] <;> ring
   let θ (t : ℝ) := Θ (n t)-Θ (r^2)

@@ -24,9 +24,9 @@ theorem CauchyPhysicalGraphHeightBudget.upward_tangent_ratio
     (hW : HasDerivAt W v s) (hg : HasDerivAt g xp (W s).im) :
     1/V≤v.im ∧ v.re=xp*v.im := by
   have hIm : HasDerivAt (fun t : ℝ => (W t).im) v.im s :=
-    Complex.imCLM.hasFDerivAt.comp_hasDerivAt hW
+    Complex.imCLM.hasFDerivAt.comp_hasDerivAt s hW
   have hRe : HasDerivAt (fun t : ℝ => (W t).re) v.re s :=
-    Complex.reCLM.hasFDerivAt.comp_hasDerivAt hW
+    Complex.reCLM.hasFDerivAt.comp_hasDerivAt s hW
   have hHi : ∀ᶠ t in 𝓝[>] (0:ℝ), t<L-s :=
     nhdsWithin_le_nhds (Iio_mem_nhds (sub_pos.mpr hs.2))
   have hPos : ∀ᶠ t in 𝓝[>] (0:ℝ), 0<t := self_mem_nhdsWithin

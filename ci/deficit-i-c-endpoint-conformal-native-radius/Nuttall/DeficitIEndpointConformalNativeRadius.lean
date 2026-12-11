@@ -16,7 +16,7 @@ private theorem complex_comp_real_hasDerivAt
     {F : ℂ→ℂ} {g : ℝ→ℂ} {L v : ℂ} {s : ℝ}
     (hF : HasDerivAt F L (g s)) (hg : HasDerivAt g v s) :
     HasDerivAt (fun t : ℝ => F (g t)) (L*v) s := by
-  have H := (hF.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt hg
+  have H := (hF.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt s hg
   change HasDerivAt (fun t : ℝ => F (g t)) (v*L) s at H
   simpa only [mul_comm] using H
 
