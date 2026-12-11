@@ -51,7 +51,8 @@ theorem actual_regular_circle_ambient_tube_tip_guards
       apply Complex.ext <;> simp only [Complex.conj_re,Complex.conj_im,cartPoint_re,cartPoint_im]
     cases lower
     · exact H b
-    · simpa only [B,A,neg_neg] using H (-b)
+    · change conj (cartPoint a (-b)) = cartPoint a b
+      simpa only [neg_neg] using H (-b)
   have hDConj : conj D=C := by rw [← hCConj,Complex.conj_conj]
   have hEvenClosed (y : ℝ) (hy : y ∈ Icc (-b) b) : χ (-y)=χ y := by
     rcases eq_or_lt_of_le hy.1 with he|hl

@@ -1,5 +1,6 @@
 import Nuttall.DeficitILensActualCircleChartGuards
 import Nuttall.DeficitIAiryPhysicalInverseCompact
+import Nuttall.DeficitIAiryActualCircleSectorTable
 import Nuttall.DeficitIPhysicalTipHBoundedFactors
 
 namespace Nuttall.DeficitI

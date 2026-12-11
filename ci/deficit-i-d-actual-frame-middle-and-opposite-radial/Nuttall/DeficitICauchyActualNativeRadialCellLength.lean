@@ -34,11 +34,11 @@ theorem d8LensNativeCellInverseScale_le_curvature_mul_radius
       (2*(u*(134/(C₁*ρ)))/m^2)*ρ := by
     change 2*u*134/(m^2*C₁) = (2*(u*(134/(C₁*ρ)))/m^2)*ρ
     field_simp [hm.ne',hC.ne',hρ.ne'] <;> ring
-  have hb := add_le_add_right ha (u*(134/(C₁*ρ)))
+  have hb : u*(134/(C₁*ρ)) ≤ a+u*(134/(C₁*ρ)) := by linarith only [ha]
   rw [hEq]
   change (2*(u*(134/(C₁*ρ)))/m^2)*ρ ≤ (2*(a+u*(134/(C₁*ρ)))/m^2)*ρ
   exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right
-    (mul_le_mul_of_nonneg_left (by simpa only [zero_add] using hb) (by norm_num)) (sq_nonneg m)) hρ.le
+    (mul_le_mul_of_nonneg_left hb (by norm_num)) (sq_nonneg m)) hρ.le
 
 /-- Literal length of every cell selected by the already checked
 native radial constructor, suitable for mixed compact/ray or
