@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalTipFullSlitSupport.lean"
           src=".ci-source/ci/deficit-i-b-tip-full-slit-support/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "b7602a781abf44cb4af0dc91049c3b49efe83184"
+          test "$(git hash-object "$src")" = "722b679f555b21a7ad49f6dff08a7b78e08b3c1e"
           test "$(git hash-object Nuttall/DeficitIPhysicalChartQuantitativeInverse.lean)" = 02b0ebc38fe53f97552a30003c9523183d4b4db6
           test "$(git hash-object Nuttall/DeficitITruncatedDeformation.lean)" = 20f1d93caa259e188f4574f33bfaa9463e885bf7
           cp -- "$src" "$path"

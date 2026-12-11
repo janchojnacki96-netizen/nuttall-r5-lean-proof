@@ -50,7 +50,9 @@ theorem physical_chart_slit_disk_preconnected {s : ℝ} (hs : 0 < s) :
         change α*z.im+β*y.im ≠ 0
         rw [hzi,mul_zero,zero_add]
         exact mul_ne_zero hβ₀ hyim
-  exact (hstar.isPathConnected hz).isPreconnected
+  have hPath : IsPathConnected (closedBall (0:ℂ) s ∩ Complex.slitPlane) :=
+    hstar.isPathConnected hz
+  exact (IsPathConnected.isConnected hPath).2
 
 /-- The normalized upper chart sends the true upward vertical
 direction into the OPEN right half-plane, not across its negative slit. -/
