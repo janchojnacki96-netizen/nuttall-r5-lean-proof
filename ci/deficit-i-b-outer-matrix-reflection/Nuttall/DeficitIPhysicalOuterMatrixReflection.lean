@@ -26,7 +26,7 @@ basis defining the literal outer model. In particular the reflected
 quarter root is reciprocal to the conjugated one. -/
 theorem outer0_reflection_reciprocal (g : ℂ) :
     (outer0 g).map conj = outer0 ((conj g)⁻¹) := by
-  have hTwo : conj (2:ℂ) = 2 := by norm_num
+  have hTwo : conj (2:ℂ) = 2 := by simp only [Complex.conj_ofNat]
   apply Matrix.ext
   intro i j
   fin_cases i <;> fin_cases j <;>

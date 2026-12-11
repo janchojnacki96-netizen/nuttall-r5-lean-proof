@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalOuterMatrixReflection.lean"
           src=".ci-source/ci/deficit-i-b-outer-matrix-reflection/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 50437039d2cf63f59e4d088524628fa473adb29b
+          test "$(git hash-object "$src")" = e2f565593fb1ec761e8f1b7d9ad97635aa6739d6
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitIOuterModel.lean)" = 3c323e7379f06bccc5e45d2259954c7fc1152a8f
       - name: Confirm exact source and install Lean
