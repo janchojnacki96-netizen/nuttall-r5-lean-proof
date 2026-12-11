@@ -12,7 +12,7 @@ namespace Nuttall.DeficitI
 open Complex Metric Set
 open Nuttall.DeficitI.TruncatedDeformation Nuttall.DeficitI.CurvedRoot
 open Nuttall.DeficitI.LowerEndpointGraph Nuttall.DeficitI.PhysicalPhaseAdapter
-open Nuttall.DeficitI.OuterLog
+open Nuttall.DeficitI.OuterLog Nuttall.DeficitI.VerticalRoot
 
 noncomputable section
 
@@ -40,9 +40,9 @@ theorem exists_actual_mellin_scalar_caps_on_compact
     unfold radicand
     fun_prop
   obtain ⟨M,hM⟩ := hK.bddAbove_image hRadCont.norm.continuousOn
-  let E : Set (ℂ×ℂ) := (K ×ˢ closedBall (0:ℂ) (max 1 M)) ∩
+  let E : Set (ℂ × ℂ) := (K ×ˢ closedBall (0:ℂ) (max 1 M)) ∩
     {z | z.2^2=radicand a b z.1}
-  have hClosed : IsClosed {z : ℂ×ℂ | z.2^2=radicand a b z.1} :=
+  have hClosed : IsClosed {z : ℂ × ℂ | z.2^2=radicand a b z.1} :=
     isClosed_eq (continuous_snd.pow 2) (hRadCont.comp continuous_fst)
   have hE : IsCompact E := (hK.prod (isCompact_closedBall _ _)).inter_right hClosed
   have hMember (w : ℂ) (hw : w∈K) (T : ℂ) (hT : T^2=radicand a b w) :
@@ -56,10 +56,10 @@ theorem exists_actual_mellin_scalar_caps_on_compact
       have hp : 0<‖T‖ := zero_lt_one.trans h₁
       nlinarith only [hN,h₂,mul_pos (sub_pos.mpr h₁) hp]
     exact ⟨⟨hw,by simpa only [mem_closedBall,dist_zero_right] using Hr⟩,hT⟩
-  let g (z : ℂ×ℂ) := localG u h R lam ε z.1 (rootSheet a u z.1 z.2)
-  have hG (s : ℂ×ℂ) (hs : s.1∈K) (hSq : s.2^2=radicand a b s.1) :
+  let g (z : ℂ × ℂ) := localG u h R lam ε z.1 (rootSheet a u z.1 z.2)
+  have hG (s : ℂ × ℂ) (hs : s.1∈K) (hSq : s.2^2=radicand a b s.1) :
       ContinuousAt g s := by
-    let P (z : ℂ×ℂ) := rootSheet a u z.1 z.2
+    let P (z : ℂ × ℂ) := rootSheet a u z.1 z.2
     have hp : ContinuousAt P s := by
       unfold P rootSheet
       fun_prop
@@ -68,19 +68,19 @@ theorem exists_actual_mellin_scalar_caps_on_compact
       Complex.mem_slitPlane_iff.mpr (Or.inr hIm)
     have h1 : 1-P s∈Complex.slitPlane := Complex.mem_slitPlane_iff.mpr
       (Or.inr (by simpa only [Complex.sub_im,Complex.one_im,zero_sub] using neg_ne_zero.mpr hIm))
-    have hLog : ContinuousAt (fun z : ℂ×ℂ => Complex.log (P z)) s := hp.clog hP
-    have hOne : ContinuousAt (fun z : ℂ×ℂ => Complex.log (1-P z)) s := by
+    have hLog : ContinuousAt (fun z : ℂ × ℂ => Complex.log (P z)) s := hp.clog hP
+    have hOne : ContinuousAt (fun z : ℂ × ℂ => Complex.log (1-P z)) s := by
       exact (continuousAt_const.sub hp).clog h1
-    change ContinuousAt (fun z : ℂ×ℂ =>
+    change ContinuousAt (fun z : ℂ × ℂ =>
       (((2/R-ε)*u:ℝ):ℂ)*P z + (2-(ε:ℂ)*z.1)*Complex.log (1-P z) -
         (lam:ℂ)*Complex.log (P z) + (lam*Real.log h:ℝ) - (ε*h:ℝ)) s
     fun_prop
-  let invSheet (z : ℂ×ℂ) : ℂ×ℂ := (z.1,-z.2)
+  let invSheet (z : ℂ × ℂ) : ℂ × ℂ := (z.1,-z.2)
   have hInv : Continuous invSheet := continuous_fst.prodMk continuous_snd.neg
-  let φ (z : ℂ×ℂ) : ℂ := g z - g (invSheet z)
-  let gq (z : ℂ×ℂ) : ℂ := (q:ℂ)*(g z-ell/2)
-  let f (z : ℂ×ℂ) : ℂ := Complex.exp (weightLog d z.1)
-  have hLocal (z : ℂ×ℂ) (hz : z∈E) :
+  let φ (z : ℂ × ℂ) : ℂ := g z - g (invSheet z)
+  let gq (z : ℂ × ℂ) : ℂ := (q:ℂ)*(g z-ell/2)
+  let f (z : ℂ × ℂ) : ℂ := Complex.exp (weightLog d z.1)
+  have hLocal (z : ℂ × ℂ) (hz : z∈E) :
       ContinuousAt gq z ∧ ContinuousAt φ z ∧ ContinuousAt f z := by
     have hzK : z.1∈K := hz.1.1
     have hSq : z.2^2=radicand a b z.1 := hz.2
@@ -88,9 +88,9 @@ theorem exists_actual_mellin_scalar_caps_on_compact
     have hnSq : (-z.2)^2=radicand a b z.1 := by simpa using hSq
     have hG₂ : ContinuousAt (fun w => g (invSheet w)) z :=
       (hG (invSheet z) hzK hnSq).tendsto.comp hInv.continuousAt.tendsto
-    have hF : ContinuousAt (fun w : ℂ×ℂ => weightLog d w.1) z :=
+    have hF : ContinuousAt (fun w : ℂ × ℂ => weightLog d w.1) z :=
       (weightLog_hasDerivAt hd (hKphys z.1 hzK).2.2.2).continuousAt.tendsto.comp
-        (continuous_fst.continuousAt : ContinuousAt (fun w : ℂ×ℂ => w.1) z).tendsto
+        (continuous_fst.continuousAt : ContinuousAt (fun w : ℂ × ℂ => w.1) z).tendsto
     refine ⟨?_,?_,hF.cexp⟩
     · unfold gq
       fun_prop

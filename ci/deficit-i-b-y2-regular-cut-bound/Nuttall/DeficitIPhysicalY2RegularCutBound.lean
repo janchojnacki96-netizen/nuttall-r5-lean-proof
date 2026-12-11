@@ -63,11 +63,16 @@ theorem physicalY2_regular_cut_locally_bounded
   apply (norm_add_le _ _).trans
   refine add_le_add ?_ ht
   rcases lt_or_gt_of_ne hNe with hWest | hEast
-  · rw [B.2.2.1 w hw hWest]
+  · have hEq : k * graphUpward (K w) L R χ χ' = T w := B.2.2.1 w hw hWest
+    change ‖k * graphUpward (K w) L R χ χ'‖ ≤ _
+    rw [hEq]
     exact hTw.le.trans (le_max_left _ _)
   · have hl : c-η < w.im := by linarith [(abs_le.mp hh).1]
     have hr : w.im < c+η := by linarith [(abs_le.mp hh).2]
-    rw [B.2.2.2 w hw hl hr hEast hRight]
+    have hEq : k * graphUpward (K w) L R χ χ' = T w - F w :=
+      B.2.2.2 w hw hl hr hEast hRight
+    change ‖k * graphUpward (K w) L R χ χ'‖ ≤ _
+    rw [hEq]
     exact hFw.le.trans (le_max_right _ _)
 
 end

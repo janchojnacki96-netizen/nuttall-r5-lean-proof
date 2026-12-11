@@ -47,7 +47,7 @@ jobs:
           }
           case "$AUDIT_TARGET" in
             actual-detour)
-              stage deficit-i-b-cauchy-weighted-ae-derivative DeficitICauchyWeightedAEDerivative 24b9baa0fef825cff9389a817e107a8ad6f9e936
+              stage deficit-i-b-cauchy-weighted-ae-derivative DeficitICauchyWeightedAEDerivative 3b1d772e5df91db52660dbc2eab31c034d6e2fed
               ;;
             *) exit 1 ;;
           esac

@@ -154,7 +154,6 @@ theorem d8ActualStoppedLip_nativeSourceCover
     have hMidUnion : ((graphPoint gL '' Icc lL rL) ∪ (graphPoint c '' Icc rL (-rU))) ∪
         (graphPoint gU '' Icc (-rU) (-lU)) = ⋃ j, (MM j).closedSource :=
       hMidData.image_union.symm.trans hMid.symm
-    dsimp only at hWalk
     rw [hWalk,hMidUnion,←hUnionL',←hUnionU',hRest]
     ext z
     simp only [Set.mem_union]

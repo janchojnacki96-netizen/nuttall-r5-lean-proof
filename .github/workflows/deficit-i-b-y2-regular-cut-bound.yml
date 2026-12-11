@@ -49,7 +49,7 @@ jobs:
             regular-bound)
               stage deficit-i-b-c-physical-rows DeficitIPhysicalY2TipSplit b1932d407a06227ffa26e2f512ef6e6de4c40ce6
               stage deficit-i-b-y2-regular-cut-split DeficitIPhysicalY2RegularCutSplit b393b7ba1cb9e91e8cce59dd0c260e57dcac916b
-              stage deficit-i-b-y2-regular-cut-bound DeficitIPhysicalY2RegularCutBound c8bb31293aee3f46f9a14533c53d74b9bf53be98
+              stage deficit-i-b-y2-regular-cut-bound DeficitIPhysicalY2RegularCutBound 35ac3c6af3bcff420541620be48d5a5ef03a915b
               ;;
             *) exit 1 ;;
           esac

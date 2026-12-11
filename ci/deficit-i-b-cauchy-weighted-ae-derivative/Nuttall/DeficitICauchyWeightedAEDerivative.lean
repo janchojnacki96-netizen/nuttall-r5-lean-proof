@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.Tactic
 
@@ -62,7 +63,7 @@ theorem cauchy_weighted_integral_hasDerivAt_of_ae_gap
     intro w hw
     have hPos : 0 < δ/2 := by positivity
     have hSq : (δ/2)^2 ≤ ‖γ y-w‖^2 :=
-      pow_le_pow_left₀ hPos.le (hGap w hw y) _
+      pow_le_pow_left₀ hPos.le (hGap w hw y hy) _
     change ‖g y/(γ y-w)^2‖ ≤ _
     rw [norm_div,norm_pow]
     calc
