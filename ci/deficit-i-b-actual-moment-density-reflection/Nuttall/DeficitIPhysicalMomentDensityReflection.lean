@@ -25,7 +25,7 @@ theorem physicalMomentPoint_height_reflection {a b : ℝ} {χ : ℝ → ℝ}
     rw [physicalMomentPoint, if_neg hm, physicalMomentPoint, if_neg hy]
     apply Complex.ext <;> simp [cartPoint_re,cartPoint_im]
 
-/-- Interior derivative parity follows locally from true height reflection.
+/- Interior derivative parity follows locally from true height reflection.
 The derivative at either endpoint is not used in the physical tangent. -/
 set_option backward.isDefEq.respectTransparency false in
 theorem physicalHeightDeriv_reflection {b y : ℝ} {χ χ' : ℝ → ℝ}

@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalExteriorRootReflection.lean"
           src=".ci-source/ci/deficit-i-b-actual-exterior-root-reflection/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 885a9529fba2f78162e70c335a5a01fc473ea3e1
+          test "$(git hash-object "$src")" = d038afbbe7efebf06fbe6b5894a6cc5ad7b4ab29
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalExteriorGReflection.lean"
           src=".ci-source/ci/deficit-i-b-actual-exterior-g-reflection/$path"

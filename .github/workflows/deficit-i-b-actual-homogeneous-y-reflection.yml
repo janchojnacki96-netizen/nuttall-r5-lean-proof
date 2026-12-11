@@ -52,7 +52,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalMomentDensityReflection.lean"
           src=".ci-source/ci/deficit-i-b-actual-moment-density-reflection/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 785af1aa40a60564a24891ea8b84f08bf865d144
+          test "$(git hash-object "$src")" = a645bf80eca6f791341ae4c47e18a8cc4b6f5954
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

@@ -61,7 +61,7 @@ theorem curvedGamma_upper_exterior_reflection {a b : ℝ} {χ : ℝ → ℝ} {w 
   unfold principalQuarter
   rw [Complex.log_inv _ harg', Complex.log_conj _ harg, neg_div, Complex.exp_neg,
     ← Complex.exp_conj]
-  simp [map_div₀]
+  simp [map_div₀, Complex.conj_ofNat]
 
 /-- Actual selected outer root, not merely its square, at conjugate
 points on the exterior. In particular this holds on open neighborhoods
