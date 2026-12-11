@@ -93,9 +93,9 @@ jobs:
           LEAN_DECLS: ${{ matrix.decls }}
         run: |
           set -euo pipefail
-          lake build "$LEAN_MODULE"
+          for module in $LEAN_MODULE; do lake build "$module"; done
           {
-            printf 'import %s\n' "$LEAN_MODULE"
+            for module in $LEAN_MODULE; do printf 'import %s\n' "$module"; done
             for decl in $LEAN_DECLS; do
               printf '#check %s\n#print axioms %s\n' "$decl" "$decl"
             done
