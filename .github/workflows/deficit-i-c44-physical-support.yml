@@ -48,7 +48,7 @@ jobs:
           test "$(git -C .ci-D rev-parse HEAD)" = d2c23e4e53d43cee8f6fde20bd205283438d7a61
           support=".ci-source/ci/deficit-i-c44-physical-support"
           manifest="$support/c44-physical-support-union.sha1"
-          test "$(git hash-object "$manifest")" = 8ea0e1fc4774dc8452145f6ac77011df82659e79
+          test "$(git hash-object "$manifest")" = ff2fca15843803e0bf99c2fdd30fa512931c887d
           test "$(grep -c '^B ' "$manifest")" = 36
           test "$(grep -c '^C ' "$manifest")" = 7
           test "$(grep -c '^D ' "$manifest")" = 43

@@ -230,7 +230,8 @@ theorem physical_model_support_signed_decay
     hCsmall hExit₀ hExitDist hl hφ
   refine ⟨hOff,hLower,?_⟩
   intro N hN
-  rw [Complex.norm_exp,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+  simp only [Complex.norm_exp,Complex.mul_re,Complex.neg_re,Complex.neg_im,
+    Complex.ofReal_re,Complex.ofReal_im,neg_zero,zero_mul,sub_zero]
   exact Real.exp_le_exp.mpr (by
     have hn := mul_le_mul_of_nonneg_left hLower hN
     nlinarith only [hn])
