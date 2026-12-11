@@ -20,7 +20,7 @@ principal slit plane at the target, so the literal gauge is
 continuous across the vertical source ray. -/
 theorem physicalMellinOuterExponential_continuousAt_vertical
     {a b u h R lam ε q y : ℝ} {χ : ℝ→ℝ}
-    (hb : 0<b) (hu : 0<u) (hy : b<|y|)
+    (hb : 0<b) (hu : 0<u) (hy : b < |y|)
     (hc : ContinuousOn χ (Icc (-b) b)) (hL : χ (-b)=a) (hR : χ b=a)
     (hχ : ∀ y ∈ Ioo (-b) b, a<χ y) (ell : ℂ) :
     ContinuousAt (physicalMellinOuterExponential a b u h R lam ε q χ ell) (cartPoint a y) := by
@@ -104,7 +104,7 @@ theorem physicalMellinOuterExponential_continuousAt_tail
     (hχ : ∀ y ∈ Ioo (-b) b, a<χ y) (ell : ℂ) :
     ContinuousAt (physicalMellinOuterExponential a b u h R lam ε q χ ell)
       (physicalMellinTailPoint a b σ 0 s) := by
-  have hY : b<|σ*(b+s)| := by
+  have hY : b < |σ*(b+s)| := by
     have H := physicalMellinTailPoint_abs_im (a:=a) (x:=0) DP.b_pos.le hs.le hσ
     simp only [physicalMellinTailPoint,cartPoint_im] at H
     rw [H]

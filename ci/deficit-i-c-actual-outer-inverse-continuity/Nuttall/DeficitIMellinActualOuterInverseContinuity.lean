@@ -41,7 +41,12 @@ theorem actual_mellin_szegoFunction_analytic_off_cut
   have hPhalf : Convex ℝ {z : ℂ | a/2<z.re} :=
     convex_halfSpace_gt (f:=fun z : ℂ => z.re) Complex.reCLM.toLinearMap.isLinear _
   have hPconv : Convex ℝ P := hPhalf.inter (convex_ball _ _)
-  have hPQ : P⊆Q := fun _ hz => ⟨hz.1.le,ball_subset_closedBall hz.2⟩
+  have hPQ : P⊆Q := by
+    intro z hz
+    have hzRe : a/2<z.re := hz.1
+    refine ⟨?_,ball_subset_closedBall hz.2⟩
+    change a/2≤z.re
+    exact hzRe.le
   have hQclosed : IsClosed Q :=
     (isClosed_le continuous_const Complex.continuous_re).inter Metric.isClosed_closedBall
   have hQcompact : IsCompact Q :=
@@ -99,8 +104,12 @@ theorem actual_mellin_outerModelInv_continuousAt_off_cut
       hw).continuousAt
   have hDg : ContinuousAt (fun z => gaugeInv (D z)) w :=
     (defI_gaugeInv_continuousAt hD₀).comp hD
-  have hGg : ContinuousAt (fun z => gaugeInv ((Γ z)⁻¹)) w :=
-    (defI_gaugeInv_continuousAt (inv_ne_zero hΓ₀)).comp (hΓ.inv₀ hΓ₀)
+  have hInvΓ : ContinuousAt (fun z : ℂ => (Γ z)⁻¹) w := hΓ.inv₀ hΓ₀
+  have hGauge : ContinuousAt (fun z : ℂ => gaugeInv z) ((Γ w)⁻¹) :=
+    defI_gaugeInv_continuousAt (z:=((Γ w)⁻¹)) (inv_ne_zero hΓ₀)
+  have hCompose : ContinuousAt ((fun z : ℂ => gaugeInv z) ∘ (fun z : ℂ => (Γ z)⁻¹)) w :=
+    hGauge.comp hInvΓ
+  have hGg : ContinuousAt (fun z : ℂ => gaugeInv ((Γ z)⁻¹)) w := hCompose
   refine ⟨?_,outerModel_det _ _ _ hDinf hΓ₀ hD₀⟩
   change ContinuousAt (fun z => gaugeInv (D z)*outer0 ((Γ z)⁻¹)*gauge Dinf) w
   unfold outer0
