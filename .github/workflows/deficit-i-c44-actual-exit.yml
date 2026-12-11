@@ -48,10 +48,10 @@ jobs:
           test "$(git -C .ci-D rev-parse HEAD)" = d2c23e4e53d43cee8f6fde20bd205283438d7a61
           support=".ci-source/ci/deficit-i-c44-actual-exit"
           manifest="$support/c44-actual-exit-overlay.sha1"
-          test "$(git hash-object "$manifest")" = 74e79f00b9caae7361aa5f0d16a1388acfec7e90
+          test "$(git hash-object "$manifest")" = abe21afc91a9510bf539b39d9e5388d026e4674d
           test "$(grep -c '^B ' "$manifest")" = 22
           test "$(grep -c '^C ' "$manifest")" = 4
-          test "$(grep -c '^D ' "$manifest")" = 21
+          test "$(grep -c '^D ' "$manifest")" = 43
           test "$(grep -c '^O ' "$manifest")" = 1
           while read -r kind hash path name || [[ -n "$kind" ]]; do
             [[ "$path" =~ ^Nuttall/[A-Za-z0-9_]+\.lean$ ]]

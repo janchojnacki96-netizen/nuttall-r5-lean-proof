@@ -24,8 +24,9 @@ theorem physicalInverseWeight_cap_of_tube128
   have h128 : 128 ≤ d*A.re := by simpa [Complex.mul_re] using hW.1.le
   have hL : ContinuousAt (weightLog d) A := (weightLog_hasDerivAt hd h128).continuousAt
   let f := fun w => Complex.exp (-weightLog d w)
-  have hF : ContinuousAt f A :=
-    (Complex.hasDerivAt_exp _).continuousAt.comp A hL.neg
+  have hF : ContinuousAt f A := by
+    change ContinuousAt (Complex.exp ∘ fun w => -weightLog d w) A
+    exact (Complex.hasDerivAt_exp _).continuousAt.comp hL.neg
   obtain ⟨r,hr,hNear⟩ := Metric.continuousAt_iff.mp hF 1 (by norm_num)
   refine ⟨r,hr,?_⟩
   intro w hw

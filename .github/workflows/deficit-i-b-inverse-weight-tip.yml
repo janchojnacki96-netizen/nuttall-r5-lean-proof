@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalInverseWeightTip.lean"
           src=".ci-source/ci/deficit-i-b-inverse-weight-tip/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "731660720c53e27e882f1196d5b6f5ee1d7605e8"
+          test "$(git hash-object "$src")" = "9ff7d01534a5834a1596d9126adacf5d11b31a21"
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
