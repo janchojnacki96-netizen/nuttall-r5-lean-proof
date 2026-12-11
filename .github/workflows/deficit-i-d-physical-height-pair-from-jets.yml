@@ -37,12 +37,12 @@ jobs:
           path="Nuttall/DeficitICauchyPhysicalHeightPairFromJets.lean"
           src=".ci-source/ci/deficit-i-d-physical-height-pair-from-jets/Nuttall/DeficitICauchyPhysicalHeightPairFromJets.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = f0749f5741ce39b9444a16bcc7d6bf1f4f8f7941
+          test "$(git hash-object "$src")" = 6bcfd66eaf03dfc5a1c1599aa483715b2b60ed30
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchySignedHeightArclength.lean"
           src=".ci-source/ci/deficit-i-d-signed-height-arclength/Nuttall/DeficitICauchySignedHeightArclength.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 3d011e67f942b9d53683190d238066e4b98630d5
+          test "$(git hash-object "$src")" = b213c83a3c2067cc7093c7306f0b8c8eb45e32b0
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchyHeightCompactTaylor.lean"
           src=".ci-source/ci/deficit-i-d-height-compact-taylor/Nuttall/DeficitICauchyHeightCompactTaylor.lean"

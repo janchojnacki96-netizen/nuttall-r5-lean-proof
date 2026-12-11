@@ -58,19 +58,19 @@ theorem cauchyHeightPair_arclength_of_height
     (hRow : ∀ f : Lp ℂ 2 μ, (T f : ℝ → ℂ) =ᵐ[μ]
       fun s => ∫ t, cauchyHeightPairKernel g g₁ d ε σ s t*f t ∂μ) :
     let ν := cauchyHeightGraphArclengthMeasure μ g₁
-    let λ := cauchyHeightGraphArclengthMeasure μ m
-    ∃ R : Lp ℂ 2 ν →L[ℂ] Lp ℂ 2 λ,
+    let μt := cauchyHeightGraphArclengthMeasure μ m
+    ∃ R : Lp ℂ 2 ν →L[ℂ] Lp ℂ 2 μt,
       ‖R‖ ≤ Real.sqrt V*M ∧
-      ∀ f : Lp ℂ 2 ν, (R f : ℝ → ℂ) =ᵐ[λ]
+      ∀ f : Lp ℂ 2 ν, (R f : ℝ → ℂ) =ᵐ[μt]
         fun s => ∫ t, cauchyHeightPairUnitKernel g g₁ d ε σ s t*f t ∂ν := by
-  intro ν λ
+  intro ν μt
   have hSource : μ ≤ ν := calc
     μ = μ.withDensity (fun _ => 1) := by rw [withDensity_const,one_smul]
     _ ≤ ν := withDensity_mono <| Filter.Eventually.of_forall fun t => by
       have H := ENNReal.ofReal_le_ofReal (cauchyHeightGraphSpeed_ge_one (g₁ t))
       simpa using H
-  have hTarget : λ ≤ ENNReal.ofReal V • μ := calc
-    λ ≤ μ.withDensity (fun _ => ENNReal.ofReal V) := withDensity_mono <|
+  have hTarget : μt ≤ ENNReal.ofReal V • μ := calc
+    μt ≤ μ.withDensity (fun _ => ENNReal.ofReal V) := withDensity_mono <|
       hm.mono fun _ hs => ENNReal.ofReal_le_ofReal hs
     _ = _ := withDensity_const _
   obtain ⟨E,hE,hER⟩ := cauchyLp_measureComparison (μ := ν) (ν := μ)

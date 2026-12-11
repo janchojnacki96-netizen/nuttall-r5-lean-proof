@@ -32,15 +32,15 @@ theorem cauchyPhysicalHeightPair_of_jets
     (hGap : ∀ t ∈ Icc a b, c*ρ ≤ ε*(k t-g t) ∧ ε*(k t-g t) ≤ C*ρ) :
     let μ := (volume : Measure ℝ).restrict (Icc a b)
     let ν := cauchyHeightGraphArclengthMeasure μ (fun t => deriv g (d8HeightClamp a b t))
-    let λ := cauchyHeightGraphArclengthMeasure μ (fun t => deriv k (d8HeightClamp a b t))
+    let μt := cauchyHeightGraphArclengthMeasure μ (fun t => deriv k (d8HeightClamp a b t))
     let c₀ := c/(1+B^2)
     let A := C*(2+(2*(B*C)^2+1)/(c₀^2))
-    ∃ T : Lp ℂ 2 ν →L[ℂ] Lp ℂ 2 λ,
+    ∃ T : Lp ℂ 2 ν →L[ℂ] Lp ℂ 2 μt,
       ‖T‖ ≤ Real.sqrt (B+1) *
         (A*‖σ‖+‖cauchyArcCauchyScale σ‖*(K+(B+1)*K/2)*(b-a)) ∧
-      ∀ f : Lp ℂ 2 ν, (T f : ℝ → ℂ) =ᵐ[λ]
+      ∀ f : Lp ℂ 2 ν, (T f : ℝ → ℂ) =ᵐ[μt]
         fun s => ∫ t, cauchyPhysicalHeightUnitKernel g k σ s t*f t ∂ν := by
-  intro μ ν λ c₀ A
+  intro μ ν μt c₀ A
   let S := Icc a b
   let gc (y : ℝ) := g (d8HeightClamp a b y)
   let kc (y : ℝ) := k (d8HeightClamp a b y)
@@ -85,7 +85,7 @@ theorem cauchyPhysicalHeightPair_of_jets
     (hMem.mono fun s hs => (hVel s hs).2) H hH hHRow
   refine ⟨T,hT,?_⟩
   intro f
-  have hMS : ∀ᵐ s ∂λ, s ∈ S := hMem.filter_mono
+  have hMS : ∀ᵐ s ∂μt, s ∈ S := hMem.filter_mono
     (withDensity_absolutelyContinuous μ (fun t =>
       ENNReal.ofReal ‖cauchyHeightGraphVelocity (n t)‖)).ae_le
   have hMT : ∀ᵐ t ∂ν, t ∈ S := hMem.filter_mono
