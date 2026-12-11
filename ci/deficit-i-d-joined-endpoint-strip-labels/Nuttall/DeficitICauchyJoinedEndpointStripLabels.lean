@@ -128,10 +128,11 @@ theorem d8JoinedPhysical_endpointHorizontal_labels_of_strip
   refine ⟨?_,?_,hIm,?_⟩
   · simpa only [sub_eq_add_neg,neg_neg,hA'] using hMa
   · simpa only [hB'] using hMb
-  rw [endpointHorizontalStripRegion_eq_signed_height,openedGraphLipRegion,hlCmp,hrCmp,hcCmp]
+  rw [endpointHorizontalStripRegion_eq_signed_height,openedGraphLipRegion]
+  simp only [hlCmp,hrCmp,hcCmp]
   change (if -μ < F e ∧ F e<0 then some true else if 0<F e ∧ F e<μ then some false else none) =
     (if e<a ∨ b<e then none else if e<0 then some true else some false)
-  rw [haF,hFz,hzF,hFb]
+  simp only [haF,hFz,hzF,hFb]
   by_cases hOut : e<a ∨ b<e
   · rcases hOut with hl|hr
     · have hNa : ¬ a<e := not_lt_of_ge hl.le
