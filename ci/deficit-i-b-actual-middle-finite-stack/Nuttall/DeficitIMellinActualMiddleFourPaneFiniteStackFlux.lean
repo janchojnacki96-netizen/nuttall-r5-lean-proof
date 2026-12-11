@@ -2,7 +2,7 @@ import Nuttall.DeficitIMellinActualAdjacentMiddleFourPaneFlux
 
 namespace Nuttall.DeficitI
 open Complex Filter Set MeasureTheory HomogeneousRow TruncatedDeformation CurvedRoot
-open PhysicalCutClearance OuterLog SzegoLocalTubeBound Finset
+open PhysicalCutClearance OuterLog SzegoLocalTubeBound
 open scoped Topology Matrix BigOperators
 noncomputable section
 
@@ -66,10 +66,10 @@ theorem actual_mellin_middle_four_pane_finite_stack_flux
       let mass := fun a b => m (S a b gL lipL) (raw none) +
         m (S a b lipL χ) (raw (some true)) + m (S a b χ lipR) (raw (some false)) +
         m (S a b lipR gR) (raw none)
-      (∑ i ∈ range (n+1), mass (height i) (height (i+1))) =
+      (∑ i ∈ Finset.range (n+1), mass (height i) (height (i+1))) =
         hor4 (height 0) (height 1) (height 0) -
         hor4 (height n) (height (n+1)) (height (n+1)) +
-        ∑ i ∈ range (n+1), vert (height i) (height (i+1)) := by
+        ∑ i ∈ Finset.range (n+1), vert (height i) (height (i+1)) := by
   intro ε d ell gL gR lipL lipR S H hdEq hA hCal hg j raw AL AR Wt hor hor4 edge frame vert m mass
   classical
   have hSub (i k : ℕ) (hk : k≤n+1) :

@@ -3,7 +3,7 @@ import Nuttall.DeficitIMellinActualMiddleLensSharedHorizontalFlux
 
 namespace Nuttall.DeficitI
 open Complex Filter Set MeasureTheory HomogeneousRow TruncatedDeformation CurvedRoot
-open PhysicalCutClearance OuterLog SzegoLocalTubeBound Finset
+open PhysicalCutClearance OuterLog SzegoLocalTubeBound
 open scoped Topology Matrix BigOperators
 noncomputable section
 
