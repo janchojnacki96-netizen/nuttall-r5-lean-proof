@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalGTipPair.lean"
           src=".ci-source/ci/deficit-i-b-physical-g-tip-pair/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "12ef036bb6d16edda9770e001a4df308cf589241"
+          test "$(git hash-object "$src")" = "17235d81449219aa0bf079307c09caadd7a59058"
           test "$(git hash-object Nuttall/DeficitIRightStripPhase.lean)" = 86c89308952b4ceebf16d848a80df7faedc4263a
           test "$(git hash-object Nuttall/DeficitICurvedRoot.lean)" = 1e2e77f8c783e0bde0d4fd702d888d3c0bf11fcf
           cp -- "$src" "$path"

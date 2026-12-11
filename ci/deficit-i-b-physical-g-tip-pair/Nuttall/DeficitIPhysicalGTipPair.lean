@@ -6,7 +6,8 @@ both true sheets. We take continuity in the independent variables
 (w,T), not continuity of the chosen root across its curved cut. -/
 namespace Nuttall.DeficitI
 
-open Complex Metric Set
+open Complex Filter Metric Set
+open scoped Topology
 open Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.PhysicalPhaseAdapter
 open Nuttall.DeficitI.LowerEndpointGraph
@@ -63,12 +64,16 @@ theorem physicalOrientedG_continuousAt_tip_pair {a b u h R lam ε : ℝ}
     · simpa only [neg_mul,one_mul,Complex.neg_im,neg_ne_zero] using hpIm
   have harg₁ : ContinuousAt (fun x => 1-p x) x₀ := continuousAt_const.sub hcp
   have harg₂ : ContinuousAt (fun x => s*p x) x₀ := continuousAt_const.mul hcp
-  have hlog₁ : ContinuousAt (fun x => Complex.log (1-p x)) x₀ := by
-    change ContinuousAt (Complex.log ∘ fun x => 1-p x) x₀
-    exact (Complex.hasDerivAt_log hp₁S).continuousAt.comp harg₁
-  have hlog₂ : ContinuousAt (fun x => Complex.log (s*p x)) x₀ := by
-    change ContinuousAt (Complex.log ∘ fun x => s*p x) x₀
-    exact (Complex.hasDerivAt_log hpS).continuousAt.comp harg₂
+  have hOut₁ : Tendsto Complex.log (𝓝 (1-p x₀)) (𝓝 (Complex.log (1-p x₀))) :=
+    (Complex.hasDerivAt_log hp₁S).continuousAt
+  have hIn₁ : Tendsto (fun x => 1-p x) (𝓝 x₀) (𝓝 (1-p x₀)) := harg₁
+  have hLogComp₁ := hOut₁.comp hIn₁
+  have hlog₁ : ContinuousAt (fun x => Complex.log (1-p x)) x₀ := hLogComp₁
+  have hOut₂ : Tendsto Complex.log (𝓝 (s*p x₀)) (𝓝 (Complex.log (s*p x₀))) :=
+    (Complex.hasDerivAt_log hpS).continuousAt
+  have hIn₂ : Tendsto (fun x => s*p x) (𝓝 x₀) (𝓝 (s*p x₀)) := harg₂
+  have hLogComp₂ := hOut₂.comp hIn₂
+  have hlog₂ : ContinuousAt (fun x => Complex.log (s*p x)) x₀ := hLogComp₂
   have hw : ContinuousAt (fun x : ℂ × ℂ => x.1) x₀ := continuous_fst.continuousAt
   have hm : ContinuousAt (fun x : ℂ × ℂ => 2-(ε:ℂ)*x.1) x₀ :=
     continuousAt_const.sub (continuousAt_const.mul hw)

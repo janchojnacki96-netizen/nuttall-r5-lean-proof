@@ -39,9 +39,9 @@ theorem d8LensTransition_opposite_im {ρ c₁ C₁ r : ℝ}
   have hmul : c₁*ρ ≤ r * Real.sin α :=
     ((div_le_iff₀ hrp).1 hS).trans_eq (mul_comm _ _)
   have hI : (lensPoint r true α).im = r * Real.sin α := by
-    simp [lensPoint, lensAngle, Complex.mul_im, Real.sin_pi_sub]
+    simp [lensPoint, lensAngle, Complex.mul_im, Complex.sin_ofReal_re, Real.sin_pi_sub]
   have hJ : (lensPoint r false α).im = -(r * Real.sin α) := by
-    simp [lensPoint, lensAngle, Complex.mul_im, Real.sin_pi_sub, Real.sin_neg] <;> ring
+    simp [lensPoint, lensAngle, Complex.mul_im, Complex.sin_ofReal_re, Real.sin_pi_sub, Real.sin_neg] <;> ring
   change c₁*ρ ≤ (lensPoint r true α).im ∧ (lensPoint r false α).im ≤ -(c₁*ρ)
   rw [hI,hJ]
   exact ⟨hmul,neg_le_neg hmul⟩
