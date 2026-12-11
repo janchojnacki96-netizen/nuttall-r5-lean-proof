@@ -48,8 +48,9 @@ theorem d8ActualEarlyEndpoint_middle_gap
       rw [hN]
       linarith only [ht.2,hd]
     · apply hReach
-      rw [lensPoint_norm t bank _ (hd.trans ht.1)]
-      exact ht.2
+      have ht₀ : 0 ≤ t := hd.trans ht.1
+      have hN : ‖lensTransition ρ q.c₁ q.C₁ bank t‖ = t := lensPoint_norm t bank _ ht₀
+      exact hN.trans_le ht.2
   have hY : δ ≤ ‖graphPoint G y-A‖ := by
     have hB := hBand hy
     have hIm : (graphPoint G y).im=y := by simp [graphPoint,Complex.mul_im]
