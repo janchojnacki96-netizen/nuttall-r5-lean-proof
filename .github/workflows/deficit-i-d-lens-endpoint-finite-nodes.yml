@@ -39,8 +39,8 @@ jobs:
           test "$(git hash-object "$src")" = 7018fa48ded8bbe1921cca1e2aabbb3ab988f168
           test ! -e "$dep"
           cp -- "$src" "$dep"
-          path="Nuttall.DeficitICauchyLensEndpointFiniteNodes"
-          src=".ci-source/ci/deficit-i-d-lens-endpoint-finite-nodes/Nuttall.DeficitICauchyLensEndpointFiniteNodes"
+          path="Nuttall/DeficitICauchyLensEndpointFiniteNodes.lean"
+          src=".ci-source/ci/deficit-i-d-lens-endpoint-finite-nodes/Nuttall/DeficitICauchyLensEndpointFiniteNodes.lean"
           test "$(git hash-object "$src")" = 7635a158d5869e761f743e8ba3aa779ca40f089d
           test ! -e "$path"
           cp -- "$src" "$path"
