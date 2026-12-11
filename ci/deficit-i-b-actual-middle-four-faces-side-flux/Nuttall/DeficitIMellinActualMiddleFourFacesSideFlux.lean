@@ -3,7 +3,7 @@ import Nuttall.DeficitIMellinActualMiddleInnerLipCompletion
 
 namespace Nuttall.DeficitI
 open Complex Set Filter MeasureTheory HomogeneousRow TruncatedDeformation
-open PhysicalCutClearance OuterLog SzegoLocalTubeBound
+open PhysicalCutClearance OuterLog SzegoLocalTubeBound CurvedRoot
 open scoped Topology Matrix
 noncomputable section
 
