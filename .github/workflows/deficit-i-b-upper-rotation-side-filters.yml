@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperRotationSideFilters.lean"
           src=".ci-source/ci/deficit-i-b-upper-rotation-side-filters/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 4c588562ba2d42cadc2fef7a1ab8023d3b4654e4
+          test "$(git hash-object "$src")" = 7812fd7038956a60786b8ed40ad89c4380ec3ea7
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

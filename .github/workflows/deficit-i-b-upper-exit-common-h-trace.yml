@@ -21,10 +21,6 @@ jobs:
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitIPhysicalUpperExitCommonHTrace
             decls: Nuttall.DeficitI.physical_upper_exit_common_H_trace
-              Nuttall.DeficitI.Airy.Saddle.d7B0_forward_le_twice_inverse
-              Nuttall.DeficitI.Airy.Saddle.d7B0_forward_chart_bound
-              Nuttall.DeficitI.Airy.Saddle.d7PhysicalParametrix_inverse_pair_tip
-              Nuttall.DeficitI.Airy.Saddle.d7ShiftExit_inverse_pair_tip
     steps:
       - uses: actions/checkout@v4
         with:

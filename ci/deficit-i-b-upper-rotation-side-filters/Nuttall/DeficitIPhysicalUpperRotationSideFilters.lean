@@ -28,9 +28,9 @@ theorem physical_upper_rotation_west_east_filters
     exact (D.analytic l₀ hl₀).continuousAt
   have ht := hw.comp hRot
   have hIio : ∀ᶠ θ : ℝ in 𝓝[>] (0:ℝ), θ < δ :=
-    (Iio_mem_nhds hδ).filter_mono nhdsWithin_le_nhds
+    Filter.Eventually.filter_mono nhdsWithin_le_nhds (Iio_mem_nhds hδ)
   have hIoi : ∀ᶠ θ : ℝ in 𝓝[<] (0:ℝ), -δ < θ :=
-    (Ioi_mem_nhds (neg_lt_zero.mpr hδ)).filter_mono nhdsWithin_le_nhds
+    Filter.Eventually.filter_mono nhdsWithin_le_nhds (Ioi_mem_nhds (neg_lt_zero.mpr hδ))
   constructor
   · refine tendsto_nhdsWithin_iff.mpr ⟨ht.mono_left nhdsWithin_le_nhds,?_⟩
     filter_upwards [self_mem_nhdsWithin,hIio] with θ hs hu

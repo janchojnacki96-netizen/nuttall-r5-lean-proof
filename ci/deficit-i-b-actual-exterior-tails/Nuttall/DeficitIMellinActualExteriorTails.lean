@@ -23,7 +23,7 @@ def physicalMellinTailPoint (a b σ x s : ℝ) : ℂ :=
 
 /-- Both rays have height magnitude b+s in the outward parameter. -/
 theorem physicalMellinTailPoint_abs_im {a b σ x s : ℝ}
-    (hb : 0≤b) (hs : 0≤s) (hσ : σ=1 ∨ σ= -1) :
+    (hb : 0≤b) (hs : 0 ≤ s) (hσ : σ=1 ∨ σ= -1) :
     |(physicalMellinTailPoint a b σ x s).im|=b+s := by
   rw [physicalMellinTailPoint,cartPoint_im]
   rcases hσ with hσ|hσ
@@ -80,7 +80,7 @@ theorem actual_mellin_exterior_tail_envelope_of_D7
   have hLarge : w ∈ (Metric.ball (0:ℂ) r)ᶜ := by
     rw [Set.mem_compl_iff,Metric.mem_ball,dist_zero_right,not_lt]
     exact (le_max_right _ _).trans (hs.le.trans hNorm)
-  obtain ⟨h₁,h₂⟩ := hr w hLarge (physicalMellinTailPoint_not_mem_source
+  obtain ⟨h₁,h₂⟩ := hr hLarge (physicalMellinTailPoint_not_mem_source
     DP.b_pos.le hPos hσ hx ⟨HS.graph.left_end,HS.graph.right_end⟩)
   have hle : C/‖w‖≤C/s := div_le_div_of_nonneg_left hC hPos hNorm
   exact ⟨h₁.trans hle,h₂.trans hle⟩
@@ -91,7 +91,7 @@ theorem physicalMellin_inv_tail_memLp (C : ℝ) {T : ℝ} (hT : 0<T) :
   apply (memLp_two_iff_integrable_sq hm.aestronglyMeasurable).2
   have h := (integrableOn_Ioi_rpow_of_lt (by norm_num : (-2:ℝ)< -1) hT).const_mul (C^2)
   refine h.congr_fun (fun s hs => ?_) measurableSet_Ioi
-  have hs₀ : 0≤s := hT.le.trans (mem_Ioi.mp hs).le
+  have hs₀ : 0 ≤ s := hT.le.trans (mem_Ioi.mp hs).le
   rw [show (-2:ℝ)=-(2:ℝ) by norm_num,Real.rpow_neg hs₀,Real.rpow_two,div_pow,div_eq_mul_inv]
 
 /-- Any genuine a.e. normal bank limit of the literal exterior row
@@ -106,7 +106,7 @@ theorem actual_mellin_exterior_tail_memLp_of_ae_normal_limit
         (physicalMellinTailPoint a b σ x s)
       ‖F.1‖≤C/s ∧ ‖F.2‖≤C/s)
     (x : ℕ→ℝ) (hx : ∀ᶠ n in atTop, x n≠0)
-    (v : ℝ→ℂ×ℂ) (hv : AEStronglyMeasurable v (volume.restrict (Ioi T)))
+    (v : ℝ → ℂ × ℂ) (hv : AEStronglyMeasurable v (volume.restrict (Ioi T)))
     (hLim : ∀ᵐ s ∂(volume.restrict (Ioi T)), Tendsto
       (fun n => physicalMellinExteriorRow q p a b u h R lam d ε χ c ell
         (physicalMellinTailPoint a b σ (x n) s)) atTop (𝓝 (v s))) :
