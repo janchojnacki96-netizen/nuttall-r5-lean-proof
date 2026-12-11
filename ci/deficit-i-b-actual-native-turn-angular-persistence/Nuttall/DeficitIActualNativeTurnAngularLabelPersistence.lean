@@ -96,10 +96,14 @@ theorem actual_turn_angular_label_constant_in_one_component
     have hF : ContinuousAt F z := ((D.forward z (hBox hz)).1).continuousAt
     have ha := (Complex.continuousAt_arg (hSlit z hz)).comp hF
     have hn : ContinuousAt (fun w => ‖F w‖^2) z := hF.norm.pow 2
-    have hb : ContinuousAt (fun w => θ (‖F w‖^2)) z := (hθ z hz).1.comp hn
+    have hOuter : ContinuousAt θ ((fun w : ℂ => ‖F w‖^2) z) := (hθ z hz).1
+    have hComp : ContinuousAt (θ ∘ (fun w : ℂ => ‖F w‖^2)) z :=
+      ContinuousAt.comp hOuter hn
+    have hb : ContinuousAt (fun w : ℂ => θ (‖F w‖^2)) z := by
+      simpa only [Function.comp_def] using hComp
     have hSigned : ContinuousAt (fun w => endpointSignedLipAngle tipUpper right θ (‖F w‖^2)) z := by
       cases h : endpointLensUpper tipUpper right
-      · simpa only [endpointSignedLipAngle,h,Bool.false_eq_true,if_false] using hb.neg
+      · simpa only [endpointSignedLipAngle,h,Bool.false_eq_true,if_false,Pi.neg_apply] using (show ContinuousAt (-(fun w : ℂ => θ (‖F w‖^2))) z from hb.neg)
       · simpa only [endpointSignedLipAngle,h,if_true] using hb
     exact (ha.sub hSigned).continuousWithinAt
   have hNZ (z : ℂ) (hz : z∈Q) : g z≠0 := by
@@ -127,14 +131,18 @@ theorem actual_turn_angular_label_constant_in_one_component
     have hChosen : (F z₁).arg< -θ (‖F z₁‖^2) ↔ (F z₂).arg< -θ (‖F z₂‖^2) := by
       simpa only [g,endpointSignedLipAngle,hSide,Bool.false_eq_true,if_false,sub_neg] using hNeg
     simp only [endpointTwoLipAngularRegion,if_neg (hI z₁ h₁),if_neg (hI z₂ h₂)]
-    rw [propext hChosen]
+    by_cases h : (F z₁).arg< -θ (‖F z₁‖^2)
+    · simp only [if_pos h,if_pos (hChosen.mp h)]
+    · simp only [if_neg h,if_neg (fun e => h (hChosen.mpr e))]
   · have hI (z : ℂ) (hz : z∈Q) : ¬ (F z).arg< -θ (‖F z‖^2) := by
       have he : 0<(F z).arg := by simpa only [hSide,if_true] using hHalf z hz
       exact not_lt_of_ge ((neg_nonpos.mpr (hθ z hz).2.le).trans he.le)
     have hChosen : θ (‖F z₁‖^2)<(F z₁).arg ↔ θ (‖F z₂‖^2)<(F z₂).arg := by
       simpa only [g,endpointSignedLipAngle,hSide,if_true,sub_pos] using hPos
     simp only [endpointTwoLipAngularRegion,if_neg (hI z₁ h₁),if_neg (hI z₂ h₂)]
-    rw [propext hChosen]
+    by_cases h : θ (‖F z₁‖^2)<(F z₁).arg
+    · simp only [if_pos h,if_pos (hChosen.mp h)]
+    · simp only [if_neg h,if_neg (fun e => h (hChosen.mpr e))]
 
 end
 end Nuttall.DeficitI

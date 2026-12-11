@@ -68,10 +68,10 @@ theorem PhysicalEndpointInverseCertificate.actual_parallel_upper_level_profile_o
   have hL : ContinuousAt L (w-A) := by
     have hShift : ContinuousAt (fun z : ℂ => z+A) (w-A) :=
       continuousAt_id.add continuousAt_const
-    have hCont : ContinuousAt (fun z : ℂ => L (z-A)) ((w-A)+A) := by
-      rw [sub_add_cancel]
-      exact hDer.continuousAt
-    simpa only [Function.comp_def,add_sub_cancel_right] using hCont.comp hShift
+    have hComp : ContinuousAt
+        ((fun z : ℂ => L (z-A)) ∘ (fun z : ℂ => z+A)) (w-A) :=
+      hDer.continuousAt.comp_of_eq hShift (show (w-A)+A=w from sub_add_cancel w A)
+    simpa only [Function.comp_def,add_sub_cancel_right] using hComp
   obtain ⟨hPlus,hMinus⟩ := D.actual_parallel_upper_level_H_ordinary tipUpper right hρ hc hC
     hSmall hdlo hdhi hStop hS hF (s:=s) hq c t hX hDegree hχ hEnds hRight HT HS
     hs DP hOff hScale hBase hClear hInt
