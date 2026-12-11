@@ -212,4 +212,4 @@ O f965391bcbc6b9489edebce6527e73a27e448e4a Nuttall/DeficitICauchyScaledSubdivisi
 O f9d0428fe80317bd0f3fbccc89b59c577d0a6c74 Nuttall/DeficitICauchyActualOwnCollarRadialBlocks.lean .ci-source/ci/deficit-i-d-own-collar-radial-native/Nuttall/DeficitICauchyActualOwnCollarRadialBlocks.lean
 O fb41316e12013e45858e55f4b364af9918082c64 Nuttall/DeficitICauchyLensPhysicalSubdivision.lean .ci-source/ci/deficit-i-d-whole-arc/Nuttall/DeficitICauchyLensPhysicalSubdivision.lean
 O fe260dd9c7fa20dfe0b8e5e57e5008a28bd256c9 Nuttall/DeficitICauchyNativeFrameSeparatedCell.lean .ci-source/ci/deficit-i-d-own-frame-outer-radial-native/Nuttall/DeficitICauchyNativeFrameSeparatedCell.lean
-O fef7757763a515d0b27d5f822921668c6f213641 Nuttall/DeficitICauchyActualFrameRadialIndexedDispatch.lean .ci-source/ci/deficit-i-d-actual-frame-radial-indexed-dispatch/Nuttall/DeficitICauchyActualFrameRadialIndexedDispatch.lean
+O ecded3cea3be456960987d79e69f06bad4a4734a Nuttall/DeficitICauchyActualFrameRadialIndexedDispatch.lean .ci-source/ci/deficit-i-d-actual-frame-radial-indexed-dispatch/Nuttall/DeficitICauchyActualFrameRadialIndexedDispatch.lean

@@ -112,7 +112,8 @@ theorem d8ActualFrameRadial_nativeBlocks
             cases f <;> cases tip <;> cases bank <;> simp_all [j,endpointLensUpper,Bool.xor]
           have hB : Q.closedSource ⊆
               (D.Z ∘ lensTransition (E tip).ρ q.c₁ q.C₁ (!f)) '' Icc (q.C₁*(E tip).ρ) q.S := by
-            simpa only [hf'] using hSelf
+            rw [hf']
+            exact hSelf
           obtain ⟨T,U,hT,hU,hTR,hUR⟩ := d8ActualOwnCollar_oppositeRadialCell_blocks
             (E tip) f (q := q) D hZ (hCollar f) hdhi hSmall hI' hB hK hi' hσ hτ
           exact ⟨T,U,hT.trans (hOtherCap tip),hU.trans (hOtherCap tip),hTR,hUR⟩
