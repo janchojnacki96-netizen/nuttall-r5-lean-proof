@@ -65,7 +65,13 @@ theorem cauchyPhysicalHeightPair_of_jets
     have h₂ : ‖cauchyHeightGraphVelocity (n t)‖ ≤ |deriv k t|+1 := by
       simpa only [n,d8HeightClamp_eq ht,cauchyHeightGraphVelocity,
         Complex.norm_real,Real.norm_eq_abs,Complex.norm_I] using norm_add_le ((deriv k t : ℝ) : ℂ) Complex.I
-    exact ⟨h₁.trans (add_le_add_right H.1 _),h₂.trans (add_le_add_right H.2 _)⟩
+    have h₁' : |deriv g t|+1 ≤ V := by
+      dsimp only [V]
+      linarith only [H.1]
+    have h₂' : |deriv k t|+1 ≤ V := by
+      dsimp only [V]
+      linarith only [H.2]
+    exact ⟨h₁.trans h₁',h₂.trans h₂'⟩
   have hDepth (t : ℝ) (ht : t ∈ S) : c*ρ ≤ d t ∧ d t ≤ C*ρ := by
     simpa only [d,gc,kc,d8HeightClamp_eq ht] using hGap t ht
   have hTaylor (s : ℝ) (hs : s ∈ S) (t : ℝ) (ht : t ∈ S) :
