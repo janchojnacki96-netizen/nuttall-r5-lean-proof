@@ -2,6 +2,7 @@ import Nuttall.DeficitIPhysicalY2RegularCutBound
 import Nuttall.DeficitIPhysicalY2RegularCutDetourAnalytic
 import Nuttall.DeficitIPhysicalMellinPolynomialAnalytic
 import Nuttall.DeficitIPhysicalY2OffContour
+import Nuttall.DeficitIPhysicalHomogeneousY
 
 namespace Nuttall.DeficitI
 open Complex Set Filter Metric MeasureTheory TruncatedDeformation HomogeneousRow
