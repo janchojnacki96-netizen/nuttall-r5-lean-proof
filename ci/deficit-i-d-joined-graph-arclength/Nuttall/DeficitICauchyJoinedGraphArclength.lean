@@ -40,17 +40,26 @@ private theorem d8GuardedGraph_jets {g : ℝ → ℝ} {η y₀ t : ℝ}
     (hg.differentiableAt (by norm_num)).hasDerivAt
   have h₂ : HasDerivAt (deriv g) (deriv (deriv g) (y₀+η*t)) (y₀+η*t) :=
     ((hg.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num)).hasDerivAt
-  have hI : HasDerivAt (fun x : ℝ => (x : ℂ)*I) I (y₀+η*t) := by
-    simpa only [Complex.ofReal_one,one_mul] using
-      ((hasDerivAt_id' (y₀+η*t)).ofReal_comp.mul_const I)
-  have hG : HasDerivAt (graphPoint g) (((deriv g (y₀+η*t) : ℝ) : ℂ)+I) (y₀+η*t) := by
-    change HasDerivAt ((fun y : ℝ => ((g y : ℝ) : ℂ)) + (fun y : ℝ => (y : ℂ)*I)) _ _
-    exact h₁.ofReal_comp.add hI
   refine ⟨?_,?_⟩
-  · simpa only [d8GuardedGraphPoint,d8GuardedGraphVelocity,Function.comp_def,Complex.real_smul]
-      using hG.scomp t hY
-  · simpa only [d8GuardedGraphVelocity,d8GuardedGraphAcceleration,Complex.ofReal_mul]
-      using (((h₂.comp t hY).ofReal_comp.add_const I).const_mul (η : ℂ))
+  · have hP : d8GuardedGraphPoint g η y₀ =
+        (fun x : ℝ => ((g (y₀+η*x) : ℝ) : ℂ)) + (fun x : ℝ => (y₀+η*x) • I) := by
+      funext x
+      simp only [d8GuardedGraphPoint,graphPoint,Pi.add_apply,Complex.real_smul]
+    have hV : d8GuardedGraphVelocity g η y₀ t =
+        (((deriv g (y₀+η*t)*η : ℝ) : ℂ)) + η • I := by
+      simp only [d8GuardedGraphVelocity,Complex.ofReal_mul,Complex.real_smul]
+      ring
+    rw [hP,hV]
+    exact (h₁.comp t hY).ofReal_comp.add (hY.smul_const I)
+  · have hV : d8GuardedGraphVelocity g η y₀ =
+        η • (fun x : ℝ => (((deriv g (y₀+η*x) : ℝ) : ℂ) + I)) := by
+      funext x
+      simp only [d8GuardedGraphVelocity,Pi.smul_apply,Complex.real_smul]
+    have hA : d8GuardedGraphAcceleration g η y₀ t =
+        η • (((deriv (deriv g) (y₀+η*t)*η : ℝ) : ℂ)) := by
+      simp only [d8GuardedGraphAcceleration,Complex.ofReal_mul,Complex.real_smul]
+    rw [hV,hA]
+    exact ((h₂.comp t hY).ofReal_comp.add_const I).const_smul η
 
 /-- The actual guarded graph supplies the existing D arclength
 constructor with regular data. The open physical height domain and
