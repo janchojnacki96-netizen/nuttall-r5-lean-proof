@@ -16,10 +16,13 @@ theorem physicalTip_row_mul_norm_le
     (S : Fin 2 → ℂ) (Pi : Matrix (Fin 2) (Fin 2) ℂ) :
     ‖Matrix.replicateRow (Fin 1) (Matrix.vecMul S Pi)‖ ≤
       (‖S 0‖+‖S 1‖)*‖Pi‖ := by
+  have hrow : ‖Matrix.replicateRow (Fin 1) S‖ = ∑ j, ‖S j‖ :=
+    Matrix.linfty_opNorm_replicateRow (ι := Fin 1) S
+  have hsum : (∑ j : Fin 2, ‖S j‖) = ‖S 0‖+‖S 1‖ := Fin.sum_univ_two _
   rw [Matrix.replicateRow_vecMul]
   calc
     _ ≤ ‖Matrix.replicateRow (Fin 1) S‖*‖Pi‖ := Matrix.linfty_opNorm_mul _ _
-    _ = _ := by rw [Matrix.linfty_opNorm_replicateRow,Fin.sum_univ_two]
+    _ = _ := congrArg (fun t : ℝ => t*‖Pi‖) (hrow.trans hsum)
 
 /-- Use the exact actual inverse order E⁻¹ F T Airy⁻¹ B₀ F⁻¹ N⁻¹,
 grouping the bounded left and middle factors, never commuting them.

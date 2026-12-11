@@ -59,13 +59,13 @@ theorem CauchyLensEndpointCollar.oppositeTransition_distance
   have hgap : c₁*ρ ≤ ‖p-q‖ := by
     cases hj : A.side
     · have hpI : p.im ≤ 0 := by simpa only [p,hj] using hdir.2
-      have hqI : c₁*ρ ≤ q.im := by simpa only [q,hj] using ht.1
+      have hqI : c₁*ρ ≤ q.im := by simpa only [q,hj,Bool.not_false] using ht.1
       rw [norm_sub_rev]
       apply (show c₁*ρ ≤ (q-p).im from ?_).trans (Complex.im_le_norm _)
       rw [Complex.sub_im]
       linarith only [hpI,hqI]
     · have hpI : 0 ≤ p.im := by simpa only [p,hj] using hdir.1
-      have hqI : q.im ≤ -(c₁*ρ) := by simpa only [q,hj] using ht.2
+      have hqI : q.im ≤ -(c₁*ρ) := by simpa only [q,hj,Bool.not_true] using ht.2
       apply (show c₁*ρ ≤ (p-q).im from ?_).trans (Complex.im_le_norm _)
       rw [Complex.sub_im]
       linarith only [hpI,hqI]

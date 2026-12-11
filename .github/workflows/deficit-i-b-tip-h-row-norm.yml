@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalTipHRowNorm.lean"
           src=".ci-source/ci/deficit-i-b-tip-h-row-norm/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "edbadff4e01fbfaa0a530422da3ac96767468bb4"
+          test "$(git hash-object "$src")" = "162dfd54d0bdeb18a37468655f2e97a8ba42b944"
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
