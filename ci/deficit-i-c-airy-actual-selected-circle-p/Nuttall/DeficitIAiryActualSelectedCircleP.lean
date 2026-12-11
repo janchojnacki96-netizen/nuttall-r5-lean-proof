@@ -91,7 +91,7 @@ theorem actualD7UpperCircleValue_continuousAt_regular
   have hInside : ∀ᶠ z in 𝓝 w, inside z=inside w := by
     filter_upwards [hWedge] with z hz
     by_cases hp : physicalSameRadiusExitWedge chart A Complex.I 1 (2*ρ) w
-    · have hZ := hz.2 hp
+    · have hZ : physicalSameRadiusExitWedge chart A Complex.I 1 (2*ρ) z := hz.2 hp
       simp [inside,hZ,hp]
     · have hZ : ¬ physicalSameRadiusExitWedge chart A Complex.I 1 (2*ρ) z :=
         fun H => hp (hz.1 H)
