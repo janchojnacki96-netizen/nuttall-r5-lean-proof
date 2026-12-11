@@ -42,7 +42,7 @@ jobs:
           path="Nuttall/DeficitICauchySignedHeightPair.lean"
           src=".ci-source/ci/deficit-i-d-signed-height-pair/Nuttall/DeficitICauchySignedHeightPair.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 51052794843709b1a598271dbdad5e733e3469fe
+          test "$(git hash-object "$src")" = 2b42d0e2812c277e525338cf00055275c1f26a7c
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchyLpMeasureComparison.lean"
           src=".ci-source/ci/deficit-i-d-lp-measure-comparison/Nuttall/DeficitICauchyLpMeasureComparison.lean"

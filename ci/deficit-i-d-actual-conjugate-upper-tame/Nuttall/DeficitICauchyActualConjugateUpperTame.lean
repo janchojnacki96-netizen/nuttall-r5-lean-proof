@@ -28,11 +28,12 @@ theorem d8ReflectHeight_volume_Icc (l r : ℝ) :
   rw [← h]
   exact d8ReflectHeight_volume.restrict_preimage measurableSet_Icc
 
+set_option backward.isDefEq.respectTransparency false in
 theorem d8ReflectHeight_comp_hasDerivAt {x : ℝ → ℝ} {u d : ℝ}
     (hx : HasDerivAt x d (-u)) :
     HasDerivAt (fun y => x (-y)) (-d) u := by
-  simpa only [Function.comp_apply,mul_neg,mul_one] using
-    hx.comp u (d8ReflectHeight_hasDerivAt u)
+  change HasDerivAt (x ∘ fun y : ℝ => -y) (-d) u
+  exact (hx.comp u (d8ReflectHeight_hasDerivAt u)).congr_deriv (by simp only [mul_neg,mul_one])
 
 /-- Actual upper same-chart splice, with every cap inherited from the
 actual reflected lower-sign reference and without assuming an equality

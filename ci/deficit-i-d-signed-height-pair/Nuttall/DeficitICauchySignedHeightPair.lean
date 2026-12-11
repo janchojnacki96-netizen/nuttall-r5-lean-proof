@@ -125,7 +125,8 @@ theorem cauchyHeightPair_operator
           by_cases ht : t ∈ S <;> simp [ht]
       _ = _ := integral_indicator hS
   have hFlatMeas : Measurable Flat := by
-    dsimp only [Flat,cauchyHeightPairFlat]
+    change Measurable (fun t : ℝ => cauchyArcCauchyScale σ *
+      (-(↑(s+x s-t) : ℂ)-(↑(τ*h s) : ℂ)*Complex.I)⁻¹)
     fun_prop
   have hRemMeas : Measurable Rem :=
     (cauchyHeightGraph_remainderKernel_measurable hg hg₁ hδ σ).comp

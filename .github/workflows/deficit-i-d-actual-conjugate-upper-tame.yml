@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitICauchyActualConjugateUpperTame.lean"
           src=".ci-source/ci/deficit-i-d-actual-conjugate-upper-tame/Nuttall/DeficitICauchyActualConjugateUpperTame.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 28e88917373beb8dfd8c9cc2a2c37080c665eea7
+          test "$(git hash-object "$src")" = 6aa17d194aca18ec156b3b10942de7268a8b35fb
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchyConjugateUpperBanks.lean"
           src=".ci-source/ci/deficit-i-d-conjugate-upper-banks/Nuttall/DeficitICauchyConjugateUpperBanks.lean"
