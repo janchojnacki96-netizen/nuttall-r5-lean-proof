@@ -79,7 +79,7 @@ theorem actual_selected_D7_inverse_norm_of_factors
     (mul_nonneg ((norm_nonneg _).trans hEn) ((norm_nonneg _).trans hF))
   let L : Mat := Ei*(F:Mat)*d7Right z θ*(physicalAiryMatrix z s)⁻¹
   have hL : ‖L‖ ≤ E*F₀*C₀*CA := by
-    have h₁ : ‖Ei*(F:Mat)‖ ≤ E*F₀ := (Matrix.linfty_opNorm_mul _ _).trans hEF
+    have h₁ : ‖Ei*(F:Mat)‖ ≤ ‖Ei‖ * ‖(F:Mat)‖ := Matrix.linfty_opNorm_mul _ _
     have h₂ : ‖Ei*(F:Mat)*d7Right z θ‖ ≤ E*F₀*C₀ :=
       (Matrix.linfty_opNorm_mul _ _).trans
         ((mul_le_mul_of_nonneg_right h₁ (norm_nonneg _)).trans hER)
