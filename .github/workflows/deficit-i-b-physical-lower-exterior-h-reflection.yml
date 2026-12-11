@@ -85,7 +85,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalLowerRegularExteriorHReflection.lean"
           src=".ci-source/ci/deficit-i-b-physical-lower-exterior-h-reflection/Nuttall/DeficitIPhysicalLowerRegularExteriorHReflection.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 5c8d1cda5db713630201285ef6a7bee3f8e1f65a
+          test "$(git hash-object "$src")" = bacb1dfd0c7c0db19a1d27159c094b0f9ecde0a4
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalExteriorYUSReflection.lean"
           src=".ci-source/ci/deficit-i-b-physical-exterior-yus-reflection/Nuttall/DeficitIPhysicalExteriorYUSReflection.lean"

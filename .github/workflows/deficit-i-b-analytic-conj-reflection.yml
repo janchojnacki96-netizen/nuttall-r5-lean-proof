@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIAnalyticConjReflection.lean"
           src=".ci-source/ci/deficit-i-b-analytic-conj-reflection/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 15a2905a2b915460092edcf9ef21b9e56ca31213
+          test "$(git hash-object "$src")" = 73a294962a34919828a68cf2ea22a37b50cdcb5a
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

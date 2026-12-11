@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIAiryLowerCorrectedBlock.lean"
           src=".ci-source/ci/deficit-i-b-airy-lower-corrected-block/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 0082339d897aefb640a73c733f35002642158606
+          test "$(git hash-object "$src")" = 48b137ba9ee83d1859bdabee74854944ba77c49c
           cp -- "$src" "$path"
           path="Nuttall/DeficitIAiryPhysicalMatrixReflection.lean"
           src=".ci-source/ci/deficit-i-b-airy-physical-matrix-reflection/$path"

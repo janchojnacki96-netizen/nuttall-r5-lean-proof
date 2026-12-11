@@ -431,9 +431,9 @@ jobs:
           fi
           path="Nuttall/DeficitIPhysicalLowerRegularExteriorHReflection.lean"
           src=".ci-source/ci/deficit-i-b-physical-lower-exterior-h-reflection/Nuttall/DeficitIPhysicalLowerRegularExteriorHReflection.lean"
-          test "$(git hash-object "$src")" = 5c8d1cda5db713630201285ef6a7bee3f8e1f65a
+          test "$(git hash-object "$src")" = bacb1dfd0c7c0db19a1d27159c094b0f9ecde0a4
           if test -e "$path"; then
-            test "$(git hash-object "$path")" = 5c8d1cda5db713630201285ef6a7bee3f8e1f65a
+            test "$(git hash-object "$path")" = bacb1dfd0c7c0db19a1d27159c094b0f9ecde0a4
           else
             cp -- "$src" "$path"
           fi
@@ -447,9 +447,9 @@ jobs:
           fi
           path="Nuttall/DeficitIAnalyticConjReflection.lean"
           src=".ci-source/ci/deficit-i-b-analytic-conj-reflection/Nuttall/DeficitIAnalyticConjReflection.lean"
-          test "$(git hash-object "$src")" = 15a2905a2b915460092edcf9ef21b9e56ca31213
+          test "$(git hash-object "$src")" = 73a294962a34919828a68cf2ea22a37b50cdcb5a
           if test -e "$path"; then
-            test "$(git hash-object "$path")" = 15a2905a2b915460092edcf9ef21b9e56ca31213
+            test "$(git hash-object "$path")" = 73a294962a34919828a68cf2ea22a37b50cdcb5a
           else
             cp -- "$src" "$path"
           fi

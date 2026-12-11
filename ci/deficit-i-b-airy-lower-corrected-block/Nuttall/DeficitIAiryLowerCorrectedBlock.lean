@@ -71,7 +71,6 @@ theorem d7LowerCorrectedBlock_reflection (z : ℂ) (θ : ℝ) :
   rw [physical_d7B0Inverse_height_reflection, physicalAiryMatrix_reflect_lowerRight,
     physical_d7RightInverse_height_reflection, ← d7Reflection_mul, ← d7Reflection_mul,
     d7_remove_double_reflection_gauge]
-  simp only [mul_assoc]
 
 end
 end Nuttall.DeficitI.Airy.Saddle

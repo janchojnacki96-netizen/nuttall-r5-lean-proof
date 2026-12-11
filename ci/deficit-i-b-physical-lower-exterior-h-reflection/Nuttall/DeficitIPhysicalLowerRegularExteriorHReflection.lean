@@ -67,7 +67,7 @@ theorem physicalLowerRegularExteriorH_height_reflection {n q : ℕ}
   rw [H]
   change (((-1:ℂ)^p) • Urow.map conj) * (UP⁻¹).map conj =
     ((-1:ℂ)^p) • (Urow.map conj * (UP⁻¹).map conj)
-  exact smul_mul_assoc ((-1:ℂ)^p) (Urow.map conj) ((UP⁻¹).map conj)
+  exact Matrix.smul_mul ((-1:ℂ)^p) (Urow.map conj) ((UP⁻¹).map conj)
 
 end
 end Nuttall.DeficitI

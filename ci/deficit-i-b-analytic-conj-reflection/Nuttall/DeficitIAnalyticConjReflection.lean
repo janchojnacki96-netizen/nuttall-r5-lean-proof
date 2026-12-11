@@ -40,7 +40,9 @@ theorem analyticOnNhd_conj_reflected
   have hO : IsOpen ((conj : ℂ → ℂ) ⁻¹' V) := hV.preimage Complex.continuous_conj
   apply DifferentiableOn.analyticOnNhd _ hO
   intro z hz
-  exact (hasDerivAt_conj_reflected (hf (conj z) hz).differentiableAt.hasDerivAt).differentiableWithinAt
+  have H : HasDerivAt (fun w => conj (f (conj w))) (conj (deriv f (conj z))) z :=
+    hasDerivAt_conj_reflected (hf (conj z) hz).differentiableAt.hasDerivAt
+  exact H.differentiableAt.differentiableWithinAt
 
 end
 end Nuttall.DeficitI
