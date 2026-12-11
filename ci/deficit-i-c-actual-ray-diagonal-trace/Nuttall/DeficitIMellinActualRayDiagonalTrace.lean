@@ -28,7 +28,7 @@ def physicalMellinSameRayCauchy (q p : ℕ) (a b d ε σ τ : ℝ)
     (c : Fin p → ℂ) (h s : ℝ) : ℂ :=
   ∫ t in Ioi (0:ℝ),
     cauchyArcCauchyScale 1 *
-      (I / (physicalMellinTailPoint a b σ 0 t - physicalMellinTailPoint a b σ (-τ*h) s)) *
+      (Complex.I / (physicalMellinTailPoint a b σ 0 t - physicalMellinTailPoint a b σ (-τ*h) s)) *
       physicalMellinRayAmplitude q p a b d ε σ c t
 
 private theorem sign_sq_cast {σ : ℝ} (hσ : σ=1 ∨ σ= -1) :
@@ -41,34 +41,34 @@ approached with horizontal displacement −τh. -/
 theorem physicalMellinSameRay_kernel {a b σ : ℝ} (hσ : σ=1 ∨ σ= -1)
     (τ h s t : ℝ) :
     cauchyArcPhysicalNormalKernel (physicalMellinTailPoint a b σ 0)
-      (fun _ => (σ:ℂ)*I) (σ:ℂ) ((σ*τ)*h) s t =
+      (fun _ => (σ:ℂ)*Complex.I) (σ:ℂ) ((σ*τ)*h) s t =
     cauchyArcCauchyScale 1 *
-      (I/(physicalMellinTailPoint a b σ 0 t-physicalMellinTailPoint a b σ (-τ*h) s)) := by
+      (Complex.I/(physicalMellinTailPoint a b σ 0 t-physicalMellinTailPoint a b σ (-τ*h) s)) := by
   let γ := physicalMellinTailPoint a b σ 0
   let w := physicalMellinTailPoint a b σ (-τ*h) s
   have hσ₂ := sign_sq_cast hσ
-  have hShift : (((σ*τ*h:ℝ):ℂ)*I*((σ:ℂ)*I))=-(τ:ℂ)*(h:ℂ) := by
+  have hShift : (((σ*τ*h:ℝ):ℂ)*Complex.I*((σ:ℂ)*Complex.I))=-(τ:ℂ)*(h:ℂ) := by
     push_cast
     calc
-      ((σ:ℂ)*(τ:ℂ)*(h:ℂ))*I*((σ:ℂ)*I) =
-          ((σ:ℂ)*(σ:ℂ))*((τ:ℂ)*(h:ℂ))*I^2 := by ring
+      ((σ:ℂ)*(τ:ℂ)*(h:ℂ))*Complex.I*((σ:ℂ)*Complex.I) =
+          ((σ:ℂ)*(σ:ℂ))*((τ:ℂ)*(h:ℂ))*Complex.I^2 := by ring
       _ = _ := by rw [hσ₂,Complex.I_sq]; ring
-  have hTarget : w=γ s+(((σ*τ*h:ℝ):ℂ)*I*((σ:ℂ)*I)) := by
+  have hTarget : w=γ s+(((σ*τ*h:ℝ):ℂ)*Complex.I*((σ:ℂ)*Complex.I)) := by
     rw [hShift]
     unfold w γ physicalMellinTailPoint cartPoint
     push_cast
     ring
-  have hDen : γ t-γ s-(((σ*τ*h:ℝ):ℂ)*I*((σ:ℂ)*I))=γ t-w := by rw [hTarget]; ring
-  change cauchyArcCauchyScale (σ:ℂ)*(((σ:ℂ)*I) /
-    (γ t-γ s-(((σ*τ*h:ℝ):ℂ)*I*((σ:ℂ)*I))))=cauchyArcCauchyScale 1*(I/(γ t-w))
+  have hDen : γ t-γ s-(((σ*τ*h:ℝ):ℂ)*Complex.I*((σ:ℂ)*Complex.I))=γ t-w := by rw [hTarget]; ring
+  change cauchyArcCauchyScale (σ:ℂ)*(((σ:ℂ)*Complex.I) /
+    (γ t-γ s-(((σ*τ*h:ℝ):ℂ)*Complex.I*((σ:ℂ)*Complex.I))))=cauchyArcCauchyScale 1*(Complex.I/(γ t-w))
   rw [hDen]
   let D := γ t-w
-  let K := (((2*Real.pi:ℝ):ℂ)*I)⁻¹
+  let K := (((2*Real.pi:ℝ):ℂ)*Complex.I)⁻¹
   unfold cauchyArcCauchyScale
   simp only [div_eq_mul_inv]
-  change ((σ:ℂ)*K)*(((σ:ℂ)*I)*D⁻¹)=(1*K)*(I*D⁻¹)
+  change ((σ:ℂ)*K)*(((σ:ℂ)*Complex.I)*D⁻¹)=(1*K)*(Complex.I*D⁻¹)
   calc
-    _ = ((σ:ℂ)*(σ:ℂ))*K*(I*D⁻¹) := by ring
+    _ = ((σ:ℂ)*(σ:ℂ))*K*(Complex.I*D⁻¹) := by ring
     _ = _ := by rw [hσ₂]
 
 /-- Recover the scalar amplitude from the actual height-density:
@@ -81,7 +81,7 @@ theorem physicalMellinRayAmplitude_memLp_of_heightDensity
       physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c)
         (physicalMellinExpWeight q d ε) (σ*(b+s))) 2 (volume.restrict (Ioi (0:ℝ)))) :
     MemLp (physicalMellinRayAmplitude q p a b d ε σ c) 2 (volume.restrict (Ioi (0:ℝ))) := by
-  have hM := hg.const_mul (-I)
+  have hM := hg.const_mul (-Complex.I)
   apply (memLp_congr_ae ?_).mp hM
   filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioi (a:=(0:ℝ)))] with s hs
   let y := σ*(b+s)
@@ -93,11 +93,11 @@ theorem physicalMellinRayAmplitude_memLp_of_heightDensity
     have H : |y|≤b := abs_le.mpr ⟨h.1.le,h.2.le⟩
     rw [hyAbs] at H
     linarith only [H,mem_Ioi.mp hs]
-  change (-I)*physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c)
+  change (-Complex.I)*physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c)
     (physicalMellinExpWeight q d ε) y=physicalMellinRayAmplitude q p a b d ε σ c s
   unfold physicalMellinRayAmplitude physicalMomentDensity
   rw [show physicalMomentPoint a b χ y=cartPoint a y by simp only [physicalMomentPoint,hy,if_false],
-    show physicalMomentTangent b (deriv χ) y=I by simp only [physicalMomentTangent,hy,if_false],
+    show physicalMomentTangent b (deriv χ) y=Complex.I by simp only [physicalMomentTangent,hy,if_false],
     show physicalMellinTailPoint a b σ 0 s=cartPoint a y by simp [physicalMellinTailPoint,y]]
   linear_combination
     -((kernelPolynomial c).eval (cartPoint a y)*physicalMellinExpWeight q d ε (cartPoint a y))*Complex.I_sq
@@ -128,8 +128,8 @@ theorem physicalMellinSameRayCauchy_ae_normal_sequence
       ae_restrict_mem (μ:=volume) (measurableSet_Ioi (a:=(0:ℝ)))] with s hs hA' hsS
     rw [show f s=S.indicator (hA.toLp A) s from hs,Set.indicator_of_mem hsS,hA']
   have hσ₀ : (σ:ℂ)≠0 := by rcases hσ with rfl|rfl <;> norm_num
-  have hu : (σ:ℂ)*I≠0 := mul_ne_zero hσ₀ Complex.I_ne_zero
-  have hγ (s t : ℝ) : γ t-γ s=((t-s:ℝ):ℂ)*((σ:ℂ)*I) := by
+  have hu : (σ:ℂ)*Complex.I≠0 := mul_ne_zero hσ₀ Complex.I_ne_zero
+  have hγ (s t : ℝ) : γ t-γ s=((t-s:ℝ):ℂ)*((σ:ℂ)*Complex.I) := by
     unfold γ physicalMellinTailPoint cartPoint
     push_cast
     ring

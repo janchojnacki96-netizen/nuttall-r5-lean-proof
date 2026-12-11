@@ -20,7 +20,7 @@ jobs:
           - lane: B
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitIPhysicalUpperPolarWedgeCoverage
-            decls: Nuttall.DeficitI.physical_upper_polar_wedge_eq_west_near
+            decls: Nuttall.DeficitI.physical_upper_angle_strictAnti_near Nuttall.DeficitI.physical_upper_local_wedge_iff_west Nuttall.DeficitI.upper_polar_rotate_at_equal_radius Nuttall.DeficitI.upper_vertical_radial_unique_anchor Nuttall.DeficitI.physical_upper_polar_wedge_eq_west_near
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,9 +40,9 @@ jobs:
           test "$(git hash-object "$srcdep")" = 5117d17da083c0c39b99498073aeaadeb73e88cb
           cp -- "$srcdep" "$dep"
           path="Nuttall/DeficitIPhysicalUpperPolarWedgeWest.lean"
-          src=".ci-source/ci/deficit-i-b-upper-polar-wedge/$path"
+          src=".ci-source/ci/deficit-i-b-upper-polar-wedge-coverage/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 8cf7e73a35bacfec91c8de97bb41fbe04a40f40b
+          test "$(git hash-object "$src")" = a538f28e86d0e395fb972780e01ef6eda990a875
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperPolarRadialAnchor.lean"
           src=".ci-source/ci/deficit-i-b-upper-polar-wedge/$path"
