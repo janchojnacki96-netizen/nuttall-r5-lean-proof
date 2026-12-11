@@ -57,7 +57,8 @@ theorem actual_calibrated_exterior_jump_sub_one_Linfty_L2
   have hAlmost : Δ =ᵐ[volume.restrict (Ioi ρ)] j := by
     filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioi (a:=ρ))] with s hs
     exact (hEq s hs).symm
-  refine ⟨?_,hInf.congr hAlmost,?_,hTwo.congr hAlmost,?_⟩
+  refine ⟨?_,(memLp_congr_ae (p:=∞) hAlmost).mp hInf,?_,
+    (memLp_congr_ae (p:=2) hAlmost).mp hTwo,?_⟩
   · intro s hs
     rw [hEq s hs]
     exact hPoint s hs
