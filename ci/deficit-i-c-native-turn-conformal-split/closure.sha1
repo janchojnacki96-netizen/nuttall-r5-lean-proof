@@ -79,4 +79,4 @@ B 62cf3da15def4f51c777aeac1c771c3892791fe7 Nuttall/DeficitIVerticalSlit.lean .ci
 B b1e02bf9067e0c20e8d0b4f771a542c203015cd7 Nuttall/DeficitIStraightSlit.lean .ci-B/Nuttall/DeficitIStraightSlit.lean
 B b9c59da3279a3012ca90e83e82baf11ff989433b Nuttall/DeficitICauchyInverseRoot.lean .ci-B/Nuttall/DeficitICauchyInverseRoot.lean
 O 32d4e018c893557b2cdc8130291fdfd7b051420b Nuttall/DeficitINativeTurnPhysicalChartData.lean .ci-source/ci/deficit-i-c-native-turn-physical-chart/Nuttall/DeficitINativeTurnPhysicalChartData.lean
-O 82e615c0aefe55fc5a593cfd469e243535d7ad6c Nuttall/DeficitIActualTurnConformalLipBanks.lean .ci-source/ci/deficit-i-c-native-turn-conformal-split/Nuttall/DeficitIActualTurnConformalLipBanks.lean
+O 937151d2f00ae70995d623146c6ad16eb8744489 Nuttall/DeficitIActualTurnConformalLipBanks.lean .ci-source/ci/deficit-i-c-native-turn-conformal-split/Nuttall/DeficitIActualTurnConformalLipBanks.lean

@@ -62,7 +62,8 @@ theorem actual_physical_turn_finite_height_critical
   have hWithin (t : ℝ) (ht : t∈J) : UniqueDiffWithinAt ℝ J t :=
     uniqueDiffOn_Icc hLeft t ht
   have hDerEq (t : ℝ) (ht : t∈J) : deriv H t=deriv h t := by
-    have Hjet := ((hH t ht).differentiableAt.hasDerivAt).hasDerivWithinAt
+    have Hjet : HasDerivWithinAt H (deriv H t) J t :=
+      ((hH t ht).differentiableAt.hasDerivAt).hasDerivWithinAt
     have B : LensTransitionRange ρ q.c₁ q.C₁ t :=
       ⟨hρ,q.c₁_pos,hc0,hsmall,ht.1,ht.2⟩
     have hw := (lensTransition_jet B side).1

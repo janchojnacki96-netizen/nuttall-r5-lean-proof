@@ -68,7 +68,8 @@ theorem d8_actual_upper_joined_fixed_window_offset_K
     actual_fixed_lower_width_axis_mem_nhds Q hY
   have H := d8_actual_lower_joined_fixed_window_offset_K Q (d8ConjChart_axisGraph hχ)
     hρ right (-y) hY
-  have hUpper := (d8Conj_upperJoined_eventuallyEq D hχ hρ right hNear).eq_of_nhds
+  have hUpper := (d8Conj_upperJoined_eventuallyEq D hχ (l:=l) (r:=r) (a:=a) (w:=w)
+    hρ right hNear).eq_of_nhds
   rw [hUpper] at H
   simpa only [χr,g,neg_neg] using H
 

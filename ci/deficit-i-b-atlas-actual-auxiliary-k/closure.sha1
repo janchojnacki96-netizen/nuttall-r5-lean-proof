@@ -172,5 +172,5 @@ O 28c4abbaca3e7d46fbbba4993170f6e07e695c69 Nuttall/DeficitICauchyActualStoppedAu
 O 2065c1b8710f7188397f75d9fedb021b431b475a Nuttall/DeficitICauchyActualJoinedBankOffsetFromK.lean .ci-source/ci/deficit-i-b-atlas-actual-auxiliary-k/Nuttall/DeficitICauchyActualJoinedBankOffsetFromK.lean
 O 900d319427afb7efa419e93876cd9e5812e7b79a Nuttall/DeficitICauchyActualContinuationOffAuxK.lean .ci-source/ci/deficit-i-b-atlas-actual-auxiliary-k/Nuttall/DeficitICauchyActualContinuationOffAuxK.lean
 O aeb6d96edec89e8f6bbe519a9464f53ba48c9f5b Nuttall/DeficitICauchyActualWholeStoppedBankOffAuxK.lean .ci-source/ci/deficit-i-b-atlas-actual-auxiliary-k/Nuttall/DeficitICauchyActualWholeStoppedBankOffAuxK.lean
-O aeb37fea9253be24f5a6d38b50eb4cb790d6506e Nuttall/DeficitICauchyActualFixedWindowOffsetsFromK.lean .ci-source/ci/deficit-i-b-atlas-actual-auxiliary-k/Nuttall/DeficitICauchyActualFixedWindowOffsetsFromK.lean
+O 882e590d9d977f57bb92bcafdf72214a2ed09008 Nuttall/DeficitICauchyActualFixedWindowOffsetsFromK.lean .ci-source/ci/deficit-i-b-atlas-actual-auxiliary-k/Nuttall/DeficitICauchyActualFixedWindowOffsetsFromK.lean
 O 287096c53607e9df47a0ca2b550b4fbe67fd54e6 Nuttall/DeficitICauchyActualFixedWindowCompleteBankOffK.lean .ci-source/ci/deficit-i-b-atlas-actual-auxiliary-k/Nuttall/DeficitICauchyActualFixedWindowCompleteBankOffK.lean

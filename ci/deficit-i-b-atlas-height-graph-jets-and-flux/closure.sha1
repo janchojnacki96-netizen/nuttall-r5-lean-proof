@@ -166,7 +166,7 @@ O fb41316e12013e45858e55f4b364af9918082c64 Nuttall/DeficitICauchyLensPhysicalSub
 O 0c5709626ca6cac72bfb3622f8870304543aad7a Nuttall/DeficitICauchyActualStoppedLipRefinements.lean .ci-source/ci/deficit-i-d-actual-native-geometry-operator-receipts/Nuttall/DeficitICauchyActualStoppedLipRefinements.lean
 D 7997c666ea9dd0b5a70fa10a4af4e653f3b029bc Nuttall/DeficitICauchyEndpointFramePair.lean .ci-D/Nuttall/DeficitICauchyEndpointFramePair.lean
 O 6efa0bfd63b52127adaf7c3f5cbb3bb38cd87deb Nuttall/DeficitIStrictHeightOnCriticalGap.lean .ci-source/ci/deficit-i-b-atlas-height-graph-jets-and-flux/Nuttall/DeficitIStrictHeightOnCriticalGap.lean
-O 25727823974faf45fb430b6461277804bdc1b056 Nuttall/DeficitICauchyPhysicalMonotoneHeightGraph.lean .ci-source/ci/deficit-i-b-atlas-height-graph-jets-and-flux/Nuttall/DeficitICauchyPhysicalMonotoneHeightGraph.lean
+O 000ece138d809b93052832568c7ba8bf8d8f7e6e Nuttall/DeficitICauchyPhysicalMonotoneHeightGraph.lean .ci-source/ci/deficit-i-b-atlas-height-graph-jets-and-flux/Nuttall/DeficitICauchyPhysicalMonotoneHeightGraph.lean
 O 1b78fb32ff22ee7f8f9799d9cbcfcc2c78ba4f55 Nuttall/DeficitICauchyPhysicalHeightGraphStrictJets.lean .ci-source/ci/deficit-i-b-atlas-height-graph-jets-and-flux/Nuttall/DeficitICauchyPhysicalHeightGraphStrictJets.lean
 O 882ccc3a3caa0458297169b547b04a3a19560e1e Nuttall/DeficitICauchyPhysicalFiniteCriticalArcGraphCover.lean .ci-source/ci/deficit-i-b-atlas-height-graph-jets-and-flux/Nuttall/DeficitICauchyPhysicalFiniteCriticalArcGraphCover.lean
 O 14a4a6b260c22c1bd5980d63d9432e592f9bc17a Nuttall/DeficitICauchyPhysicalHeightBandActivePieces.lean .ci-source/ci/deficit-i-b-atlas-height-graph-jets-and-flux/Nuttall/DeficitICauchyPhysicalHeightBandActivePieces.lean

@@ -70,7 +70,9 @@ theorem actual_mellin_fixed_lensRow_entry_analyticAt_nonreal_off_source
     hYd.analyticOnNhd (physicalMomentPoint_isClosed_range hχ hEnds).isOpen_compl w hSource
   have hEq (z : ℂ) := actualMellin_lensRow_eq_rawYUSRow (u:=u) (h:=h) (R:=R) (lam:=lam) hq τ hX c
     (fun y hy => (hRight y hy).le) hA region ell z
-  simp_rw [hEq]
+  suffices HH : AnalyticAt ℂ
+      (fun z => physicalYUSRow region q ell (G z) (f z) (φ z) (Y z 0) (Y z 1) j) w by
+    exact HH.congr (Filter.Eventually.of_forall (fun z => congrArg (fun row => row j) (hEq z).symm))
   fin_cases j
   · have he : (fun z => physicalYUSRow region q ell (G z) (f z) (φ z) (Y z 0) (Y z 1) 0) =
         (fun z => Y z 0*Complex.exp (-(g z))+

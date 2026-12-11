@@ -24,6 +24,7 @@ def NativeLensTurnFrame.polarProbe (T : NativeLensTurnFrame)
   let ω := Complex.exp (-(((T.angle (r^2):ℝ):ℂ)*Complex.I))
   rotatedPolarLipGap T.angle r (ω*T.normalProbe A L tipUpper s τ t)
 
+set_option maxHeartbeats 800000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual native turn admits the exact signed polar bank
 labels. The forward point, its tangent and the radial jet are

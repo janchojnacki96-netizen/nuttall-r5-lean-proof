@@ -22,6 +22,7 @@ theorem physical_monotone_height_piece_graph
       (∀ y∈T, inv y∈Icc a b ∧ (γ (inv y)).im=y) ∧
       (∀ t∈Icc a b, (γ t).im∈T ∧ inv (γ t).im=t) ∧
       (γ '' Icc a b = {z : ℂ | z.im∈T ∧ z.re=(γ (inv z.im)).re}) := by
+  classical
   intro T
   let J := Icc a b
   let h : ℝ→ℝ := fun t => (γ t).im
@@ -56,7 +57,9 @@ theorem physical_monotone_height_piece_graph
   letI : CompactSpace J := isCompact_iff_compactSpace.mp isCompact_Icc
   let home : J ≃ₜ T := Continuous.homeoOfEquivCompactToT2 (f:=ef) hfC
   let inv : ℝ→ℝ := fun y => if hy : y∈T then (home.symm ⟨y,hy⟩ : ℝ) else a
-  have hInv (y : ℝ) (hy : y∈T) : inv y=(home.symm ⟨y,hy⟩ : ℝ) := dif_pos hy
+  have hInv (y : ℝ) (hy : y∈T) : inv y=(home.symm ⟨y,hy⟩ : ℝ) := by
+    dsimp only [inv]
+    rw [dif_pos hy]
   have hR (y : ℝ) (hy : y∈T) : inv y∈J ∧ h (inv y)=y := by
     rw [hInv y hy]
     refine ⟨(home.symm ⟨y,hy⟩).property,?_⟩
