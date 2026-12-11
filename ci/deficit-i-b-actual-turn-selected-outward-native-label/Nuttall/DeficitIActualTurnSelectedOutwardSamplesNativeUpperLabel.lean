@@ -71,15 +71,16 @@ theorem PhysicalEndpointInverseCertificate.actual_turn_selected_outward_samples_
     dsimp only [refPt,Y]
     push_cast
     linear_combination Complex.re_add_im z₀
+  have hQuarter : (0:ℝ)<ε/4 := div_pos hε.1 (by norm_num)
   have hRefBall : refPt∈ball z₀ d := by
     rw [Metric.mem_ball,dist_eq_norm,hRefEq,Complex.norm_mul,Complex.norm_I,mul_one,
-      Complex.norm_real,Real.norm_eq_abs,abs_of_pos (by positivity : 0<ε/4)]
+      Complex.norm_real,Real.norm_eq_abs,abs_of_pos hQuarter]
     have he : ε≤d := hε.2.trans (min_le_right _ _)
     linarith only [he,hd.1]
   have hRefUp : z₀.im<refPt.im := by
     have H0 : refPt.im=Y := by simp [refPt,Complex.add_im,Complex.mul_im]
     rw [H0]
-    exact lt_add_of_pos_right _ (by positivity : 0<ε/4)
+    exact lt_add_of_pos_right _ hQuarter
   have hL := hAnchor refPt hRefBall hRefUp
   refine ⟨τ,hτ,hDir,hPoint,ε,⟨hε.1,hε.2.trans (min_le_left _ _)⟩,?_⟩
   filter_upwards [hSamples] with y hy

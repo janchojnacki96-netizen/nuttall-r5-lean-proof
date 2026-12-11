@@ -86,7 +86,7 @@ theorem actual_physical_turn_exterior_open_intervals_iff_above_native_graph
   constructor
   · rintro (h|h)
     · obtain ⟨t,ht,he⟩ := (hInterval le_rfl hlR hl.1).mp h
-      exact ⟨t,⟨ht.1,ht.2.trans_lt (hl.2.trans (hr.1.trans hr.2))⟩,he,
+      exact ⟨t,⟨ht.1,lt_trans ht.2 (hl.2.trans (hr.1.trans hr.2))⟩,he,
         (hInc ⟨ht.1.le,ht.2.le.trans hl.2.le⟩ ⟨hl.1.le,hl.2.le⟩ ht.2).trans_eq hly⟩
     · obtain ⟨t,ht,he⟩ := (hInterval hLr le_rfl hr.2).mp h
       exact ⟨t,⟨(hl.1.trans (hl.2.trans hr.1)).trans ht.1,ht.2⟩,he,

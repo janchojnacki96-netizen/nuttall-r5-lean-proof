@@ -67,7 +67,7 @@ theorem d8Axis_strip_rail_open_analytic_clearance
       change σ * (F (W a)).im = 0
       rw [hZ, mul_zero]
     rw [hsZ, abs_zero] at hLevel'
-    exact (mul_pos q.c₁_pos hρ.1).ne' hLevel'
+    exact (mul_pos q.c₁_pos hρ.1).ne hLevel'
   have hImNear : ∀ᶠ d in 𝓝 a, (F (W d)).im ≠ 0 := by
     rcases lt_or_gt_of_ne hIm with hN | hP
     · exact (hi.eventually (Iio_mem_nhds hN)).mono fun _ h => (mem_Iio.mp h).ne
