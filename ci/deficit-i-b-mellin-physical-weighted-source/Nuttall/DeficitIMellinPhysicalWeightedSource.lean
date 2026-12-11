@@ -43,7 +43,7 @@ theorem physicalMellin_weightedSource_integrable_of_tube
   intro ε d ρ Kmax U HT HS j γ g
   let ω := physicalMellinExpWeight q d ε
   let F (z : ℂ) := z^j*(kernelPolynomial c).eval z*ω z
-  let f (y : ℝ) := F (cartPoint (χ y) y)*((deriv χ y:ℂ)+I)
+  let f (y : ℝ) := F (cartPoint (χ y) y)*(((deriv χ y:ℝ):ℂ)+I)
   let v (y : ℝ) := F (cartPoint a y)*I
   let S := Ioo (-b) b
   let V := {z : ℂ | 128<d*z.re}
@@ -91,7 +91,9 @@ theorem integrable_physicalMoment_div_of_off_source
   obtain ⟨η,hη,hgap⟩ := physicalMomentPoint_gap_off_range hχ hends hw
   have hγ := physicalMomentPoint_continuous hχ hends
   have hm : AEStronglyMeasurable (fun y => f y/(physicalMomentPoint a b χ y-w)) volume :=
-    hf.aestronglyMeasurable.div (hγ.sub continuous_const).aestronglyMeasurable
+    by
+      simpa only [div_eq_mul_inv] using
+        hf.aestronglyMeasurable.mul ((hγ.sub continuous_const).measurable.inv.aestronglyMeasurable)
   refine (hf.norm.const_mul η⁻¹).mono' hm (ae_of_all _ fun y => ?_)
   rw [norm_div]
   calc
@@ -141,10 +143,10 @@ theorem physicalMoment_weighted_integral_tail_split
     apply setIntegral_congr_fun measurableSet_Ioo
     intro y hy
     have hy' : y∈Ioo (-b) b := hy
-    simp [J,γ,g,F,physicalMomentPoint,physicalMomentDensity,physicalMomentTangent,hy'] <;> ring
+    simp only [J,γ,g,F,physicalMomentPoint,physicalMomentDensity,physicalMomentTangent,if_pos hy'] <;> ring
   have hTail (y : ℝ) (hy : y∉Ioo (-b) b) :
       J y = I*F (cartPoint a y)/(cartPoint a y-w) := by
-    simp [J,γ,g,F,physicalMomentPoint,physicalMomentDensity,physicalMomentTangent,hy] <;> ring
+    simp only [J,γ,g,F,physicalMomentPoint,physicalMomentDensity,physicalMomentTangent,if_neg hy] <;> ring
   have hUp : (∫ y in Ici b, J y) = ∫ y in Ioi b, I*F (cartPoint a y)/(cartPoint a y-w) := by
     rw [integral_Ici_eq_integral_Ioi]
     apply setIntegral_congr_fun measurableSet_Ioi
