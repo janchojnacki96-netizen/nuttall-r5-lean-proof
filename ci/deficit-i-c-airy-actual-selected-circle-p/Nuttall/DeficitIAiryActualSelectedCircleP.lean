@@ -90,7 +90,12 @@ theorem actualD7UpperCircleValue_continuousAt_regular
     Complex.norm_I hCircle hAxis hRayOff hOff hOld hNew
   have hInside : ∀ᶠ z in 𝓝 w, inside z=inside w := by
     filter_upwards [hWedge] with z hz
-    exact decide_congr hz
+    by_cases hp : physicalSameRadiusExitWedge chart A Complex.I 1 (2*ρ) w
+    · have hZ := hz.2 hp
+      simp [inside,hZ,hp]
+    · have hZ : ¬ physicalSameRadiusExitWedge chart A Complex.I 1 (2*ρ) z :=
+        fun H => hp (hz.1 H)
+      simp [inside,hZ,hp]
   have hRadiusS : 0≤Q.S := (Q.t₀_pos.trans (Q.t₀_lt_t₁.trans Q.t₁_lt_S)).le
   have hACut : A∈curvedCut b χ := by
     simpa only [Complex.ofReal_zero,neg_zero,D.zero] using hAxis 0 ⟨le_rfl,hRadiusS⟩
@@ -148,7 +153,9 @@ theorem actualD7UpperCircleValue_continuousAt_regular
   have hFixed : ContinuousAt fixed w := by
     cases h : inside w
     · simpa [fixed,d7ShiftExit,h] using hP₀
-    · simpa [fixed,d7ShiftExit,h] using hP₀.mul hShear
+    · have H := hP₀.mul hShear
+      change ContinuousAt (fun z => base (chart z)*d7ExitShear (v z)) w at H
+      simpa [fixed,d7ShiftExit,h] using H
   have hEq : fixed =ᶠ[𝓝 w] field := by
     filter_upwards [hGerm,hSector,hInside] with z hz hsz hiz
     have hζarg : (ζ (chart z)).arg=(chart z).arg :=
@@ -178,7 +185,7 @@ theorem actualD7UpperCircleValue_inverse_continuousAt_of_D7
   have hUnit : IsUnit (P w) := by
     rw [show P w=d7CircleUpper T from hValue.symm]
     exact d7CircleUpper_isUnit T B
-  have hdet : (P w).det≠0 := (Matrix.isUnit_iff_isUnit_det.1 hUnit).ne_zero
+  have hdet : (P w).det≠0 := ((Matrix.isUnit_iff_isUnit_det (P w)).1 hUnit).ne_zero
   have ht : Tendsto P (𝓝 w) (𝓝 (P w)) := hP
   exact (physical_matrix_inverse_continuousAt hdet).tendsto.comp ht
 

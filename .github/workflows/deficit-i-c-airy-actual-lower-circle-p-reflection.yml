@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-airy-actual-lower-circle-p-reflection/airy-actual-lower-circle-P-reflection-closure-v2.sha1"
-          test "$(git hash-object "$manifest")" = 96ec19309e418bc82fbb8bee747804f0ab121cc7
+          test "$(git hash-object "$manifest")" = bbe6a69d3b57f816ef6b52b47b82b940713e712a
           test "$(grep -c '^B ' "$manifest")" = 72
           test "$(grep -c '^C ' "$manifest")" = 41
           test "$(grep -c '^D ' "$manifest")" = 43

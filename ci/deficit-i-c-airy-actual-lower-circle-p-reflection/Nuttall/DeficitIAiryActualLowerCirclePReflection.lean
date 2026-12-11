@@ -45,7 +45,7 @@ theorem actualD7LowerCircleValue_continuousAt_of_upper
         rw [d7ReflectionUnit_val,hV]
       _ = T.Pl := by rw [T.hPl,d7CircleUpper]
       _ = P (conj w) := hValue
-  have hdet : (P (conj w)).det≠0 := (Matrix.isUnit_iff_isUnit_det.1 hUnit).ne_zero
+  have hdet : (P (conj w)).det≠0 := ((Matrix.isUnit_iff_isUnit_det (P (conj w))).1 hUnit).ne_zero
   exact ⟨hPl,(physical_matrix_inverse_continuousAt hdet).tendsto.comp hPl.tendsto⟩
 
 end
