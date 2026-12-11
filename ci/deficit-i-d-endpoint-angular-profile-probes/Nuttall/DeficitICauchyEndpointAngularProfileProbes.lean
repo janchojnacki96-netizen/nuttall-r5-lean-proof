@@ -122,11 +122,11 @@ theorem CauchyLensEndpointCollar.d8EndpointProfileH_signed_normal
   obtain ⟨hPlus,hMinus,_⟩ := hLocal
   have hTo : Continuous (WithLp.toLp 2 : (Fin 2 → ℂ) → D8Row) :=
     PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℂ)
-  have h₊ := (hTo.tendsto _).comp hPlus
-  have h₋ := (hTo.tendsto _).comp hMinus
-  exact ⟨h₊.congr' (d8EndpointProfileH_collar_eventually_eq q p a b u h R lam d ε χ c
+  have hLiftPlus := (hTo.tendsto _).comp hPlus
+  have hLiftMinus := (hTo.tendsto _).comp hMinus
+  exact ⟨hLiftPlus.congr' (d8EndpointProfileH_collar_eventually_eq q p a b u h R lam d ε χ c
       tipUpper (v:=P.velocity s) (σ*1) (c₁:=c₁) hd hL hStrict).symm,
-    h₋.congr' (d8EndpointProfileH_collar_eventually_eq q p a b u h R lam d ε χ c
+    hLiftMinus.congr' (d8EndpointProfileH_collar_eventually_eq q p a b u h R lam d ε χ c
       tipUpper (v:=P.velocity s) (σ*(-1)) (c₁:=c₁) hd hL hStrict).symm⟩
 
 /-- Normal trace transfer on a true chart horizontal arm. The local

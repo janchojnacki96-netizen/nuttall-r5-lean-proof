@@ -85,7 +85,7 @@ theorem PhysicalEndpointInverseCertificate.parallel_arclength_chart_vector
     rw [hI,mul_inv_cancel₀ hLne]
   have hv : V s=((speed:ℝ):ℂ)*(vv (rad s)) := by
     change speed • vv (rad s) = _
-    exact Complex.real_smul speed (vv (rad s))
+    exact Complex.real_smul
   let Dm := lensHorizontalD (c₁*ρ) (rad s)
   have hDm : Dm = ((Dm.re:ℝ):ℂ) := by
     simp only [Dm,lensHorizontalD,Complex.ofReal_re]
