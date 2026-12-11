@@ -47,7 +47,7 @@ private theorem physicalMomentPoint_im (a b : ℝ) (χ : ℝ→ℝ) (y : ℝ) :
   unfold physicalMomentPoint
   split <;> exact cartPoint_im _ _
 
-/-- An L¹ source suffices for the ordinary (off-diagonal) Cauchy
+/- An L¹ source suffices for the ordinary (off-diagonal) Cauchy
 derivative when the entire source has a common nonzero gap.
 The existing norm-of-gap lemma supplies the initial integrability;
 the derivative is dominated by the same L¹ density with δ/2 gap. -/
