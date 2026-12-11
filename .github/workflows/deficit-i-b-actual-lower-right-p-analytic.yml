@@ -95,7 +95,7 @@ jobs:
           cp -- ".ci-source/ci/deficit-i-b-airy-inverse-analytic/$path" "$path"
           path=Nuttall/DeficitIPhysicalUpperLowerRightPAnalytic.lean
           test ! -e "$path"
-          test "$(git hash-object ".ci-source/ci/deficit-i-b-actual-lower-right-p-analytic/$path")" = bee43e039971ed167ba3f0af4149b2b735a3d03c
+          test "$(git hash-object ".ci-source/ci/deficit-i-b-actual-lower-right-p-analytic/$path")" = 9e6fbea5c41b1f2aeb281fb6f4555e74233961c2
           cp -- ".ci-source/ci/deficit-i-b-actual-lower-right-p-analytic/$path" "$path"
       - name: Confirm exact source and install Lean
         env:

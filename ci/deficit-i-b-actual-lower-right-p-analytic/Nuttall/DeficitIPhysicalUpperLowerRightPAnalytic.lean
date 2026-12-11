@@ -67,6 +67,7 @@ theorem physical_Airy_lowerRight_matrix_entry_analyticAt (w : ℂ) (i j : Fin 2)
   · exact hcol 0 i
   · exact hcol 1 i
 
+set_option maxHeartbeats 1000000 in
 theorem physical_upper_outerN_entry_analyticAt
     {a b Xr δ Kmax d ρ M L η B G : ℝ} {χ χ' : ℝ → ℝ} {U V W : Set ℂ}
     (hd : 0 < d) (hρ : 0 ≤ ρ)
@@ -87,14 +88,22 @@ theorem physical_upper_outerN_entry_analyticAt
     exact hDiff.analyticOnNhd hopen w hoff
   have hS := actual_mellin_szegoFunction_analytic_off_cut hd hρ HT HS w hoff
   have h₀ : szegoFunction a b χ χ' (weightLog d) w ≠ 0 := Complex.exp_ne_zero _
-  unfold outerModel outer0
-  exact analytic_mat_mul_entry
-    (analytic_mat_mul_entry (fun _ _ => analyticAt_const)
-      (analytic_mat_mul_entry
-        (analytic_mat_mul_entry (fun _ _ => analyticAt_const)
-          (analytic_gaugeInv_entry hγ (curvedGamma_ne_zero a b χ w)))
-        (fun _ _ => analyticAt_const)))
-    (analytic_gauge_entry hS h₀) i j
+  let Gγ : ℂ → Mat := fun z => JumpAlgebra.gaugeInv (curvedGamma a b χ z)
+  let GD : ℂ → Mat := fun z => JumpAlgebra.gauge (szegoFunction a b χ χ' (weightLog d) z)
+  let C₀ : ℂ → Mat := fun _ => outerBasis
+  let C₁ : ℂ → Mat := fun _ => outerBasisInv
+  let Cinf : ℂ → Mat := fun _ => JumpAlgebra.gaugeInv Dinf
+  have hGγ (i j : Fin 2) : AnalyticAt ℂ (fun z => Gγ z i j) w :=
+    analytic_gaugeInv_entry hγ (curvedGamma_ne_zero a b χ w) i j
+  have hGD (i j : Fin 2) : AnalyticAt ℂ (fun z => GD z i j) w :=
+    analytic_gauge_entry hS h₀ i j
+  have hC₀ (i j : Fin 2) : AnalyticAt ℂ (fun z => C₀ z i j) w := analyticAt_const
+  have hC₁ (i j : Fin 2) : AnalyticAt ℂ (fun z => C₁ z i j) w := analyticAt_const
+  have hCinf (i j : Fin 2) : AnalyticAt ℂ (fun z => Cinf z i j) w := analyticAt_const
+  have hM (i j : Fin 2) : AnalyticAt ℂ (fun z => (C₀ z*Gγ z*C₁ z) i j) w :=
+    analytic_mat_mul_entry (analytic_mat_mul_entry hC₀ hGγ) hC₁ i j
+  change AnalyticAt ℂ (fun z => (Cinf z*(C₀ z*Gγ z*C₁ z)*GD z) i j) w
+  exact analytic_mat_mul_entry (analytic_mat_mul_entry hCinf hM) hGD i j
 
 set_option maxHeartbeats 1200000 in
 theorem physical_upper_lowerRight_P_entry_analyticAt
