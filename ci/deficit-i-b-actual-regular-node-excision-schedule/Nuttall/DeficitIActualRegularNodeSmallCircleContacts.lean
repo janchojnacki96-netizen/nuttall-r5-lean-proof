@@ -1,4 +1,5 @@
 import Nuttall.DeficitIActualCutRegularNodeRadialMonotonicity
+import Nuttall.DeficitIPhysicalY2TipSplit
 
 namespace Nuttall.DeficitI
 open Complex Set Metric TruncatedDeformation

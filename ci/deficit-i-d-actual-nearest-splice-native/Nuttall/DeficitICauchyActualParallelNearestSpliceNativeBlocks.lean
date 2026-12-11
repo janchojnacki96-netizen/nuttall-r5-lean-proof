@@ -74,9 +74,9 @@ theorem d8ActualParallel_nearestSplice_nativeCells_blocks
         change graphPoint g lo = Z₀ at hSeam
         simpa only [hIm] using (congrArg Complex.im hSeam).symm
       have hh := HG.fromLeft _ hGb
-      change t ≤ (1*((G (b+t')).im-Z₀.im))*VG
+      have hη : η = 1 := by simp [η,sideSign]
       change b+t ≤ VG*((G (b+t')).im-lo) at hh
-      rw [one_mul,hz,mul_comm _ VG]
+      rw [hη,one_mul,hz,mul_comm _ VG]
       linarith only [hh,hJb.1]
     · have hz : Z₀.im = hi := by
         change graphPoint g hi = Z₀ at hSeam
@@ -85,11 +85,11 @@ theorem d8ActualParallel_nearestSplice_nativeCells_blocks
       have hle : t ≤ M-(b+t') := by
         change t ≤ M-(b+(m-t))
         linarith only [hJb.2]
-      change t ≤ (-1*((G (b+t')).im-Z₀.im))*VG
+      have hη : η = -1 := by simp [η,sideSign]
       calc
         t ≤ M-(b+t') := hle
         _ ≤ VG*(hi-(G (b+t')).im) := hh
-        _ = _ := by rw [hz]; ring
+        _ = _ := by rw [hη,hz]; ring
   have hN : η*((G (b+t')).im-(P (a+s')).im) ≤ ‖P (a+s')-G (b+t')‖ := by
     rw [← Complex.sub_im,norm_sub_rev (P (a+s')) (G (b+t'))]
     have hη : η = 1 ∨ η = -1 := by cases tip <;> simp [η,sideSign]

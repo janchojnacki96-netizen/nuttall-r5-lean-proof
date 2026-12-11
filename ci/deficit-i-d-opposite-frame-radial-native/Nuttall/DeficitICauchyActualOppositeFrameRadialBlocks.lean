@@ -1,3 +1,4 @@
+import Nuttall.DeficitILensPhysicalOrientation
 import Nuttall.DeficitICauchyNativeFrameSeparatedCell
 import Nuttall.DeficitICauchyLensAddedOppositeFrame
 
@@ -7,6 +8,7 @@ included, with its genuine affine measure and orientation. -/
 
 open Complex Set MeasureTheory
 open Nuttall.DeficitI.LensEndpointAngles Nuttall.DeficitI.LensCommonCollar
+open Nuttall.DeficitI.LensHorizontalOverlap Nuttall.DeficitI.LensPhysicalOrientation
 
 noncomputable section
 

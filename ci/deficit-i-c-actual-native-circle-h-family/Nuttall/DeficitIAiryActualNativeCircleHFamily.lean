@@ -28,7 +28,103 @@ noncomputable section
 
 set_option autoImplicit false
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 1800000 in
+/-- Internal assembly with fixed real physical parameters.  The
+rank-domain theorem below supplies the two genuine angular
+certificates; this local proof only transports them to E. -/
+private theorem native_circle_regular_banks_of_angle_data
+    {n k : ℕ} {a b u h R lam ε d ρ κ c₀ K W M Xr δ Kmax L : ℝ}
+    {χ : ℝ→ℝ} {chartUpper chartLower : ℂ→ℂ} (c : Fin k→ℂ) (ell : ℂ)
+    (lower : Bool) (F : CauchyLensEndpointAssemblyData) (orientation : ℝ)
+    (hFrameTip : F.chart.tip=d8CircleCenter a b (!lower))
+    (hFrameAxis : F.o=d8CircleRadial (!lower)) (hFrameRadius : F.ρ=ρ)
+    (hOri : orientation=1 ∨ orientation= -1)
+    (hd : 0<d) (hρ : 0<ρ)
+    (HT : PhysicalCutTubeClearance a δ Kmax d ρ M 128 (curvedCut b χ))
+    (HS : SzegoLocalTubeData a b Xr L (δ/2) (physicalSzegoDerivativeCap δ)
+      (physicalSzegoValueCap δ Kmax) χ (deriv χ) (weightLog d)
+      (physicalCutTube (curvedCut b χ) (M*ρ)) (physicalWeightLogDomain d) (physicalSzegoGuard a))
+    (B : D7CircleBudget (n:ℝ) ρ κ ε c₀ K W M)
+    (badP badS : Set ℝ) (hBP : badP.Finite) (hBS : badS.Finite) :
+    let φ := fun z : ℂ => phaseWithRoot a u h R lam ε z (curvedRoot a b χ z)
+    let γ := if lower then cauchyD8LowerCircle a b ρ else cauchyD8UpperCircle a b ρ
+    let chart := if lower then chartLower else chartUpper
+    let PU := actualD7UpperCircleValue (n:ℝ) ρ a b d χ (deriv χ) chartUpper φ
+    let P := if lower then lowerParametrixReflection PU else PU
+    let S := fun z : ℂ => physicalMellinLensRow (endpointCircleLensRegion (!lower) (chart z))
+      n k a b u h R lam d ε χ c ell z
+    let Aphys := cartPoint a (if lower then -b else b)
+    let N := fun z : ℂ => (actualD7OuterUnit a b d χ (deriv χ) z : Mat)
+    let H := fun z : ℂ => if ‖z-Aphys‖<ρ then S z ᵥ* (P z)⁻¹ else S z ᵥ* (N z)⁻¹
+    let bank (τ : ℝ) (z : ℂ) := if orientation*τ=1 then S z ᵥ* (P z)⁻¹ else S z ᵥ* (N z)⁻¹
+    (∀ θ∈Ico (0:ℝ) (2*Real.pi) \ badP,
+      let v := γ θ
+      let w := if lower then conj v else v
+      v∉curvedCut b χ ∧ ContinuousAt PU w ∧
+        ∃ T : D7CircleTrace (n:ℝ) ρ κ ε c₀ K W M,
+          T.Nu=actualD7OuterUnit a b d χ (deriv χ) w ∧
+          T.Nl=actualD7OuterUnit a b d χ (deriv χ) (conj w) ∧
+          d7CircleUpper T=PU w ∧ T.Pl=lowerParametrixReflection PU (conj w)) →
+    (∀ θ∈Ico (0:ℝ) (2*Real.pi) \ badS,
+      γ θ∉range (physicalMomentPoint a b χ) ∧ ContinuousAt S (γ θ)) →
+    ∀ i : Fin 24, ∀ᵐ s ∂volume.restrict (F.support (.inl i)),
+      s∈Ioo 0 (F.cellLen i) ∧
+      F.point (.inl i) s∉range (physicalMomentPoint a b χ) ∧
+      (∀ τ : ℝ, τ=1 ∨ τ= -1 →
+        Tendsto (fun r : ℝ => H
+          (F.point (.inl i) s+(((orientation*τ)*r:ℝ):ℂ)*Complex.I*F.velocity (.inl i) s))
+          (𝓝[>] (0:ℝ)) (𝓝 (bank τ (F.point (.inl i) s)))) ∧
+      bank 1 (F.point (.inl i) s)=bank (-1) (F.point (.inl i) s) ᵥ*
+        (actualD7CircleDelta (n:ℝ) ρ a b d χ chartUpper φ lower (decide (orientation=1))
+          (F.point (.inl i) s)+1) := by
+  classical
+  intro φ γ chart PU P S Aphys N H bank hRegP hRegS
+  let turn := Ico (0:ℝ) (2*Real.pi)
+  let bad := badP ∪ badS
+  have hBad : bad.Finite := hBP.union hBS
+  intro i
+  let θ (s : ℝ) := cauchyLensCircleCut F.α F.β i.val+s/ρ
+  have hAE : ∀ᵐ s ∂volume.restrict (F.support (.inl i)),
+      s∈Ioo 0 (F.cellLen i) ∧ θ s∈turn \ bad := by
+    have HH := F.cell_parameter_regular_angles_ae i bad hBad
+    dsimp only at HH
+    rw [hFrameRadius] at HH
+    exact HH
+  filter_upwards [hAE] with s hs
+  have hAngleP : θ s∈turn \ badP := ⟨hs.2.1,fun h => hs.2.2 (Or.inl h)⟩
+  have hAngleS : θ s∈turn \ badS := ⟨hs.2.1,fun h => hs.2.2 (Or.inr h)⟩
+  let v := γ (θ s)
+  let w := if lower then conj v else v
+  have hPt : F.point (.inl i) s=v := by
+    have HH := F.cellPoint_eq_D8_circle_at_angular_parameter a b ρ s (!lower) i
+      hFrameTip hFrameAxis hFrameRadius
+    cases lower <;> exact HH
+  have hPair : (if lower then conj w else w)=v := by cases lower <;> simp [w]
+  have hSc : ContinuousAt S v := (hRegS (θ s) hAngleS).2
+  have hL' := hRegP (θ s) hAngleP
+  obtain ⟨hOff,hPc,T,hNu,hNl,hPu,hPl⟩ := hL'
+  have HH := actual_d7_circle_H_native_normal_and_sector
+    (u:=u) (h:=h) (R:=R) (lam:=lam) (ε:=ε) (chartUpper:=chartUpper) (chartLower:=chartLower)
+    c ell lower T B F i s orientation hOri hFrameTip hFrameAxis hFrameRadius hd hρ HT HS
+    hNu hNl hPu hPl hOff hPc hSc
+  obtain ⟨hNormal,_,_,hJump⟩ := HH
+  refine ⟨hs.1,?_,?_,?_⟩
+  · rw [hPt]
+    exact (hRegS (θ s) hAngleS).1
+  · intro τ hτ
+    change Tendsto (fun r : ℝ => H (F.point (.inl i) s+
+      (((orientation*τ)*r:ℝ):ℂ)*Complex.I*F.velocity (.inl i) s))
+      (𝓝[>] (0:ℝ)) (𝓝 (bank τ (F.point (.inl i) s)))
+    rw [show bank τ (F.point (.inl i) s)=bank τ v from congrArg (bank τ) hPt]
+    exact hNormal τ hτ
+  · have hΔ := actual_d7_circle_delta_eq_paired (w:=w) T lower (decide (orientation=1))
+      hNu hNl hPu hPl
+    rw [hPair] at hΔ
+    rw [hPt,hΔ,sub_add_cancel]
+    exact hJump
+
+
+set_option maxHeartbeats 2500000 in
 /-- One contact radius works for both actual native circle
 families. At each cell's regular arclength points the true E
 normal and its signed jump are those of the same physical H,
@@ -172,45 +268,14 @@ theorem exists_actual_d7_native_circle_family_normal_ae (C E : ℝ) (hE : 0≤E)
     · have hA' : cartPoint a (-b)=cartPoint a ((-1:ℝ)*b) := by rw [neg_one_mul]
       exact hChooseS false rfl hA' DL DCL hAxisL hCircleEq rfl
   obtain ⟨badS,hBS,hRegS⟩ := hST
-  let bad := badP ∪ badS
-  have hBad : bad.Finite := hBP.union hBS
-  intro i
-  let θ (s : ℝ) := cauchyLensCircleCut F.α F.β i.val+s/ρ
-  have hAE : ∀ᵐ s ∂volume.restrict (F.support (.inl i)),
-      s∈Ioo 0 (F.cellLen i) ∧ θ s∈turn \ bad := by
-    have HH := F.cell_parameter_regular_angles_ae i bad hBad
-    dsimp only at HH
-    rw [hFrameRadius] at HH
-    exact HH
-  filter_upwards [hAE] with s hs
-  have hAngleP : θ s∈turn \ badP := ⟨hs.2.1,fun h => hs.2.2 (Or.inl h)⟩
-  have hAngleS : θ s∈turn \ badS := ⟨hs.2.1,fun h => hs.2.2 (Or.inr h)⟩
-  let v := γ (θ s)
-  let w := if lower then conj v else v
-  have hPt : F.point (.inl i) s=v := by
-    have HH := F.cellPoint_eq_D8_circle_at_angular_parameter a b ρ s (!lower) i
-      hFrameTip hFrameAxis hFrameRadius
-    cases lower <;> exact HH
-  have hPair : (if lower then conj w else w)=v := by cases lower <;> simp [w]
-  have hSc : ContinuousAt S v := (hRegS (θ s) hAngleS).2
-  have hL' := hRegP (θ s) hAngleP
-  rw [hPε] at hL'
-  obtain ⟨hOff,hPc,T,hNu,hNl,hPu,hPl⟩ := hL'
-  have HH := actual_d7_circle_H_native_normal_and_sector
-    (u:=u) (h:=h) (R:=R) (lam:=lam) (ε:=ε) (chartUpper:=chartUpper) (chartLower:=chartLower)
-    c ell lower T B F i s orientation hOri hFrameTip hFrameAxis hFrameRadius hd hρ HT HS
-    hNu hNl hPu hPl hOff hPc hSc
-  obtain ⟨hNormal,_,_,hJump⟩ := HH
-  refine ⟨hs.1,?_,?_,?_⟩
-  · rw [hPt]
-    exact (hRegS (θ s) hAngleS).1
-  · intro τ hτ
-    simpa only [hPt] using hNormal τ hτ
-  · have hΔ := actual_d7_circle_delta_eq_paired (w:=w) T lower (decide (orientation=1))
-      hNu hNl hPu hPl
-    rw [hPair] at hΔ
-    rw [hPt,hΔ,sub_add_cancel]
-    exact hJump
+  refine native_circle_regular_banks_of_angle_data
+    (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (lam:=lam) (ε:=ε)
+    (chartUpper:=chartUpper) (chartLower:=chartLower) c ell lower F orientation
+    hFrameTip hFrameAxis hFrameRadius hOri hd hρ HT HS B badP badS hBP hBS ?_ hRegS
+  intro θ hθ
+  have HH := hRegP θ hθ
+  rw [hPε] at HH
+  exact HH
 
 end
 

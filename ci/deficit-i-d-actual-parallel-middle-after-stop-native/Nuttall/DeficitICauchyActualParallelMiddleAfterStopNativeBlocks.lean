@@ -25,10 +25,10 @@ theorem d8ActualFixedWindow_afterStop_gap {ρ w yL yU : ℝ} (hρw : ρ ≤ 3*w)
     (-sideSign tip)*(if tip then -(yU+w) else yL+w)+ρ ≤ (-sideSign tip)*y := by
   cases tip
   · change y ∈ Icc (yL+4*w) (-(yU+w)) at hy
-    simp only [sideSign,neg_neg,one_mul,if_false]
+    simp only [sideSign,Bool.false_eq_true,ite_false,neg_neg,one_mul]
     linarith only [hy.1,hρw]
   · change y ∈ Icc (yL+w) (-(yU+4*w)) at hy
-    simp only [sideSign,neg_one_mul,if_true]
+    simp only [sideSign,ite_true,neg_one_mul]
     linarith only [hy.2,hρw]
 
 set_option maxHeartbeats 800000 in
