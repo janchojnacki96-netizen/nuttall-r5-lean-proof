@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Tactic
 
@@ -34,8 +35,11 @@ theorem openedLipPhysicalNormal_tendsto (p v : ℂ) (σ : ℝ) :
     unfold openedLipPhysicalNormal
     fun_prop
   have h0 : openedLipPhysicalNormal p v σ 0=p := by simp [openedLipPhysicalNormal]
-  rw [←h0]
-  exact (hC.tendsto 0).mono_left nhdsWithin_le_nhds
+  have H : Tendsto (openedLipPhysicalNormal p v σ) (𝓝[>] (0:ℝ))
+      (𝓝 (openedLipPhysicalNormal p v σ 0)) :=
+    (hC.tendsto 0).mono_left nhdsWithin_le_nhds
+  rw [h0] at H
+  exact H
 
 /-- Ordinary derivative of the *actual* signed side test at
 a native regular point. In particular the normal motion of
@@ -49,11 +53,11 @@ theorem openedLipPhysicalNormal_graphGap_hasDerivAt
   let f (t : ℝ) := p.re-(σ*v.im)*t
   let g (t : ℝ) := p.im+(σ*v.re)*t
   have hf : HasDerivAt f (-(σ*v.im)) 0 := by
-    unfold f
-    convert (hasDerivAt_const (0:ℝ) p.re).sub ((hasDerivAt_id (0:ℝ)).const_mul (σ*v.im)) using 1 <;> ring
+    simpa only [f,zero_sub] using
+      (hasDerivAt_const (0:ℝ) p.re).sub (hasDerivAt_const_mul (σ*v.im))
   have hg : HasDerivAt g (σ*v.re) 0 := by
-    unfold g
-    convert (hasDerivAt_const (0:ℝ) p.im).add ((hasDerivAt_id (0:ℝ)).const_mul (σ*v.re)) using 1 <;> ring
+    simpa only [g,zero_add] using
+      (hasDerivAt_const (0:ℝ) p.im).add (hasDerivAt_const_mul (σ*v.re))
   have hX' : HasDerivAt X xp (g 0) := by simpa [g] using hX
   have H : HasDerivAt (fun t => f t-X (g t)) (-(σ*v.im)-xp*(σ*v.re)) 0 :=
     hf.sub (hX'.comp 0 hg)
