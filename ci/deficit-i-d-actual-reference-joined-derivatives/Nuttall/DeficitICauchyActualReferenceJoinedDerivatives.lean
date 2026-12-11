@@ -31,8 +31,8 @@ theorem d8JoinedPhysical_hasDerivAt_pair_on
       filter_upwards [Iio_mem_nhds (hl.trans_lt hla)] with t ht
       exact joinedPhysical_eq_left right hw hA ht.le
     have HX := hX y hy
-    exact ⟨(HX.localDerivative.self_of_nhds.congr_of_eventuallyEq he.symm).differentiableAt.hasDerivAt,
-      (HX.next.congr_of_eventuallyEq he.deriv.symm).differentiableAt.hasDerivAt⟩
+    exact ⟨(HX.localDerivative.self_of_nhds.congr_of_eventuallyEq he).differentiableAt.hasDerivAt,
+      (HX.next.congr_of_eventuallyEq he.deriv).differentiableAt.hasDerivAt⟩
   · have hly : l < y := lt_of_not_ge hl
     by_cases hr : r ≤ y
     · have he : G =ᶠ[𝓝 y] (fun t => χ t+sideSign right*ρ) := by
@@ -42,10 +42,10 @@ theorem d8JoinedPhysical_hasDerivAt_pair_on
       have hD : deriv G =ᶠ[𝓝 y] deriv χ := he.deriv.trans <|
         H.localDerivative.mono fun t ht => (ht.add_const _).deriv
       exact ⟨((H.localDerivative.self_of_nhds.add_const _).congr_of_eventuallyEq
-        he.symm).differentiableAt.hasDerivAt,
-        (H.next.congr_of_eventuallyEq hD.symm).differentiableAt.hasDerivAt⟩
+        he).differentiableAt.hasDerivAt,
+        (H.next.congr_of_eventuallyEq hD).differentiableAt.hasDerivAt⟩
     · have hyr : y < r := lt_of_not_ge hr
-      have hn : Ioo l r ∈ 𝓝 y := Ioo_mem_nhds hly hyr
+      have hn : ∀ᶠ t in 𝓝 y, t ∈ Ioo l r := Ioo_mem_nhds hly hyr
       have he : G =ᶠ[𝓝 y] physicalBlend a w ρ right χ x := by
         filter_upwards [hn] with t ht
         simp [G,joinedPhysical,not_le_of_gt ht.1,not_le_of_gt ht.2]
@@ -56,8 +56,8 @@ theorem d8JoinedPhysical_hasDerivAt_pair_on
           (hC t ht).next (hX t ht).next
       have hD : deriv G =ᶠ[𝓝 y] physicalBlendD a w ρ right χ x (deriv χ) (deriv x) :=
         he.deriv.trans <| hn.mono fun t ht => (H t ⟨ht.1.le,ht.2.le⟩).1.deriv
-      exact ⟨((H y hy).1.congr_of_eventuallyEq he.symm).differentiableAt.hasDerivAt,
-        ((H y hy).2.congr_of_eventuallyEq hD.symm).differentiableAt.hasDerivAt⟩
+      exact ⟨((H y hy).1.congr_of_eventuallyEq he).differentiableAt.hasDerivAt,
+        ((H y hy).2.congr_of_eventuallyEq hD).differentiableAt.hasDerivAt⟩
 
 theorem d8ActualReference_windowHasDerivAt
     {q : Scales} {A : ℂ} {F F₁ F₂ Z Z₁ : ℂ → ℂ}
