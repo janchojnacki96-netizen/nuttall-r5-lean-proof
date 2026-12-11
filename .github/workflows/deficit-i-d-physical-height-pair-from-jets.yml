@@ -37,17 +37,17 @@ jobs:
           path="Nuttall/DeficitICauchyPhysicalHeightPairFromJets.lean"
           src=".ci-source/ci/deficit-i-d-physical-height-pair-from-jets/Nuttall/DeficitICauchyPhysicalHeightPairFromJets.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 6bcfd66eaf03dfc5a1c1599aa483715b2b60ed30
+          test "$(git hash-object "$src")" = 670ef0f70ea16feec14c1bf5263e6d95defc518d
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchySignedHeightArclength.lean"
           src=".ci-source/ci/deficit-i-d-signed-height-arclength/Nuttall/DeficitICauchySignedHeightArclength.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = b213c83a3c2067cc7093c7306f0b8c8eb45e32b0
+          test "$(git hash-object "$src")" = 37d4e78f8404c975a547f03883067d3c48d1c0ad
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchyHeightCompactTaylor.lean"
           src=".ci-source/ci/deficit-i-d-height-compact-taylor/Nuttall/DeficitICauchyHeightCompactTaylor.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c3fd6351d70ff52be6abbe8c193bbf8fa51b7a10
+          test "$(git hash-object "$src")" = 5b14b5c00ae9b52ae0358352f0edb0f2211110fc
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchySignedHeightPair.lean"
           src=".ci-source/ci/deficit-i-d-signed-height-pair/Nuttall/DeficitICauchySignedHeightPair.lean"

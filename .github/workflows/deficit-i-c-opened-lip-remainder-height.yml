@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-opened-lip-remainder-height/opened-lip-remainder-height-closure.sha1"
-          test "$(git hash-object "$manifest")" = 0335a7feccd612179e9f0e10e6a51e62487601c5
+          test "$(git hash-object "$manifest")" = f6ec5c8ab68628328c4d3a0c9e8933bb100f2cc0
           test "$(grep -c '^B ' "$manifest")" = 24
           test "$(grep -c '^C ' "$manifest")" = 9
           test "$(grep -c '^O ' "$manifest")" = 1

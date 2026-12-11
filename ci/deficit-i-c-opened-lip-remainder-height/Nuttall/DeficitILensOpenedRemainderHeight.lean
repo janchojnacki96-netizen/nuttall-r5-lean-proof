@@ -82,7 +82,8 @@ theorem actual_joined_lip_away_from_endpoint_circles
     ρ<‖v-A‖ ∧ ρ<‖v-B‖ := by
   intro v
   have hyB := actual_lens_axis_seams_height_band RU RL hA hB hTU hTL hyL hyU hy
-  have hv : v.im=y := rfl
+  have hv : v.im=y := by
+    simp [v,graphPoint,Complex.add_im,Complex.mul_im]
   have hU := Complex.abs_im_le_norm (v-A)
   have hL := Complex.abs_im_le_norm (v-B)
   have hMargin : 0 < q.my*q.t₀ := mul_pos q.my_pos q.t₀_pos

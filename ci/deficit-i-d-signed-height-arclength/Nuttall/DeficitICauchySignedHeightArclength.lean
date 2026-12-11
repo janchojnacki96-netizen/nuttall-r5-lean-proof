@@ -105,6 +105,9 @@ theorem cauchyHeightPair_arclength_of_height
         (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun t => by
+        change cauchyHeightPairKernel g g₁ d ε σ s t*f t =
+          (ENNReal.ofReal ‖cauchyHeightGraphVelocity (g₁ t)‖).toReal •
+            (cauchyHeightPairUnitKernel g g₁ d ε σ s t*f t)
         rw [ENNReal.toReal_ofReal (norm_nonneg _)]
         exact (d8HeightGraph_density_cancel g g₁ d ε σ (f t) s t).symm
 

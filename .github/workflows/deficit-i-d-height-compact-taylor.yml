@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitICauchyHeightCompactTaylor.lean"
           src=".ci-source/ci/deficit-i-d-height-compact-taylor/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c3fd6351d70ff52be6abbe8c193bbf8fa51b7a10
+          test "$(git hash-object "$src")" = 5b14b5c00ae9b52ae0358352f0edb0f2211110fc
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitICauchyArcGeometry.lean)" = 9bc526c3b847d970232365077a805f10451cd538
       - name: Confirm exact source and install Lean

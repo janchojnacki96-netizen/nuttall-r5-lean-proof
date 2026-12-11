@@ -40,7 +40,7 @@ theorem d8HeightGraph_realTaylor
     |g₁ t-g₁ s| ≤ k*|t-s| ∧ |g t-g s-(t-s)*g₁ s| ≤ k*(t-s)^2/2 := by
   let G (x : ℝ) : ℂ := (g (a+x) : ℂ)
   let V (x : ℝ) : ℂ := (g₁ (a+x) : ℂ)
-  let A (x : ℝ) : ℂ := (deriv g₁ (a+x) : ℂ)
+  let A (x : ℝ) : ℂ := ((deriv g₁ (a+x) : ℝ) : ℂ)
   have hRange {x : ℝ} (hx : x ∈ Icc 0 (b-a)) : a+x ∈ Icc a b := by
     exact ⟨le_add_of_nonneg_right hx.1,by linarith only [hx.2]⟩
   have hShift (x : ℝ) : HasDerivAt (fun y : ℝ => a+y) 1 x :=
