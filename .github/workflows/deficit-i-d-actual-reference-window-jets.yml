@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitICauchyActualReferenceWindowJets.lean"
           src=".ci-source/ci/deficit-i-d-actual-reference-window-jets/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = e1c525d02397c16bfd33291c83aed3be35472d96
+          test "$(git hash-object "$src")" = 0cb688211f1502edb6e8d629dc7c08aed5f2f3fa
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchyActualOldHorizontalBankJets.lean"
           src=".ci-source/ci/deficit-i-d-actual-old-horizontal-bank-jets/$path"

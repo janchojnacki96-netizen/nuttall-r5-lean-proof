@@ -103,7 +103,7 @@ theorem d8ActualReference_windowJetData
   have hGuard := d8Chart_axisWidthGuard D hW.1 hW.2
   simp only [neg_neg,one_mul] at hGuard
   have hy₀ : y₀ < y := (show y₀ < l from hGuard.1).trans_le hy.1
-  have hy₁ : y < y₁ := hy.2.trans (show r < y₁ from hGuard.2.2.2.1)
+  have hy₁ : y < y₁ := lt_of_le_of_lt hy.2 (show r < y₁ from hGuard.2.2.2.1)
   have hNear : axisHeights q Z ∈ 𝓝 y := by
     rw [D.axisHeights_eq_uIcc,uIcc_of_le ((hy₀.trans hy₁).le)]
     exact Icc_mem_nhds hy₀ hy₁
