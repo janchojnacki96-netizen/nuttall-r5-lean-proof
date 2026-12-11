@@ -20,10 +20,10 @@ theorem d8ActualFixedWindow_centralHeights
     (hA : A.im = b) (hB : B.im = -b) (hDepth : q.V*q.S ≤ b)
     (hLower : -b ≤ (W (-(q.t₀ : ℂ))).im)
     (hUpper : (Z (-(q.t₀ : ℂ))).im ≤ b) (χ : ℝ → ℝ) (right : Bool) :
-    let w := d8AxisFixedWidth q
-    let rL := (W (-(q.t₀ : ℂ))).im+4*w
-    let rU := ((d8ConjugateChartFn Z) (-(q.t₀ : ℂ))).im+4*w
-    -b < rL ∧ rL < -rU ∧ -rU < b := by
+    let w := d8AxisFixedWidth q;
+    let rL := (W (-(q.t₀ : ℂ))).im+4*w;
+    let rU := ((d8ConjugateChartFn Z) (-(q.t₀ : ℂ))).im+4*w;
+    (-b) < rL ∧ rL < (-rU) ∧ (-rU) < b := by
   intro w rL rU
   have hw : 0 < w := (d8AxisFixedWidth_admissible q).1
   have H := d8ActualFixedWindow_middleData (ρ := ρ) DU DL hA hB hDepth χ right

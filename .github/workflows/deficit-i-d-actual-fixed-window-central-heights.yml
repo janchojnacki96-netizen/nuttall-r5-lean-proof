@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           pins=".ci-source/ci/deficit-i-d-actual-fixed-window-central-heights/exact-import-pins.txt"
-          test "$(git hash-object "$pins")" = d89f9cd1473347f858f929849a565417c0c8cf40
+          test "$(git hash-object "$pins")" = 2387537136be8d3637e3b3bfa45105b73f08a587
           test "$(grep -c '^C ' "$pins")" = 9
           test "$(grep -c '^O ' "$pins")" = 10
           test "$(cut -d' ' -f3 "$pins" | sort -u | wc -l)" = 19
