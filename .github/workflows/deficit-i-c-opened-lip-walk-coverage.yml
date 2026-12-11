@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-opened-lip-walk-coverage/opened-lip-walk-coverage-closure.sha1"
-          test "$(git hash-object "$manifest")" = 0a9fd0807bd1fe3044f4d0836ab35fb3309507f0
+          test "$(git hash-object "$manifest")" = ce38944fd8ad52a3b70c25278421a412bc814bc6
           test "$(grep -c '^C ' "$manifest")" = 9
           test "$(grep -c '^O ' "$manifest")" = 3
           while read -r kind sha path note; do

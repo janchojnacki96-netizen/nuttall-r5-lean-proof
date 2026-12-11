@@ -137,11 +137,17 @@ theorem actual_opened_lip_walk_image
     change ZU (lensTransition ρ c₁ C₁ (endpointLensUpper true right) bU)=_
     rw [(lensTransition_right_value_D _ _ _ _ _ hρ hc hC hSmall hStopU).1]
     exact hJoinU
-  rw [openedLipWalk_image lower (graphPoint joined) upper hL hY hU hJL hJU]
-  dsimp only [lower,upper]
-  rw [←Set.image_image,←Set.image_image,
-    lensTransition_image_eq_modelSupport _ hρ hc hSmall hStartL hStopL,
-    lensTransition_image_eq_modelSupport _ hρ hc hSmall hStartU hStopU]
+  have hLImage : lower '' Icc aL bL =
+      ZL '' modelSupport ρ c₁ C₁ aL bL (endpointLensUpper false right) := by
+    change (ZL ∘ lensTransition ρ c₁ C₁ (endpointLensUpper false right)) '' Icc aL bL=_
+    rw [Set.image_comp ZL (lensTransition ρ c₁ C₁ (endpointLensUpper false right)) (Icc aL bL),
+      lensTransition_image_eq_modelSupport _ hρ hc hSmall hStartL hStopL]
+  have hUImage : upper '' Icc aU bU =
+      ZU '' modelSupport ρ c₁ C₁ aU bU (endpointLensUpper true right) := by
+    change (ZU ∘ lensTransition ρ c₁ C₁ (endpointLensUpper true right)) '' Icc aU bU=_
+    rw [Set.image_comp ZU (lensTransition ρ c₁ C₁ (endpointLensUpper true right)) (Icc aU bU),
+      lensTransition_image_eq_modelSupport _ hρ hc hSmall hStartU hStopU]
+  rw [openedLipWalk_image lower (graphPoint joined) upper hL hY hU hJL hJU,hLImage,hUImage]
 
 end
 
