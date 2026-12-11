@@ -40,16 +40,14 @@ theorem physical_upper_vertical_phase_common_nhds
   have hEx : exteriorPhaseRayPoint a b 1 t = w := by
     apply Complex.ext <;> simp [exteriorPhaseRayPoint,w,Complex.mul_im,Complex.mul_re]
   have hwIm : b < w.im := by simp [w,ht]
-  have hwCut : w ∉ curvedCut b χ := fun hz => (not_lt_of_ge hwIm.le) hz.1.2
+  have hwCut : w ∉ curvedCut b χ := fun hz => (not_lt_of_ge hz.1.2) hwIm
   have hP : w ≠ cartPoint a b := by
     intro he
-    have he' := congrArg Complex.im he
-    rw [cartPoint_im] at he'
-    linarith
+    rw [he,cartPoint_im] at hwIm
+    exact lt_irrefl _ hwIm
   have hM : w ≠ cartPoint a (-b) := by
     intro he
-    have hEq := congrArg Complex.im he
-    rw [cartPoint_im] at hEq
+    rw [he,cartPoint_im] at hwIm
     linarith
   have hpT : 0 < (T w).im :=
     (physicalTip_curvedRoot_upper_vertical_anchor (χ := χ) hb ht).2

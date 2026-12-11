@@ -49,7 +49,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperVerticalPhaseTrace.lean"
           src=".ci-source/ci/deficit-i-b-upper-vertical-phase-trace/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = ba91fecb67a6901e7614332c33e84b3a3a467b13
+          test "$(git hash-object "$src")" = c50f19e4732ab845e92e3989a27e816e8bbb1a77
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
