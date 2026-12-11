@@ -1,0 +1,140 @@
+name: Lean Deficit I D physical signed height operator from true jets
+on:
+  push:
+    branches: [work/deficit-i-targeted-ci]
+    paths: ['.github/workflows/deficit-i-d-physical-height-pair-from-jets.yml', 'ci/deficit-i-d-physical-height-pair-from-jets/**']
+permissions:
+  contents: read
+concurrency:
+  group: deficit-i-d-physical-height-pair-from-jets
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Audit exact physical assembly
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: D
+            sha: d2c23e4e53d43cee8f6fde20bd205283438d7a61
+            module: Nuttall.DeficitICauchyPhysicalHeightPairFromJets
+            decls: Nuttall.DeficitI.cauchyPhysicalHeightPair_of_jets
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .ci-source
+          persist-credentials: false
+      - name: Stage exact pinned physical modules
+        run: |
+          set -euo pipefail
+          path="Nuttall/DeficitICauchyPhysicalHeightPairFromJets.lean"
+          src=".ci-source/ci/deficit-i-d-physical-height-pair-from-jets/Nuttall/DeficitICauchyPhysicalHeightPairFromJets.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = f0749f5741ce39b9444a16bcc7d6bf1f4f8f7941
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitICauchySignedHeightArclength.lean"
+          src=".ci-source/ci/deficit-i-d-signed-height-arclength/Nuttall/DeficitICauchySignedHeightArclength.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 3d011e67f942b9d53683190d238066e4b98630d5
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitICauchyHeightCompactTaylor.lean"
+          src=".ci-source/ci/deficit-i-d-height-compact-taylor/Nuttall/DeficitICauchyHeightCompactTaylor.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = c3fd6351d70ff52be6abbe8c193bbf8fa51b7a10
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitICauchySignedHeightPair.lean"
+          src=".ci-source/ci/deficit-i-d-signed-height-pair/Nuttall/DeficitICauchySignedHeightPair.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 2b42d0e2812c277e525338cf00055275c1f26a7c
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitICauchyLpMeasureComparison.lean"
+          src=".ci-source/ci/deficit-i-d-lp-measure-comparison/Nuttall/DeficitICauchyLpMeasureComparison.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = cf758be98ba501d2e640eddfa0f1e283fea8a849
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitICauchyVariablePoisson.lean"
+          src=".ci-source/ci/deficit-i-d-variable-height-operator/Nuttall/DeficitICauchyVariablePoisson.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = d53979d823d4304174915e7f25a909da123b7b8a
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitICauchyHeightGraphRemainder.lean"
+          src=".ci-source/ci/deficit-i-d-variable-height-operator/Nuttall/DeficitICauchyHeightGraphRemainder.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 0bc0e36b30951b85fa8db168a0d4a19b73a97bb2
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitICauchyHeightGraphTangentShift.lean"
+          src=".ci-source/ci/deficit-i-d-height-tangent-shift/Nuttall/DeficitICauchyHeightGraphTangentShift.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 23a407475f7b35ab5fc8ee996d4ff9f36fe80f57
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitICauchyPoissonPointwiseFactor.lean"
+          src=".ci-source/ci/deficit-i-d-poisson-pointwise-factor/Nuttall/DeficitICauchyPoissonPointwiseFactor.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 939f310b9bb1f43ce6469eba54484e2e56b53eab
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitICauchyWholeGraphComparison.lean"
+          src=".ci-source/ci/deficit-i-d-variable-height-operator/Nuttall/DeficitICauchyWholeGraphComparison.lean"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = a96f3aa53f548eb3197ce383874224f4a948b988
+          cp -- "$src" "$path"
+      - name: Confirm exact source and install Lean
+        env:
+          CHECKOUT_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_SHA"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mathlib at its pinned revision
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages
+            lake-manifest.json
+          key: w5-lake-sources-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
+      - name: Restore project compilation cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-deficit-i-d-physical-height-pair-from-jets-v1
+          restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+      - name: Download compiled Mathlib and check its revision
+        run: |
+          set -euo pipefail
+          if [[ ! -s lake-manifest.json || ! -d .lake/packages/mathlib ]]; then MATHLIB_NO_CACHE_ON_UPDATE=1 lake update; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          lake exe cache get Mathlib
+          if [[ -d "$HOME/.cache/mathlib" ]]; then find "$HOME/.cache/mathlib" -type f -name '*.ltar' -delete; fi
+      - name: Build module and verify an independent import
+        env:
+          LEAN_MODULE: ${{ matrix.module }}
+          LEAN_DECLS: ${{ matrix.decls }}
+        run: |
+          set -euo pipefail
+          lake build "$LEAN_MODULE"
+          {
+            printf 'import %s\n' "$LEAN_MODULE"
+            for decl in $LEAN_DECLS; do
+              printf '#check %s\n#print axioms %s\n' "$decl" "$decl"
+            done
+          } > DeficitIAuditFresh.lean
+          lake env lean DeficitIAuditFresh.lean | tee deficit-i-axioms.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          log = Path("deficit-i-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in os.environ["LEAN_DECLS"].split():
+              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
+              empty = log.count(f"'{name}' does not depend on any axioms")
+              assert len(hits) + empty == 1, (name, hits, empty)
+              if hits:
+                  assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
+          PY
