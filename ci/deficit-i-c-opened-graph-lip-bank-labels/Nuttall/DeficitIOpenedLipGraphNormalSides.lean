@@ -41,6 +41,7 @@ theorem openedLipPhysicalNormal_tendsto (p v : ℂ) (σ : ℝ) :
   rw [h0] at H
   exact H
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Ordinary derivative of the *actual* signed side test at
 a native regular point. In particular the normal motion of
 the ordinate has not been frozen. -/
@@ -53,11 +54,13 @@ theorem openedLipPhysicalNormal_graphGap_hasDerivAt
   let f (t : ℝ) := p.re-(σ*v.im)*t
   let g (t : ℝ) := p.im+(σ*v.re)*t
   have hf : HasDerivAt f (-(σ*v.im)) 0 := by
-    simpa only [f,zero_sub] using
-      (hasDerivAt_const (0:ℝ) p.re).sub (hasDerivAt_const_mul (σ*v.im))
+    have H := (hasDerivAt_const_mul (x:=(0:ℝ)) (-(σ*v.im))).const_add p.re
+    change HasDerivAt (fun t : ℝ => p.re+ (-(σ*v.im))*t) (-(σ*v.im)) 0 at H
+    convert H using 1 <;> simp [f,neg_mul,sub_eq_add_neg]
   have hg : HasDerivAt g (σ*v.re) 0 := by
-    simpa only [g,zero_add] using
-      (hasDerivAt_const (0:ℝ) p.im).add (hasDerivAt_const_mul (σ*v.re))
+    have H := (hasDerivAt_const_mul (x:=(0:ℝ)) (σ*v.re)).const_add p.im
+    change HasDerivAt (fun t : ℝ => p.im+(σ*v.re)*t) (σ*v.re) 0 at H
+    exact H
   have hX' : HasDerivAt X xp (g 0) := by simpa [g] using hX
   have H : HasDerivAt (fun t => f t-X (g t)) (-(σ*v.im)-xp*(σ*v.re)) 0 :=
     hf.sub (hX'.comp 0 hg)

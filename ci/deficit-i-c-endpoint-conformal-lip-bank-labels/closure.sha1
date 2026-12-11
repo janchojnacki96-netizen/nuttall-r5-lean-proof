@@ -5,5 +5,5 @@ C 515fb35de4acef2eca83aba0e2d9dfd5f5211ca2 Nuttall/DeficitILensEndpointDerivativ
 C 803562346aee14e298b4247a11f19246a1bc61aa Nuttall/DeficitILensEndpointJoins.lean Nuttall/DeficitILensEndpointJoins.lean
 C ba1637525bcd3a1e60aa603ed3bbca71ec0a4557 Nuttall/DeficitILensEndpointAngles.lean Nuttall/DeficitILensEndpointAngles.lean
 O 75ca8b7818eb233d7eef135a9a06a8abe071d46c Nuttall/DeficitIConformalPolarLipNormalGap.lean .ci-source/ci/deficit-i-bc-actual-local-analytic-side-lemmas/Nuttall/DeficitIConformalPolarLipNormalGap.lean
-O 12d8ab494ffb7f0330d77291f2efce6e2789dd72 Nuttall/DeficitIOpenedLipGraphNormalSides.lean .ci-source/ci/deficit-i-c-opened-graph-lip-bank-labels/Nuttall/DeficitIOpenedLipGraphNormalSides.lean
+O 4e1513b9518e4b7e755b5823deb473f396056375 Nuttall/DeficitIOpenedLipGraphNormalSides.lean .ci-source/ci/deficit-i-c-opened-graph-lip-bank-labels/Nuttall/DeficitIOpenedLipGraphNormalSides.lean
 O e1d0fe74870641c5a420cc1a9594ec6cbbe7daef Nuttall/DeficitIEndpointConformalLipBankLabels.lean .ci-source/ci/deficit-i-c-endpoint-conformal-lip-bank-labels/Nuttall/DeficitIEndpointConformalLipBankLabels.lean
