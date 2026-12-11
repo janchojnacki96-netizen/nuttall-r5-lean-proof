@@ -46,6 +46,16 @@ jobs:
           test "$(git hash-object Nuttall/DeficitIPhysicalChartQuantitativeInverse.lean)" = 02b0ebc38fe53f97552a30003c9523183d4b4db6
           test "$(git hash-object Nuttall/DeficitITruncatedDeformation.lean)" = 20f1d93caa259e188f4574f33bfaa9463e885bf7
           cp -- "$src" "$path"
+          dep="Nuttall/DeficitIPhysicalTipFullSlitSupport.lean"
+          srcdep=".ci-source/ci/deficit-i-b-tip-full-slit-support/$dep"
+          test ! -e "$dep"
+          test "$(git hash-object "$srcdep")" = 722b679f555b21a7ad49f6dff08a7b78e08b3c1e
+          cp -- "$srcdep" "$dep"
+          path="Nuttall/DeficitIPhysicalTipVerticalModelAngle.lean"
+          src=".ci-source/ci/deficit-i-b-tip-vertical-model-angle/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = "765984676f8b38d58712c7c5d50bb4079124e858"
+          cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperVerticalActualSides.lean"
           src=".ci-source/ci/deficit-i-b-upper-vertical-actual-sides/$path"
           test ! -e "$path"
