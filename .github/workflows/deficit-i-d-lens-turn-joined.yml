@@ -73,6 +73,7 @@ jobs:
           stage ".ci-C/Nuttall/DeficitILensEuclideanSeparation.lean" "Nuttall/DeficitILensEuclideanSeparation.lean" e50a15b1457c4b4167f5a3339ea589835fdd1d98
           stage ".ci-C/Nuttall/DeficitILensHorizontalOverlap.lean" "Nuttall/DeficitILensHorizontalOverlap.lean" 32879239ce754ead52acf5f2f1dbb30466c6ace5
           stage ".ci-parallel-tangent/ci/deficit-i-d-joined-graph-arclength/Nuttall/DeficitICauchyJoinedGraphArclength.lean" "Nuttall/DeficitICauchyJoinedGraphArclength.lean" fe9afd0d472f7ffb678982bf19fc6bbb311998e8
+          stage ".ci-C/Nuttall/DeficitILensPhysicalOrientation.lean" "Nuttall/DeficitILensPhysicalOrientation.lean" 204af6ac7715140ec13e3799b543765776100a1f
           stage ".ci-C/Nuttall/DeficitILensCommonCollar.lean" "Nuttall/DeficitILensCommonCollar.lean" 3f00de897ed3f584388475672f7988c0c61b8253
           stage ".ci-parallel-tangent/ci/deficit-i-d-lens-turn-joined/Nuttall/DeficitICauchyLensTurnJoined.lean" "Nuttall/DeficitICauchyLensTurnJoined.lean" 09c032cd3bcf019b0d540d522fd9017be3da75e1
       - name: Confirm exact source and install Lean
