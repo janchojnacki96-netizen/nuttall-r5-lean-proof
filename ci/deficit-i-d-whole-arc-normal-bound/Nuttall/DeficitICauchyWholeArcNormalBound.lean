@@ -35,12 +35,13 @@ theorem d8WholeArc_remainder_measurable
   classical
   let g := (Icc 0 L).indicator γ
   let u := (Icc 0 L).indicator v
-  have mg : Measurable g :=
-    (show ContinuousOn γ (Icc 0 L) from fun x hx =>
-      (D.curveDeriv x hx).continuousAt.continuousWithinAt).measurable_piecewise
-        continuousOn_const measurableSet_Icc
-  have mu : Measurable u :=
-    D.tangent_cont.measurable_piecewise continuousOn_const measurableSet_Icc
+  have hz : ContinuousOn (0 : ℝ → ℂ) (Icc 0 L)ᶜ := continuousOn_const
+  have cg : ContinuousOn γ (Icc 0 L) :=
+    fun x hx => (D.curveDeriv x hx).continuousAt.continuousWithinAt
+  have mg : Measurable g := by
+    simpa only [g, Set.piecewise_eq_indicator] using cg.measurable_piecewise hz measurableSet_Icc
+  have mu : Measurable u := by
+    simpa only [u, Set.piecewise_eq_indicator] using D.tangent_cont.measurable_piecewise hz measurableSet_Icc
   have hS : MeasurableSet (cauchyArcSupport L) := by
     have he : cauchyArcSupport L = (Icc 0 L ×ˢ Icc 0 L) ∩ {x : ℝ × ℝ | x.2 = x.1}ᶜ := by
       ext x
@@ -142,7 +143,7 @@ theorem d8WholeArcNormalOp_norm_le (D : CauchyWholeArcTangentData γ v Λ L)
   let P := cauchyArcL2Projection L
   let N : CauchyArcOp := cauchyNormalOperator h (σ*(τ:ℂ)) σ
   have hP : ‖P‖ ≤ 1 := cauchyArcL2Projection_norm_le L
-  have hτ' : ‖(τ : ℂ)‖ = 1 := by
+  have hτ' : |τ| = 1 := by
     rcases hτ with h₁ | h₂
     · norm_num [h₁]
     · norm_num [h₂]
@@ -150,7 +151,7 @@ theorem d8WholeArcNormalOp_norm_le (D : CauchyWholeArcTangentData γ v Λ L)
     refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) (fun f => ?_)
     have H := cauchyNormalOperator_norm_le h (σ*(τ:ℂ)) σ f
     change ‖N f‖ ≤ 1*‖f‖
-    simpa [norm_mul, hσ, hτ'] using H
+    simpa [N, norm_mul, Complex.norm_real, Real.norm_eq_abs, hσ, hτ'] using H
   have hFlat : ‖P.comp (N.comp P)‖ ≤ 1 := calc
     _ ≤ ‖P‖*(‖N‖*‖P‖) :=
       (ContinuousLinearMap.opNorm_comp_le P (N.comp P)).trans
@@ -181,8 +182,8 @@ theorem d8WholeArcNormalOp_decomp (D : CauchyWholeArcTangentData γ v Λ L)
     d8WholeArcNormalOp D σ τ h =
       cauchyArcNormalOp (d8FlatArcData D.length_nonneg) σ τ h +
         cauchyArcCauchyScale σ • d8WholeArcRemainderOp D (τ*h) := by
-  simp only [d8WholeArcNormalOp, cauchyArcNormalOp, d8FlatArcRemainderOp_eq_zero,
-    smul_zero, add_zero]
+  unfold d8WholeArcNormalOp cauchyArcNormalOp
+  rw [d8FlatArcRemainderOp_eq_zero D.length_nonneg (τ*h), smul_zero, add_zero]
 
 theorem d8WholeArcNormalOp_jump (D : CauchyWholeArcTangentData γ v Λ L) (σ : ℂ) :
     d8WholeArcNormalOp D σ 1 0 - d8WholeArcNormalOp D σ (-1) 0 =
@@ -190,7 +191,7 @@ theorem d8WholeArcNormalOp_jump (D : CauchyWholeArcTangentData γ v Λ L) (σ : 
   let D₀ := d8FlatArcData D.length_nonneg
   calc
     _ = cauchyArcNormalOp D₀ σ 1 0 - cauchyArcNormalOp D₀ σ (-1) 0 := by
-      simp only [d8WholeArcNormalOp_decomp, D₀, mul_zero]
+      simp only [d8WholeArcNormalOp_decomp, mul_zero]
       abel
     _ = _ := cauchyArcNormalOp_jump D₀ σ
 
