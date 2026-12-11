@@ -90,7 +90,7 @@ theorem nativeArcRefinement_sum_cauchy_apply_eq_parent
   calc
     _ = ∑ i : Fin W.cells.count, ∫ t in K i, g t :=
       Finset.sum_congr rfl (fun i _ => hOne i)
-    _ = ∑' i : Fin W.cells.count, ∫ t in K i, g t := tsum_fintype.symm
+    _ = ∑' i : Fin W.cells.count, ∫ t in K i, g t := by rw [tsum_fintype]
     _ = _ := by rw [← hSum,hCov]
 
 end
