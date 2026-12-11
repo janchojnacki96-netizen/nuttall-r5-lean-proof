@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-actual-curved-root-ray/curved-root-exterior-phase-ray-closure.sha1"
-          test "$(git hash-object "$manifest")" = e8eb865fcda73596c6be92f6ad06952cee4f9805
+          test "$(git hash-object "$manifest")" = 97e66f94ba6667e29c47c7347473b12f307adfb9
           test "$(grep -c '^B ' "$manifest")" = 27
           while read -r kind pin path name; do
             if [[ "$kind" == B ]]; then test "$(git hash-object "$path")" = "$pin"; fi

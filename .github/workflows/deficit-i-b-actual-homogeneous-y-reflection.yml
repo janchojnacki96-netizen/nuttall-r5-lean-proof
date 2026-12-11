@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalHomogeneousYReflection.lean"
           src=".ci-source/ci/deficit-i-b-actual-homogeneous-y-reflection/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 2efcaba1fa07348bb6893527befda3545d070117
+          test "$(git hash-object "$src")" = f8c7d776e149467c68863a719afbc9d22e0fe9e0
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalHomogeneousY.lean"
           src=".ci-source/ci/deficit-i-b-homogeneous-y-tip/$path"

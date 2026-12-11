@@ -31,7 +31,9 @@ theorem physicalHomogeneousY_height_reflection {n : ℕ}
     (hd t ht).hasDerivAt
   fin_cases j
   · exact kernelPolynomial_eval_height_reflection c w
-  · rw [physicalHomogeneousY_second, physicalHomogeneousY_second]
+  · change physicalHomogeneousY (fun k => conj (c k)) a b χ q τ d (conj w) (1:Fin 2) =
+      conj (physicalHomogeneousY c a b χ q τ d w (1:Fin 2))
+    rw [physicalHomogeneousY_second, physicalHomogeneousY_second]
     let ω := scaledMellinWeight q τ d
     let γ := physicalMomentPoint a b χ
     let g := physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c) ω

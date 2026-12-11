@@ -54,7 +54,7 @@ particular the normalization on the companion sheet is log(-m),
 not log(m). Both physical signs use the same real level. -/
 theorem physical_exterior_orientedG_sum_eq_mellin_potential
     {a b u h R lam ε σ s : ℝ}
-    (hu : 0<u) (hh : 0<h) (hb : 0<b) (hs : 0≤s)
+    (hu : 0<u) (hh : 0<h) (hb : 0<b) (hs : 0 ≤ s)
     (hσ : σ=1 ∨ σ= -1) (ha : a=u-h) (hb₂ : b^2=4*u*h)
     (hsolve : 2/R=1+ε*(Real.log u+1-(9/4-2*Real.log 2))) :
     let w := exteriorPhaseRayPoint a b σ s

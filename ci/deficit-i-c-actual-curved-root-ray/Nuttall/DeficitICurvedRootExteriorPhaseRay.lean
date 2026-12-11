@@ -98,6 +98,7 @@ theorem curvedRoot_eq_exteriorPhaseRoot_on_ray
   have hSq : curvedRoot a b χ w^2=exteriorPhaseRoot a b σ w^2 := by
     rw [curvedRoot_square hUpper hLower,exteriorPhaseRoot_sq hσ]
     unfold radicand cartPoint
+    simp only [Complex.ofReal_neg]
     linear_combination -((b:ℂ)^2)*Complex.I_sq
   have hf : (curvedRoot a b χ w-exteriorPhaseRoot a b σ w)*
       (curvedRoot a b χ w+exteriorPhaseRoot a b σ w)=0 := by
