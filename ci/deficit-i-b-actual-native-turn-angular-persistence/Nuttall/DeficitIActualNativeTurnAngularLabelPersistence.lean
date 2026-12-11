@@ -103,7 +103,11 @@ theorem actual_turn_angular_label_constant_in_one_component
       simpa only [Function.comp_def] using hComp
     have hSigned : ContinuousAt (fun w => endpointSignedLipAngle tipUpper right θ (‖F w‖^2)) z := by
       cases h : endpointLensUpper tipUpper right
-      · simpa only [endpointSignedLipAngle,h,Bool.false_eq_true,if_false,Pi.neg_apply] using (show ContinuousAt (-(fun w : ℂ => θ (‖F w‖^2))) z from hb.neg)
+      · have hN : ContinuousAt (fun x : ℝ => -x) ((fun w : ℂ => θ (‖F w‖^2)) z) :=
+          (continuous_id.neg : Continuous (fun x : ℝ => -x)).continuousAt
+        have hnC : ContinuousAt ((fun x : ℝ => -x) ∘ (fun w : ℂ => θ (‖F w‖^2))) z :=
+          ContinuousAt.comp hN hb
+        simpa only [endpointSignedLipAngle,h,Bool.false_eq_true,ite_false,Function.comp_def] using hnC
       · simpa only [endpointSignedLipAngle,h,if_true] using hb
     exact (ha.sub hSigned).continuousWithinAt
   have hNZ (z : ℂ) (hz : z∈Q) : g z≠0 := by
