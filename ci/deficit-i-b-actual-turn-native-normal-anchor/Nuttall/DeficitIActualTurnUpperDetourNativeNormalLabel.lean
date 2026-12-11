@@ -71,7 +71,7 @@ theorem PhysicalEndpointInverseCertificate.actual_turn_upper_detour_label_from_n
     simp [cauchyCurveUnitTangent,Complex.smul_im,hVim]
   have hTre : (T.tangent s).re≠0 := by
     rw [hTangent]
-    simpa only [cauchyCurveUnitTangent,Complex.smul_re] using
+    simpa only [cauchyCurveUnitTangent,Complex.smul_re,Real.smul_def] using
       mul_ne_zero (inv_ne_zero (norm_ne_zero_iff.mpr hVne)) hVre
   have hη : η≠0 := by cases tipUpper <;> norm_num [η]
   let τ : ℝ := if 0<η*(T.tangent s).re then 1 else -1

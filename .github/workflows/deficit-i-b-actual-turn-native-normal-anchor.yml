@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-turn-native-normal-anchor/closure.tsv"
-          test "$(git hash-object "$manifest")" = 0a39040d088aee4aca090d45cc502b4ad62a57f4
+          test "$(git hash-object "$manifest")" = 0c4b3ce3468b4a724dc2a5b9d8cf78c139d1fa01
           test "$(wc -l < "$manifest")" = 514
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]

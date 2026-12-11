@@ -73,13 +73,15 @@ theorem d8ActualLower_fixedStop_admit_axisStrip
 
 private theorem d8Conj_fixedStop_shifted_chart (F : ℂ → ℂ) (χ : ℝ → ℝ) (u d : ℝ) :
     d8ConjugateChartFn F (shiftedPoint (fun v => χ (-v)) u d) =
-      conj (F (shiftedPoint χ (-u) d)) := by
+      (starRingEnd ℂ) (F (shiftedPoint χ (-u) d)) := by
   have H := d8GraphPoint_reflectHeight χ (-u)
   rw [neg_neg] at H
-  have hs : shiftedPoint (fun v => χ (-v)) u d = conj (shiftedPoint χ (-u) d) := by
+  have hs : shiftedPoint (fun v => χ (-v)) u d = (starRingEnd ℂ) (shiftedPoint χ (-u) d) := by
     simp only [shiftedPoint, H, map_add, Complex.conj_ofReal]
   rw [hs]
-  simp [d8ConjugateChartFn]
+  have hStar : (starRingEnd ℂ) ((starRingEnd ℂ) (shiftedPoint χ (-u) d)) =
+      shiftedPoint χ (-u) d := star_star _
+  simp only [d8ConjugateChartFn, hStar]
 
 set_option maxHeartbeats 1200000 in
 /-- Upper physical splice at its own reflected fixed-window stop.
@@ -141,7 +143,7 @@ theorem d8ActualUpper_fixedStop_admit_axisStrip
       rw [neg_neg]
       exact hr.symm.trans heLow
     have hc (s : ℝ) : d8ConjugateChartFn F (shiftedPoint χr u s) =
-        conj (F (shiftedPoint χ (-u) s)) := d8Conj_fixedStop_shifted_chart F χ u s
+        (starRingEnd ℂ) (F (shiftedPoint χ (-u) s)) := d8Conj_fixedStop_shifted_chart F χ u s
     have hs (s : ℝ) : signedHeight (d8ConjugateChartFn F) χr (-sideSign false) u s =
         signedHeight F χ (-sideSign true) (-u) s := by
       simp only [signedHeight, horizontalHeight, hc, Complex.conj_im]
