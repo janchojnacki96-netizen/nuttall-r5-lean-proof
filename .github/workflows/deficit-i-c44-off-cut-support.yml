@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitILensEndpointOffCutSupport.lean"
           src=".ci-source/ci/deficit-i-c44-off-cut-support/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "e8f47f30fb2d1a7780f46079c33085f659b571e9"
+          test "$(git hash-object "$src")" = "94a16a47ad03a1f4db686f5e363b757034783c5b"
           test "$(git hash-object Nuttall/DeficitIRightStripGlobalGraphEnds.lean)" = 4200166978386bacb0e116ed56b417a9e3a044a1
           test "$(git hash-object Nuttall/DeficitICurvedRoot.lean)" = 1e2e77f8c783e0bde0d4fd702d888d3c0bf11fcf
           cp -- "$src" "$path"
@@ -60,7 +60,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-c44-off-cut-support-v2
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-c44-off-cut-support-v3
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
