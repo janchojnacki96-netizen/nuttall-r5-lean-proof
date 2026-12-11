@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalYUSTipRow.lean"
           src=".ci-source/ci/deficit-i-b-yus-tip-row/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "aea959264bb1a6b4b7bd75a1a1edd43cb7ddbf11"
+          test "$(git hash-object "$src")" = "80669ab1e1f0e9044e5bc3b08d246272ffd6b78b"
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
@@ -58,7 +58,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-yus-tip-row-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-yus-tip-row-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |

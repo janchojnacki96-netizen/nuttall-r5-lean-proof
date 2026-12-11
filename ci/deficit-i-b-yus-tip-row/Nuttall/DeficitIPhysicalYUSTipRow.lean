@@ -1,6 +1,7 @@
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.Complex.Norm
 
 /-! Section 7 lens transform. The exterior, plus lens and minus lens
 coefficients are distinct; there is no switch to an upper shear. -/
@@ -53,17 +54,17 @@ theorem physicalYUSRow_norm_sum_le
     | none => simpa [physicalSLensCoefficient] using hD₀
     | some h => cases h <;> simpa [physicalSLensCoefficient] using hD
   have H₁ : ‖Y₁ * Complex.exp (-((q:ℂ)*(G-ell/2)))‖ ≤ B₁*Aminus := by
-    rw [norm_mul]
+    rw [Complex.norm_mul]
     exact mul_le_mul hB₁ hAm (norm_nonneg _) ((norm_nonneg _).trans hB₁)
   have H₂ : ‖Y₂ * Complex.exp ((q:ℂ)*(G-ell/2))‖ ≤ B₂*Aplus := by
-    rw [norm_mul]
+    rw [Complex.norm_mul]
     exact mul_le_mul hB₂ hAp (norm_nonneg _) ((norm_nonneg _).trans hB₂)
   change ‖S 0‖ + ‖S 1‖ ≤ _
   rw [show S 0 = _ from h₀,show S 1 = _ from h₁]
   refine (add_le_add (norm_add_le _ _) le_rfl).trans ?_
   have H₃ : ‖(Y₂ * Complex.exp ((q:ℂ)*(G-ell/2))) *
       physicalSLensCoefficient region q f φ‖ ≤ B₂*Aplus*D := by
-    rw [norm_mul]
+    rw [Complex.norm_mul]
     exact mul_le_mul H₂ he (norm_nonneg _) ((norm_nonneg _).trans H₂)
   exact (add_le_add (add_le_add H₁ H₃) H₂).trans_eq (by ring)
 
