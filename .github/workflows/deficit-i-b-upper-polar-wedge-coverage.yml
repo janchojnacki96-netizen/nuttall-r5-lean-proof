@@ -42,7 +42,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperPolarWedgeWest.lean"
           src=".ci-source/ci/deficit-i-b-upper-polar-wedge-coverage/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = a538f28e86d0e395fb972780e01ef6eda990a875
+          test "$(git hash-object "$src")" = de21285999a24b63a9f2cefe06577e34c5bbddd6
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperPolarRadialAnchor.lean"
           src=".ci-source/ci/deficit-i-b-upper-polar-wedge/$path"

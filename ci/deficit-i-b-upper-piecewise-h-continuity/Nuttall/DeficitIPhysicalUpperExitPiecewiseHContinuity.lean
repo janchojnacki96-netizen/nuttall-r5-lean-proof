@@ -38,10 +38,16 @@ theorem physical_upper_exit_piecewise_H_continuousAt
     rw [Matrix.det_mul,hdetJ,mul_one]
     exact hdet
   have hPc : ContinuousAt (fun x => P x*J x) x₀ := hP.mul hJ
-  have hIp : ContinuousAt (fun x => (P x*J x)⁻¹) x₀ :=
-    (physical_matrix_inverse_continuousAt hdetp).comp hPc
-  have hIm : ContinuousAt (fun x => (P x)⁻¹) x₀ :=
-    (physical_matrix_inverse_continuousAt hdet).comp hP
+  let Pp : X → Matrix (Fin 2) (Fin 2) ℂ := fun x => P x*J x
+  let inv : Matrix (Fin 2) (Fin 2) ℂ → Matrix (Fin 2) (Fin 2) ℂ := fun M => M⁻¹
+  have hIp₀ : Tendsto inv (𝓝 (Pp x₀)) (𝓝 ((Pp x₀)⁻¹)) :=
+    physical_matrix_inverse_continuousAt hdetp
+  have hIm₀ : Tendsto inv (𝓝 (P x₀)) (𝓝 ((P x₀)⁻¹)) :=
+    physical_matrix_inverse_continuousAt hdet
+  have hPp : Tendsto Pp (𝓝 x₀) (𝓝 (Pp x₀)) := hPc
+  have hPm : Tendsto P (𝓝 x₀) (𝓝 (P x₀)) := hP
+  have hIp : ContinuousAt (fun x => (P x*J x)⁻¹) x₀ := hIp₀.comp hPp
+  have hIm : ContinuousAt (fun x => (P x)⁻¹) x₀ := hIm₀.comp hPm
   let op : Matrix (Fin 1) (Fin 2) ℂ × Matrix (Fin 2) (Fin 2) ℂ →
       Matrix (Fin 1) (Fin 2) ℂ := fun p => p.1*p.2
   have hop : Continuous op := continuous_fst.matrix_mul continuous_snd
@@ -64,7 +70,10 @@ theorem physical_upper_exit_piecewise_H_continuousAt
   apply tendsto_def.mpr
   intro V hV
   filter_upwards [hpT.eventually hV,hmT.eventually hV] with x hp hm
-  by_cases hx : x ∈ west <;> simp [Set.piecewise,hx,hp,hm]
+  change west.piecewise Hp Hm x ∈ V
+  by_cases hx : x ∈ west
+  · simpa only [Set.piecewise,if_pos hx] using hp
+  · simpa only [Set.piecewise,if_neg hx] using hm
 
 end
 end Nuttall.DeficitI
