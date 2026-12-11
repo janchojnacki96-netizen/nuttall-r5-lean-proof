@@ -152,7 +152,7 @@ theorem physical_upper_chart_vertical_below_auxiliary
     rw [mem_ball,dist_zero_right,Complex.norm_mul,Complex.norm_I,Complex.norm_real,
       Real.norm_eq_abs,abs_of_pos ht.1,one_mul]
     exact ht.2
-  obtain ⟨hr,hd⟩ := hnear hx
+  obtain ⟨hr,hd⟩ := hnear (I*(t:ℂ)) hx
   exact ⟨physical_upper_chart_vertical_re_pos ht.1 hr,
     physical_upper_chart_vertical_im_neg ht.1 hr (sub_pos.mp hd)⟩
 

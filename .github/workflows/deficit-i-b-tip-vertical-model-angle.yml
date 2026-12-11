@@ -42,7 +42,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalTipVerticalModelAngle.lean"
           src=".ci-source/ci/deficit-i-b-tip-vertical-model-angle/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "b0ee99d7379943cabe3974f3a56c86ca4f5d08b9"
+          test "$(git hash-object "$src")" = "765984676f8b38d58712c7c5d50bb4079124e858"
           test "$(git hash-object Nuttall/DeficitIPhysicalChartQuantitativeInverse.lean)" = 02b0ebc38fe53f97552a30003c9523183d4b4db6
           test "$(git hash-object Nuttall/DeficitITruncatedDeformation.lean)" = 20f1d93caa259e188f4574f33bfaa9463e885bf7
           cp -- "$src" "$path"
