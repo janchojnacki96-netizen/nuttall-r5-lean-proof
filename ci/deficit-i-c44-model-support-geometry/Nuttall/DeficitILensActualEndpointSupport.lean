@@ -27,7 +27,7 @@ private theorem recovery_lensPoint_slit (r α : ℝ) (upper : Bool)
   right
   change (lensPoint r upper α).im≠0
   have hi : (lensPoint r upper α).im = r*Real.sin (lensAngle upper α) := by
-    simp [lensPoint,Complex.mul_im]
+    simp [lensPoint,Complex.mul_im,Complex.sin_ofReal_re]
   rw [hi]
   cases upper
   · have H := Real.sin_pos_of_pos_of_lt_pi
@@ -111,7 +111,7 @@ theorem modelSupport_preconnected (upper : Bool) {ρ c₁ C₁ rExit rEnd : ℝ}
       ⟨2*d,⟨le_rfl,hEnd⟩,rfl⟩⟩
     exact (lensTransition_right_join ⟨hρ,hc,hC,hsmall,hd₂,le_rfl⟩ le_rfl upper).1
   change IsPreconnected ((R∪T)∪H)
-  exact IsPreconnected.union' hTH (IsPreconnected.union' hRT hR hT)
+  exact IsPreconnected.union' hTH (IsPreconnected.union' hRT hR hT) hH
 
 /-- Exact geometric inputs needed by the separate actual phase bridge.
 The disk end and the actual circle-exit radius are hypotheses;
