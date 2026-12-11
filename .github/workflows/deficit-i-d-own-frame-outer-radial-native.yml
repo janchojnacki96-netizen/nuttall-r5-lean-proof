@@ -45,8 +45,8 @@ jobs:
         run: |
           set -euo pipefail
           pins=".ci-source/ci/deficit-i-d-own-frame-outer-radial-native/closure.sha1"
-          test "$(git hash-object "$pins")" = 6f92dc620cddc3cdf65ab5ccc24a89a1dbb47663
-          test "$(wc -l < "$pins")" = 44
+          test "$(git hash-object "$pins")" = df3e0ee04b83b4f2c58dedb60ac5e95ce816163c
+          test "$(wc -l < "$pins")" = 47
           while read -r kind sha path src; do
             [[ "$sha" =~ ^[0-9a-f]{40}$ && "$path" =~ ^Nuttall/[A-Za-z0-9_]+\.lean$ ]]
             case "$kind" in
@@ -81,7 +81,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-deficit-i-d-own-frame-outer-radial-native-v2
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-deficit-i-d-own-frame-outer-radial-native-C-import
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |

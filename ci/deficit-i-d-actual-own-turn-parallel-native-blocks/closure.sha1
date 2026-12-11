@@ -36,4 +36,7 @@ O ad4ceda4054fc2f1547ac4b1237e77dd89fe77d9 Nuttall/DeficitICauchyActualNativeSho
 O 3b2802df472a5d22539fdd46d9f5a8a5b9496c57 Nuttall/DeficitICauchyNativeCellSeparatedBlock.lean .ci-source/ci/deficit-i-d-actual-native-cell-offdiagonal-blocks/Nuttall/DeficitICauchyNativeCellSeparatedBlock.lean
 O bf81fe8f339fc34a33d4a048b39806dfb8427dd5 Nuttall/DeficitICauchySubcellCompression.lean .ci-source/ci/deficit-i-d-subcell-compression/Nuttall/DeficitICauchySubcellCompression.lean
 O 225c06a0dcab927557016e9e175e83df0d714504 Nuttall/DeficitICauchyLensTurnParallelSchur.lean .ci-source/ci/deficit-i-d-actual-own-turn-parallel-native-blocks/Nuttall/DeficitICauchyLensTurnParallelSchur.lean
-O 402901cabe48dfb798f38f3d1af9d773cefe2ebd Nuttall/DeficitICauchyActualOwnTurnParallelNativeBlocks.lean .ci-source/ci/deficit-i-d-actual-own-turn-parallel-native-blocks/Nuttall/DeficitICauchyActualOwnTurnParallelNativeBlocks.lean
+O a14f20159dd836c96a560530fa134de069bf30bb Nuttall/DeficitICauchyActualOwnTurnParallelNativeBlocks.lean .ci-source/ci/deficit-i-d-actual-own-turn-parallel-native-blocks/Nuttall/DeficitICauchyActualOwnTurnParallelNativeBlocks.lean
+C 3f00de897ed3f584388475672f7988c0c61b8253 Nuttall/DeficitILensCommonCollar.lean .ci-C/Nuttall/DeficitILensCommonCollar.lean
+C 204af6ac7715140ec13e3799b543765776100a1f Nuttall/DeficitILensPhysicalOrientation.lean .ci-C/Nuttall/DeficitILensPhysicalOrientation.lean
+C 32879239ce754ead52acf5f2f1dbb30466c6ace5 Nuttall/DeficitILensHorizontalOverlap.lean .ci-C/Nuttall/DeficitILensHorizontalOverlap.lean

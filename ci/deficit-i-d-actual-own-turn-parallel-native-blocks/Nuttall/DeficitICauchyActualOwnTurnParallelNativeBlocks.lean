@@ -1,3 +1,4 @@
+import Nuttall.DeficitILensCommonCollar
 import Nuttall.DeficitICauchyNativeCellSeparatedBlock
 import Nuttall.DeficitICauchySubcellCompression
 import Nuttall.DeficitICauchyLensTurnParallelSchur

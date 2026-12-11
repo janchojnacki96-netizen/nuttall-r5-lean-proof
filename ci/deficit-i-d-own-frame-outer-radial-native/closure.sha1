@@ -41,4 +41,7 @@ O 2ee67416dda2b4bf931f290f6c85997be3742aae Nuttall/DeficitICauchyActualNativeFra
 O fe260dd9c7fa20dfe0b8e5e57e5008a28bd256c9 Nuttall/DeficitICauchyNativeFrameSeparatedCell.lean .ci-source/ci/deficit-i-d-own-frame-outer-radial-native/Nuttall/DeficitICauchyNativeFrameSeparatedCell.lean
 O b206ced8c7303ad8b02fe09b0049eb05c0ee8670 Nuttall/DeficitICauchyLensCircleTransition.lean .ci-source/ci/deficit-i-d-lens-circle-transition/Nuttall/DeficitICauchyLensCircleTransition.lean
 O dd75f2a6d34e20c6fcb530c306a52741f3ea2326 Nuttall/DeficitICauchyLensRayTransition.lean .ci-source/ci/deficit-i-d-lens-ray-transition/Nuttall/DeficitICauchyLensRayTransition.lean
-O 181dc58066070de6884532539d3629e56ad9e7a9 Nuttall/DeficitICauchyActualOwnFrameOuterRadialBlocks.lean .ci-source/ci/deficit-i-d-own-frame-outer-radial-native/Nuttall/DeficitICauchyActualOwnFrameOuterRadialBlocks.lean
+O 193ed1efbae5da8183b10c66d4e17e1711775e3e Nuttall/DeficitICauchyActualOwnFrameOuterRadialBlocks.lean .ci-source/ci/deficit-i-d-own-frame-outer-radial-native/Nuttall/DeficitICauchyActualOwnFrameOuterRadialBlocks.lean
+C 3f00de897ed3f584388475672f7988c0c61b8253 Nuttall/DeficitILensCommonCollar.lean .ci-C/Nuttall/DeficitILensCommonCollar.lean
+C 204af6ac7715140ec13e3799b543765776100a1f Nuttall/DeficitILensPhysicalOrientation.lean .ci-C/Nuttall/DeficitILensPhysicalOrientation.lean
+C 32879239ce754ead52acf5f2f1dbb30466c6ace5 Nuttall/DeficitILensHorizontalOverlap.lean .ci-C/Nuttall/DeficitILensHorizontalOverlap.lean

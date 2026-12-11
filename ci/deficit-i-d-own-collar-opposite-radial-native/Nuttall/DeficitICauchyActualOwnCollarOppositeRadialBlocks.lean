@@ -1,3 +1,4 @@
+import Nuttall.DeficitILensCommonCollar
 import Nuttall.DeficitICauchyNativeFrameSeparatedCell
 import Nuttall.DeficitICauchyLensCollarOppositeTransition
 
