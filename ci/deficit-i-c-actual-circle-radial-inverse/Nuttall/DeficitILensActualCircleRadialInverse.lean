@@ -32,15 +32,15 @@ private theorem continuous_local_radius_inverse
   have hτ (z : α) (hz : H z∈Ioo (R A) (R B)) :
       τ z∈Ioo A B ∧ R (τ z)=H z := by
     have hp : P z := intermediate_value_Icc hAB.le hRC (Ioo_subset_Icc_self hz)
-    have H := hp.choose_spec
+    have hChosen := hp.choose_spec
     have hτEq : τ z=hp.choose := by simp [τ,hp]
     rw [hτEq]
-    refine ⟨⟨lt_of_le_of_ne H.1.1 ?_,lt_of_le_of_ne H.1.2 ?_⟩,H.2⟩
+    refine ⟨⟨lt_of_le_of_ne hChosen.1.1 ?_,lt_of_le_of_ne hChosen.1.2 ?_⟩,hChosen.2⟩
     · intro E
-      have hA' : R A=H z := by rw [E]; exact H.2
+      have hA' : R A=H z := by rw [E]; exact hChosen.2
       exact (ne_of_lt hz.1) hA'
     · intro E
-      have hB' : R B=H z := by rw [←E]; exact H.2
+      have hB' : R B=H z := by rw [←E]; exact hChosen.2
       exact (ne_of_lt hz.2) hB'.symm
   have hTw := hτ w hWin
   have hAt : τ w=t :=
@@ -111,7 +111,8 @@ theorem actual_circle_continuous_same_radius_anchor
   have hMono : StrictMonoOn R (Icc 0 (2*ρ)) :=
     actual_forward_ray_radius_strictMono D C hdhi hu (by positivity) hρR hSmall
   obtain ⟨t,ht,hEq⟩ := actual_circle_model_radius_has_ray_anchor D C hdhi hρ hρR hρS hu hw
-  obtain ⟨τ,_,hC,hNear⟩ := continuous_local_radius_inverse hMono hCont ht hEq hH
+  obtain ⟨τ,_,hC,hNear⟩ := continuous_local_radius_inverse
+    (H:=fun z : ℂ => ‖F z‖) (w:=w) hMono hCont ht hEq hH
   exact ⟨τ,hC,hNear⟩
 
 end
