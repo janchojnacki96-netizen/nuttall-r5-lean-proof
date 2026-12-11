@@ -52,6 +52,7 @@ def d7LowerCorrectedBlock (z : ℂ) (θ : ℝ) : Mat :=
     (d7B0Inverse z θ * physicalAiryMatrix z .upperRight * d7RightInverse z θ) *
     d7ReflectionGauge true
 
+set_option maxHeartbeats 1000000 in
 theorem d7LowerCorrectedBlock_reflection (z : ℂ) (θ : ℝ) :
     d7LowerCorrectedBlock (conj z) (-θ) =
       d7EntryConj (d7B0Inverse z θ * physicalAiryMatrix z .lowerRight *
