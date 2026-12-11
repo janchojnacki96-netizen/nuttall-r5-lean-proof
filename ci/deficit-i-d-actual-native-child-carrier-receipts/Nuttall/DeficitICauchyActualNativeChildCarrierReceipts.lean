@@ -19,6 +19,8 @@ variable {M : D8StoppedLipParent → CauchyAnalyticSource}
   (H : D8StoppedLipLabelCarriers M ZL ZU ρ c₁ C₁ stopL stopU jL jU
     gL gC gU lL rL u₀ u₁) (R : ∀ i, CauchyPhysicalNativeCells (M i))
 
+include H
+
 theorem nativeLetterSupports :
     let d := C₁*ρ
     (∀ i : Fin (R (.inl (false,false))).count,
