@@ -106,6 +106,10 @@ theorem actual_mellin_middle_closed_faces_cancel_K_flux
   have h := hSame y hy
   have h' : AL ((χ y:ℂ)+(y:ℂ)*I)=AR ((χ y:ℂ)+(y:ℂ)*I) := by
     simpa only [cartPoint,mul_comm I] using h
+  let z := (χ y:ℂ)+(y:ℂ)*I
+  change (((deriv χ y:ℝ):ℂ)+I)*(AL z/(z-w)) =
+    (((deriv χ y:ℝ):ℂ)+I)*(AR z/(z-w))
+  change AL z=AR z at h'
   rw [h']
 
 end

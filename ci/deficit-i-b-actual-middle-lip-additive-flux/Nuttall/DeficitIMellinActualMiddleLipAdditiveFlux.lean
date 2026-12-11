@@ -48,7 +48,7 @@ theorem actual_mellin_middle_lip_weighted_additive_flux
     ∀ j : Fin 2,
       graphUpward (fun z => H rP z j/(z-w)) α β χd (deriv χ) -
         graphUpward (fun z => H rM z j/(z-w)) α β χd (deriv χ) =
-      ∫ y in α..β, ((deriv χ y:ℂ)+I)*((H rM (P y) ᵥ* D (P y)) j/(P y-w)) := by
+      ∫ y in α..β, (((deriv χ y:ℝ):ℂ)+I)*((H rM (P y) ᵥ* D (P y)) j/(P y-w)) := by
   intro ε d ell χd rP rM H D P hdEq hClearA hg hw j
   have hqR : 0<(q:ℝ) := by exact_mod_cast hq
   have hd : 0<d := mul_pos (mul_pos (by norm_num) hqR) (inv_pos.mpr (mellinW_spec hq hX).1)
@@ -106,10 +106,10 @@ theorem actual_mellin_middle_lip_weighted_additive_flux
       hu hh hb hρ.le ha hb₂ hDegree hχ hEnds hRight hCut hOff HT HS hdEq hClearA
       (hClearA.trans (mul_le_mul_of_nonneg_left hA hd.le)) hg
   have hJ (r : Option Bool) :
-      IntervalIntegrable (fun y => ((deriv χ y:ℂ)+I)*(H r (P y) j/(P y-w))) volume α β := by
+      IntervalIntegrable (fun y => (((deriv χ y:ℝ):ℂ)+I)*(H r (P y) j/(P y-w))) volume α β := by
     rw [← uIcc_of_le hαβ]
     have hP' : ContinuousOn P (uIcc α β) := by rwa [uIcc_of_le hαβ]
-    have hD' : ContinuousOn (fun y => ((deriv χ y:ℂ)+I)) (uIcc α β) := by
+    have hD' : ContinuousOn (fun y => (((deriv χ y:ℝ):ℂ)+I)) (uIcc α β) := by
       rw [uIcc_of_le hαβ]
       exact (Complex.continuous_ofReal.comp_continuousOn hχ₁C).add continuousOn_const
     have hHr : ContinuousOn (fun y => H r (P y) j) (uIcc α β) := by
@@ -121,7 +121,7 @@ theorem actual_mellin_middle_lip_weighted_additive_flux
   rw [graphFlux_upward_bank_pair _ _ _ _ _ _ (hJ rP) (hJ rM)]
   apply intervalIntegral.integral_congr
   intro y _
-  change ((deriv χ y:ℂ)+I)*(H rP (P y) j/(P y-w)-H rM (P y) j/(P y-w)) = _
+  change (((deriv χ y:ℝ):ℂ)+I)*(H rP (P y) j/(P y-w)-H rM (P y) j/(P y-w)) = _
   rw [← sub_div,hAdd]
 
 end

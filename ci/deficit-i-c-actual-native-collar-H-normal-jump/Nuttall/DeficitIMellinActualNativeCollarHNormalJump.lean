@@ -10,7 +10,7 @@ namespace Nuttall.DeficitI
 open Complex Set Metric Filter MeasureTheory TruncatedDeformation HomogeneousRow JumpAlgebra
 open CurvedRoot OuterLog LowerEndpointGraph PhysicalPhaseAdapter
 open PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube
-open LensCommonCollar LensHorizontalOverlap LensEndpointAngles
+open LensCommonCollar LensHorizontalOverlap LensEndpointAngles LensPhysicalOrientation
 open scoped Topology Matrix
 
 noncomputable section
