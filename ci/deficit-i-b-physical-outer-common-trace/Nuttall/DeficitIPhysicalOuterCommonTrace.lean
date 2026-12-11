@@ -68,7 +68,7 @@ theorem physicalOuterModel_local_continuousAt_offCut
     {a b M L η B G : ℝ} {χ χ' : ℝ → ℝ} {g : ℂ → ℂ} {U V W : Set ℂ}
     (D : SzegoLocalTubeData a b M L η B G χ χ' g U V W) {w : ℂ}
     (hw : w ∈ U) (hoff : w ∉ curvedCut b χ) :
-    let Dinf := szegoInfinity a b χ χ' g
+    let Dinf := SzegoInfinity.szegoInfinity a b χ χ' g
     let D₀ := szegoFunction a b χ χ' g
     ContinuousAt (fun z => outerModel Dinf (curvedGamma a b χ z) (D₀ z)) w := by
   intro Dinf D₀
