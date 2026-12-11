@@ -1,4 +1,4 @@
-Lean Deficit I D exact Lp row transport under paired measures
+name: Lean Deficit I D exact Lp row transport under paired measures
 on:
   push:
     branches: [work/deficit-i-targeted-ci]
