@@ -3,7 +3,7 @@ import Nuttall.DeficitIPhysicalUpperVerticalGSum
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 namespace Nuttall.DeficitI
-open Complex Set PhysicalPhaseAdapter LowerEndpointGraph
+open Complex Set PhysicalPhaseAdapter
 noncomputable section
 
 /-- Branch-free evaluation of exp(qG) whenever qλ is an integer.
@@ -23,7 +23,8 @@ theorem actual_localG_exp_eq_inv_power
     unfold localG A
     linear_combination -(Complex.log v)*hDeg
   change _ = Complex.exp ((q:ℂ)*A)/v^p
-  rw [hAlg,Complex.exp_sub,Complex.exp_nat_mul,Complex.exp_log hv]
+  rw [hAlg,Complex.exp_sub]
+  simp only [Complex.exp_nat_mul,Complex.exp_log hv]
 
 /-- Ordinary logarithm addition on the two actual complementary
 factors. Their right-half-plane signs are proved, not assumed. -/
@@ -100,7 +101,8 @@ theorem actual_K_two_sheet_exp_gauge
     linear_combination (q:ℂ)*(((2:ℂ)/(R:ℂ)-(ε:ℂ))*hsum +
       (2-(ε:ℂ)*w)*hL-w*hRc) -
       (Complex.log v₁+Complex.log v₂-((Real.log h:ℂ)-(Real.log u:ℂ)-(Real.pi:ℂ)*I))*hDc
-  rw [hSum,Complex.exp_sub,Complex.exp_nat_mul,hEJ,one_pow,div_one]
+  rw [hSum,Complex.exp_sub]
+  simp only [Complex.exp_nat_mul,hEJ,one_pow,div_one]
 
 end
 end Nuttall.DeficitI

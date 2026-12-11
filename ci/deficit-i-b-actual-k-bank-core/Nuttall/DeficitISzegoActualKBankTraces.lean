@@ -19,8 +19,8 @@ theorem actual_localTube_szego_K_bank_traces
     let H₀ := szegoH a b χ χ' g k
     let Dp := Complex.exp (g k/2+(-T₀)*H₀)
     let Dm := Complex.exp (g k/2+T₀*H₀)
-    Tendsto (szegoFunction a b χ χ' g) (𝓝[betweenCuts a b χ] k) (𝓝 Dp) ∧
-    Tendsto (szegoFunction a b χ χ' g) (𝓝[rightPatch a b χ] k) (𝓝 Dm) ∧
+    Tendsto (szegoFunction a b χ χ' g) (𝓝[CurvedQuarterRoot.betweenCuts a b χ] k) (𝓝 Dp) ∧
+    Tendsto (szegoFunction a b χ χ' g) (𝓝[CurvedQuarterRoot.rightPatch a b χ] k) (𝓝 Dm) ∧
     Dp*Dm=Complex.exp (g k) := by
   intro k T₀ H₀ Dp Dm
   have hkK : k ∈ curvedCut b χ := by
