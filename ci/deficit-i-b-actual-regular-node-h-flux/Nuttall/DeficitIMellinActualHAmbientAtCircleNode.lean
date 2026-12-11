@@ -102,7 +102,8 @@ theorem actual_mellin_H_ambient_banks_bounded_at_circle_node
     actual_selected_D7_inverse_norm_of_factors (q:=q) (ρ:=ρ) (chart:=chart)
       (φ:=φ) lower w hr hκ hzlo hzhi hCr hCA hFp hFip hNp hE
   have hSw : ‖S w 0‖+‖S w 1‖ ≤ cap := by
-    have hEq := actualMellin_lensRow_eq_rawYUSRow hq τ hX c₀ hRight ha (region w) ℓ w
+    have hEq := actualMellin_lensRow_eq_rawYUSRow (u:=u) (h:=h) (R:=R) (lam:=lam)
+      hq τ hX c₀ hRight ha (region w) ℓ w
     change S w = _ at hEq
     rw [hEq]
     have hYp : ‖physicalHomogeneousY c₀ a b χ q τ d w 0‖ ≤ B₁ := hPolyW.le

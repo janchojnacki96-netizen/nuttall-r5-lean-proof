@@ -62,7 +62,7 @@ theorem d8StoppedContour_nativeCellCount_scaled
   calc
     _ = 54+∑ bank : Bool, ∑ k : (Bool × Bool) ⊕ Option Bool, ((R (.inr (bank,k))).count : ℝ) := by
         exact_mod_cast d8StoppedContour_nativeCellCount R hFrame
-    _ ≤ 54+2*(2*T+2*(Q/ρ)+2*(S/ρ)+J/ρ) := add_le_add_left hSum _
+    _ ≤ 54+2*(2*T+2*(Q/ρ)+2*(S/ρ)+J/ρ) := by linarith only [hSum]
     _ = (54+4*T)+(4*Q+4*S+2*J)/ρ := by ring
     _ ≤ (54+4*T)*(R₀/ρ)+(4*Q+4*S+2*J)/ρ := by linarith only [hFront]
     _ = ((54+4*T)*R₀+4*Q+4*S+2*J)/ρ := by ring
