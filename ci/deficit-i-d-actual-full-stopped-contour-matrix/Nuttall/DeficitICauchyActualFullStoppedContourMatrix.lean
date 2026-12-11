@@ -1,5 +1,5 @@
 import Nuttall.DeficitICauchyActualFullStoppedIndexOffdiagDispatch
-import Nuttall.DeficitICauchyActualRefinedMatrixAssembly
+import Nuttall.DeficitICauchyActualRefinedMatrixCertificate
 
 /-! Directed native matrix with no input pair-operator table, on the
 same literal sources and one orientation used by physical approach.
@@ -66,22 +66,9 @@ theorem d8ActualStoppedContour_assemble_nativeMatrix
     (hLength : ∀ bank k, (R bank (.inr k)).length ≤ ρ)
     (circle : Bool → ℝ) (hCircle : ∀ tip, circle tip = 1 ∨ circle tip = -1)
     {C : ℝ} (hCard : (Fintype.card (D8StoppedArcIndex E M R) : ℝ) ≤ C/ρ) :
-    let B := d8ActualEntryCap q dlo dhi Vm
-    let I := D8StoppedArcIndex E M R
-    let A := CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents E M R)
-    let ε := fun i : I => d8StoppedContourOrientation circle (fun _ => d8StoppedLipParent_direction) i.1
-    ∃ T : ℝ → ℝ → CauchyPaddedBlocks I,
-      (∀ h τ i, T h τ i i = d8StoppedArcDiagonal E M R (ε i) τ h i) ∧
-      (∀ h τ i j, i ≠ j → T h τ i j = T 0 0 i j) ∧
-      (∀ i j, i ≠ j → CauchyEndpointBlockRep (A i).support (A j).support
-        (A i).point (A j).point (A j).tangent (ε j:ℂ) (T 0 0 i j)) ∧
-      (∀ h τ, τ = 1 ∨ τ = -1 → ‖cauchyContourAssemble (T h τ)‖ ≤ C^2*B*(ρ^2)⁻¹) ∧
-      ((cauchyContourAssemble (T 0 1) - cauchyContourAssemble (T 0 (-1))) =
-        cauchyContourDiag (d8StoppedArcProjection E M R)) ∧
-      (∀ (τ : ℝ) (f : CauchyFiniteArcContourL2 I), Tendsto
-        (fun h => cauchyContourAssemble (T h τ) f) (𝓝[>] (0:ℝ))
-        (𝓝 (cauchyContourAssemble (T 0 τ) f))) := by
-  intro B I A ε
+    ∃ T, D8StoppedArcMatrixCertificate E M R circle (fun _ => d8StoppedLipParent_direction)
+      (C^2*(d8ActualEntryCap q dlo dhi Vm)*(ρ^2)⁻¹) T := by
+  let B := d8ActualEntryCap q dlo dhi Vm
   let kind : Bool → D8StoppedLipParent → D8StoppedContinuationDirection :=
     fun _ => d8StoppedLipParent_direction
   let e := d8StoppedContourOrientation circle kind
@@ -112,14 +99,13 @@ theorem d8ActualStoppedContour_assemble_nativeMatrix
     (by simp [d8ActualEntryBudgets,Cf])
   have hFrame (f : Bool) : (E f).cap ≤ B :=
     (mul_le_mul_of_nonneg_left (hCapE f) (by norm_num : (0:ℝ) ≤ 104)).trans hB'
-  have hOff : ∀ i j : I, i ≠ j → ∃ V : CauchyArcOp, ‖V‖ ≤ B ∧
-      CauchyEndpointBlockRep (A i).support (A j).support (A i).point (A j).point
-        (A j).tangent (e j.1 : ℂ) V :=
+  have hOff :=
     d8ActualStoppedContour_offdiagAssignment E U L DU DL hA hB hoU hoL
       hLinU hLinL hCU hCL hZU hZL hρU hρL hCollarU hCollarL hDepth hρ hdlo hdhi
       hSmall hCbig hOrder hWidthL hWidthU hBand gL gC gU Vm hVm hLat stopL stopU
       hStopL hStopU hSeamL hSeamU M R hLabels hRadL hRadU hMiddle hLength (fun p => e p) he
-  exact d8StoppedArcAssemble_physical E M R circle kind hCircle (B := B) (C := C)
-    hρ.1 hFour hFrame hCard hOff
+  apply d8StoppedArcAssemble_physical_certificate E M R circle kind hCircle (B := B) (C := C)
+    hρ.1 hFour hFrame hCard
+  exact hOff
 
 end Nuttall.DeficitI

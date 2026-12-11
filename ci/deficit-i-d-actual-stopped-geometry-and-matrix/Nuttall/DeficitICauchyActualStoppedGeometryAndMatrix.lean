@@ -107,17 +107,8 @@ theorem d8ActualStoppedContour_nativeGeometryAndMatrix
         ∀ τ : ℝ, τ = 1 ∨ τ = -1 → ∀ᶠ h in 𝓝[>] (0:ℝ),
           (A i).point s+((((ε i.1*τ)*h:ℝ):ℂ)*I)*(A i).tangent s ∉ carrier) ∧
       (Fintype.card (CauchyPhysicalNativeCells.Index RR) : ℝ) ≤ C₀/ρ ∧
-      ∃ T : ℝ → ℝ → CauchyPaddedBlocks (CauchyPhysicalNativeCells.Index RR),
-        (∀ h τ i, T h τ i i = d8StoppedArcDiagonal E M R (ε i.1) τ h i) ∧
-        (∀ h τ i j, i ≠ j → T h τ i j = T 0 0 i j) ∧
-        (∀ i j, i ≠ j → CauchyEndpointBlockRep (A i).support (A j).support
-          (A i).point (A j).point (A j).tangent (ε j.1:ℂ) (T 0 0 i j)) ∧
-        (∀ h τ, τ = 1 ∨ τ = -1 → ‖cauchyContourAssemble (T h τ)‖ ≤ C₀^2*B₀*(ρ^2)⁻¹) ∧
-        ((cauchyContourAssemble (T 0 1) - cauchyContourAssemble (T 0 (-1))) =
-          cauchyContourDiag (d8StoppedArcProjection E M R)) ∧
-        (∀ (τ : ℝ) (f : CauchyFiniteArcContourL2 (CauchyPhysicalNativeCells.Index RR)), Tendsto
-          (fun h => cauchyContourAssemble (T h τ) f) (𝓝[>] (0:ℝ))
-          (𝓝 (cauchyContourAssemble (T 0 τ) f))) := by
+      ∃ T, D8StoppedArcMatrixCertificate E M R circle (fun _ => d8StoppedLipParent_direction)
+        (C₀^2*B₀*(ρ^2)⁻¹) T := by
   intro χ hχL hχU w yL yU lL aL rL lU aU rU xL xU gL gU c G hBand
     jL jU sL sU lower upper β Bvel BP KP BV TB PB SB Vm C₀ B₀
   have hAt : (E true).chart.tip.im = p 1 := by
@@ -158,14 +149,14 @@ theorem d8ActualStoppedContour_nativeGeometryAndMatrix
         d8ActualCentralTranslate_sameHeight_gap χ (y := y) hρ'.1.le
     · exact hWell.2.1 y hy
     · exact hWell.2.2 y hy
-  exact ⟨stopL,stopU,M,R,N,hLip,hStops,hLabels,hN,hNormal,hCount,
-    d8ActualStoppedContour_assemble_nativeMatrix E U L DU DL hA hB hoU hoL hLinU hLinL hCU hCL
+  have hMatrix := d8ActualStoppedContour_assemble_nativeMatrix E U L DU DL hA hB hoU hoL hLinU hLinL hCU hCL
       hZU hZL hρU hρL hCollarU hCollarL hDepth hρ hdlo hdhi hSmall hCbig
       hOrder hWidthL hWidthU hBand gL c gU Vm hVm hGap stopL stopU
       (fun bank => ⟨(hStopLo bank).1,(hStops bank).1.2.le⟩)
       (fun bank => ⟨(hStopLo bank).2,(hStops bank).2.2.le⟩)
       (fun bank => (hSeams bank).1) (fun bank => (hSeams bank).2)
       M R hLabels (fun bank par => (hRad bank par).1) (fun bank par => (hRad bank par).2)
-      hγ (fun bank k => (hLengths bank k).2) circle hCircle hCount⟩
+      hγ (fun bank k => (hLengths bank k).2) circle hCircle (C := C₀) hCount
+  exact ⟨stopL,stopU,M,R,N,hLip,hStops,hLabels,hN,hNormal,hCount,hMatrix⟩
 
 end Nuttall.DeficitI
