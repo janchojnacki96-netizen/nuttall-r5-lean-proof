@@ -17,6 +17,41 @@ open Nuttall.DeficitI.LensHorizontalOverlap Nuttall.DeficitI.LensGlobalBlend
 
 namespace Nuttall.DeficitI
 
+/-- Geometric projections only. The conclusion need not elaborate a
+proof-dependent collector constructor under a large dependent `let`. -/
+def D8JoinedBankCells.realizesGraph {κ L : ℝ}
+    (A : D8JoinedBankCells (cauchyArcSubdivision_count κ L))
+    (γ v : ℝ → ℂ) (ε B : ℝ) : Prop :=
+  A.point = (fun i s => γ (cauchyArcSubdivision_start κ L i+s)) ∧
+    A.tangent = (fun i s => v (cauchyArcSubdivision_start κ L i+s)) ∧
+    A.length = cauchyArcSubdivision_length κ L ∧ A.curvature = κ ∧
+    A.sign = ε ∧ A.nearCap = (B+1)/2 ∧ A.farCap = (B+1)/(2*Real.pi)
+
+/-- The assembled output on the exact sum of the two finite cell index sets. -/
+def d8JoinedBanksCollected {nP nM : ℕ} (P : D8JoinedBankCells nP) (M : D8JoinedBankCells nM)
+    (ρ CP CM C : ℝ) : Prop :=
+    let K := max (max 4 C) (max (max P.nearCap P.farCap) (max M.nearCap M.farCap))
+    let I := Sum (Fin nP) (Fin nM)
+    let q : I → ℝ → ℂ := Sum.elim P.point M.point
+    let v : I → ℝ → ℂ := Sum.elim P.tangent M.tangent
+    let L : I → ℝ := Sum.elim (fun _ => P.length) (fun _ => M.length)
+    let sgn : I → ℝ := Sum.elim (fun _ => P.sign) (fun _ => M.sign)
+    let D (τ : ℝ) : I → CauchyArcOp := Sum.elim (P.diagonal τ 0) (M.diagonal τ 0)
+    (P.length ≤ ρ ∧ M.length ≤ ρ) ∧
+    ((nP : ℝ) ≤ CP/ρ ∧ (nM : ℝ) ≤ CM/ρ) ∧
+    ∃ B : ℝ → CauchyContourBlocks (fun _ : I => CauchyArcL2),
+      (∀ i τ, B τ i i = D τ i) ∧
+      (∀ i j, i ≠ j → ∀ τ, B τ i j = B 0 i j) ∧
+      (∀ i j, i ≠ j → CauchyEndpointBlockRep (Icc 0 (L i)) (Icc 0 (L j))
+        (q i) (q j) (v j) (sgn j : ℂ) (B 0 i j)) ∧
+      (∀ τ, τ = 1 ∨ τ = -1 → ∀ i j, ‖B τ i j‖ ≤ K) ∧
+      (∀ τ, τ = 1 ∨ τ = -1 →
+        ‖cauchyContourAssemble (B τ)‖ ≤ ((nP : ℝ)+(nM : ℝ))^2*K) ∧
+      (∀ τ, τ = 1 ∨ τ = -1 →
+        ‖cauchyContourAssemble (B τ)‖ ≤ (CP+CM)^2*K*(ρ^2)⁻¹) ∧
+      cauchyContourAssemble (B 1) - cauchyContourAssemble (B (-1)) =
+        cauchyContourDiag (fun i => cauchyArcL2Projection (L i))
+
 set_option maxHeartbeats 400000 in
 theorem d8JoinedPhysical_scaled_collect
     {Y : Set ℝ} {χ xP xM : ℝ → ℝ}
@@ -46,33 +81,31 @@ theorem d8JoinedPhysical_scaled_collect
     let κM := cauchyArcScaleCurvature (2*KM) ρ
     let nP := cauchyArcSubdivision_count κP LP
     let nM := cauchyArcSubdivision_count κM LM
-    let P : D8JoinedBankCells nP := d8GuardedGraph_scaledBankCells (ρ := ρ) hηP HP habP hεP
-    let M : D8JoinedBankCells nM := d8GuardedGraph_scaledBankCells (ρ := ρ) hηM HM habM hεM
+    let γP := cauchyCurveArclengthParam (d8GuardedGraphPoint gP ηP yP) vP aP loP hiP
+    let γM := cauchyCurveArclengthParam (d8GuardedGraphPoint gM ηM yM) vM aM loM hiM
+    let wP := cauchyCurveArclengthTangent vP aP loP hiP
+    let wM := cauchyCurveArclengthTangent vM aM loM hiM
     let CP := R+LP*max ((2*KP)*R) 1
     let CM := R+LM*max ((2*KM)*R) 1
     let C := 1/(2*Real.pi*((2*β)/Real.sqrt (1+Lip^2)))
-    let K := max (max 4 C) (max (max P.nearCap P.farCap) (max M.nearCap M.farCap))
-    let I := Sum (Fin nP) (Fin nM)
-    let q : I → ℝ → ℂ := Sum.elim P.point M.point
-    let v : I → ℝ → ℂ := Sum.elim P.tangent M.tangent
-    let L : I → ℝ := Sum.elim (fun _ => P.length) (fun _ => M.length)
-    let sgn : I → ℝ := Sum.elim (fun _ => P.sign) (fun _ => M.sign)
-    let D (τ : ℝ) : I → CauchyArcOp := Sum.elim (P.diagonal τ 0) (M.diagonal τ 0)
-    (P.length ≤ ρ ∧ M.length ≤ ρ) ∧
-    ((nP : ℝ) ≤ CP/ρ ∧ (nM : ℝ) ≤ CM/ρ) ∧
-    ∃ B : ℝ → CauchyContourBlocks (fun _ : I => CauchyArcL2),
-      (∀ i τ, B τ i i = D τ i) ∧
-      (∀ i j, i ≠ j → ∀ τ, B τ i j = B 0 i j) ∧
-      (∀ i j, i ≠ j → CauchyEndpointBlockRep (Icc 0 (L i)) (Icc 0 (L j))
-        (q i) (q j) (v j) (sgn j : ℂ) (B 0 i j)) ∧
-      (∀ τ, τ = 1 ∨ τ = -1 → ∀ i j, ‖B τ i j‖ ≤ K) ∧
-      (∀ τ, τ = 1 ∨ τ = -1 →
-        ‖cauchyContourAssemble (B τ)‖ ≤ ((nP : ℝ)+(nM : ℝ))^2*K) ∧
-      (∀ τ, τ = 1 ∨ τ = -1 →
-        ‖cauchyContourAssemble (B τ)‖ ≤ (CP+CM)^2*K*(ρ^2)⁻¹) ∧
-      cauchyContourAssemble (B 1) - cauchyContourAssemble (B (-1)) =
-        cauchyContourDiag (fun i => cauchyArcL2Projection (L i)) := by
-  intro gP gM hLip HP HM vP vM LP LM κP κM nP nM P M CP CM C K I q v L sgn D
+    ∃ (P : D8JoinedBankCells nP) (M : D8JoinedBankCells nM),
+      P.realizesGraph (κ := κP) (L := LP) γP wP εP BP ∧
+      M.realizesGraph (κ := κM) (L := LM) γM wM εM BM ∧
+      d8JoinedBanksCollected P M ρ CP CM C := by
+  intro gP gM hLip HP HM vP vM LP LM κP κM nP nM γP γM wP wM CP CM C
+  let P : D8JoinedBankCells nP := d8GuardedGraph_scaledBankCells
+    (g := gP) (η := ηP) (y₀ := yP) (lo := loP) (a := aP) (b := bP) (hi := hiP)
+    (BG := BP) (KG := KP) (ρ := ρ) (ε := εP) hηP HP habP hεP
+  let M : D8JoinedBankCells nM := d8GuardedGraph_scaledBankCells
+    (g := gM) (η := ηM) (y₀ := yM) (lo := loM) (a := aM) (b := bM) (hi := hiM)
+    (BG := BM) (KG := KM) (ρ := ρ) (ε := εM) hηM HM habM hεM
+  have hpGeom : P.realizesGraph (κ := κP) (L := LP) γP wP εP BP :=
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  have hmGeom : M.realizesGraph (κ := κM) (L := LM) γM wM εM BM :=
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  refine ⟨P, M, hpGeom, hmGeom, ?_⟩
+  let K := max (max 4 C) (max (max P.nearCap P.farCap) (max M.nearCap M.farCap))
+  let I := Sum (Fin nP) (Fin nM)
   have hP₀ := (d8GuardedGraph_finiteArclength hηP HP).1
   have hM₀ := (d8GuardedGraph_finiteArclength hηM HM).1
   have hLP : 0 ≤ LP := hP₀.toFiniteArcData.length_nonneg
@@ -95,13 +128,17 @@ theorem d8JoinedPhysical_scaled_collect
     rcases hεM with h | h <;> simp [h]
   have hτ : ‖(εP : ℂ)‖ = 1 := by
     rcases hεP with h | h <;> simp [h]
-  have hO := d8JoinedPhysical_opposite_scaled_crossOperators
-    (Y := Y) (χ := χ) (xP := xP) (xM := xM) (l := l) (r := r) (a := a)
-    (w := w) (ρ := ρ) (β := β) (M := Lip) (σ := (εM : ℂ)) (τ := (εP : ℂ))
-    hw hρ hβ hβ₁ hLip₀ hPlus hMinus hηP hηM hYP hYM hσ hτ hLip HP HM
   have hCross (i : Fin nP) (j : Fin nM) :
       d8JoinedCellPair (P.point i) (M.point j) (P.tangent i) (M.tangent j)
-        P.length M.length P.sign M.sign C := hO i j
+        P.length M.length P.sign M.sign C := by
+    exact d8JoinedPhysical_opposite_scaled_crossOperators
+      (Y := Y) (χ := χ) (xP := xP) (xM := xM) (l := l) (r := r) (a := a)
+      (w := w) (ρ := ρ) (β := β) (M := Lip)
+      (ηP := ηP) (yP := yP) (loP := loP) (aP := aP) (bP := bP) (hiP := hiP)
+      (BP := BP) (KP := KP) (ηM := ηM) (yM := yM) (loM := loM)
+      (aM := aM) (bM := bM) (hiM := hiM) (BM := BM) (KM := KM)
+      (σ := (εM : ℂ)) (τ := (εP : ℂ))
+      hw hρ hβ hβ₁ hLip₀ hPlus hMinus hηP hηM hYP hYM hσ hτ hLip HP HM i j
   obtain ⟨B, hD, hsame, hrep, hentry, hnorm, hjump⟩ :=
     d8JoinedBanks_collect P M ((le_max_left _ _).trans hAP) ((le_max_right _ _).trans hAP)
       ((le_max_left _ _).trans hAM) ((le_max_right _ _).trans hAM) hC hCross

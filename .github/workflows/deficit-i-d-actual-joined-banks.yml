@@ -20,7 +20,7 @@ jobs:
           - lane: D
             sha: d2c23e4e53d43cee8f6fde20bd205283438d7a61
             module: Nuttall.DeficitICauchyActualJoinedBanks
-            decls: Nuttall.DeficitI.d8JoinedPhysical_scaled_collect
+            decls: Nuttall.DeficitI.D8JoinedBankCells.realizesGraph Nuttall.DeficitI.d8JoinedBanksCollected Nuttall.DeficitI.d8JoinedPhysical_scaled_collect
     steps:
       - uses: actions/checkout@v4
         with:
@@ -88,7 +88,7 @@ jobs:
           stage ".ci-parallel-tangent/ci/deficit-i-d-joined-bank-diagonal/Nuttall/DeficitICauchyJoinedBankDiagonal.lean" "Nuttall/DeficitICauchyJoinedBankDiagonal.lean" 5bc5fac199f4690eb651f9e61ef6b6ffe49cee03
           stage ".ci-parallel-tangent/ci/deficit-i-d-scaled-subdivision/Nuttall/DeficitICauchyScaledSubdivisionBlocks.lean" "Nuttall/DeficitICauchyScaledSubdivisionBlocks.lean" f965391bcbc6b9489edebce6527e73a27e448e4a
           stage ".ci-parallel-tangent/ci/deficit-i-d-joined-opposite-scaled-blocks/Nuttall/DeficitICauchyJoinedGraphOppositeScaledBlocks.lean" "Nuttall/DeficitICauchyJoinedGraphOppositeScaledBlocks.lean" 33f1f2ba5ac2f11ce443547310d5d1d959a7deac
-          stage ".ci-parallel-tangent/ci/deficit-i-d-actual-joined-banks/Nuttall/DeficitICauchyActualJoinedBanks.lean" "Nuttall/DeficitICauchyActualJoinedBanks.lean" 3d63bf9ae40b6d59605d39770e204245cbb46d48
+          stage ".ci-parallel-tangent/ci/deficit-i-d-actual-joined-banks/Nuttall/DeficitICauchyActualJoinedBanks.lean" "Nuttall/DeficitICauchyActualJoinedBanks.lean" e9549db6fcd50fe7b712a501870c21c9df6ca55d
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
