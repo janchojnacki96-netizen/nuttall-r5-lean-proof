@@ -49,7 +49,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalCurvedRootOffCutReflection.lean"
           src=".ci-source/ci/deficit-i-b-actual-off-cut-root-phase-reflection/Nuttall/DeficitIPhysicalCurvedRootOffCutReflection.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c135a2236ffe69fc884520f398dbeb0c21458570
+          test "$(git hash-object "$src")" = fdd677185f3d1429a82801abb9d229de61196d57
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

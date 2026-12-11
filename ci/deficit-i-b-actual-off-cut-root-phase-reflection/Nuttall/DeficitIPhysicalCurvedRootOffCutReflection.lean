@@ -57,7 +57,8 @@ theorem curvedRoot_off_cut_height_reflection
     filter_upwards [hi.eventually (Ioi_mem_nhds hTop)] with z hz
     change b < z.im at hz
     change T z = conj (T (conj z))
-    rw [curvedRoot_upper_exterior_reflection hb hz,Complex.conj_conj]
+    have hR : T (conj z) = conj (T z) := curvedRoot_upper_exterior_reflection hb hz
+    rw [hR,Complex.conj_conj]
   have hall := hTc.eqOn_of_preconnected_of_eventuallyEq hRc
     (isPreconnected_curvedCut_compl hb.le hχ) hz₀ hev
   have H := congrArg (conj : ℂ → ℂ) (hall hw)
