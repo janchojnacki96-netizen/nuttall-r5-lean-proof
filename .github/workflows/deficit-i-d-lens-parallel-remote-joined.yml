@@ -74,6 +74,8 @@ jobs:
           stage ".ci-C/Nuttall/DeficitILensHorizontalOverlap.lean" "Nuttall/DeficitILensHorizontalOverlap.lean" 32879239ce754ead52acf5f2f1dbb30466c6ace5
           stage ".ci-parallel-tangent/ci/deficit-i-d-joined-graph-arclength/Nuttall/DeficitICauchyJoinedGraphArclength.lean" "Nuttall/DeficitICauchyJoinedGraphArclength.lean" fe9afd0d472f7ffb678982bf19fc6bbb311998e8
           stage "$support/Nuttall/DeficitICauchyLensTurnParallelJoin.lean" "Nuttall/DeficitICauchyLensTurnParallelJoin.lean" ca568915ab1dc6bf18aaca05cd15a54017543658
+          stage ".ci-C/Nuttall/DeficitILensPhysicalOrientation.lean" "Nuttall/DeficitILensPhysicalOrientation.lean" 204af6ac7715140ec13e3799b543765776100a1f
+          stage ".ci-C/Nuttall/DeficitILensCommonCollar.lean" "Nuttall/DeficitILensCommonCollar.lean" 3f00de897ed3f584388475672f7988c0c61b8253
           stage ".ci-parallel-tangent/ci/deficit-i-d-parallel-joined-opposite/Nuttall/DeficitICauchyLensParallelHeight.lean" "Nuttall/DeficitICauchyLensParallelHeight.lean" 8443cc23ffe6b9f7376bc6558a5cd123126e5a8b
           stage ".ci-parallel-tangent/ci/deficit-i-d-lens-parallel-remote-joined/Nuttall/DeficitICauchyLensParallelRemoteJoined.lean" "Nuttall/DeficitICauchyLensParallelRemoteJoined.lean" c8e6f6264129a498d442abbdac8563d321f1c59a
       - name: Confirm exact source and install Lean
