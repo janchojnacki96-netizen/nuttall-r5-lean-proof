@@ -78,11 +78,13 @@ theorem actual_mellin_fixed_lensRow_entry_analyticAt_nonreal_off_source
         (fun z => Y z 0*Complex.exp (-(g z))+
           (Y z 1*Complex.exp (g z))*physicalSLensCoefficient region q (f z) (φ z)) :=
       funext fun z => (physicalYUSRow_entries region q ell (G z) (f z) (φ z) (Y z 0) (Y z 1)).1
+    change AnalyticAt ℂ (fun z => physicalYUSRow region q ell (G z) (f z) (φ z) (Y z 0) (Y z 1) (0 : Fin 2)) w
     rw [he]
     exact (hY₁.mul hLg.neg.cexp').add ((hY₂.mul hLg.cexp').mul hα)
   · have he : (fun z => physicalYUSRow region q ell (G z) (f z) (φ z) (Y z 0) (Y z 1) 1) =
         (fun z => Y z 1*Complex.exp (g z)) :=
       funext fun z => (physicalYUSRow_entries region q ell (G z) (f z) (φ z) (Y z 0) (Y z 1)).2
+    change AnalyticAt ℂ (fun z => physicalYUSRow region q ell (G z) (f z) (φ z) (Y z 0) (Y z 1) (1 : Fin 2)) w
     rw [he]
     exact hY₂.mul hLg.cexp'
 

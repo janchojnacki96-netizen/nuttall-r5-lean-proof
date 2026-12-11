@@ -59,12 +59,12 @@ theorem d8_actual_fixed_window_complete_bank_off_K
     intro he
     have H : min (q.c₁*ρ/q.M) ρ ≤ sideSign right*(gL y-χ y) := hLo y hy
     rw [he,sub_self,mul_zero] at H
-    exact hδ.not_le H
+    exact (not_le_of_gt hδ) H
   have hGU (y : ℝ) (hy : y∈Icc (-rU) (-lU)) : gU y≠χ y := by
     intro he
     have H : min (q.c₁*ρ/q.M) ρ ≤ sideSign right*(gU y-χ y) := hUp y hy
     rw [he,sub_self,mul_zero] at H
-    exact hδ.not_le H
+    exact (not_le_of_gt hδ) H
   have hGC (y : ℝ) (_ : y∈Icc rL (-rU)) : c y≠χ y := by
     intro he
     change χ y+sideSign right*ρ=χ y at he

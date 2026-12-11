@@ -1,5 +1,6 @@
 import Nuttall.DeficitICauchyPhysicalMonotoneHeightGraph
 import Mathlib.Analysis.Calculus.Deriv.Inverse
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 namespace Nuttall.DeficitI
 open Complex Set Filter
@@ -56,7 +57,7 @@ theorem physical_monotone_height_graph_strict_interior_jet
       Complex.imCLM.hasFDerivAt.comp_hasDerivAt (inv y) (hγ (inv y) ht)
   have hInv : HasDerivAt inv v.im⁻¹ y :=
     hHeight.of_local_left_inverse (hC.continuousAt hyN) hNon
-      (hyN.mono (fun _ hs => (hR _ hs).2))
+      (by filter_upwards [hyN] with s hs using (hR s hs).2)
   have hRe : HasDerivAt (fun t => (γ t).re) v.re (inv y) := by
     simpa only [v,Function.comp_def,Complex.reCLM_apply] using
       Complex.reCLM.hasFDerivAt.comp_hasDerivAt (inv y) (hγ (inv y) ht)
