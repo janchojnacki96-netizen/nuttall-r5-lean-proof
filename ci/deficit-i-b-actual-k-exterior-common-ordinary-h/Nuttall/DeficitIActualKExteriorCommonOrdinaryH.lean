@@ -3,6 +3,7 @@ import Nuttall.DeficitIActualKOrdinaryLipShearLimits
 import Nuttall.DeficitIActualKOuterModelOrdinaryBanks
 import Nuttall.DeficitIRegularKExteriorHBankCancellation
 import Nuttall.DeficitIMellinActualLensRowIdentity
+import Nuttall.DeficitIMellinActualExteriorRow
 
 namespace Nuttall.DeficitI
 open Complex Set Filter HomogeneousRow TruncatedDeformation CurvedRoot CurvedQuarterRoot
@@ -69,7 +70,7 @@ theorem actual_K_exterior_common_ordinary_H
   have hPos : 0<χ y := by
     by_contra! H
     nlinarith only [hClear,mul_nonpos_of_nonneg_of_nonpos hd.le H]
-  let T₀ := stripRoot a b k
+  let T₀ := BranchCompatibility.stripRoot a b k
   let G := fun w T => localG u h R lam ε w (rootSheet a u w T)
   let t := fun w => Complex.exp ((q:ℂ)*(G w (curvedRoot a b χ w)-ell/2))
   let tp := Complex.exp ((q:ℂ)*(G k (-T₀)-ell/2))

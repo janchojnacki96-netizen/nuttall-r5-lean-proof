@@ -20,7 +20,14 @@ theorem d8RowMul_continuous : Continuous (Function.uncurry d8RowMul) := by
   apply (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℂ)).comp
   apply continuous_pi
   intro j
-  simpa only [Fin.sum_univ_two] using ((hH 0).mul (hΔ 0 j)).add ((hH 1).mul (hΔ 1 j))
+  let f (i : Fin 2) : D8Row × D8JumpMatrix → ℂ :=
+    (fun p => p.1 i) * (fun p => p.2 i j)
+  have hf (i : Fin 2) : Continuous (f i) := (hH i).mul (hΔ i j)
+  have hEq : (fun p : D8Row × D8JumpMatrix => ∑ i : Fin 2, p.1 i*p.2 i j) = f 0 + f 1 := by
+    funext p
+    simp only [f,Fin.sum_univ_two,Pi.add_apply,Pi.mul_apply]
+  rw [hEq]
+  exact (hf 0).add (hf 1)
 
 theorem d8RowMul_aestronglyMeasurable {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {H : α → D8Row} {Δ : α → D8JumpMatrix}
