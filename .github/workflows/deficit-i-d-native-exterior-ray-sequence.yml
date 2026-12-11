@@ -46,9 +46,15 @@ jobs:
           ref: d2c23e4e53d43cee8f6fde20bd205283438d7a61
           path: .ci-D
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2168a70963cb53136df8ed4a0d472848c9fcc548
+          path: .ci-history
+          persist-credentials: false
       - name: Stage native source and exact independent imports
         run: |
           set -euo pipefail
+          trap 'echo "::error::Native ray mount verification failed at ${kind:-header} ${dest:-no-dest} ${src:-no-source} (${sha:-no-pin}) line $LINENO"' ERR
           test "$(git rev-parse HEAD)" = 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
           test "$(git -C .ci-A rev-parse HEAD)" = 895570968c57965a6c737aaa8d3f1c33126c8977
           test "$(git -C .ci-C rev-parse HEAD)" = 5fbbe2525ab7b382fded5177013478374d30f771
@@ -65,6 +71,9 @@ jobs:
               O) [[ "$src" == .ci-source/ci/*/"$dest" ]] ;;
               *) exit 1 ;;
             esac
+            if [[ "$kind" == O && "$dest" != Nuttall/DeficitICauchyNativeExteriorRaySequence.lean ]]; then
+              src=".ci-history/${src#.ci-source/}"
+            fi
             test "$(git hash-object "$src")" = "$sha"
             if [[ "$kind" != B ]]; then
               if [[ "$dest" == Nuttall/DeficitISzegoPhysicalTube.lean ]]; then
