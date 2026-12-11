@@ -29,8 +29,9 @@ theorem actual_selected_D7_inverse_norm_of_factors
     let N := actualD7OuterUnit a b d χ (deriv χ) wp
     let F := actualD7HalfWeightUnit d wp
     let f := Complex.exp (weightLog d wp)
-    let inside := (by classical exact
-      decide (physicalSameRadiusExitWedge chart (cartPoint a b) Complex.I 1 (2*ρ) wp) : Bool)
+    let inside : Bool := @decide
+      (physicalSameRadiusExitWedge chart (cartPoint a b) Complex.I 1 (2*ρ) wp)
+      (Classical.propDecidable _)
     let P := actualD7UpperCircleValue q ρ a b d χ (deriv χ) chart φ
     κ*r ≤ ‖z‖ → ‖z‖ ≤ T →
     ‖d7Right z θ‖ ≤ C₀ →
