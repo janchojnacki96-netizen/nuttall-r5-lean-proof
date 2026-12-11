@@ -94,7 +94,7 @@ theorem actual_K_exterior_common_ordinary_H
     fin_cases j <;> simp [Yp,Ym,Y₂minus,upper,P,Matrix.vecMul,dotProduct,Fin.sum_univ_two] <;> ring
   have hk : k.im∈Ioo (-b) b := by simpa [k,cartPoint_im] using hy
   have hkC : 128≤d*k.re := by simpa [k,cartPoint_re] using hClear
-  have hSquare : T₀^2=(k-(a:ℂ))^2+(b:ℂ)^2 := (stripRoot_data (a:=a) hk).1
+  have hSquare : T₀^2=(k-(a:ℂ))^2+(b:ℂ)^2 := (BranchCompatibility.stripRoot_data (a:=a) hk).1
   have hW : ω k*(tm*tp)=f k := by
     have hExact := actual_K_scaledMellin_core_coefficient hq τ hX hu hh ha hb₂ hSquare hDegree hR hkC
     have he : tm*tp=Complex.exp ((q:ℂ)*(G k T₀+G k (-T₀)-ell)) := by

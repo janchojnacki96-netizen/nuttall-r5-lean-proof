@@ -16,8 +16,10 @@ theorem real_arcsin_analyticAt_interior {x : ℝ}
     have h := mul_pos (sub_pos.mpr ht.2) (show 0 < 1+t by linarith [ht.1])
     nlinarith only [h]
   have hS : AnalyticAt ℝ S x := by
-    have hL : AnalyticAt ℝ (fun t : ℝ => Real.log (1-t^2)) x :=
-      (analyticAt_log (hPos x hx)).comp (by fun_prop)
+    let g : ℝ → ℝ := fun t => 1-t^2
+    have hg : AnalyticAt ℝ g x := by dsimp only [g]; fun_prop
+    have hLog : AnalyticAt ℝ Real.log (g x) := analyticAt_log (hPos x hx)
+    have hL : AnalyticAt ℝ (fun t : ℝ => Real.log (1-t^2)) x := hLog.comp hg
     exact (hL.mul analyticAt_const).rexp'
   have hW : AnalyticAt ℝ W x := by
     have hC : AnalyticAt ℝ (fun t : ℝ => (S t:ℂ)) x :=
@@ -48,7 +50,7 @@ theorem real_arcsin_analyticAt_interior {x : ℝ}
   have hExp : W t=Complex.exp v := by
     rw [Complex.exp_eq_exp_re_mul_sin_add_cos,hv]
     have hvr : v.re=0 := by simp [v,Complex.mul_re]
-    simp only [W,hvr,Real.exp_zero,ofReal_one,one_mul,hSqrt,
+    simp only [W,hvr,Complex.ofReal_zero,Complex.exp_zero,one_mul,hSqrt,
       ← Complex.ofReal_cos,← Complex.ofReal_sin,Real.cos_arcsin,Real.sin_arcsin ht.1.le ht.2.le]
   have hLow : -Real.pi < v.im := by
     rw [hv]

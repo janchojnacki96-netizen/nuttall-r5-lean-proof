@@ -54,8 +54,10 @@ theorem actual_mellin_fixed_lensRow_entry_analyticAt_nonreal_off_source
   have hα : AnalyticAt ℂ (fun z => physicalSLensCoefficient region q (f z) (φ z)) w := by
     cases region with
     | none => exact analyticAt_const
-    | some false => exact hβ
-    | some true => exact hβ.neg
+    | some side =>
+        cases side with
+        | false => simpa only [physicalSLensCoefficient] using hβ
+        | true => simpa only [physicalSLensCoefficient] using hβ.neg
   have hY₁ : AnalyticAt ℂ (fun z => Y z 0) w := by
     simp only [Y,physicalHomogeneousY_first]
     exact (AnalyticOnNhd.eval_polynomial (𝕜:=ℂ) (kernelPolynomial c)) w (mem_univ _)
