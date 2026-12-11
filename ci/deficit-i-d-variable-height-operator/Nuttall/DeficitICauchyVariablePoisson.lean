@@ -41,7 +41,7 @@ private theorem cauchyVariablePoisson_mass_domination {ρ D : ℝ} (hρ : 0 < ρ
   have haI : Integrable a volume := hB.mono' ha.aestronglyMeasurable (ae_of_all _ fun t => by
     rw [Real.norm_eq_abs,abs_of_nonneg (ha₀ t)]
     exact haB t)
-  refine ⟨haI, (integral_mono_ae haI hB (ae_of_all _ haB)).trans ?_⟩
+  refine ⟨haI, (integral_mono_ae haI hB (ae_of_all _ haB)).trans_eq ?_⟩
   calc
     (∫ t, (2*D)*cauchyNormalPoisson ρ (g t)) = ∫ t, (2*D)*cauchyNormalPoisson ρ t :=
       hg.integral_comp hG (fun t => (2*D)*cauchyNormalPoisson ρ t)
@@ -82,21 +82,25 @@ theorem cauchyVariablePoisson_operator {S : Set ℝ} {h x : ℝ → ℝ} {ρ c C
   have data : CauchyWeightedSchurData volume K (fun _ => 1) D := by
     refine ⟨hK,measurable_const,fun _ => zero_le_one,ae_of_all _ fun _ => zero_lt_one,hD,?_,?_⟩
     · refine ae_of_all _ fun s => ?_
-      simpa only [mul_one] using
-        (cauchyVariablePoisson_mass_domination hρ (D := D)
-          (Measure.measurePreserving_sub_left volume s) (measurableEmbedding_subLeft s)
-          (hK.comp (measurable_const.prodMk measurable_id)).norm
-          (fun _ => norm_nonneg _) (hmaj s))
+      have hRow : Measurable (fun t : ℝ => ‖K (s,t)‖) :=
+        (hK.comp (measurable_const.prodMk measurable_id)).norm
+      simp only [mul_one]
+      exact cauchyVariablePoisson_mass_domination hρ (D := D)
+        (g := fun t : ℝ => s-t) (a := fun t : ℝ => ‖K (s,t)‖)
+        (Measure.measurePreserving_sub_left volume s) (measurableEmbedding_subLeft s)
+        hRow (fun _ => norm_nonneg _) (hmaj s)
     · refine ae_of_all _ fun t => ?_
       have hm : MeasurePreserving (fun s : ℝ => s-t) volume volume := by
         simpa only [sub_eq_add_neg] using
           measurePreserving_add_right (volume : Measure ℝ) (-t)
       have he : MeasurableEmbedding (fun s : ℝ => s-t) := by
         simpa only [sub_eq_add_neg] using measurableEmbedding_addRight (-t)
-      simpa only [mul_one] using
-        (cauchyVariablePoisson_mass_domination hρ (D := D) hm he
-          (hK.comp (measurable_id.prodMk measurable_const)).norm
-          (fun _ => norm_nonneg _) (fun s => hmaj s t))
+      have hCol : Measurable (fun s : ℝ => ‖K (s,t)‖) :=
+        (hK.comp (measurable_id.prodMk measurable_const)).norm
+      simp only [mul_one]
+      exact cauchyVariablePoisson_mass_domination hρ (D := D)
+        (g := fun s : ℝ => s-t) (a := fun s : ℝ => ‖K (s,t)‖)
+        hm he hCol (fun _ => norm_nonneg _) (fun s => hmaj s t)
   obtain ⟨T,hT,hR⟩ := cauchyWeightedSchur_operator data
   exact ⟨T,hT,fun f => (hR f).2⟩
 

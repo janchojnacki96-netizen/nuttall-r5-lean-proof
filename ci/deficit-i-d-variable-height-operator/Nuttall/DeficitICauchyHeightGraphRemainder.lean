@@ -60,7 +60,7 @@ theorem cauchyHeightGraph_remainder_operator
   have hμmem : ∀ᵐ s ∂μ, s ∈ Icc a b := ae_restrict_mem measurableSet_Icc
   have hνmem : ∀ᵐ t ∂ν, t ∈ Icc c e := ae_restrict_mem measurableSet_Icc
   have hmem : ∀ᵐ z ∂(μ.prod ν), z ∈ Icc a b ×ˢ Icc c e :=
-    (ae_prod_mem_iff_ae_ae_mem (measurableSet_Icc.prod measurableSet_Icc)).2 <|
+    (Measure.ae_prod_mem_iff_ae_ae_mem (measurableSet_Icc.prod measurableSet_Icc)).2 <|
       hμmem.mono fun s hs => hνmem.mono fun t ht => ⟨hs,ht⟩
   have hbound : ∀ᵐ z ∂(μ.prod ν), ‖Q z‖^2 ≤ N^2 := hmem.mono fun z hz => by
     have H := cauchyHeightGraph_signedKernel_remainder_le hK hV (hv z.1 hz.1)

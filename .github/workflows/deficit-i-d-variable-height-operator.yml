@@ -41,12 +41,12 @@ jobs:
           path="Nuttall/DeficitICauchyVariablePoisson.lean"
           src=".ci-source/ci/deficit-i-d-variable-height-operator/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = a7b1ad7613d12072514d5a422086e55bec0f0233
+          test "$(git hash-object "$src")" = d53979d823d4304174915e7f25a909da123b7b8a
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchyHeightGraphRemainder.lean"
           src=".ci-source/ci/deficit-i-d-variable-height-operator/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 0a7d746d808fca82738b8db0c02a2f2bd28ec0fd
+          test "$(git hash-object "$src")" = 0bc0e36b30951b85fa8db168a0d4a19b73a97bb2
           cp -- "$src" "$path"
           path="Nuttall/DeficitICauchyPoissonPointwiseFactor.lean"
           src=".ci-source/ci/deficit-i-d-variable-height-operator/$path"
