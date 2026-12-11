@@ -41,21 +41,19 @@ theorem upperVertical_actual_root_radii
   have hT : T = I*(c:ℂ) := by
     simpa [T,w,c] using
       (exteriorPhaseRoot_ray (a:=a) (σ:=1) (Or.inl rfl) hb ht)
-  have h₂ : (2:ℂ)*(u:ℂ) = ((2*u:ℝ):ℂ) := by push_cast; ring
+  have huC : (u:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hu.ne'
   have hr' : rootSheet a u w T = (r:ℂ)*(-I) := by
     rw [hT,hw]
     unfold rootSheet
-    rw [h₂]
-    apply Complex.ext <;>
-      simp [r, Complex.div_ofReal_re,Complex.div_ofReal_im,Complex.add_im,
-        Complex.sub_im,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.sub_re] <;> ring
+    dsimp only [r]
+    push_cast
+    field_simp [huC] <;> ring
   have hs' : rootSheet a u w (-T) = (s:ℂ)*(-I) := by
     rw [hT,hw]
     unfold rootSheet
-    rw [h₂]
-    apply Complex.ext <;>
-      simp [s, Complex.div_ofReal_re,Complex.div_ofReal_im,Complex.add_im,
-        Complex.sub_im,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.sub_re] <;> ring
+    dsimp only [s]
+    push_cast
+    field_simp [huC] <;> ring
   have hP : (1+(r:ℂ)*I)*(1+(s:ℂ)*I)=w/(u:ℂ) := by
     apply (eq_div_iff (Complex.ofReal_ne_zero.mpr hu.ne')).mpr
     have hpu : (r*s)*u = h := by rw [hp,div_mul_cancel₀ _ hu.ne']
@@ -63,7 +61,7 @@ theorem upperVertical_actual_root_radii
     apply Complex.ext
     · simp [Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im]
       linarith [hpu,show (1-r*s)*u = u-(r*s)*u by ring]
-    · simpa [Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im] using hsum
+    · simpa [Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im, add_comm s r] using hsum
   have hS : (u:ℂ)*((r:ℂ)*(-I)+(s:ℂ)*(-I))=(a:ℂ)-w := by
     rw [hw]
     apply Complex.ext
