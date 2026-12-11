@@ -166,7 +166,15 @@ theorem exists_actual_mellin_D8_circle_ordinary_H_bank_memLp (C E : ℝ) (hE : 0
     obtain ⟨bs,hbs,hLocal⟩ := actual_mellin_circle_S_finite_regular_angles
       hn hn₁ t hx c ell tip hσ Q DT DCT hU hdhi hC₁ hAxis hPD HT HS hρb hR' hCutρ hSrc'
     refine ⟨bs,hbs,fun θ hθ => ?_⟩
-    simpa only [hΓ,hSdef] using hLocal θ hθ
+    have H := hLocal θ hθ
+    change cauchyCirclePoint (d8CircleCenter a b tip) (d8CircleRadial tip) ρ θ∉source ∧
+      ContinuousAt (fun z : ℂ => physicalMellinLensRow (endpointCircleLensRegion tip (F z))
+        n k a b u h R lam d ε χ c ell z)
+        (cauchyCirclePoint (d8CircleCenter a b tip) (d8CircleRadial tip) ρ θ) at H
+    have hAt : cauchyCirclePoint (d8CircleCenter a b tip) (d8CircleRadial tip) ρ θ=γ θ :=
+      congrFun hΓ θ
+    rw [hAt,hSdef] at H
+    exact H
   have hST : ∃ badS : Set ℝ, badS.Finite ∧
       ∀ θ∈turn \ badS, γ θ∉source ∧ ContinuousAt S (γ θ) := by
     cases lower
