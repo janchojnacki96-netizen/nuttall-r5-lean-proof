@@ -25,17 +25,20 @@ theorem physicalAiryMatrix_continuous_sector (s : Sector) :
     apply continuous_pi
     intro i
     fin_cases i
-    · simpa only [airyColumn,Matrix.cons_val_zero] using
-        continuous_const.mul (hrot j).continuous
-    · simpa only [airyColumn,Matrix.cons_val_one,Matrix.head_cons] using
-        continuous_const.mul (continuous_const.mul (hder j))
+    · change Continuous (fun z : ℂ => (Real.sqrt (2 * Real.pi) : ℂ) * rotated AiVertical j z)
+      exact continuous_const.mul (hrot j).continuous
+    · change Continuous (fun z : ℂ =>
+          (Real.sqrt (2 * Real.pi) : ℂ) * (-Complex.I * deriv (rotated AiVertical j) z))
+      exact continuous_const.mul (continuous_const.mul (hder j))
   have hc {A B : ℂ → Col} (hA : Continuous A) (hB : Continuous B) :
       Continuous (fun z => columns (A z) (B z)) := by
     apply continuous_matrix
     intro i j
     fin_cases j
-    · simpa [columns] using (continuous_apply i).comp hA
-    · simpa [columns] using (continuous_apply i).comp hB
+    · change Continuous ((fun v : Col => v i) ∘ A)
+      exact (continuous_apply i).comp hA
+    · change Continuous ((fun v : Col => v i) ∘ B)
+      exact (continuous_apply i).comp hB
   cases s
   · exact hc (hcol 0) (hcol 2).neg
   · exact hc (hcol 1).neg (hcol 2).neg

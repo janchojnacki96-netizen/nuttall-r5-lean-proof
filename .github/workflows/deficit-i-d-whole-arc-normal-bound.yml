@@ -43,7 +43,7 @@ jobs:
             cp "$src" "$target"
           }
           stage deficit-i-d-tangent-pair-pointwise DeficitICauchyTangentPairPointwise f988808e4c6b48e29007b1e7af6deef917946aad
-          stage deficit-i-d-whole-arc-normal-bound DeficitICauchyWholeArcNormalBound 3d8944aef80f462175a2046a7c2b0a231a7ce993
+          stage deficit-i-d-whole-arc-normal-bound DeficitICauchyWholeArcNormalBound d42fe880eb8066a52471a55d29215b65f8a99005
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
@@ -63,7 +63,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-whole-arc-normal-bound-v2
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-whole-arc-normal-bound-v3
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |

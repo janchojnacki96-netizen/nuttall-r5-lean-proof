@@ -183,7 +183,10 @@ theorem d8WholeArcNormalOp_decomp (D : CauchyWholeArcTangentData γ v Λ L)
       cauchyArcNormalOp (d8FlatArcData D.length_nonneg) σ τ h +
         cauchyArcCauchyScale σ • d8WholeArcRemainderOp D (τ*h) := by
   unfold d8WholeArcNormalOp cauchyArcNormalOp
-  rw [d8FlatArcRemainderOp_eq_zero D.length_nonneg (τ*h), smul_zero, add_zero]
+  rw [d8FlatArcRemainderOp_eq_zero D.length_nonneg (τ*h)]
+  apply ContinuousLinearMap.ext
+  intro f
+  simp only [add_apply, smul_apply, zero_apply, smul_zero, add_zero]
 
 theorem d8WholeArcNormalOp_jump (D : CauchyWholeArcTangentData γ v Λ L) (σ : ℂ) :
     d8WholeArcNormalOp D σ 1 0 - d8WholeArcNormalOp D σ (-1) 0 =

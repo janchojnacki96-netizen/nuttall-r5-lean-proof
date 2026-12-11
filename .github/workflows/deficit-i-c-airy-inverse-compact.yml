@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIAiryPhysicalInverseCompact.lean"
           src=".ci-source/ci/deficit-i-c-airy-inverse-compact/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "57f4623d1b1edb5d477a9cd399950e23379def7a"
+          test "$(git hash-object "$src")" = "f043b513fb84dd9f55fb91affe0b7c44fb68d4cc"
           test "$(git hash-object Nuttall/DeficitIAiryPhysicalModel.lean)" = 0c6c5c1e2dff4d4d7f00e17e0323aa8435a6daeb
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
@@ -59,7 +59,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-airy-inverse-compact-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-airy-inverse-compact-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
