@@ -42,7 +42,7 @@ theorem actualExteriorVerticalCircle_attachment_coordinate
       physicalMellinTailPoint_eq_exteriorPhaseRayPoint_add a b σ 0 ρ
   rw [←hW]
   rcases hσ with hs|hs
-  · simpa only [hs,if_pos (show (1:ℝ)=1 from rfl),add_zero,Complex.ofReal_zero] using
+  · simpa only [hs,if_pos (show (1:ℝ)=1 from rfl),if_true,add_zero,Complex.ofReal_zero] using
       physicalMellinTailPoint_D8Upper a b ρ 0 0
   · have hh : (-1:ℝ)≠1 := by norm_num
     simpa only [hs,if_neg hh,add_zero,Complex.ofReal_zero] using
