@@ -1,0 +1,597 @@
+name: Lean Deficit I B actual lower regular seam holomorphic completion
+on:
+  push:
+    branches: [work/deficit-i-targeted-ci]
+    paths: ['.github/workflows/deficit-i-b-actual-lower-h-holomorphic.yml', 'ci/deficit-i-b-actual-lower-h-holomorphic/**']
+permissions:
+  contents: read
+concurrency:
+  group: deficit-i-b-actual-lower-h-holomorphic
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Audit literal lower analytic seam by the checked physical reflection
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: B
+            sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
+            module: Nuttall.DeficitIPhysicalLowerActualHHolomorphicCompletion
+            decls: Nuttall.DeficitI.physical_lower_regular_H_of_upper_exterior_completion Nuttall.DeficitI.physical_lower_vertical_actual_H_holomorphic_completion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .ci-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 895570968c57965a6c737aaa8d3f1c33126c8977
+          path: .ci-A
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d2c23e4e53d43cee8f6fde20bd205283438d7a61
+          path: .ci-D
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5fbbe2525ab7b382fded5177013478374d30f771
+          path: .ci-C
+          persist-credentials: false
+      - name: Stage exact A labels and B42 physical certificate closure
+        run: |
+          set -euo pipefail
+          test "$(git -C .ci-A rev-parse HEAD)" = 895570968c57965a6c737aaa8d3f1c33126c8977
+          support=".ci-source/ci/deficit-i-b-actual-exterior-tails"
+          manifest=".ci-source/ci/deficit-i-c-actual-outer-inverse-continuity/actual-outer-inverse-continuity-full-closure.sha1"
+          test "$(git hash-object "$manifest")" = 4749cedf2ccaa4b3df83d9ec8695b03f52be0fbf
+          test "$(grep -c '^A ' "$manifest" || true)" = 2
+          test "$(grep -c '^B ' "$manifest")" = 194
+          test "$(grep -c '^O ' "$manifest")" = 19
+          test "$(grep -c '^D ' "$manifest")" = 46
+          test "$(git -C .ci-D rev-parse HEAD)" = d2c23e4e53d43cee8f6fde20bd205283438d7a61
+          while read -r kind hash path name || [[ -n "$kind" ]]; do
+            printf 'Checking %s %s\n' "$kind" "$path"
+            [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ ]]
+            case "$kind" in
+              A) src=".ci-A/$path"; test ! -e "$path" ;;
+              B) src="$path" ;;
+              D) src=".ci-D/$path"; test ! -e "$path" ;;
+              O)
+                src="$support/$path"
+                if [[ "$path" == Nuttall/DeficitIMellinActualOuterInverseContinuity.lean ]]; then src=".ci-source/ci/deficit-i-c-actual-outer-inverse-continuity/$path"; fi
+                if [[ "$path" == Nuttall/DeficitISzegoPhysicalTube.lean ]]; then
+                  test "$(git hash-object "$path")" = de926f831d7d62d7592e603f88c8543de986be13
+                else
+                  test ! -e "$path"
+                fi
+                ;;
+              *) exit 1 ;;
+            esac
+            test "$(git hash-object "$src")" = "$hash"
+            if [[ "$kind" != B ]]; then cp -- "$src" "$path"; fi
+          done < "$manifest"
+          test "$(git -C .ci-C rev-parse HEAD)" = 5fbbe2525ab7b382fded5177013478374d30f771
+          pins=.ci-source/ci/deficit-i-b-airy-tip-inverse/AIRY-TIP-C-PINS.tsv
+          test "$(git hash-object "$pins")" = b29286fe0e749ece741b3b91c852b4700ece911a
+          test "$(wc -l < "$pins")" = 33
+          while IFS=$'\t' read -r hash path; do
+            [[ $hash =~ ^[0-9a-f]{40}$ && $path =~ ^Nuttall/DeficitI[A-Za-z0-9_]+\.lean$ ]]
+            test ! -e "$path"
+            test "$(git hash-object ".ci-C/$path")" = "$hash"
+            cp -- ".ci-C/$path" "$path"
+          done < "$pins"
+          path=Nuttall/DeficitIPhysicalAiryInverseAnalytic.lean
+          test ! -e "$path"
+          test "$(git hash-object ".ci-source/ci/deficit-i-b-airy-inverse-analytic/$path")" = 27d19c9aadbaebdc9084625b55e82de1d8468258
+          cp -- ".ci-source/ci/deficit-i-b-airy-inverse-analytic/$path" "$path"
+          path=Nuttall/DeficitIPhysicalUpperLowerRightPAnalytic.lean
+          test ! -e "$path"
+          test "$(git hash-object ".ci-source/ci/deficit-i-b-actual-lower-right-p-analytic/$path")" = 9e6fbea5c41b1f2aeb281fb6f4555e74233961c2
+          cp -- ".ci-source/ci/deficit-i-b-actual-lower-right-p-analytic/$path" "$path"
+          path=Nuttall/DeficitIAiryPhysicalTipInverse.lean
+          src=.ci-source/ci/deficit-i-b-airy-tip-inverse/$path
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 2f462dca19d2088918079d91d23f76f81dd64464
+          ! grep -En '(^|[^[:alnum:]_])(sorry|admit|sorryAx|axiom|unsafe|run_cmd|#eval)([^[:alnum:]_]|$)' "$src"
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalTipCurvedRootLift.lean"
+          src=".ci-source/ci/deficit-i-b-tip-curved-root-lift/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 63de99b49824d1b6862d308830fff72004ee78fc
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalTipVerticalAnchor.lean"
+          src=".ci-source/ci/deficit-i-b-tip-vertical-anchor/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = f842bb8d394028a567c10fd1919c0132d689922a
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalUpperVerticalPhaseTrace.lean"
+          src=".ci-source/ci/deficit-i-b-upper-vertical-phase-trace/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = c50f19e4732ab845e92e3989a27e816e8bbb1a77
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalY2TipSplit.lean"
+          src=".ci-source/ci/deficit-i-b-c-physical-rows/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = b1932d407a06227ffa26e2f512ef6e6de4c40ce6
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalY2OffContour.lean"
+          src=".ci-source/ci/deficit-i-b-actual-upper-strict-h-analytic/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = fe02591967c7241e7208cdc6356ba6904810c71a
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalHomogeneousY.lean"
+          src=".ci-source/ci/deficit-i-b-homogeneous-y-tip/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = ecf7f98955d6fb3b18e494ebe674a0772e721d68
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalUpperVerticalGSum.lean"
+          src=".ci-source/ci/deficit-i-b-upper-vertical-g-sum/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = adf5b47d2bfdbd2d416771e6b4bebc229a7b1792
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalUpperVerticalGaugePhase.lean"
+          src=".ci-source/ci/deficit-i-b-upper-vertical-gauge-phase/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = e689a41d0828703efd4a1373c64a42416e2afd69
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalYUSTipRow.lean"
+          src=".ci-source/ci/deficit-i-b-yus-tip-row/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 80669ab1e1f0e9044e5bc3b08d246272ffd6b78b
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalUpperVerticalPDet.lean"
+          src=".ci-source/ci/deficit-i-b-upper-vertical-p-det/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 98b409cac679db7b86ded996a042292b9f8b2085
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalUpperRegularNeighborhoodCoverage.lean"
+          src=".ci-source/ci/deficit-i-b-upper-regular-neighborhood-coverage/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 864e51ff62c74fe0830325bdac249f8e218fc757
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIVerticalSeamMorera.lean"
+          src=".ci-source/ci/deficit-i-b-vertical-seam-morera/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = 2f9c237617b812508285c9e8cd60a0eb5b686487
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalUpperExitHAnalyticBridge.lean"
+          src=".ci-source/ci/deficit-i-b-upper-exit-h-analytic-bridge/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = dd5b552a62657650d116bc2962de69b29e160930
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalUpperRegularGContinuity.lean"
+          src=".ci-source/ci/deficit-i-b-upper-regular-phase-analytic/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = abcf5932cc5b54a7e8dd6ffc05143c3c0dc05c72
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalY2OffSourceHolomorphic.lean"
+          src=".ci-source/ci/deficit-i-b-actual-upper-strict-h-analytic/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = d05835d7881a149e7b8aa84af7f7e2cc4e8b6302
+          cp -- "$src" "$path"
+          path="Nuttall/DeficitIPhysicalUpperStrictHAnalytic.lean"
+          src=".ci-source/ci/deficit-i-b-actual-upper-strict-h-analytic/$path"
+          test ! -e "$path"
+          test "$(git hash-object "$src")" = c41ef5a99191eac210e498af24790b4f729777dc
+          cp -- "$src" "$path"
+      - name: Stage additional exact nearby center and Morera modules
+        run: |
+          set -euo pipefail
+          path="Nuttall/DeficitIPhysicalOuterCommonTrace.lean"
+          src=".ci-source/ci/deficit-i-b-physical-outer-common-trace/$path"
+          test "$(git hash-object "$src")" = b2ef81229457dec8a16e318662dc21c3b0932a65
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = b2ef81229457dec8a16e318662dc21c3b0932a65
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalAiryTraceContinuity.lean"
+          src=".ci-source/ci/deficit-i-b-physical-airy-trace-continuity/$path"
+          test "$(git hash-object "$src")" = f30d5c3079e4542e1ebe74c43257602ef7394c13
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = f30d5c3079e4542e1ebe74c43257602ef7394c13
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIAiryPhysicalInverseCompact.lean"
+          src=".ci-source/ci/deficit-i-b-upper-vertical-parametrix-traces/$path"
+          test "$(git hash-object "$src")" = f043b513fb84dd9f55fb91affe0b7c44fb68d4cc
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = f043b513fb84dd9f55fb91affe0b7c44fb68d4cc
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperVerticalParametrixTraces.lean"
+          src=".ci-source/ci/deficit-i-b-upper-vertical-parametrix-traces-neighborhood-api/$path"
+          test "$(git hash-object "$src")" = 0f9b691c066dd73e3a9f90198648fac49e2e1fae
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 0f9b691c066dd73e3a9f90198648fac49e2e1fae
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalRegularVerticalLocalResidue.lean"
+          src=".ci-source/ci/deficit-i-b-regular-vertical-local-residue/$path"
+          test "$(git hash-object "$src")" = 3b759d46b65731e2d45c3f59b0564790197bffb0
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 3b759d46b65731e2d45c3f59b0564790197bffb0
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalY2RegularVerticalSplit.lean"
+          src=".ci-source/ci/deficit-i-b-upper-actual-h-holomorphic/$path"
+          test "$(git hash-object "$src")" = 2bf83d97d3acbdc4f6fab02c7c3a134a0d47484b
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 2bf83d97d3acbdc4f6fab02c7c3a134a0d47484b
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalRegularVerticalDetour.lean"
+          src=".ci-source/ci/deficit-i-b-regular-vertical-detour/$path"
+          test "$(git hash-object "$src")" = 3dabad5471e4d1b6bbf6cccf13e83ca792855b2c
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 3dabad5471e4d1b6bbf6cccf13e83ca792855b2c
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalMellinPolynomialAnalytic.lean"
+          src=".ci-source/ci/deficit-i-b-physical-mellin-polynomial-analytic/$path"
+          test "$(git hash-object "$src")" = f8b06c09db7fbe713206c529876396c6795e696d
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = f8b06c09db7fbe713206c529876396c6795e696d
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalY2RegularVerticalTraces.lean"
+          src=".ci-source/ci/deficit-i-b-y2-regular-vertical-traces-neighborhood-api/$path"
+          test "$(git hash-object "$src")" = e94f8d754b79786b9cc12b25a99dc5a71ed54a67
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = e94f8d754b79786b9cc12b25a99dc5a71ed54a67
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperVerticalMellinGauge.lean"
+          src=".ci-source/ci/deficit-i-b-upper-vertical-mellin-gauge/$path"
+          test "$(git hash-object "$src")" = 85cedcbfe5176eaf0b5428ea9f97c76e7f7efa5b
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 85cedcbfe5176eaf0b5428ea9f97c76e7f7efa5b
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperVerticalGaugedRowTraces.lean"
+          src=".ci-source/ci/deficit-i-b-upper-vertical-gauged-row-traces-neighborhood-api/$path"
+          test "$(git hash-object "$src")" = 06f2e33d8786c54f39dc9cc280c3364b676a9a4c
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 06f2e33d8786c54f39dc9cc280c3364b676a9a4c
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperDiskLensExterior.lean"
+          src=".ci-source/ci/deficit-i-b-upper-disk-lens-exterior/$path"
+          test "$(git hash-object "$src")" = 49cc63f2195eee1187747b92ab4db8c059db6e4d
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 49cc63f2195eee1187747b92ab4db8c059db6e4d
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperRotationSideFilters.lean"
+          src=".ci-source/ci/deficit-i-b-upper-rotation-side-filters/$path"
+          test "$(git hash-object "$src")" = 7812fd7038956a60786b8ed40ad89c4380ec3ea7
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 7812fd7038956a60786b8ed40ad89c4380ec3ea7
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperExitCommonHTrace.lean"
+          src=".ci-source/ci/deficit-i-b-upper-piecewise-h-continuity/$path"
+          test "$(git hash-object "$src")" = df3c3d1941262a8d00dc6f2150ab41cc87240b4a
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = df3c3d1941262a8d00dc6f2150ab41cc87240b4a
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperExitPiecewiseHContinuity.lean"
+          src=".ci-source/ci/deficit-i-b-upper-piecewise-h-continuity/$path"
+          test "$(git hash-object "$src")" = 8a6f80efe80a1ee2022895b657bff44844198558
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 8a6f80efe80a1ee2022895b657bff44844198558
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalTipAngularDerivative.lean"
+          src=".ci-source/ci/deficit-i-b-upper-vertical-angular-growth/$path"
+          test "$(git hash-object "$src")" = 5117d17da083c0c39b99498073aeaadeb73e88cb
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 5117d17da083c0c39b99498073aeaadeb73e88cb
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperPolarWedgeWest.lean"
+          src=".ci-source/ci/deficit-i-b-upper-polar-wedge-coverage/$path"
+          test "$(git hash-object "$src")" = 8a6b951ea898ce36193613ba30dbbb6082cdef7f
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 8a6b951ea898ce36193613ba30dbbb6082cdef7f
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperPolarRadialAnchor.lean"
+          src=".ci-source/ci/deficit-i-b-upper-polar-wedge/$path"
+          test "$(git hash-object "$src")" = 12ef0d6e4cbcf698e5c60a54a7273a85e91a6dfb
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 12ef0d6e4cbcf698e5c60a54a7273a85e91a6dfb
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperPolarWedgeCoverage.lean"
+          src=".ci-source/ci/deficit-i-b-upper-polar-wedge-coverage/$path"
+          test "$(git hash-object "$src")" = 8696b6fc68fc21117955af164c337ffc26f16847
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 8696b6fc68fc21117955af164c337ffc26f16847
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperWedgePhysicalPullback.lean"
+          src=".ci-source/ci/deficit-i-b-upper-actual-h-neighborhood/$path"
+          test "$(git hash-object "$src")" = eea60e38ba969c41feae77190847c82e46bcae64
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = eea60e38ba969c41feae77190847c82e46bcae64
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperVerticalActualHNeighborhood.lean"
+          src=".ci-source/ci/deficit-i-b-upper-actual-h-both-presentations/$path"
+          test "$(git hash-object "$src")" = 5a8d63975e3e507ec93262ca16166d9c7750527f
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 5a8d63975e3e507ec93262ca16166d9c7750527f
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperNearbyCenterInputs.lean"
+          src=".ci-source/ci/deficit-i-b-upper-actual-h-all-nearby/$path"
+          test "$(git hash-object "$src")" = b4502e7691278f61abc272bba55376a0ed9279d5
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = b4502e7691278f61abc272bba55376a0ed9279d5
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperVerticalAllNearbyH.lean"
+          src=".ci-source/ci/deficit-i-b-upper-actual-h-all-nearby/$path"
+          test "$(git hash-object "$src")" = 2441b186495c660592fb80a7afdac50d172c3c9c
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 2441b186495c660592fb80a7afdac50d172c3c9c
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalVerticalSeamCoherentCompletion.lean"
+          src=".ci-source/ci/deficit-i-b-vertical-seam-coherent-completion/$path"
+          test "$(git hash-object "$src")" = 74db4100ebfb87602b86874507bf1716b8a91527
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 74db4100ebfb87602b86874507bf1716b8a91527
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperHCompleteMorera.lean"
+          src=".ci-source/ci/deficit-i-b-upper-h-complete-morera/$path"
+          test "$(git hash-object "$src")" = ca8c8f938428168ef8bbcec5446be843baef2f36
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = ca8c8f938428168ef8bbcec5446be843baef2f36
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperActualHHolomorphicCompletion.lean"
+          src=".ci-source/ci/deficit-i-b-upper-actual-h-holomorphic/$path"
+          test "$(git hash-object "$src")" = e3756d96d415585b88429318ad3179bf82a4684f
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = e3756d96d415585b88429318ad3179bf82a4684f
+          else
+            cp -- "$src" "$path"
+          fi
+      - name: Stage exact lower regular seam physical layers
+        run: |
+          set -euo pipefail
+          path="Nuttall/DeficitIPhysicalLowerHReflectionTransport.lean"
+          src=".ci-source/ci/deficit-i-b-actual-lower-h-holomorphic/Nuttall/DeficitIPhysicalLowerHReflectionTransport.lean"
+          test "$(git hash-object "$src")" = 02850b9055e1be222399f3359672ba75347d09b3
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 02850b9055e1be222399f3359672ba75347d09b3
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalLowerActualHHolomorphicCompletion.lean"
+          src=".ci-source/ci/deficit-i-b-actual-lower-h-holomorphic/Nuttall/DeficitIPhysicalLowerActualHHolomorphicCompletion.lean"
+          test "$(git hash-object "$src")" = e5581d394c03aaf0213608782b22cf07f18a7302
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = e5581d394c03aaf0213608782b22cf07f18a7302
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIAiryLowerReflection.lean"
+          src=".ci-C/Nuttall/DeficitIAiryLowerReflection.lean"
+          test "$(git hash-object "$src")" = b71cd2b6d554ee21b85b0a3ae7037a9cd6c74e53
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = b71cd2b6d554ee21b85b0a3ae7037a9cd6c74e53
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalLowerRegularExitP.lean"
+          src=".ci-source/ci/deficit-i-b-physical-lower-regular-exit-p/Nuttall/DeficitIPhysicalLowerRegularExitP.lean"
+          test "$(git hash-object "$src")" = 34b2e90068980b0d23d8ac57d5837bb854af4454
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 34b2e90068980b0d23d8ac57d5837bb854af4454
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalLowerRegularExteriorHReflection.lean"
+          src=".ci-source/ci/deficit-i-b-physical-lower-exterior-h-reflection/Nuttall/DeficitIPhysicalLowerRegularExteriorHReflection.lean"
+          test "$(git hash-object "$src")" = 5c8d1cda5db713630201285ef6a7bee3f8e1f65a
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 5c8d1cda5db713630201285ef6a7bee3f8e1f65a
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalLowerDiskLensExterior.lean"
+          src=".ci-source/ci/deficit-i-b-physical-lower-disk-lens-exterior/Nuttall/DeficitIPhysicalLowerDiskLensExterior.lean"
+          test "$(git hash-object "$src")" = 20d1c76bbba56c57b11a0caef79fbfc540fd7702
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 20d1c76bbba56c57b11a0caef79fbfc540fd7702
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIAnalyticConjReflection.lean"
+          src=".ci-source/ci/deficit-i-b-analytic-conj-reflection/Nuttall/DeficitIAnalyticConjReflection.lean"
+          test "$(git hash-object "$src")" = 15a2905a2b915460092edcf9ef21b9e56ca31213
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 15a2905a2b915460092edcf9ef21b9e56ca31213
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalExteriorYUSReflection.lean"
+          src=".ci-source/ci/deficit-i-b-physical-exterior-yus-reflection/Nuttall/DeficitIPhysicalExteriorYUSReflection.lean"
+          test "$(git hash-object "$src")" = 0920052a6a3edbdafdce27d27d78870f8f2bbf93
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 0920052a6a3edbdafdce27d27d78870f8f2bbf93
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalExteriorGReflection.lean"
+          src=".ci-source/ci/deficit-i-b-actual-exterior-g-reflection/Nuttall/DeficitIPhysicalExteriorGReflection.lean"
+          test "$(git hash-object "$src")" = fa9dfe1cc0ef38e6f4af0b7b7b5cf0c34e492e29
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = fa9dfe1cc0ef38e6f4af0b7b7b5cf0c34e492e29
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalExteriorRootReflection.lean"
+          src=".ci-source/ci/deficit-i-b-actual-exterior-root-reflection/Nuttall/DeficitIPhysicalExteriorRootReflection.lean"
+          test "$(git hash-object "$src")" = d038afbbe7efebf06fbe6b5894a6cc5ad7b4ab29
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = d038afbbe7efebf06fbe6b5894a6cc5ad7b4ab29
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalWeightLogSchwarz.lean"
+          src=".ci-source/ci/deficit-i-b-physical-weight-log-schwarz/Nuttall/DeficitIPhysicalWeightLogSchwarz.lean"
+          test "$(git hash-object "$src")" = a0e21e48701a8afcd6e26ddfb57b08434172ae8e
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = a0e21e48701a8afcd6e26ddfb57b08434172ae8e
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalMellinSchwarz.lean"
+          src=".ci-source/ci/deficit-i-b-physical-mellin-schwarz/Nuttall/DeficitIPhysicalMellinSchwarz.lean"
+          test "$(git hash-object "$src")" = d903caaea9bdf8cf6a40526d67e27e08b379f732
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = d903caaea9bdf8cf6a40526d67e27e08b379f732
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalHomogeneousYReflection.lean"
+          src=".ci-source/ci/deficit-i-b-actual-homogeneous-y-reflection/Nuttall/DeficitIPhysicalHomogeneousYReflection.lean"
+          test "$(git hash-object "$src")" = 588b539999d8ac5e3b55aa7b006aefd22ec17270
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 588b539999d8ac5e3b55aa7b006aefd22ec17270
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalMomentDensityReflection.lean"
+          src=".ci-source/ci/deficit-i-b-actual-moment-density-reflection/Nuttall/DeficitIPhysicalMomentDensityReflection.lean"
+          test "$(git hash-object "$src")" = a645bf80eca6f791341ae4c47e18a8cc4b6f5954
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = a645bf80eca6f791341ae4c47e18a8cc4b6f5954
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalLinearGaugeReflection.lean"
+          src=".ci-source/ci/deficit-i-b-physical-linear-gauge-reflection/Nuttall/DeficitIPhysicalLinearGaugeReflection.lean"
+          test "$(git hash-object "$src")" = 40b13131454fe4c3073d88a1cc4dce01eed7ae9b
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 40b13131454fe4c3073d88a1cc4dce01eed7ae9b
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIMellinPhysicalFactorPrimitives.lean"
+          src=".ci-source/ci/deficit-i-b-actual-d7-far-field/Nuttall/DeficitIMellinPhysicalFactorPrimitives.lean"
+          test "$(git hash-object "$src")" = bffec6f0bcd968a5b28455bdbbb4459f63cc4f24
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = bffec6f0bcd968a5b28455bdbbb4459f63cc4f24
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperDiskLensExterior.lean"
+          src=".ci-source/ci/deficit-i-b-upper-disk-lens-exterior/Nuttall/DeficitIPhysicalUpperDiskLensExterior.lean"
+          test "$(git hash-object "$src")" = 49cc63f2195eee1187747b92ab4db8c059db6e4d
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = 49cc63f2195eee1187747b92ab4db8c059db6e4d
+          else
+            cp -- "$src" "$path"
+          fi
+          path="Nuttall/DeficitIPhysicalUpperActualHHolomorphicCompletion.lean"
+          src=".ci-source/ci/deficit-i-b-upper-actual-h-holomorphic/Nuttall/DeficitIPhysicalUpperActualHHolomorphicCompletion.lean"
+          test "$(git hash-object "$src")" = e3756d96d415585b88429318ad3179bf82a4684f
+          if test -e "$path"; then
+            test "$(git hash-object "$path")" = e3756d96d415585b88429318ad3179bf82a4684f
+          else
+            cp -- "$src" "$path"
+          fi
+      - name: Confirm exact source and install Lean
+        env:
+          CHECKOUT_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_SHA"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mathlib at its pinned revision
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages
+            lake-manifest.json
+          key: w5-lake-sources-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
+      - name: Restore project compilation cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-mellin-b-lower-right-p-analytic-v1
+          restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+      - name: Download compiled Mathlib and check its revision
+        run: |
+          set -euo pipefail
+          if [[ ! -s lake-manifest.json || ! -d .lake/packages/mathlib ]]; then MATHLIB_NO_CACHE_ON_UPDATE=1 lake update; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          lake exe cache get Mathlib
+          if [[ -d "$HOME/.cache/mathlib" ]]; then find "$HOME/.cache/mathlib" -type f -name '*.ltar' -delete; fi
+      - name: Build module and verify an independent import
+        env:
+          LEAN_MODULE: ${{ matrix.module }}
+          LEAN_DECLS: ${{ matrix.decls }}
+        run: |
+          set -euo pipefail
+          lake build "$LEAN_MODULE"
+          {
+            printf 'import %s\n' "$LEAN_MODULE"
+            for decl in $LEAN_DECLS; do
+              printf '#check %s\n#print axioms %s\n' "$decl" "$decl"
+            done
+          } > DeficitIAuditFresh.lean
+          lake env lean DeficitIAuditFresh.lean | tee deficit-i-axioms.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          log = Path("deficit-i-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in os.environ["LEAN_DECLS"].split():
+              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
+              empty = log.count(f"'{name}' does not depend on any axioms")
+              assert len(hits) + empty == 1, (name, hits, empty)
+              if hits:
+                  assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
+          PY
