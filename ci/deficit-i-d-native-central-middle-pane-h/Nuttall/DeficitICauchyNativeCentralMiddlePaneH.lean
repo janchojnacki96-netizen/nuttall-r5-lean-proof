@@ -1,6 +1,7 @@
 import Nuttall.DeficitICauchyNativeCentralMiddlePanes
 import Nuttall.DeficitID8RowNorm
 import Nuttall.DeficitIMellinActualLensRowIdentity
+import Nuttall.DeficitIMellinActualExteriorRow
 
 /-! Evaluate the four actual open middle panes with the raw branches
 of B's slab, and compare their values with C on the same physical
@@ -9,7 +10,7 @@ definition of the global contour row. -/
 
 noncomputable section
 open Complex Set Filter MeasureTheory
-open Nuttall.DeficitI.LensPhysicalOrientation
+open Nuttall.DeficitI.LensHorizontalOverlap Nuttall.DeficitI.LensPhysicalOrientation
 open scoped Topology Matrix BigOperators
 
 namespace Nuttall.DeficitI
