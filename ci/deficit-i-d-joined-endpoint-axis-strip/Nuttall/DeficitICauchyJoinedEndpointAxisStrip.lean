@@ -118,7 +118,8 @@ theorem Chart.canonical_level_pair_on_axis_strip
     abs_le.mpr ⟨(abs_le.mp habs).1.trans he.1,he.2.trans (abs_le.mp hbabs).2⟩
   have H := D.level_chart_range ht hρ he' heabs
   rw [hCart]
-  exact ⟨H.1,(q.transition_radius_strict hρ).trans_le H.2.1⟩
+  have hRad : q.lower ≤ ‖F (w₀ + (e:ℂ))‖ := H.2.1.1
+  exact ⟨H.1, (q.transition_radius_strict hρ).trans_le hRad⟩
 
 set_option maxHeartbeats 1200000 in
 /-- Admission of previously chosen literal joined rails near the old
@@ -130,7 +131,7 @@ theorem Chart.joined_rails_eventually_admit_axis_strip
     (D : Chart q A F F₁ F₂ Z Z₁ (sideSign tip)) (χ xLeft xRight : ℝ→ℝ)
     (hχ : ∀ t∈Icc q.t₀ q.t₁, graphPoint χ (Z (-(t:ℂ))).im=Z (-(t:ℂ)))
     {ρ lo hi mid width : ℝ} (hρ : ρ∈Ioc 0 q.ρmax)
-    (hWidth : 0<width) (hLo : lo<mid) (hHi : mid+width<hi)
+    (hWidth : 0 < width) (hLo : lo < mid) (hHi : mid + width < hi)
     (hInt : lo∈interior (axisHeights q Z))
     (hOldLeft : ∀ᶠ y in 𝓝 lo, graphPoint xLeft y∈horizontalImage q Z tip false ρ)
     (hOldRight : ∀ᶠ y in 𝓝 lo, graphPoint xRight y∈horizontalImage q Z tip true ρ) :
