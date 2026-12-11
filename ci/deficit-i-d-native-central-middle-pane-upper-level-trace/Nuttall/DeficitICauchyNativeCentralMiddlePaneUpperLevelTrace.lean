@@ -105,7 +105,7 @@ theorem d8NativeCentralMiddlePaneH_normal_and_jump_upper_level
     dsimp only [r,rPlus,rMinus]
     cases right <;> by_cases ht : τ=1 <;> simp [ht]
   have hAE := d8NativeCentralMiddlePaneH_agrees_on_actual_probes E M R circle right
-    (a:=a) (b:=b) (u:=u) (h:=h) (R₀:=R₀) (lam:=lam) (d:=d) (ε:=ε) c ell
+    (q:=q) (a:=a) (b:=b) (u:=u) (h:=h) (R₀:=R₀) (lam:=lam) (d:=d) (ε:=ε) c ell
     hρ i B hs hχ' hBand hFrameL hFrameR τ hτ
   have hEq : (fun z => H (Z τ z)) =ᶠ[𝓝[>] (0:ℝ)] (fun z => raw r (Z τ z)) := by
     filter_upwards [hAE] with z hz
