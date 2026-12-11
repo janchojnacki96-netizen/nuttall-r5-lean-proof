@@ -1,5 +1,6 @@
 import Nuttall.DeficitIMellinActualFixedLabelSAnalytic
 import Nuttall.DeficitIPhysicalUpperLowerRightPAnalytic
+import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 namespace Nuttall.DeficitI
 open Complex Set MeasureTheory HomogeneousRow TruncatedDeformation CurvedRoot CurvedQuarterRoot
@@ -29,12 +30,8 @@ theorem actual_mellin_outerModelInv_entry_analyticAt_off_cut
     have hI := (outerModel_inverse Dinf (T z) (D z) hi hg hdz).2
     have hh := outerModel_det Dinf (T z) (D z) hi hg hdz
     change (N z).det=1 at hh
-    rw [Matrix.det_fin_two] at hh
     have hQ : N z*Q z=1 := by
-      ext k l
-      fin_cases k <;> fin_cases l <;>
-        simp [Q,Matrix.mul_apply,dotProduct,Fin.sum_univ_two,Matrix.one_fin_two]
-        <;> nlinarith only [hh]
+      simpa only [Matrix.adjugate_fin_two,hh,one_smul,Q] using Matrix.mul_adjugate (N z)
     change outerModelInv Dinf (T z) (D z)=Q z
     calc
       _ = outerModelInv Dinf (T z) (D z)*(N z*Q z) := by rw [hQ,mul_one]
@@ -82,7 +79,7 @@ theorem actual_mellin_exterior_fixed_label_H_entry_analyticAt_nonreal_off_source
     exact Or.inl H
   have HS' : SzegoLocalTubeData a b Xr L η B G χ (deriv χ) (weightLog d) U V W := hdEq ▸ HS
   have HT' : PhysicalCutTubeClearance a Δ Kmax d ρ M 128 (curvedCut b χ) := hdEq ▸ HT
-  have hS := actual_mellin_fixed_lensRow_entry_analyticAt_nonreal_off_source hq τ hX c
+  have hS := actual_mellin_fixed_lensRow_entry_analyticAt_nonreal_off_source (h:=h) (R:=R) (lam:=lam) hq τ hX c
     hb hu hχ hEnds hRight hSource hIm region ell ha hClear hg
   have hN := actual_mellin_outerModelInv_entry_analyticAt_off_cut hd hρ HT' HS' hCut
   simp only [Matrix.vecMul,dotProduct,Fin.sum_univ_two]

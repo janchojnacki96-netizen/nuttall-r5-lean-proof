@@ -41,19 +41,19 @@ monotone pieces have been chosen. Horizontal pieces and isolated nodes
 can be kept in the union but only at finite event heights. -/
 theorem physical_height_band_union_fiber
     {ι : Type*} [Fintype ι] (low high : ι→ℝ) (x : ι→ℝ→ℝ)
-    {E : Set ℝ} {H Σ : Set ℂ}
+    {E : Set ℝ} {H Carrier : Set ℂ}
     (hLow : ∀ i, low i∈E) (hHigh : ∀ i, high i∈E)
     (hH : ∀ z∈H, z.im∈E)
-    (hΣ : Σ = H ∪ ⋃ i, {z : ℂ | z.im∈Icc (low i) (high i) ∧ z.re=x i z.im})
+    (hCarrier : Carrier = H ∪ ⋃ i, {z : ℂ | z.im∈Icc (low i) (high i) ∧ z.re=x i z.im})
     {a b ya : ℝ} (ha : ya∈Ioo a b) (hBand : Disjoint (Ioo a b) E) :
     ∃ A : Finset ι, ∀ z : ℂ, z.im∈Ioo a b →
-      (z∈Σ ↔ ∃ i∈A, z.re=x i z.im) ∧
+      (z∈Carrier ↔ ∃ i∈A, z.re=x i z.im) ∧
       (∀ i∈A, z.im∈Ioo (low i) (high i)) := by
   obtain ⟨A,hA⟩ := physical_height_band_constant_active_pieces low high hLow hHigh ha hBand
   refine ⟨A,?_⟩
   intro z hz
   refine ⟨?_,fun i hi => (hA z.im hz i).2 hi⟩
-  rw [hΣ]
+  rw [hCarrier]
   constructor
   · rintro (h|h)
     · exact ((Set.disjoint_left.mp hBand hz) (hH z h)).elim

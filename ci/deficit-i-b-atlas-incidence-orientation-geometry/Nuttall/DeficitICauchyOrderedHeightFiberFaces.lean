@@ -97,13 +97,13 @@ theorem ordered_height_fiber_unique_adjacent_face
   rcases lt_trichotomy j i with hj'|he|hj'
   · have hAdj : j.succ ≤ i.castSucc := by
       change j.val + 1 ≤ i.val
-      change j.val<i.val at hj'
+      change j.val < i.val at hj'
       omega
     exact ((hj.2.trans_le (hX.monotone hAdj)).not_gt hI.1).elim
   · exact he
   · have hAdj : i.succ ≤ j.castSucc := by
       change i.val + 1 ≤ j.val
-      change i.val<j.val at hj'
+      change i.val < j.val at hj'
       omega
     exact ((hI.2.trans_le (hX.monotone hAdj)).not_gt hj.1).elim
 
