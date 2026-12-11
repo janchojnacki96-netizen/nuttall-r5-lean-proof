@@ -49,7 +49,7 @@ theorem actual_d7_paired_circle_trace
     {C E Xr d ρ δ Kmax Lcap M dlo dhi : ℝ}
     {p : PhaseParameterVector} {χ : ℝ→ℝ} {chart Lc F₁ F₂ : ℂ→ℂ} {w : ℂ}
     (Q : Scales) (n : ℕ) (hn : 0<n)
-    (hE : 0≤E) (hX : RightAnchor C E Xr) (hp : p∈saddleParamDomain C E)
+    (hE : 0≤E) (hX : Nuttall.DeficitI.RightStripGlobalGraph.RightAnchor C E Xr) (hp : p∈saddleParamDomain C E)
     (hχ : χ=closedZeroCoordinate (p 0) (p 1) (p 2) (p 3) (p 4) (p 5) (p 6) Xr)
     (hd : 0<d) (hda : 128≤d*(p 0))
     (D : PhysicalEndpointInverseCertificate (exteriorPhaseRayPoint (p 0) (p 1) 1 0)
@@ -107,9 +107,10 @@ theorem actual_d7_paired_circle_trace
   have huMin : endpointUMin C≤p 2 := by simpa [parameterLower] using hp.1.1 (2:Fin 7)
   have hbMin : endpointBMin C E≤p 1 := by simpa [parameterLower] using hp.1.1 (1:Fin 7)
   have hUmax : p 2+p 3+p 0≤2*endpointRMax C := by linarith only [PD.R_eq,hRMax,haMax]
+  have hσU : (1:ℝ)=1 ∨ (1:ℝ)= -1 := Or.inl rfl
+  have hwU : ‖w-cartPoint (p 0) ((1:ℝ)*p 1)‖=ρ := by simpa only [one_mul] using hw
   obtain ⟨_,hNu,hNui,hF,hFi,hf⟩ :=
-    actual_d7_circle_value_caps HT HS hL (Or.inl rfl : (1:ℝ)=1 ∨ 1= -1) hρ hρb hbMax hM
-      (by simpa only [one_mul] using hw) hOff
+    actual_d7_circle_value_caps (σ:=1) HT HS hL hσU hρ hρb hbMax hM hwU hOff
   have hwR : w∈closedBall A Q.R := by
     rw [mem_closedBall,dist_eq_norm,hwA]
     linarith only [hρ,hρR]
