@@ -53,7 +53,7 @@ theorem closingArcIntegral_actual_radius_bank_tends_zero
   simpa only [if_true] using
     (closingArcIntegral_regular_node_of_ambient_bank_bounds (Hinside := H) (Houtside := H)
       (S := (∅ : Set ℂ)) (fun _ => true) hc hR hr hSpan
-      (Eventually.of_forall fun _ _ _ => not_mem_empty _) hb)
+      (Eventually.of_forall fun _ _ _ => by simp) hb)
 
 /-- Exact finite angular exceptional set for the two physical contacts:
 both the original oriented source and the Airy boundary are removed.

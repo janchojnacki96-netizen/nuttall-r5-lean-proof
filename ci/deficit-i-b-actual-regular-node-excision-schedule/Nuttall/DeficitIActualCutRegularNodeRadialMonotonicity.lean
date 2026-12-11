@@ -56,7 +56,11 @@ theorem actual_cut_regular_node_radial_monotonicity
       HasDerivAt R (2*(χ y-χ c)*deriv χ y+2*(y-c)) y := by
     have hχ := ((hDiff y (hIcc hy)).hasDerivAt.sub_const (χ c)).pow 2
     have hY := ((hasDerivAt_id y).sub_const c).pow 2
-    convert hχ.add hY using 1 <;> simp only [id_eq,pow_one] <;> ring
+    convert hχ.add hY using 1
+    · funext z
+      rfl
+    · simp only [id_eq]
+      ring
   have heq (y : ℝ) (hy : y ∈ Icc (c-s) (c+s)) (hne : y ≠ c) :
       deriv R y = 2*(y-c)*A y := by
     rw [(hAtR y hy).deriv]
