@@ -68,14 +68,16 @@ theorem d8ActualStoppedLip_oneBank_parentContacts
       (M (.inl (false,false))).closedSource ∩ (M (.inl (false,true))).closedSource = {n} := by
     have H' := L.turnParallel_native_carriers jL hρ.1 q.c₁_pos hC hSmall hdlo hdhi
       hStopL.2.1 hLS
-    refine ⟨_,?_⟩
+    refine ⟨cauchyCurveArclengthParam (fun t => L.Z (lensTransition ρ q.c₁ q.C₁ jL t))
+      (d8PhysicalLensTurnD L.Z₁ ρ q.c₁ q.C₁ jL) (2*d) (d/2) q.S 0,?_⟩
     rw [H.lowerTurn,H.lowerParallel,← H'.2.1,← H'.2.2.1]
     exact H'.2.2.2.2
   obtain ⟨nU,hnU⟩ : ∃ n : ℂ,
       (M (.inl (true,false))).closedSource ∩ (M (.inl (true,true))).closedSource = {n} := by
     have H' := U.turnParallel_native_carriers jU hρ.1 q.c₁_pos hC hSmall hdlo hdhi
       hStopU.2.1 hUS
-    refine ⟨_,?_⟩
+    refine ⟨cauchyCurveArclengthParam (fun t => U.Z (lensTransition ρ q.c₁ q.C₁ jU t))
+      (d8PhysicalLensTurnD U.Z₁ ρ q.c₁ q.C₁ jU) (2*d) (d/2) q.S 0,?_⟩
     rw [H.upperTurn,H.upperParallel,← H'.2.1,← H'.2.2.1]
     exact H'.2.2.2.2
   have hTips : 2*b ≤ ‖A-B‖ := by
