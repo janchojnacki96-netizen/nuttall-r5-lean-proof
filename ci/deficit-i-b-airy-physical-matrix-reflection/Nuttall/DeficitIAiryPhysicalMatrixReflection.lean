@@ -57,7 +57,7 @@ theorem physicalAiryMatrix_reflect_lowerRight (z : ℂ) :
   intro i j
   fin_cases i <;> fin_cases j <;>
     simp [physicalAiryMatrix, sectorMatrix, columns, Saddle.d7Reflection,
-      Saddle.d7ReflectionGauge, Saddle.d7EntryConj, Matrix.mul_apply, Matrix.map_apply,
+      Saddle.d7ReflectionGauge, Saddle.d7EntryConj, Matrix.mul_apply, Matrix.vecMul, dotProduct, Matrix.map_apply,
       Fin.sum_univ_two]
   · exact h00
   · exact congrArg (fun w : ℂ => -w) h10

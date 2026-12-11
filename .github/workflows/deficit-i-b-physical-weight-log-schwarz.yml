@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalWeightLogSchwarz.lean"
           src=".ci-source/ci/deficit-i-b-physical-weight-log-schwarz/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 7083e7fe151fec1a8b27a0de63f4132b00866b22
+          test "$(git hash-object "$src")" = a0e21e48701a8afcd6e26ddfb57b08434172ae8e
           cp -- "$src" "$path"
           path="Nuttall/DeficitIMellinPhysicalFactorPrimitives.lean"
           src=".ci-source/ci/deficit-i-b-actual-exterior-tails/$path"

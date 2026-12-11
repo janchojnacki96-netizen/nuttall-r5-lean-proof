@@ -46,7 +46,7 @@ theorem physicalHomogeneousY_height_reflection {n : ℕ}
       rw [physicalMomentDensity_height_reflection he hder
         (fun y => scaledMellinWeight_schwarz q τ d (physicalMomentPoint a b χ y)) c y,
         physicalMomentPoint_height_reflection he y]
-      simp only [map_div₀, map_sub, neg_div]
+      simp only [map_div₀, map_sub, neg_div] <;> rfl
     calc
       _ = k * (∫ y, g' (-y)/(γ (-y)-conj w)) := by
         rw [realVolume_integral_height_reflection (fun y => g' y/(γ y-conj w))]
@@ -55,7 +55,7 @@ theorem physicalHomogeneousY_height_reflection {n : ℕ}
       _ = _ := by
         have hk : conj k = -k := by
           dsimp only [k]
-          simp [map_mul, Complex.conj_inv, Complex.conj_I]
+          simp [map_mul, Complex.conj_inv, Complex.conj_I, Complex.conj_ofNat]
         rw [map_mul, hk]
         ring
 

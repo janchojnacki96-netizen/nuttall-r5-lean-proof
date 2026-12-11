@@ -17,6 +17,7 @@ theorem phaseM_height_reflection (u h R eps : ℝ) (w : ℂ) :
       ∫ t in (0:ℝ)..1, conj ((phaseDenom u h w t)⁻¹) := by
     apply intervalIntegral.integral_congr
     intro t _
+    dsimp only
     rw [H, Complex.conj_inv]
   unfold phaseM
   rw [hi, intervalIntegral.intervalIntegral_conj]
@@ -42,6 +43,7 @@ private theorem physical_endpoint_Q_height_reflection
     apply intervalIntegral.integral_congr
     intro t ht
     rw [uIcc_of_le (by norm_num : (0:ℝ) ≤ 1)] at ht
+    dsimp only
     rw [hH t ht]
     simp
   unfold chartQ radialJ

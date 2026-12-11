@@ -14,7 +14,7 @@ private theorem physical_gammaRatio_schwarz {v : ℂ} (hv : 0 < v.re) :
   have ha : v.arg ≠ Real.pi := fun H =>
     (not_lt_of_ge hv.le) (Complex.arg_eq_pi_iff.mp H).1
   unfold gammaRatio
-  have hΓ : conj v + ((5/4 : ℝ):ℂ) = conj (v+((5/4 : ℝ):ℂ)) := by simp
+  have hΓ : conj v + ((5/4 : ℝ):ℂ) = conj (v+((5/4 : ℝ):ℂ)) := by simp [Complex.conj_ofNat]
   rw [hΓ, Complex.Gamma_conj, Complex.log_conj _ ha]
   simp only [map_mul, map_add, map_sub, map_div₀, map_one,
     Complex.conj_ofReal, Complex.conj_ofNat, ← Complex.exp_conj]

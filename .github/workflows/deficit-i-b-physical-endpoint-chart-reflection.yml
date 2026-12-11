@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalEndpointChartReflection.lean"
           src=".ci-source/ci/deficit-i-b-physical-endpoint-chart-reflection/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 63b17635cadca267f4af29aa3ee03afd2aaeeccc
+          test "$(git hash-object "$src")" = cd337e871613c38df6cca787e49c6cd153e54f57
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitIPhysicalEndpointChart.lean)" = 6c460dd96e4dcd37a1fc206b3766b4ac588ffd56
       - name: Confirm exact source and install Lean
