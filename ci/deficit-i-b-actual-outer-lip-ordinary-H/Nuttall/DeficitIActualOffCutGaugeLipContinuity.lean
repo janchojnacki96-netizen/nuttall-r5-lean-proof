@@ -62,7 +62,10 @@ theorem actual_off_cut_gauge_and_lip_coefficient_continuousAt
   have hGM : ContinuousAt gm w₀ := by
     change Tendsto gm (𝓝 w₀) (𝓝 (gm w₀))
     have hnT : Tendsto (fun w => -T w) (𝓝[univ] w₀) (𝓝 (-T w₀)) := by
-      simpa only [nhdsWithin_univ, Pi.neg_apply] using hTC.neg.tendsto
+      have hNeg : Tendsto (fun z : ℂ => -z) (𝓝 (T w₀)) (𝓝 (-T w₀)) :=
+        continuous_neg.continuousAt
+      rw [nhdsWithin_univ]
+      exact hNeg.comp hTC.tendsto
     simpa only [nhdsWithin_univ, gm, G] using
       (actual_K_tendsto_exp_gauge_of_root (root:=fun w => -T w) (S:=univ) ell hu hh hRe ha hb₂
         hDegree hSq' hnT)

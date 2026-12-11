@@ -383,5 +383,5 @@ O	Nuttall/DeficitIActualKComplementaryLogGuards.lean	dcda1fe29f5320efac91528bdc0
 O	Nuttall/DeficitIActualKExponentialGauge.lean	3f83d1716fb835274c421f527e4f22147fdda46f	ci/deficit-i-b-actual-k-bank-core/Nuttall/DeficitIActualKExponentialGauge.lean
 O	Nuttall/DeficitIActualKScaledMellinCoreCoefficient.lean	e5273396dcda5700612cc36ca94f7deb227d37ad	ci/deficit-i-b-actual-outer-lip-ordinary-H/Nuttall/DeficitIActualKScaledMellinCoreCoefficient.lean
 O	Nuttall/DeficitIActualKBranchFreeGaugeTraces.lean	f29fd6d08e01e5ae060a587e082a8ebd174bf056	ci/deficit-i-b-actual-outer-lip-ordinary-H/Nuttall/DeficitIActualKBranchFreeGaugeTraces.lean
-O	Nuttall/DeficitIActualOffCutGaugeLipContinuity.lean	95e076a2f642e6e75c6d217e77ee468f93be9392	ci/deficit-i-b-actual-outer-lip-ordinary-H/Nuttall/DeficitIActualOffCutGaugeLipContinuity.lean
+O	Nuttall/DeficitIActualOffCutGaugeLipContinuity.lean	b35074c22161246d0e03094a4547b0fe30fd6737	ci/deficit-i-b-actual-outer-lip-ordinary-H/Nuttall/DeficitIActualOffCutGaugeLipContinuity.lean
 O	Nuttall/DeficitIMellinActualOuterLipHContinuity.lean	a98d8433b4e24bb90b050abdbf58f375fcf3466e	ci/deficit-i-b-actual-outer-lip-ordinary-H/Nuttall/DeficitIMellinActualOuterLipHContinuity.lean

@@ -15,6 +15,7 @@ open Nuttall.DeficitI.LensEndpointAngles Nuttall.DeficitI.LensPhysicalOrientatio
 namespace Nuttall.DeficitI
 
 set_option maxHeartbeats 1600000 in
+set_option maxRecDepth 1400 in
 theorem d8ActualStoppedContour_assemble_nativeMatrix
     {q : Scales} (E : Bool → CauchyLensEndpointAssemblyData)
     {FU FU₁ FU₂ FL FL₁ FL₂ : ℂ → ℂ} {ρ dlo dhi a b : ℝ}
@@ -85,6 +86,7 @@ theorem d8ActualStoppedContour_assemble_nativeMatrix
     fun _ => d8StoppedLipParent_direction
   let e := d8StoppedContourOrientation circle kind
   have he (p : D8StoppedContourIndex D8StoppedLipParent) : ‖(e p : ℂ)‖ = 1 := by
+    change ‖(d8StoppedContourOrientation circle kind p : ℂ)‖ = 1
     rcases d8StoppedContourOrientation_sign circle kind hCircle p with hp|hp
     · rw [hp]
       norm_num
@@ -110,10 +112,14 @@ theorem d8ActualStoppedContour_assemble_nativeMatrix
     (by simp [d8ActualEntryBudgets,Cf])
   have hFrame (f : Bool) : (E f).cap ≤ B :=
     (mul_le_mul_of_nonneg_left (hCapE f) (by norm_num : (0:ℝ) ≤ 104)).trans hB'
-  exact d8StoppedArcAssemble_physical E M R circle kind hCircle hρ.1 hFour hFrame hCard
-    (d8ActualStoppedContour_offdiagAssignment E U L DU DL hA hB hoU hoL
+  have hOff : ∀ i j : I, i ≠ j → ∃ V : CauchyArcOp, ‖V‖ ≤ B ∧
+      CauchyEndpointBlockRep (A i).support (A j).support (A i).point (A j).point
+        (A j).tangent (e j.1 : ℂ) V :=
+    d8ActualStoppedContour_offdiagAssignment E U L DU DL hA hB hoU hoL
       hLinU hLinL hCU hCL hZU hZL hρU hρL hCollarU hCollarL hDepth hρ hdlo hdhi
       hSmall hCbig hOrder hWidthL hWidthU hBand gL gC gU Vm hVm hLat stopL stopU
-      hStopL hStopU hSeamL hSeamU M R hLabels hRadL hRadU hMiddle hLength (fun p => e p) he)
+      hStopL hStopU hSeamL hSeamU M R hLabels hRadL hRadU hMiddle hLength (fun p => e p) he
+  exact d8StoppedArcAssemble_physical E M R circle kind hCircle (B := B) (C := C)
+    hρ.1 hFour hFrame hCard hOff
 
 end Nuttall.DeficitI

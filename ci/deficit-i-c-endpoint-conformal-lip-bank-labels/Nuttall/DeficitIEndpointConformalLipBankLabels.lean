@@ -38,8 +38,9 @@ theorem conformalPolarLipNormal_hasDerivAt
     calc
       ω*((((σ:ℂ)*Complex.I)*v)*derF)=((σ:ℂ)*Complex.I)*(ω*(derF*v)) := by ring
       _ = _ := by
-        rw [hTan,Complex.ofReal_mul]
-        linear_combination ((σ:ℂ)*(speed:ℂ)*((2*r^2*β:ℝ):ℂ))*Complex.I_sq
+        rw [hTan]
+        simp only [Complex.ofReal_mul,Complex.ofReal_pow,Complex.ofReal_ofNat]
+        linear_combination ((σ:ℂ)*(speed:ℂ)*(2*(r:ℂ)^2*(β:ℂ)))*Complex.I_sq
   simpa only [hDer] using hC.const_mul ω
 
 /-- Local model label relative to a particular opened endpoint
