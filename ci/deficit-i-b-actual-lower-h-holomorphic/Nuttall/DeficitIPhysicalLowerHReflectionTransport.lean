@@ -91,8 +91,12 @@ theorem physical_lower_regular_H_of_upper_exterior_completion
       rw [Complex.conj_im]
       linarith only [hbelow]
     have hdw : 128 ≤ d*(conj z).re := by simpa only [Complex.conj_re] using hclear.le
+    have hz' : z.re ≠ a := hz.2
+    have hcz' : conj z ∈ {w : ℂ | w.re ≠ a} := by
+      change (conj z).re ≠ a
+      simpa only [Complex.conj_re] using hz'
     have hUpperEq : HU (conj z) = Uraw (conj z) :=
-      hagree ⟨hmap z hz.1, by simpa only [Complex.conj_re] using hz.2⟩
+      hagree ⟨hmap z hz.1, hcz'⟩
     have H := physicalLowerRegularExteriorH_height_reflection
       (w:=conj z) hu hb hzw hχ hχd hd hdw p hq (fun j => conj (c j)) P (hD _ hzη)
     dsimp only at H

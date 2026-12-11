@@ -20,7 +20,7 @@ jobs:
           - lane: C
             sha: 5fbbe2525ab7b382fded5177013478374d30f771
             module: Nuttall.DeficitILensActualSeamOrder
-            decls: Nuttall.DeficitI.LensCommonCollar.Chart.axisHeight_lt_full_depth Nuttall.DeficitI.LensCommonCollar.Chart.actual_two_axis_seams_order
+            decls: Nuttall.DeficitI.LensCommonCollar.Chart.axisHeight_lt_full_depth Nuttall.DeficitI.LensCommonCollar.actual_two_axis_seams_order
     steps:
       - uses: actions/checkout@v4
         with:
