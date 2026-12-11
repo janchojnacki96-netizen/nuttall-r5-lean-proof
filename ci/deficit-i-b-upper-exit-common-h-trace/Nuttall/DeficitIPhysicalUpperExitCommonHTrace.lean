@@ -15,9 +15,11 @@ private theorem physical_matrix_inverse_continuousAt
     {N : Matrix (Fin 2) (Fin 2) ℂ} (hN : N.det ≠ 0) :
     ContinuousAt (fun M : Matrix (Fin 2) (Fin 2) ℂ => M⁻¹) N := by
   apply continuousAt_matrix_inv
-  simpa only [Ring.inverse_eq_inv] using
-    (continuousAt_id.inv₀ hN : ContinuousAt (fun z : ℂ => z⁻¹) N.det)
+  rw [Ring.inverse_eq_inv']
+  change ContinuousAt (fun z : ℂ => z⁻¹) N.det
+  exact continuousAt_id.inv₀ hN
 
+set_option maxHeartbeats 900000 in
 theorem physical_upper_exit_common_H_trace
     {α : Type*} {west east : Filter α}
     {S : α → Matrix (Fin 1) (Fin 2) ℂ}
@@ -49,12 +51,18 @@ theorem physical_upper_exit_common_H_trace
   have hopw : Tendsto op (𝓝 (S₀*J,(P₀*J)⁻¹)) (𝓝 ((S₀*J)*(P₀*J)⁻¹)) :=
     hop.continuousAt
   have hope : Tendsto op (𝓝 (S₀,P₀⁻¹)) (𝓝 (S₀*P₀⁻¹)) := hop.continuousAt
-  constructor
-  · have H : Tendsto (fun x => S x*(P x)⁻¹) west (𝓝 ((S₀*J)*(P₀*J)⁻¹)) :=
-      hopw.comp (hSplus.prodMk_nhds (hIw.comp hPplus))
-    rw [hProduct] at H
-    exact H
-  · exact hope.comp (hSminus.prodMk_nhds (hIe.comp hPminus))
+  have hInvw : Tendsto (fun x => (P x)⁻¹) west (𝓝 (P₀*J)⁻¹) := hIw.comp hPplus
+  have hInve : Tendsto (fun x => (P x)⁻¹) east (𝓝 P₀⁻¹) := hIe.comp hPminus
+  have hPairw : Tendsto (fun x => (S x,(P x)⁻¹)) west (𝓝 (S₀*J,(P₀*J)⁻¹)) :=
+    hSplus.prodMk_nhds hInvw
+  have hPaire : Tendsto (fun x => (S x,(P x)⁻¹)) east (𝓝 (S₀,P₀⁻¹)) :=
+    hSminus.prodMk_nhds hInve
+  have hw : Tendsto (op ∘ fun x => (S x,(P x)⁻¹)) west (𝓝 ((S₀*J)*(P₀*J)⁻¹)) :=
+    hopw.comp hPairw
+  have he : Tendsto (op ∘ fun x => (S x,(P x)⁻¹)) east (𝓝 (S₀*P₀⁻¹)) :=
+    hope.comp hPaire
+  rw [hProduct] at hw
+  exact ⟨hw,he⟩
 
 end
 end Nuttall.DeficitI

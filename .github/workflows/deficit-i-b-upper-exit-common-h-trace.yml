@@ -63,7 +63,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperExitCommonHTrace.lean"
           src=".ci-source/ci/deficit-i-b-upper-exit-common-h-trace/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = dbe45503083b64765550e8dee3f7bf8a97bf05b5
+          test "$(git hash-object "$src")" = b09f1646d4bffe341b016d14c8d72ff3ed8538d8
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
