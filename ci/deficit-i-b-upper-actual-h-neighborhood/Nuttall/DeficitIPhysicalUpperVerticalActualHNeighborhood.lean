@@ -180,12 +180,22 @@ theorem physical_upper_vertical_actual_H_continuous_completion
     · simpa [U₁,g,physicalSLensCoefficient] using h₁
     · simpa [U₂,g] using h₂
   have hw := hz.2.2.2
+  change H z = S z*(d7ShiftExit (seamInside gVert tL tR (chart z))
+    (P₀ (chart z)) (Cexit (chart z)))⁻¹
   by_cases hWest : z.re<a
-  · have hInside := hw.mpr hWest
-    simp [H,West,Set.piecewise,seamInside,hWest,hInside,hS,Sp,hp hWest,d7ShiftExit]
+  · have hInside : ∃ t' ∈ Ioo tL tR, Complex.normSq (gVert t')=Complex.normSq (chart z) ∧
+        (gVert t').arg<(chart z).arg ∧ (chart z).arg<0 := hw.mpr hWest
+    have hBool : seamInside gVert tL tR (chart z)=true := by
+      simp only [seamInside,hInside,decide_true]
+    rw [hBool]
+    simp [H,West,Set.piecewise,hWest,hS,Sp,hp hWest,d7ShiftExit]
   · have hEast : a<z.re := lt_of_le_of_ne (le_of_not_gt hWest) (Ne.symm hne)
-    have hOutside := (not_congr hw).mpr hWest
-    simp [H,West,Set.piecewise,seamInside,hWest,hOutside,hS,Sm,hm hEast,d7ShiftExit]
+    have hOutside : ¬∃ t' ∈ Ioo tL tR, Complex.normSq (gVert t')=Complex.normSq (chart z) ∧
+        (gVert t').arg<(chart z).arg ∧ (chart z).arg<0 := (not_congr hw).mpr hWest
+    have hBool : seamInside gVert tL tR (chart z)=false := by
+      simp only [seamInside,hOutside,decide_false]
+    rw [hBool]
+    simp [H,West,Set.piecewise,hWest,hS,Sm,hm hEast,d7ShiftExit]
 
 end
 end Nuttall.DeficitI

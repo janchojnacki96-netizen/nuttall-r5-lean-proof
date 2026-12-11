@@ -229,7 +229,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperVerticalActualHNeighborhood.lean"
           src=".ci-source/ci/deficit-i-b-upper-actual-h-neighborhood/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 1ae45da7ae918b1b4c1445c191dbb3ae1a7b15cb
+          test "$(git hash-object "$src")" = e2cec9426b1ab381d2dd0e68e257d3e0a0915312
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
