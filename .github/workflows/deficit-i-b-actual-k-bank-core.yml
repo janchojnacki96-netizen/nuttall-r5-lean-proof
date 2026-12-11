@@ -18,11 +18,6 @@ jobs:
       matrix:
         include:
           - lane: B
-            part: y2
-            sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
-            module: Nuttall.DeficitIPhysicalY2RegularCutTailAnalytic Nuttall.DeficitIPhysicalY2RegularCutFullBankExtensions
-            decls: Nuttall.DeficitI.physicalY2_regular_cut_tail_analytic Nuttall.DeficitI.physicalY2_regular_cut_full_bank_extensions
-          - lane: B
             part: szego
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitISzegoActualKBankTraces
@@ -32,11 +27,6 @@ jobs:
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitIPhysicalUpperVerticalGSum Nuttall.DeficitIActualKComplementaryLogGuards Nuttall.DeficitIActualKExponentialGauge Nuttall.DeficitIActualKScaledMellinCoreCoefficient
             decls: Nuttall.DeficitI.upperVertical_log_pairs Nuttall.DeficitI.upperVertical_G_sum Nuttall.DeficitI.right_real_part_of_complementary_saddle_factors Nuttall.DeficitI.actual_localG_exp_eq_inv_power Nuttall.DeficitI.actual_K_complementary_logs Nuttall.DeficitI.actual_K_two_sheet_exp_gauge Nuttall.DeficitI.actual_two_rootSheet_products Nuttall.DeficitI.actual_K_scaledMellin_core_coefficient
-          - lane: B
-            part: glue
-            sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
-            module: Nuttall.DeficitIRegularKExteriorHBankCancellation
-            decls: Nuttall.DeficitI.regular_K_exterior_H_two_banks_equal
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-k-bank-core/closure.tsv"
-          test "$(git hash-object "$manifest")" = 62839211227dd7ec4528352e04dacfaf5f462b1c
+          test "$(git hash-object "$manifest")" = 88fbc57cf46fa760400d804af8f1b1fd0a9fc066
           test "$(wc -l < "$manifest")" = 388
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]

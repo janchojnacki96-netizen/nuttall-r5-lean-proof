@@ -2,7 +2,7 @@ import Nuttall.DeficitIPhysicalPhaseAdapter
 import Mathlib.Tactic
 
 namespace Nuttall.DeficitI
-open Complex PhysicalPhaseAdapter LowerEndpointGraph
+open Complex
 noncomputable section
 
 /-- The complementary logarithm factors of the two physical roots
@@ -47,8 +47,9 @@ theorem right_real_part_of_complementary_saddle_factors
       rw [mul_left_comm]
     rw [hAB,Complex.add_re,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero] at hProd
     linarith [mul_nonpos_of_nonneg_of_nonpos hk.le hAzR]
-  exact ⟨oneSide hxy hp,oneSide (by simpa only [mul_comm] using hxy)
-    (by simpa only [mul_comm] using hp)⟩
+  have hswap : (y-1)*(x-1)=-(k:ℂ) := (mul_comm _ _).trans hxy
+  have hpos : 0 < (y*x).re := by rwa [mul_comm y x]
+  exact ⟨oneSide hxy hp,oneSide (a:=y) (b:=x) hswap hpos⟩
 
 end
 end Nuttall.DeficitI

@@ -3,7 +3,7 @@ import Nuttall.DeficitICurvedQuarterRoot
 
 namespace Nuttall.DeficitI
 open Complex Filter Set Metric TruncatedDeformation CurvedRoot
-open SzegoLocalTubeBound SzegoRegularizedTrace
+open SzegoLocalTubeBound SzegoRegularizedTrace CurvedCauchyDeformation BranchCompatibility VerticalRoot
 open scoped Topology
 noncomputable section
 
