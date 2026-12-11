@@ -36,7 +36,9 @@ theorem nativeArcRefinement_parameter_partition
           rw [(W.chart i).support]
           exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
         refine ⟨t-W.start i,hs,?_⟩
-        rw [(W.chart i).point hs,show W.start i+(t-W.start i)=t by ring]
+        rw [(W.chart i).point hs]
+        change W.parentPoint (W.start i+(t-W.start i)) = W.parentPoint t
+        rw [show W.start i+(t-W.start i)=t by ring]
     rw [CauchyAnalyticSource.closedSource,hEq]
     exact ((isCompact_Icc.image_of_continuousOn (hCont.mono (hSub i))).isClosed).closure_eq
   have hCover : (⋃ i, K i)=Icc 0 W.parentLength := by
@@ -81,10 +83,15 @@ theorem nativeArcRefinement_sum_cauchy_apply_eq_parent
       (W.cells.source i).apply σ (f i) z = ∫ t in K i, g t :=
     nativeCell_cauchy_apply_eq_parent_interval (W.chart i) σ (f i) F z (hf i)
   have hUni : IntegrableOn g (⋃ i, K i) := by rw [hCov]; exact hInt
-  have hSum := integral_iUnion_ae (f:=g)
-    (fun i => (measurableSet_Icc : MeasurableSet (K i)).nullMeasurableSet) hDisj hUni
-  simp_rw [hOne]
-  rw [← tsum_fintype,← hSum,hCov]
+  have hSum : (∫ t in ⋃ i, K i, g t) =
+      ∑' i : Fin W.cells.count, ∫ t in K i, g t :=
+    integral_iUnion_ae (ι:=Fin W.cells.count) (f:=g)
+      (fun i => (measurableSet_Icc : MeasurableSet (K i)).nullMeasurableSet) hDisj hUni
+  calc
+    _ = ∑ i : Fin W.cells.count, ∫ t in K i, g t :=
+      Finset.sum_congr rfl (fun i _ => hOne i)
+    _ = ∑' i : Fin W.cells.count, ∫ t in K i, g t := tsum_fintype.symm
+    _ = _ := by rw [← hSum,hCov]
 
 end
 end Nuttall.DeficitI
