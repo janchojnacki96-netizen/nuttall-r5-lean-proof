@@ -75,7 +75,9 @@ theorem upperVertical_scaledMellin_curved_gauge_coefficient
   have hSame : curvedRoot a b χ w = exteriorPhaseRoot a b 1 w := by
     have hEv := (physical_upper_vertical_phase_common_nhds (a:=a) (b:=b) (u:=u)
       (h:=h) (R:=R) (lam:=lam) (ε:=eps) (t:=t) hb hu ht hχ hendL hendR hRight).1
-    exact mem_of_mem_nhds hEv
+    have hmem : w ∈ {z : ℂ | curvedRoot a b χ z = exteriorPhaseRoot a b 1 z} :=
+      mem_of_mem_nhds (s := {z : ℂ | curvedRoot a b χ z = exteriorPhaseRoot a b 1 z}) hEv
+    exact hmem
   have hGap : 128 ≤ d*(exteriorPhaseRayPoint a b 1 t).re := by rw [hPoint]; exact hClear
   have H := upperVertical_scaledMellin_gauge_coefficient hq τ hX
     (R:=R) (lam:=lam) hu hh hb ht.le ha hb₂ hR hGap

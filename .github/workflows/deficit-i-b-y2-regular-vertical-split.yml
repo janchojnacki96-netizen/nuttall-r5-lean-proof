@@ -55,7 +55,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalY2RegularVerticalSplit.lean"
           src=".ci-source/ci/deficit-i-b-y2-regular-vertical-split/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 7281c7986786fee955fd662022dcea137c00e2db
+          test "$(git hash-object "$src")" = 9942eca6e49d29350cbf70993f1ec406b64bd94c
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

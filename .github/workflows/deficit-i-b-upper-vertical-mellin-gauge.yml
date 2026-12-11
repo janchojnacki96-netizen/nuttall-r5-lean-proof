@@ -72,7 +72,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperVerticalMellinGauge.lean"
           src=".ci-source/ci/deficit-i-b-upper-vertical-mellin-gauge/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = bc00308ea3b5d272c89f84b733102355508799e8
+          test "$(git hash-object "$src")" = 85cedcbfe5176eaf0b5428ea9f97c76e7f7efa5b
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

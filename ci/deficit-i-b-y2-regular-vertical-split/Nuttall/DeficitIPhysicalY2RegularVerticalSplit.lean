@@ -1,5 +1,6 @@
 import Nuttall.DeficitIPhysicalY2OffContour
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 /-! At a regular upper vertical point the complement of a short height
 window is continuously shared by both banks. The finite local piece
@@ -43,6 +44,7 @@ theorem physicalY2_regular_vertical_tail_continuous
     have ht : Tendsto (fun w : ℂ => |w.im-c|) (𝓝 w₀) (𝓝 (0:ℝ)) := by
       have H : Continuous (fun w : ℂ => |w.im-c|) := by fun_prop
       have H' : ContinuousAt (fun w : ℂ => |w.im-c|) w₀ := H.continuousAt
+      change Tendsto (fun w : ℂ => |w.im-c|) (𝓝 w₀) (𝓝 |w₀.im-c|) at H'
       simpa only [hw₀,sub_self,abs_zero] using H'
     exact ht.eventually (Iio_mem_nhds (by positivity))
   change Tendsto (fun w : ℂ => ∫ y, g y / (γ y-w) ∂μ) (𝓝 w₀)
@@ -54,7 +56,8 @@ theorem physicalY2_regular_vertical_tail_continuous
       change AEStronglyMeasurable (g * (fun y => (γ y-w)⁻¹)) μ
       have hg' : Integrable g μ := hg.integrableOn
       have hi : Measurable (fun y => (γ y-w)⁻¹) :=
-        measurable_inv₀.comp (hγ.measurable.sub measurable_const)
+        (measurable_inv : Measurable (fun z : ℂ => z⁻¹)).comp
+          (hγ.measurable.sub measurable_const)
       exact hg'.aestronglyMeasurable.mul hi.aestronglyMeasurable
   · filter_upwards [hNear] with w hw
     filter_upwards [hY] with y hy
