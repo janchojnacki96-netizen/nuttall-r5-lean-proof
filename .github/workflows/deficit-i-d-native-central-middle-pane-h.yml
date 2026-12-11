@@ -72,10 +72,9 @@ jobs:
               *) exit 1 ;;
             esac
             test "$(git hash-object "$src")" = "$sha"
-            if [[ "$path" == Nuttall/DeficitISzegoPhysicalTube.lean ]]; then
-              test "$(git hash-object "$path")" = de926f831d7d62d7592e603f88c8543de986be13
-            else
-              test ! -e "$path"
+            if [[ -e "$path" ]]; then
+              test "$(git hash-object "$path")" = "$sha"
+              continue
             fi
             cp -- "$src" "$path"
           done < "$manifest"
