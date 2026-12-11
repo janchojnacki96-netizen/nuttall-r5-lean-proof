@@ -108,7 +108,7 @@ theorem d8ActualFrameRadial_nativeBlocks
               (E tip) j (q := q) D hZ (hCollar j) hdlo hdhi hSmall hLo hStopUp
               hi'Bounds.1 hσ hτ hI' hi'Bounds.2
             exact ⟨T,U,hT.trans hParCap,hU.trans hParCap,hTR,hUR⟩
-        · have hf' : !f = j := by
+        · have hf' : Bool.not f = j := by
             cases f <;> cases tip <;> cases bank <;> simp_all [j,endpointLensUpper,Bool.xor]
           have hB : Q.closedSource ⊆
               (D.Z ∘ lensTransition (E tip).ρ q.c₁ q.C₁ (!f)) '' Icc (q.C₁*(E tip).ρ) q.S := by
