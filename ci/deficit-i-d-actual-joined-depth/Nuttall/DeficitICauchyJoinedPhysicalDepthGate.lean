@@ -66,8 +66,8 @@ theorem d8JoinedPhysical_signedOffset_of_chart
       sideSign right*(joinedPhysical l r a w ρ right χ x y-χ y) ≤ β*ρ := by
   intro α β
   have hα : α*ρ ≤ min ((q.c₁/q.M)*ρ) ρ := le_min
-    (mul_le_mul_of_nonneg_right (le_min_left _ _) hρ.1.le)
-    (by simpa only [one_mul] using mul_le_mul_of_nonneg_right (le_min_right (q.c₁/q.M) 1) hρ.1.le)
+    (mul_le_mul_of_nonneg_right (min_le_left _ _) hρ.1.le)
+    (by simpa only [one_mul] using mul_le_mul_of_nonneg_right (min_le_right (q.c₁/q.M) 1) hρ.1.le)
   have hβ : max ((q.c₁/q.m)*ρ) ρ ≤ β*ρ := max_le
     (mul_le_mul_of_nonneg_right (le_max_left _ _) hρ.1.le)
     (by simpa only [one_mul] using mul_le_mul_of_nonneg_right (le_max_right (q.c₁/q.m) 1) hρ.1.le)

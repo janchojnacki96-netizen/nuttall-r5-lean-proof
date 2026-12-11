@@ -49,7 +49,7 @@ private theorem physicalMellinExteriorVecWithY₂_eq_gauges
   let P := (kernelPolynomial c).eval w
   have he : (![P,Y] ᵥ* gauge E : Row2) = ![P/E,Y*E] := by
     funext i
-    fin_cases i <;> simp [gauge,Matrix.vecMul,dotProduct,Fin.sum_univ_two,div_eq_mul_inv]
+    fin_cases i <;> simp [JumpAlgebra.gauge,Matrix.vecMul,dotProduct,Fin.sum_univ_two,div_eq_mul_inv]
   change physicalMellinExteriorVecWithY₂ q p a b u h R lam d ε χ c ell w Y =
     (![P,Y] ᵥ* gauge E) ᵥ* N
   rw [he]

@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitICauchyJoinedPhysicalDepthGate.lean"
           src=".ci-source/ci/deficit-i-d-actual-joined-depth/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 67ea0415b975ad359ad3245618f82bb691ff9cd3
+          test "$(git hash-object "$src")" = 7fdac7caaecc115a2b52b47c97f96d4d0c1a16a9
           cp -- "$src" "$path"
           test "$(git hash-object Nuttall/DeficitILensCommonCollar.lean)" = 3f00de897ed3f584388475672f7988c0c61b8253
           test "$(git hash-object Nuttall/DeficitILensGlobalBlend.lean)" = add35a78782107548137901ae2c7376d58343981
