@@ -89,7 +89,7 @@ jobs:
             test "$(git hash-object ".ci-C/$path")" = "$hash"
             cp -- ".ci-C/$path" "$path"
           done < "$pins"
-          test "$(git hash-object ".ci-source/ci/deficit-i-b-actual-upper-oblique-h-ordinary/OBLIQUE-H-ORDINARY-FULL-PINS.tsv")" = ff3f84fbcac19fff2a907ee302f503bb091935b1
+          test "$(git hash-object ".ci-source/ci/deficit-i-b-actual-upper-oblique-h-ordinary/OBLIQUE-H-ORDINARY-FULL-PINS.tsv")" = 409e5ad566e1d63ed6dc82271ed2170bab094313
           test "$(git hash-object Nuttall/DeficitIOuterPhysicalPrefactor.lean)" = 29b3f6e23d2ed957d1f3537dd58123fae103a6ad
           path="Nuttall/DeficitIPhysicalY2TipSplit.lean"
           src=".ci-source/ci/deficit-i-b-c-physical-rows/Nuttall/DeficitIPhysicalY2TipSplit.lean"
@@ -174,7 +174,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperObliqueHOrdinary.lean"
           src=".ci-source/ci/deficit-i-b-actual-upper-oblique-h-ordinary/Nuttall/DeficitIPhysicalUpperObliqueHOrdinary.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c3a3af5aedde5b539a206a2d88b062800f71d13f
+          test "$(git hash-object "$src")" = c6c0b56cc126b3f8b5f3de167a8c3d85cbd93a0b
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

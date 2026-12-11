@@ -145,7 +145,8 @@ theorem physical_upper_oblique_actual_H_continuousAt
       simpa only [P, E, ray, d7Tail, mul_assoc, Bool.false_eq_true, if_false] using (hP false).2
     have H := physicalOblique_H_cancel upper q E (ζ l₀) (ζ l₀).arg
       (t l₀) (f l₀) (φ l₀) ell (G l₀) (Y l₀ 0) (Y l₀ 1) ht hf hφ' hp
-    simpa only [P, E, ray, S, d7Tail, mul_assoc, Bool.false_eq_true, if_false, ite_true] using H
+    simp only [P, E, ray, S, d7Tail, mul_assoc, Bool.false_eq_true, if_false, ite_true] at H ⊢
+    exact H
   · filter_upwards [physical_upper_oblique_lens_label_eventually hSlit upper hθ] with l hl
     intro side hside
     dsimp only [Sraw,S]
