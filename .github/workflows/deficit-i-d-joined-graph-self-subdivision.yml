@@ -75,7 +75,7 @@ jobs:
           stage ".ci-parallel-tangent/ci/deficit-i-d-joined-graph-arclength/Nuttall/DeficitICauchyJoinedGraphArclength.lean" "Nuttall/DeficitICauchyJoinedGraphArclength.lean" fe9afd0d472f7ffb678982bf19fc6bbb311998e8
           stage ".ci-parallel-tangent/ci/deficit-i-d-lens-turn-chord/Nuttall/DeficitICauchyLensTurnChord.lean" "Nuttall/DeficitICauchyLensTurnChord.lean" a8e91cf21b51975dc86a180286d051ebd6ecf6fd
           stage ".ci-parallel-tangent/ci/deficit-i-d-subdivision-chord-pairs/Nuttall/DeficitICauchySubdivisionChordPairs.lean" "Nuttall/DeficitICauchySubdivisionChordPairs.lean" ddf8ae55487d1ce31aeb3ea372c57abd64748015
-          stage ".ci-parallel-tangent/ci/deficit-i-d-joined-graph-self-subdivision/Nuttall/DeficitICauchyJoinedGraphSelfSubdivision.lean" "Nuttall/DeficitICauchyJoinedGraphSelfSubdivision.lean" 0e21b04a474379982db8a28eb818209b21b78a63
+          stage ".ci-parallel-tangent/ci/deficit-i-d-joined-graph-self-subdivision/Nuttall/DeficitICauchyJoinedGraphSelfSubdivision.lean" "Nuttall/DeficitICauchyJoinedGraphSelfSubdivision.lean" e6af035e9b678ec6ff855edd7b1fba6206d8fa4a
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}

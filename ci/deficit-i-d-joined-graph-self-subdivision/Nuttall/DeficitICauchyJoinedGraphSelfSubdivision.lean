@@ -104,7 +104,14 @@ theorem d8GuardedGraph_selfSubdivision
       cauchyArcSubdivision_end κ L i-s by rw [cauchyArcSubdivision_end_eq]; ring]
     exact Hgap
   · intro i j hij s hs t ht
-    exact cauchyArcSubdivision_nonneighbor_gap_of_chord hL hc hChord hij (hloc i hs) (hloc j ht)
+    let x : ℝ := cauchyArcSubdivision_start κ L i+s
+    let y : ℝ := cauchyArcSubdivision_start κ L j+t
+    have hx : x ∈ cauchyArcSubdivision_closed κ L i := hloc i hs
+    have hy : y ∈ cauchyArcSubdivision_closed κ L j := hloc j ht
+    change c*cauchyArcSubdivision_length κ L ≤ ‖γ y-γ x‖
+    exact cauchyArcSubdivision_nonneighbor_gap_of_chord
+      (γ := γ) (κ := κ) (L := L) (c := c) (s := x) (t := y) (i := i) (j := j)
+      hL hc hChord hij hx hy
 
 end
 end Nuttall.DeficitI
