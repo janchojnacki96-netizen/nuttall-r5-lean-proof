@@ -34,14 +34,14 @@ theorem physicalTipHalfWeight_both_norm_le {d L : ℝ} {w : ℂ}
     change ‖(Complex.exp x)⁻¹‖ ≤ _
     rw [← Complex.exp_neg,Complex.norm_exp]
     exact Real.exp_le_exp.mpr ((Complex.re_le_norm _).trans (by simpa only [norm_neg] using hx))
-  change ‖gaugeInv t‖ ≤ _ ∧ ‖gauge t‖ ≤ _
+  change ‖JumpAlgebra.gaugeInv t‖ ≤ _ ∧ ‖JumpAlgebra.gauge t‖ ≤ _
   constructor
   · rw [mat2_norm_eq_max_row_sum]
-    simpa only [gaugeInv,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,norm_zero,
-      add_zero,zero_add] using (max_le h₁ h₂)
+    change max (‖t‖+‖(0:ℂ)‖) (‖(0:ℂ)‖+‖t⁻¹‖) ≤ _
+    simpa only [norm_zero,add_zero,zero_add] using (max_le h₁ h₂)
   · rw [mat2_norm_eq_max_row_sum]
-    simpa only [gauge,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,norm_zero,
-      add_zero,zero_add] using (max_le h₂ h₁)
+    change max (‖t⁻¹‖+‖(0:ℂ)‖) (‖(0:ℂ)‖+‖t‖) ≤ _
+    simpa only [norm_zero,add_zero,zero_add] using (max_le h₂ h₁)
 
 theorem physicalTip_d7Right_bound_closedChart {z : ℂ} {θ M : ℝ} (hM : ‖z‖ ≤ M) :
     ‖d7Right z θ‖ ≤ Real.exp ((2/3:ℝ)*M^(3/2:ℝ)) := by
@@ -95,7 +95,7 @@ theorem physicalTip_exit_inverse_norm_le {d U Φ : ℝ} (q : ℕ)
   · change ‖d7ExitShear (-v)‖ ≤ _
     have ht := norm_add_le (1:Mat) (d7ExitShear (-v)-1)
     rw [add_comm (1:Mat),sub_add_cancel,norm_one,d7ExitShear_sub_one_norm,norm_neg] at ht
-    exact ht.trans (add_le_add_left hv 1)
+    exact ht.trans (add_le_add (le_refl (1:ℝ)) hv)
 
 end
 end Nuttall.DeficitI

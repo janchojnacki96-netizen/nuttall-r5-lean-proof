@@ -66,7 +66,7 @@ jobs:
           stage deficit-i-b-outer-tip-quarter DeficitIPhysicalOuterTipQuarter 8cb1ff2a52a9404adaba14f238b5219a36ae13b1
           stage deficit-i-b-airy-tip-inverse DeficitIAiryPhysicalTipInverse 2f462dca19d2088918079d91d23f76f81dd64464
           stage deficit-i-b-h-actual-tip DeficitIPhysicalTipHActual 12a2b2daf6d69f1ec4adf463f9e9526cb8125436
-          stage deficit-i-b-h-bounded-factors DeficitIPhysicalTipHBoundedFactors 0140c5bbb8c64c28637aee31abdec57f7038490e
+          stage deficit-i-b-h-bounded-factors DeficitIPhysicalTipHBoundedFactors 5873661b2095bc1054d3edfeaebff9b6b08039a8
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}

@@ -17,10 +17,10 @@ def d8GuardedGraphPoint (g : ℝ → ℝ) (η y₀ t : ℝ) : ℂ :=
   graphPoint g (y₀+η*t)
 
 def d8GuardedGraphVelocity (g : ℝ → ℝ) (η y₀ t : ℝ) : ℂ :=
-  (η : ℂ) * ((deriv g (y₀+η*t) : ℂ) + I)
+  (η : ℂ) * (((deriv g (y₀+η*t) : ℝ) : ℂ) + I)
 
 def d8GuardedGraphAcceleration (g : ℝ → ℝ) (η y₀ t : ℝ) : ℂ :=
-  (η : ℂ) * ((deriv (deriv g) (y₀+η*t) : ℂ) * (η : ℂ))
+  (η : ℂ) * (((deriv (deriv g) (y₀+η*t) : ℝ) : ℂ) * (η : ℂ))
 
 theorem d8GuardedGraphPoint_im (g : ℝ → ℝ) (η y₀ t : ℝ) :
     (d8GuardedGraphPoint g η y₀ t).im = y₀+η*t := by
@@ -43,8 +43,8 @@ private theorem d8GuardedGraph_jets {g : ℝ → ℝ} {η y₀ t : ℝ}
   have hI : HasDerivAt (fun x : ℝ => (x : ℂ)*I) I (y₀+η*t) := by
     simpa only [Complex.ofReal_one,one_mul] using
       ((hasDerivAt_id' (y₀+η*t)).ofReal_comp.mul_const I)
-  have hG : HasDerivAt (graphPoint g) ((deriv g (y₀+η*t) : ℂ)+I) (y₀+η*t) := by
-    change HasDerivAt ((fun y : ℝ => (g y : ℂ)) + (fun y : ℝ => (y : ℂ)*I)) _ _
+  have hG : HasDerivAt (graphPoint g) (((deriv g (y₀+η*t) : ℝ) : ℂ)+I) (y₀+η*t) := by
+    change HasDerivAt ((fun y : ℝ => ((g y : ℝ) : ℂ)) + (fun y : ℝ => (y : ℂ)*I)) _ _
     exact h₁.ofReal_comp.add hI
   refine ⟨?_,?_⟩
   · simpa only [d8GuardedGraphPoint,d8GuardedGraphVelocity,Function.comp_def,Complex.real_smul]
@@ -84,7 +84,8 @@ theorem d8JoinedPhysical_graph_regular
     fun t _ => norm_pos_iff.mp ((by norm_num : (0:ℝ) < 1).trans_le (hV t)),
     by norm_num,fun t _ => hV t,?_,?_⟩
   · intro t ht
-    rw [d8GuardedGraphVelocity,norm_mul,hηN,one_mul]
+    change ‖(η : ℂ) * (((deriv g (y₀+η*t) : ℝ) : ℂ) + I)‖ ≤ B+1
+    rw [norm_mul,hηN,one_mul]
     refine (norm_add_le _ _).trans ?_
     rw [Complex.norm_real,Real.norm_eq_abs,Complex.norm_I]
     exact add_le_add (hB t ht) le_rfl

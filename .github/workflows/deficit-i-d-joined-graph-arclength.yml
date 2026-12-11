@@ -52,7 +52,7 @@ jobs:
           stage ".ci-c/Nuttall/DeficitILensHorizontalOverlap.lean" "Nuttall/DeficitILensHorizontalOverlap.lean" 32879239ce754ead52acf5f2f1dbb30466c6ace5
           stage ".ci-c/Nuttall/DeficitILensEndpointCutoff.lean" "Nuttall/DeficitILensEndpointCutoff.lean" 3b19f4c6e9ad7a96deb51153c6c4b9672f50604d
           stage ".ci-c/Nuttall/DeficitILensEndpointAngles.lean" "Nuttall/DeficitILensEndpointAngles.lean" ba1637525bcd3a1e60aa603ed3bbca71ec0a4557
-          stage ".ci-source/ci/deficit-i-d-joined-graph-arclength/Nuttall/DeficitICauchyJoinedGraphArclength.lean" "Nuttall/DeficitICauchyJoinedGraphArclength.lean" bad81cfbc82014a7fe9a2fe044fe349570267f06
+          stage ".ci-source/ci/deficit-i-d-joined-graph-arclength/Nuttall/DeficitICauchyJoinedGraphArclength.lean" "Nuttall/DeficitICauchyJoinedGraphArclength.lean" 4cea9d1353b34402dc221b90584a89434ab5724c
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
