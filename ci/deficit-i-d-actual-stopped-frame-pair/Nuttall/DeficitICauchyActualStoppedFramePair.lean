@@ -55,10 +55,15 @@ theorem d8ActualStoppedFrames_disjoint
   unfold Scales.lower at hRad
   have hRad' := mul_le_mul_of_nonneg_left hRad q.V_pos.le
   have ht := mul_lt_mul_of_pos_left (q.t₀_lt_t₁.trans q.t₁_lt_S) q.V_pos
-  have hSmall : K*(E true).ρ+K*(E false).ρ ≤ b := by
-    rw [hρU,hρL]
-    dsimp only [K]
-    nlinarith only [hRad',ht,hDepth]
+  have hSmall : K*(E true).ρ+K*(E false).ρ ≤ b := calc
+    _ = (9/8 : ℝ)*(q.V*(2*(q.C₁*ρ))) := by rw [hρU,hρL]; dsimp only [K]; ring
+    _ ≤ (9/8 : ℝ)*(q.V*(q.t₀/2)) :=
+      mul_le_mul_of_nonneg_left hRad' (by norm_num)
+    _ = (9/16 : ℝ)*(q.V*q.t₀) := by ring
+    _ ≤ q.V*q.t₀ := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right
+        (show (9/16 : ℝ) ≤ 1 by norm_num) (mul_nonneg q.V_pos.le q.t₀_pos.le)
+    _ ≤ b := ht.le.trans hDepth
   apply Set.disjoint_left.mpr
   intro z hz hw
   have H := d8PhysicalEndpointFrames_cross_gap (E true) (E false) hA hB hoU hoL

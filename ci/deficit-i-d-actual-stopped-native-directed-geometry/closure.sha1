@@ -153,7 +153,7 @@ O daf578962826a4f54ee5801c72362e4f9bc256d5 Nuttall/DeficitICauchyLensPhysicalTur
 O dc385f87dff66ce944f627c981049b0e2f71149c Nuttall/DeficitICauchyActualNativeDirectedRefinement.lean .ci-source/ci/deficit-i-d-actual-native-directed-refinement/Nuttall/DeficitICauchyActualNativeDirectedRefinement.lean
 O dd75f2a6d34e20c6fcb530c306a52741f3ea2326 Nuttall/DeficitICauchyLensRayTransition.lean .ci-source/ci/deficit-i-d-lens-ray-transition/Nuttall/DeficitICauchyLensRayTransition.lean
 O dd85016848175f6c6dcdc1e8bed552c1502e3325 Nuttall/DeficitILensActualRadialStop.lean .ci-source/ci/deficit-i-c-actual-lens-radial-stop/Nuttall/DeficitILensActualRadialStop.lean
-O e026e1bc99edaa6cb3b1ae210702189cf30af2fd Nuttall/DeficitICauchyActualStoppedFramePair.lean .ci-source/ci/deficit-i-d-actual-stopped-frame-pair/Nuttall/DeficitICauchyActualStoppedFramePair.lean
+O 522aa80c1dcacdd92e2960bdc1319f86ba632e8a Nuttall/DeficitICauchyActualStoppedFramePair.lean .ci-source/ci/deficit-i-d-actual-stopped-frame-pair/Nuttall/DeficitICauchyActualStoppedFramePair.lean
 O e135f2cd3724c187aa3979b678065026af4ac80f Nuttall/DeficitICauchyActualUpperRegularGraph.lean .ci-source/ci/deficit-i-d-actual-upper-regular-graph/Nuttall/DeficitICauchyActualUpperRegularGraph.lean
 O e37cc1a81f4c56685adf79e51ea6890f2f631bfa Nuttall/DeficitICauchyActualMiddleHeightGaps.lean .ci-source/ci/deficit-i-d-actual-middle-height-gaps/Nuttall/DeficitICauchyActualMiddleHeightGaps.lean
 O e50e4155389be8ff3e463fbce5d54b6b08d568d5 Nuttall/DeficitICauchyHorizontalLevelAbscissa.lean .ci-source/ci/deficit-i-d-horizontal-level-abscissa/Nuttall/DeficitICauchyHorizontalLevelAbscissa.lean
