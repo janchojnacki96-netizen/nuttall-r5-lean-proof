@@ -181,7 +181,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperStrictHAnalytic.lean"
           src=".ci-source/ci/deficit-i-b-actual-upper-strict-h-analytic/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 15916f0b7494287e244d3c449cd6d8c6a388280e
+          test "$(git hash-object "$src")" = 7f2d6d96847656c0b82f79b910a209485ed8d0f8
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

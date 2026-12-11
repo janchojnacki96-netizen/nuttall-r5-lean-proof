@@ -82,8 +82,16 @@ theorem physical_upper_regular_H_strict_branches_analytic
     have E := (Z.right l₀ hB).2
     rw [hVert] at E
     exact E
-  have hChart : AnalyticAt ℂ chart w₀ :=
-    hL.comp (analyticAt_id.sub analyticAt_const)
+  let A := cartPoint a b
+  let shift : ℂ → ℂ := fun z => z-A
+  have hShift : AnalyticAt ℂ shift w₀ := by
+    have hi : AnalyticAt ℂ (fun z : ℂ => z) w₀ := analyticAt_id
+    have hk : AnalyticAt ℂ (fun _ : ℂ => A) w₀ := analyticAt_const
+    exact hi.sub hk
+  have hL' : AnalyticAt ℂ Lchart (shift w₀) := hL
+  have hChart : AnalyticAt ℂ chart w₀ := by
+    change AnalyticAt ℂ (Lchart ∘ shift) w₀
+    exact hL'.comp hShift
   have hOff : Z.Z l₀ ∉ curvedCut b χ := by
     rw [hVert]
     intro H

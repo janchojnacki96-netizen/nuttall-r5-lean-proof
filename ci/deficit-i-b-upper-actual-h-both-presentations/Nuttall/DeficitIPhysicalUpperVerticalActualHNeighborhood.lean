@@ -254,7 +254,8 @@ theorem physical_upper_vertical_actual_H_continuous_completion
           H z = S z*(d7ShiftExit inside (P₀ l) (Cexit l))⁻¹ := by
   intro X eps d P ω w₀ chart ζ Glog f Φ G ell Fplus Fminus N P₀ Cexit Y S D hR hClear hg
   obtain ⟨tL,tR,ht',H,hH,hEq⟩ :=
-    physical_upper_vertical_actual_H_local_both_presentations Z gVert hu hh ht hη hδ hHeight
+    physical_upper_vertical_actual_H_local_both_presentations c₀ hq τ hX Z
+      (gVert := gVert) hu hh ht hη hδ hHeight
       ha hb₂ hl₀ hRe hIm hVert hTube hL hGrow hActual D hR hClear hg
   exact ⟨tL,tR,ht',H,hH,hEq.mono (fun _ hz hne => (hz hne).1)⟩
 

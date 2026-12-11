@@ -229,7 +229,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperVerticalActualHNeighborhood.lean"
           src=".ci-source/ci/deficit-i-b-upper-actual-h-both-presentations/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 8d19483d9e822af56598774383a23d3e85db46ef
+          test "$(git hash-object "$src")" = 5a8d63975e3e507ec93262ca16166d9c7750527f
           cp -- "$src" "$path"
           path="Nuttall/DeficitIPhysicalUpperNearbyCenterInputs.lean"
           src=".ci-source/ci/deficit-i-b-upper-actual-h-all-nearby/$path"
@@ -239,7 +239,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperVerticalAllNearbyH.lean"
           src=".ci-source/ci/deficit-i-b-upper-actual-h-all-nearby/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 2441b186495c660592fb80a7afdac50d172c3c9ce
+          test "$(git hash-object "$src")" = 2441b186495c660592fb80a7afdac50d172c3c9c
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
