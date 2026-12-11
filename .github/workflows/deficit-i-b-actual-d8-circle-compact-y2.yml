@@ -47,7 +47,7 @@ jobs:
           test "$(git -C .ci-A rev-parse HEAD)" = 895570968c57965a6c737aaa8d3f1c33126c8977
           test "$(git -C .ci-D rev-parse HEAD)" = d2c23e4e53d43cee8f6fde20bd205283438d7a61
           manifest=".ci-source/ci/deficit-i-b-actual-d8-circle-compact-y2/closure.tsv"
-          test "$(git hash-object "$manifest")" = 4e1acac7e912cd311da348805457a61e525b08c3
+          test "$(git hash-object "$manifest")" = 01bddcf74dddea6a4f235b2bf5b95ae4ed781fb4
           test "$(wc -l < "$manifest")" = 282
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]

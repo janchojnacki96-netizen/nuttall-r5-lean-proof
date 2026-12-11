@@ -69,8 +69,9 @@ theorem actual_mellinY₂_bounded_on_D8_circle_off_source
       exact cauchyCirclePoint_norm_sub_center (by simp : ‖-Complex.I‖=1) hρ.le _ _
   obtain ⟨x,hx,hγU⟩ := Set.mem_iUnion₂.mp (hCover hγ)
   have hBound : Y (γ θ) ≤ J x x.property := hγU hoff
+  have hNonneg (j : K) : 0 ≤ cap j := abs_nonneg _
   have hSum : cap x ≤ ∑ w ∈ I, cap w :=
-    Finset.single_le_sum (fun j _ => abs_nonneg (J j j.property)) hx
+    Finset.single_le_sum (fun (j : K) _ => hNonneg j) hx
   rw [← actualMellin_rawY₂_eq_physicalY₂ hn t hX c hRight ha]
   exact hBound.trans ((le_abs_self _).trans hSum)
 
