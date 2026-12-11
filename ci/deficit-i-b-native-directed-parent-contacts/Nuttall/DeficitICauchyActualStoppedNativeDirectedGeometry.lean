@@ -1,0 +1,381 @@
+import Nuttall.DeficitICauchyActualCommonParentContacts
+import Nuttall.DeficitICauchyActualStoppedLipRefinements
+import Nuttall.DeficitICauchyActualNativeDirectedRefinement
+
+/-! The actual clipped opened contour has directed, genuine native
+arclength cells and almost-everywhere off-contour normal approaches.
+All chart witnesses, native collars, clipped stops, middle graph and
+circle orientation are kept in the same package. No analytic boundary
+limit or global operator estimate is asserted here. -/
+
+noncomputable section
+
+open Complex Set MeasureTheory Filter
+open scoped Topology
+open Nuttall.DeficitI.LensCommonCollar Nuttall.DeficitI.LensHorizontalOverlap
+open Nuttall.DeficitI.LensEndpointAngles Nuttall.DeficitI.LensPhysicalOrientation
+open Nuttall.DeficitI.LensGlobalBlend Nuttall.DeficitI.LensActualEndpointSupport
+open Nuttall.DeficitI.RightStripBoundary Nuttall.DeficitI.RightStripGlobalGraph
+open Nuttall.DeficitI.RightStripGlobalGraphEnds
+
+namespace Nuttall.DeficitI
+
+set_option maxHeartbeats 1500000 in
+theorem d8ActualStoppedContour_nativeDirectedGeometryWithParentContacts
+    {C E₀ X R₀ : ℝ} (hE₀ : 0 ≤ E₀) (hX : RightAnchor C E₀ X) (hR₀ : 0 < R₀)
+    {p : PhaseParameterVector} (hp : p ∈ saddleParamDomain C E₀)
+    {q : Scales} (E : Bool → CauchyLensEndpointAssemblyData)
+    {FU FU₁ FU₂ FL FL₁ FL₂ : ℂ → ℂ} {ρ dhi dlo : ℝ}
+    (U : PhysicalEndpointInverseCertificate (E true).chart.tip FU q.R q.S dlo dhi q.K)
+    (L : PhysicalEndpointInverseCertificate (E false).chart.tip FL q.R q.S dlo dhi q.K)
+    (DU : Chart q (E true).chart.tip (fun z => FU (z-(E true).chart.tip)) FU₁ FU₂ U.Z U.Z₁ 1)
+    (DL : Chart q (E false).chart.tip (fun z => FL (z-(E false).chart.tip)) FL₁ FL₂ L.Z L.Z₁ (-1))
+    (hA : (E true).chart.tip.im = p 1) (hB : (E false).chart.tip.im = -(p 1))
+    (hoU : (E true).o = I) (hoL : (E false).o = -I)
+    (hLinU : (E true).chart.linear = U.Z₁ 0) (hLinL : (E false).chart.linear = L.Z₁ 0)
+    (hZU : (E true).chart.Z = U.Z) (hZL : (E false).chart.Z = L.Z)
+    (hρU : (E true).ρ = ρ) (hρL : (E false).ρ = ρ)
+    (hCollarU : ∀ j, ((E true).collar j).stop = q.C₁*ρ)
+    (hCollarL : ∀ j, ((E false).collar j).stop = q.C₁*ρ)
+    (hDepth : q.V*q.S ≤ p 1)
+    (hLower : -(p 1) ≤ (L.Z (-(q.t₀:ℂ))).im)
+    (hUpper : (U.Z (-(q.t₀:ℂ))).im ≤ p 1)
+    (hρ : ρ ∈ Ioc 0 q.ρmax) (hR : ρ ≤ R₀)
+    (hdlo : 0 < dlo) (hdhi : 0 < dhi)
+    (hSmall : 2*q.c₁ ≤ q.C₁) (hCbig : 2*dhi ≤ q.C₁)
+    (hρδ : ρ < q.my*q.t₀) (hClear : q.V*(2*(q.C₁*ρ)) < q.my*q.t₀)
+    (circle : Bool → ℝ) (hCircle : ∀ tip, circle tip = 1 ∨ circle tip = -1) :
+    let χ := closedZeroCoordinate (p 0) (p 1) (p 2) (p 3) (p 4) (p 5) (p 6) X
+    (∀ t ∈ Icc q.t₀ q.t₁, graphPoint χ (L.Z (-(t:ℂ))).im = L.Z (-(t:ℂ))) →
+    (∀ t ∈ Icc q.t₀ q.t₁, graphPoint χ (U.Z (-(t:ℂ))).im = U.Z (-(t:ℂ))) →
+    let w := d8AxisFixedWidth q
+    let yL := (L.Z (-(q.t₀:ℂ))).im
+    let yU := ((d8ConjugateChartFn U.Z) (-(q.t₀:ℂ))).im
+    let lL := yL+w
+    let aL := yL+2*w
+    let rL := yL+4*w
+    let lU := yU+w
+    let aU := yU+2*w
+    let rU := yU+4*w
+    let xL := fun right => d8ActualOldHorizontalBank q L.Z false right ρ
+    let xU := fun right u => d8ActualOldHorizontalBank q U.Z true right ρ (-u)
+    let gL := fun right => joinedPhysical lL rL aL w ρ right χ (xL right)
+    let gU := fun right y => joinedPhysical lU rU aU w ρ right (fun u => χ (-u)) (xU right) (-y)
+    let c := fun right y => χ y+sideSign right*ρ
+    let G := fun right => d8LipMiddleAbscissa rL (-rU) (gL right) (c right) (gU right)
+    (Icc lL (-lU) ⊆ Icc (-(p 1)+q.my*q.t₀) (p 1-q.my*q.t₀)) →
+    let jL := endpointLensUpper false
+    let jU := endpointLensUpper true
+    let sL := fun right => ((E false).collar (jL right)).start
+    let sU := fun right => ((E true).collar (jU right)).start
+    let lower := fun right => L.Z ∘ lensTransition ρ q.c₁ q.C₁ (jL right)
+    let upper := fun right => U.Z ∘ lensTransition ρ q.c₁ q.C₁ (jU right)
+    ∃ (stopL stopU : Bool → ℝ) (M : Bool → D8StoppedLipParent → CauchyAnalyticSource)
+      (R : ∀ right j, CauchyPhysicalNativeArcRefinement (M right j)) (N : Set ℂ),
+      let Lip := fun right =>
+        openedLipWalk (lower right) (graphPoint (G right)) (upper right)
+          (sL right) (stopL right) lL (-lU) (sU right) (stopU right) ''
+            Icc 0 ((stopL right-sL right)+((-lU)-lL)+(stopU right-sU right))
+      let RR := CauchyPhysicalNativeCells.stoppedContourParents E M (fun right j => (R right j).cells)
+      let A := CauchyPhysicalNativeCells.physicalSource RR
+      let ε := d8StoppedContourOrientation circle (fun _ => d8StoppedLipParent_direction)
+      let carrier := (⋃ tip, d8StoppedCircleRayCarrier E tip) ∪ (⋃ right, Lip right)
+      (∀ right, Lip right =
+        ((d8StoppedCollarCarrier E false right ∪ d8StoppedCollarCarrier E true right) ∪
+          ⋃ j, (M right j).closedSource)) ∧
+      (∀ right, stopL right ∈ Ioo q.lower q.upper ∧ stopU right ∈ Ioo q.lower q.upper) ∧
+      N.Finite ∧
+      (∀ i j, i ≠ j →
+        ((d8StoppedContourSource E M) i).closedSource ∩
+          ((d8StoppedContourSource E M) j).closedSource ⊆ N) ∧
+      (CauchyPhysicalNativeCells.contactNodes RR N).Finite ∧
+      (∀ i : CauchyPhysicalNativeCells.Index RR,
+        ∀ᵐ s ∂volume.restrict (A i).support,
+        (A i).point s ∈ carrier \ CauchyPhysicalNativeCells.contactNodes RR N ∧
+        ∀ τ : ℝ, τ = 1 ∨ τ = -1 → ∀ᶠ h in 𝓝[>] (0:ℝ),
+          (A i).point s+((((ε i.1*τ)*h:ℝ):ℂ)*I)*(A i).tangent s ∉ carrier) ∧
+      (∀ right, D8StoppedLipLabelCarriers (M right) L.Z U.Z ρ q.c₁ q.C₁ (stopL right) (stopU right)
+        (jL right) (jU right) (gL right) (c right) (gU right) lL rL (-rU) (-lU)) ∧
+      (∀ right par : Bool,
+        (R right (.inl (false,par))).StoppedRadialLiteral L (jL right) par ρ q.c₁ q.C₁ (stopL right) ∧
+        (R right (.inl (true,par))).StoppedRadialLiteral U (jU right) par ρ q.c₁ q.C₁ (stopU right)) ∧
+      (∀ right (j : Option Bool), 0 ≤ (R right (.inr j)).length ∧ (R right (.inr j)).length ≤ ρ) ∧
+      (∀ right, 2*(q.C₁*ρ) ≤ stopL right ∧ 2*(q.C₁*ρ) ≤ stopU right) := by
+  classical
+  intro χ hχL hχU w yL yU lL aL rL lU aU rU xL xU gL gU c G hBand jL jU sL sU lower upper
+  have hBank (right : Bool) := d8ActualStoppedLip_nativeSourceCoverWithLabels hE₀ hX hp
+    U L DU DL hA hB hDepth hLower hUpper hρ hdlo hdhi hSmall E right hZL hZU hρL hρU
+    (hCollarL (jL right)) (hCollarU (jU right)) hχL hχU
+  choose stopL stopU M hSL hSU hInj hLabels hG hLip using hBank
+  let Lip := fun right =>
+    openedLipWalk (lower right) (graphPoint (G right)) (upper right)
+      (sL right) (stopL right) lL (-lU) (sU right) (stopU right) ''
+        Icc 0 ((stopL right-sL right)+((-lU)-lL)+(stopU right-sU right))
+  have hRByBank (right : Bool) :
+      ∃ W : ∀ j, CauchyPhysicalNativeArcRefinement (M right j),
+        (∀ par : Bool,
+          (W (.inl (false,par))).StoppedRadialLiteral L (jL right) par ρ q.c₁ q.C₁ (stopL right) ∧
+          (W (.inl (true,par))).StoppedRadialLiteral U (jU right) par ρ q.c₁ q.C₁ (stopU right)) ∧
+        (∀ j : Option Bool, 0 ≤ (W (.inr j)).length ∧ (W (.inr j)).length ≤ ρ) := by
+    obtain ⟨_,_,RC,_,_,_,hRC,hRM⟩ :=
+      d8ActualStoppedLip_nativeRefinementsWithArcChartsAndLiteralRadialParents hE₀ hX hR₀ hp U L DU DL
+        hA hB hDepth hLower hUpper hρ hR hdlo hdhi hSmall
+        ⟨(hSL right).2.1.le,(hSL right).1.2.le⟩ ⟨(hSU right).2.1.le,(hSU right).1.2.le⟩
+        right (M right) hχL hχU (hLabels right)
+    exact ⟨RC,hRC,hRM⟩
+  choose R hRLit hRLen using hRByBank
+  obtain ⟨N,hN,hParent⟩ := d8ActualStoppedContour_has_finiteParentContacts E U L DU DL
+    hA hB hoU hoL hLinU hLinL hZU hZL hρU hρL hCollarU hCollarL hDepth hρ
+      hdlo hdhi hSmall hCbig hρδ hClear hχL hχU M Lip hLip stopL stopU hBand hLabels hSL hSU
+  refine ⟨stopL,stopU,M,R,N,hLip,(fun right => ⟨(hSL right).1,(hSU right).1⟩),hN,hParent,?_,?_,hLabels,hRLit,hRLen,?_⟩
+  · exact CauchyPhysicalNativeCells.contactNodes_finite _ hN
+  · exact d8StoppedContour_nativeRefined_directed_traceSchedule E M Lip circle
+      (fun _ => d8StoppedLipParent_direction) hCircle hLip (fun right j => (R right j).cells) N hN hParent
+  · intro right
+    exact ⟨(hSL right).2.1.le,(hSU right).2.1.le⟩
+
+set_option maxHeartbeats 1500000 in
+theorem d8ActualStoppedContour_nativeDirectedGeometryWithArcChartsAndOperatorReceipts
+    {C E₀ X R₀ : ℝ} (hE₀ : 0 ≤ E₀) (hX : RightAnchor C E₀ X) (hR₀ : 0 < R₀)
+    {p : PhaseParameterVector} (hp : p ∈ saddleParamDomain C E₀)
+    {q : Scales} (E : Bool → CauchyLensEndpointAssemblyData)
+    {FU FU₁ FU₂ FL FL₁ FL₂ : ℂ → ℂ} {ρ dhi dlo : ℝ}
+    (U : PhysicalEndpointInverseCertificate (E true).chart.tip FU q.R q.S dlo dhi q.K)
+    (L : PhysicalEndpointInverseCertificate (E false).chart.tip FL q.R q.S dlo dhi q.K)
+    (DU : Chart q (E true).chart.tip (fun z => FU (z-(E true).chart.tip)) FU₁ FU₂ U.Z U.Z₁ 1)
+    (DL : Chart q (E false).chart.tip (fun z => FL (z-(E false).chart.tip)) FL₁ FL₂ L.Z L.Z₁ (-1))
+    (hA : (E true).chart.tip.im = p 1) (hB : (E false).chart.tip.im = -(p 1))
+    (hoU : (E true).o = I) (hoL : (E false).o = -I)
+    (hLinU : (E true).chart.linear = U.Z₁ 0) (hLinL : (E false).chart.linear = L.Z₁ 0)
+    (hZU : (E true).chart.Z = U.Z) (hZL : (E false).chart.Z = L.Z)
+    (hρU : (E true).ρ = ρ) (hρL : (E false).ρ = ρ)
+    (hCollarU : ∀ j, ((E true).collar j).stop = q.C₁*ρ)
+    (hCollarL : ∀ j, ((E false).collar j).stop = q.C₁*ρ)
+    (hDepth : q.V*q.S ≤ p 1)
+    (hLower : -(p 1) ≤ (L.Z (-(q.t₀:ℂ))).im)
+    (hUpper : (U.Z (-(q.t₀:ℂ))).im ≤ p 1)
+    (hρ : ρ ∈ Ioc 0 q.ρmax) (hR : ρ ≤ R₀)
+    (hdlo : 0 < dlo) (hdhi : 0 < dhi)
+    (hSmall : 2*q.c₁ ≤ q.C₁) (hCbig : 2*dhi ≤ q.C₁)
+    (hρδ : ρ < q.my*q.t₀) (hClear : q.V*(2*(q.C₁*ρ)) < q.my*q.t₀)
+    (circle : Bool → ℝ) (hCircle : ∀ tip, circle tip = 1 ∨ circle tip = -1) :
+    let χ := closedZeroCoordinate (p 0) (p 1) (p 2) (p 3) (p 4) (p 5) (p 6) X
+    (∀ t ∈ Icc q.t₀ q.t₁, graphPoint χ (L.Z (-(t:ℂ))).im = L.Z (-(t:ℂ))) →
+    (∀ t ∈ Icc q.t₀ q.t₁, graphPoint χ (U.Z (-(t:ℂ))).im = U.Z (-(t:ℂ))) →
+    let w := d8AxisFixedWidth q
+    let yL := (L.Z (-(q.t₀:ℂ))).im
+    let yU := ((d8ConjugateChartFn U.Z) (-(q.t₀:ℂ))).im
+    let lL := yL+w
+    let aL := yL+2*w
+    let rL := yL+4*w
+    let lU := yU+w
+    let aU := yU+2*w
+    let rU := yU+4*w
+    let xL := fun right => d8ActualOldHorizontalBank q L.Z false right ρ
+    let xU := fun right u => d8ActualOldHorizontalBank q U.Z true right ρ (-u)
+    let gL := fun right => joinedPhysical lL rL aL w ρ right χ (xL right)
+    let gU := fun right y => joinedPhysical lU rU aU w ρ right (fun u => χ (-u)) (xU right) (-y)
+    let c := fun right y => χ y+sideSign right*ρ
+    let G := fun right => d8LipMiddleAbscissa rL (-rU) (gL right) (c right) (gU right)
+    (Icc lL (-lU) ⊆ Icc (-(p 1)+q.my*q.t₀) (p 1-q.my*q.t₀)) →
+    let jL := endpointLensUpper false
+    let jU := endpointLensUpper true
+    let sL := fun right => ((E false).collar (jL right)).start
+    let sU := fun right => ((E true).collar (jU right)).start
+    let lower := fun right => L.Z ∘ lensTransition ρ q.c₁ q.C₁ (jL right)
+    let upper := fun right => U.Z ∘ lensTransition ρ q.c₁ q.C₁ (jU right)
+    ∃ (stopL stopU : Bool → ℝ) (M : Bool → D8StoppedLipParent → CauchyAnalyticSource)
+      (R : ∀ right j, CauchyPhysicalNativeArcRefinement (M right j)) (N : Set ℂ),
+      let Lip := fun right =>
+        openedLipWalk (lower right) (graphPoint (G right)) (upper right)
+          (sL right) (stopL right) lL (-lU) (sU right) (stopU right) ''
+            Icc 0 ((stopL right-sL right)+((-lU)-lL)+(stopU right-sU right))
+      let RR := CauchyPhysicalNativeCells.stoppedContourParents E M (fun right j => (R right j).cells)
+      let A := CauchyPhysicalNativeCells.physicalSource RR
+      let ε := d8StoppedContourOrientation circle (fun _ => d8StoppedLipParent_direction)
+      let carrier := (⋃ tip, d8StoppedCircleRayCarrier E tip) ∪ (⋃ right, Lip right)
+      (∀ right, Lip right =
+        ((d8StoppedCollarCarrier E false right ∪ d8StoppedCollarCarrier E true right) ∪
+          ⋃ j, (M right j).closedSource)) ∧
+      (∀ right, stopL right ∈ Ioo q.lower q.upper ∧ stopU right ∈ Ioo q.lower q.upper) ∧
+      (CauchyPhysicalNativeCells.contactNodes RR N).Finite ∧
+      (∀ i : CauchyPhysicalNativeCells.Index RR,
+        ∀ᵐ s ∂volume.restrict (A i).support,
+        (A i).point s ∈ carrier \ CauchyPhysicalNativeCells.contactNodes RR N ∧
+        ∀ τ : ℝ, τ = 1 ∨ τ = -1 → ∀ᶠ h in 𝓝[>] (0:ℝ),
+          (A i).point s+((((ε i.1*τ)*h:ℝ):ℂ)*I)*(A i).tangent s ∉ carrier) ∧
+      (∀ right, D8StoppedLipLabelCarriers (M right) L.Z U.Z ρ q.c₁ q.C₁ (stopL right) (stopU right)
+        (jL right) (jU right) (gL right) (c right) (gU right) lL rL (-rU) (-lU)) ∧
+      (∀ right par : Bool,
+        (R right (.inl (false,par))).StoppedRadialLiteral L (jL right) par ρ q.c₁ q.C₁ (stopL right) ∧
+        (R right (.inl (true,par))).StoppedRadialLiteral U (jU right) par ρ q.c₁ q.C₁ (stopU right)) ∧
+      (∀ right (j : Option Bool), 0 ≤ (R right (.inr j)).length ∧ (R right (.inr j)).length ≤ ρ) ∧
+      (∀ right, 2*(q.C₁*ρ) ≤ stopL right ∧ 2*(q.C₁*ρ) ≤ stopU right) := by
+  intro χ hχL hχU w yL yU lL aL rL lU aU rU xL xU gL gU c G hBand jL jU sL sU lower upper
+  obtain ⟨stopL,stopU,M,R,N,hLip,hEnds,_,_,hN,hNorm,hLabels,hRadial,hMiddle,hStop⟩ :=
+    d8ActualStoppedContour_nativeDirectedGeometryWithParentContacts
+      hE₀ hX hR₀ hp E U L DU DL hA hB hoU hoL hLinU hLinL hZU hZL hρU hρL
+      hCollarU hCollarL hDepth hLower hUpper hρ hR hdlo hdhi hSmall hCbig hρδ hClear
+      circle hCircle hχL hχU hBand
+  exact ⟨stopL,stopU,M,R,N,hLip,hEnds,hN,hNorm,hLabels,hRadial,hMiddle,hStop⟩
+
+set_option maxHeartbeats 1500000 in
+theorem d8ActualStoppedContour_nativeDirectedGeometryWithArcCharts
+    {C E₀ X R₀ : ℝ} (hE₀ : 0 ≤ E₀) (hX : RightAnchor C E₀ X) (hR₀ : 0 < R₀)
+    {p : PhaseParameterVector} (hp : p ∈ saddleParamDomain C E₀)
+    {q : Scales} (E : Bool → CauchyLensEndpointAssemblyData)
+    {FU FU₁ FU₂ FL FL₁ FL₂ : ℂ → ℂ} {ρ dhi dlo : ℝ}
+    (U : PhysicalEndpointInverseCertificate (E true).chart.tip FU q.R q.S dlo dhi q.K)
+    (L : PhysicalEndpointInverseCertificate (E false).chart.tip FL q.R q.S dlo dhi q.K)
+    (DU : Chart q (E true).chart.tip (fun z => FU (z-(E true).chart.tip)) FU₁ FU₂ U.Z U.Z₁ 1)
+    (DL : Chart q (E false).chart.tip (fun z => FL (z-(E false).chart.tip)) FL₁ FL₂ L.Z L.Z₁ (-1))
+    (hA : (E true).chart.tip.im = p 1) (hB : (E false).chart.tip.im = -(p 1))
+    (hoU : (E true).o = I) (hoL : (E false).o = -I)
+    (hLinU : (E true).chart.linear = U.Z₁ 0) (hLinL : (E false).chart.linear = L.Z₁ 0)
+    (hZU : (E true).chart.Z = U.Z) (hZL : (E false).chart.Z = L.Z)
+    (hρU : (E true).ρ = ρ) (hρL : (E false).ρ = ρ)
+    (hCollarU : ∀ j, ((E true).collar j).stop = q.C₁*ρ)
+    (hCollarL : ∀ j, ((E false).collar j).stop = q.C₁*ρ)
+    (hDepth : q.V*q.S ≤ p 1)
+    (hLower : -(p 1) ≤ (L.Z (-(q.t₀:ℂ))).im)
+    (hUpper : (U.Z (-(q.t₀:ℂ))).im ≤ p 1)
+    (hρ : ρ ∈ Ioc 0 q.ρmax) (hR : ρ ≤ R₀)
+    (hdlo : 0 < dlo) (hdhi : 0 < dhi)
+    (hSmall : 2*q.c₁ ≤ q.C₁) (hCbig : 2*dhi ≤ q.C₁)
+    (hρδ : ρ < q.my*q.t₀) (hClear : q.V*(2*(q.C₁*ρ)) < q.my*q.t₀)
+    (circle : Bool → ℝ) (hCircle : ∀ tip, circle tip = 1 ∨ circle tip = -1) :
+    let χ := closedZeroCoordinate (p 0) (p 1) (p 2) (p 3) (p 4) (p 5) (p 6) X
+    (∀ t ∈ Icc q.t₀ q.t₁, graphPoint χ (L.Z (-(t:ℂ))).im = L.Z (-(t:ℂ))) →
+    (∀ t ∈ Icc q.t₀ q.t₁, graphPoint χ (U.Z (-(t:ℂ))).im = U.Z (-(t:ℂ))) →
+    let w := d8AxisFixedWidth q
+    let yL := (L.Z (-(q.t₀:ℂ))).im
+    let yU := ((d8ConjugateChartFn U.Z) (-(q.t₀:ℂ))).im
+    let lL := yL+w
+    let aL := yL+2*w
+    let rL := yL+4*w
+    let lU := yU+w
+    let aU := yU+2*w
+    let rU := yU+4*w
+    let xL := fun right => d8ActualOldHorizontalBank q L.Z false right ρ
+    let xU := fun right u => d8ActualOldHorizontalBank q U.Z true right ρ (-u)
+    let gL := fun right => joinedPhysical lL rL aL w ρ right χ (xL right)
+    let gU := fun right y => joinedPhysical lU rU aU w ρ right (fun u => χ (-u)) (xU right) (-y)
+    let c := fun right y => χ y+sideSign right*ρ
+    let G := fun right => d8LipMiddleAbscissa rL (-rU) (gL right) (c right) (gU right)
+    (Icc lL (-lU) ⊆ Icc (-(p 1)+q.my*q.t₀) (p 1-q.my*q.t₀)) →
+    let jL := endpointLensUpper false
+    let jU := endpointLensUpper true
+    let sL := fun right => ((E false).collar (jL right)).start
+    let sU := fun right => ((E true).collar (jU right)).start
+    let lower := fun right => L.Z ∘ lensTransition ρ q.c₁ q.C₁ (jL right)
+    let upper := fun right => U.Z ∘ lensTransition ρ q.c₁ q.C₁ (jU right)
+    ∃ (stopL stopU : Bool → ℝ) (M : Bool → D8StoppedLipParent → CauchyAnalyticSource)
+      (R : ∀ right j, CauchyPhysicalNativeArcRefinement (M right j)) (N : Set ℂ),
+      let Lip := fun right =>
+        openedLipWalk (lower right) (graphPoint (G right)) (upper right)
+          (sL right) (stopL right) lL (-lU) (sU right) (stopU right) ''
+            Icc 0 ((stopL right-sL right)+((-lU)-lL)+(stopU right-sU right))
+      let RR := CauchyPhysicalNativeCells.stoppedContourParents E M (fun right j => (R right j).cells)
+      let A := CauchyPhysicalNativeCells.physicalSource RR
+      let ε := d8StoppedContourOrientation circle (fun _ => d8StoppedLipParent_direction)
+      let carrier := (⋃ tip, d8StoppedCircleRayCarrier E tip) ∪ (⋃ right, Lip right)
+      (∀ right, Lip right =
+        ((d8StoppedCollarCarrier E false right ∪ d8StoppedCollarCarrier E true right) ∪
+          ⋃ j, (M right j).closedSource)) ∧
+      (∀ right, stopL right ∈ Ioo q.lower q.upper ∧ stopU right ∈ Ioo q.lower q.upper) ∧
+      (CauchyPhysicalNativeCells.contactNodes RR N).Finite ∧
+      (∀ i : CauchyPhysicalNativeCells.Index RR,
+        ∀ᵐ s ∂volume.restrict (A i).support,
+        (A i).point s ∈ carrier \ CauchyPhysicalNativeCells.contactNodes RR N ∧
+        ∀ τ : ℝ, τ = 1 ∨ τ = -1 → ∀ᶠ h in 𝓝[>] (0:ℝ),
+          (A i).point s+((((ε i.1*τ)*h:ℝ):ℂ)*I)*(A i).tangent s ∉ carrier) := by
+  intro χ hχL hχU w yL yU lL aL rL lU aU rU xL xU gL gU c G hBand jL jU sL sU lower upper
+  obtain ⟨stopL,stopU,M,R,N,hLip,hEnds,hN,hNorm,_,_,_,_⟩ :=
+    d8ActualStoppedContour_nativeDirectedGeometryWithArcChartsAndOperatorReceipts
+      hE₀ hX hR₀ hp E U L DU DL hA hB hoU hoL hLinU hLinL hZU hZL hρU hρL
+      hCollarU hCollarL hDepth hLower hUpper hρ hR hdlo hdhi hSmall hCbig hρδ hClear
+      circle hCircle hχL hχU hBand
+  exact ⟨stopL,stopU,M,R,N,hLip,hEnds,hN,hNorm⟩
+
+/- Geometric projection retaining the existing public signature. -/
+set_option maxHeartbeats 1500000 in
+theorem d8ActualStoppedContour_nativeDirectedGeometry
+    {C E₀ X R₀ : ℝ} (hE₀ : 0 ≤ E₀) (hX : RightAnchor C E₀ X) (hR₀ : 0 < R₀)
+    {p : PhaseParameterVector} (hp : p ∈ saddleParamDomain C E₀)
+    {q : Scales} (E : Bool → CauchyLensEndpointAssemblyData)
+    {FU FU₁ FU₂ FL FL₁ FL₂ : ℂ → ℂ} {ρ dhi dlo : ℝ}
+    (U : PhysicalEndpointInverseCertificate (E true).chart.tip FU q.R q.S dlo dhi q.K)
+    (L : PhysicalEndpointInverseCertificate (E false).chart.tip FL q.R q.S dlo dhi q.K)
+    (DU : Chart q (E true).chart.tip (fun z => FU (z-(E true).chart.tip)) FU₁ FU₂ U.Z U.Z₁ 1)
+    (DL : Chart q (E false).chart.tip (fun z => FL (z-(E false).chart.tip)) FL₁ FL₂ L.Z L.Z₁ (-1))
+    (hA : (E true).chart.tip.im = p 1) (hB : (E false).chart.tip.im = -(p 1))
+    (hoU : (E true).o = I) (hoL : (E false).o = -I)
+    (hLinU : (E true).chart.linear = U.Z₁ 0) (hLinL : (E false).chart.linear = L.Z₁ 0)
+    (hZU : (E true).chart.Z = U.Z) (hZL : (E false).chart.Z = L.Z)
+    (hρU : (E true).ρ = ρ) (hρL : (E false).ρ = ρ)
+    (hCollarU : ∀ j, ((E true).collar j).stop = q.C₁*ρ)
+    (hCollarL : ∀ j, ((E false).collar j).stop = q.C₁*ρ)
+    (hDepth : q.V*q.S ≤ p 1)
+    (hLower : -(p 1) ≤ (L.Z (-(q.t₀:ℂ))).im)
+    (hUpper : (U.Z (-(q.t₀:ℂ))).im ≤ p 1)
+    (hρ : ρ ∈ Ioc 0 q.ρmax) (hR : ρ ≤ R₀)
+    (hdlo : 0 < dlo) (hdhi : 0 < dhi)
+    (hSmall : 2*q.c₁ ≤ q.C₁) (hCbig : 2*dhi ≤ q.C₁)
+    (hρδ : ρ < q.my*q.t₀) (hClear : q.V*(2*(q.C₁*ρ)) < q.my*q.t₀)
+    (circle : Bool → ℝ) (hCircle : ∀ tip, circle tip = 1 ∨ circle tip = -1) :
+    let χ := closedZeroCoordinate (p 0) (p 1) (p 2) (p 3) (p 4) (p 5) (p 6) X
+    (∀ t ∈ Icc q.t₀ q.t₁, graphPoint χ (L.Z (-(t:ℂ))).im = L.Z (-(t:ℂ))) →
+    (∀ t ∈ Icc q.t₀ q.t₁, graphPoint χ (U.Z (-(t:ℂ))).im = U.Z (-(t:ℂ))) →
+    let w := d8AxisFixedWidth q
+    let yL := (L.Z (-(q.t₀:ℂ))).im
+    let yU := ((d8ConjugateChartFn U.Z) (-(q.t₀:ℂ))).im
+    let lL := yL+w
+    let aL := yL+2*w
+    let rL := yL+4*w
+    let lU := yU+w
+    let aU := yU+2*w
+    let rU := yU+4*w
+    let xL := fun right => d8ActualOldHorizontalBank q L.Z false right ρ
+    let xU := fun right u => d8ActualOldHorizontalBank q U.Z true right ρ (-u)
+    let gL := fun right => joinedPhysical lL rL aL w ρ right χ (xL right)
+    let gU := fun right y => joinedPhysical lU rU aU w ρ right (fun u => χ (-u)) (xU right) (-y)
+    let c := fun right y => χ y+sideSign right*ρ
+    let G := fun right => d8LipMiddleAbscissa rL (-rU) (gL right) (c right) (gU right)
+    (Icc lL (-lU) ⊆ Icc (-(p 1)+q.my*q.t₀) (p 1-q.my*q.t₀)) →
+    let jL := endpointLensUpper false
+    let jU := endpointLensUpper true
+    let sL := fun right => ((E false).collar (jL right)).start
+    let sU := fun right => ((E true).collar (jU right)).start
+    let lower := fun right => L.Z ∘ lensTransition ρ q.c₁ q.C₁ (jL right)
+    let upper := fun right => U.Z ∘ lensTransition ρ q.c₁ q.C₁ (jU right)
+    ∃ (stopL stopU : Bool → ℝ) (M : Bool → D8StoppedLipParent → CauchyAnalyticSource)
+      (R : ∀ right j, CauchyPhysicalNativeCells (M right j)) (N : Set ℂ),
+      let Lip := fun right =>
+        openedLipWalk (lower right) (graphPoint (G right)) (upper right)
+          (sL right) (stopL right) lL (-lU) (sU right) (stopU right) ''
+            Icc 0 ((stopL right-sL right)+((-lU)-lL)+(stopU right-sU right))
+      let RR := CauchyPhysicalNativeCells.stoppedContourParents E M R
+      let A := CauchyPhysicalNativeCells.physicalSource RR
+      let ε := d8StoppedContourOrientation circle (fun _ => d8StoppedLipParent_direction)
+      let carrier := (⋃ tip, d8StoppedCircleRayCarrier E tip) ∪ (⋃ right, Lip right)
+      (∀ right, Lip right =
+        ((d8StoppedCollarCarrier E false right ∪ d8StoppedCollarCarrier E true right) ∪
+          ⋃ j, (M right j).closedSource)) ∧
+      (∀ right, stopL right ∈ Ioo q.lower q.upper ∧ stopU right ∈ Ioo q.lower q.upper) ∧
+      (CauchyPhysicalNativeCells.contactNodes RR N).Finite ∧
+      (∀ i : CauchyPhysicalNativeCells.Index RR,
+        ∀ᵐ s ∂volume.restrict (A i).support,
+        (A i).point s ∈ carrier \ CauchyPhysicalNativeCells.contactNodes RR N ∧
+        ∀ τ : ℝ, τ = 1 ∨ τ = -1 → ∀ᶠ h in 𝓝[>] (0:ℝ),
+          (A i).point s+((((ε i.1*τ)*h:ℝ):ℂ)*I)*(A i).tangent s ∉ carrier) := by
+  intro χ hχL hχU w yL yU lL aL rL lU aU rU xL xU gL gU c G hBand jL jU sL sU lower upper
+  obtain ⟨stopL,stopU,M,R,N,hLip,hEnds,hN,hNorm⟩ :=
+    d8ActualStoppedContour_nativeDirectedGeometryWithArcCharts hE₀ hX hR₀ hp E U L DU DL hA hB hoU hoL hLinU hLinL hZU hZL hρU hρL
+      hCollarU hCollarL hDepth hLower hUpper hρ hR hdlo hdhi hSmall hCbig hρδ hClear
+      circle hCircle hχL hχU hBand
+  exact ⟨stopL,stopU,M,(fun right j => (R right j).cells),N,hLip,hEnds,hN,hNorm⟩
+
+end Nuttall.DeficitI
+
+#print axioms Nuttall.DeficitI.d8ActualStoppedContour_nativeDirectedGeometryWithParentContacts
+#print axioms Nuttall.DeficitI.d8ActualStoppedContour_nativeDirectedGeometryWithArcChartsAndOperatorReceipts
