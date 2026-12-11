@@ -138,5 +138,5 @@ O fb41316e12013e45858e55f4b364af9918082c64 Nuttall/DeficitICauchyLensPhysicalSub
 O 6a2dd8aba817720498951d640feb9814958471e2 Nuttall/DeficitICauchyNativeCellDiagonal.lean .ci-source/ci/deficit-i-d-actual-native-cell-construction-diagonal/Nuttall/DeficitICauchyNativeCellDiagonal.lean
 O 2adeb730281a0129c76a7ab418f649d5e013a11f Nuttall/DeficitICauchyLensEndpointAssembly.lean .ci-source/ci/deficit-i-d-actual-native-matrix-assembly/Nuttall/DeficitICauchyLensEndpointAssembly.lean
 O 58313d3c3e14f5ccd870dd88baca2bdfbb51e407 Nuttall/DeficitICauchyNativeFrameDiagonalRow.lean .ci-source/ci/deficit-i-d-actual-native-row-and-cell-count/Nuttall/DeficitICauchyNativeFrameDiagonalRow.lean
-O ac743e25add1a78acdc3d159f7bdd1106db61403 Nuttall/DeficitICauchyActualRefinedDiagonalFamily.lean .ci-source/ci/deficit-i-d-actual-native-matrix-assembly/Nuttall/DeficitICauchyActualRefinedDiagonalFamily.lean
+O 60379e24b81e1208b6d40cb62459967a90f2ac99 Nuttall/DeficitICauchyActualRefinedDiagonalFamily.lean .ci-source/ci/deficit-i-d-actual-native-matrix-assembly/Nuttall/DeficitICauchyActualRefinedDiagonalFamily.lean
 O dc35eee3e3f490d62030774db7a7c66cda5eddfc Nuttall/DeficitICauchyActualRefinedMatrixAssembly.lean .ci-source/ci/deficit-i-d-actual-native-matrix-assembly/Nuttall/DeficitICauchyActualRefinedMatrixAssembly.lean

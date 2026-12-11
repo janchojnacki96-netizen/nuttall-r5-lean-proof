@@ -45,7 +45,7 @@ theorem d8StoppedArcDiagonal_norm_le {ι : Type*} (E : Bool → CauchyLensEndpoi
   rcases i with ⟨p,k⟩
   rcases p with ⟨tip,p⟩|⟨right,p⟩
   · exact ((E tip).diagonal_norm_le hε hτ h p).trans (hFrame tip)
-  · exact (finiteDiagonal_norm_le ((R right p).chart k).shortData hε hτ h).trans hB
+  · exact (CauchyLensEndpointAssemblyData.finiteDiagonal_norm_le ((R right p).chart k).shortData hε hτ h).trans hB
 
 theorem d8StoppedArcDiagonal_strongLimit {ι : Type*} (E : Bool → CauchyLensEndpointAssemblyData)
     (M : Bool → ι → CauchyAnalyticSource) (R : D8StoppedArcRefinement M)
@@ -65,7 +65,7 @@ theorem d8StoppedArcDiagonal_jump {ι : Type*} (E : Bool → CauchyLensEndpointA
   rcases i with ⟨p,k⟩
   rcases p with ⟨tip,p⟩|⟨right,p⟩
   · exact (E tip).diagonal_jump hε p
-  · exact finiteDiagonal_jump ((R right p).chart k).shortData hε
+  · exact CauchyLensEndpointAssemblyData.finiteDiagonal_jump ((R right p).chart k).shortData hε
 
 theorem d8StoppedArcProjection_ae {ι : Type*} (E : Bool → CauchyLensEndpointAssemblyData)
     (M : Bool → ι → CauchyAnalyticSource) (R : D8StoppedArcRefinement M)

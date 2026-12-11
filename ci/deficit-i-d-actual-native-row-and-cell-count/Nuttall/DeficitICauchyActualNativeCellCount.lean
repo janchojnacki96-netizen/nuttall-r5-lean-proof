@@ -28,7 +28,9 @@ theorem d8StoppedContour_nativeCellCount
     Fintype.sum_prod_type,hFrame]
   have hSum : (∑ _tip : Bool, ∑ _k : CauchyLensEndpointPiece, (1 : ℕ)) = 54 := by
     simp [Finset.sum_const,h27,Fintype.card_bool]
-  rw [hSum]
+  have hSum' : (∑ _tip : Bool, ((∑ _k : Fin 24, (1 : ℕ)) + ∑ _k : Option Bool, (1 : ℕ))) = 54 := by
+    simpa only [Fintype.sum_sum_type] using hSum
+  rw [hSum']
 
 theorem d8StoppedContour_nativeCellCount_scaled
     {P : D8StoppedContourIndex ((Bool × Bool) ⊕ Option Bool) → CauchyAnalyticSource}
@@ -62,7 +64,7 @@ theorem d8StoppedContour_nativeCellCount_scaled
         exact_mod_cast d8StoppedContour_nativeCellCount R hFrame
     _ ≤ 54+2*(2*T+2*(Q/ρ)+2*(S/ρ)+J/ρ) := add_le_add_left hSum _
     _ = (54+4*T)+(4*Q+4*S+2*J)/ρ := by ring
-    _ ≤ (54+4*T)*(R₀/ρ)+(4*Q+4*S+2*J)/ρ := add_le_add_right hFront _
+    _ ≤ (54+4*T)*(R₀/ρ)+(4*Q+4*S+2*J)/ρ := by linarith only [hFront]
     _ = ((54+4*T)*R₀+4*Q+4*S+2*J)/ρ := by ring
 
 end Nuttall.DeficitI
