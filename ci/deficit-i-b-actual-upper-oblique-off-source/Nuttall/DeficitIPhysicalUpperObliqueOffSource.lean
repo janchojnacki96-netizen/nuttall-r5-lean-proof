@@ -31,7 +31,7 @@ theorem physical_upper_oblique_off_original_source
       change (cartPoint (χ y) y).im ∈ Icc (-b) b ∧
         (cartPoint (χ y) y).re = χ (cartPoint (χ y) y).im
       simp only [cartPoint_im,cartPoint_re]
-      exact ⟨⟨hInt.1.le,hInt.2.le⟩,rfl⟩
+      exact ⟨⟨hInt.1.le,hInt.2.le⟩,True.intro⟩
     have hZ : D.Z l = cartPoint (χ y) y := by
       simpa only [physicalMomentPoint,if_pos hInt] using hy.symm
     exact hOff (by rw [hZ]; exact H')

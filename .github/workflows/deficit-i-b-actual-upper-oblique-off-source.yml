@@ -44,7 +44,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalUpperObliqueOffSource.lean"
           src=".ci-source/ci/deficit-i-b-actual-upper-oblique-off-source/Nuttall/DeficitIPhysicalUpperObliqueOffSource.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = fd3eb1f8aba5b489e554a5f22877922b078c2f1d
+          test "$(git hash-object "$src")" = 0f6fe92d66cd7648c27f6511148b99f761d331bb
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
