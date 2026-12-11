@@ -36,16 +36,16 @@ theorem actual_stopped_strict_max_turn_local_horizontal_clip
     let z₀ := P t₀
     let RR := CauchyPhysicalNativeCells.stoppedContourParents E M RC
     let A := CauchyPhysicalNativeCells.physicalSource RR
-    let Σ := ⋃ i, (A i).closedSource
+    let carrier := ⋃ i, (A i).closedSource
     z₀∉N → z₀∉K →
     StrictMonoOn H (Icc L t₀) → StrictAntiOn H (Icc t₀ R) →
     ∃ δ>0,
       (closedBall z₀ δ ∩ K=∅) ∧
-      (∀ z∈closedBall z₀ δ, z∈Σ ↔ z∈P '' Ioo L R) ∧
+      (∀ z∈closedBall z₀ δ, z∈carrier ↔ z∈P '' Ioo L R) ∧
       (∀ x∈Icc (z₀.re-δ/4) (z₀.re+δ/4), ∀ y∈Icc (z₀.im-δ/4) (z₀.im+δ/4),
         (x:ℂ)+(y:ℂ)*I∈closedBall z₀ δ) ∧
-      (∀ z∈closedBall z₀ δ, z₀.im<z.im → z∉Σ) := by
-  intro J P H z₀ RR A Σ hzN hzK hInc hDec
+      (∀ z∈closedBall z₀ δ, z₀.im<z.im → z∉carrier) := by
+  intro J P H z₀ RR A carrier hzN hzK hInc hDec
   have hC₁ : 0<q.C₁ := q.c₁_pos.trans_le (by linarith only [hsmall,q.c₁_pos])
   have hModel (t : ℝ) (ht : t∈J) :
       ‖lensTransition ρ q.c₁ q.C₁ side t‖=t ∧
@@ -92,7 +92,7 @@ theorem actual_stopped_strict_max_turn_local_horizontal_clip
     have e : z ∈ closedBall z₀ δ ∩ (K ∪ Fremote) := ⟨hz,hb⟩
     rw [hClean] at e
     exact e
-  have hLocal (z : ℂ) (hz : z∈closedBall z₀ δ) : z∈Σ ↔ z∈P '' Ioo L R := by
+  have hLocal (z : ℂ) (hz : z∈closedBall z₀ δ) : z∈carrier ↔ z∈P '' Ioo L R := by
     change (z∈⋃ i, (A i).closedSource) ↔ z∈P '' Ioo L R
     rw [hIso z hz,hExact]
     constructor
