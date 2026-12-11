@@ -43,3 +43,6 @@ O 7ee69a0b35496980f147fbec1e30d2b1eca3ed86 Nuttall/DeficitICauchyLensAddedOpposi
 O d5c5a8abde03d84182880984d7279c66b02c81f0 Nuttall/DeficitICauchyLensAddedOppositeFrame.lean .ci-source/ci/deficit-i-d-lens-added-opposite-frame/Nuttall/DeficitICauchyLensAddedOppositeFrame.lean
 O 9c58f303375c1707050cd4ac1bff56dc59760142 Nuttall/DeficitICauchyActualOppositeFrameRadialBlocks.lean .ci-source/ci/deficit-i-d-opposite-frame-radial-native/Nuttall/DeficitICauchyActualOppositeFrameRadialBlocks.lean
 O bc4acddcd4b2ff6f42a163d78da20c5ceb17cd96 Nuttall/DeficitICauchyActualNativeRadialCellLength.lean .ci-source/ci/deficit-i-d-actual-frame-middle-and-opposite-radial/Nuttall/DeficitICauchyActualNativeRadialCellLength.lean
+C 3f00de897ed3f584388475672f7988c0c61b8253 Nuttall/DeficitILensCommonCollar.lean .ci-C/Nuttall/DeficitILensCommonCollar.lean
+C 204af6ac7715140ec13e3799b543765776100a1f Nuttall/DeficitILensPhysicalOrientation.lean .ci-C/Nuttall/DeficitILensPhysicalOrientation.lean
+C 32879239ce754ead52acf5f2f1dbb30466c6ace5 Nuttall/DeficitILensHorizontalOverlap.lean .ci-C/Nuttall/DeficitILensHorizontalOverlap.lean
