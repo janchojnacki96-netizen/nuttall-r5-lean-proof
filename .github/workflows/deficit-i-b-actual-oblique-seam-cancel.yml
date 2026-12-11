@@ -49,7 +49,7 @@ jobs:
           path="Nuttall/DeficitIPhysicalObliqueSeamCancel.lean"
           src=".ci-source/ci/deficit-i-b-actual-oblique-seam-cancel/Nuttall/DeficitIPhysicalObliqueSeamCancel.lean"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 7e27b080f9e013681eb61b6059ab60c8f997d99e
+          test "$(git hash-object "$src")" = f7dab11403af5fb35a9ce930d2f523ef2b38f6dd
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

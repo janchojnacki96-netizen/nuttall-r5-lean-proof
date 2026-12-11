@@ -40,9 +40,11 @@ theorem physicalOblique_YUS_jump (upper : Bool) (q : ℕ) (ell G f φ Y₁ Y₂ 
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply,Fin.sum_univ_two,e,lowerObliqueJump,
       Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,hK]
-  · rw [(H true).1,(H false).1,(H false).2]
+  · change S true 0 0 = S false 0 0 * 1 + S false 0 1 * K
+    rw [e true 0, e false 0, e false 1, (H true).1, (H false).1, (H false).2]
     cases upper <;> simp [physicalUpperObliqueRegion,physicalSLensCoefficient,K] <;> ring
-  · rw [(H true).2,(H false).2]
+  · change S true 0 1 = S false 0 0 * 0 + S false 0 1 * 1
+    rw [e true 1, e false 1, (H true).2, (H false).2]
     ring
 
 /-- The common Airy tail on either actual oblique ray has exactly the
@@ -100,8 +102,9 @@ theorem physicalOblique_H_cancel (upper : Bool) (q : ℕ)
     simp [J,Ji,lowerObliqueJump,Matrix.mul_fin_two,Matrix.one_fin_two]
   have hInv : (A false * J)⁻¹ = Ji * (A false)⁻¹ := by
     apply Matrix.inv_eq_right_inv
-    rw [← Matrix.mul_assoc, Matrix.mul_assoc (A false) J Ji, hj, Matrix.mul_one,
-      Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hP)]
+    rw [← Matrix.mul_assoc, Matrix.mul_assoc (A false) J Ji, hj, Matrix.mul_one]
+    have hPminus : IsUnit (A false).det := isUnit_iff_ne_zero.mpr hP
+    exact Matrix.mul_nonsing_inv (A false) hPminus
   rw [hs,hA,hInv,← Matrix.mul_assoc,Matrix.mul_assoc (S false) J Ji,hj,Matrix.mul_one]
 
 end
