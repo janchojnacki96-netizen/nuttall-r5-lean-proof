@@ -88,8 +88,9 @@ private theorem cauchySourceTransform_hasDerivAt_of_gap_l1
     have H := (((hasDerivAt_const z (γ y)).sub (hasDerivAt_id z)).inv hNZ).const_mul (g y)
     simpa only [F,F',zero_sub,neg_neg,div_eq_mul_inv,neg_div,mul_comm (g y),
       Pi.sub_apply,id_eq,Pi.inv_apply,one_mul] using H
-  exact hasDerivAt_integral_of_dominated_loc_of_deriv_le hB
-    (Eventually.of_forall hF) hI hF' hDom (hg.norm.div_const ((δ/2)^2)) hDeriv
+  have hMain := (hasDerivAt_integral_of_dominated_loc_of_deriv_le hB
+    (Eventually.of_forall hF) hI hF' hDom (hg.norm.div_const ((δ/2)^2)) hDeriv).2
+  simpa only [cauchySourceTransform,F,F'] using hMain
 
 private theorem physicalMellinY₂_eq_parts_of_integrable
     {q p : ℕ} {a b d ε : ℝ} {χ : ℝ→ℝ} (c : Fin p → ℂ)
