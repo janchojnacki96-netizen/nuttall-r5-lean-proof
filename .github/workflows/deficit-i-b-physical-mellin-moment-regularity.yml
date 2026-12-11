@@ -52,11 +52,12 @@ jobs:
           path="Nuttall/DeficitIMellinPhysicalMomentRegularity.lean"
           src=".ci-source/ci/deficit-i-b-physical-mellin-moment-regularity/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "2bfe915ad8deee86d6608a72c3c747cdfe912435"
+          test "$(git hash-object "$src")" = "7846c11c26b1b135c08eb4c27968d4d11825319e"
           test "$(git hash-object Nuttall/DeficitIMellinWeight.lean)" = eae9d5cca42ac0d73a3ee77f9121f61ef00c7d85
           test "$(git hash-object Nuttall/DeficitIMellinMoments.lean)" = 339250368b2d6c57639b2e4c2468e0b14e8c05dc
           test "$(git hash-object Nuttall/DeficitIOuterLog.lean)" = d248067a07ddc23ec66cd693a73f7ebbe7b2431e
           test "$(git hash-object Nuttall/DeficitIPhaseParameters.lean)" = 4e784c9089c60fd68b9432d53ba4a830cb80103a
+          test "$(git hash-object Nuttall/DeficitISzegoPhysicalTube.lean)" = de926f831d7d62d7592e603f88c8543de986be13
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

@@ -2,6 +2,7 @@ import Nuttall.DeficitIMellinPhysicalVerticalMoments
 import Nuttall.DeficitICauchyRayScaledMellinAdapter
 import Nuttall.DeficitIPhysicalMomentPrimitive
 import Nuttall.DeficitISzegoLocalTubeBound
+import Nuttall.DeficitISzegoPhysicalTube
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Tactic
 
