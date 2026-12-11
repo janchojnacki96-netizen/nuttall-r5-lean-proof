@@ -108,8 +108,9 @@ theorem conservativeOn_of_continuous_vertical_seam
     rw [← hHoriz z.im left_mem_uIcc,← hHoriz w.im right_mem_uIcc]
     have hSum := congrArg₂ (·+·) left_zero right_zero
     rw [zero_add] at hSum
-    abel_nf at hSum ⊢
-    exact hSum
+    rw [← hSum]
+    simp only [add_comm]
+    abel
   intro z w hRect
   rcases le_total z.re w.re with h | h
   · exact hOrdered z w h hRect
@@ -127,6 +128,7 @@ theorem differentiableOn_of_continuous_vertical_seam
   (Complex.isConservativeOn_and_continuousOn_iff_isDifferentiableOn hU).mp
     ⟨conservativeOn_of_continuous_vertical_seam hc hW hE,hc⟩
 
+end
 end
 end Nuttall.DeficitI
 

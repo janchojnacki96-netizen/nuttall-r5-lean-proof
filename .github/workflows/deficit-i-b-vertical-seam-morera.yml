@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIVerticalSeamMorera.lean"
           src=".ci-source/ci/deficit-i-b-vertical-seam-morera/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = c3c94748e394a89eb7d0ec96301a1656888bc407
+          test "$(git hash-object "$src")" = 2f9c237617b812508285c9e8cd60a0eb5b686487
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
