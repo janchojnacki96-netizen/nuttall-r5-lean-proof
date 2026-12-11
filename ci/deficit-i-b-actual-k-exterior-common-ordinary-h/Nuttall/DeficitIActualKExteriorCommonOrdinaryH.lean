@@ -134,7 +134,7 @@ theorem actual_K_exterior_common_ordinary_H
       physicalMellinLensRow region q p a b u h R lam d ε χ c ell w =
       (![P.eval w*(t w)⁻¹+(Y w 1*t w)*physicalSLensCoefficient region q (f w) (φ w),
          Y w 1*t w] : Row2) := by
-    have H := actualMellin_lensRow_eq_rawYUSRow hq τ hX c
+    have H := actualMellin_lensRow_eq_rawYUSRow (u:=u) (h:=h) (R:=R) (lam:=lam) hq τ hX c
       (fun s hs => (hRight s hs).le) hClearA region ell w
     rw [H]
     obtain ⟨h0,h1⟩ := physicalYUSRow_entries region q ell

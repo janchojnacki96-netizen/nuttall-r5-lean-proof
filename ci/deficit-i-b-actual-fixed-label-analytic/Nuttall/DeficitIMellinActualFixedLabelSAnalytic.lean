@@ -57,7 +57,10 @@ theorem actual_mellin_fixed_lensRow_entry_analyticAt_nonreal_off_source
     | some side =>
         cases side with
         | false => simpa only [physicalSLensCoefficient] using hβ
-        | true => simpa only [physicalSLensCoefficient] using hβ.neg
+        | true =>
+            apply hβ.neg.congr
+            exact Filter.Eventually.of_forall (fun z => by
+              simp only [Pi.neg_apply,physicalSLensCoefficient])
   have hY₁ : AnalyticAt ℂ (fun z => Y z 0) w := by
     simp only [Y,physicalHomogeneousY_first]
     exact (AnalyticOnNhd.eval_polynomial (𝕜:=ℂ) (kernelPolynomial c)) w (mem_univ _)
@@ -65,7 +68,7 @@ theorem actual_mellin_fixed_lensRow_entry_analyticAt_nonreal_off_source
     fun z hz => (physicalY2_hasDerivAt_off_actual_source c hb hχ hEnds hz hg).differentiableAt.differentiableWithinAt
   have hY₂ : AnalyticAt ℂ (fun z => Y z 1) w :=
     hYd.analyticOnNhd (physicalMomentPoint_isClosed_range hχ hEnds).isOpen_compl w hSource
-  have hEq (z : ℂ) := actualMellin_lensRow_eq_rawYUSRow hq τ hX c
+  have hEq (z : ℂ) := actualMellin_lensRow_eq_rawYUSRow (u:=u) (h:=h) (R:=R) (lam:=lam) hq τ hX c
     (fun y hy => (hRight y hy).le) hA region ell z
   simp_rw [hEq]
   fin_cases j

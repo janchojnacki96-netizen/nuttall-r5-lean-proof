@@ -51,8 +51,14 @@ theorem actual_physical_turn_finite_height_critical
     have hm : AnalyticAt ℝ ew t :=
       analyticLensTurnModel_analyticAt side hd.ne' (htPos t ht).ne' hGuard
     have hZ : AnalyticAt ℂ Z (ew t) := hZA _ (by rw [hE t ht]; exact hModel t ht)
-    exact (Complex.imCLM.analyticAt (Z (ew t))).comp (hZ.restrictScalars.comp hm)
-  have hEq (t : ℝ) (ht : t∈J) : H t=h t := by simp only [H,h,hE t ht]
+    let Zew : ℝ → ℂ := fun x => Z (ew x)
+    have hZw : AnalyticAt ℝ Zew t := hZ.restrictScalars.comp hm
+    have him : AnalyticAt ℝ (fun z : ℂ => z.im) (Zew t) := Complex.imCLM.analyticAt _
+    change AnalyticAt ℝ ((fun z : ℂ => z.im) ∘ Zew) t
+    exact him.comp hZw
+  have hEq (t : ℝ) (ht : t∈J) : H t=h t := by
+    change (Z (ew t)).im = (Z (w t)).im
+    rw [hE t ht]
   have hWithin (t : ℝ) (ht : t∈J) : UniqueDiffWithinAt ℝ J t :=
     uniqueDiffOn_Icc hLeft t ht
   have hDerEq (t : ℝ) (ht : t∈J) : deriv H t=deriv h t := by
@@ -84,7 +90,7 @@ theorem actual_physical_turn_finite_height_critical
       intro hZero
       have ht := D.vertical (ball_subset_closedBall (hModel r hr))
       rw [hZero,mul_zero] at ht
-      exact q.my_pos.not_le ht
+      exact (not_le_of_gt q.my_pos) ht
     have hrad : 0<r^2-(q.c₁*ρ)^2 := by
       have h1 : q.c₁*ρ<r := by dsimp only [r]; linarith only [hcD,hcρ,hd]
       have hm := mul_pos (sub_pos.mpr h1) (add_pos (htPos r hr) hcρ)
