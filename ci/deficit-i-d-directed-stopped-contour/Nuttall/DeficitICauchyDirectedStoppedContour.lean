@@ -111,7 +111,7 @@ theorem d8StoppedContour_closedSources_eq {ι : Type*}
       exact mem_iUnion_of_mem (.inl (tip,j)) hj
     · obtain ⟨bank,hBank⟩ := mem_iUnion.mp hB
       rw [hLip bank] at hBank
-      rcases hBank with (hF|hU)|⟨k,hk⟩
+      rcases hBank with (hF|hU)|hRest
       · refine mem_iUnion_of_mem (.inl (false,.inr (some (Bool.xor false bank)))) ?_
         change z ∈ ((E false).analyticSource (.inr (some (Bool.xor false bank)))).closedSource
         rw [(E false).collar_closedSource]
@@ -120,7 +120,8 @@ theorem d8StoppedContour_closedSources_eq {ι : Type*}
         change z ∈ ((E true).analyticSource (.inr (some (Bool.xor true bank)))).closedSource
         rw [(E true).collar_closedSource]
         exact hU
-      · exact mem_iUnion_of_mem (.inr (bank,k)) hk
+      · obtain ⟨k,hk⟩ := mem_iUnion.mp hRest
+        exact mem_iUnion_of_mem (.inr (bank,k)) hk
 
 /-- Native injectivity, not global injectivity of the padded map,
 makes the pullback of physical finite nodes Lebesgue-null. -/
@@ -130,11 +131,14 @@ theorem CauchyAnalyticSource.ae_closedSource_diff_finite_nodes
     ∀ᵐ s ∂volume.restrict A.support, A.point s ∈ A.closedSource \ N := by
   let P := A.support ∩ A.point ⁻¹' N
   have hSub : P ⊆ A.support := fun _ hs => hs.1
-  have hP : P.Finite := Set.Finite.of_injOn
-    (fun _ hs => hs.2) (hInj.mono hSub) hN
+  have hMap : MapsTo A.point P N := fun _ hs => hs.2
+  have hP : P.Finite := Set.Finite.of_injOn hMap (hInj.mono hSub) hN
   have hZero : ∀ᵐ s ∂(volume : Measure ℝ), s∉P := by
     apply ae_iff.mpr
-    simpa only [not_not] using hP.measure_zero (volume : Measure ℝ)
+    change (volume : Measure ℝ) {s : ℝ | ¬ s ∉ P} = 0
+    have hSet : {s : ℝ | ¬ s ∉ P} = P := by ext s; simp
+    rw [hSet]
+    exact hP.measure_zero (volume : Measure ℝ)
   have hZ : ∀ᵐ s ∂volume.restrict A.support, s∉P := ae_restrict_of_ae hZero
   filter_upwards [ae_restrict_mem A.support_measurable,hZ] with s hs hNot
   refine ⟨subset_closure ⟨s,hs,rfl⟩,?_⟩
@@ -153,18 +157,18 @@ theorem d8StoppedContour_directed_traceSchedule
       ((d8StoppedCollarCarrier E false bank ∪ d8StoppedCollarCarrier E true bank) ∪
         ⋃ j, (M bank j).closedSource))
     (N : Set ℂ) (hN : N.Finite) :
-    let A := d8StoppedContourSource E M
-    let ε := d8StoppedContourOrientation circle kind
-    let Σ := (⋃ tip, d8StoppedCircleRayCarrier E tip) ∪ (⋃ bank, Lip bank)
+    let A := d8StoppedContourSource E M;
+    let ε := d8StoppedContourOrientation circle kind;
+    let carrier := (⋃ tip, d8StoppedCircleRayCarrier E tip) ∪ (⋃ bank, Lip bank);
     (∀ i, InjOn (A i).point (A i).support) →
     (∀ i j, i≠j → (A i).closedSource ∩ (A j).closedSource ⊆ N) →
     (∀ i, ∀ᵐ s ∂volume.restrict (A i).support,
       ∀ h : ℝ, h≠0 → (A i).point s+(h:ℂ)*I*(A i).tangent s∉(A i).closedSource) →
-    ∀ i, ∀ᵐ s ∂volume.restrict (A i).support, (A i).point s ∈ Σ \ N ∧
+    ∀ i, ∀ᵐ s ∂volume.restrict (A i).support, (A i).point s ∈ carrier \ N ∧
       ∀ τ : ℝ, τ=1 ∨ τ= -1 → ∀ᶠ h in 𝓝[>] (0:ℝ),
-        (A i).point s+((((ε i*τ)*h:ℝ):ℂ)*I)*(A i).tangent s ∉ Σ := by
-  intro A ε Σ hInj hContact hDiag i
-  have hΣ : (⋃ k, (A k).closedSource) = Σ := d8StoppedContour_closedSources_eq E M Lip hLip
+        (A i).point s+((((ε i*τ)*h:ℝ):ℂ)*I)*(A i).tangent s ∉ carrier := by
+  intro A ε carrier hInj hContact hDiag i
+  have hCarrier : (⋃ k, (A k).closedSource) = carrier := d8StoppedContour_closedSources_eq E M Lip hLip
   have hp := (A i).ae_closedSource_diff_finite_nodes hN (hInj i)
   have hOff (j : D8StoppedContourIndex ι) (hj : j≠i) :
       ∀ᵐ s ∂volume.restrict (A i).support, (A i).point s∉(A j).closedSource := by
@@ -175,10 +179,10 @@ theorem d8StoppedContour_directed_traceSchedule
     rcases H with H|H <;> rw [H] <;> norm_num
   have hPos := cauchyFiniteSources_normal_eventuallyOffContour A ε 1 i hε (by norm_num) (hDiag i) hOff
   have hNeg := cauchyFiniteSources_normal_eventuallyOffContour A ε (-1) i hε (by norm_num) (hDiag i) hOff
-  rw [hΣ] at hPos hNeg
+  rw [hCarrier] at hPos hNeg
   filter_upwards [hp,hPos,hNeg] with s hs hP hM
   refine ⟨⟨?_,hs.2⟩,?_⟩
-  · rw [← hΣ]
+  · rw [← hCarrier]
     exact mem_iUnion_of_mem i hs.1
   · intro τ hτ
     rcases hτ with rfl|rfl

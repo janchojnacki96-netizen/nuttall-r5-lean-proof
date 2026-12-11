@@ -60,12 +60,10 @@ theorem actual_d7_circle_delta_arclength_measurable_bound
   have hγ (θ : ℝ) : ContinuousAt γ θ := by
     have hc := (hasDerivAt_circleMap (0:ℂ) ρ θ).continuousAt
     cases lower
-    · simpa only [γ,Bool.false_eq_true,ite_false,cauchyD8UpperCircle,cauchyCirclePoint] using
-        (continuousAt_const.add (continuousAt_const.mul hc) :
-          ContinuousAt (fun t => cauchyD8CircleCenter a b+Complex.I*circleMap 0 ρ t) θ)
-    · simpa only [γ,ite_true,cauchyD8LowerCircle,cauchyCirclePoint] using
-        (continuousAt_const.add (continuousAt_const.mul hc) :
-          ContinuousAt (fun t => cauchyD8CircleCenter a (-b)+(-Complex.I)*circleMap 0 ρ t) θ)
+    · change ContinuousAt (fun t => cauchyD8CircleCenter a b+Complex.I*circleMap 0 ρ t) θ
+      exact continuousAt_const.add (continuousAt_const.mul hc)
+    · change ContinuousAt (fun t => cauchyD8CircleCenter a (-b)+(-Complex.I)*circleMap 0 ρ t) θ
+      exact continuousAt_const.add (continuousAt_const.mul hc)
   have hPoint (θ : ℝ) (hθ : θ∈good) :
       ContinuousAt Δ θ ∧ ‖Δ θ‖≤2*(d7CircleConstant c K W M/(q*ρ^2)) := by
     let v := γ θ
@@ -112,7 +110,7 @@ theorem actual_d7_circle_delta_arclength_measurable_bound
       MeasurableSet (Ico (0:ℝ) (2*Real.pi))),hbad.countable.ae_notMem (volume.restrict turn)]
         with θ ht hb
     exact ⟨ht,hb⟩
-  have hGoodAE : ∀ᵐ θ ∂μ, θ∈good := ae_smul_measure hGoodBase (ENNReal.ofReal ρ)
+  have hGoodAE : ∀ᵐ θ ∂μ, θ∈good := Measure.ae_smul_measure hGoodBase (ENNReal.ofReal ρ)
   refine ⟨?_,hGoodAE.mono (fun θ hθ => (hPoint θ hθ).2)⟩
   have hm : Measurable (good.piecewise Δ (fun _ => (0:Mat))) :=
     hOn.measurable_piecewise continuousOn_const hGoodMeas
