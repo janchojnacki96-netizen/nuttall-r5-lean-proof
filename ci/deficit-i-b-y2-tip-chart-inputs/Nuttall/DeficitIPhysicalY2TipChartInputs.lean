@@ -22,9 +22,9 @@ theorem physicalY2_closedZero_tangent_bounds {C E X : ℝ} (hE : 0 ≤ E)
     0 < b ∧ ContinuousOn χ (Icc (-b) b) ∧
       (χ (-b) = a ∧ χ b = a) ∧
       (∀ y ∈ Ioo (-b) b, HasDerivAt χ (deriv χ y) y) ∧
-      ∃ M ≥ 1, (∀ y ∈ Icc (-b) b, ‖(deriv χ y:ℂ)+I‖ ≤ M) ∧
+      ∃ M ≥ 1, (∀ y ∈ Icc (-b) b, ‖((deriv χ y : ℝ) : ℂ)+I‖ ≤ M) ∧
         ∀ u v : ℝ, -b ≤ u → u ≤ v → v ≤ b →
-          IntervalIntegrable (fun y => (deriv χ y:ℂ)+I) volume u v := by
+          IntervalIntegrable (fun y => ((deriv χ y : ℝ) : ℂ)+I) volume u v := by
   intro a b χ
   have H := saddleParamDomain_inputs hE hp
   have hb : 0 < b := H.1.b_pos
@@ -43,7 +43,7 @@ theorem physicalY2_closedZero_tangent_bounds {C E X : ℝ} (hE : 0 ≤ E)
   let M := M₀ + 1
   have hM₀ : 0 ≤ M₀ := hB.le.trans (le_max_left _ _)
   have hM : 1 ≤ M := by dsimp [M]; linarith
-  have hcap (y : ℝ) (hy : y ∈ Icc (-b) b) : ‖(deriv χ y:ℂ)+I‖ ≤ M := by
+  have hcap (y : ℝ) (hy : y ∈ Icc (-b) b) : ‖((deriv χ y : ℝ) : ℂ)+I‖ ≤ M := by
     have hj : |deriv χ y| ≤ M₀ := by
       rcases lt_or_eq_of_le hy.1 with hL | he
       · rcases lt_or_eq_of_le hy.2 with hR | he
@@ -58,8 +58,8 @@ theorem physicalY2_closedZero_tangent_bounds {C E X : ℝ} (hE : 0 ≤ E)
     linarith
   refine ⟨M,hM,hcap,?_⟩
   intro u v hu huv hv
-  have hm : Measurable (fun y => (deriv χ y:ℂ)+I) :=
-    (Complex.continuous_ofReal.measurable.comp (measurable_deriv χ)).add measurable_const
+  have hm : Measurable (fun y => ((deriv χ y : ℝ) : ℂ)+I) :=
+    (Complex.continuous_ofReal.measurable.comp (measurable_deriv (𝕜 := ℝ) (F := ℝ) χ)).add measurable_const
   rw [intervalIntegrable_iff_integrableOn_Icc_of_le huv (by finiteness)]
   have hConst : IntegrableOn (fun _ : ℝ => M) (Icc u v) :=
     (intervalIntegrable_iff_integrableOn_Icc_of_le huv (by finiteness)).mp intervalIntegrable_const

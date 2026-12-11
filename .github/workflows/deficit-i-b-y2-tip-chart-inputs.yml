@@ -50,7 +50,7 @@ jobs:
               stage deficit-i-b-c-physical-rows DeficitIPhysicalY2TipSplit b1932d407a06227ffa26e2f512ef6e6de4c40ce6
               stage deficit-i-b-y2-off-contour DeficitIPhysicalY2OffContour 104c4c8ce7db126ba3944650ac23b5ee06eba1b3
               test "$(git hash-object Nuttall/DeficitIRightStripGlobalGraphRegular.lean)" = 3b38ff19d780625175a3083a209e656606162e6e
-              stage deficit-i-b-y2-tip-chart-inputs DeficitIPhysicalY2TipChartInputs 273cee362616abe2ebb6a2e6077d671ac7019c5d
+              stage deficit-i-b-y2-tip-chart-inputs DeficitIPhysicalY2TipChartInputs fe0919c655f106fdb7be657bf3b624221f45d698
               ;;
             *) exit 1 ;;
           esac
@@ -73,7 +73,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-y2-tip-chart-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-y2-tip-chart-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
