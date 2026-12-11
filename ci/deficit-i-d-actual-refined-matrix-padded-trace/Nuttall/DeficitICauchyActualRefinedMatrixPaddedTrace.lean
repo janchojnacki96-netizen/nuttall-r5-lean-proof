@@ -61,7 +61,7 @@ theorem d8StoppedArcAssemble_representedFunction_normalRow_padded
     (T : ℝ → ℝ → CauchyPaddedBlocks (D8StoppedArcIndex E M R))
     (f : CauchyFiniteArcContourL2 (D8StoppedArcIndex E M R))
     (i : D8StoppedArcIndex E M R) {τ : ℝ} (hτ : τ = 1 ∨ τ = -1)
-    (Σ₀ : Set ℂ) (H : ℂ → ℂ) (g : ℝ → ℂ) :
+    (Sasm : Set ℂ) (H : ℂ → ℂ) (g : ℝ → ℂ) :
     let A := CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents E M R)
     let ε := fun j : D8StoppedArcIndex E M R => d8StoppedContourOrientation circle kind j.1
     let Z := fun (h s : ℝ) => (A i).point s+((((ε i*τ)*h:ℝ):ℂ)*I)*(A i).tangent s
@@ -70,15 +70,15 @@ theorem d8StoppedArcAssemble_representedFunction_normalRow_padded
     (∀ j, i ≠ j → CauchyEndpointBlockRep (A i).support (A j).support
       (A i).point (A j).point (A j).tangent (ε j:ℂ) (T 0 0 i j)) →
     (∀ j, i ≠ j → ∀ᵐ s ∂volume.restrict (A i).support, (A i).point s ∉ (A j).closedSource) →
-    (∀ z ∉ Σ₀, H z = ∑ j, (A j).apply (ε j:ℂ) (f.ofLp j) z) →
-    (∀ᵐ s ∂volume.restrict (A i).support, ∀ᶠ h in 𝓝[>] (0:ℝ), Z h s ∉ Σ₀) →
+    (∀ z ∉ Sasm, H z = ∑ j, (A j).apply (ε j:ℂ) (f.ofLp j) z) →
+    (∀ᵐ s ∂volume.restrict (A i).support, ∀ᶠ h in 𝓝[>] (0:ℝ), Z h s ∉ Sasm) →
     (∀ᵐ s ∂volume.restrict (A i).support, Tendsto
       (fun h => H (Z h s)) (𝓝[>] (0:ℝ)) (𝓝 (g s))) →
     (A i).support.indicator g =ᵐ[volume] ((cauchyContourAssemble (T 0 τ) f).ofLp i : ℝ → ℂ) := by
   intro A ε Z hDiag hConst hRep hAnch hH hMiss hNormal
   have hin := (ae_restrict_iff' (A i).support_measurable).1
     (d8StoppedArcAssemble_representedFunction_normalRow E M R circle kind hCircle T f i
-      hτ Σ₀ H g hDiag hConst hRep hAnch hH hMiss hNormal)
+      hτ Sasm H g hDiag hConst hRep hAnch hH hMiss hNormal)
   have hout (j : D8StoppedArcIndex E M R) :
       ∀ᵐ s ∂(volume : Measure ℝ), s ∉ (A i).support → T 0 τ i j (f.ofLp j) s = 0 := by
     by_cases hh : i = j

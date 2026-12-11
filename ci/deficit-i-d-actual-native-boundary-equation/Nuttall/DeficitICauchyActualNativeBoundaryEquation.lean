@@ -22,7 +22,7 @@ theorem d8StoppedArcAssemble_representedRow_boundaryEquation
     (hCircle : ∀ tip, circle tip = 1 ∨ circle tip = -1)
     (T : ℝ → ℝ → CauchyPaddedBlocks (D8StoppedArcIndex E M R))
     (g : D8TraceRows (D8StoppedArcIndex E M R) (Fin 2))
-    (Σ₀ : Set ℂ) (H : ℂ → D8Row)
+    (Sasm : Set ℂ) (H : ℂ → D8Row)
     (Hplus Hminus : D8StoppedArcIndex E M R → ℝ → D8Row)
     (Δ : D8StoppedArcIndex E M R → ℝ → D8JumpMatrix) :
     let A := CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents E M R)
@@ -35,8 +35,8 @@ theorem d8StoppedArcAssemble_representedRow_boundaryEquation
       (A i).point (A j).point (A j).tangent (ε j:ℂ) (T 0 0 i j)) →
     (∀ i j, i ≠ j → ∀ᵐ s ∂volume.restrict (A i).support, (A i).point s ∉ (A j).closedSource) →
     (∀ i, ∀ᵐ s ∂volume.restrict (A i).support, ∀ τ : ℝ, τ = 1 ∨ τ = -1 →
-      ∀ᶠ h in 𝓝[>] (0:ℝ), Z τ h i s ∉ Σ₀) →
-    (∀ k z, z ∉ Σ₀ → (H z).ofLp k =
+      ∀ᶠ h in 𝓝[>] (0:ℝ), Z τ h i s ∉ Sasm) →
+    (∀ k z, z ∉ Sasm → (H z).ofLp k =
       ∑ j, (A j).apply (ε j:ℂ) ((d8TraceRowCoordinate g k).ofLp j) z) →
     (∀ i k, ∀ᵐ s ∂volume.restrict (A i).support, Tendsto
       (fun h => (H (Z 1 h i s)).ofLp k) (𝓝[>] (0:ℝ)) (𝓝 ((Hplus i s).ofLp k))) →
@@ -51,20 +51,20 @@ theorem d8StoppedArcAssemble_representedRow_boundaryEquation
       (∀ i, (g.ofLp i : ℝ → D8Row) =ᵐ[volume] fun s => d8RowMul (h.ofLp i s) (Δ i s)) := by
   intro A ε Z hDiag hConst hRep hAnch hMiss hH hP hM hJump hSupported
   have hSide (i : D8StoppedArcIndex E M R) (τ : ℝ) (ht : τ = 1 ∨ τ = -1) :
-      ∀ᵐ s ∂volume.restrict (A i).support, ∀ᶠ h in 𝓝[>] (0:ℝ), Z τ h i s ∉ Σ₀ :=
+      ∀ᵐ s ∂volume.restrict (A i).support, ∀ᶠ h in 𝓝[>] (0:ℝ), Z τ h i s ∉ Sasm :=
     (hMiss i).mono fun s hs => hs τ ht
   have hPlus (i : D8StoppedArcIndex E M R) (k : Fin 2) :
       (A i).support.indicator (fun s => (Hplus i s).ofLp k) =ᵐ[volume]
         ((cauchyContourAssemble (T 0 1) (d8TraceRowCoordinate g k)).ofLp i : ℝ → ℂ) :=
     d8StoppedArcAssemble_representedFunction_normalRow_padded E M R circle kind hCircle T
-      (d8TraceRowCoordinate g k) i (Or.inl rfl) Σ₀ (fun z => (H z).ofLp k) (fun s => (Hplus i s).ofLp k)
+      (d8TraceRowCoordinate g k) i (Or.inl rfl) Sasm (fun z => (H z).ofLp k) (fun s => (Hplus i s).ofLp k)
       (fun h => hDiag h 1 i) (fun j hj => hConst 0 1 i j hj) (hRep i) (hAnch i)
       (hH k) (hSide i 1 (Or.inl rfl)) (hP i k)
   have hMinus (i : D8StoppedArcIndex E M R) (k : Fin 2) :
       (A i).support.indicator (fun s => (Hminus i s).ofLp k) =ᵐ[volume]
         ((cauchyContourAssemble (T 0 (-1)) (d8TraceRowCoordinate g k)).ofLp i : ℝ → ℂ) :=
     d8StoppedArcAssemble_representedFunction_normalRow_padded E M R circle kind hCircle T
-      (d8TraceRowCoordinate g k) i (Or.inr rfl) Σ₀ (fun z => (H z).ofLp k) (fun s => (Hminus i s).ofLp k)
+      (d8TraceRowCoordinate g k) i (Or.inr rfl) Sasm (fun z => (H z).ofLp k) (fun s => (Hminus i s).ofLp k)
       (fun h => hDiag h (-1) i) (fun j hj => hConst 0 (-1) i j hj) (hRep i) (hAnch i)
       (hH k) (hSide i (-1) (Or.inr rfl)) (hM i k)
   have hD (i : D8StoppedArcIndex E M R) :
