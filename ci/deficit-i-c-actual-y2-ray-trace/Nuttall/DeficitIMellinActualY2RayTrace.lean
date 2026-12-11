@@ -59,6 +59,7 @@ theorem physicalMellinSameRayCauchy_eq_complHeightPart
       intro hY
       apply hyS
       rcases hσ with hσ|hσ <;> rw [hσ] <;> linarith only [hY.1,hY.2]
+    change g y/(γ y-w)=Complex.I*F (V y)/(V y-w)
     rw [hV]
     simp only [γ,g,F,physicalMomentPoint,physicalMomentDensity,physicalMomentTangent,hyOut,if_false]
     ring

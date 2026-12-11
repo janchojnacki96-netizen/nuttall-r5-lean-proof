@@ -83,8 +83,12 @@ theorem physicalMellinOuterExponential_continuousAt_vertical
     ((continuousAt_const.sub continuousAt_id).add hTc).div_const _
   have hLogV : ContinuousAt (fun z => Complex.log (v z)) w :=
     (Complex.differentiableAt_log hVSlit).continuousAt.comp hv
+  have hOne : Tendsto (fun z : ℂ => 1-v z) (𝓝 w) (𝓝 (1-v w)) :=
+    (tendsto_const_nhds (x:=(1:ℂ))).sub hv.tendsto
+  have hLogAtOne : Tendsto Complex.log (𝓝 (1-v w)) (𝓝 (Complex.log (1-v w))) :=
+    (Complex.differentiableAt_log hOneSlit).continuousAt.tendsto
   have hLogOne : ContinuousAt (fun z => Complex.log (1-v z)) w :=
-    (Complex.differentiableAt_log hOneSlit).continuousAt.comp (continuousAt_const.sub hv)
+    hLogAtOne.comp hOne
   have hScale : ContinuousAt (fun z : ℂ => (2:ℂ)-(ε:ℂ)*z) w :=
     continuousAt_const.sub (continuousAt_const.mul continuousAt_id)
   have hG : ContinuousAt (fun z => localG u h R lam ε z (v z)) w := by

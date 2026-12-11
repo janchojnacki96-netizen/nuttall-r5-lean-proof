@@ -61,9 +61,11 @@ theorem actual_mellin_szegoFunction_analytic_off_cut
   have hKP : curvedCut b χ⊆P := by
     intro z hz
     have H := HT.cut_geometry.pointwise z hz
-    refine ⟨by linarith only [ha,H.1],?_⟩
-    rw [Metric.mem_ball,dist_zero_right]
-    linarith only [H.2.2]
+    refine ⟨?_,?_⟩
+    · change a/2<z.re
+      linarith only [ha,H.1]
+    · rw [Metric.mem_ball,dist_zero_right]
+      linarith only [H.2.2]
   have D : SzegoData a b Xr L C χ χ' (weightLog d) P :=
     ⟨HS.graph.height_pos,HS.graph.graph_value,HS.graph.graph_deriv,
       HS.graph.graph_deriv_cont,HS.graph.graph_cont,HS.graph.graph_deriv_bound,
@@ -107,9 +109,11 @@ theorem actual_mellin_outerModelInv_continuousAt_off_cut
   have hInvΓ : ContinuousAt (fun z : ℂ => (Γ z)⁻¹) w := hΓ.inv₀ hΓ₀
   have hGauge : ContinuousAt (fun z : ℂ => gaugeInv z) ((Γ w)⁻¹) :=
     defI_gaugeInv_continuousAt (z:=((Γ w)⁻¹)) (inv_ne_zero hΓ₀)
-  have hCompose : ContinuousAt ((fun z : ℂ => gaugeInv z) ∘ (fun z : ℂ => (Γ z)⁻¹)) w :=
-    hGauge.comp hInvΓ
-  have hGg : ContinuousAt (fun z : ℂ => gaugeInv ((Γ z)⁻¹)) w := hCompose
+  have hInvΓT : Tendsto (fun z : ℂ => (Γ z)⁻¹) (𝓝 w) (𝓝 ((Γ w)⁻¹)) := hInvΓ.tendsto
+  have hGaugeT : Tendsto gaugeInv (𝓝 ((Γ w)⁻¹)) (𝓝 (gaugeInv ((Γ w)⁻¹))) :=
+    hGauge.tendsto
+  have hGg : ContinuousAt (fun z : ℂ => gaugeInv ((Γ z)⁻¹)) w :=
+    hGaugeT.comp hInvΓT
   refine ⟨?_,outerModel_det _ _ _ hDinf hΓ₀ hD₀⟩
   change ContinuousAt (fun z => gaugeInv (D z)*outer0 ((Γ z)⁻¹)*gauge Dinf) w
   unfold outer0
