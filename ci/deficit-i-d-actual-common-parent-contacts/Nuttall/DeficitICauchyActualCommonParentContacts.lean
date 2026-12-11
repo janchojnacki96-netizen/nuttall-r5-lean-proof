@@ -159,24 +159,41 @@ theorem d8ActualStoppedContour_has_finiteParentContacts
   have hCircles (tip right : Bool) (k : Fin 24) :
       ((E tip).analyticSource (.inl k)).closedSource ∩ Lip right ⊆ {exit tip right} := by
     cases tip
-    · rw [hModel right]
-      have H' := d8ActualStoppedLip_each_nativeCircle_contact (E false) L DU (G := f right)
-        (jL right) (jU right) hZL (by rw [hρL]; exact hCollarL (jL right)) hTipsL hDepth
-        (Or.inr hB) hBand (by rwa [hρL]) (by rwa [hρL]) hdhi hSmall hCbig
-        ((htL right).2.trans hSup.le) (by rw [hρL]; exact (htL right).1)
-        (hsU right).1 (by rw [hρL]; exact (hsU right).2)
-        ((htU right).2.trans hSup.le) (by rw [hρL]; exact (htU right).1) k
-      simpa only [hρL,exit,if_false] using H'
-    · have hModelU : Lip right = (mU right ∪ mL right) ∪ J right := by
+    · let lipAt (r : ℝ) := ((L.Z '' modelSupport r q.c₁ q.C₁ (sL right) (stopL right) (jL right)) ∪
+          (U.Z '' modelSupport r q.c₁ q.C₁ (sU right) (stopU right) (jU right))) ∪ J right
+      have hEq : lipAt (E false).ρ = lipAt ρ := congrArg lipAt hρL
+      have hStopEq : ((E false).collar (jL right)).stop = q.C₁*(E false).ρ :=
+        (hCollarL (jL right)).trans (congrArg (fun r : ℝ => q.C₁*r) hρL).symm
+      have H' : ((E false).analyticSource (.inl k)).closedSource ∩ lipAt (E false).ρ ⊆
+          {L.Z (lensRay (jL right) (sL right))} :=
+        d8ActualStoppedLip_each_nativeCircle_contact (E false) L DU (G := f right)
+          (jL right) (jU right) hZL hStopEq hTipsL hDepth
+          (Or.inr hB) hBand (by rwa [hρL]) (by rwa [hρL]) hdhi hSmall hCbig
+          ((htL right).2.trans hSup.le) (by rw [hρL]; exact (htL right).1)
+          (hsU right).1 (by rw [hρL]; exact (hsU right).2)
+          ((htU right).2.trans hSup.le) (by rw [hρL]; exact (htU right).1) k
+      have hExit : exit false right = L.Z (lensRay (jL right) (sL right)) := by simp [exit]
+      rw [show Lip right = lipAt ρ from hModel right,← hEq,hExit]
+      exact H'
+    · let lipAt (r : ℝ) := ((U.Z '' modelSupport r q.c₁ q.C₁ (sU right) (stopU right) (jU right)) ∪
+          (L.Z '' modelSupport r q.c₁ q.C₁ (sL right) (stopL right) (jL right))) ∪ J right
+      have hModelU : Lip right = lipAt ρ := by
+        change Lip right = (mU right ∪ mL right) ∪ J right
         rw [hModel right,Set.union_comm (mL right) (mU right)]
-      rw [hModelU]
-      have H' := d8ActualStoppedLip_each_nativeCircle_contact (E true) U DL (G := f right)
-        (jU right) (jL right) hZU (by rw [hρU]; exact hCollarU (jU right)) hTipsU hDepth
-        (Or.inl hA) hBand (by rwa [hρU]) (by rwa [hρU]) hdhi hSmall hCbig
-        ((htU right).2.trans hSup.le) (by rw [hρU]; exact (htU right).1)
-        (hsL right).1 (by rw [hρU]; exact (hsL right).2)
-        ((htL right).2.trans hSup.le) (by rw [hρU]; exact (htL right).1) k
-      simpa only [hρU,exit,if_true] using H'
+      have hEq : lipAt (E true).ρ = lipAt ρ := congrArg lipAt hρU
+      have hStopEq : ((E true).collar (jU right)).stop = q.C₁*(E true).ρ :=
+        (hCollarU (jU right)).trans (congrArg (fun r : ℝ => q.C₁*r) hρU).symm
+      have H' : ((E true).analyticSource (.inl k)).closedSource ∩ lipAt (E true).ρ ⊆
+          {U.Z (lensRay (jU right) (sU right))} :=
+        d8ActualStoppedLip_each_nativeCircle_contact (E true) U DL (G := f right)
+          (jU right) (jL right) hZU hStopEq hTipsU hDepth
+          (Or.inl hA) hBand (by rwa [hρU]) (by rwa [hρU]) hdhi hSmall hCbig
+          ((htU right).2.trans hSup.le) (by rw [hρU]; exact (htU right).1)
+          (hsL right).1 (by rw [hρU]; exact (hsL right).2)
+          ((htL right).2.trans hSup.le) (by rw [hρU]; exact (htL right).1) k
+      have hExit : exit true right = U.Z (lensRay (jU right) (sU right)) := by simp [exit]
+      rw [hModelU,← hEq,hExit]
+      exact H'
   exact d8StoppedContour_finite_parentContacts E M Lip hLip NCont NCollar exit
     hNCont hNCollar hCont hCollar hOppLip hOppFrame hCircles hRays
 
