@@ -138,9 +138,9 @@ theorem physical_upper_vertical_P_rotational_traces
       (𝓝 (P₀ l₀*d7ExitShear (c l₀))) := hP.mul hE
   have hm : Tendsto P₀ (𝓝 l₀) (𝓝 (P₀ l₀)) := hP
   constructor
-  · simpa only [d7ShiftExit] using (hp.comp hRot).mono_left
+  · simpa [d7ShiftExit, Function.comp_def] using (hp.comp hRot).mono_left
       (nhdsWithin_le_nhds : 𝓝[>] (0:ℝ) ≤ 𝓝 0)
-  · simpa only [d7ShiftExit] using (hm.comp hRot).mono_left
+  · simpa [d7ShiftExit, Function.comp_def] using (hm.comp hRot).mono_left
       (nhdsWithin_le_nhds : 𝓝[<] (0:ℝ) ≤ 𝓝 0)
 
 end
