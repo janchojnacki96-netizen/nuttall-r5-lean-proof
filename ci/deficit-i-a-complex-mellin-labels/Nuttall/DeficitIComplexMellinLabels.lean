@@ -47,20 +47,20 @@ theorem eventually_complex1400_mellin_labels {k : ℝ}
     apply (div_le_iff₀ hqR).2
     calc
       (p:ℝ) ≤ (q:ℝ)+(⌊k*(q:ℝ)/Real.log q⌋₊:ℝ) := hprR
-      _ ≤ (q:ℝ)+k*(q:ℝ)/Real.log q := add_le_add_left hf _
+      _ ≤ (q:ℝ)+k*(q:ℝ)/Real.log q := add_le_add (le_refl (q:ℝ)) hf
       _ = (1+k/Real.log (q:ℝ))*(q:ℝ) := by ring
   have hlow : (1/2:ℝ)≤(p:ℝ)/(q:ℝ) :=
     (le_div_iff₀ hqR).2 (by linarith only [hqpR,hqR])
   have h3 : 3*p≤4*q := (Nat.mul_le_mul_left 3 hpr).trans hcap
   have h3R : (3:ℝ)*(p:ℝ)≤4*(q:ℝ) := by exact_mod_cast h3
-  have hλ₄ : (p:ℝ)/(q:ℝ)≤(4/3:ℝ) :=
+  have hLam₄ : (p:ℝ)/(q:ℝ)≤(4/3:ℝ) :=
     (div_le_iff₀ hqR).2 (by linarith only [h3R])
   have hDegree : (q:ℝ)*((p:ℝ)/(q:ℝ))=(p:ℝ) := by
     field_simp [hqR.ne'] <;> ring
   have hπ : Real.pi≤thetaScale t := by
     unfold thetaScale
     exact le_mul_of_one_le_right Real.pi_pos.le (Real.one_le_exp (by linarith only [ht]))
-  exact ⟨hq,hl,Real.pi_pos.trans_le hπ,rfl,hπ,hXU,hlow,hbound,hλ₄,hDegree⟩
+  exact ⟨hq,hl,Real.pi_pos.trans_le hπ,rfl,hπ,hXU,hlow,hbound,hLam₄,hDegree⟩
 
 end
 

@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIComplexMellinLabels.lean"
           src=".ci-source/ci/deficit-i-a-complex-mellin-labels/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "f7f4f7e43c797915dc9921054e69451b57da0d57"
+          test "$(git hash-object "$src")" = "69963429c60ed2203205ee145cf460e829c6c6c4"
           test "$(git hash-object Nuttall/DeficitIRegionCoverage.lean)" = 6407bcee21346b1ffefc7e2263faf0b5c5ae8e9d
           test "$(git hash-object Nuttall/ShiftedThetaAlgebra.lean)" = 32b903c1c8154a7f644ee5f4cbc91a0e6ad7f572
           cp -- "$src" "$path"
