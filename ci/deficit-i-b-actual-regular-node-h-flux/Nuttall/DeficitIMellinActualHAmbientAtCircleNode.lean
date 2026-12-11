@@ -2,12 +2,13 @@ import Nuttall.DeficitIActualSelectedD7InverseAmbientBound
 import Nuttall.DeficitIActualD7AmbientValueCaps
 import Nuttall.DeficitIPhysicalY2ActualCircleEnvelope
 import Nuttall.DeficitIMellinActualLensRowIdentity
+import Nuttall.DeficitIMellinActualExteriorRow
 
 namespace Nuttall.DeficitI
 open Complex Set Filter MeasureTheory TruncatedDeformation HomogeneousRow
 open CurvedRoot OuterLog LowerEndpointGraph PhysicalPhaseAdapter OuterModel
 open PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube SzegoInfinity
-open Airy Airy.Saddle OuterReflection CurvedQuarterRoot
+open Airy Airy.Saddle OuterReflection CurvedQuarterRoot OuterPhysicalPrefactor
 open scoped ComplexConjugate Topology Matrix Matrix.Norms.Operator
 noncomputable section
 
