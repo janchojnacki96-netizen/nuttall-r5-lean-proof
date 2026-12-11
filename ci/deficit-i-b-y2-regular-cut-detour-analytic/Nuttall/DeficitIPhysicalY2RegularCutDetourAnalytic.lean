@@ -58,20 +58,31 @@ theorem physical_regular_cut_detour_analytic
       AnalyticOnNhd ℂ (fun w => graphHorizontal (fun z => F z/(z-w)) y (χ y) (Q y)) V := by
     have hPath : Continuous (fun x : ℝ => cartPoint x y) := by unfold cartPoint; fun_prop
     have hFc : ContinuousOn (fun x => F (cartPoint x y)) (Icc (χ y) (Q y)) :=
-      hF.comp hPath.continuousOn (fun x hx => hFace (by simpa only [cartPoint_re,cartPoint_im] using And.intro hy hx))
-    exact detourInterval_analytic (by dsimp only [Q]; linarith [hδ])
-      hV (by positivity : 0 < η/2) hPath.measurable hFc (fun w hw x _ => hSep w hw x)
+      hF.comp hPath.continuousOn (fun x hx => hFace (by
+        change (cartPoint x y).im ∈ Icc L R ∧
+          (cartPoint x y).re ∈ Icc (χ (cartPoint x y).im) (Q (cartPoint x y).im)
+        rw [cartPoint_re,cartPoint_im]
+        exact ⟨hy,hx⟩))
+    have hA : AnalyticOnNhd ℂ
+        (fun w => ∫ x in χ y..Q y, F (cartPoint x y)/(cartPoint x y-w)) V :=
+      detourInterval_analytic (by dsimp only [Q]; linarith [hδ])
+        hV (by positivity : 0 < η/2) hPath.measurable hFc (fun w hw x _ => hSep w hw x)
+    simpa only [graphHorizontal,cartPoint,mul_comm Complex.I] using hA
   have hBot := hH L ⟨le_rfl,hlo⟩ (fun w hw => (hball w hw).2.2.1)
   have hTop := hH R ⟨hlo,le_rfl⟩ (fun w hw => (hball w hw).2.2.2.1)
   let γ : ℝ → ℂ := fun y => cartPoint (Q y) y
   have hγm : Measurable γ := by
     have hQ : Measurable Q := hχm.add measurable_const
-    exact (Complex.continuous_ofReal.measurable.comp hQ).add
-      (Complex.continuous_ofReal.measurable.mul measurable_const)
+    change Measurable (fun y : ℝ => (Q y : ℂ) + I * (y : ℂ))
+    have hi : Continuous (fun y : ℝ => I * (y : ℂ)) :=
+      continuous_const.mul Complex.continuous_ofReal
+    exact (Complex.continuous_ofReal.measurable.comp hQ).add hi.measurable
   have hγc : ContinuousOn γ (Icc L R) := by
     have hQ : ContinuousOn Q (Icc L R) := hχ.add continuousOn_const
-    exact (Complex.continuous_ofReal.comp_continuousOn hQ).add
-      (Complex.continuous_ofReal.continuousOn.mul continuousOn_const)
+    change ContinuousOn (fun y : ℝ => (Q y : ℂ) + I * (y : ℂ)) (Icc L R)
+    have hi : Continuous (fun y : ℝ => I * (y : ℂ)) :=
+      continuous_const.mul Complex.continuous_ofReal
+    exact (Complex.continuous_ofReal.comp_continuousOn hQ).add hi.continuousOn
   have hFc : ContinuousOn (fun y => F (γ y)) (Icc L R) := by
     apply hF.comp hγc
     intro y hy
@@ -85,7 +96,7 @@ theorem physical_regular_cut_detour_analytic
   have hG := detourInterval_analytic hlo hV (by positivity : 0 < δ/2) hγm hg
     (fun w hw y hy => (hball w hw).2.2.2.2 y hy)
   have hUp : AnalyticOnNhd ℂ (fun w => graphUpward (fun z => F z/(z-w)) L R Q χ') V := by
-    simpa only [graphUpward,γ,cartPoint,div_eq_mul_inv,mul_assoc] using hG
+    simpa only [graphUpward,γ,cartPoint,div_eq_mul_inv,mul_assoc,mul_comm Complex.I] using hG
   refine ⟨V,hV,Metric.mem_ball_self hs,?_⟩
   exact analyticOnNhd_const.mul ((hBot.sub hTop).add hUp)
 

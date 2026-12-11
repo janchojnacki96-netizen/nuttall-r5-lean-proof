@@ -51,7 +51,7 @@ jobs:
               stage deficit-i-b-y2-regular-cut-split DeficitIPhysicalY2RegularCutSplit b393b7ba1cb9e91e8cce59dd0c260e57dcac916b
               stage deficit-i-b-y2-regular-cut-clearance DeficitIPhysicalY2RegularCutClearance 7da8b7523b346161d9d146e8746bcd395ea72442
               stage deficit-i-b-cauchy-weighted-ae-derivative DeficitICauchyWeightedAEDerivative 3b1d772e5df91db52660dbc2eab31c034d6e2fed
-              stage deficit-i-b-y2-regular-cut-detour-analytic DeficitIPhysicalY2RegularCutDetourAnalytic cc05f5e08ee86c73827cfdf99328590b7342f333
+              stage deficit-i-b-y2-regular-cut-detour-analytic DeficitIPhysicalY2RegularCutDetourAnalytic 729c82fc65878822bd7df21b77eb1e2541deac12
               ;;
             *) exit 1 ;;
           esac
