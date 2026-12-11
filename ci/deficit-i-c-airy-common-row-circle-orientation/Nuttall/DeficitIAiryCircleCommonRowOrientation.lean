@@ -6,7 +6,7 @@ counterclockwise-circle choice when an inside/outside pair uses
 one common row S. No existence or limit of such a row is asserted. -/
 namespace Nuttall.DeficitI
 
-open Nuttall.DeficitI.Airy.Saddle Nuttall.DeficitI.JumpAlgebra
+open Nuttall.DeficitI.Airy Nuttall.DeficitI.Airy.Saddle Nuttall.DeficitI.JumpAlgebra
 open scoped Matrix
 
 noncomputable section
