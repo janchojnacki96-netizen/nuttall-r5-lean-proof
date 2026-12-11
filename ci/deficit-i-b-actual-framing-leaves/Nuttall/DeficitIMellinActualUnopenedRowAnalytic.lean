@@ -46,6 +46,9 @@ theorem actual_mellin_unopened_row_entry_analyticAt_off_source
     ext i
     rcases Fin.eq_zero_or_eq_succ i with h0|⟨k,h1⟩
     · subst i
+      change physicalYUSRow none q ell (G z) (Complex.exp (weightLog d z))
+        (phaseWithRoot a u h R lam ε z (curvedRoot a b χ z)) (Y z 0) (Y z 1) (0 : Fin 2) =
+        Y z 0*(E z)⁻¹
       simpa only [row,E,physicalSLensCoefficient,mul_zero,add_zero,Complex.exp_neg] using
         (physicalYUSRow_entries none q ell (G z) (Complex.exp (weightLog d z))
           (phaseWithRoot a u h R lam ε z (curvedRoot a b χ z)) (Y z 0) (Y z 1)).1

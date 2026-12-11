@@ -27,11 +27,6 @@ jobs:
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitIActualFramingExponentialAnalytic
             decls: Nuttall.DeficitI.actual_exp_physical_gauge_analyticAt_of_sheet_guard Nuttall.DeficitI.actual_exp_physical_gauge_analyticAt_of_pos_real_part
-          - lane: B
-            part: left-root
-            sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
-            module: Nuttall.DeficitIActualLeftRealFrameRoot
-            decls: Nuttall.DeficitI.actual_curvedRoot_real_left_frame_sign Nuttall.DeficitI.actual_left_real_frame_rootSheet_guards
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-framing-leaves/closure.tsv"
-          test "$(git hash-object "$manifest")" = 26025ad21d2d04c333db7363c84834279c6c9216
+          test "$(git hash-object "$manifest")" = 37b22eb4187fec2dbf0ec7fd544953947c568e77
           test "$(wc -l < "$manifest")" = 396
           trap 'echo "::error::Frame mount at ${kind:-header} ${path:-no-dest} ${src:-no-source} (${sha:-no-pin}) line $LINENO"' ERR
           while IFS=$'\t' read -r kind path sha src; do

@@ -29,7 +29,9 @@ theorem physical_horizontal_tip_halfcap_weighted_flux_bound
       have hAbs : |(point s-A).re|=s := by
         rw [hRe]
         cases right <;> simp [abs_of_pos hs.1]
-      exact hAbs ▸ Complex.abs_re_le_norm (point s-A)
+      calc
+        s = |(point s-A).re| := hAbs.symm
+        _ ≤ ‖point s-A‖ := Complex.abs_re_le_norm (point s-A)
     have hP := Real.rpow_le_rpow_of_nonpos hs.1 hHor (by norm_num : (-(1/2):ℝ)≤0)
     have hK := hSep s hs
     have hN : ‖H (point s)‖≤C*s^(-(1/2):ℝ) :=

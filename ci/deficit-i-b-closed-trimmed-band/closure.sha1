@@ -179,4 +179,4 @@ B 12da095dc82e85e6aacda219f1f60806954f20b1 Nuttall/DeficitICauchyGraphResidue.le
 O 417b45a66f26a336f3e157f6d5e9320f183cf30c Nuttall/DeficitICauchyClosedFaceResidue.lean .ci-closed/ci/deficit-i-b-closed-face-ordinary/Nuttall/DeficitICauchyClosedFaceResidue.lean
 O 4c395448bdf7e44f5cb04777b1fc4d2c3f25b1f9 Nuttall/DeficitICauchyClosedFaceNoPole.lean .ci-closed/ci/deficit-i-b-closed-face-ordinary/Nuttall/DeficitICauchyClosedFaceNoPole.lean
 O 69440272d88ecec578f7b9aa406990b5fb856b0e Nuttall/DeficitICauchyPhysicalClosedBandFaceWeightedFlux.lean .ci-source/ci/deficit-i-b-closed-trimmed-band/Nuttall/DeficitICauchyPhysicalClosedBandFaceWeightedFlux.lean
-O aa2f60af9e0006e30f98164af6360cf1bea91495 Nuttall/DeficitICauchyPhysicalHorizontalTipHalfcapFlux.lean .ci-source/ci/deficit-i-b-closed-trimmed-band/Nuttall/DeficitICauchyPhysicalHorizontalTipHalfcapFlux.lean
+O 682805ba33760dd680177885a078daa7fa8bf02d Nuttall/DeficitICauchyPhysicalHorizontalTipHalfcapFlux.lean .ci-source/ci/deficit-i-b-closed-trimmed-band/Nuttall/DeficitICauchyPhysicalHorizontalTipHalfcapFlux.lean

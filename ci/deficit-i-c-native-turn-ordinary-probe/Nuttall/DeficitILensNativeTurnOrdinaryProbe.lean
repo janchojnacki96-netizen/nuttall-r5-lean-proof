@@ -89,7 +89,7 @@ theorem PhysicalEndpointInverseCertificate.actual_lensTurn_regular_ordinary_prob
       change |sideSign tipUpper*b-(cartPoint a (-sideSign tipUpper*b)).im|=_
       rw [cartPoint_im]
       cases tipUpper
-      · simp only [sideSign,Bool.false_eq_true,if_false,neg_one_mul,neg_neg]
+      · simp only [sideSign,Bool.false_eq_true,if_false,neg_one_mul,neg_neg,one_mul]
         rw [show -b-b= -(2*b) by ring,abs_neg,abs_of_pos (by positivity)]
       · simp only [sideSign,if_true,one_mul,neg_one_mul]
         rw [show b- -b=2*b by ring,abs_of_pos (by positivity)]
