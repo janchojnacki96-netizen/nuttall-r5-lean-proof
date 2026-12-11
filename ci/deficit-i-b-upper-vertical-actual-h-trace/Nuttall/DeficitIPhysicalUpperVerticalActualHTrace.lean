@@ -124,7 +124,15 @@ theorem physical_upper_vertical_actual_H_rotational_common
     rw [show U₁ w₀ = P.eval w₀*Complex.exp (-g w₀) by
       change physicalHomogeneousY c₀ a b χ q τ d w₀ 0*Complex.exp (-g w₀) = _
       rw [physicalHomogeneousY_first]]
-    simpa only [physicalHomogeneousY_first,d7ExitCoefficient,f,Φ,Glog] using hDiff
+    have hqC : ((q:ℝ):ℂ) = (q:ℂ) := by norm_cast
+    change xp=xm+(P.eval w₀*Complex.exp (-g w₀))*
+      (Complex.exp (weightLog d w₀)*
+        Complex.exp (((q:ℝ):ℂ)*phaseWithRoot a u h R lam eps w₀ (curvedRoot a b χ w₀)))
+    rw [hqC]
+    change xp=xm+(P.eval w₀*Complex.exp (-g w₀))*
+      (Complex.exp (weightLog d w₀)*
+        Complex.exp ((q:ℂ)*phaseWithRoot a u h R lam eps w₀ (curvedRoot a b χ w₀))) at hDiff
+    exact hDiff
   have hSw : Tendsto S (𝓝[>] (0:ℝ)) (𝓝 (S₀*d7ExitShear (Cexit l₀))) := by
     rw [show S₀*d7ExitShear (Cexit l₀)=upperHrow (U₁ w₀) xp from
       (upperHrow_exit_mul _ _ _).trans (congrArg (upperHrow (U₁ w₀)) hExit.symm)]

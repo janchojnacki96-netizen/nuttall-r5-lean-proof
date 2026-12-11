@@ -87,8 +87,8 @@ theorem actual_mellin_whole_vertical_ray_density_memLp
     intro h
     have hAabs : |y|≤b := abs_le.mpr ⟨h.1.le,h.2.le⟩
     have he : |y|=b+s := by
-      change |(Z s).im|=b+s
-      exact physicalMellinTailPoint_abs_im hb (mem_Ioi.mp hs).le hσ
+      have hCoord := physicalMellinTailPoint_abs_im (a:=a) (x:=0) hb (mem_Ioi.mp hs).le hσ
+      simpa only [physicalMellinTailPoint,cartPoint_im,y] using hCoord
     rw [he] at hAabs
     linarith only [hAabs,mem_Ioi.mp hs]
   change g s = (physicalMomentPoint a b χ y)^j *
