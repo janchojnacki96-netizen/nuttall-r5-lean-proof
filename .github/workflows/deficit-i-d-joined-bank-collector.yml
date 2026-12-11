@@ -81,7 +81,7 @@ jobs:
           stage ".ci-parallel-tangent/ci/deficit-i-d-joined-graph-self-blocks/Nuttall/DeficitICauchyLensTurnPartitionBlocks.lean" "Nuttall/DeficitICauchyLensTurnPartitionBlocks.lean" f99df8b390a895fe20d223db8fb276d9de4a7952
           stage ".ci-parallel-tangent/ci/deficit-i-d-joined-graph-self-blocks/Nuttall/DeficitICauchyJoinedGraphSelfBlocks.lean" "Nuttall/DeficitICauchyJoinedGraphSelfBlocks.lean" 11270beafe0099846cefc77253ee5f0396f05514
           test "$(git hash-object Nuttall/DeficitICauchyContourAssembly.lean)" = 4251dde6609ab6ebd3b6e15e9704b246040642a8
-          stage ".ci-source/ci/deficit-i-d-joined-bank-collector/Nuttall/DeficitICauchyJoinedBankCollector.lean" "Nuttall/DeficitICauchyJoinedBankCollector.lean" 0c62f29c5de174a19d51e27c94a75c2aaf2b2d7d
+          stage ".ci-parallel-tangent/ci/deficit-i-d-joined-bank-collector/Nuttall/DeficitICauchyJoinedBankCollector.lean" "Nuttall/DeficitICauchyJoinedBankCollector.lean" 0c62f29c5de174a19d51e27c94a75c2aaf2b2d7d
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
