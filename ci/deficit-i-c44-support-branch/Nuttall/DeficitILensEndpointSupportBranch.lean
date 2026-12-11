@@ -73,7 +73,7 @@ theorem connected_support_principal_cover
     obtain ⟨x,hx,hx₀⟩ := hZero
     exact hNoZero x hx hx₀
   have hRootSq : (l.sqrt)^2=l := by
-    simpa only [Complex.sqrt] using (Complex.cpow_nat_inv_pow l (n:=2) (by decide))
+    simpa only [Complex.sqrt] using (Complex.cpow_ofNat_inv_pow l 2)
   have hRootPos : 0<l.sqrt.re := by
     rw [Complex.sqrt,Complex.cpow_inv_two_re]
     apply Real.sqrt_pos.2

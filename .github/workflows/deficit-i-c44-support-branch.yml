@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitILensEndpointSupportBranch.lean"
           src=".ci-source/ci/deficit-i-c44-support-branch/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "772cd199e122016f863c5952a48eab890088f75e"
+          test "$(git hash-object "$src")" = "0a28ddf638348328dc66be45d4b439cc6828a274"
           test "$(git hash-object Nuttall/DeficitIAnalyticEndpointChart.lean)" = 97a7130fab99bdf30e39c5ece80159e6300c0a51
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
@@ -59,7 +59,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-c44-support-branch-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-c44-support-branch-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |

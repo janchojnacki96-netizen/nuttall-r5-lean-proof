@@ -232,7 +232,8 @@ theorem same_collar_bank_anchor
   have hc : ‖c‖=2*b := by
     have hA : A-(a:ℂ)=((σ*b:ℝ):ℂ)*I := by
       apply Complex.ext <;> simp [A,endpointPoint,Complex.mul_re,Complex.mul_im]
-    rw [c,hA,norm_mul,norm_mul,Complex.norm_I,mul_one,Complex.norm_real,abs_mul,
+    change ‖(2:ℂ)*(A-(a:ℂ))‖=2*b
+    rw [hA,norm_mul,norm_mul,Complex.norm_I,mul_one,Complex.norm_real,abs_mul,
       hσabs,one_mul,abs_of_pos hb]
     norm_num
   have hroom : ‖w-A‖<‖c‖ := by
@@ -245,7 +246,9 @@ theorem same_collar_bank_anchor
     (u:=u) (h:=h) (R:=R) (lam:=lam) (ε:=ε) (H:=H)
     hb hσ hs hy hx hbank hroom (hQ _ hξdisk) hlevel'
   refine ⟨‖l‖,hr,?_⟩
-  rw [←hhorizontal,hz]
+  rw [←hhorizontal]
+  dsimp only
+  rw [hz]
   exact ⟨hwi,hy,hx,hbank,rfl,hξ,hv,hp,hphase⟩
 
 end
