@@ -112,9 +112,18 @@ theorem actual_d7_circle_H_native_normal_and_sector
     exact hIn.mono_left (nhdsWithin_mono v hU)
   · intro U hU
     exact hOut.mono_left (nhdsWithin_mono v hU)
-  · rcases hOri with hOri|hOri
-    · simpa [bank,hOri] using hReverse
-    · simpa [bank,hOri] using hForward
+  · have hNeg : (-1:ℝ)≠1 := by norm_num
+    rcases hOri with hOri|hOri
+    · have hp : bank 1=inRow := by norm_num [bank,hOri]
+      have hm : bank (-1)=outRow := by norm_num [bank,hOri]
+      have hDec : decide (orientation=1)=true := by simp [hOri]
+      rw [hp,hm,hDec]
+      exact hReverse
+    · have hp : bank 1=outRow := by norm_num [bank,hOri]
+      have hm : bank (-1)=inRow := by norm_num [bank,hOri]
+      have hDec : decide (orientation=1)=false := by simp [hOri,hNeg]
+      rw [hp,hm,hDec]
+      exact hForward
 
 end
 
