@@ -26,8 +26,8 @@ theorem PhysicalEndpointInverseCertificate.actual_parallel_upper_level_H_ordinar
     {A : ℂ} {L : ℂ→ℂ} {R S dlo dhi K ρ c₁ C₁ stop s : ℝ}
     (D : PhysicalEndpointInverseCertificate A L R S dlo dhi K) (tipUpper right : Bool)
     (hρ : 0<ρ) (hc : 0<c₁) (hC : 0<C₁) (hSmall : 2*c₁≤C₁)
-    (hdlo : 0<dlo) (hdhi : 0<dhi) (hStop : 2*(C₁*ρ)≤stop) (hS : stop<S)
-    (hF : AnalyticOnNhd ℂ L (ball (0:ℂ) R))
+    (hdlo : 0<dlo) (hdhi : 0<dhi) (hStop : 2 * (C₁ * ρ) ≤ stop) (hS : stop < S)
+    (hF : AnalyticOnNhd ℂ L (Metric.ball (0:ℂ) R))
     {q p : ℕ} (hq : 0<q) (c : Fin p→ℂ) (t : ℝ)
     (hX : 0<Real.pi*Real.exp (4*t))
     {a b u h R₀ lam dTube δ Kmax M Xr Ls η B Gcap : ℝ} {χ : ℝ→ℝ}
