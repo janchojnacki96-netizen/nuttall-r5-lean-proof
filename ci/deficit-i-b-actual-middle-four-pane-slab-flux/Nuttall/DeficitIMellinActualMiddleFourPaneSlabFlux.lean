@@ -72,7 +72,7 @@ theorem actual_mellin_middle_four_pane_trimmed_slab_flux
     intro y hy
     have T := hY hy
     exact ⟨by linarith only [T.1,hρ],by linarith only [T.2,hρ]⟩
-  have h₀ := actual_mellin_middle_exterior_closed_panel_flux (χ₂:=χ₂) (frame:=frameL)
+  have h₀ := actual_mellin_middle_exterior_closed_panel_flux (h:=h) (R:=R) (lam:=lam) (χ₂:=χ₂) (frame:=frameL)
     hq τ hX c hu hb hρ hαβ hY hIm (fun y hy => hχ₁ y (hBand hy)) (hχ₁C.mono hBand)
     (fun y hy => hχ₂ y (hBand (Ioo_subset_Icc_self hy))) HT HS ell w true hwα hwβ
     hFrameL hw0 hw1 hdEq hClearA hg j
@@ -82,7 +82,7 @@ theorem actual_mellin_middle_four_pane_trimmed_slab_flux
   have h₂ := actual_mellin_right_middle_closed_face_flux
     hq τ hX c hu hh hb hρ hαβ ha hb₂ hDegree hY hIm hχm hχ₁ hχ₁C hχ₂ HT HS w
     hwα hwβ hw2 hw3 hdEq hClearA hCal hg j
-  have h₃ := actual_mellin_middle_exterior_closed_panel_flux (χ₂:=χ₂) (frame:=frameR)
+  have h₃ := actual_mellin_middle_exterior_closed_panel_flux (h:=h) (R:=R) (lam:=lam) (χ₂:=χ₂) (frame:=frameR)
     hq τ hX c hu hb hρ hαβ hY hIm (fun y hy => hχ₁ y (hBand hy)) (hχ₁C.mono hBand)
     (fun y hy => hχ₂ y (hBand (Ioo_subset_Icc_self hy))) HT HS ell w false hwα hwβ
     hFrameR hw4 hw3 hdEq hClearA hg j
