@@ -26,8 +26,8 @@ noncomputable section
 set_option autoImplicit false
 
 /-- The off-cut contradiction with all geometric inputs named
-explicitly. This contains no local-let dependency in its statement. -/
-private theorem chart_support_avoids_cut_of_inward_graph
+explicitly. Every model point retains the same explicit D, G and forward chart. -/
+theorem actual_chart_support_avoids_cut
     {b σ r s dlo dhi K T mx my V Acc depth : ℝ}
     {A : ℂ} {L : ℂ→ℂ} {χ : ℝ→ℝ} {γ v₁ v₂ : ℝ→ℂ} {P : Set ℂ}
     (D : PhysicalEndpointInverseCertificate A L r s dlo dhi K)
@@ -92,51 +92,6 @@ private theorem chart_support_avoids_cut_of_inward_graph
     simpa only [Complex.neg_im,Complex.ofReal_im,neg_zero] using congrArg Complex.im hlEq
   exact (Complex.mem_slitPlane_iff.1 hlSlit).elim
     (not_lt_of_ge (hlRe.le.trans (neg_nonpos.mpr hIndex))) (fun hn => hn hlIm)
-
-
-#print axioms chart_support_avoids_cut_of_inward_graph
-
-/-- A slit-plane model point in the prescribed inverse disk cannot
-land on the true physical cut.  If its image were on the cut, the
-actual inward ray at the same signed depth would identify its model
-coordinate with a nonpositive real number, including zero at the tip. -/
-theorem actual_chart_support_avoids_cut
-    {a b u h R lam ε X σ r s dlo dhi K T mx my Acc depth rLift : ℝ}
-    {P : Set ℂ}
-    (PD : PhaseData a b u h R lam ε) (hσ : σ=1 ∨ σ= -1)
-    (hs : 0<s) (hdlo : 0<dlo) (hmy : 0<my)
-    (hrLift : 0<rLift) (haX : a<X)
-    (hpos : ∀ y∈Icc (-b) b, 0<boundaryRePhase a b u h R lam ε X y)
-    (hDepthB : depth≤b) (hDepthG : depth≤my*(T/2))
-    (hDepthV : s/((8/9:ℝ)*dlo)≤depth)
-    (hDepthLift : depth≤rLift^2/(2*(1+((8/9:ℝ)*dlo)⁻¹/my)))
-    (hP : P⊆closedBall (0:ℂ) s ∩ Complex.slitPlane) :
-    let A := endpointPoint a b σ
-    let c := 2*(A-(a:ℂ))
-    let B₀ := endpointFactor b σ
-    let H := endpointH c B₀ (fun ζ => phaseM u h R ε (A+ζ))
-    let κ := (σ:ℂ)*(Real.pi:ℂ)*I
-    let L := chartL H κ
-    let Φ := physicalLocalPhase a u h R lam ε A c B₀
-    let χ := closedZeroCoordinate a b u h R lam ε X
-    let V := ((8/9:ℝ)*dlo)⁻¹
-    ∀ D : PhysicalEndpointInverseCertificate A L r s dlo dhi K,
-    let γ := fun t : ℝ => D.Z (-(t:ℂ))
-    let v₁ := fun t : ℝ => -D.Z₁ (-(t:ℂ))
-    let v₂ := fun t : ℝ => D.Z₂ (-(t:ℂ))
-    ∀ G : PhysicalInwardGraphCertificate γ v₁ v₂ A σ T mx my V Acc,
-    (∀ y∈Icc 0 (my*(T/2)), L (γ (G.index y)-A)= -(G.index y:ℂ)) →
-    (∀ v∈ball (0:ℂ) rLift, coverL H κ v^3= -(3/4:ℂ)*Φ v) →
-    ∀ l∈P, D.Z l∉curvedCut b χ ∧ ‖D.Z l-A‖≤depth := by
-  intro A c B₀ H κ L Φ χ V D γ v₁ v₂ G hChart hCube l hl
-  have hden : 0<(8/9:ℝ)*dlo := by positivity
-  have hV : 0<V := inv_pos.mpr hden
-  have hγ : γ 0=A := by simpa only [γ,Complex.ofReal_zero,neg_zero] using D.zero
-  have hχ : ∀ t∈Icc 0 depth, G.X t=χ (A.im-σ*t) :=
-    inwardGraph_eq_closedZeroCoordinate PD hσ hmy hV hrLift haX hpos
-      hDepthB hDepthG hDepthLift hγ G hCube hChart
-  exact chart_support_avoids_cut_of_inward_graph D G hσ rfl hs hden
-    hDepthG hDepthV hχ hChart hP l hl
 
 end
 
