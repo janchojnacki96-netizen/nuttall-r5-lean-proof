@@ -78,11 +78,11 @@ theorem actual_vertical_regular_node_small_circle_finite_source
     intro hy
     have hY := abs_le.mp hyH
     by_cases hC : c < -b
-    · rw [if_pos hC] at hr
-      linarith [hY.2,hy.1,hr.2]
+    · have hRad : r < -b-c := by simpa only [s,if_pos hC] using hr.2
+      linarith [hY.2,hy.1,hRad]
     · have hC' : b < c := hc.resolve_left hC
-      have hs' : s = c-b := by simp only [s,if_neg hC]
-      linarith [hY.1,hy.2,hr.2]
+      have hRad : r < c-b := by simpa only [s,if_neg hC] using hr.2
+      linarith [hY.1,hy.2,hRad]
   rw [physicalMomentPoint,if_neg hn] at hw ⊢
   have H : cartPoint a y-cartPoint a c = ((y-c:ℝ):ℂ)*I := by
     simp only [cartPoint,Complex.ofReal_sub]

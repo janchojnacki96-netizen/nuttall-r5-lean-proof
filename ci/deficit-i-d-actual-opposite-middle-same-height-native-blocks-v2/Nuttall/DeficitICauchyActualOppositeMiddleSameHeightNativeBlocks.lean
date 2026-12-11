@@ -64,7 +64,11 @@ theorem d8ActualOppositeMiddle_sameHeight_nativeCells_blocks
       c*ρ ≤ ‖graphPoint g y-graphPoint h y‖ := hLateral _ hy
       _ ≤ ‖γ (a+s)-μ (b+t)‖+‖graphPoint h x-graphPoint h y‖ := by
         rw [← hgy,← hhx]
-        exact norm_sub_le _ _ _
+        have hAdd :
+            γ (a+s)-graphPoint h y =
+              (γ (a+s)-μ (b+t))+(μ (b+t)-graphPoint h y) := by ring
+        rw [hAdd]
+        exact norm_add_le _ _
       _ ≤ ‖γ (a+s)-μ (b+t)‖+U*|x-y| :=
         add_le_add le_rfl (HK.originalChord x hx y hy)
       _ ≤ (U+1)*‖γ (a+s)-μ (b+t)‖ := by
