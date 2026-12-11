@@ -36,10 +36,15 @@ theorem physical_homogeneousY₂_local_envelope_on_actual_circle
   let A := cartPoint a (if upper then b else -b)
   have hA : A ∈ curvedCut b χ := by
     change A.im ∈ Icc (-b) b ∧ A.re = χ A.im
-    cases upper <;> dsimp only [A, if_false, if_true] <;>
+    cases upper
+    · change (cartPoint a (-b)).im ∈ Icc (-b) b ∧
+        (cartPoint a (-b)).re = χ (cartPoint a (-b)).im
       rw [cartPoint_re,cartPoint_im]
-    · exact ⟨⟨le_rfl,by linarith⟩,hEnds.1.symm⟩
-    · exact ⟨⟨by linarith,le_rfl⟩,hEnds.2.symm⟩
+      exact ⟨⟨le_rfl,by linarith⟩,hEnds.1.symm⟩
+    · change (cartPoint a b).im ∈ Icc (-b) b ∧
+        (cartPoint a b).re = χ (cartPoint a b).im
+      rw [cartPoint_re,cartPoint_im]
+      exact ⟨⟨by linarith,le_rfl⟩,hEnds.2.symm⟩
   have hc : ‖w₀-A‖=ρ := hCircle
   have hTube : w₀ ∈ physicalCutTube (curvedCut b χ) (M*ρ) := by
     change infDist w₀ (curvedCut b χ) < M*ρ
