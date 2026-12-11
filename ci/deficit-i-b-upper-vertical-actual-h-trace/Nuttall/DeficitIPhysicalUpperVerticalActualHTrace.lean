@@ -121,7 +121,10 @@ theorem physical_upper_vertical_actual_H_rotational_common
   have hExit : xp=xm+U₁ w₀*Cexit l₀ := by
     change xp=xm+U₁ w₀*d7ExitCoefficient (f (w l₀)) (Φ (w l₀)) (q:ℝ)
     rw [show w l₀=w₀ from hVert]
-    simpa [Cexit,d7ExitCoefficient,f,Φ,Glog] using hDiff
+    rw [show U₁ w₀ = P.eval w₀*Complex.exp (-g w₀) by
+      change physicalHomogeneousY c₀ a b χ q τ d w₀ 0*Complex.exp (-g w₀) = _
+      rw [physicalHomogeneousY_first]]
+    simpa only [physicalHomogeneousY_first,d7ExitCoefficient,f,Φ,Glog] using hDiff
   have hSw : Tendsto S (𝓝[>] (0:ℝ)) (𝓝 (S₀*d7ExitShear (Cexit l₀))) := by
     rw [show S₀*d7ExitShear (Cexit l₀)=upperHrow (U₁ w₀) xp from
       (upperHrow_exit_mul _ _ _).trans (congrArg (upperHrow (U₁ w₀)) hExit.symm)]
