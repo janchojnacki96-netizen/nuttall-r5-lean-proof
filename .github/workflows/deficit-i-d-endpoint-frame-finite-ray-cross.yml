@@ -42,7 +42,7 @@ jobs:
           path="Nuttall/DeficitICauchyEndpointFrameFiniteRayCross.lean"
           src=".ci-source/ci/deficit-i-d-endpoint-frame-finite-ray-cross/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = "912adb9d935f55dcb046f623a6cf104704cb0bc5"
+          test "$(git hash-object "$src")" = "b3e9f7c2576fb0eab76a1c63a03108d60d799327"
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:
@@ -63,7 +63,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-d-endpoint-frame-finite-ray-cross-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-d-endpoint-frame-finite-ray-cross-v2
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |

@@ -42,9 +42,11 @@ theorem physicalY2_closedZero_bounded_at_tip
     · rcases lt_or_eq_of_le hy.2 with hR | he
       · simp [γ,physicalMomentPoint,show y ∈ Ioo (-b) b from ⟨hL,hR⟩]
       · subst y
-        simp [γ,physicalMomentPoint,hends.2]
+        simp [γ,physicalMomentPoint]
+        exact congrArg (fun x => cartPoint x b) hends.2
     · subst y
-      simp [γ,physicalMomentPoint,hends.1]
+      simp [γ,physicalMomentPoint]
+      exact congrArg (fun x => cartPoint x (-b)) hends.1
   have hRay (y : ℝ) (hy : y ≤ -b ∨ b ≤ y) : cartPoint a y = γ y := by
     have hn : y ∉ Ioo (-b) b := fun h => hy.elim
       (fun h₁ => (not_lt_of_ge h₁) h.1) (fun h₂ => (not_lt_of_ge h₂) h.2)
@@ -57,7 +59,8 @@ theorem physicalY2_closedZero_bounded_at_tip
   refine ⟨min r (s/2),lt_min hr (by positivity),?_⟩
   apply physicalY2_bounded_near_joined_tip P q τ ε hs hsb hr hd hm hχ hends hg (M₁ := M) (M₂ := M)
   cases ε
-  · change ContinuousOn (fun _ : ℝ => a) (Icc (-b-s) (-b)) ∧
+  · change ∀ y ∈ Icc (-b-s) (-b+s), γ y ∈ ball (cartPoint a (-b)) r at hBall
+    change ContinuousOn (fun _ : ℝ => a) (Icc (-b-s) (-b)) ∧
       ContinuousOn χ (Icc (-b) (-b+s)) ∧
       (∀ y ∈ Ioo (-b-s) (-b), HasDerivAt (fun _ : ℝ => a) 0 y) ∧
       (∀ y ∈ Ioo (-b) (-b+s), HasDerivAt χ (deriv χ y) y) ∧
@@ -70,12 +73,17 @@ theorem physicalY2_closedZero_bounded_at_tip
       fun y h => hder y ⟨h.1,h.2.trans_le hu⟩,hI _ _,hInt _ _ le_rfl (by linarith) hu,
       fun _ _ => hN,fun y h => hcap y ⟨h.1,h.2.trans hu⟩,?_,?_⟩
     · intro y hy
+      change y ∈ Icc (-b-s) (-b) at hy
+      change cartPoint a y ∈ ball (cartPoint a (-b)) r
       rw [hRay y (Or.inl hy.2)]
       exact hBall y ⟨hy.1,by linarith [hy.2]⟩
     · intro y hy
+      change y ∈ Icc (-b) (-b+s) at hy
+      change cartPoint (χ y) y ∈ ball (cartPoint a (-b)) r
       rw [hCore y ⟨hy.1,hy.2.trans hu⟩]
       exact hBall y ⟨by linarith [hy.1],hy.2⟩
-  · change ContinuousOn χ (Icc (b-s) b) ∧
+  · change ∀ y ∈ Icc (b-s) (b+s), γ y ∈ ball (cartPoint a b) r at hBall
+    change ContinuousOn χ (Icc (b-s) b) ∧
       ContinuousOn (fun _ : ℝ => a) (Icc b (b+s)) ∧
       (∀ y ∈ Ioo (b-s) b, HasDerivAt χ (deriv χ y) y) ∧
       (∀ y ∈ Ioo b (b+s), HasDerivAt (fun _ : ℝ => a) 0 y) ∧
@@ -89,9 +97,13 @@ theorem physicalY2_closedZero_bounded_at_tip
       hInt _ _ hl (by linarith) le_rfl,hI _ _,fun y h => hcap y ⟨hl.trans h.1,h.2⟩,
       fun _ _ => hN,?_,?_⟩
     · intro y hy
+      change y ∈ Icc (b-s) b at hy
+      change cartPoint (χ y) y ∈ ball (cartPoint a b) r
       rw [hCore y ⟨hl.trans hy.1,hy.2⟩]
       exact hBall y ⟨hy.1,by linarith [hy.2]⟩
     · intro y hy
+      change y ∈ Icc b (b+s) at hy
+      change cartPoint a y ∈ ball (cartPoint a b) r
       rw [hRay y (Or.inr hy.1)]
       exact hBall y ⟨by linarith [hy.1],hy.2⟩
 

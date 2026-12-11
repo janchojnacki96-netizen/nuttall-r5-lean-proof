@@ -26,15 +26,18 @@ theorem d8EndpointFrames_finite_ray_crossOperators
       CauchyEndpointBlockRep (R.support r) (F.support i.toPiece)
         (R.point r) (F.point i.toPiece) (F.velocity i.toPiece) τ V := by
   intro r B
-  have hAff : R.outRay = cauchySeparatedLine (R.chart.tip+R.o*(R.ρ : ℂ)) R.o :=
-    cauchyEndpointOutRay_affine R.chart.tip R.o R.ρ
+  have hAff : R.outRay = cauchySeparatedLine (R.chart.tip+R.o*(R.ρ : ℂ)) R.o := by
+    funext t
+    unfold CauchyLensEndpointAssemblyData.outRay cauchyCircleOutRay cauchySeparatedLine
+    push_cast
+    ring
   have hsep (s : ℝ) (hs : s ∈ Icc 0 (i.length F)) (t : ℝ) (ht : t ∈ Ioi (0:ℝ)) :
       δ ≤ ‖cauchySeparatedLine (R.chart.tip+R.o*(R.ρ : ℂ)) R.o t-F.point i.toPiece s‖ := by
     rw [← hAff, norm_sub_rev]
     exact hGap _ (F.point_mem_closedEnvelope i.toPiece (s := s) (by rwa [i.support F])) _
       (R.point_mem_closedEnvelope r (s := t) ht)
   obtain ⟨T,V,hT,hV,hTr,hVr⟩ := cauchySeparated_finite_line_both
-    (i.data F) hδ (R := Ioi (0:ℝ)) R.o_unit hσ hτ hsep
+    (i.data F) hδ (R := Ioi (0:ℝ)) measurableSet_Ioi R.o_unit hσ hτ hsep
   rw [← hAff] at hTr hVr
   refine ⟨T,V,hT,hV,?_,?_⟩
   · rw [i.support F]

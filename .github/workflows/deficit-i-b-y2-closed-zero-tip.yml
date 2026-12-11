@@ -55,7 +55,7 @@ jobs:
           stage deficit-i-b-joined-tip-chart DeficitICauchyCommonTipChart 1516e95da12f87510d22968275085ea0f9715f8e
           stage deficit-i-b-y2-tip-bound DeficitIPhysicalY2TipBound 76b7a09c158e4c5b8184e238f36d9f0eaf23b976
           stage deficit-i-b-y2-tip-chart-inputs DeficitIPhysicalY2TipChartInputs fe0919c655f106fdb7be657bf3b624221f45d698
-          stage deficit-i-b-y2-closed-zero-tip DeficitIPhysicalY2ClosedZeroTip d6849a411ab6232fb3d543221aae1bc9f8fd0132
+          stage deficit-i-b-y2-closed-zero-tip DeficitIPhysicalY2ClosedZeroTip a364ddec06bb46fce45f5a00f8586fc06bae81e7
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
@@ -75,7 +75,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-y2-closed-zero-tip-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-y2-closed-zero-tip-v3
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
