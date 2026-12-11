@@ -47,7 +47,8 @@ jobs:
           test "$(grep -c '^B ' "$manifest")" = 182
           test "$(grep -c '^O ' "$manifest")" = 5
           while read -r kind hash path name || [[ -n "$kind" ]]; do
-            [[ "$path" =~ ^Nuttall/[A-Za-z0-9_]+\.lean$ ]]
+            printf 'Checking %s %s\n' "$kind" "$path"
+            [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ ]]
             case "$kind" in
               A) src=".ci-A/$path"; test ! -e "$path" ;;
               B) src="$path" ;;
