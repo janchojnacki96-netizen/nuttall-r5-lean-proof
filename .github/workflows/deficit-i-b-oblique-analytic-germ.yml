@@ -37,7 +37,7 @@ jobs:
           path="Nuttall/DeficitIObliqueAnalyticGerm.lean"
           src=".ci-source/ci/deficit-i-b-oblique-analytic-germ/$path"
           test ! -e "$path"
-          test "$(git hash-object "$src")" = 452c5fecf77ab4a38c9e9c8666bebbb48f5b44ad
+          test "$(git hash-object "$src")" = 5362acae5fb66634ef39fab556bb80b4408026be
           cp -- "$src" "$path"
       - name: Confirm exact source and install Lean
         env:

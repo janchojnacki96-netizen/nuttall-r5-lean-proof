@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic
@@ -42,7 +43,7 @@ theorem oblique_analytic_germs_eq_of_radial_agreement
     have Hfalse : ∀ᶠ t in 𝓝[≠] (0:ℝ), False := by
       filter_upwards [H,He] with t ht hg
       exact ht hg
-    exact (nhdsNE_neBot (0:ℝ)).ne (Filter.eventually_false_iff_eq_bot.mp Hfalse)
+    exact (NormedField.nhdsNE_neBot (0:ℝ)).ne (Filter.eventually_false_iff_eq_bot.mp Hfalse)
   obtain ⟨r,hr,hBall⟩ := Metric.eventually_nhds_iff_ball.mp
     (hF.eventually_analyticAt.and hG.eventually_analyticAt)
   have hF' : AnalyticOnNhd ℂ F (ball l r) := fun z hz => (hBall z hz).1
