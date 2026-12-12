@@ -95,7 +95,7 @@ theorem actual_stopped_H_nonreal_event_flux_and_intervalIntegrable
       hm hBound (hInt.const_mul Δ⁻¹) (hLim.mono fun _ hx _ => hx)
   refine ⟨hResult,?_,?_⟩
   · intro sL sR hL hR
-    simpa only [sub_self] using (hResult.comp hL).sub (hResult.comp hR)
+    simpa only [Function.comp_apply,sub_self] using (hResult.comp hL).sub (hResult.comp hR)
   · filter_upwards [hm,hBound] with t htM htB
     change IntervalIntegrable (K t) volume l r
     exact (hInt.const_mul Δ⁻¹).mono_fun' htM
