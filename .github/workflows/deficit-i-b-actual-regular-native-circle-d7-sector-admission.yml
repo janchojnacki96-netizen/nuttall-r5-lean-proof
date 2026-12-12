@@ -20,7 +20,7 @@ jobs:
           - lane: B
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitIActualRegularNativeCircleD7SectorAdmission
-            decls: Nuttall.DeficitI.actual_regular_native_circle_D7_sector_admission Nuttall.DeficitI.actual_regular_circle_off_actual_oblique_exits
+            decls: Nuttall.DeficitI.actual_regular_native_circle_D7_sector_admission Nuttall.DeficitI.actual_regular_circle_off_actual_oblique_exits Nuttall.DeficitI.actual_regular_circle_reflected_K_and_ray_clearance
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-regular-native-circle-d7-sector-admission/closure.tsv"
-          test "$(git hash-object "$manifest")" = 927956bf711bb768ceb9d320dfb5ed0167e51a72
+          test "$(git hash-object "$manifest")" = 8303b05b21942d987a19f0414f3a59faa1a2ded9
           test "$(wc -l < "$manifest")" = 801
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
