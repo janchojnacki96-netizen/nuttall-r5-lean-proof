@@ -109,17 +109,17 @@ theorem correctionMoment_rectangle_eq
     (primitive_FTC_lipschitz_path
       hSc hSv hGS hPS hγLip hγmap).2
 
-  have hEnd₊ : γ T = cartPoint xstar T := by
+  have hEndPlus : γ T = cartPoint xstar T := by
     apply correctionPoint_eq_vertical_outside
       hb hlo hhi
     simpa [abs_of_nonneg hT₀] using hT
 
-  have hEnd₋ : γ (-T) = cartPoint xstar (-T) := by
+  have hEndMinus : γ (-T) = cartPoint xstar (-T) := by
     apply correctionPoint_eq_vertical_outside
       hb hlo hhi
     simpa [abs_of_nonneg hT₀] using hT
 
-  rw [hEnd₊, hEnd₋] at hΓ
+  rw [hEndPlus, hEndMinus] at hΓ
 
   have hVmap :
       MapsTo (cartPoint x₀)
@@ -217,13 +217,13 @@ theorem correctionMoment_rectangle_eq
 
     · exact hI
 
-  have hH₊ :=
+  have hHPlus :=
     hHoriz T ⟨horder,le_rfl⟩
 
-  have hH₋ :=
+  have hHMinus :=
     hHoriz (-T) ⟨le_rfl,horder⟩
 
-  rw [hΓ,hV,hH₊,hH₋]
+  rw [hΓ,hV,hHPlus,hHMinus]
 
   ring
 
@@ -241,8 +241,7 @@ theorem integrable_of_continuous_invSq_B10
 
   obtain ⟨B,hB⟩ :=
     (isCompact_Icc
-      (a := (-1:ℝ)) (b := 1)).
-        exists_bound_of_continuousOn
+      (a := (-1:ℝ)) (b := 1)).exists_bound_of_continuousOn
           hc.continuousOn
 
   have hB₀ : 0 ≤ B :=
@@ -419,25 +418,25 @@ theorem correction_wholeLine_eq_of_caps
 
     have hT₀ : 0 ≤ T := by linarith
 
-    have h₊ :
+    have hPlus :
         1 ≤ |T| := by
       simpa [abs_of_nonneg hT₀] using hT₁
 
-    have h₋ :
+    have hMinus :
         1 ≤ |-T| := by
-      simpa [abs_neg] using h₊
+      simpa [abs_neg] using hPlus
 
-    have H₊ :=
+    have HPlus :=
       correction_horizontal_cap
         (G := G) (x₀ := x₀)
         (x₁ := xstar) (y := T)
-        (A := A) (hcap T h₊)
+        (A := A) (hcap T hPlus)
 
-    have H₋ :=
+    have HMinus :=
       correction_horizontal_cap
         (G := G) (x₀ := x₀)
         (x₁ := xstar) (y := -T)
-        (A := A) (hcap (-T) h₋)
+        (A := A) (hcap (-T) hMinus)
 
     change
       ‖(∫ y in (-T)..T, f y) -
@@ -456,7 +455,7 @@ theorem correction_wholeLine_eq_of_caps
       _ ≤
           A*|xstar-x₀|/|T|^2 +
           A*|xstar-x₀|/|-T|^2 :=
-        add_le_add H₊ H₋
+        add_le_add HPlus HMinus
 
       _ = _ := by
         rw [abs_neg,abs_of_nonneg hT₀]
@@ -590,8 +589,7 @@ theorem correctionMoment_wholeLine_eq
     intro y
 
     exact
-      (hAnalytic _ (hPos _ (hγRe y).1)).
-        continuousAt.comp
+      (hAnalytic _ (hPos _ (hγRe y).1)).continuousAt.comp
           hγLip.continuous.continuousAt
 
   have hΓTail (y : ℝ) (hy : 1 ≤ |y|) :
@@ -628,8 +626,7 @@ theorem correctionMoment_wholeLine_eq
       simp
 
     exact
-      (hAnalytic _ (hPos _ hm)).
-        continuousAt.comp hVC.continuousAt
+      (hAnalytic _ (hPos _ hm)).continuousAt.comp hVC.continuousAt
 
   have hLineTail
       (y : ℝ) (hy : 1 ≤ |y|) :
@@ -663,11 +660,8 @@ theorem correctionMoment_wholeLine_eq
 
   refine ⟨hΓI,hLineI,?_⟩
 
-  apply correction_wholeLine_eq_of_caps
-    hΓI hLineI hA ?_ hcap
-
+  refine correction_wholeLine_eq_of_caps hΓI hLineI hA ?_ hcap
   intro T hT
-
   exact
     correctionMoment_rectangle_eq
       q j hd hdom hb hT h₀ hmax
