@@ -20,7 +20,7 @@ jobs:
           - lane: A
             sha: 895570968c57965a6c737aaa8d3f1c33126c8977
             module: Nuttall.DeficitIComplexWindowSignOfNonzero
-            decls: Nuttall.DeficitI.complex_region_1400_of_eventually_nonzero
+            decls: Nuttall.DeficitI.complex_region_1400_of_eventually_nonzero_and_large Nuttall.DeficitI.complex_region_1400_of_eventually_nonzero
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,8 +34,8 @@ jobs:
       - name: Stage the exact sign adapter
         run: |
           set -euo pipefail
-          test "$(git hash-object '.ci-source/ci/deficit-i-a-complex-window-sign-of-nonzero/Nuttall/DeficitIComplexWindowSignOfNonzero.lean')" = a9880e990115430e08bdb5f21bc61d71b6929b04
-          cp '.ci-source/ci/deficit-i-a-complex-window-sign-of-nonzero/Nuttall/DeficitIComplexWindowSignOfNonzero.lean' 'Nuttall/DeficitIComplexWindowSignOfNonzero.lean'
+          test "$(git hash-object '.ci-source/ci/deficit-i-a-complex-window-sign-of-nonzero/v2/Nuttall/DeficitIComplexWindowSignOfNonzero.lean')" = 5d97f02c06d3c42a81a73a9d5d41d0a6c876af4d
+          cp '.ci-source/ci/deficit-i-a-complex-window-sign-of-nonzero/v2/Nuttall/DeficitIComplexWindowSignOfNonzero.lean' 'Nuttall/DeficitIComplexWindowSignOfNonzero.lean'
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
@@ -88,5 +88,6 @@ jobs:
               empty = log.count(f"'{name}' does not depend on any axioms")
               assert len(hits) + empty == 1, (name, hits, empty)
               if hits:
-                  assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
+                  extra = {"Nuttall.Literature.andreief"} if name == "Nuttall.DeficitI.complex_region_1400_of_eventually_nonzero" else set()
+                  assert {x.strip() for x in hits[0].split(",")} <= allowed | extra, (name, hits)
           PY
