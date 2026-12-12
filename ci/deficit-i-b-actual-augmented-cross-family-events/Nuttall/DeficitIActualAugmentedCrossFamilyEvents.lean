@@ -180,7 +180,7 @@ theorem actual_augmented_physical_cross_family_events
       by_cases ht₀ : t=0
       · simp only [ht₀,Complex.ofReal_zero,mul_zero,add_zero]
         exact hTipH tip
-      · exact (hVclear tip t ⟨lt_of_le_of_ne ht.1 ht₀.symm,ht.2⟩ (hAuxFull tip j hi)).elim
+      · exact (hVclear tip t ⟨lt_of_le_of_ne ht.1 (Ne.symm ht₀),ht.2⟩ (hAuxFull tip j hi)).elim
     · exact (hBOpp tip s he (hAuxB tip j hi) (hVB s hv)).elim
   · intro tip s z hn h1 h2
     exact (hBOpp tip s hn (hVB tip h1) (hVB s h2)).elim
