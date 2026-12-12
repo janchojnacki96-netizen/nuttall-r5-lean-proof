@@ -147,6 +147,7 @@ theorem actual_augmented_height_band_order_and_fibre
     have hz' : z.re=(rows p).X j z.im := by
       rw [hzy]
       change z.re=x (⟨p,j⟩ : J) y
+      change x (⟨p,i⟩ : J) y = x (⟨p,j⟩ : J) y at he
       rw [←he]
       exact cartPoint_re _ _
     obtain ⟨k,_,hk⟩ := (rows p).complete z hi (by rw [hzy]; exact hy)
