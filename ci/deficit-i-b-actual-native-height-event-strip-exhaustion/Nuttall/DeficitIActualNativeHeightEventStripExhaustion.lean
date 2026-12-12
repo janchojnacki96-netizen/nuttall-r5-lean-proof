@@ -52,16 +52,18 @@ theorem actual_native_event_strips_exhaust_literal_Cauchy_integrals
       ∀ᵐ s ∂volume.restrict (A j).support, ∀ᶠ δ : ℝ in 𝓝[>] (0:ℝ), s∈kept j δ := by
     have hOff : ∀ᵐ s ∂(volume : Measure ℝ), s∉(A j).support ∩ y j ⁻¹' Levels := by
       rw [ae_iff]
-      simpa only [not_not] using (hHits j).measure_zero volume
+      simp only [not_not]
+      change volume ((A j).support ∩ y j ⁻¹' Levels)=0
+      exact (hHits j).measure_zero volume
     filter_upwards [ae_restrict_mem (A j).support_measurable,ae_restrict_of_ae hOff] with s hs hOff'
     have hy : y j s∉Levels := fun h => hOff' ⟨hs,h⟩
     have he : ∀ᶠ δ : ℝ in 𝓝[>] (0:ℝ), ∀ h∈Levels, δ≤|y j s-h| := by
       apply hLevels.eventually_all.mpr
       intro h hh
-      have hd : 0<|y j s-h| := abs_pos.mpr (sub_ne_zero.mpr (fun e => hy (e ▸ hh)))
-      have hI : Iio (|y j s-h|) ∈ 𝓝[>] (0:ℝ) :=
+      have hd : 0 < abs (y j s-h) := abs_pos.mpr (sub_ne_zero.mpr (fun e => hy (e ▸ hh)))
+      have hI : Iio (abs (y j s-h)) ∈ 𝓝[>] (0:ℝ) :=
         mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hd)
-      exact hI.mono (fun _ h' => h'.le)
+      exact hI.mono (fun δ h' => (show δ < abs (y j s-h) from h').le)
     exact he.mono (fun δ h => ⟨hs,h⟩)
   have hLim (j : D8StoppedArcIndex E M R) :
       Tendsto (fun δ : ℝ => ∫ s in kept j δ, G j s) (𝓝[>] (0:ℝ))
