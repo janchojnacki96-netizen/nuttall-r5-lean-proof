@@ -97,18 +97,28 @@ theorem PhysicalEndpointInverseCertificate.actual_radial_parent_upper_level_ordi
     rw [hPt]
     exact C.modelSupport_off_original_mellin_source j hTip (hρ.1.trans hρb) hDepth hρ.1
       hSmall hExit₀ hExit (hStop₀.trans hStop.le) hUpper.le hEnds hMod (hCutSlit l hSlit)
+  have hForm (z : ℂ) : Hloc z=raw (profile (Lc (z-A))) z := rfl
   cases parallel
   · have hBT := D.actual_mellin_native_turn_H_normal_and_jump (s:=x) (R:=R) (lam:=lam) hq t hX c
       Q tip right C hTip hρ.1 hρb hSmall hdlo hdhi hDhi hCap hDepth
       hF hu hh ha hb₂ hDegree hχ hEnds hRight hCutSlit HT HS ell hx hTube hD hA hInt
     let J : (Fin 2→ℂ) →L[ℂ] D8Row :=
       (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin 2 => ℂ)).symm.toContinuousLinearMap
+    let G := D.nativeTurnFrame ρ Q.c₁ Q.C₁ tip right
+    have hGP : G.point x=P x := rfl
+    have hGT : G.tangent x=T x := rfl
+    have hGa : lensTurnAngleAtSq G.ρ G.c₁ G.C₁=lensTurnAngleAtSq ρ Q.c₁ Q.C₁ := rfl
+    have hLift (g : Option Bool) (z : ℂ) :
+        J (physicalMellinLensRow g q p a b u h R lam d ε χ c ell z
+          ᵥ* physicalMellinOuterModelInv a b d χ z)=raw g z := rfl
+    change G.physicalExteriorHNormalJump q p a b u h R lam d ε χ c ell A Lc tip right x at hBT
+    dsimp only [NativeLensTurnFrame.physicalExteriorHNormalJump] at hBT
     rcases hτ with rfl|rfl
     · have hT := J.continuous.continuousAt.tendsto.comp hBT.1
-      simpa only [tag,if_pos rfl,ite_true,Function.comp_def] using hT
+      simpa only [Function.comp_def,hGP,hGT,hGa,hLift,hForm,profile,o,tag,ite_true,if_pos rfl] using hT
     · have he : (-1:ℝ)≠1 := by norm_num
       have hT := J.continuous.continuousAt.tendsto.comp hBT.2.1
-      simpa only [tag,if_neg he,Function.comp_def] using hT
+      simpa only [Function.comp_def,hGP,hGT,hGa,hLift,hForm,profile,o,tag,if_neg he] using hT
   · have hRe := (HT.tube_disk_pointwise _ hTube _ (mem_closedBall_self hρ.1.le)).1
     have hClear : 128≤d*(P x).re := by
       exact (by simpa only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
@@ -116,10 +126,19 @@ theorem PhysicalEndpointInverseCertificate.actual_radial_parent_upper_level_ordi
     have hBP := D.actual_parallel_upper_level_profile_ordinary (s:=x) (R₀:=R) (lam:=lam) tip right hρ.1 Q.c₁_pos hc₀
       hSmall hdlo hdhi hStop₀ hStopS hF hq c t hX hDegree hχ hEnds hRight HT HS
       hx hPhase hOff hD hA hClear hInt
+    have hPP : cauchyCurveArclengthParam
+        (fun s => D.Z (lensTransition ρ Q.c₁ Q.C₁ (endpointLensUpper tip right) s))
+        (d8PhysicalLensTurnD D.Z₁ ρ Q.c₁ Q.C₁ (endpointLensUpper tip right))
+        (2*(Q.C₁*ρ)) (Q.C₁*ρ/2) Q.S x=P x := rfl
+    have hTT : cauchyCurveArclengthTangent
+        (d8PhysicalLensTurnD D.Z₁ ρ Q.c₁ Q.C₁ (endpointLensUpper tip right))
+        (2*(Q.C₁*ρ)) (Q.C₁*ρ/2) Q.S x=T x := rfl
     rcases hτ with rfl|rfl
-    · simpa only [tag,if_pos rfl,ite_true] using hBP.2.1
+    · simpa only [hPP,hTT,hForm,d8EndpointUpperLevelH,profile,o,tag,raw,ell,
+        if_pos rfl,ite_true] using hBP.2.1
     · have he : (-1:ℝ)≠1 := by norm_num
-      simpa only [tag,if_neg he] using hBP.2.2
+      simpa only [hPP,hTT,hForm,d8EndpointUpperLevelH,profile,o,tag,raw,ell,
+        if_neg he] using hBP.2.2
 
 end Nuttall.DeficitI
 
