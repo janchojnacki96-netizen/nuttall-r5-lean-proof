@@ -34,7 +34,8 @@ theorem Chart.ordinary_model_sign_near_actual_cut_no_radial_margin
       (continuousAt_const.eventually_lt hVc (by
         change Q.μ/2 < (-σ)*(FPrime k).im
         linarith only [hμ,Q.μ_pos]))
-    exact (isOpen_ball.mem_nhds hk).and hφ
+    have hOpen : ∀ᶠ z in 𝓝 k, z∈ball A Q.R := isOpen_ball.mem_nhds hk
+    exact hOpen.and hφ
   obtain ⟨r,hr,hB⟩ := Metric.mem_nhds_iff.mp hnb
   let base := fun w : ℂ => graphPoint χ w.im
   have hb0 : base k=k := by
@@ -88,7 +89,7 @@ theorem Chart.ordinary_model_sign_near_actual_cut_no_radial_margin
     have hTri := norm_add_le (P v-base w) (base w-k)
     rw [sub_add_sub_cancel,hEq] at hTri
     rw [mem_ball,dist_eq_norm]
-    linarith only [hTri,huv,hdist,hwBd]
+    linarith only [hTri,huv,hdist,hwBd,hr]
   have hRate (x y : ℝ) (hxy : x≤y)
       (hx : x=x₀ ∧ y=w.re ∨ x=w.re ∧ y=x₀) :
       (Q.μ/2)*(y-x)≤ψ y-ψ x := by

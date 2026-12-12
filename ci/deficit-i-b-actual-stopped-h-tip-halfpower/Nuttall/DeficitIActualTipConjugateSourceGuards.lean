@@ -3,6 +3,7 @@ import Nuttall.DeficitIPhysicalMomentDensityReflection
 
 namespace Nuttall.DeficitI
 open Complex Metric Set TruncatedDeformation CurvedRoot
+open scoped ComplexConjugate
 
 /-- Both actual tip anchors belong to the cut (and hence the original
 source), and conjugation preserves the source complement. These are the
