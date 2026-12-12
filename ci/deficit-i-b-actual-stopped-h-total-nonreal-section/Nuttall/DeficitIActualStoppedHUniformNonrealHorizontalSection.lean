@@ -90,11 +90,11 @@ theorem actual_stopped_H_uniform_on_nonreal_horizontal_section_off_tips
     refine ⟨max x y, interior_mono ?_,interior_mono ?_⟩
     · intro z hz
       change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖≤x at hz
-      change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖≤max x y
+      change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖ ≤ max x y
       exact hz.imp id (fun h => h.trans (le_max_left _ _))
     · intro z hz
       change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖≤y at hz
-      change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖≤max x y
+      change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖ ≤ max x y
       exact hz.imp id (fun h => h.trans (le_max_right _ _))
   obtain ⟨D,hDO⟩ := hS.elim_directed_cover O (fun _ => isOpen_interior) hCover hDir
   obtain ⟨e,he,hE⟩ := hS.exists_thickening_subset_open (show IsOpen (O D) from isOpen_interior) hDO
