@@ -107,6 +107,12 @@ theorem actual_native_turn_fragment_fixed_signed_incidence
     obtain ⟨hy,hx,xp,hxp,hTan⟩ := hGraph s hs
     have hAdj := actual_native_turn_fragment_signed_incident_faces E M R circle kind bank tip i
       s x e hCₓ hOrder hy hx hxp hTan hSigned.ne'
+    change (∀ᶠ h : ℝ in 𝓝[>] (0:ℝ),
+      A.point s+(((σ*h:ℝ):ℂ)*I)*A.tangent s ∈
+        physicalHorizontalStripFace x α β (if 0<σ*(A.tangent s).im then e.castSucc else e.succ)) ∧
+      (∀ᶠ h : ℝ in 𝓝[>] (0:ℝ),
+        A.point s+((((-σ)*h:ℝ):ℂ)*I)*A.tangent s ∈
+          physicalHorizontalStripFace x α β (if 0<σ*(A.tangent s).im then e.succ else e.castSucc)) at hAdj
     simpa only [if_pos hSigned] using hAdj
   · refine ⟨e.succ,e.castSucc,hNe.symm,?_⟩
     intro s hs
@@ -121,6 +127,12 @@ theorem actual_native_turn_fragment_fixed_signed_incidence
     obtain ⟨hy,hx,xp,hxp,hTan⟩ := hGraph s hs
     have hAdj := actual_native_turn_fragment_signed_incident_faces E M R circle kind bank tip i
       s x e hCₓ hOrder hy hx hxp hTan hSigned.ne
+    change (∀ᶠ h : ℝ in 𝓝[>] (0:ℝ),
+      A.point s+(((σ*h:ℝ):ℂ)*I)*A.tangent s ∈
+        physicalHorizontalStripFace x α β (if 0<σ*(A.tangent s).im then e.castSucc else e.succ)) ∧
+      (∀ᶠ h : ℝ in 𝓝[>] (0:ℝ),
+        A.point s+((((-σ)*h:ℝ):ℂ)*I)*A.tangent s ∈
+          physicalHorizontalStripFace x α β (if 0<σ*(A.tangent s).im then e.succ else e.castSucc)) at hAdj
     simpa only [if_neg (not_lt_of_gt hSigned)] using hAdj
 
 end

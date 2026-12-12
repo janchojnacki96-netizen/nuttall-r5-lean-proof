@@ -56,8 +56,14 @@ theorem actual_native_trimmed_face_jump_eq_upward_height_flux
     exact (lt_irrefl _ h)
   let η : ℂ := if 0<ε*τ then 1 else -1
   have hScale : cauchyArcCauchyScale (ε:ℂ)*η = cauchyArcCauchyScale 1*(τ:ℂ) := by
-    rcases hε with he|he <;> rcases hτ with ht|ht <;>
-      norm_num [η,he,ht,cauchyArcCauchyScale] <;> ring
+    have hη : η=(ε:ℂ)*(τ:ℂ) := by
+      rcases hε with he|he <;> rcases hτ with ht|ht <;> norm_num [η,he,ht]
+    have hε₂ : (ε:ℂ)^2=1 := by rcases hε with he|he <;> norm_num [he]
+    rw [hη]
+    unfold cauchyArcCauchyScale
+    calc
+      _ = (ε:ℂ)^2 * (τ:ℂ) / (((2*Real.pi:ℝ):ℂ)*I) := by ring
+      _ = _ := by rw [hε₂]; ring
   have hRaw (s : ℝ) (hs : s∈uIcc s₀ s₁) :
       (d8RowMul (Hminus s) (Δ s)).ofLp k =
         η*((west (A.point s)).ofLp k-(east (A.point s)).ofLp k) := by
@@ -80,6 +86,9 @@ theorem actual_native_trimmed_face_jump_eq_upward_height_flux
         (A.tangent s*(FW (A.point s)-FE (A.point s))) := by
     apply intervalIntegral.integral_congr
     intro s hs
+    change cauchyArcCauchyScale (ε:ℂ) * (A.tangent s/(A.point s-z)) *
+      (d8RowMul (Hminus s) (Δ s)).ofLp k =
+      (cauchyArcCauchyScale (ε:ℂ)*η) * (A.tangent s*(FW (A.point s)-FE (A.point s)))
     rw [hRaw s hs]
     dsimp only [FW,FE]
     rw [← sub_div]
@@ -89,7 +98,9 @@ theorem actual_native_trimmed_face_jump_eq_upward_height_flux
     rcases hτ with ht|ht
     · have h' : a ≤ b := by simpa only [ht,if_true] using hOrd
       rw [ht,min_eq_left h',max_eq_right h',Complex.ofReal_one,one_mul]
-    · have h' : b ≤ a := by simpa [ht] using hOrd
+    · have h' : b ≤ a := by
+        have hn : τ≠1 := by rw [ht]; norm_num
+        simpa only [if_neg hn] using hOrd
       rw [ht,min_eq_right h',max_eq_left h',Complex.ofReal_neg,Complex.ofReal_one,neg_one_mul]
       exact (intervalIntegral.integral_symm a b).symm
   have hPair := graphFlux_upward_bank_pair FW FE (min a b) (max a b) x x₁ hW hE
