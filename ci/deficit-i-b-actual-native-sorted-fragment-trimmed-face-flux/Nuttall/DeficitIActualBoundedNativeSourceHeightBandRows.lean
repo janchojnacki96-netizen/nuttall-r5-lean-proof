@@ -105,6 +105,7 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
               (hJet1 s (hSubOpen g hg hs)).continuousAt.continuousWithinAt)
           exact hD.congr (fun s hs => (hIm s (hSub g hg (Ioo_subset_Icc_self hs))).deriv))
         (fun t ht => by
+          change deriv h t ≠ 0
           rw [(hIm t (hSub g hg (Ioo_subset_Icc_self ht))).deriv]
           exact hNo g hg t ht)
   have hGraphData (g : ℝ×ℝ) (hg : g∈G) :=
@@ -172,13 +173,21 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
         · refine lt_of_le_of_ne hinv.1 (fun e => ?_)
           have h0 : h g.1 = y := by rw [e]; exact he
           rcases le_total (h g.1) (h g.2) with hc|hc
-          · exact (lt_irrefl y) (by simpa only [min_eq_left hc,h0] using yy.1)
-          · exact (lt_irrefl y) (by simpa only [max_eq_left hc,h0] using yy.2)
+          · have hBound : min (h g.1) (h g.2) < y := yy.1
+            rw [min_eq_left hc,h0] at hBound
+            exact (lt_irrefl y) hBound
+          · have hBound : y < max (h g.1) (h g.2) := yy.2
+            rw [max_eq_left hc,h0] at hBound
+            exact (lt_irrefl y) hBound
         · refine lt_of_le_of_ne hinv.2 (fun e => ?_)
           have h0 : h g.2 = y := by rw [←e]; exact he
           rcases le_total (h g.1) (h g.2) with hc|hc
-          · exact (lt_irrefl y) (by simpa only [max_eq_right hc,h0] using yy.2)
-          · exact (lt_irrefl y) (by simpa only [min_eq_right hc,h0] using yy.1)
+          · have hBound : y < max (h g.1) (h g.2) := yy.2
+            rw [max_eq_right hc,h0] at hBound
+            exact (lt_irrefl y) hBound
+          · have hBound : min (h g.1) (h g.2) < y := yy.1
+            rw [min_eq_right hc,h0] at hBound
+            exact (lt_irrefl y) hBound
       have huJ := hSub g hgG (Ioo_subset_Icc_self hu)
       have hp : A₀.point (inv y) = γ (inv y) := (hPoint huJ).symm
       have hv : A₀.tangent (inv y) = V (inv y) := (hVelocity huJ).symm
@@ -220,7 +229,7 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
   choose X X₁ X₂ Inv hBoth using hCollect
   let m := Fintype.card ↥A
   let take : Fin m ≃ ↥A := (Fintype.equivFin ↥A).symm
-  let rows : D8HeightBandArcRows A₀.closedSource lo hi where
+  let rows : D8HeightBandArcRows A₀.closedSource lo hi := {
     count := m
     X := fun i => X (take i)
     X₁ := fun i => X₁ (take i)
@@ -250,6 +259,7 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
       change (take k).1 = (take (take.symm ⟨g,hg⟩)).1
       rw [take.apply_symm_apply]
       exact hUni (take k).1 ⟨(take k).2,((hBoth (take k)).2.1 z hy).mpr hk⟩
+  }
   refine ⟨rows,?_⟩
   · intro i
     let g := take i
