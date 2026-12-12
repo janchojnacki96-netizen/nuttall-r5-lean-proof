@@ -19,14 +19,17 @@ theorem actual_stopped_central_lip_height_fibre
       gL c gU lL rL u₀ u₁) (z : ℂ) :
     z∈(M (Sum.inr (none : Option Bool))).closedSource ↔
       z.im∈Icc rL u₀ ∧ z.re=c z.im := by
+  have hre (y : ℝ) : (LensHorizontalOverlap.graphPoint c y).re=c y := by
+    simp [LensHorizontalOverlap.graphPoint,Complex.add_re,Complex.mul_re]
+  have him (y : ℝ) : (LensHorizontalOverlap.graphPoint c y).im=y := by
+    simp [LensHorizontalOverlap.graphPoint,Complex.add_im,Complex.mul_im]
   rw [hC.centralMiddle]
   constructor
   · rintro ⟨y,hy,rfl⟩
-    change y∈Icc rL u₀ ∧ c y=c y
-    exact ⟨hy,rfl⟩
+    exact ⟨(him y).symm ▸ hy,by rw [hre,him]⟩
   · intro hz
     refine ⟨z.im,hz.1,?_⟩
-    exact Complex.ext hz.2.symm rfl
+    exact Complex.ext ((hre _).trans hz.2.symm) (him _)
 
 set_option maxHeartbeats 2000000 in
 /-- Each literal stopped parallel branch, unlike the adjacent turn,

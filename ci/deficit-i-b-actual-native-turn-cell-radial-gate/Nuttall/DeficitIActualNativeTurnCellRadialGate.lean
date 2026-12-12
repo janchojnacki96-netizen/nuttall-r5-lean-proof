@@ -48,14 +48,14 @@ theorem actual_native_turn_cell_radial_gate
     exact RT.inverse_mem (hParam s hs)
   · intro s hs
     have hC' : ContinuousAt (cauchyCurveArclengthInv w a (a/2) S) (W.start i+s) :=
-      (RT.inverse_hasStrictDerivAt (hParam s hs)).continuousAt
+      (RT.inverse_hasStrictDerivAt (hParam s hs)).hasDerivAt.continuousAt
     have hInner : ContinuousAt (fun t : ℝ => W.start i+t) s :=
       (continuous_const.add continuous_id).continuousAt
     change ContinuousWithinAt (cauchyCurveArclengthInv w a (a/2) S ∘
       (fun t : ℝ => W.start i+t)) (Icc 0 W.length) s
     exact (hC'.comp hInner).continuousWithinAt
   · intro s hs t ht hst
-    exact RT.inverse_strictMonoOn (hParam s hs) (hParam t ht) (add_lt_add_left hst _)
+    exact RT.inverse_strictMonoOn (hParam s hs) (hParam t ht) (by linarith only [hst])
   · intro s hs
     exact hCell.point (hCell.support.symm ▸ hs)
   · intro t ht
