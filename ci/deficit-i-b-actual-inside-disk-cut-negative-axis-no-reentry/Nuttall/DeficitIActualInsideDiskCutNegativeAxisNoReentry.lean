@@ -163,7 +163,7 @@ theorem actual_inside_disk_cut_negative_axis_of_single_contact
     change (γ y).im∈Icc (-b) b ∧ (γ y).re=χ (γ y).im
     change (cartPoint (χ y) y).im∈Icc (-b) b ∧ (cartPoint (χ y) y).re=χ (cartPoint (χ y) y).im
     simp only [cartPoint_im,cartPoint_re]
-    exact ⟨hy,rfl⟩
+    exact ⟨hy,True.intro⟩
   have hNotEnd : e.im ≠ yA := by
     intro he
     have h := hGraph heK
