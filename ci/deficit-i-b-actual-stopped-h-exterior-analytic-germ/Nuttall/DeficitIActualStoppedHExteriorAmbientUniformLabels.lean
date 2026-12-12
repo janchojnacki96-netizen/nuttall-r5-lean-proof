@@ -179,7 +179,7 @@ theorem actual_stopped_H_exterior_analyticAt_of_ordinary_fixed_raw_bank
     filter_upwards [hOuter,hF] with z hz hf
     have hEmpty : label z = none := by
       by_contra hAct
-      exact (not_le_of_gt hf) (hDist hAct)
+      exact (not_le_of_gt hf) (hDist z hAct)
     exact (congrArg (fun v : D8Row => v.ofLp j) (hz.trans (by rw [hEmpty]))).symm
 
 end
