@@ -1,6 +1,7 @@
 import Nuttall.DeficitICauchyActualStoppedDeltaBoundary
 import Nuttall.DeficitIAiryActualNativeCircleDelta
 import Nuttall.DeficitIAiryActualNativeCircleDeltaMeasurable
+import Nuttall.DeficitILensEndpointPhysicalSupport
 
 /-! The actual circle budget and measurability, verified native lip
 fields, and literal vertical damping all feed one stopped Δ. This is
@@ -15,7 +16,8 @@ open TruncatedDeformation CurvedRoot LowerEndpointGraph OuterLog
 open RightStripBoundary RightStripGlobalGraph RightStripGlobalGraphEnds
 open OuterReflection OuterPhysicalPrefactor PhysicalCutClearance
 open SzegoLocalTubeBound SzegoPhysicalTube
-open LensCommonCollar LensEndpointAngles LensEndpointActualExit LensEndpointPhysicalSupport
+open LensCommonCollar LensEndpointAngles LensEndpointActualExit
+open LensEndpointPhysicalSupport
 open PhysicalVerticalOuterBound PhysicalVerticalJumpBound Airy Airy.Saddle
 open scoped Matrix.Norms.Operator ComplexConjugate Topology
 
@@ -70,7 +72,7 @@ theorem d8ActualStoppedDelta_boundary_fields_of_same_physical_data
     let Bnd := (BL/Real.sqrt ρ)*Real.exp (-(q*aL*ρ^(3/2:ℝ)))
     D7CircleBudget q ρ κ ε Q.V⁻¹ K (Real.exp (G/2)) (Real.exp G) →
     (∀ l∈closedBall (0:ℂ) Q.S ∩ Complex.slitPlane, φ (D.Z l)= -(4/3:ℂ)*l^(3/2:ℂ)) →
-    (∀ r∈Icc 0 Q.S, D.Z (-(r:ℂ))∈curvedCut b χ) →
+    (∀ r∈Icc (0:ℝ) Q.S, D.Z (-(r:ℂ))∈curvedCut b χ) →
     (∀ tip : Bool, ∀ t∈Ioi ρ,
       let σ := physicalMellinBankSign tip
       ‖physicalVerticalDelta (verticalOuterModel a b σ χ (deriv χ) (weightLog d))
