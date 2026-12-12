@@ -79,7 +79,7 @@ theorem actual_stopped_H_endpoint_chart_horizontal_event_common_flux
         apply hKoff z hz
         rw [physicalMomentPoint_range_eq hEnds]
         exact Or.inl he
-      have hc := actual_mellin_outer_lip_fixed_label_H_continuousAt hq coef τ hX ell tag
+      have hc := actual_mellin_outer_lip_fixed_label_H_continuousAt (R:=R) hq coef τ hX ell tag
         hu hh hb hρ ha hb₂ hqdeg HS.graph.graph_cont hEnds hRight hCut (hKoff z hz)
         HT HS hdEq hA (hClear z hz) hInt
       exact ((continuous_apply k).continuousAt.comp hc).continuousWithinAt
@@ -106,7 +106,8 @@ theorem actual_stopped_H_endpoint_chart_horizontal_event_common_flux
         exact hev.mono (fun v hv => iff_of_true (sub_neg.mp hv) hlt)
       · have hev := (hB.sub hA).tendsto.eventually (Iio_mem_nhds (sub_neg.mpr hgt))
         exact hev.mono (fun v hv => iff_of_false (not_lt_of_gt (sub_neg.mp hv)) (not_lt_of_gt hgt))
-    have hcn : ContinuousAt (fun v => -c v) z := by simpa only [Pi.neg_apply] using hc.neg
+    have hn : ContinuousAt (fun x : ℝ => -x) (c z) := continuous_neg.continuousAt
+    have hcn : ContinuousAt (fun v : ℂ => -c v) z := ContinuousAt.comp (f := c) hn hc
     filter_upwards [hh c g hc hg h₁.symm,hh g (fun v => -c v) hg hcn h₂] with v hv₁ hv₂
     change (if c v<g v then some tip else if g v < -c v then some (!tip) else none) =
       (if c z<g z then some tip else if g z < -c z then some (!tip) else none)
@@ -120,7 +121,9 @@ theorem actual_stopped_H_endpoint_chart_horizontal_event_common_flux
     · exact intervalIntegrable_const
     · have hAE : ∀ᵐ x ∂(volume : Measure ℝ), x∉N := by
         rw [ae_iff]
-        simpa only [not_not] using hN.measure_zero (volume : Measure ℝ)
+        simp only [not_not]
+        change volume N=0
+        exact hN.measure_zero (volume : Measure ℝ)
       filter_upwards [hAE] with x hx hS
       have hp : Tendsto (fun y => P y x) (𝓝 y₀) (𝓝 (P y₀ x)) := by
         apply Continuous.continuousAt
@@ -135,6 +138,7 @@ theorem actual_stopped_H_endpoint_chart_horizontal_event_common_flux
       apply (((hRw _ _ (hFit₀ _ hS)).tendsto).comp hpK).congr'
       filter_upwards [he,hFit] with y hy hyK
       rw [hJ _ (hyK _ hS),hy]
+      rfl
   simpa only [graphHorizontal,P] using hLimit
 
 end

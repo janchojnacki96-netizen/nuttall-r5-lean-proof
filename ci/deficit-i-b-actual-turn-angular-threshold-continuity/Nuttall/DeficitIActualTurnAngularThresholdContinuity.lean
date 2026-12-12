@@ -31,7 +31,7 @@ theorem actual_turn_angular_thresholds_continuousAt
       hα'.comp hS
     exact continuousAt_const.sub hc
   have hN : ContinuousAt (fun v : ℂ => ‖F v‖^2) z := hFc.norm.pow 2
-  exact ⟨hArgF,hθ.comp hN⟩
+  exact ⟨hArgF,ContinuousAt.comp (f := fun v : ℂ => ‖F v‖^2) hθ hN⟩
 
 end
 end Nuttall.DeficitI
