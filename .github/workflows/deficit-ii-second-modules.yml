@@ -22,10 +22,7 @@ jobs:
             declarations: Nuttall.DeficitII.secondMode_eq_tempo Nuttall.DeficitII.secondMode_ne_zero Nuttall.DeficitII.tail_div_second_sub_one Nuttall.DeficitII.dirichlet_relative_tail_power Nuttall.DeficitII.dirichlet_relative_tail_exp Nuttall.DeficitII.correction_relative_tail_bound
           - lane: P
             module: Nuttall.DeficitIILowOrderPartition
-            declarations: Nuttall.DeficitII.c8_integral_finTwo Nuttall.DeficitII.c8_rect_eq_setIntegral Nuttall.DeficitII.c8_rect_union_left Nuttall.DeficitII.c8_rect_union_right Nuttall.DeficitII.c8_four_rectangles Nuttall.DeficitII.c8_pair_partition Nuttall.DeficitII.c8_single_partition
-          - lane: M
-            module: Nuttall.DeficitIIPhaseAmplitudeComparison
-            declarations: Nuttall.DeficitII.phaseAmplitude_compare Nuttall.DeficitII.phaseAmplitude_from_center Nuttall.DeficitII.phaseAmplitude_scaled_from_center
+            declarations: Nuttall.DeficitII.c8_integral_finTwo Nuttall.DeficitII.c8_rect_eq_setIntegral Nuttall.DeficitII.c8_rect_union_left Nuttall.DeficitII.c8_rect_union_right Nuttall.DeficitII.c8_four_rectangles Nuttall.DeficitII.c8_pair_partition Nuttall.DeficitII.c8_single_partition Nuttall.DeficitII.c8_set_error Nuttall.DeficitII.c8_rect_frozen Nuttall.DeficitII.c8_rect_error Nuttall.DeficitII.c8_mixed_factor Nuttall.DeficitII.c8_absMass_union Nuttall.DeficitII.c8_far_pair_mass Nuttall.DeficitII.c8_far_error Nuttall.DeficitII.c8_half_error Nuttall.DeficitII.c8_second_order_bound Nuttall.DeficitII.c8_single_error Nuttall.DeficitII.c8_first_order_bound
     steps:
       - uses: actions/checkout@v4
         with:

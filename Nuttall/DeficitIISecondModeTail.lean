@@ -206,7 +206,8 @@ private theorem normalized_term_majorized
 
   have hσ : 2 ≤ σ := hs
 
-  rw [norm_normalized_dirichletTerm]
+  have hex : -(1 + z.re) / 2 = -σ := by dsimp [σ]; ring
+  rw [norm_normalized_dirichletTerm, hex]
 
   change
     r^(-σ) ≤

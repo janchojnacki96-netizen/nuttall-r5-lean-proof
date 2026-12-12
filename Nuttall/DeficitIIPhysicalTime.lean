@@ -317,8 +317,8 @@ theorem eventually_tempo_mesh_le_cubic (t₀ : ℝ) :
   have hCube :
       Tendsto (fun q : ℕ => Real.log (q : ℝ)^3/(q : ℝ))
         atTop (𝓝 0) :=
-    (Real.isLittleO_pow_log_id_atTop (n := 3))
-      .tendsto_div_nhds_zero.comp tendsto_natCast_atTop_atTop
+    (Real.isLittleO_pow_log_id_atTop (n := 3)).tendsto_div_nhds_zero.comp
+      tendsto_natCast_atTop_atTop
   filter_upwards [
     hLog.eventually
       (eventually_ge_atTop (max 1 (tempoLambertOffset t₀))),
