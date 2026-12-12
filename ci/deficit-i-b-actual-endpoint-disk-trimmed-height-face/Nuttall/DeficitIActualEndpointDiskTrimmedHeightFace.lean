@@ -46,8 +46,7 @@ theorem actual_endpoint_disk_trimmed_height_band
       convert ((hZ.pow 2).const_sub (ρ^2)) using 1 <;> ring
     convert hS.sqrt (hRad y hy).ne' using 1
     have hr0 : r y ≠ 0 := (hr y hy).ne'
-    change _ = -(y-C.im)/r y
-    dsimp only [r] at hr0 ⊢
+    change -(y-C.im)/r y = -(2*(y-C.im))/(2*r y)
     field_simp <;> ring
   have hAcc (y : ℝ) (hy : y∈Icc a b) : HasDerivAt v (acc y) y := by
     have hZ : HasDerivAt (fun t : ℝ => -(t-C.im)) (-1) y := ((hasDerivAt_id y).sub_const _).neg
@@ -58,7 +57,8 @@ theorem actual_endpoint_disk_trimmed_height_band
     · simpa only [x,x₁,if_neg he] using (hJet y hy).const_add C.re
   have hX₂ (e : Fin 2) (y : ℝ) (hy : y∈Icc a b) : HasDerivAt (x₁ e) (x₂ e y) y := by
     by_cases he : e=0
-    · simpa only [x₁,x₂,if_pos he] using (hAcc y hy).neg
+    · have hn : HasDerivAt (fun t : ℝ => (0:ℝ)-v t) (-acc y) y := (hAcc y hy).const_sub 0
+      simpa only [x₁,x₂,if_pos he,zero_sub] using hn
     · simpa only [x₁,x₂,if_neg he] using hAcc y hy
   have hOrder (y : ℝ) (hy : y∈Icc a b) : StrictMono (fun e => x e y) := by
     intro i j hij
@@ -81,7 +81,7 @@ theorem actual_endpoint_disk_trimmed_height_band
       have hs : ‖z-C‖^2<ρ^2 := by
         rw [Complex.sq_norm,Complex.normSq_apply,Complex.sub_re,Complex.sub_im]
         have H := mul_pos (sub_pos.mpr hAbs) (add_pos_of_nonneg_of_pos (abs_nonneg _) (hr z.im (Ioo_subset_Icc_self hy)))
-        dsimp only [r] at hD
+        change (r z.im)^2=ρ^2-(z.im-C.im)^2 at hD
         nlinarith only [H,hD,sq_abs ((z-C).re),Complex.sub_re z C]
       exact ⟨hy,lt_of_not_ge (fun h => (not_le_of_gt hs) (pow_le_pow_left₀ hρ.le h 2))⟩
     · rintro ⟨hy,hN⟩
@@ -91,7 +91,7 @@ theorem actual_endpoint_disk_trimmed_height_band
       have hAbs : |(z-C).re| < r z.im := by
         by_contra! hn
         have H := mul_nonneg (sub_nonneg.mpr hn) (add_nonneg (abs_nonneg _) (hr z.im (Ioo_subset_Icc_self hy)).le)
-        dsimp only [r] at hD
+        change (r z.im)^2=ρ^2-(z.im-C.im)^2 at hD
         nlinarith only [H,hD,hs,sq_abs ((z-C).re),Complex.sub_re z C]
       rw [Complex.sub_re,abs_lt] at hAbs
       exact ⟨hy,by linarith only [hAbs.1],by linarith only [hAbs.2]⟩
@@ -107,7 +107,7 @@ theorem actual_endpoint_disk_trimmed_height_band
       have hs : ‖z-C‖^2 ≤ ρ^2 := by
         rw [Complex.sq_norm,Complex.normSq_apply,Complex.sub_re,Complex.sub_im]
         have H := pow_le_pow_left₀ (abs_nonneg _) hAbs 2
-        dsimp only [r] at hD
+        change (r z.im)^2=ρ^2-(z.im-C.im)^2 at hD
         nlinarith only [H,hD,sq_abs ((z-C).re),Complex.sub_re z C]
       exact ⟨hy,le_of_not_gt (fun h => (not_lt_of_ge hs) (pow_lt_pow_left₀ h hρ.le (by decide : 2≠0)))⟩
     · rintro ⟨hy,hN⟩
@@ -117,7 +117,7 @@ theorem actual_endpoint_disk_trimmed_height_band
       have hAbs : |(z-C).re| ≤ r z.im := by
         by_contra! hn
         have H := pow_lt_pow_left₀ hn (hr z.im hy).le (by decide : 2≠0)
-        dsimp only [r] at hD
+        change (r z.im)^2=ρ^2-(z.im-C.im)^2 at hD
         nlinarith only [H,hD,hs,sq_abs ((z-C).re),Complex.sub_re z C]
       rw [Complex.sub_re,abs_le] at hAbs
       exact ⟨hy,by linarith only [hAbs.1],by linarith only [hAbs.2]⟩
@@ -200,7 +200,6 @@ theorem actual_endpoint_disk_trimmed_face_H_receipt
     have hH := d8ActualStoppedH_inside E Q F n p A B u h R lam d ε ρ₀ χ c ell tip hwR hOther
     have hVal : (d8ActualStoppedH E Q F n p A B u h R lam d ε ρ₀ χ c ell w).ofLp j=core w := by
       rw [hH]
-      rfl
     rw [hVal]
     exact T.1 hIn
   · intro hwR
