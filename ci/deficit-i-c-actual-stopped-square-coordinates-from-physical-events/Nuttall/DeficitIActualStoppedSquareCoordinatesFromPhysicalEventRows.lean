@@ -60,7 +60,7 @@ theorem actual_stopped_square_coordinates_from_physical_event_rows
       let e := exit tip k
       e∈Ioo 0 (Q.C₁*(E tip).ρ) ∧
       d8InternalAiryUnitAxis (D tip) u Q.C₁ (E tip).ρ = P '' Icc 0 e ∧
-      g 0∈H ∧ g e∈H ∧ (∀ t∈Icc 0 e, deriv g t=0→g t∈H)) →
+      g 0∈H ∧ g e∈H ∧ (∀ t∈Icc 0 e, deriv g t = 0 → g t∈H)) →
     ∃ band : Fin (n+1) ≃ B, (∀ i, (band i).1=(Y i.castSucc,Y i.succ)) ∧
     ∃ rows : ∀ e : B, ∀ p : Par, D8HeightBandArcRows (C p) e.1.1 e.1.2,
     ∃ l r : ∀ e : B, ∀ j : J, Fin (rows e (Sum.inl j)).count → ℝ,
