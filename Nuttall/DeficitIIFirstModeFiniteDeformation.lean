@@ -89,12 +89,10 @@ theorem firstModeBase_hasDerivAt
             lt_of_le_of_ne H hy₂⟩
 
     apply
-      (vertical_hasDerivAt a y).
-        congr_of_eventuallyEq
+      (vertical_hasDerivAt a y).congr_of_eventuallyEq
 
     filter_upwards
-      [(isOpen_Iio.union isOpen_Ioi).
-        mem_nhds hside] with t ht
+      [(isOpen_Iio.union isOpen_Ioi).mem_nhds hside] with t ht
 
     have ht' : t ∉ Ioo (-b) b := by
       intro H
@@ -215,8 +213,7 @@ theorem firstMode_base_rectangle_eq
     slit_primitive_on_compact hG hS hne hSub
 
   have hPC : ContinuousOn P S :=
-    fun z hz => (hP z hz).
-      continuousAt.continuousWithinAt
+    fun z hz => (hP z hz).continuousAt.continuousWithinAt
 
   have hGC : ContinuousOn G S :=
     hG.continuousOn.mono hSub

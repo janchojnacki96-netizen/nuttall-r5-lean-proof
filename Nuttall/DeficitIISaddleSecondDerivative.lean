@@ -29,8 +29,7 @@ theorem tempoSaddle_second_derivative
         (2 * I * z) z := by
 
     convert
-      (((hasDerivAt_pow 2 z).const_mul I)
-        .const_add A) using 1 <;> ring
+      (((hasDerivAt_pow 2 z).const_mul I).const_add A) using 1 <;> ring
 
   have hd1 := hS2.comp z hdW
 

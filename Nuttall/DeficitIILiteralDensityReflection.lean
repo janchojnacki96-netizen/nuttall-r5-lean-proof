@@ -105,7 +105,9 @@ theorem c13_potential_conj
     (c13_arg_ne_pi hw)]
   have hLog : Complex.log (2 : ℂ) = (Real.log (2 : ℝ) : ℂ) := by
     simpa using (Complex.ofReal_log (x := (2 : ℝ)) (by norm_num)).symm
-  simp [hLog]
+  rw [hLog]
+  simp only [map_sub, map_mul, Complex.conj_ofReal, map_one]
+  <;> ring
 
 theorem c13_firstModeWeight_conj
     (q : ℕ)
@@ -147,7 +149,7 @@ theorem c13_orientedG_conj
 
   unfold orientedG
 
-  simp only [one_mul, he,
+  simp only [one_mul,
     Complex.log_conj _ hv,
     Complex.log_conj _ hv1,
     map_add, map_sub, map_mul,

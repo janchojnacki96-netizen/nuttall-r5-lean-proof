@@ -23,18 +23,12 @@ jobs:
           - lane: DX2
             module: Nuttall.DeficitIISaddleActionFactor
             declarations: Nuttall.DeficitII.tempoSaddle_action_factor Nuttall.DeficitII.tempoSaddle_action_remainder_analytic Nuttall.DeficitII.tempoSaddle_remainder_uniform_C1
-          - lane: BM0
-            module: Nuttall.DeficitIISlitPrimitive
-            declarations: Nuttall.DeficitII.slitRootII_sq Nuttall.DeficitII.slitRootII_re_pos Nuttall.DeficitII.slitRootII_hasDerivAt Nuttall.DeficitII.square_mem_slit_of_re_pos Nuttall.DeficitII.slit_primitive_on_compact
           - lane: BM1
             module: Nuttall.DeficitIIFirstModeFiniteDeformation
             declarations: Nuttall.DeficitII.firstModeBase_mem_slitPlane Nuttall.DeficitII.firstModeBase_hasDerivAt Nuttall.DeficitII.firstMode_base_rectangle_eq
           - lane: BM2
             module: Nuttall.DeficitIIFirstModeMomentTransport
             declarations: Nuttall.DeficitII.firstModeMonomial_integrable_signed Nuttall.DeficitII.firstModeStraight_integrable Nuttall.DeficitII.firstModeWeighted_halfStrip_cap Nuttall.DeficitII.firstModeMonomial_transport
-          - lane: CA0
-            module: Nuttall.DeficitIISaddleWindowScale
-            declarations: Nuttall.DeficitII.c13_scale_pos Nuttall.DeficitII.c13_width_pos Nuttall.DeficitII.c13_scale_identity Nuttall.DeficitII.c13_width_eq Nuttall.DeficitII.c13_scale_eventually_le Nuttall.DeficitII.c13_upper_window_on_contour
           - lane: CA1
             module: Nuttall.DeficitIISaddleLiteralAmplitude
             declarations: Nuttall.DeficitII.c13_second_factor Nuttall.DeficitII.c13_relative_tail_bound Nuttall.DeficitII.c13_relative_tail_linear Nuttall.DeficitII.c13_first_prefactor_error Nuttall.DeficitII.c13_f0_lipschitz Nuttall.DeficitII.c13_literal_amplitude_error
@@ -44,6 +38,27 @@ jobs:
           - lane: CA3
             module: Nuttall.DeficitIILiteralGaussianApplication
             declarations: Nuttall.DeficitII.c13_normalizer_identity Nuttall.DeficitII.c13_density_factor Nuttall.DeficitII.c13_factored_integrable Nuttall.DeficitII.c13_literal_mass_gaussian
+          - lane: DY0
+            module: Nuttall.DeficitIIAnalyticAverage
+            declarations: Nuttall.DeficitII.analyticAt_interval_linear_average
+          - lane: DY1
+            module: Nuttall.DeficitIIB5JointAnalytic
+            declarations: Nuttall.DeficitII.tempoB5_integral_joint_analytic
+          - lane: DY2
+            module: Nuttall.DeficitIISaddleJointMultiplier
+            declarations: Nuttall.DeficitII.tempoJointH_analytic Nuttall.DeficitII.tempoJointH_literal
+          - lane: DY3
+            module: Nuttall.DeficitIIJointRadial
+            declarations: Nuttall.DeficitII.jointRadial_analytic Nuttall.DeficitII.jointRadialJ_analytic Nuttall.DeficitII.jointDt_analytic Nuttall.DeficitII.jointDivided_analytic Nuttall.DeficitII.jointDivided_factor
+          - lane: DY4
+            module: Nuttall.DeficitIISaddleJointRadial
+            declarations: Nuttall.DeficitII.tempoJointJ_analytic Nuttall.DeficitII.tempoJointH1_analytic Nuttall.DeficitII.tempoJointJ1_analytic Nuttall.DeficitII.tempoJointH_factor Nuttall.DeficitII.tempoJointJ_factor
+          - lane: DY5
+            module: Nuttall.DeficitIISaddleSecondDerivative
+            declarations: Nuttall.DeficitII.tempoSaddle_second_derivative
+          - lane: A13
+            module: Nuttall.DeficitIIFirstModeContinuity
+            declarations: Nuttall.DeficitII.tempo_physicalW_abs_sub_le Nuttall.DeficitII.tempo_physicalW_continuous_A13 Nuttall.DeficitII.tempo_commonD_pos Nuttall.DeficitII.tempo_commonD_continuous Nuttall.DeficitII.tempo_firstModeWeight_reflected Nuttall.DeficitII.tempo_fixedLine_majorant Nuttall.DeficitII.tempo_fixedMoment_continuous Nuttall.DeficitII.tempo_firstModeMoment_eq_fixedLine Nuttall.DeficitII.tempo_firstModeMomentScale_continuous Nuttall.DeficitII.tempo_firstMode_moment_continuous_commonLine Nuttall.DeficitII.tempo_firstMode_det_continuous_commonLine Nuttall.DeficitII.tempo_firstMode_det_re_continuousOn_commonLine
     steps:
       - uses: actions/checkout@v4
         with:

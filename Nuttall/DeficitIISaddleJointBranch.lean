@@ -68,8 +68,9 @@ theorem tempoSaddle_joint_branch
     have hz : (0 : ℂ) • fderiv ℝ (fun x : TempoParamSpace => H (x.1, x.2 ^ 2)) (p0, 0) +
         ContinuousLinearMap.snd ℝ TempoParam ℂ =
           ContinuousLinearMap.snd ℝ TempoParam ℂ := by
-      ext z
-      simp
+      apply ContinuousLinearMap.ext
+      intro z
+      simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul, zero_mul, zero_add]
     simpa [x0, hH0, Pi.mul_def, hz] using hh
 
   let i := ContinuousLinearEquiv.refl ℝ TempoParamSpace

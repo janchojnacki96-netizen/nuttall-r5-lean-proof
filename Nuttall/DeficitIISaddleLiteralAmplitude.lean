@@ -219,7 +219,6 @@ theorem c13_first_prefactor_error
       norm_neg, norm_inv, norm_mul,
       Complex.norm_of_nonneg hd.le,
       one_div]
-    rfl
 
   have hrat2 :
       ‖ratFactor d w‖ ≤ 2 := by
@@ -297,7 +296,7 @@ theorem c13_f0_lipschitz
         (c := (7 / 4 : ℂ)) hslit
     have he :
         (7 / 4 : ℂ) - 1 = 3 / 4 := by norm_num
-    simpa only [he, mul_one] using
+    simpa only [he, mul_one, id_eq] using
       H.hasDerivWithinAt
 
   have hb (v : ℂ) (hv : v ∈ S) :

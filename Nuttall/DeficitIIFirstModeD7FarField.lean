@@ -201,8 +201,10 @@ theorem firstMode_weightedSource_integrable
       (Complex.continuous_ofReal.measurable.comp
         (measurable_deriv χ)).add measurable_const
 
-    have hh := Measurable.piecewise (s := Ioo (-b) b) measurableSet_Ioo hm
-      (measurable_const (a := I))
+    have hh : Measurable
+        ((Ioo (-b) b).piecewise (fun y : ℝ => ((deriv χ y : ℝ) : ℂ) + I)
+          (fun _ : ℝ => I)) :=
+      Measurable.piecewise measurableSet_Ioo hm measurable_const
     have heq : physicalMomentTangent b (deriv χ) =
         (Ioo (-b) b).piecewise (fun y : ℝ => ((deriv χ y : ℝ) : ℂ) + I)
           (fun _ => I) := by

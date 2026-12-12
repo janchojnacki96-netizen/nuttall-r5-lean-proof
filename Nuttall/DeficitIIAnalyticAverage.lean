@@ -63,8 +63,7 @@ theorem analyticAt_interval_linear_average
       continuousOn_pi.mpr (fun _ => hL)
 
     have hh :=
-      (p n).compContinuousLinearMapLRight.continuous
-        .comp_continuousOn hl
+      ((p n).compContinuousLinearMapLRight (E := fun _ : Fin n => E)).cont.comp_continuousOn hl
 
     exact hω.smul hh
 
@@ -87,7 +86,8 @@ theorem analyticAt_interval_linear_average
             (pow_le_one₀
               (norm_nonneg _) (hLn s hs))
 
-    rw [c, norm_smul]
+    dsimp only [c]
+    rw [norm_smul]
 
     exact
       (mul_le_of_le_one_left
@@ -141,8 +141,7 @@ theorem analyticAt_interval_linear_average
         (Icc (0 : ℝ) 1) :=
     (ContinuousMultilinearMap.apply ℂ
       (fun _ : Fin n => E) ℂ
-      (fun _ : Fin n => y)).continuous
-        .comp_continuousOn (hc n)
+      (fun _ : Fin n => y)).continuous.comp_continuousOn (hc n)
 
   have hbound (n : ℕ) (s : ℝ)
       (hs : s ∈ Icc (0 : ℝ) 1) :
