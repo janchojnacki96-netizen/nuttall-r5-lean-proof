@@ -47,8 +47,8 @@ theorem actual_stopped_H_ambient_of_raw_none_on_regular_exterior_ray
     have hh := hm.1
     rw [hwY] at hh
     rcases hy with h|h
-    · exact h.not_le hh.2
-    · exact h.not_le hh.1
+    · exact (not_le_of_gt h) hh.2
+    · exact (not_le_of_gt h) hh.1
   have hwIm : w.im≠0 := by
     rw [hwY]
     rcases hy with h|h
@@ -117,10 +117,12 @@ theorem actual_stopped_H_ambient_of_raw_none_on_regular_exterior_ray
     simp only [physicalSLensCoefficient,mul_zero,add_zero,A,B',g,Y,P,physicalHomogeneousY_first]
     ring
   rw [hXY]
-  apply (norm_add_le _ _).trans
-  rw [Complex.norm_mul]
-  exact add_le_add ha (mul_le_mul ((hyb hzRe).trans (le_max_right _ _)) hbb (norm_nonneg _)
-    (le_max_left _ _))
+  calc
+    ‖A z+Y z 1*B' z‖ ≤ ‖A z‖+‖Y z 1*B' z‖ := norm_add_le _ _
+    _ = ‖A z‖+‖Y z 1‖*‖B' z‖ :=
+      congrArg (fun x : ℝ => ‖A z‖+x) (Complex.norm_mul (Y z 1) (B' z))
+    _ ≤ _ := add_le_add ha (mul_le_mul ((hyb hzRe).trans (le_max_right _ _)) hbb
+      (norm_nonneg _) (le_max_left _ _))
 
 end
 end Nuttall.DeficitI

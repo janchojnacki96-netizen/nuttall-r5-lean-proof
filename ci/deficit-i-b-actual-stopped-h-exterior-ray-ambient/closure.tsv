@@ -4,7 +4,7 @@ B	Nuttall/AuxiliaryVandermonde.lean	0bb20df38b86e8db139673c54057b3836eaf47ef	-
 B	Nuttall/CentralEvaluationPositivity.lean	09493edff41d14d64855fd11a58cd412c5ad4e6d	-
 B	Nuttall/CentralOrthantMass.lean	4c2a620c6868da95ad469c6efce90fc8822f3bd8	-
 B	Nuttall/CentralOrthantSign.lean	10e79db33c8aff1f8196fa65537a5a83425ba2f4	-
-O	Nuttall/DeficitIActualStoppedHExteriorRayAmbient.lean	2bc05123f45ec97c342488345690589beeebc86a	ci/deficit-i-b-actual-stopped-h-exterior-ray-ambient/Nuttall/DeficitIActualStoppedHExteriorRayAmbient.lean
+O	Nuttall/DeficitIActualStoppedHExteriorRayAmbient.lean	9cf9143fe2c308dc94a5c3b5e3a062e5bb40d533	ci/deficit-i-b-actual-stopped-h-exterior-ray-ambient/Nuttall/DeficitIActualStoppedHExteriorRayAmbient.lean
 O	Nuttall/DeficitIAiryActualCircleSectorTable.lean	eb09887670945166d71d831833da81b84fa630f5	ci/deficit-i-c-airy-actual-circle-sector-table/Nuttall/DeficitIAiryActualCircleSectorTable.lean
 O	Nuttall/DeficitIAiryActualCircleValueFields.lean	f21f2d131715491cf78d6062eb6e32fd33cfc7ab	ci/deficit-i-c-airy-actual-circle-value-fields/Nuttall/DeficitIAiryActualCircleValueFields.lean
 O	Nuttall/DeficitIAiryActualPairedCircleTrace.lean	3000e22bd509131352a35e9184013bb480d4cbe9	ci/deficit-i-c-airy-actual-paired-circle-trace/Nuttall/DeficitIAiryActualPairedCircleTrace.lean
