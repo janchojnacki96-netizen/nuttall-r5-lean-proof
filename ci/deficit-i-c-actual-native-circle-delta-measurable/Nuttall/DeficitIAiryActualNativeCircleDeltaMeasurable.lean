@@ -1,6 +1,7 @@
 import Nuttall.DeficitINativeCircleAngleMeasurability
 import Nuttall.DeficitIAiryActualWholeCircleJump
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+import Nuttall.DeficitICauchyLensEndpointOffContour
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 
 /-! The literal physical whole-circle jump is a.e. strongly
 measurable on each exact native operator source. No fresh chart,
@@ -72,6 +73,9 @@ theorem actual_d7_native_circle_delta_aestronglyMeasurable
   have hNative := F.cell_aemeasurable_of_D8_angular i Δ a b ρ (!lower) hTip hAxisF hRad (by
     cases lower <;> exact hm)
   rw [F.analyticSource_support]
+  letI : TopologicalSpace.PseudoMetrizableSpace Mat := by
+    change TopologicalSpace.PseudoMetrizableSpace (Fin 2 → Fin 2 → ℂ)
+    infer_instance
   apply AEMeasurable.aestronglyMeasurable
   refine hNative.congr ?_
   have hS : MeasurableSet (F.support (.inl i)) := measurableSet_Icc
