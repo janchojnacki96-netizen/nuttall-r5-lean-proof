@@ -68,7 +68,7 @@ theorem actual_stopped_H_fixed_square_of_physical_height_atlas
     (∀ i t, t∈Ioo (lo i) (hi i) → StrictMono (fun e => X i e t)) →
     (∀ i e t, t∈Ioo (lo i) (hi i) → HasDerivAt (X i e) (X₁ i e t) t ∧ HasDerivAt (X₁ i e) (X₂ i e t) t) →
     (∀ i e t, t∈Ioo (lo i) (hi i) → e≠0 → e≠Fin.last (m i+1) → cartPoint (X i e t) t∈carrier) →
-    (∀ i w∈carrier, w.im∈Ioo (lo i) (hi i) → ∃ e, w.re=X i e w.im) →
+    (∀ i w, w∈carrier → w.im∈Ioo (lo i) (hi i) → ∃ e, w.re=X i e w.im) →
     (∀ i w, w.im∈Ioo (lo i) (hi i) → w∉carrier → AnalyticAt ℂ H w) →
     (∀ t∈Icc (-T) T, ContinuousAt H (cartPoint (-T) t) ∧ ContinuousAt H (cartPoint T t)) →
     (∀ᶠ δ : ℝ in 𝓝[>] (0:ℝ), ∀ i : Fin (n+1),
