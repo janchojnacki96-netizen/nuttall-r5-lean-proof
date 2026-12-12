@@ -130,25 +130,25 @@ theorem actual_stopped_square_coordinates_with_same_native_cover
     | ⟨Sum.inl j,s⟩ =>
       max (inv (band i) j s ((band i).1.1+δ)) (inv (band i) j s ((band i).1.2-δ))
     | ⟨Sum.inr _,_⟩ => 0
-  let P : D8StoppedSquareBandCoordinates E M R (n:=n) Y T carrier where
-    m := m
-    X := X
-    X₁ := X₁
-    X₂ := X₂
-    label := fun i e => (ord i e).1
-    start := start
-    stop := stop
-    first := fun i t _ => ((hf i).1 t).1
-    last := fun i t _ => ((hf i).1 t).2
-    strict := fun i t ht => (hf i).2.2.1 t ((hTransfer i).mp ht)
-    jets := fun i e t ht => (hf i).2.1 e t ((hTransfer i).mp ht)
-    edgeSet := by
-      intro i e t ht he hEnd
-      obtain ⟨j,rfl⟩ := Fin.exists_succ_eq_of_ne_zero he
-      rcases Fin.eq_castSucc_or_eq_last j with ⟨f,rfl⟩|rfl
-      · exact mem_iUnion_of_mem (ord i f).1 ((hf i).2.2.2.1 f t ((hTransfer i).mp ht))
-      · exact (hEnd (Fin.ext rfl)).elim
-    fibres := fun i w hw ht => (hf i).2.2.2.2 w hw ((hTransfer i).mp ht)
+  let P : D8StoppedSquareBandCoordinates E M R (n:=n) Y T carrier :=
+    { m := m
+      X := X
+      X₁ := X₁
+      X₂ := X₂
+      label := fun i e => (ord i e).1
+      start := start
+      stop := stop
+      first := fun i t _ => ((hf i).1 t).1
+      last := fun i t _ => ((hf i).1 t).2
+      strict := fun i t ht => (hf i).2.2.1 t ((hTransfer i).mp ht)
+      jets := fun i e t ht => (hf i).2.1 e t ((hTransfer i).mp ht)
+      edgeSet := by
+        intro i e t ht he hEnd
+        obtain ⟨j,rfl⟩ := Fin.exists_succ_eq_of_ne_zero he
+        rcases Fin.eq_castSucc_or_eq_last j with ⟨f,rfl⟩|rfl
+        · exact mem_iUnion_of_mem (ord i f).1 ((hf i).2.2.2.1 f t ((hTransfer i).mp ht))
+        · exact (hEnd (Fin.ext rfl)).elim
+      fibres := fun i w hw ht => (hf i).2.2.2.2 w hw ((hTransfer i).mp ht) }
   refine ⟨P,ord,fun _ _ => rfl,?_,?_,?_⟩
   · intro i e t
     exact ⟨by simp only [P,X,Fin.cons_succ,Fin.snoc_castSucc],
