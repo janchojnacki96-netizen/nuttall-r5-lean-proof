@@ -26,8 +26,8 @@ theorem exists_actualD10_normal_probes_miss_internal_and_events
         (∀ tip, (E tip).o=(if tip then Complex.I else -Complex.I)) →
         (∀ tip, (E tip).ρ≤η) →
       ∀ (N : D10NativeParentFamily) (R : D8StoppedArcRefinement N)
-        (q ρ : ℝ) (Sasm : Set ℂ) (H : ℂ→D8Row),
-      ∀ (W : D10NativeBoundaryData E N R q ρ (P 1) Sasm H)
+        (q ρ β : ℝ) (Sasm : Set ℂ) (H : ℂ→D8Row),
+      ∀ (W : D10NativeBoundaryData E N R q ρ β Sasm H)
         (L : Bool→ℂ→ℂ) (r S dlo dhi K C₁ : ℝ)
         (D : ∀ tip, PhysicalEndpointInverseCertificate (E tip).chart.tip (L tip) r S dlo dhi K),
       let χ := closedZeroCoordinate (P 0) (P 1) (P 2) (P 3) (P 4) (P 5) (P 6) X
@@ -43,13 +43,15 @@ theorem exists_actualD10_normal_probes_miss_internal_and_events
             d8ActualCompactInternalInterfaces E D C₁ (P 1) χ ∪ cauchyHorizontalEventExceptions Y Xcut := by
   obtain ⟨η,hη,hK⟩ := exists_actualStoppedArc_curvedCut_finite_contacts C E₀ hE₀
   refine ⟨η,hη,?_⟩
-  intro P X hP hX E hTip hV hρSmall N R q ρ Sasm H W L r S dlo dhi K C₁ D χ hχ hFrames hdhi hC hCut
+  intro P X hP hX E hTip hV hρSmall N R q ρ β Sasm H W L r S dlo dhi K C₁ D χ hχ hFrames hdhi hC hCut
     hLipCut hLipRadius Y Xcut i
   let J := d8ActualCompactInternalInterfaces E D C₁ (P 1) χ
   have hJ : IsClosed J := (d8ActualCompactInternalInterfaces_isCompact E D hχ hCut).isClosed
   have hF (j : D8StoppedArcIndex E N R) :
       ((d10StoppedSource E N R j).closedSource ∩ J).Finite := by
-    rw [J,d8ActualCompactInternalInterfaces,inter_union_distrib_left]
+    change ((d10StoppedSource E N R j).closedSource ∩
+      d8ActualCompactInternalInterfaces E D C₁ (P 1) χ).Finite
+    rw [d8ActualCompactInternalInterfaces,inter_union_distrib_left]
     have hKj := hK P X hP hX E hTip hV hρSmall N R hLipCut j
     have hSj := d8ActualStoppedArc_internalSectors_finite_contacts E N R D
       hFrames hdhi hC hCut hLipRadius j

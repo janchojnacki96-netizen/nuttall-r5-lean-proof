@@ -27,13 +27,13 @@ theorem d10ActualStoppedH_representation_restore_farRight_events
     (hCenter : ∀ tip : Bool, (E tip).chart.tip.re+max Q.R (E tip).ρ≤Xgeom)
     (hRail : ∀ y∈Icc (d8ActualStoppedLensSeam E Q false) (d8ActualStoppedLensSeam E Q true),
       d8ActualStoppedLensMiddleAbscissa E Q ρ χ true y≤Xgeom)
-    (N : D10NativeParentFamily) (R : D8StoppedArcRefinement N) (Sasm : Set ℂ)
+    (N : D10NativeParentFamily) (R : D8StoppedArcRefinement N) (β : ℝ) (Sasm : Set ℂ)
     (hSasm : Sasm=⋃ i, (d10StoppedSource E N R i).closedSource)
     (J : Set ℂ) (hJ : IsClosed J) (Y : Finset ℝ) :
     let ε := (mellinW q (Real.pi*Real.exp (4*t)) hq hX)⁻¹
     let d := 4*(q:ℝ)*ε
     let H := d8ActualStoppedH E Q F q p a b u h R₀ lam d ε ρ χ c ell
-    ∀ (W : D10NativeBoundaryData E N R (q:ℝ) ρ b Sasm H),
+    ∀ (W : D10NativeBoundaryData E N R (q:ℝ) ρ β Sasm H),
     0<d → 128≤d*a →
     PhysicalCutTubeClearance a δ Kmax d ρ M 128 (curvedCut b χ) →
     SzegoLocalTubeData a b Xr L η B G χ (deriv χ) (weightLog d) U V T →
