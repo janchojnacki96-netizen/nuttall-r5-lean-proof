@@ -57,7 +57,7 @@ theorem verticalKernel_global_lower
       [mul_nonneg hs.1
         (sub_nonneg.mpr hs.2), hs.2]
 
-  have hn : -|a|*s^2 ≤ u-h*s^2 := by
+  have hn : (-|a|) * s^2 ≤ u-h*s^2 := by
     have H :=
       mul_le_mul_of_nonneg_right
         (neg_abs_le a) (sq_nonneg s)
@@ -80,7 +80,7 @@ theorem verticalKernel_global_lower
         ≤ -(|a|/y^2)*(s^2*y^2) :=
       mul_le_mul_of_nonpos_left hD
         (neg_nonpos.mpr (by positivity))
-    _ = -|a|*s^2 := by
+    _ = (-|a|) * s^2 := by
       field_simp [hy.ne'] <;> ring
     _ ≤ u-h*s^2 := hn
 
@@ -247,7 +247,7 @@ theorem verticalKernel_integral_lower
 
   have hscale : s₀*(1/16) = 1/(32*(1+y)) := by
     unfold s₀
-    ring
+    field_simp [show (1 : ℝ) + y ≠ 0 by linarith] <;> ring
 
   rw [hEq, hscale] at hwhole
   change _ ≤ ∫ s in (0 : ℝ)..1, F s
@@ -312,10 +312,10 @@ theorem vertical_phase_budget_absorb
     calc
       _ ≤ (ε/64)/(1+y) :=
         div_le_div_of_nonneg_right hE hy1.le
-      _ = _ := by ring
+      _ = _ := by field_simp [hy1.ne'] <;> ring
 
   have hEq : ε/(32*(1+y)) =
-      2*(ε/(64*(1+y))) := by ring
+      2*(ε/(64*(1+y))) := by field_simp [hy1.ne'] <;> ring
 
   linarith only [hm, hcost, hC, hEq]
 

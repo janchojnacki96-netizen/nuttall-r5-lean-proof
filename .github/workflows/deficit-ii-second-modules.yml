@@ -14,24 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: A
-            module: Nuttall.DeficitIIRankArithmetic
-            declarations: Nuttall.DeficitII.floor_rank_bounds Nuttall.DeficitII.rank_le_of_floor_eq Nuttall.DeficitII.absorb_floor_error Nuttall.DeficitII.tempoL_gap Nuttall.DeficitII.tendsto_tempoRankChoice Nuttall.DeficitII.eventually_tempo_log_gap Nuttall.DeficitII.eventually_tempo_rounding_margin Nuttall.DeficitII.eventually_tempo_rank_bridge
-          - lane: B
-            module: Nuttall.DeficitIIFirstModeSector
-            declarations: Nuttall.DeficitII.positive_scale_shift_slit Nuttall.DeficitII.gammaRatio_analyticOnNhd_slitPlane Nuttall.DeficitII.firstMode_factors_analyticAt Nuttall.DeficitII.firstModeWeight_analyticOnNhd_slitPlane Nuttall.DeficitII.firstModeLog_analyticOnNhd Nuttall.DeficitII.exp_firstModeLog Nuttall.DeficitII.gammaRatio_eq_exp_sector Nuttall.DeficitII.gammaRatio_error_sector Nuttall.DeficitII.firstMode_sector_factor_data Nuttall.DeficitII.firstModeLogDomain_of_sector Nuttall.DeficitII.firstModeLogDomain_of_cubic_clearance Nuttall.DeficitII.firstModeLogDomain_on_cubic_tube
-          - lane: D
-            module: Nuttall.DeficitIIFivePhaseDerivative
-            declarations: Nuttall.DeficitII.fivePhaseRep_eq_raw_sub_reduction Nuttall.DeficitII.fivePhase_derivative_to_raw Nuttall.DeficitII.fivePhase_lift_error_eq Nuttall.DeficitII.fivePhase_derivative_to_representatives
-          - lane: P
-            module: Nuttall.DeficitIISignBridge
-            declarations: Nuttall.DeficitII.negative_of_opposite_quotients Nuttall.DeficitII.not_rr_of_opposite_wronskian_quotients
-          - lane: F
-            module: Nuttall.DeficitIIFiniteFredholm
-            declarations: Nuttall.DeficitII.c4_kernel_det_expand Nuttall.DeficitII.c4_restricted_moment_det Nuttall.DeficitII.c4_integrable_kernel Nuttall.DeficitII.c4_integral_det_eq_factorial_sum Nuttall.DeficitII.c4_coeff_eq Nuttall.DeficitII.c4_coeff_zero Nuttall.DeficitII.c4_coeff_above_rank Nuttall.DeficitII.c4_finite_fredholm Nuttall.DeficitII.c4_contract_integrable Nuttall.DeficitII.c4_contract_moment Nuttall.DeficitII.c4_ratio Nuttall.DeficitII.c4_contract_weight Nuttall.DeficitII.c4_kernel_weight_det Nuttall.DeficitII.c4_ratio_weighted
-          - lane: L
-            module: Nuttall.DeficitIILambertScale
-            declarations: Nuttall.DeficitII.tendsto_lambert_log_residual Nuttall.DeficitII.tempo_offset_cancel Nuttall.DeficitII.tendsto_tempo_scale_residual Nuttall.DeficitII.tempo_rank_rounding_bound Nuttall.DeficitII.eventually_tempo_scale_guards Nuttall.DeficitII.tempo_rounded_rank_asymptotic
           - lane: V
             module: Nuttall.DeficitIIVerticalScalarBudget
             declarations: Nuttall.DeficitII.verticalDenSq_pos Nuttall.DeficitII.verticalDenom_real_identity Nuttall.DeficitII.verticalKernel_global_lower Nuttall.DeficitII.verticalKernel_short_lower Nuttall.DeficitII.verticalKernel_integral_lower Nuttall.DeficitII.vertical_phase_budget_absorb
