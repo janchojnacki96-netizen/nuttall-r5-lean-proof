@@ -93,6 +93,10 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
     (R:=R) hq τ hX c hu hh hb hρ hαβ ha hb₂ hDegree hY hIm hLeft hFrameL hFrameR
     hχm hχ₁ hχ₁C hχ₂ HT HS w hwY.1.ne' hwY.2.ne hwL.ne' hw1 hwK hw3 hwR.ne
     hdEq hClear hCal hg j
+  change ((if w∈strip gL lipL then (2*(Real.pi:ℂ)*I)*raw none w else 0) +
+    (if w∈strip lipL χ then (2*(Real.pi:ℂ)*I)*raw (some true) w else 0) +
+    (if w∈strip χ lipR then (2*(Real.pi:ℂ)*I)*raw (some false) w else 0) +
+    (if w∈strip lipR gR then (2*(Real.pi:ℂ)*I)*raw none w else 0)) = _ at hSlab
   have hRad : ∀ tip : Bool, (E tip).ρ ≤ ‖w-(E tip).chart.tip‖ := by
     intro tip
     rw [hRho]
@@ -141,7 +145,8 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
     have hFour : w∉strip lipR gR := fun h => (not_lt_of_gt (h1.trans (hwl.trans hwr))) h.2.1
     have hf := hM (tag:=none) (hLab.trans (by simp only [openedGraphLipRegion,if_pos (Or.inl h1)]))
     rw [hf]
-    simpa only [if_pos hOne,if_neg hTwo,if_neg hThree,if_neg hFour,add_zero] using hSlab
+    rw [if_pos hOne,if_neg hTwo,if_neg hThree,if_neg hFour] at hSlab
+    simpa only [add_zero] using hSlab
   have h1' : lipL w.im<w.re := lt_of_le_of_ne (le_of_not_gt h1) hw1.symm
   by_cases h2 : w.re<χ w.im
   · have hOne : w∉strip gL lipL := fun h => h1 h.2.2
@@ -152,7 +157,8 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
       fun h => h.elim h1 (not_lt_of_gt (h2.trans hwr))
     have hf := hM (tag:=some true) (hLab.trans (by simp only [openedGraphLipRegion,if_neg hn,if_pos h2]))
     rw [hf]
-    simpa only [if_neg hOne,if_pos hTwo,if_neg hThree,if_neg hFour,zero_add,add_zero] using hSlab
+    rw [if_neg hOne,if_pos hTwo,if_neg hThree,if_neg hFour] at hSlab
+    simpa only [zero_add,add_zero] using hSlab
   have h2' : χ w.im<w.re := lt_of_le_of_ne (le_of_not_gt h2) hwK.symm
   by_cases h3 : w.re < lipR w.im
   · have hOne : w∉strip gL lipL := fun h => h1 h.2.2
@@ -162,7 +168,8 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
     have hn : ¬ (w.re < lipL w.im ∨ lipR w.im<w.re) := fun h => h.elim h1 (not_lt_of_gt h3)
     have hf := hM (tag:=some false) (hLab.trans (by simp only [openedGraphLipRegion,if_neg hn,if_neg h2]))
     rw [hf]
-    simpa only [if_neg hOne,if_neg hTwo,if_pos hThree,if_neg hFour,zero_add,add_zero] using hSlab
+    rw [if_neg hOne,if_neg hTwo,if_pos hThree,if_neg hFour] at hSlab
+    simpa only [zero_add,add_zero] using hSlab
   have h3' : lipR w.im<w.re := lt_of_le_of_ne (le_of_not_gt h3) hw3.symm
   have hOne : w∉strip gL lipL := fun h => h1 h.2.2
   have hTwo : w∉strip lipL χ := fun h => h2 h.2.2
@@ -170,7 +177,8 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
   have hFour : w∈strip lipR gR := ⟨hwY,h3',hwR⟩
   have hf := hM (tag:=none) (hLab.trans (by simp only [openedGraphLipRegion,if_pos (Or.inr h3')]))
   rw [hf]
-  simpa only [if_neg hOne,if_neg hTwo,if_neg hThree,if_pos hFour,zero_add,add_zero] using hSlab
+  rw [if_neg hOne,if_neg hTwo,if_neg hThree,if_pos hFour] at hSlab
+  simpa only [zero_add,add_zero] using hSlab
 
 end
 end Nuttall.DeficitI
