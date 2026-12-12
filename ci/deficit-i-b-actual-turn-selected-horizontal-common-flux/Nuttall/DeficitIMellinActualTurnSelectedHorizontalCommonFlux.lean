@@ -1,4 +1,4 @@
-import Nuttall.DeficitIMellinActualExteriorRegularTurnMatchesUnbrokenFlux
+import Nuttall.DeficitIMellinActualExteriorTurnMatchesUnbrokenFlux
 import Nuttall.DeficitIMellinActualTurnSelectedHorizontalIntegrable
 
 namespace Nuttall.DeficitI
