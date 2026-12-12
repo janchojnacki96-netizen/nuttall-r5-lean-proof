@@ -117,7 +117,7 @@ theorem c11_mass_from14
 
   exact hmass.trans
     (mul_le_mul_of_nonneg_left
-      (add_le_add_left hamp 1) hD)
+      (by linarith only [hamp]) hD)
 
 /-- Uniform small-o lemma for a logarithmic envelope.
 
@@ -148,7 +148,7 @@ theorem c11_log_envelope_littleO
         (Real.log (q i)) ^ (N * 6 + 2))
       =o[l]
       (fun i => (q i) ^ (1 / 5 : ℝ)) := by
-    simpa only [Real.rpow_natCast] using
+    simpa only [Real.rpow_natCast, Function.comp_def] using
       (isLittleO_log_rpow_rpow_atTop
         ((N * 6 + 2 : ℕ) : ℝ)
         (by norm_num : (0 : ℝ) < 1 / 5)
@@ -234,8 +234,7 @@ theorem c11_log_envelope_littleO
       _ = _ := by ring
 
   have H :=
-    (mul_le_mul_right₀
-      (pow_pos hl 2)).mp hm'
+    le_of_mul_le_mul_right hm' (pow_pos hl 2)
 
   simpa only [
     Real.norm_eq_abs,

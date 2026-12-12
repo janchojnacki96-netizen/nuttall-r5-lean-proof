@@ -104,6 +104,7 @@ theorem tempoSaddle_action_radial_error
         ‖H (((s : ℂ) * z) ^ 2) - H 0‖ ≤
           M * ‖z‖ ^ 2 := by
 
+      rw [mul_pow]
       apply hloc.trans
       apply mul_le_mul_of_nonneg_left _ hM
 

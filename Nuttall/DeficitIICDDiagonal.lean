@@ -128,10 +128,8 @@ theorem cd_gaugeY_hasDerivAt (ℓ : CDFunctional) (n : ℕ)
       ((A *ᵥ cdTempoYPrime ℓ n z) i) z := by
     simpa only [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
       using
-      (((cd_tempoY_hasDerivAt ℓ n z (0 : Fin 2))
-          .const_mul (A i 0)).add
-       ((cd_tempoY_hasDerivAt ℓ n z (1 : Fin 2))
-          .const_mul (A i 1)))
+      ((HasDerivAt.const_mul (A i 0) (cd_tempoY_hasDerivAt ℓ n z (0 : Fin 2))).add
+        (HasDerivAt.const_mul (A i 1) (cd_tempoY_hasDerivAt ℓ n z (1 : Fin 2))))
 
   exact hs.mul hA
 

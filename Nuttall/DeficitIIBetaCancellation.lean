@@ -23,11 +23,9 @@ theorem c10_off_swap
     c10Off z v gz gv Dz Dv =
       c10Off v z gv gz Dv Dz := by
   unfold c10Off
-  rw [show gz - gv = -(gv - gz) by ring,
-    Complex.sinh_neg,
-    show z - v = -(v - z) by ring]
-  simp [mul_neg, neg_mul, mul_assoc, mul_comm, mul_left_comm,
-    div_neg_eq_neg_div, neg_div]
+  rw [show gz - gv = -(gv - gz) by ring, Complex.sinh_neg,
+    show (z-v)*Dv*Dz = -((v-z)*Dz*Dv) by ring,
+    ← neg_mul, neg_div_neg_eq]
 
 /-- Reflection of the diagonal kernel.
 The derivative reflection has a minus sign. -/

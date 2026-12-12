@@ -33,8 +33,13 @@ private theorem tempo_integrable_eval (γ ρ : ℝ → ℂ)
     Integrable (fun y : ℝ => P.eval (γ y) * ρ y) := by
   induction P using Polynomial.induction_on' with
   | add P Q hP hQ =>
-      simpa only [Polynomial.eval_add, add_mul, Pi.add_apply]
-        using hP.add hQ
+      have heq : (fun y : ℝ => (P+Q).eval (γ y) * ρ y) =
+          (fun y : ℝ => P.eval (γ y) * ρ y) +
+          (fun y : ℝ => Q.eval (γ y) * ρ y) := by
+        funext y
+        simp only [Polynomial.eval_add, add_mul, Pi.add_apply]
+      rw [heq]
+      exact hP.add hQ
   | monomial j c =>
       simpa only [Polynomial.eval_monomial, mul_assoc]
         using (hm j).const_mul c

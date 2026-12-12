@@ -17,11 +17,11 @@ private def d11Den (u h b s : ℝ) : ℂ :=
 
 private theorem d11Den_re (u h b s : ℝ) :
     (d11Den u h b s).re = u - h * s ^ 2 := by
-  simp [d11Den, Complex.mul_re]
+  simp [d11Den, Complex.mul_re, pow_two]
 
 private theorem d11Den_im (u h b s : ℝ) :
     (d11Den u h b s).im = b * s := by
-  simp [d11Den, Complex.mul_im]
+  simp [d11Den, Complex.mul_im, pow_two]
 
 private theorem d11Kernel_eq_inv_re
     (u h b s : ℝ) :
@@ -30,6 +30,7 @@ private theorem d11Kernel_eq_inv_re
   simp only [Complex.inv_re,
     Complex.normSq_apply, d11Den_re, d11Den_im,
     verticalKernel, verticalDenSq, pow_two]
+  ring_nf
 
 /-- Uniform perturbation estimate on the entire
 closed interval [0,1].
