@@ -3,7 +3,7 @@ import Nuttall.DeficitIMellinActualHAmbientRegularDiskPoint
 
 namespace Nuttall.DeficitI
 open Complex Filter Set Metric MeasureTheory TruncatedDeformation HomogeneousRow
-open LowerEndpointGraph CurvedRoot OuterReflection PhysicalCutClearance
+open LowerEndpointGraph CurvedRoot OuterReflection PhysicalCutClearance OuterLog
 open SzegoLocalTubeBound SzegoPhysicalTube LensCommonCollar Airy Airy.Saddle
 open scoped Topology Matrix Matrix.Norms.Operator
 noncomputable section
@@ -51,6 +51,7 @@ theorem actual_stopped_H_ambient_bounded_at_regular_actual_disk_point
     have hD : 2*b ≤ ‖(E tip).chart.tip-(E (!tip)).chart.tip‖ := by
       have hMI := Complex.abs_im_le_norm ((E tip).chart.tip-(E (!tip)).chart.tip)
       rw [Complex.sub_im,hTip,hTip,cartPoint_im,cartPoint_im] at hMI
+      rw [hTip,hTip]
       cases tip
       · change |-b-b|≤_ at hMI
         rw [abs_of_nonpos (by linarith only [hb])] at hMI

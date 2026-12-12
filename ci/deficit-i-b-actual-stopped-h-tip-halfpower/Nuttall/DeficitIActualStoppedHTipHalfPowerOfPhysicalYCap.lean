@@ -171,7 +171,7 @@ theorem actual_stopped_H_tip_halfPower_of_physical_Y_cap
     cases tip <;> exact hCap hdistPos (hrt.le.trans hρb) hzL hzU
   have hEntry : ‖(H w).ofLp j‖ ≤ ‖Matrix.replicateRow (Fin 1) (H w).ofLp‖ := by
     have heq : ‖Matrix.replicateRow (Fin 1) (H w).ofLp‖ = ∑ i, ‖(H w).ofLp i‖ :=
-      Matrix.linfty_opNorm_replicateRow
+      Matrix.linfty_opNorm_replicateRow (ι:=Fin 1) (H w).ofLp
     rw [heq]
     exact Finset.single_le_sum (fun i _ => norm_nonneg _) (Finset.mem_univ j)
   refine hEntry.trans (hBound.trans ?_)
