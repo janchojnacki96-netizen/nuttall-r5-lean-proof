@@ -1,0 +1,74 @@
+name: Lean Deficit II second independent modules
+on:
+  push:
+    branches: [work/deficit-ii-second-modules-ci]
+    paths: ['Nuttall/DeficitII*.lean', '.github/workflows/deficit-ii-second-modules.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: Audit Deficit II ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: A
+            module: Nuttall.DeficitIIHankelObstruction
+            declarations: Nuttall.deficitII_not_reverseSignRegular_of_negative_wronskian
+          - lane: B
+            module: Nuttall.DeficitIIFirstModeAnalytic
+            declarations: Nuttall.DeficitII.positive_scale_shift_slit Nuttall.DeficitII.gammaRatio_analyticOnNhd_slitPlane Nuttall.DeficitII.firstMode_factors_analyticAt Nuttall.DeficitII.firstModeWeight_analyticOnNhd_slitPlane Nuttall.DeficitII.firstModeLog_analyticOnNhd Nuttall.DeficitII.exp_firstModeLog
+          - lane: C
+            module: Nuttall.DeficitIICauchyBinet
+            declarations: Nuttall.DeficitII.cb_polynomial_sylvester Nuttall.DeficitII.cb_coeff_top Nuttall.DeficitII.cb_det_mul_eq_sum_restricted Nuttall.DeficitII.cb_minor_factor Nuttall.DeficitII.cb_det_mul_eq_sum_rectangular_minors
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages
+            lake-manifest.json
+          key: w5-lake-sources-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}
+      - uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
+      - name: Download exact compiled Mathlib
+        run: |
+          set -euo pipefail
+          if [[ ! -s lake-manifest.json || ! -d .lake/packages/mathlib ]]; then MATHLIB_NO_CACHE_ON_UPDATE=1 lake update; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          lake exe cache get Mathlib
+      - name: Build module, fresh import and axiom audit
+        env:
+          LEAN_MODULE: ${{ matrix.module }}
+          LEAN_DECLS: ${{ matrix.declarations }}
+        run: |
+          set -euo pipefail
+          lake build "$LEAN_MODULE"
+          {
+            printf 'import %s\n' "$LEAN_MODULE"
+            for d in $LEAN_DECLS; do printf '#check %s\n#print %s\n#print axioms %s\n' "$d" "$d" "$d"; done
+          } > DeficitIIFresh.lean
+          lake env lean DeficitIIFresh.lean | tee deficit-ii-first-modules-axioms.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          log = Path("deficit-ii-first-modules-axioms.log").read_text()
+          for name in os.environ["LEAN_DECLS"].split():
+              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
+              empty = log.count(f"'{name}' does not depend on any axioms")
+              assert len(hits) + empty == 1, (name,hits,empty)
+              if hits:
+                  assert {x.strip() for x in hits[0].split(",")} <= ({"propext","Classical.choice","Quot.sound"} | ({"Nuttall.Literature.andreief"} if name == "Nuttall.deficitII_not_reverseSignRegular_of_negative_wronskian" else set())), (name,hits)
+          PY
