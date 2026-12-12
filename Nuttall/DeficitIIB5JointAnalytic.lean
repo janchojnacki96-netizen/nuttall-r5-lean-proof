@@ -83,7 +83,7 @@ private theorem d13L_apply
         ((1 - (s : ℂ)) * x 0 +
           ((1 - (s : ℂ)) * (s : ℂ)) * x 1 +
             (s : ℂ) * x 2) := by
-  simp [d13L, d13Proj, smul_eq_mul]
+  simp [d13L, d13Proj, smul_eq_mul] <;> ring
 
 private theorem d13L_continuous :
     Continuous d13L := by
@@ -227,8 +227,10 @@ theorem tempoB5_integral_joint_analytic :
     (3 : ℂ) • (x - tempoB5Base)
 
   have hT :
-      AnalyticAt ℂ T tempoB5Base :=
-    (analyticAt_id.sub analyticAt_const).const_smul
+      AnalyticAt ℂ T tempoB5Base := by
+    have hi : AnalyticAt ℂ (fun x : TempoB5Input => x) tempoB5Base := analyticAt_id
+    have hc : AnalyticAt ℂ (fun _ : TempoB5Input => tempoB5Base) tempoB5Base := analyticAt_const
+    exact (hi.sub hc).const_smul (3 : ℂ)
 
   have hT0 : T tempoB5Base = 0 := by
     simp [T]

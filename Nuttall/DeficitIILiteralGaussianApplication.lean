@@ -188,7 +188,7 @@ theorem c13_factored_integrable
   have H := hI.const_mul A⁻¹
 
   simpa only [← mul_assoc,
-    inv_mul_cancel₀ hA, one_mul] using H
+    inv_mul_cancel₀ hA, one_mul, G, MeasureTheory.IntegrableOn] using H
 
 /-- Equation (15) before using the absolute
 amplitude bound supplied by D13. -/

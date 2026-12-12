@@ -182,8 +182,7 @@ theorem firstModeWeighted_halfStrip_cap
 
   · exact
       (hHigh w hx hy
-        ((le_max_right (1:ℝ) (2*M)).trans hlarge)).
-          trans
+        ((le_max_right (1:ℝ) (2*M)).trans hlarge)).trans
             (div_le_div_of_nonneg_right
               (le_max_left _ _) (sq_nonneg _))
 
@@ -395,7 +394,7 @@ theorem firstModeMonomial_transport
 
   push_cast
 
-  field_simp [hπ] <;> ring
+  field_simp [hπ] <;> first | rfl | ring
 
 end
 end Nuttall.DeficitII
