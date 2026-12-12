@@ -85,7 +85,7 @@ theorem correctionPoint_lipschitzWith
       norm_add_le _ _
 
     _ = |X y-X z|+|y-z| := by
-      simp [norm_mul, Complex.norm_real,
+      simp only [norm_mul, Complex.norm_real, Complex.norm_I, one_mul,
         Real.norm_eq_abs]
 
     _ ≤ ((L:ℝ)+1)*|y-z| := by
@@ -162,7 +162,7 @@ theorem primitive_FTC_lipschitz_path
 
   have hPLip : LipschitzOnWith C P S := by
 
-    apply lipschitzOnWith_of_nnnorm_deriv_le
+    apply Convex.lipschitzOnWith_of_nnnorm_deriv_le
       (𝕜 := ℂ)
 
     · intro z hz

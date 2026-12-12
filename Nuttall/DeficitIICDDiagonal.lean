@@ -87,8 +87,8 @@ theorem cd_tempoY_hasDerivAt (ℓ : CDFunctional) (n : ℕ)
   by_cases hi : i = 0
   · simpa only [cdTempoY, cdTempoYPrime, if_pos hi] using
       (cdMonic ℓ (n+1)).hasDerivAt z
-  · simpa only [cdTempoY, cdTempoYPrime, if_neg hi] using
-      (((cdMonic ℓ n).hasDerivAt z).neg.div_const
+  · simpa only [cdTempoY, cdTempoYPrime, if_neg hi, neg_one_mul] using
+      ((((cdMonic ℓ n).hasDerivAt z).const_mul (-1 : ℂ)).div_const
         (cdNorm ℓ n))
 
 theorem cd_kernel_tempo_diagonal (ℓ : CDFunctional) (n : ℕ)

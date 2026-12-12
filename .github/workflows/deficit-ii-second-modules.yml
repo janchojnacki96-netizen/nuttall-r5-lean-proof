@@ -20,30 +20,54 @@ jobs:
           - lane: AG
             module: Nuttall.DeficitIICDGaugeFredholm
             declarations: Nuttall.DeficitII.cd_c4Kernel_eq Nuttall.DeficitII.cd_gauge_kernelMatrix_det Nuttall.DeficitII.cd_tempo_leftGauge_det Nuttall.DeficitII.cd_tempo_phase_weight Nuttall.DeficitII.cd_ratio_gauged_weighted
-          - lane: F
-            module: Nuttall.DeficitIICorrectionPathFTC
-            declarations: Nuttall.DeficitII.complex_interval_FTC_ae Nuttall.DeficitII.correction_path_primitive_FTC
           - lane: L
             module: Nuttall.DeficitIICorrectionLipschitzFTC
             declarations: Nuttall.DeficitII.correctionX_lipschitzWith Nuttall.DeficitII.correctionPoint_lipschitzWith Nuttall.DeficitII.correctionPoint_deriv_ae Nuttall.DeficitII.primitive_FTC_lipschitz_path Nuttall.DeficitII.correctionPoint_re_mem Nuttall.DeficitII.correctionPoint_eq_vertical_outside
           - lane: W
             module: Nuttall.DeficitIICorrectionWholeLine
             declarations: Nuttall.DeficitII.correctionMoment_rectangle_eq Nuttall.DeficitII.integrable_of_continuous_invSq_B10 Nuttall.DeficitII.correctionPathDensity_integrable Nuttall.DeficitII.correction_wholeLine_eq_of_caps Nuttall.DeficitII.correctionMoment_wholeLine_eq
-          - lane: C
-            module: Nuttall.DeficitIISaddleConjugation
-            declarations: Nuttall.DeficitII.c10_mul_conj_cast Nuttall.DeficitII.c10_beta_nonneg Nuttall.DeficitII.c10_real_square Nuttall.DeficitII.c10_beta_scale Nuttall.DeficitII.c10_conjugate_pair_exact Nuttall.DeficitII.c10_structure17 Nuttall.DeficitII.c10_mixed_nonpos Nuttall.DeficitII.c10_mixed_neg
           - lane: CC
             module: Nuttall.DeficitIIBetaCancellation
             declarations: Nuttall.DeficitII.c10_off_swap Nuttall.DeficitII.c10_diagonal_conj Nuttall.DeficitII.c10_sinh_branch Nuttall.DeficitII.c10_conj_gap Nuttall.DeficitII.c10_off_real_value Nuttall.DeficitII.c10_off_real Nuttall.DeficitII.c10_diagonal_ne_zero Nuttall.DeficitII.c10_beta_cancel_D
           - lane: CL
             module: Nuttall.DeficitIIBetaLimit
             declarations: Nuttall.DeficitII.c10_sinh_scale Nuttall.DeficitII.c10_derivative_norm_limit Nuttall.DeficitII.c10_beta_div_epsilon_limit Nuttall.DeficitII.c10_B_pos
-          - lane: E
-            module: Nuttall.DeficitIISaddleExpansion
-            declarations: Nuttall.DeficitII.tempoSaddle_cubic_residual Nuttall.DeficitII.tempoSaddle_cubic_expansion Nuttall.DeficitII.tempoSaddle_im_square_of_residual Nuttall.DeficitII.tempoSaddle_im_square_expansion Nuttall.DeficitII.tempoSaddle_right_displacement
-          - lane: EC
-            module: Nuttall.DeficitIISaddleCenterCoefficient
-            declarations: Nuttall.DeficitII.tempoSaddleH_im_exact Nuttall.DeficitII.tempoSaddle_verticalKernel_limit Nuttall.DeficitII.tempoSaddle_verticalKernel_integral_half
+          - lane: AM
+            module: Nuttall.DeficitIILiteralMoments
+            declarations: Nuttall.DeficitII.tempo_contourFunctional_monomial Nuttall.DeficitII.tempo_cdMoment_eq_contour Nuttall.DeficitII.tempo_contourFunctional_eq_physicalDensity Nuttall.DeficitII.tempo_vertical_density Nuttall.DeficitII.tempo_contourMoment_vertical Nuttall.DeficitII.tempo_physical_monomial_integrable
+          - lane: AS
+            module: Nuttall.DeficitIILiteralMomentSplit
+            declarations: Nuttall.DeficitII.tempo_firstModeGeometry_cdMoment Nuttall.DeficitII.tempo_b9Moment_eq_contour Nuttall.DeficitII.tempo_full_integrand_split Nuttall.DeficitII.tempo_vertical_monomials_integrable Nuttall.DeficitII.tempo_vertical_moment_split Nuttall.DeficitII.tempo_vertical_matrix_split Nuttall.DeficitII.tempo_full_vertical_eq_geometry_add_B9 Nuttall.DeficitII.tempo_B9Matrix_eq_c3 Nuttall.DeficitII.tempo_B9_ratio
+          - lane: BD
+            module: Nuttall.DeficitIID9ExplicitBudget
+            declarations: Nuttall.DeficitII.d9_absorb_of_quadratic_size Nuttall.DeficitII.d9_scalar_budget_of_explicit Nuttall.DeficitII.firstMode_d9_budget_eps8
+          - lane: BN
+            module: Nuttall.DeficitIINativeD9Budget
+            declarations: Nuttall.DeficitII.d9_native_literal_vanish_of_budget
+          - lane: BX
+            module: Nuttall.DeficitIIFirstModeD10
+            declarations: Nuttall.DeficitII.firstMode_prefactor_polynomial_sector Nuttall.DeficitII.firstModeWeight_eq_exp_sector Nuttall.DeficitII.firstMode_literalMoments_of_det_zero Nuttall.DeficitII.firstModeOuterModelInv_det_ne_zero Nuttall.DeficitII.firstModeExterior_zero_imp_polynomial_zero Nuttall.DeficitII.firstMode_false_of_d9_and_exterior
+          - lane: CK
+            module: Nuttall.DeficitIIKernelReplacement
+            declarations: Nuttall.DeficitII.c11_kernel_replacement Nuttall.DeficitII.c11_model_mass_bound Nuttall.DeficitII.c11_replace_all
+          - lane: CJ
+            module: Nuttall.DeficitIIKernelJetError
+            declarations: Nuttall.DeficitII.c11_columns_error Nuttall.DeficitII.c11_kernel_jet_error
+          - lane: CR
+            module: Nuttall.DeficitIIRemainderAsymptotics
+            declarations: Nuttall.DeficitII.c11_error_le Nuttall.DeficitII.c11_mass_from14 Nuttall.DeficitII.c11_log_envelope_littleO Nuttall.DeficitII.c11_uniform_remainder
+          - lane: CM
+            module: Nuttall.DeficitIIModel17
+            declarations: Nuttall.DeficitII.c11_model_eq17
+          - lane: DK
+            module: Nuttall.DeficitIIVerticalKernelStability
+            declarations: Nuttall.DeficitII.tempoSaddle_verticalKernel_stability Nuttall.DeficitII.tempoSaddle_verticalKernel_integral_stability
+          - lane: DC
+            module: Nuttall.DeficitIISaddleCenterStability
+            declarations: Nuttall.DeficitII.tempoSaddleH_im_quadratic_error
+          - lane: DA
+            module: Nuttall.DeficitIISaddleActionRadial
+            declarations: Nuttall.DeficitII.tempoSaddle_action_radial_error
     steps:
       - uses: actions/checkout@v4
         with:

@@ -26,8 +26,8 @@ theorem c10_off_swap
   rw [show gz - gv = -(gv - gz) by ring,
     Complex.sinh_neg,
     show z - v = -(v - z) by ring]
-  simp [mul_neg, neg_mul,
-    mul_assoc, mul_comm, mul_left_comm]
+  simp [mul_neg, neg_mul, mul_assoc, mul_comm, mul_left_comm,
+    div_neg_eq_neg_div, neg_div]
 
 /-- Reflection of the diagonal kernel.
 The derivative reflection has a minus sign. -/

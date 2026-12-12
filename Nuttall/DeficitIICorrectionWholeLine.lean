@@ -469,9 +469,6 @@ theorem correction_wholeLine_eq_of_caps
       (norm_eq_zero.mp
         (tendsto_nhds_unique hLimit hZero))
 
-end
-end Nuttall.DeficitII
-
 /-- Full deformation of the literal correction
     moments from a positive Mellin line to Gamma.
 
@@ -675,3 +672,6 @@ theorem correctionMoment_wholeLine_eq
     correctionMoment_rectangle_eq
       q j hd hdom hb hT h₀ hmax
       hχcap hχlip hlo hhi
+
+end
+end Nuttall.DeficitII
