@@ -81,7 +81,7 @@ theorem actual_stopped_H_eventually_growing_square_wall_continuity
       have hN : ∀ᶠ w : ℂ in 𝓝 z, R<‖w‖ :=
         continuous_norm.continuousAt.eventually (Ioi_mem_nhds (by linarith only [hNorm,hTR]))
       filter_upwards [hN] with w hw
-      exact congrArg (fun v : D8Row => v.ofLp j) (hLarge w (by
+      exact congrArg (fun v : D8Row => v.ofLp j) (hLarge (show w ∈ (ball (0:ℂ) R)ᶜ by
         rw [mem_compl_iff,mem_ball,dist_zero_right,not_lt]
         exact hw.le))
     have hz : z.im=y := cartPoint_im _ _
@@ -96,7 +96,8 @@ theorem actual_stopped_H_eventually_growing_square_wall_continuity
           refine ⟨⟨le_rfl,le_rfl⟩,?_⟩
           have hU := (abs_le.mp hX0).2
           have hL := (abs_le.mp hX0).1
-          change x≤χ 0-ρ ∨ χ 0+ρ≤x
+          have hRe : z.re=x := cartPoint_re _ _
+          rw [hRe]
           cases right <;> simp only [x,Bool.false_eq_true,if_false,if_true]
           · exact Or.inl (by linarith only [hL,hTK])
           · exact Or.inr (by linarith only [hU,hTK])
