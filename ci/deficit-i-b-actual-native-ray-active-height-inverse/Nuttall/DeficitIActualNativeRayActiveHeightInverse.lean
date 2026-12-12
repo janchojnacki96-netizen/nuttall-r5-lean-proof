@@ -5,6 +5,7 @@ namespace Nuttall.DeficitI
 open Complex Set TruncatedDeformation
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false in
 /-- On an active regular band the exact affine arclength inverse of the
 physical outgoing ray is positive. Its sign is the native ray sign,
 not the CCW orientation of the face. -/
@@ -54,8 +55,11 @@ theorem actual_native_ray_active_height_inverse
     · rw [hVel]
       simp only [hOut,Bool.false_eq_true,ite_false,Complex.neg_re,Complex.neg_im,
         Complex.I_re,Complex.I_im,neg_zero,inv_neg,inv_one]
-      exact ⟨rfl,neg_ne_zero.mpr one_ne_zero,
-        by simpa using (hasDerivAt_const y c).sub (hasDerivAt_id y)⟩
+      refine ⟨True.intro, neg_ne_zero.mpr one_ne_zero, ?_⟩
+      change HasDerivAt (fun x : ℝ => c - x) (-1) y
+      have h : HasDerivAt ((fun _ : ℝ => c) - id) (0 - 1) y :=
+        (hasDerivAt_const y c).sub (hasDerivAt_id y)
+      simpa only [Pi.sub_apply, id_eq, zero_sub] using h
   · have hcy : c < y := by
       have hac : c ≤ anchor := by simpa [c] using hActive
       by_contra hn
@@ -80,7 +84,11 @@ theorem actual_native_ray_active_height_inverse
           Complex.add_im,Complex.mul_im] <;> ring
     · rw [hVel]
       simp only [hOut,ite_true,Complex.I_re,Complex.I_im,inv_one]
-      exact ⟨rfl,one_ne_zero,by simpa using (hasDerivAt_id y).sub (hasDerivAt_const y c)⟩
+      refine ⟨True.intro, one_ne_zero, ?_⟩
+      change HasDerivAt (fun x : ℝ => x - c) 1 y
+      have h : HasDerivAt (id - (fun _ : ℝ => c)) (1 - 0) y :=
+        (hasDerivAt_id y).sub (hasDerivAt_const y c)
+      simpa only [Pi.sub_apply, id_eq, sub_zero] using h
 
 end
 end Nuttall.DeficitI
