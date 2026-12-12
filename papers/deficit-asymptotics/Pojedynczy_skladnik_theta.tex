@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Deficyt i tempo dla pojedynczego skladnika theta}]{hyperref}
+\definecolor{navy}{RGB}{26,56,85}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small\textcolor{navy}{Jądro theta Riemanna --- deficyt}}\fancyhead[R]{\small Nota do recenzji}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{tw}{Twierdzenie}[section]
+\newtheorem{lem}[tw]{Lemat}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\dd}{\,\mathrm d}\newcommand{\RR}{\mathrm{RR}}\newcommand{\sgn}{\operatorname{sgn}}
+\renewcommand{\proofname}{Dowód}
+\begin{document}
+\begin{center}
+{\small\sffamily\bfseries\textcolor{navy}{PROJEKT NUTTALLA \quad / \quad POJEDYNCZY SKŁADNIK}}\\[8pt]
+{\LARGE\bfseries Deficyt i tempo wzrostu minimalnej\\[3pt] liczby całkowań pojedynczego składnika theta}\\[9pt]
+{\large Nota badawcza do niezależnego audytu}\\[4pt]
+12 grudnia 2026
+\end{center}
+\begin{abstract}
+Badamy minimalną liczbę całkowań ogonowych, po której pojedynczy składnik jądra Riemanna ma regularność znakową do rzędu $r$. Dla każdego ustalonego indeksu $a\ge1$ uzyskujemy granicę $m_a(r)/r\to1/2$, poprawkę rzędu $r/\log r$ oraz prognozę z błędem ograniczonym. Dowód wykorzystuje transformację Christoffela, dokładną redukcję do nieparzystych wrońskianów w zerze, biortogonalne całki z wyznacznikami Vandermonde'a i nierówność korelacyjną FKG. Kluczowe jest porównanie rozkładów o $m$ i $m+1$ węzłach: po podstawieniu prowadzącym do zera obliczamy normalizację przez funkcję gamma, a przy powrocie do fizycznego argumentu kontrolujemy ilorazy normalizacji, nie każdą z nich oddzielnie. Nie zakładamy RH ani wcześniejszych oszacowań zespolonych dla dwóch składników theta. Jest to projekt dowodu analitycznego, nie wynik po recenzji ani formalizacja w Lean.
+\end{abstract}
+
+\section{Teza, definicje i zakres}
+Niech $I f(t)=\int_t^\infty f(s)\dd s$ i
+\[
+ X_a(t)=\pi a^2e^{4t},\qquad
+ \phi_a(t)=e^t X_a(t)(2X_a(t)-3)e^{-X_a(t)}.
+\]
+Dla funkcji $f$ oznaczamy podpisany wrońskian przez
+\[
+ D_p(f;t)=(-1)^{p(p-1)/2}\det[f^{(i+j)}(t)]_{i,j=0}^{p-1},\qquad D_0=1.
+\]
+Własność $\RR_r(f)$ oznacza, że dla każdego $1\le p\le r$ i dowolnych dwóch ściśle rosnących list dodatnich argumentów $(s_i)$ i $(t_j)$ zachodzi
+\[
+ (-1)^{p(p-1)/2}\det[f(s_i+t_j)]_{i,j=1}^p\ge0.
+\]
+Definiujemy $m_a(r)=\min\{m\in\mathbb Z_{\ge0}:\RR_r(I^m\phi_a)\}$, z wartością $+\infty$ w przypadku pustego zbioru.
+
+\begin{tw}\label{thm:main}
+Ustalmy $a\ge1$ i $X=\pi a^2$. Dla dostatecznie dużego rzeczywistego $r$ niech $\mu_a(r)$ będzie jedynym rozwiązaniem w $[r/3,r/2]$ równania
+\begin{equation}\label{eq:mu}
+ (r-2\mu)\log(r-\mu)=(r-\mu)(1+\log X)+\mu\log4.
+\end{equation}
+Wówczas dla całkowitych $r\to\infty$,
+\begin{align}
+ m_a(r)&=\mu_a(r)+O_a(1),\label{eq:bounded}\\
+ m_a(r)&=\frac r2-\frac{1+\log(4\pi a^2)}4\frac r{\log r}
+       +O_a\left(\frac r{\log^2r}\right).\label{eq:asymp}
+\end{align}
+W szczególności
+\begin{equation}\label{eq:limit}
+ \lim_{r\to\infty}\frac{m_a(r)}r=\frac12,\qquad
+ 2r-m_a(r)=\frac{3r}2+\frac{1+\log(4\pi a^2)}4\frac r{\log r}
+ +O_a\left(\frac r{\log^2r}\right).
+\end{equation}
+\end{tw}
+Stałe mogą zależeć od ustalonego $a$. Nie twierdzimy, że oszacowania są jednostajne przy $a=a(r)$. Nie wyznaczamy jawnego progu ważności ani dokładnej wartości całkowitego minimum z równania \eqref{eq:mu}. Dalsza część uzasadnia obie granice dla całej półosi, a nie tylko dla jednego rozmiaru macierzy w zerze.
+
+\section{Dodatni model bazowy i redukcja do brzegu}
+Piszemy $X(t)=\pi a^2 e^{4t}$, $g(t)=e^t X(t)e^{-X(t)}$, $h=I^m g$. Bezpośrednie różniczkowanie daje
+\begin{equation}\label{eq:g}
+ \phi_a=-\tfrac12(\partial_t+1)g,\qquad
+ I^m\phi_a=-\tfrac12(\partial_t+1)h.
+\end{equation}
+W tej sekcji rozszerzamy argument $t$ na całą prostą. Wszystkie całki ogonowe istnieją, a pochodne są gładkie.
+
+\begin{lem}\label{lem:base}
+Dla wszystkich $p\ge1$, $m\ge0$ i $t\in\R$ zachodzi $D_p(h;t)>0$.
+\end{lem}
+\begin{proof}
+Jądro $g(s+t)$ po usunięciu dodatnich czynników wierszy i kolumn ma postać
+\[
+ \exp(-\pi a^2e^{4s}e^{4t}).
+\]
+Funkcje $u\mapsto e^{c_j u}$ dla ściśle rosnących $c_j$ tworzą ścisły układ Czebyszewa, ponieważ ich początkowe wrońskiany są dodatnimi iloczynami wykładników i wyznacznikami Vandermonde'a. Odwrócenie kolejności $c_j$ daje znak $(-1)^{p(p-1)/2}$. Zatem $g$ jest ściśle regularne znakowo na całej prostej. Całkowanie zachowuje regularność znakową: w ciągłym wzorze Cauchy'ego--Bineta dla
+\[
+ If(s+t)=\int_{\R}f(s+u)\mathbf1_{u>t}\dd u
+\]
+wyznacznik wskaźników dla rosnących węzłów jest nieujemny (zero lub jeden). Całki są bezwzględnie zbieżne, gdyż $u$ jest ograniczone od dołu i zachodzi szybki zanik na prawo. Przejście do zlewających się węzłów daje $D_p(h;t)\ge0$.
+
+Wykluczymy równość. Gdyby macierz Hankela była osobliwa, istniałby niezerowy wielomian $Q$ stopnia $<p$ taki, że $Q(\partial_t)h^{(i)}(t)=0$ dla $0\le i<p$. Przy $y=\pi a^2e^{4s}$ wielkość
+\[
+ P(y)=\frac{Q(\partial_s)g(s)}{g(s)}
+\]
+jest wielomianem tego samego stopnia co $Q$, z niezerowym współczynnikiem wiodącym: operator $\partial_s$ na ilorazie działa przez $4y\partial_y+5-4y$.
+Jeżeli $p>m$, niech $k=p-m$. Warunki dla $i\ge m$ oznaczają zerowanie pierwszych $k$ jetów $g(s)P(y)$ w $s=t$, czyli podzielność przez $(y-X(t))^k$. Pozostałe $m$ warunków są ortogonalnością ilorazu względem $1,\log(y/X(t)),\ldots,\log^{m-1}(y/X(t))$ na $(X(t),\infty)$ z dodatnią wagą
+\[
+ (y-X(t))^k y^{1/4}e^{-y}.
+\]
+Wielomian stopnia $<m$ nie może spełniać tych warunków: gdy ma $j<m$ zmian znaku w punktach $y_1,\ldots,y_j$, pomnożenie przez $\prod_{l=1}^j(\log(y/X(t))-\log(y_l/X(t)))$ daje całkę niezerową o stałym znaku. Przy $m=0$ sama podzielność już daje sprzeczność. Jeżeli $p\le m$, analogicznie mamy $p$ warunków ortogonalności względem potęg logarytmu od $m-p$ do $m-1$; włączamy najniższą potęgę do dodatniej wagi i stosujemy ten sam argument. To wyklucza osobliwość w każdym rozmiarze.
+\end{proof}
+
+Dla funkcjonału $\mathcal L_t(z^j)=h^{(j)}(t)$ istnieją więc wszystkie moniczne wielomiany ortogonalne $Q_p(z;t)$ (bez sprzężenia zespolonego). Nie są to wielomiany dodatniego funkcjonału: ich normy algebraiczne
+\[
+ \nu_p=\mathcal L_t(Q_p^2)=(-1)^p\frac{D_{p+1}(h;t)}{D_p(h;t)}
+\]
+mają naprzemienne znaki. Wszystkie wielomiany mają współczynniki rzeczywiste i zależą gładko od $t$.
+
+\begin{lem}\label{lem:christoffel}
+Zachodzą dokładne tożsamości
+\begin{align}
+ \frac{D_p(I^m\phi_a;t)}{D_p(h;t)}&=2^{-p}Q_p(-1;t),\label{eq:christoffel}\\
+ \partial_t Q_p(z;t)&=-\frac{\nu_p}{\nu_{p-1}}Q_{p-1}(z;t)\qquad(p\ge1).\label{eq:flow}
+\end{align}
+Dla parzystych $p$ wartość $Q_p(-1;t)$ jest ściśle dodatnia na całej prostej. Dla nieparzystych $p$ jest ściśle rosnąca w $t$.
+\end{lem}
+\begin{proof}
+Wzór Christoffela $\det[\mathcal L_t((z+1)z^{i+j})]/\det[\mathcal L_t(z^{i+j})]=(-1)^pQ_p(-1;t)$ wynika przez rozwinięcie wyznacznika definiującego moniczny wielomian z ostatnim wierszem $(1,z,\ldots,z^p)$, podstawienie $z=-1$ oraz odejmowanie sąsiednich kolumn. Czynnik $(-1/2)^p$ z \eqref{eq:g} daje \eqref{eq:christoffel}. Różniczkując ortogonalność przy $\partial_t\mathcal L_t(z^j)=\mathcal L_t(z^{j+1})$, widzimy, że $\partial_tQ_p$ ma stopień $\le p-1$ i jest ortogonalny do stopni $\le p-2$. Ostatnie równanie daje współczynnik $-\nu_p/\nu_{p-1}$, co dowodzi \eqref{eq:flow}.
+
+Rozważmy funkcję $J(u)=Q_p(\partial_u;t)h(t+u)$, przy ustalonych współczynnikach wielomianu. Ma zero rzędu dokładnie $p$ przy $u=0$, gdyż $J^{(i)}(0)=0$ dla $i<p$, a $J^{(p)}(0)=\nu_p\ne0$. Układ $(h,h',\ldots,h^{(p)})$ jest rozszerzonym ścisłym układem Czebyszewa na $\R$: wszystkie początkowe wrońskiany są niezerowe przez lemat \ref{lem:base}. Standardowy dowód przez dzielenie przez pierwszą funkcję, różniczkowanie i twierdzenie Rolle'a liczy zera z krotnościami. Zatem $J$ nie ma innych zer. Dla parzystego $p$ jest dodatnia po obu stronach zera, bo $\nu_p>0$. Całkując przez części otrzymujemy
+\[
+ \int_\R e^u J(u)\dd u=Q_p(-1;t)\int_\R e^u h(t+u)\dd u>0.
+\]
+Brzegi znikają: na lewo $I^m g$ i jego pochodne rosną najwyżej wielomianowo, a na prawo zanikają superwykładniczo. Dla $p=0$ przyjmujemy $Q_0=1$. Dla nieparzystego $p$ wzór \eqref{eq:flow} ma dodatni współczynnik przed $Q_{p-1}(-1;t)>0$, więc daje ścisłą monotoniczność.
+\end{proof}
+W szczególności do dowodu ścisłej dodatniości wszystkich $D_p(I^m\phi_a;t)$ dla $p\le r$, $t\ge0$, wystarczy sprawdzić $Q_p(-1;0)>0$ dla nieparzystych $p\le r$. Ścisłe znaki wrońskianów dają $\RR_r$ przez dwukrotne kryterium Czebyszewa: najpierw względem pochodnych w zmiennej $t_j$, następnie względem $s_i$. Dowolny ujemny wrońskian w zerze wyklucza $\RR_r$, przez ciągłość do małego dodatniego argumentu i zlewanie węzłów. Nie utożsamiamy w ogólności słabego znaku wszystkich wrońskianów z regularnością znakową.
+
+\section{Dwie dodatnie całki dla $p\ge m$}
+Od tej sekcji $X>0$ oznacza wartość $X_a(t)$ w ustalonym punkcie. W zastosowaniu bierzemy $t=0$ i $X=\pi a^2$. Ustalmy $p\ge m\ge1$, $k=p-m$, $\alpha=5/4$, $\beta=3/2$ i $\delta=\beta-\alpha=1/4$.
+Z warunków ortogonalności w dowodzie lematu \ref{lem:base} wynika
+\begin{equation}\label{eq:map}
+ \frac{Q_p(\partial_s;t)g(s)}{g(s)}=(-4)^p(y-X)^k R_m(y),\qquad y=\pi a^2e^{4s},
+\end{equation}
+ gdzie $R_m$ jest moniczny stopnia $m$ i spełnia
+\[
+ \int_X^\infty R_m(y)(\log y)^j W_{k,\alpha,X}(y)\dd y=0
+ \quad(0\le j<m),\quad W_{k,\alpha,X}(y)=(y-X)^k y^{\alpha-1}e^{-y}.
+\]
+Potęgi $\log(y/X)$ i $\log y$ rozpinają tę samą przestrzeń. Dopuszczamy $k=0$ i w tej sekcji również $X=0$ jako granicę całek pomocniczych, nie jako fizyczny argument $t=0$.
+
+Dla $n\ge1$ definiujemy dodatnią normalizację
+\begin{equation}\label{eq:Z}
+ Z_{n,k,\alpha}(X)=\int_{X<y_1<\cdots<y_n}
+ \Delta(\mathbf y)\Delta(\log\mathbf y)\prod_{i=1}^n W_{k,\alpha,X}(y_i)\dd\mathbf y,
+\end{equation}
+z konwencją $Z_0=1$. Symbol $\E_{n,k,\alpha,X}$ oznacza średnią względem tej znormalizowanej gęstości. Całki są skończone dla $k\ge0$, $\alpha\ge1$ i $X\ge0$. Przy $X=0$ jest to równoważne całce po pełnym ortancie podzielonej przez $n!$.
+
+Mamy wzór Heinego dla biortogonalnego wielomianu:
+\begin{equation}\label{eq:Heine}
+ R_m(y)=\E_{m,k,\alpha,X}\prod_{i=1}^m(y-y_i).
+\end{equation}
+Wiodący współczynnik jest równy jeden. Ortogonalność wynika z dołączenia jednej zmiennej i symetryzacji: po wyjęciu $\Delta(\mathbf y)\Delta(\log\mathbf y)$ zostaje iloraz różnicowy rzędu $m$ funkcji $(\log y)^j$ względem argumentów $\log y$, równy zeru dla $j<m$. Jednoznaczność daje argument zmian znaku z lematu \ref{lem:base}.
+
+\begin{lem}\label{lem:LR}
+Przy powyższych oznaczeniach
+\begin{equation}\label{eq:LR}
+ Q_p(-1;t)=\frac{4^p}{\Gamma(\beta)}\bigl(L+(-1)^p R\bigr),
+\end{equation}
+gdzie obie liczby są ściśle dodatnie:
+\begin{align}
+ L&=\int_0^X (X-y)^k\E_m\prod_{i=1}^m(y_i-y)\,y^{\beta-1}e^{-y}\dd y,\label{eq:L}\\
+ R&=\frac{Z_{m+1,k,\alpha}(X)}{Z_{m,k,\alpha}(X)}
+ \E_{m+1}\bigl[e^{\delta u}[\log y_1,\ldots,\log y_{m+1}]\bigr].\label{eq:R}
+\end{align}
+W \eqref{eq:R} nawias kwadratowy oznacza iloraz różnicowy funkcji $u\mapsto e^{\delta u}$; skracamy indeksy średnich, zachowując $k,\alpha,X$.
+\end{lem}
+\begin{proof}
+Całkowanie przez części przy ustalonych współczynnikach $Q_p$ daje $Q_p(-1;t)\int e^s g(s)\dd s=\int e^sQ_p(\partial_s;t)g(s)\dd s$. Podstawienie \eqref{eq:map} i zmiana zmiennej $y$ dają czynnik $(-4)^p/\Gamma(\beta)$ przed całką z $(y-X)^k R_m(y)y^{\beta-1}e^{-y}$. Na $(0,X)$ jej znak jest $(-1)^{k+m}$ z \eqref{eq:Heine}. Dla części na $(X,\infty)$ dołączamy do $m$ zmiennych jedną wyróżnioną zmienną całkowania. Na uporządkowanej dziedzinie $m+1$ węzłów sumujemy po wyborze wyróżnionego węzła $y_j$. Z ilorazu wyznaczników Vandermonde'a pozostaje dokładnie
+\[
+ \sum_{j=1}^{m+1}\frac{e^{\delta\log y_j}}{\prod_{i\ne j}(\log y_j-\log y_i)}.
+\]
+Nie ma dodatkowego czynnika $m+1$, bo normalizacje w \eqref{eq:Z} są już na uporządkowanych węzłach. Jest to iloraz różnicowy rzędu $m$ funkcji wykładniczej. Wzór Hermite'a--Genocchiego (lub twierdzenie o wartości średniej dla ilorazów różnicowych) daje
+\begin{equation}\label{eq:dd}
+ \frac{\delta^m}{m!}y_1^\delta\le e^{\delta u}[\log y_1,\ldots,\log y_{m+1}]
+ \le\frac{\delta^m}{m!}y_{m+1}^\delta.
+\end{equation}
+Stąd \eqref{eq:R} oraz jego dodatniość. Znak części lewej daje \eqref{eq:LR}.
+\end{proof}
+
+\section{Przejście do zera: dokładna normalizacja gamma}
+\begin{lem}\label{lem:gamma}
+Dla każdego $n\ge1$, rzeczywistego $k\ge0$ i $\alpha\ge1$,
+\begin{equation}\label{eq:gamma}
+ Z_{n,k,\alpha}(0)=\Gamma(k+\alpha)^n\prod_{j=0}^{n-1}j!.
+\end{equation}
+\end{lem}
+\begin{proof}
+Niech $s=k+\alpha$. Wzór Andréiefa daje wyznacznik macierzy $[\Gamma^{(j)}(s+i)]_{i,j=0}^{n-1}$. W każdym wierszu $\Gamma(s+i)=\Gamma(s)(s)_i$, gdzie $(s)_i$ jest monicznym wielomianem stopnia $i$. Reguła Leibniza pozwala wyłączyć z kolumn górnotrójkątną macierz o przekątnej $\Gamma(s)$. W pozostałym wyznaczniku $[(\partial_s^j(s)_i)]$ wpisy powyżej przekątnej znikają, a przekątna wynosi $i!$. To daje \eqref{eq:gamma}.
+\end{proof}
+W szczególności
+\begin{align}
+ \frac{Z_{m+1,k,\alpha}(0)}{Z_{m,k,\alpha}(0)}&=m!\Gamma(k+\alpha),\label{eq:gamma1}\\
+ \frac{Z_{m,k,\alpha+1}(0)}{Z_{m,k,\alpha}(0)}&=(k+\alpha)^m.\label{eq:gamma2}
+\end{align}
+Potrzebujemy zachować te ilorazy przy powrocie do $X>0$. Osobne oszacowanie każdej normalizacji z błędem wykładniczym w $m$ nie wystarcza do wyniku $O(1)$ w \eqref{eq:bounded}.
+
+\section{Przeplatanie rozkładów i kontrola przesunięcia}
+\subsection{Nierówność korelacyjna na uporządkowanej dziedzinie}
+Gęstość z \eqref{eq:Z}, rozszerzona przez zero poza uporządkowany obszar, jest $\mathrm{MTP}_2$: spełnia nierówność kratową $f(\mathbf x\wedge\mathbf y)f(\mathbf x\vee\mathbf y)\ge f(\mathbf x)f(\mathbf y)$. Istotnie obszar jest zamknięty na współrzędnościowe minimum i maksimum; pojedyncze wagi rozdzielają się po współrzędnych. Dla czynników $(y_j-y_i)$ i $(\log y_j-\log y_i)$ logarytm ma dodatnią pochodną mieszaną, odpowiednio $(y_j-y_i)^{-2}$ oraz $[y_i y_j(\log y_j-\log y_i)^2]^{-1}$. Nierówność dla każdej pary współrzędnych wynika przez całkowanie na prostokącie (w przypadku krzyżowania współrzędnych z dodatnimi czynnikami prostokąt leży we właściwym porządku). Iloczyn zachowuje własność kratową. Stosujemy standardową nierówność FKG dla gęstości $\mathrm{MTP}_2$ \cite{KR}: dwie niemalejące funkcje współrzędnych są dodatnio skorelowane. Ograniczenia i przejście graniczne pozwalają używać funkcji nieograniczonych o skończonych odpowiednich całkach. W szczególności przemnożenie gęstości przez nieujemną funkcję niemalejącą przesuwa rozkład stochastycznie w górę, a przez nierosnącą w dół.
+
+Warunkowo przy ustalonej największej współrzędnej $z$ rozkładu $n+1$ węzłów, $n$ najmniejszych ma gęstość rozkładu $n$ węzłów przemnożoną przez
+\[
+ \mathbf1_{y_n<z}\prod_{i=1}^n (z-y_i)(\log z-\log y_i),
+\]
+ rozumianą jako zero poza wskazanym obszarem. Mnożnik jest nierosnący współrzędnościowo. Analogicznie warunkowo przy ustalonej najmniejszej współrzędnej $z$ rozkład $n$ największych ma mnożnik $\mathbf1_{y_1>z}\prod_i(y_i-z)(\log y_i-\log z)$, niemalejący. Po uśrednieniu otrzymujemy porządek stochastyczny
+\begin{equation}\label{eq:interlace}
+ (Y_1,\ldots,Y_n)\ \preceq_{\rm st}\ (y_1,\ldots,y_n)\ \preceq_{\rm st}\ (Y_2,\ldots,Y_{n+1}),
+\end{equation}
+gdzie wielkie litery dotyczą $n+1$ węzłów, małe $n$ węzłów, przy tym samym $k,\alpha,X$. Nie zakładamy niezależności węzłów ani osobnego twierdzenia o losowych macierzach.
+
+\subsection{Odwrotność najmniejszego węzła}
+\begin{lem}\label{lem:min}
+Dla ustalonego $C_0>0$ istnieje stała $C_1$ taka, że jeżeli $k\ge1$, $1\le n\le C_0 k$, $\alpha\ge1$, $X\ge0$, to
+\begin{equation}\label{eq:min}
+ \E_{n,k,\alpha,X}\frac1{y_1-X}\le\frac{C_1}{k}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Po podstawieniu $v_i=y_i-X$ porównujemy gęstość z rozkładem $(n,k,1,0)$. Stosunek nieznormalizowanych gęstości (z pominięciem stałej $e^{-nX}$) to
+\[
+ \prod_i(v_i+X)^{\alpha-1}
+ \prod_{i<j}\frac{\log(v_j+X)-\log(v_i+X)}{\log v_j-\log v_i}.
+\]
+Jest niemalejący: każdy iloraz jest średnią na $0\le s\le1$ funkcji $w/(w+X)$ dla $w=v_i^{1-s}v_j^s$. Z FKG wystarczy zatem kontrola $\E_{n,k,1,0}(1/v_1)$.
+
+Wybierzmy stałe $\eta>0$ tak małe, by $\eta C_0\le1/2$. Przy $v_1=s$ używamy dla innych węzłów $v>s$ nierówności $v-s\le v$ oraz $\log(v/s)\le (v/s)^\eta/\eta$. Całkując pozostałe uporządkowane węzły po większej dziedzinie $(0,\infty)$, otrzymujemy dla gęstości najmniejszego węzła
+\[
+ f_1(s)\le s^{k-\eta(n-1)}e^{-s}\eta^{-(n-1)}
+ \frac{Z_{n-1,k+1+\eta,1}(0)}{Z_{n,k,1}(0)}.
+\]
+Przez \eqref{eq:gamma} stosunek normalizacji wynosi
+\[
+ \frac{\Gamma(k+2+\eta)^{n-1}}{\Gamma(k+1)^n(n-1)!}.
+\]
+Wzór Stirlinga daje $\Gamma(k+2+\eta)/\Gamma(k+1)\le C k^{1+\eta}$ oraz $k^k/\Gamma(k+1)\le e^{Ck}$. Ponieważ $k^{n-1}/(n-1)!\le e^k$ i $n\le C_0 k$, dostajemy
+\[
+ f_1(s)\le e^{C_2 k}(s/k)^d,\qquad d=k-\eta(n-1)\ge k/2,
+\]
+z $C_2$ zależną od $C_0,\eta$. Dla dostatecznie małego stałego $c\in(0,1)$
+\[
+ \int_0^{ck}\frac{f_1(s)}s\dd s\le e^{C_2k}\frac{c^d}{d}\le C/k.
+\]
+Pozostała część średniej jest najwyżej $1/(ck)$. To dowodzi \eqref{eq:min}, jednostajnie w wymienionym zakresie.
+\end{proof}
+
+\subsection{Ograniczenia stosunków normalizacji}
+\begin{lem}\label{lem:ratios}
+Ustalmy $X_0>0$, $\alpha\ge1$ i $C_0>0$. Dla $k\ge1$, $m+1\le C_0 k$, $0\le X\le X_0$ zachodzą
+\begin{align}
+ \log\frac{Z_{m+1,k,\alpha}(X)}{Z_{m,k,\alpha}(X)}
+   &=\log\bigl(m!\Gamma(k+\alpha)\bigr)+O_{C_0,X_0}(1),\label{eq:ratio1}\\
+ \log\frac{Z_{m,k,\alpha+1}(X)}{Z_{m,k,\alpha}(X)}
+   &=m\log(k+\alpha)+O_{C_0,X_0}(1).\label{eq:ratio2}
+\end{align}
+Dla wszystkich $k\ge0$, $m\ge1$, $X\ge0$ mamy ponadto
+\begin{align}
+ \frac{Z_{m+1,k,\alpha}(X)}{Z_{m,k,\alpha}(X)}&\le m!\Gamma(k+\alpha),\label{eq:ratioall}\\
+ \E_{m,k,\alpha,X}\prod_i(y_i-X)&\ge(k+1)^m.\label{eq:prodlower}
+\end{align}
+\end{lem}
+\begin{proof}
+Dla $k\ge1$, przy różniczkowaniu względem $X$, brzeg nie wnosi wkładu, ponieważ waga znika na $y=X$. Różniczkowanie pod całką uzasadnia całkowalność (dla $k=1$ w pochodnej pozostaje potęga zerowa), również jednostronnie przy $X=0$. Otrzymujemy
+\[
+ \partial_X\log Z_{n,k,\alpha}(X)=-k\E_{n,k,\alpha,X}S_n,
+ \qquad S_n=\sum_{i=1}^n(y_i-X)^{-1}.
+\]
+Z porządku \eqref{eq:interlace} dla nierosnącej funkcji $(y-X)^{-1}$ wynika
+\[
+ 0\le\E_{m+1}S_{m+1}-\E_m S_m\le \E_{m+1}(Y_1-X)^{-1}.
+\]
+Istotnie średnia dla $m$ węzłów mieści się między średnimi sum po $m$ największych i $m$ najmniejszych spośród $m+1$ węzłów. Lemat \ref{lem:min} ogranicza moduł pochodnej logarytmu ilorazu przez stałą. Całkujemy od $0$ do $X$ i używamy \eqref{eq:gamma1}.
+
+Dla drugiego ilorazu niech $\E_m^+$ oznacza rozkład z $\alpha+1$. Mnożnik $\prod_i y_i$ jest niemalejący, więc $\E_m^+S_m\le\E_m S_m$. Dodatkowo warunkowy rozkład $m$ największych węzłów przy $Y_1=z$ ma względem rozkładu $\E_m^+$ mnożnik
+\[
+ \mathbf1_{y_1>z}\prod_i(1-z/y_i)(\log y_i-\log z),
+\]
+niemalejący. Zatem $\E_m^+S_m\ge\E_{m+1}\sum_{i=2}^{m+1}(Y_i-X)^{-1}$. Z drugiej strony $\E_m S_m\le\E_{m+1}\sum_{i=1}^m(Y_i-X)^{-1}$ przez \eqref{eq:interlace}. Stąd różnica średnich jest najwyżej $\E_{m+1}(Y_1-X)^{-1}$. Lemat \ref{lem:min} i \eqref{eq:gamma2} dają \eqref{eq:ratio2}.
+
+Aby uzyskać \eqref{eq:ratioall} także przy $k=0$ i bez relacji $m/k$, porównujemy gęstości w zmiennej $y$ bezpośrednio z $X=0$. Mnożnik $h_X(y)=\mathbf1_{y>X}(1-X/y)^k$ (przy $k=0$ sam wskaźnik) jest niemalejący i należy do $[0,1]$. Z \eqref{eq:interlace} przy $X=0$ wynika
+\[
+ \E_{m+1,0}\prod_{i=1}^{m+1}h_X(Y_i)\le \E_{m+1,0}\prod_{i=1}^m h_X(Y_i)
+ \le\E_{m,0}\prod_{i=1}^m h_X(y_i).
+\]
+Średnie są odpowiednio ilorazami $Z(X)/Z(0)$. To dowodzi \eqref{eq:ratioall}. Wreszcie stochastyczna dominacja rozkładu przesuniętych węzłów nad rozkładem $(m,k,1,0)$ z dowodu lematu \ref{lem:min}, ważna także dla $k=0$, daje \eqref{eq:prodlower} przez \eqref{eq:gamma2} dla $\alpha=1$.
+\end{proof}
+
+\subsection{Moment największego węzła}
+Przy $v_i=y_i-X$ podstawienie $v\mapsto sv$ w całce \eqref{eq:Z} i różniczkowanie po skali w $s=1$ daje
+\[
+ \E_{n,k,\alpha,X}\sum_i v_i\le n(k+\alpha)+n(n-1).
+\]
+Dokładniej, jakobian i potęgi $v_i^k$ wnoszą $n(k+1)$, $\Delta(v)$ wnosi $n(n-1)/2$, wagi $(v_i+X)^{\alpha-1}$ co najwyżej $n(\alpha-1)$, a każdy czynnik $\log(v_j+X)-\log(v_i+X)$ wnosi do logarytmicznej pochodnej liczbę w $[0,1]$: jest to iloraz różnicowy funkcji $l\mapsto 1-Xe^{-l}$ względem $l=\log(v+X)$. Różniczkowanie jest uzasadnione wykładniczym zanikiem i tymi ograniczeniami. Dlatego dla $0<\delta<1$ z wklęsłości wynika
+\begin{equation}\label{eq:max}
+ \E_{n,k,\alpha,X} y_n^\delta\le\bigl(X+n(k+\alpha)+n(n-1)\bigr)^\delta.
+\end{equation}
+
+\section{Asymptotyka dwóch całek i znak}
+W tej sekcji $X=\pi a^2>1$ jest ustalone; $\alpha,\beta,\delta$ są jak w sekcji 3.
+Z \eqref{eq:L}, \eqref{eq:prodlower} i całki beta otrzymujemy
+\begin{equation}\label{eq:Llower}
+ L\ge e^{-X}(k+1)^m X^{k+\beta}\operatorname B(\beta,k+1).
+\end{equation}
+Górna granica to
+\begin{equation}\label{eq:Lupper}
+ L\le\frac{Z_{m,k,\alpha+1}(X)}{Z_{m,k,\alpha}(X)}X^{k+\beta}\operatorname B(\beta,k+1).
+\end{equation}
+Rzeczywiście dla $0\le y\le X$ mamy $\prod(y_i-X)\le\prod(y_i-y)\le\prod y_i$ i $e^{-X}\le e^{-y}\le1$. Dla prawej całki \eqref{eq:R} używamy \eqref{eq:dd}, \eqref{eq:ratio1}, \eqref{eq:ratioall} i \eqref{eq:max}. W szczególności dla wszystkich $m\ge1$, $k\ge0$,
+\begin{equation}\label{eq:Rupper}
+ R\le \Gamma(k+\alpha)4^{-m}\bigl(X+(m+1)(k+\alpha+m)\bigr)^\delta.
+\end{equation}
+Jeżeli $k\ge1$ i $m/k$ mieści się w ustalonym zwartym podprzedziale $(0,\infty)$, mamy również $R\ge c_X\Gamma(k+\alpha)4^{-m}$, bo w \eqref{eq:dd} $y_1\ge X$, a iloraz normalizacji jest z dołu porównywalny z \eqref{eq:gamma1}. Przez \eqref{eq:ratio2}, \eqref{eq:Llower}, \eqref{eq:Lupper} oraz wzór Stirlinga otrzymujemy, w tym samym zakresie,
+\begin{align*}
+ \log L&= k\log X +m\log k+O_X(\log(p+2)),\\
+ \log R&= k\log k-k-m\log4+O_X(\log(p+2)).
+\end{align*}
+Stałe zależą także od ustalonego zakresu $m/k$. W pierwszej równości zamiany $m\log(k+1)$ oraz $m\log(k+\alpha)$ na $m\log k$ kosztują tylko $O(1)$, a logarytm całki beta kosztuje $O(\log p)$. Zatem kluczowy wzór brzmi
+\begin{equation}\label{eq:key}
+ \boxed{\ \log(R/L)= (k-m)\log k-k(1+\log X)-m\log4+O_X(\log p).\ }
+\end{equation}
+Dla nieparzystego $p$ znak jest dodatni przy $L>R$ i ujemny przy $L<R$. Dla parzystego $p$ już \eqref{eq:LR} daje dodatniość.
+
+Potrzebujemy również rozmiarów $m\le p\le2m$, dla których $0\le k\le m$. Bez użycia \eqref{eq:key}, przez \eqref{eq:Llower}, \eqref{eq:Rupper} i elementarne oszacowanie $\log\Gamma(k+\alpha)\le k\log(k+1)-k+O(\log(k+2))$, otrzymujemy jednostajnie
+\begin{equation}\label{eq:smallk}
+ \log(R/L)\le (k-m)\log(k+1)-k(1+\log X)-m\log4+O_X(\log(m+2)).
+\end{equation}
+Prawa strona jest ujemna dla wszystkich dostatecznie dużych $m$, także dla $k=0$, ponieważ $X>1$. To uzupełnia zakres, którego nie obejmuje oszacowanie porównywalnych $k,m$.
+
+\section{Rozmiary $p<m$: bezpośredni argument rzeczywisty}
+Dla kompletności podajemy osłonę jednostajną dla $1\le p\le m-1$ przy dużym $m$; nie korzystamy z wcześniejszego twierdzenia konturowego. Niech $L_0=m-p\ge1$, $X=X_a(t)\ge\pi$.
+Dla $N\ge1$ piszemy $R_N^*(u)=u^{N-1}/(N-1)!-u^N/N!$. Z \eqref{eq:g}, całkowania ogonowego i różniczkowania wynika
+\[
+ 2(I^m\phi_a)^{(i+j)}(t)=(-1)^i\int_0^\infty R^*_{m-i-1}(u)g^{(j)}(t+u)\dd u\quad(0\le i,j<p).
+\]
+Odwracamy kolejność wierszy i stosujemy Andréiefa. Ponieważ $g^{(j)}(t+u)/g(t+u)$ jest wielomianem w $e^{4u}$ z wiodącym współczynnikiem $(-4X)^j$, wszystkie znaki kasują się zgodnie z podpisem $D_p$. Pozostaje, z dokładnością do dodatniego czynnika, całka po $0<u_1<\cdots<u_p$ z gęstości
+\begin{equation}\label{eq:realint}
+ \Delta(u)\Delta(e^{4u})\prod_i u_i^{L_0-1} e^{5u_i-Xe^{4u_i}}\,\mathcal G(u),
+ \qquad
+ \mathcal G(u)=\E_{Y\sim\Gamma(m,1)}\prod_i(1-u_i/Y).
+\end{equation}
+Aby sprawdzić czynnik $\mathcal G$, wyłączamy z $R_{L_0+j}^*$ wspólne czynniki wierszy i silnie. Pozostaje wyznacznik wielomianów $u^j(1-u/(L_0+j))$, $0\le j<p$. Po rozwinięciu według kolumn niezerowe człony z podniesionym stopniem mogą obejmować tylko końcowy blok długości $d$. Ich współczynnik to $(-1)^d\Gamma(m-d)/\Gamma(m)$, a po podzieleniu przez Vandermonde'a zostaje elementarny wielomian symetryczny stopnia $d$. Sumujemy $d$ od $0$ do $p$; jest to dokładnie $\mathcal G$ z \eqref{eq:realint}, gdyż $m>p$.
+
+Na kostce $u_i\le B=\log m$ zachodzi, dla dużych $m$,
+\[
+ \mathcal G(u)\ge \tfrac12 e^{-4B}-\frac{B^m}{(m-p)\Gamma(m)}>\tfrac14 e^{-4B}.
+\]
+Na zdarzeniu $Y\ge m/2$ każdy czynnik jest $\ge1-2B/m$, a prawdopodobieństwo tego zdarzenia jest $\ge1-4/m$ przez wariancję rozkładu gamma. Na $B<Y<m/2$ iloczyn jest nieujemny. Wkład $Y\le B$ ogranicza całka z $(B/Y)^p$ i gęstości gamma. Wzór Stirlinga pokazuje wskazaną ścisłą dolną granicę.
+
+Na uporządkowanych, rozłącznych małych przedziałach wewnątrz $[1/8,1/4]$ (długości i odstępy $\ge c/p$) dostajemy dolną granicę centralnej masy
+\[
+ \exp[-C m^2\log m-CXm].
+\]
+Wynika ona z dolnych oszacowań potęg $u_i$, obu iloczynów Vandermonde'a, objętości i $\mathcal G$; stałe są niezależne od $p\le m-1$, $X\ge\pi$. Na całym ortancie $|\mathcal G(u)|\le2^p\prod_i(1+u_i)$, ponieważ $\E_{\Gamma(m)} Y^{-d}=\Gamma(m-d)/\Gamma(m)\le1$ dla $d\le p<m$. Pozostałe czynniki (z pominięciem $\exp(-X\sum_i e^{4u_i})$) są ograniczone przez $\exp(Cm\sum_i u_i+Cm)$. Na $\max u_i>B$ wydzielamy $e^{-Xm^4/2}$, a całka pozostałej majoranty rozdziela się na $p$ całek $\int_0^\infty e^{Cm u-(\pi/2)e^{4u}}\dd u$ o logarytmie $O(m\log m)$. Porównanie z dolną granicą centralną pokazuje, że względny koszt ogona dąży do zera jednostajnie względem $X\ge\pi$, $1\le p<m$. Cała podpisana całka jest więc ściśle dodatnia od pewnego $m$. Tym samym wszystkie rozmiary $p<m$ są zabezpieczone na całej półosi.
+
+\section{Od znaku do rzeczywistego minimum}
+Dla $p>m$ oznaczmy główny wyraz w \eqref{eq:key} przez
+\[
+ F_X(p,m)=(p-2m)\log(p-m)-(p-m)(1+\log X)-m\log4.
+\]
+Przy ustalonym dużym $r$ funkcja $F_X(r,m)$ jest dodatnia przy $m=r/3$ i ujemna przy $m=r/2$. Jej pochodna po $m$ na tym przedziale wynosi
+\[
+ -2\log(r-m)-\frac{r-2m}{r-m}+1+\log X-\log4=-2\log r+O_X(1).
+\]
+Jest więc ściśle malejąca; istnieje jednoznaczne $\mu=\mu_a(r)$ z \eqref{eq:mu}. Z równania widać $r/2-\mu=O_X(r/\log r)$, a więc $\mu/r\to1/2$.
+
+\textbf{Górna granica.} Wybierzmy dostatecznie dużą ustaloną stałą $C_X$ i $m^+=\lceil\mu+C_X\rceil$. Dla dużego $r$ jest to poziom $\sim r/2$. Rozmiary $p<m^+$ zabezpiecza sekcja 7, rozmiary $m^+\le p\le 2m^+$ zabezpiecza \eqref{eq:smallk} i lemat \ref{lem:christoffel}. Jeżeli $2m^+<p\le r$, mamy $m^+\le k=p-m^+\le r-m^+$ i $k/m^+\to1$ jednostajnie, zatem \eqref{eq:key} działa ze wspólną stałą błędu. Przy stałym $m$, $\partial_pF_X(p,m)=\log((p-m)/X)-m/(p-m)>0$ w tym zakresie dla dużego $r$. W konsekwencji
+\[
+ \log(R/L)\le F_X(r,m^+)+O_X(\log r)\le -(2C_X+O_X(1))\log r,
+\]
+ gdzie ostatni zapis oznacza ujemny dominujący składnik $-2C_X\log r$ i ograniczony koszt $O_X(\log r)$ niezależny od wyboru ustalonego $C_X$ (dla dostatecznie dużego $r$). Wybieramy $C_X$ większą od potrzebnej stałej. Wszystkie nieparzyste rozmiary mają zatem dodatni znak w zerze, a przez lemat \ref{lem:christoffel} na całej półosi. Ścisłe kryterium wrońskianowe daje $m_a(r)\le m^+$.
+
+\textbf{Dolna granica.} Weźmy $m^-=\lfloor\mu-C_X\rfloor$ oraz największy nieparzysty $p\le r$. Wtedy $p=r+O(1)$, $k=p-m^-\sim r/2$. Ze wzoru \eqref{eq:key} i pochodnych $F_X$ wynika
+\[
+ \log(R/L)=F_X(r,m^-)+O_X(\log r)\ge 2C_X\log r-O_X(\log r)>0
+\]
+po ewentualnym zwiększeniu $C_X$. To daje ujemny wrońskian rzędu $p$ w zerze, a przez ciągłość porażkę $\RR_r$ na poziomie $m^-$. Ponieważ dalsze całkowanie zachowuje $\RR_r$, wszystkie niższe poziomy także zawodzą, zatem $m_a(r)>m^-$. Obie granice dają \eqref{eq:bounded}.
+
+\textbf{Rozwinięcie deficytu.} Niech $d=r/2-\mu=O_X(r/\log r)$, zatem $k=r/2+d$. Równanie \eqref{eq:mu} przyjmuje postać
+\[
+ 2d\log(r/2+d)=\frac r2(1+\log X+\log4)+d(1+\log X-\log4).
+\]
+Podstawiamy $\log(r/2+d)=\log r+O(1)$, dzielimy przez $2\log r$ i otrzymujemy
+\[
+ d=\frac{1+\log(4X)}4\frac r{\log r}+O_X(r/\log^2r).
+\]
+Z \eqref{eq:bounded} wynika \eqref{eq:asymp}, a następnie \eqref{eq:limit}. To kończy argument twierdzenia \ref{thm:main}.
+
+\section{Znaczenie i granice wyniku}
+Dla pojedynczego składnika, po podstawieniu kolejnych wartości $a$, współczynnik przy $r/\log r$ w odejmowanej poprawce wynosi:
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+$a$ & $X=\pi a^2$ & $(1+\log(4\pi a^2))/4$\\\midrule
+1 & $\pi$ & $0{,}882756\ldots$\\
+2 & $4\pi$ & $1{,}229330\ldots$\\
+3 & $9\pi$ & $1{,}432062\ldots$\\\bottomrule
+\end{tabular}
+\end{center}
+W poprzednich notach dotyczących dwóch ustalonych składników uzyskano argument prowadzący do granicy $2$, zależny od wcześniejszych oszacowań konturowych I--II \cite{pair,tempo}. Tutaj punkt odniesienia $1/2$ jest wyprowadzony metodą rzeczywistą. Połączenie tych wyników, pod warunkiem poprawności argumentu konturowego, wskazuje na skok asymptotycznego współczynnika z $1/2$ do $2$ przy dodaniu drugiego składnika. Nie dowodzi to silnej hipotezy o różnicy minimów pełnej theta i pary najwyżej o jeden.
+
+\textbf{Status.} W nocie podano wszystkie etapy nowego argumentu, łącznie z kontrolą przejścia od $X=0$ do fizycznego brzegu oraz z mniejszymi rozmiarami. Nie powtarzamy dawnych tabel numerycznych jako certyfikatów. Standardowe twierdzenia użyte jako wejścia to wzór Andréiefa/Cauchy'ego--Bineta, twierdzenie Rolle'a dla układów Czebyszewa, nierówność FKG dla gęstości $\mathrm{MTP}_2$, wzór Hermite'a--Genocchiego i wzór Stirlinga. Wymagana pozostaje niezależna weryfikacja całego wyprowadzenia. W szczególności wynik nie jest jednostajny względem rosnącego indeksu $a$ i nie daje jawnego $r_0(a)$.
+
+\begin{thebibliography}{9}
+\bibitem{KR} S. Karlin, Y. Rinott, \emph{Classes of orderings of measures and related correlation inequalities. I. Multivariate totally positive distributions}, J. Multivariate Anal. 10 (1980), 467--498, \href{https://doi.org/10.1016/0047-259X(80)90065-2}{DOI 10.1016/0047-259X(80)90065-2}.
+\bibitem{tempo} J. Chojnacki, \emph{Tempo zbieżności w problemie Nuttalla}, część II, 4 grudnia 2026, plik \href{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/deficit-asymptotics/Tempo.pdf}{\texttt{Tempo.pdf}}. Projekt argumentu do recenzji; nie jest przesłanką niniejszego dowodu.
+\bibitem{pair} J. Chojnacki, \emph{Dowolna para składników theta i uniwersalna granica 2}, plik \href{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/deficit-asymptotics/Dowolna_para_theta.pdf}{\texttt{Dowolna\_para\_theta.pdf}}, nota warunkowa względem oszacowań konturowych.
+\end{thebibliography}
+\end{document}
