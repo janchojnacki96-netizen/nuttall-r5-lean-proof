@@ -30,7 +30,9 @@ theorem actual_outer_lip_jump_eq_one_add_physicalDelta
     (szegoInfinity_ne_zero a b χ χ' (weightLog d))
     (curvedGamma_ne_zero a b χ w)
     (show szegoFunction a b χ χ' (weightLog d) w ≠ 0 from Complex.exp_ne_zero _)
-  exact (sub_eq_iff_eq_add.mp H.symm).trans (add_comm _ _)
+  rw [← neg_mul]
+  simpa only [physicalOuterLensDelta] using
+    (sub_eq_iff_eq_add.mp H.symm).trans (add_comm _ _)
 
 end Nuttall.DeficitI
 
