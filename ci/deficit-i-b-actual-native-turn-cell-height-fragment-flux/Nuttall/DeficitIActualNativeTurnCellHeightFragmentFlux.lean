@@ -126,8 +126,12 @@ theorem actual_native_turn_cell_Cauchy_split_at_height_events
       (Ioo_subset_Icc_self hv)
     have hneL : s≠ξ n := fun e => hv.1.ne (by simpa only [e] using he)
     have hneR : s≠ξ (n+1) := fun e => hv.2.ne (by simpa only [e] using he.symm)
+    have hE' : s∈rad ⁻¹' events := by
+      change rad s∈events
+      rw [he]
+      exact hE
     exact hNo n hn s ⟨lt_of_le_of_ne hs.1 (Ne.symm hneL),lt_of_le_of_ne hs.2 hneR⟩
-      (Or.inr ⟨hSub n hs,he ▸ hE⟩)
+      (Or.inr ⟨hSub n hs,hE'⟩)
   have hMonos (n : ℕ) (hn : n<N) :
       StrictMonoOn h (Icc (ξ n) (ξ (n+1))) ∨ StrictAntiOn h (Icc (ξ n) (ξ (n+1))) := by
     let J' := Icc (rad (ξ n)) (rad (ξ (n+1)))
@@ -165,12 +169,16 @@ theorem actual_native_turn_cell_Cauchy_split_at_height_events
     constructor
     · intro hL
       have hEq : h s = y (rad s) := congrArg Complex.im (hPoint s hsJ)
-      exact hE (Or.inr ⟨hRad hsJ,Or.inr (hEq ▸ hL)⟩)
+      have hL' : rad s∈y ⁻¹' levels := by
+        change y (rad s)∈levels
+        rw [← hEq]
+        exact hL
+      exact hE (Or.inr ⟨hRad hsJ,Or.inr hL'⟩)
     · intro hD
       exact hE (Or.inr ⟨hRad hsJ,Or.inl hD⟩)
   · have hSum := intervalIntegral.sum_integral_adjacent_intervals hs'
     rw [hξ0,hξN,intervalIntegral.integral_of_le hM0] at hSum
-    have he : (∫ x in Ioc 0 W.length, G x)=(∫ x in Icc 0 W.length, G x) := integral_Ioc_eq_integral_Icc
+    have he : (∫ x in Ioc 0 W.length, G x)=(∫ x in Icc 0 W.length, G x) := MeasureTheory.integral_Icc_eq_integral_Ioc.symm
     rw [he,← hAS] at hSum
     exact hSum.symm
 
