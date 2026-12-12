@@ -37,9 +37,9 @@ theorem exists_uniform_actual_firstOrder_middle_graph_delta
           (physicalSzegoValueCap δ Kmax) χ (deriv χ) (weightLog d)
           (physicalCutTube (curvedCut (p 1) χ) (M*ρ)) (physicalWeightLogDomain d)
           (physicalSzegoGuard (p 0)) →
-        0≤L → ρ≤δc*endpointBMin C E → β<M → β*ρ≤s/2 →
+        0≤L → ρ≤δc*endpointBMin C E → β<M → β * ρ ≤ s / 2 →
         Icc l r ⊆ Icc (-(p 1)+Q.my*Q.t₀) (p 1-Q.my*Q.t₀) →
-        (∀ y∈Icc l r, α*ρ≤|g y-χ y| ∧ |g y-χ y|≤β*ρ) →
+        (∀ y∈Icc l r, α * ρ ≤ abs (g y-χ y) ∧ abs (g y-χ y) ≤ β * ρ) →
         ∀ w∈graphPoint g '' Icc l r,
           ‖physicalOuterLensDelta (p 0) (p 1) d (n:ℝ) χ (deriv χ) w (Φ w)‖ ≤
             (physicalLensJumpPrefactor δ Kmax L 1/Real.sqrt ρ)*
