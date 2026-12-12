@@ -266,7 +266,7 @@ theorem actualStoppedH_upper_old_positive_axis_analyticAt
     exact ((hS 0).mul (hPinv 0 j)).add ((hS 1).mul (hPinv 1 j))
   have hArg := (Complex.continuousAt_arg hSlit).comp hChart.continuousAt
   have hAnglePos : 0<2*Real.pi/3 := by linarith only [Real.pi_pos]
-  have hp' : (F true w).arg≠2*Real.pi/3 := by rw [hOld]; exact hAnglePos.ne'
+  have hp' : (F true w).arg≠2*Real.pi/3 := by rw [hOld]; exact hAnglePos.ne
   have hm' : (F true w).arg≠ -(2*Real.pi/3) := by rw [hOld]; exact (neg_lt_zero.mpr hAnglePos).ne'
   have hTag : endpointCircleLensRegion true (F true w)=none := by
     simp only [endpointCircleLensRegion,hOld,not_lt_of_ge hAnglePos.le,
@@ -282,7 +282,7 @@ theorem actualStoppedH_upper_old_positive_axis_analyticAt
   rw [hHere]
   change (S z ᵥ* (P z)⁻¹) j =
     (physicalMellinLensRow (endpointCircleLensRegion true (F true z))
-      n p a b u h R lam d ε ρ χ c ell z ᵥ* (P z)⁻¹) j
+      n p a b u h R lam d ε χ c ell z ᵥ* (P z)⁻¹) j
   rw [hzR,hTag]
 
 end Nuttall.DeficitI

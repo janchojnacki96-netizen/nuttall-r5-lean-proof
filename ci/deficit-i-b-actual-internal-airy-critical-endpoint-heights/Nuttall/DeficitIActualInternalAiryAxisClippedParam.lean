@@ -84,9 +84,13 @@ theorem actual_internalAiry_real_axis_signed_height_deriv
     have h := (C.inverse _ hp).1.scomp t hL
     simpa only [Function.comp_def,smul_eq_mul] using h
   have hi := (Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hZ).const_mul σ
-  convert hi using 1
-  simp only [Complex.imCLM_apply, Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero]
-  ring
+  have hi' : HasDerivAt (fun x : ℝ => σ*(Z ((s:ℂ)*(x:ℂ))).im)
+      (σ*(((s:ℂ)*Z₁ ((s:ℂ)*(t:ℂ))).im)) t := by
+    simpa only [Function.comp_def,Complex.imCLM_apply] using hi
+  have he : σ*(((s:ℂ)*Z₁ ((s:ℂ)*(t:ℂ))).im) = s*(σ*(Z₁ ((s:ℂ)*(t:ℂ))).im) := by
+    simp only [Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero]
+    ring
+  rwa [he] at hi'
 
 end
 end Nuttall.DeficitI
