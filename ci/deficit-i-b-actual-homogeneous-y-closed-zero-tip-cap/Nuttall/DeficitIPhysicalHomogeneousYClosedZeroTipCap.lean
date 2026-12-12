@@ -3,7 +3,7 @@ import Nuttall.DeficitIPhysicalHomogeneousY
 
 namespace Nuttall.DeficitI
 open Complex Metric Set MeasureTheory TruncatedDeformation
-open RightStripBoundary RightStripGlobalGraph RightStripGlobalGraphEnds
+open RightStripBoundary RightStripGlobalGraph RightStripGlobalGraphEnds HomogeneousRow
 noncomputable section
 
 /-- Both components of the literal physical Y row remain bounded on a
@@ -33,7 +33,7 @@ theorem physicalHomogeneousY_closedZero_tip_common_cap
   intro w hw hwOff
   refine ⟨hY₁ w (ball_subset_closedBall hw),?_⟩
   have hY₂ := hA w hw hwOff
-  change ‖physicalHomogeneousY coef a b χ q τ d w 1‖≤max 0 A
+  change ‖physicalHomogeneousY coef a b χ q τ d w 1‖ ≤ max 0 A
   rw [physicalHomogeneousY_second]
   exact hY₂.trans (le_max_right _ _)
 

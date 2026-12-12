@@ -34,7 +34,8 @@ theorem actual_stopped_native_closed_horizontal_fibre_finite
     · change ((A j).point s).im∈({y}:Set ℝ)
       rw [he,cartPoint_im]
       exact mem_singleton y
-    · rw [he,cartPoint_re]
+    · change ((A j).point s).re = x
+      rw [he,cartPoint_re]
   have hEach (j : D8StoppedArcIndex E M R) : (Z j).Finite := by
     rcases j with ⟨p,i⟩
     rcases p with ⟨tip,g⟩|⟨bank,g⟩
@@ -73,10 +74,14 @@ theorem actual_stopped_native_closed_horizontal_fibre_finite
       change C.closedSource=C.point '' C.support
       unfold CauchyAnalyticSource.closedSource
       rw [U.support]
-      exact (isCompact_Icc.image_of_continuousOn U.shortData.toFiniteArcData.continuousOn).isClosed.closure_eq
+      have hC : ContinuousOn C.point (Icc 0 (R bank g).length) :=
+        U.shortData.toFiniteArcData.continuousOn.congr (fun s hs =>
+          U.point (show s ∈ C.support from U.support.symm ▸ hs))
+      exact (isCompact_Icc.image_of_continuousOn hC).isClosed.closure_eq
   have hZ : {x : ℝ | cartPoint x y∈⋃ j, (A j).closedSource}=⋃ j, Z j := by
     ext x
     simp only [Set.mem_setOf_eq,Set.mem_iUnion,Z]
+    rfl
   rw [hZ]
   exact Set.finite_iUnion hEach
 
