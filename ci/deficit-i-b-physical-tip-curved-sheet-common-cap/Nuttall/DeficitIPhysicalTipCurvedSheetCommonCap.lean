@@ -2,6 +2,7 @@ import Nuttall.DeficitIPhysicalGTipPair
 
 namespace Nuttall.DeficitI
 open Complex Metric Set TruncatedDeformation PhysicalPhaseAdapter
+open LowerEndpointGraph RightStripPhase CurvedRoot
 
 /-- A single true tip disk bounds both exterior sheet signs used by the
 Mellin gauge and their difference, without a continuous root through K. -/
@@ -17,7 +18,7 @@ theorem physicalOrientedG_both_curved_sheets_near_tip
       ‖G t w‖ ≤ C ∧ ‖G (-t) w‖ ≤ C ∧ ‖G t w - G (-t) w‖ ≤ 2*C := by
   intro A G C
   obtain ⟨rp,hrp,hp⟩ := physicalOrientedG_curvedRoot_bounded_at_tip
-    (χ := χ) (h := h) (R := R) (lam := lam) (ε := ε) hb hu top hs t
+    (a := a) (χ := χ) (h := h) (R := R) (lam := lam) (ε := ε) hb hu top hs t
   obtain ⟨rm,hrm,hm⟩ := physicalOrientedG_curvedRoot_bounded_at_tip
     (χ := χ) (h := h) (R := R) (lam := lam) (ε := ε) hb hu top hs (-t)
   refine ⟨min rp rm, lt_min hrp hrm, ?_⟩
