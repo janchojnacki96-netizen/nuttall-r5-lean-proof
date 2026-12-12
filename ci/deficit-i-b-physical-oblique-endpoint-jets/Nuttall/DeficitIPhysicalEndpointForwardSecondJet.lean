@@ -18,7 +18,8 @@ theorem chartL_deriv_hasDerivAt_zero
   let A : ℂ → ℂ := fun z => (S z)^2
   have hQ := (radialJ_hasDerivAt_zero hH).const_mul (3/4:ℂ)
   have hQ' : HasDerivAt Q ((3/10:ℂ)*deriv H 0) 0 := by
-    convert hQ using 1 <;> ring
+    change HasDerivAt Q ((3/4:ℂ)*((2/5:ℂ)*deriv H 0)) 0 at hQ
+    rwa [show (3/4:ℂ)*((2/5:ℂ)*deriv H 0)=(3/10:ℂ)*deriv H 0 by ring] at hQ
   have hQr : 0 < (Q 0).re := by
     change 0 < (chartQ H 0).re
     rw [chartQ_zero, show (2:ℂ) = ((2:ℝ):ℂ) by norm_num, Complex.div_ofReal_re]
@@ -60,7 +61,7 @@ theorem chartL_deriv_hasDerivAt_zero
   have hD := ((hasDerivAt_id' (0:ℂ)).mul hAAn.deriv.differentiableAt.hasDerivAt)
   have hD' : HasDerivAt (fun z : ℂ => z*deriv A z)
       ((2/5:ℂ)*(deriv H 0/H 0)*(S 0)^2) 0 := by
-    simpa only [one_mul,zero_mul,add_zero,hAd.deriv] using hD
+    simpa only [Pi.mul_def,one_mul,zero_mul,add_zero,hAd.deriv] using hD
   have hSum := (hAd.add hD').congr_of_eventuallyEq hE.symm
   convert hSum using 1 <;> ring
 

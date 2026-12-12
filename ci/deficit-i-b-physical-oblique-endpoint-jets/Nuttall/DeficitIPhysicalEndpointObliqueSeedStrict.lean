@@ -21,7 +21,7 @@ theorem physical_endpoint_multiplier_oblique_seed_strict
   let V : ℝ → ℂ := fun t => -(t:ℂ)/(D t)^2
   let L : ℂ →L[ℝ] ℝ := (2*b) • (Complex.reCLM + Complex.imCLM)
   let K : ℂ →L[ℝ] ℝ := (2 : ℝ) • Complex.imCLM + Complex.reCLM
-  have hL (z : ℂ) : L z = 2*b*(z.re+z.im) := by simp [L]
+  have hL (z : ℂ) : L z = 2*b*(z.re+z.im) := by simp [L] <;> ring
   have hK (z : ℂ) : K z = 2*z.im+z.re := by
     simp [K]
   have hne (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : D t ≠ 0 := by

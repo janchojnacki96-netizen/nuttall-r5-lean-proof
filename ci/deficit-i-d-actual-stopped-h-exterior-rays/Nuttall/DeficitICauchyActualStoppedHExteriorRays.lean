@@ -45,11 +45,11 @@ theorem d8ActualStoppedOutRay_physical_admission
   refine ⟨hEq,?_,?_⟩
   · cases tip
     · change v.im < ((E false).chart.Z (-(Q.t₀:ℂ))).im+d8AxisFixedWidth Q
-      simp only [LensHorizontalOverlap.sideSign,neg_neg,one_mul,neg_one_mul] at hA hIm
+      norm_num [LensHorizontalOverlap.sideSign] at hA hIm
       linarith only [hW,hA,hIm,hDepth,hρ₀,hs]
     · change -((d8ConjugateChartFn (E true).chart.Z) (-(Q.t₀:ℂ))).im-d8AxisFixedWidth Q < v.im
       rw [d8ConjChart_negativeAxis,Complex.conj_im,neg_neg]
-      simp only [LensHorizontalOverlap.sideSign,one_mul,neg_one_mul] at hA hIm
+      norm_num [LensHorizontalOverlap.sideSign] at hA hIm
       linarith only [hW,hA,hIm,hDepth,hρ₀,hs]
   · intro j
     have hD := Complex.abs_im_le_norm (v-(E j).chart.tip)
@@ -58,7 +58,8 @@ theorem d8ActualStoppedOutRay_physical_admission
     have hN := (neg_le_abs _).trans hD
     rw [hρ]
     cases tip <;> cases j <;>
-      simp only [hB,LensHorizontalOverlap.sideSign,one_mul,neg_one_mul,neg_neg] at hIm hP hN <;>
+      simp only [hB] at hIm hP hN <;>
+      norm_num [LensHorizontalOverlap.sideSign] at hIm hP hN <;>
       linarith only [hIm,hP,hN,hb,hs]
 
 set_option maxHeartbeats 1050000 in
