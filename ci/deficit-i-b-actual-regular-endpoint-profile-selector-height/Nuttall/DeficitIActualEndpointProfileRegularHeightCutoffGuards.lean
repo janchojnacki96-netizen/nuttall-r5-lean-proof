@@ -24,8 +24,8 @@ theorem actual_endpoint_profile_cutoffs_avoid_at_regular_height
     {A : ℂ} {L : ℂ→ℂ} {R S dlo dhi K : ℝ}
     (D : PhysicalEndpointInverseCertificate A L R S dlo dhi K)
     {ρ c₁ C₁ start stop : ℝ}
-    (hρ : 0<ρ) (hc : 0<c₁) (hC : 0<C₁) (hSmall : 2*c₁≤C₁)
-    (hStart : 0≤start)
+    (hρ : 0 < ρ) (hc : 0 < c₁) (hC : 0 < C₁) (hSmall : 2*c₁ ≤ C₁)
+    (hStart : 0 ≤ start)
     (side : Bool) (piece : Option Bool) (marks : Set ℝ)
     {z : ℂ} (hY : z.im∉marks) :
     let lo := match piece with
@@ -37,7 +37,7 @@ theorem actual_endpoint_profile_cutoffs_avoid_at_regular_height
       | some false => 2*(C₁*ρ)
       | some true => stop
     let γ := actualEndpointProfileModelPoint ρ c₁ C₁ side piece
-    hi≤S →
+    hi ≤ S →
     (D.Z (γ lo)).im∈marks →
     (D.Z (γ hi)).im∈marks →
     z∈D.Z '' (γ '' Icc lo hi) →
@@ -58,14 +58,14 @@ theorem actual_endpoint_profile_cutoffs_avoid_at_regular_height
       apply hY
       rw [←hz,he]
       exact hHiMark
-  have hq : 0<C₁*ρ := mul_pos hC hρ
-  have htn : 0≤t := by
+  have hq : 0 < C₁*ρ := mul_pos hC hρ
+  have htn : 0 ≤ t := by
     cases piece with
     | none => exact hStart.trans ht.1
     | some j =>
       cases j
       · exact hq.le.trans ht.1
-      · exact (by positivity : 0≤2*(C₁*ρ)).trans ht.1
+      · exact (by positivity : 0 ≤ 2*(C₁*ρ)).trans ht.1
   have hNorm : ‖γ t‖ = t := by
     cases piece with
     | none =>
@@ -77,7 +77,7 @@ theorem actual_endpoint_profile_cutoffs_avoid_at_regular_height
       cases j
       · exact lensPoint_norm t side (lensAlpha ρ c₁ C₁ t) htn
       · change ‖lensHorizontal (c₁*ρ) side t‖=t
-        have hcr : c₁*ρ<t := by
+        have hcr : c₁*ρ < t := by
           have ht2 : 2*(C₁*ρ)<t := htI.1
           nlinarith only [ht2,mul_le_mul_of_nonneg_right hSmall hρ.le,hq]
         rw [← lensBeta_polar_eq_horizontal _ _ side (mul_nonneg hc.le hρ.le) hcr]
@@ -97,15 +97,16 @@ theorem actual_endpoint_profile_cutoffs_avoid_at_regular_height
     | some j =>
       cases j
       · exact htI.1.ne'
-      · exact (lt_trans (by linarith only [hq] : C₁*ρ<2*(C₁*ρ)) htI.1).ne'
+      · exact (lt_trans (by linarith only [hq] : C₁*ρ < 2*(C₁*ρ)) htI.1).ne'
   · rw [hBack,hNorm]
     cases piece with
-    | none => exact (lt_trans htI.2 (by linarith only [hq] : C₁*ρ<2*(C₁*ρ))).ne
+    | none => exact (lt_trans htI.2 (by linarith only [hq] : C₁*ρ < 2*(C₁*ρ))).ne
     | some j =>
       cases j
       · exact htI.2.ne
       · exact htI.1.ne'
 
+end
 end Nuttall.DeficitI
 
 #print axioms Nuttall.DeficitI.actual_endpoint_profile_cutoffs_avoid_at_regular_height
