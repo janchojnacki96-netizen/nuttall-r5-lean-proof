@@ -399,6 +399,6 @@ O	Nuttall/DeficitIMellinActualExteriorTails.lean	74ce3d5b24822258c615b7fec55aa08
 O	Nuttall/DeficitIComplexActualMellinExteriorRow.lean	c90fbf0789007f915b6d6274810e9954ce733307	ci/deficit-i-b-actual-exterior-tails/Nuttall/DeficitIComplexActualMellinExteriorRow.lean
 O	Nuttall/DeficitIPhysicalCurvedGOffCut.lean	330d9968490a22ea23066e292e9cf2040a5615b5	ci/deficit-i-b-actual-curved-g-offcut/Nuttall/DeficitIPhysicalCurvedGOffCut.lean
 O	Nuttall/DeficitIPhysicalY2OffSourceHolomorphic.lean	3e3c1a41cfd1d30e1a66c26e7fe2923eaee7bf2a	ci/deficit-i-b-y2-off-source-holomorphic/Nuttall/DeficitIPhysicalY2OffSourceHolomorphic.lean
-O	Nuttall/DeficitIPhysicalY2OffContour.lean	104c4c8ce7db126ba3944650ac23b5ee06eba1b3	ci/deficit-i-b-y2-off-contour/Nuttall/DeficitIPhysicalY2OffContour.lean
+O	Nuttall/DeficitIPhysicalY2OffContour.lean	fe02591967c7241e7208cdc6356ba6904810c71a	ci/deficit-i-b-actual-upper-strict-h-analytic/Nuttall/DeficitIPhysicalY2OffContour.lean
 O	Nuttall/DeficitIPhysicalY2TipSplit.lean	b1932d407a06227ffa26e2f512ef6e6de4c40ce6	ci/deficit-i-b-c-physical-rows/Nuttall/DeficitIPhysicalY2TipSplit.lean
 O	Nuttall/DeficitICauchyActualNoneRowContinuity.lean	173008e01132b19781becd817ec96ef37f2c16a9	ci/deficit-i-d-actual-none-row-continuity/Nuttall/DeficitICauchyActualNoneRowContinuity.lean

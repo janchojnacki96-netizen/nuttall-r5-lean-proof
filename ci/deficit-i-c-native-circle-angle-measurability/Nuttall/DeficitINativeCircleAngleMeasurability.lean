@@ -55,8 +55,10 @@ theorem CauchyLensEndpointAssemblyData.cell_aemeasurable_of_D8_angular
   have hM : AEMeasurable (fun t : ℝ => f (γ t)) (volume.restrict turn) :=
     hf.mono_ac (Measure.absolutelyContinuous_smul hρν)
   have hComp := hM.comp_quasiMeasurePreserving hQ
-  have hMeasure : (volume : Measure ℝ).restrict I = volume.restrict (E.support (.inl i)) :=
-    E.interior_restrict_eq (.inl i)
+  have hMeasure : (volume : Measure ℝ).restrict I = volume.restrict (E.support (.inl i)) := by
+    change (volume : Measure ℝ).restrict (Ioo 0 (E.cellLen i)) =
+      volume.restrict (Icc 0 (E.cellLen i))
+    exact Measure.restrict_congr_set Ioo_ae_eq_Icc
   rw [hMeasure] at hComp
   refine hComp.congr (Filter.Eventually.of_forall fun s => ?_)
   change f (γ (θ s))=f (E.point (.inl i) s)

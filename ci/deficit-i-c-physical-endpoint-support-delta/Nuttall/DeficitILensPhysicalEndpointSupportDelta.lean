@@ -20,6 +20,7 @@ open Nuttall.DeficitI.LensHorizontalOverlap
 open Nuttall.DeficitI.LensCommonCollar
 open Nuttall.DeficitI.LensEndpointActualLift
 open Nuttall.DeficitI.LensEndpointAngles
+open Nuttall.DeficitI.LensPhysicalOrientation
 open Nuttall.DeficitI.LensActualEndpointSupport
 open Nuttall.DeficitI.LensEndpointPhysicalSupport
 open Nuttall.DeficitI.LensCentralDamping
@@ -45,7 +46,7 @@ theorem physical_endpoint_model_support_actual_delta
     (hDepth : q.V*q.S≤depth) (hDepthB : depth≤p 1)
     (hDepthG : depth≤q.my*(T/2)) (hT : q.t₁<T)
     (hDepthLift : depth≤rLift^2/(2*(1+q.V/q.my)))
-    (hsmall : q.c₁*ρ/q.m≤mx*q.t₀/2) (hM : 2*q.V*q.C₁ < M)
+    (hsmall : (q.c₁ * ρ / q.m) ≤ (mx * q.t₀ / 2)) (hM : 2*q.V*q.C₁ < M)
     (hL : 0≤L) (hn : 0≤n)
     (D : PhysicalEndpointInverseCertificate
       (supportTip p (sideSign tipUpper)) (supportChart p (sideSign tipUpper))
