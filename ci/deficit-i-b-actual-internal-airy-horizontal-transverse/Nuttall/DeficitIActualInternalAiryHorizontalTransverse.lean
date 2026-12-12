@@ -42,7 +42,7 @@ theorem actual_internalAiry_chart_horizontal_transverse
     exact mul_ne_zero (fun h => he (by simpa using congrArg conj h)) hf
   have hkr : k.re ≠ 0 := by
     intro h
-    exact hk (Complex.ext (by simpa using h) (by simpa using h0))
+    exact hk (Complex.ext (by simpa using h) (by change k.im = 0; exact h0))
   have hkvi : (k*v).im = 0 := by
     have hEq : k * v = conj e * e := by
       dsimp only [k,v]
