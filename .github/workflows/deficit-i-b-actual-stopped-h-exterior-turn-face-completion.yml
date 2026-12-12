@@ -20,7 +20,7 @@ jobs:
           - lane: B
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitIActualStoppedHExteriorTurnFaceCompletion
-            decls: Nuttall.DeficitI.actualStoppedTurnStrictAngularFace_label Nuttall.DeficitI.actual_stopped_H_exterior_turn_strict_face_continuous_completion
+            decls: Nuttall.DeficitI.actualStoppedTurnStrictAngularFace_label Nuttall.DeficitI.actual_stopped_H_exterior_turn_strict_face_continuous_completion Nuttall.DeficitI.actualStoppedTurnAngleAtSq_pos
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-stopped-h-exterior-turn-face-completion/closure.tsv"
-          test "$(git hash-object "$manifest")" = 86ca16c080903115337782fe7114277d911f64cc
+          test "$(git hash-object "$manifest")" = ad42cf96dd047195738dc9a42b073caa50785a73
           test "$(wc -l < "$manifest")" = 541
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]

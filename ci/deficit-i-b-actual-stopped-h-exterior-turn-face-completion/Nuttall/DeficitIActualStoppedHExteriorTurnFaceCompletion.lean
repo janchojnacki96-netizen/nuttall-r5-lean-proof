@@ -7,6 +7,20 @@ open PhysicalCutClearance OuterLog SzegoLocalTubeBound LensCommonCollar LensEndp
 open scoped Matrix Topology
 noncomputable section
 
+/-- The literal turn profile has positive angular separation everywhere
+in the actual annulus, not only where a point is on the model turn. -/
+theorem actualStoppedTurnAngleAtSq_pos {ρ c₁ C₁ : ℝ} {l : ℂ}
+    (B : LensTransitionRange ρ c₁ C₁ ‖l‖) :
+    0 < lensTurnAngleAtSq ρ c₁ C₁ (‖l‖^2) := by
+  have hr : 0 < ‖l‖ := (mul_pos B.hC B.hρ).trans_le B.hlo
+  have hCut := (lensCutoff_bounds ρ C₁ ‖l‖ (mul_pos B.hC B.hρ)).1
+  have hB := lensBlend_bounds ρ c₁ C₁ ‖l‖ (lensCutoff ρ C₁ ‖l‖)
+    B.hρ B.hc B.hC B.hsmall B.hlo hCut.1 hCut.2
+  rw [lensTurnAngleAtSq, Real.sqrt_sq hr.le]
+  have hUpper : lensAlpha ρ c₁ C₁ ‖l‖ ≤ Real.pi/3 := hB.2.2
+  linarith only [hUpper,Real.pi_pos]
+
+
 /-- Which open side of the two genuine endpoint angular banks is
 used for the selected exterior face. The middle sector has two
 strict inequalities so its boundary values are not prescribed
@@ -28,7 +42,7 @@ theorem actualStoppedTurnStrictAngularFace_label
   | some side =>
     by_cases hSide : side=tip
     · subst side
-      have H : θ (‖l‖^2) < l.arg := by simpa only [actualStoppedTurnStrictAngularFace, if_pos rfl] using h
+      have H : θ (‖l‖^2) < l.arg := by simpa [actualStoppedTurnStrictAngularFace] using h
       simp only [endpointTwoLipAngularRegion, if_pos H]
     · have H : l.arg < -θ (‖l‖^2) := by simpa only [actualStoppedTurnStrictAngularFace, if_neg hSide] using h
       have hnot : ¬ θ (‖l‖^2) < l.arg := by linarith only [hθ,H]
@@ -68,7 +82,7 @@ theorem actual_stopped_H_exterior_turn_strict_face_continuous_completion
       (scaledMellinWeight q τ d)) →
     (∀ k : Fin 2, ContinuousOn (fun z => Htag z k) K) ∧
     ∀ k : Fin 2, EqOn (fun z => (H z).ofLp k) (fun z => Htag z k)
-      (K ∩ {z | 0 ≤ θ (‖F tip z‖^2) ∧ actualStoppedTurnStrictAngularFace tip tag θ (F tip z)}) := by
+      (K ∩ {z | LensTransitionRange ρ Q.c₁ Q.C₁ ‖F tip z‖ ∧ actualStoppedTurnStrictAngularFace tip tag θ (F tip z)}) := by
   intro θ ε d H Htag hdEq hA hClear hInt
   constructor
   · intro k z hz
@@ -85,7 +99,8 @@ theorem actual_stopped_H_exterior_turn_strict_face_continuous_completion
     exact ((continuous_apply k).continuousAt.comp hc).continuousWithinAt
   · intro k z hz
     obtain ⟨hDz,hYz,hCz⟩ := hKgeo z hz.1
-    have hLab := actualStoppedTurnStrictAngularFace_label hz.2.1 hz.2.2
+    have hΘ : 0 ≤ θ (‖F tip z‖^2) := (actualStoppedTurnAngleAtSq_pos hz.2.1).le
+    have hLab := actualStoppedTurnStrictAngularFace_label hΘ hz.2.2
     change (d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ coef ell z).ofLp k = Htag z k
     rw [d8ActualStoppedH_outer E Q F q p a b u h R lam d ε ρ χ coef ell hDz,
       d8ActualStoppedOuterLensLabel_endpoint E Q F ρ χ tip hOrder hYz hCz]
@@ -98,3 +113,5 @@ end Nuttall.DeficitI
 
 #print axioms Nuttall.DeficitI.actualStoppedTurnStrictAngularFace_label
 #print axioms Nuttall.DeficitI.actual_stopped_H_exterior_turn_strict_face_continuous_completion
+
+#print axioms Nuttall.DeficitI.actualStoppedTurnAngleAtSq_pos
