@@ -42,7 +42,7 @@ theorem actual_stopped_endpoint_angle_contact_in_literal_lip
     (tip : Bool) {w : ℂ}
     (hHeight : if tip then d8ActualStoppedLensSeam E Q true < w.im
       else w.im<d8ActualStoppedLensSeam E Q false)
-    (hDisk : (E tip).ρ≤‖w-(E tip).chart.tip‖)
+    (hDisk : (E tip).ρ ≤ ‖w-(E tip).chart.tip‖)
     (hIn : d8ActualStoppedEndpointChartRegion E Q F tip w)
     (hArg : (F tip w).arg=endpointSignedLipAngle tip right
       (lensTurnAngleAtSq ρ Q.c₁ Q.C₁) (‖F tip w‖^2)) :
@@ -50,11 +50,11 @@ theorem actual_stopped_endpoint_angle_contact_in_literal_lip
   let side := endpointLensUpper tip right
   let st := ((E tip).collar side).start
   let en := if tip then stopU else stopL
-  have hs₀ : 0≤st := by
+  have hs₀ : 0 ≤ st := by
     change 0≤((E tip).collar (endpointLensUpper tip right)).start
     rw [hFrame tip]
     exact (hStart tip).1.1
-  have hs₁ : st≤Q.C₁*ρ := by
+  have hs₁ : st ≤ Q.C₁*ρ := by
     have hO := ((E tip).collar side).regular.ordered
     cases tip
     · exact by simpa only [hStopL] using hO
@@ -65,11 +65,11 @@ theorem actual_stopped_endpoint_angle_contact_in_literal_lip
     rw [hFrame tip]
     exact (hStart tip).2
   have hS : Q.upper < Q.S := by unfold LensCommonCollar.Scales.upper; linarith only [Q.t₁_lt_S]
-  have he₀ : 2*(Q.C₁*ρ)≤en := by
+  have he₀ : 2*(Q.C₁*ρ) ≤ en := by
     cases tip
     · exact hParL.2.1.le
     · exact hParU.2.1.le
-  have he₁ : en≤Q.S := by
+  have he₁ : en ≤ Q.S := by
     cases tip
     · exact (hParL.1.2.trans hS).le
     · exact (hParU.1.2.trans hS).le
@@ -82,7 +82,7 @@ theorem actual_stopped_endpoint_angle_contact_in_literal_lip
     · change ((E true).chart.Z (lensHorizontal (Q.c₁*ρ) (endpointLensUpper true right) stopU)).im=_
       rw [hParU.2.2,←hU]
       simp [graphPoint,Complex.mul_im]
-  have hR : ρ≤‖w-(E tip).chart.tip‖ := by rw [←hRadius tip]; exact hDisk
+  have hR : ρ ≤ ‖w-(E tip).chart.tip‖ := by rw [←hRadius tip]; exact hDisk
   rw [hLip]
   exact actual_endpoint_angular_equality_mem_stopped_native_lip E Q F N G hStopL hStopU tip
     (D tip) (C tip) (hZ tip) hρ hSmall (hdhi tip) hIn hR hHeight hArg hs₀ hs₁ hExit he₀ he₁ hEnd
