@@ -90,7 +90,7 @@ theorem actual_stopped_H_sorted_artificial_edge_flux_zero
       unfold cartPoint
       ring
     rw [hp] at hBank
-    rw [hBank]
+    simp only [hBank]
   rw [←he,hEq,sub_self]
 
 end
