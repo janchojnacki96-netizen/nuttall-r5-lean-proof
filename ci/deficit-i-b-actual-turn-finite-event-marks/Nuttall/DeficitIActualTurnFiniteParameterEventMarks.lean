@@ -52,10 +52,12 @@ private theorem compact_height_finite_level_of_finite_critical
       rw [Real.dist_eq] at htDist
       rw [Metric.mem_ball,Real.dist_eq]
       rcases le_total x t with he'|he'
-      · rw [min_eq_left he',max_eq_right he'] at hv₁ hv₂
+      · simp only [min_eq_left he'] at hv₁
+        simp only [max_eq_right he'] at hv₂
         exact (abs_of_nonneg (sub_nonneg.mpr hv₁)).trans_lt
           ((sub_le_sub_right hv₂ _).trans_lt (by simpa only [abs_of_nonneg (sub_nonneg.mpr he')] using htDist))
-      · rw [min_eq_right he',max_eq_left he'] at hv₁ hv₂
+      · simp only [min_eq_right he'] at hv₁
+        simp only [max_eq_left he'] at hv₂
         exact (abs_of_nonpos (sub_nonpos.mpr hv₂)).trans_lt
           ((neg_le_neg (sub_le_sub_right hv₁ _)).trans_lt
             (by simpa only [abs_of_nonpos (sub_nonpos.mpr he')] using htDist))

@@ -98,10 +98,12 @@ theorem PhysicalEndpointInverseCertificate.actual_turn_selected_horizontal_flux_
     exact ⟨hy,hy'⟩
   let cL := fun y => min (X (l y)) (X (k y))
   let cR := fun y => max (X (l y)) (X (k y))
+  have hl' : Tendsto (fun y => X (l y)) (𝓝[<] z₀.im) (𝓝 z₀.re) := hl
+  have hk' : Tendsto (fun y => X (k y)) (𝓝[<] z₀.im) (𝓝 z₀.re) := hk
   have hCL : Tendsto cL (𝓝[<] z₀.im) (𝓝 z₀.re) := by
-    simpa only [min_self] using hl.min hk
+    simpa only [min_self,cL] using hl'.min hk'
   have hCR : Tendsto cR (𝓝[<] z₀.im) (𝓝 z₀.re) := by
-    simpa only [max_self] using hl.max hk
+    simpa only [max_self,cR] using hl'.max hk'
   have hClip : ∀ᶠ y in 𝓝[<] z₀.im,
       cL y∈Icc xL xR ∧ cR y∈Icc xL xR ∧
       (∀ x∈Ioo xL (cL y), label ((x:ℂ)+(y:ℂ)*I)=tag) ∧
@@ -123,10 +125,10 @@ theorem PhysicalEndpointInverseCertificate.actual_turn_selected_horizontal_flux_
       exact ⟨hl'clip.1.le.trans (le_max_left _ _),max_le hl'clip.2.le hk'clip.2.le⟩
     refine ⟨hMin,hMax,?_,?_⟩
     · intro x hx
-      have h' : x<min (X l') (X k') := by simpa only [cL,eL,eR] using hx.2
+      have h' : x < min (X l') (X k') := by simpa only [cL,eL,eR] using hx.2
       exact hLabels x ⟨hx.1.le,hx.2.le.trans hMin.2⟩ (Or.inl h')
     · intro x hx
-      have h' : max (X l') (X k')<x := by simpa only [cR,eL,eR] using hx.1
+      have h' : max (X l') (X k') < x := by simpa only [cR,eL,eR] using hx.1
       exact hLabels x ⟨hMax.1.trans hx.1.le,hx.2.le⟩ (Or.inr h')
   have hInterp {y v₁ v₂ : ℝ} (hy : y∈Icc (z₀.im-e/4) (z₀.im+e/4))
       (h₁ : v₁∈Icc xL xR) (h₂ : v₂∈Icc xL xR) (hOrd : v₁ ≤ v₂) :
