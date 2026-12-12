@@ -144,7 +144,7 @@ O	Nuttall/DeficitICauchyUpperHeightDerivativeReflection.lean	67524d1e3c6565a0af4
 X	Nuttall/DeficitICurvedCauchyDeformation.lean	6bec725da7b839b0ed535b33120b9ef1fd6b082c	.ci-B/Nuttall/DeficitICurvedCauchyDeformation.lean
 X	Nuttall/DeficitICurvedQuarterRoot.lean	5f06a0c30f7364edd04d30888e4adde39a05b07a	.ci-B/Nuttall/DeficitICurvedQuarterRoot.lean
 X	Nuttall/DeficitICurvedRoot.lean	1e2e77f8c783e0bde0d4fd702d888d3c0bf11fcf	.ci-B/Nuttall/DeficitICurvedRoot.lean
-O	Nuttall/DeficitID10ActualOuterScales.lean	482cefe6ea7aee2ce6a489ea03a4a5d9bab66df5	ci/deficit-i-c-d10-actual-outer-scales/Nuttall/DeficitID10ActualOuterScales.lean
+O	Nuttall/DeficitID10ActualOuterScales.lean	e200f0715869136b52183e7db4fbd564fdd8c23c	ci/deficit-i-c-d10-actual-outer-scales/v2/Nuttall/DeficitID10ActualOuterScales.lean
 O	Nuttall/DeficitID9ActualRankUniformBudget.lean	07e7e70fcbb6f2e9d298d0b79f1d61af09a1e451	ci/deficit-i-d9-actual-rank-uniform-budget/Nuttall/DeficitID9ActualRankUniformBudget.lean
 B	Nuttall/DeficitID9QuantitativeGate.lean	ab9463db31c7a780445d3b122075e65a8105ac30	Nuttall/DeficitID9QuantitativeGate.lean
 X	Nuttall/DeficitIDeformationDensity.lean	a880bec9ea9a9c8d819223d5de495e057820054c	.ci-B/Nuttall/DeficitIDeformationDensity.lean
