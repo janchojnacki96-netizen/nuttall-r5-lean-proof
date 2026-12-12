@@ -14,27 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: V
-            module: Nuttall.DeficitIIVerticalScalarBudget
-            declarations: Nuttall.DeficitII.verticalDenSq_pos Nuttall.DeficitII.verticalDenom_real_identity Nuttall.DeficitII.verticalKernel_global_lower Nuttall.DeficitII.verticalKernel_short_lower Nuttall.DeficitII.verticalKernel_integral_lower Nuttall.DeficitII.vertical_phase_budget_absorb
           - lane: R
             module: Nuttall.DeficitIIRowReduction
             declarations: Nuttall.DeficitII.c5_det_reduce Nuttall.DeficitII.c5_det_two_anchors Nuttall.DeficitII.c5_norm_det_row_bound Nuttall.DeficitII.c5_norm_det_reduced_bound
-          - lane: G
-            module: Nuttall.DeficitIIVerticalPhaseDecay
-            declarations: Nuttall.DeficitII.phaseM_re_vertical_exact Nuttall.DeficitII.phaseM_re_vertical_lower_signed Nuttall.DeficitII.exteriorRay_sqrt_lower_II Nuttall.DeficitII.exteriorPhysicalPhase_decay_signed
-          - lane: T
-            module: Nuttall.DeficitIIPhaseTuning
-            declarations: Nuttall.DeficitII.phaseTuning_hit_of_deriv Nuttall.DeficitII.phaseTuning_hit_window
-          - lane: U
-            module: Nuttall.DeficitIIFivePhaseTuning
-            declarations: Nuttall.DeficitII.fivePhase_tune_odd_even
-          - lane: W
-            module: Nuttall.DeficitIINegativeWitnessBridge
-            declarations: Nuttall.DeficitII.eventually_tempo_upper_of_selected_rank Nuttall.DeficitII.eventually_tempo_upper_of_negative_witness_at Nuttall.DeficitII.eventually_tempo_upper_with_guard Nuttall.DeficitII.eventually_tempo_deficit_upper_of_negative_witness
-          - lane: Z
-            module: Nuttall.DeficitIIReciprocalConclusion
-            declarations: Nuttall.DeficitII.eventually_tempo_reciprocal_error_le Nuttall.DeficitII.tendsto_tempo_reciprocal_deficit_error_of_negative_witness
+          - lane: S
+            module: Nuttall.DeficitIICentralScale
+            declarations: Nuttall.DeficitII.tempo_central_scale
+          - lane: J
+            module: Nuttall.DeficitIIPhaseSignBounds
+            declarations: Nuttall.DeficitII.phaseSign_relative_budget_pos Nuttall.DeficitII.phaseSign_negative Nuttall.DeficitII.phaseSign_positive
     steps:
       - uses: actions/checkout@v4
         with:

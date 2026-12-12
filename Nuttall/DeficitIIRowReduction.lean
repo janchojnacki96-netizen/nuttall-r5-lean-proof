@@ -175,8 +175,12 @@ theorem c5_norm_det_reduced_bound
 
   have hprod :
       (∏ i, d i) = C ^ k * δ ^ s.card := by
-    simp [d, Finset.prod_mul_distrib,
-      Finset.prod_ite_mem_eq]
+    change (∏ i : Fin k, C * (if i ∈ s then δ else 1)) = _
+    rw [Finset.prod_mul_distrib]
+    congr 1
+    · simp
+    · rw [← Finset.prod_filter]
+      simp
 
   calc
     ‖A.det‖ = ‖(c5Reduce A r s).det‖ :=
