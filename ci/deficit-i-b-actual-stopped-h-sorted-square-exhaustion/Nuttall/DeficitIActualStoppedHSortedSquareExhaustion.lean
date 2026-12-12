@@ -78,7 +78,8 @@ theorem actual_stopped_H_fixed_square_from_sorted_slabs
           (∑ i : Fin (n+1), C (Y i.succ-δ))) +
           (∑ i : Fin (n+1), ∫ t in (Y i.castSucc+δ)..(Y i.succ-δ), V t)) + ∑ i, Native δ i) := by
     filter_upwards [hSlabs] with δ hSlab
-    have hh := Finset.sum_congr (s:=Finset.univ) rfl (fun i _ => hSlab i)
+    have hh := Finset.sum_congr (show (Finset.univ : Finset (Fin (n+1))) = Finset.univ from rfl)
+      (fun i _ => hSlab i)
     simpa only [Finset.sum_ite_eq',Finset.mem_univ,if_true,Finset.sum_add_distrib,
       Finset.sum_sub_distrib,← Finset.mul_sum] using hh
   exact tendsto_nhds_unique tendsto_const_nhds (hLim.congr' hEq.symm)
@@ -140,7 +141,7 @@ theorem actual_stopped_H_hRep_of_fixed_square_formulas
   have hL := (hOuter.const_mul (cauchyArcCauchyScale 1)).add
     (tendsto_finsetSum (Finset.univ : Finset (D8StoppedArcIndex E M R)) (fun j _ => hNative j))
   rw [mul_zero,zero_add] at hL
-  exact tendsto_nhds_unique tendsto_const_nhds (hL.congr' hFixed.symm)
+  exact tendsto_nhds_unique tendsto_const_nhds (hL.congr' (hFixed.mono (fun _ h => h.symm)))
 
 end
 end Nuttall.DeficitI
