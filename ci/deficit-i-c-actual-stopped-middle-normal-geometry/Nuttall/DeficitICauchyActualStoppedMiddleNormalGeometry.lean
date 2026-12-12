@@ -137,11 +137,13 @@ theorem d8ActualStoppedMiddle_native_normal_geometry
         cases k
         · exact hDerL right y (Ioo_subset_Icc_self hy)
         · exact hDerU right y (Ioo_subset_Icc_self hy)
-    exact hp.congr_of_eventuallyEq ((Icc_mem_nhds hy.1 hy.2).mono (fun _ hx => hEq j right hx))
+    have hEv : ∀ᶠ v in 𝓝 y, v ∈ Icc (lo j) (hi j) :=
+      Icc_mem_nhds hy.1 hy.2
+    exact hp.congr_of_eventuallyEq (hEv.mono (fun _ hx => hEq j right hx))
   have hM : 0<Q.M := by
     unfold Scales.M
     positivity [Q.U_pos,Q.μ_pos]
-  have hmin : 0<min (Q.c₁*ρ/Q.M) ρ :=
+  have hmin : (0 : ℝ) < min (Q.c₁ * ρ / Q.M) ρ :=
     lt_min (div_pos (mul_pos Q.c₁_pos hρ.1) hM) hρ.1
   have hSign (j : Option Bool) (right : Bool) (y : ℝ) (hy : y∈Icc (lo j) (hi j)) :
       0<sideSign right*(G right y-χ y) := by

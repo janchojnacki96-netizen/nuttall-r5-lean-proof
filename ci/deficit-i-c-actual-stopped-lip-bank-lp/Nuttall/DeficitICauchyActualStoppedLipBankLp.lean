@@ -66,7 +66,7 @@ private theorem actual_lip_bank_memLp_on_native_segment
     have hWW : 128≤(4*(q:ℝ)*ε)*w.re := by rwa [←hDE]
     have hII : Integrable (physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c)
         (scaledMellinWeight q t (4*(q:ℝ)*ε))) := by rwa [←hDE]
-    have hB := actual_mellin_outer_lip_fixed_label_H_continuousAt hq c t hX ell g
+    have hB := actual_mellin_outer_lip_fixed_label_H_continuousAt (R:=R) hq c t hX ell g
       hu hh hb hρ ha hb₂ hDegree hχ hEnds hRight hwCut hwOff HT HS hDE hAA hWW hII
     have hB' : ContinuousAt (fun z => physicalMellinLensRow g q p a b u h R lam d ε χ c ell z
         ᵥ* physicalMellinOuterModelInv a b d χ z) w := by
