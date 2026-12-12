@@ -35,7 +35,9 @@ theorem actual_stopped_endpoint_profile_threshold_continuousAt
       have h := (actual_lensTransition_arg_anchor hRange true true).2.1
       rw [hNorm] at h
       have hU : ContinuousAt (fun z : ℂ => ‖F z‖^2) w := hF.norm.pow 2
-      exact h.comp hU
+      have hT : Tendsto θ (𝓝 (‖F w‖^2)) (𝓝 (θ (‖F w‖^2))) := h.tendsto
+      have hUT : Tendsto (fun z : ℂ => ‖F z‖^2) (𝓝 w) (𝓝 (‖F w‖^2)) := hU.tendsto
+      exact hT.comp hUT
     · have hF' : 0 < ‖F w‖ := hd.trans (by linarith only [hFar,hd])
       have hD : ContinuousAt (fun z : ℂ => Q.c₁*ρ/‖F z‖) w :=
         continuousAt_const.div hF.norm hF'.ne'

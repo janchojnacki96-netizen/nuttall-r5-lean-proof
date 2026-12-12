@@ -109,7 +109,11 @@ theorem actual_stopped_H_fixed_square_calendar_caps
       have h := (actual_stopped_H_nonreal_frame_opposite_caps_cancel E Q F MM RR
         q p a b u h R lam d ε ρ χ c ell hOut hTip D C hZ hRadius hCut hSeed
         hLR hy (hPole i) j hFib hLoc (hRegular i hy) hTips).1
-      simpa only [hFlux] using h
+      have hFluxEq : flux =
+          (fun t : ℝ => ∫ x in (-T)..T, (H (cartPoint x t)).ofLp j/(cartPoint x t-pole)) :=
+        funext hFlux
+      rw [hFluxEq]
+      exact h
   constructor
   · intro i
     have hs : Continuous (fun s : ℝ => Y i.castSucc+s) := by fun_prop
