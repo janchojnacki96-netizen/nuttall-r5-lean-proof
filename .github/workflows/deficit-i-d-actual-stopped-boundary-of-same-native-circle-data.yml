@@ -115,7 +115,7 @@ jobs:
           python3 -u - <<'PY'
           from pathlib import Path
           import os, re, subprocess
-          admissions = {"Nuttall.DeficitID10ActualStoppedBoundaryOfSameNativeReceipts":["Nuttall.DeficitI.exists_d10_actual_stopped_boundary_of_same_native_receipts"]}
+          admissions = {"Nuttall.DeficitID10ActualStoppedBoundaryOfSameNativeCircleData":["Nuttall.DeficitI.exists_d10_actual_stopped_boundary_of_same_native_circle_data"]}
           modules = os.environ["LEAN_MODULE"].split()
           assert modules == list(admissions)
           assert os.environ["LEAN_DECLS"].split() == [d for m in modules for d in admissions[m]]
