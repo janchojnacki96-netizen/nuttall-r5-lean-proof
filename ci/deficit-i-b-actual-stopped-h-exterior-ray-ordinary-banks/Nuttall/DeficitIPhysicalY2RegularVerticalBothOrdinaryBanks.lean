@@ -56,8 +56,9 @@ theorem physicalY2_regular_vertical_both_ordinary_banks
       have hWithin : Tendsto (conj : ℂ→ℂ) (𝓝[side] (cartPoint a y))
           (𝓝[side] (cartPoint a (-y))) := by
         change Tendsto (conj : ℂ→ℂ) (𝓝[side] (cartPoint a y)) (𝓝 (cartPoint a (-y)) ⊓ Filter.principal side)
+        have hSideE : ∀ᶠ z : ℂ in 𝓝[side] (cartPoint a y), z ∈ side := self_mem_nhdsWithin
         exact tendsto_inf.2 ⟨hT.mono_left nhdsWithin_le_nhds,
-          tendsto_principal.2 (self_mem_nhdsWithin.mono fun z hz => hside hz)⟩
+          tendsto_principal.2 (hSideE.mono fun z hz => hside hz)⟩
       have hC : Tendsto (conj : ℂ→ℂ) (𝓝 v) (𝓝 (conj v)) := Complex.continuous_conj.continuousAt
       refine (hC.comp (hv.comp hWithin)).congr' (Eventually.of_forall (fun z => ?_))
       have hRefl := physicalHomogeneousY_height_reflection hEven

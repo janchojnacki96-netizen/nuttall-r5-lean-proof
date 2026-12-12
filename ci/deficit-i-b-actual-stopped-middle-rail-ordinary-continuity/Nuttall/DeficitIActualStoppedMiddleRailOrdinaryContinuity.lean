@@ -74,6 +74,7 @@ theorem actual_stopped_middle_rail_continuousAt
   by_cases hBelow : y<rL
   · have hEq : g =ᶠ[𝓝 y] gLower := by
       filter_upwards [Iio_mem_nhds hBelow] with t ht
+      change t < rL at ht
       simp only [g,d8LipMiddleAbscissa,if_pos ht.le]
     change Tendsto g (𝓝 y) (𝓝 (g y))
     rw [hEq.eq_of_nhds]
@@ -81,6 +82,7 @@ theorem actual_stopped_middle_rail_continuousAt
   by_cases hAbove : -rU<y
   · have hEq : g =ᶠ[𝓝 y] gUpper := by
       filter_upwards [Ioi_mem_nhds hAbove] with t ht
+      change -rU < t at ht
       simp only [g,d8LipMiddleAbscissa,if_neg (not_le_of_gt (hCentral.trans ht)),if_pos ht.le]
     change Tendsto g (𝓝 y) (𝓝 (g y))
     rw [hEq.eq_of_nhds]
@@ -89,6 +91,8 @@ theorem actual_stopped_middle_rail_continuousAt
   have hUP : y< -(aU+w) := (le_of_not_gt hAbove).trans_lt (neg_lt_neg hCenterU)
   have hEq : g =ᶠ[𝓝 y] c := by
     filter_upwards [Ioi_mem_nhds hLO,Iio_mem_nhds hUP] with t htL htU
+    change aL+w < t at htL
+    change t < -(aU+w) at htU
     by_cases hLeft : t≤rL
     · simp only [g,d8LipMiddleAbscissa,if_pos hLeft]
       exact joinedPhysical_eq_right right hw.1 (show lL<aL from hL.2.1) htL.le
