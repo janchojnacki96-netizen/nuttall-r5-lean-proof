@@ -68,12 +68,22 @@ theorem actual_stopped_H_sorted_native_edge_weighted_integrability
   have hPCart (t : ℝ) : P t = (X mid t:ℂ)+(t:ℂ)*I := by
     change (X mid t:ℂ)+I*(t:ℂ) = _
     ring
-  refine ⟨?_,?_,?_⟩
-  · simpa only [hPCart, Pi.mul_apply, Pi.sub_apply] using hVel.mul (hw.sub he)
-  · simpa only [hPCart, Pi.mul_apply, Pi.sub_apply] using
-      ((hVel.mul hw).intervalIntegrable_of_Icc hαβ)
-  · simpa only [hPCart, Pi.mul_apply, Pi.sub_apply] using
-      ((hVel.mul he).intervalIntegrable_of_Icc hαβ)
+  have hDiff : ContinuousOn (fun t : ℝ => ((X₁ mid t:ℂ)+I) *
+      (FW ((X mid t:ℂ)+(t:ℂ)*I) - FE ((X mid t:ℂ)+(t:ℂ)*I))) (Icc α β) := by
+    refine (hVel.mul (hw.sub he)).congr ?_
+    intro t _
+    simp only [Pi.mul_apply, Pi.sub_apply, hPCart]
+  have hWprod : ContinuousOn (fun t : ℝ => ((X₁ mid t:ℂ)+I)*
+      FW ((X mid t:ℂ)+(t:ℂ)*I)) (Icc α β) := by
+    refine (hVel.mul hw).congr ?_
+    intro t _
+    simp only [Pi.mul_apply, hPCart]
+  have hEprod : ContinuousOn (fun t : ℝ => ((X₁ mid t:ℂ)+I)*
+      FE ((X mid t:ℂ)+(t:ℂ)*I)) (Icc α β) := by
+    refine (hVel.mul he).congr ?_
+    intro t _
+    simp only [Pi.mul_apply, hPCart]
+  exact ⟨hDiff,hWprod.intervalIntegrable_of_Icc hαβ,hEprod.intervalIntegrable_of_Icc hαβ⟩
 
 end
 end Nuttall.DeficitI
