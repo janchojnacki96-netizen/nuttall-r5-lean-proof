@@ -33,6 +33,11 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
+          ref: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
+          path: .ci-B
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           ref: 895570968c57965a6c737aaa8d3f1c33126c8977
           path: .ci-A
           persist-credentials: false
