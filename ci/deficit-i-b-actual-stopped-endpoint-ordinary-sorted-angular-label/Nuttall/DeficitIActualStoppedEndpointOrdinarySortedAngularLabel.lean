@@ -1,6 +1,7 @@
 import Nuttall.DeficitIPhysicalHeightGraphStrictSideConnected
 import Nuttall.DeficitIActualAugmentedSortedEdgeIsolation
 import Nuttall.DeficitIActualEndpointAngularEqualityNativeLip
+import Nuttall.DeficitICauchyActualStoppedH
 
 namespace Nuttall.DeficitI
 open Complex Set Filter LensCommonCollar LensPhysicalOrientation
@@ -104,6 +105,36 @@ theorem actual_stopped_endpoint_angular_label_on_strict_sorted_side
     · have hn' : ¬ (F tip (normal t)).arg < -θ (‖F tip (normal t)‖^2) :=
         fun hh => hv (hm.mpr hh)
       simp only [if_neg he,if_neg hn,if_neg hv,if_neg hn']
+
+
+/-- Turn the actual ordinary endpoint profile label into the full
+ordinary sorted-face H bank, using the exact raw endpoint row and its
+continuous fixed-label germ.  This applies to collar/turn/parallel
+without reselecting the gauge or coefficient. -/
+theorem actual_stopped_H_endpoint_ordinary_graph_bank_of_profile_label
+    (E : Bool → CauchyLensEndpointAssemblyData) (Q : Scales) (F : Bool → ℂ → ℂ)
+    (q p : ℕ) (a b u h R lam d ε ρ : ℝ) (χ : ℝ → ℝ) (c : Fin p → ℂ) (ell : ℂ)
+    (tip west : Bool) (X : ℝ → ℝ) {w : ℂ} (label : Option Bool)
+    (hOrder : d8ActualStoppedLensSeam E Q false ≤ d8ActualStoppedLensSeam E Q true) :
+    let side := {z : ℂ | if west then z.re < X z.im else X z.im < z.re}
+    let Rw := d8ActualMellinLipRawRow q p a b u h R lam d ε χ c ell label
+    let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ c ell
+    (∀ᶠ z in 𝓝 w,
+      (∀ s : Bool, (E s).ρ ≤ ‖z-(E s).chart.tip‖) ∧
+      (if tip then d8ActualStoppedLensSeam E Q true < z.im else
+        z.im < d8ActualStoppedLensSeam E Q false) ∧
+      d8ActualStoppedEndpointChartRegion E Q F tip z) →
+    (∀ᶠ z in 𝓝[side] w,
+      endpointTwoLipAngularRegion tip (lensTurnAngleAtSq ρ Q.c₁ Q.C₁) (F tip z)=label) →
+    (∀ j : Fin 2, ContinuousAt (fun z => (Rw z).ofLp j) w) →
+    ∀ j : Fin 2, Tendsto (fun z => (H z).ofLp j) (𝓝[side] w) (𝓝 ((Rw w).ofLp j)) := by
+  intro side Rw H hGuard hLabel hCont j
+  have hAt : (fun z => (Rw z).ofLp j) =ᶠ[𝓝[side] w] (fun z => (H z).ofLp j) := by
+    filter_upwards [hGuard.filter_mono (nhdsWithin_le_nhds (s:=side)),hLabel] with z hg hl
+    have hEq := d8ActualStoppedH_outer E Q F q p a b u h R lam d ε ρ χ c ell hg.1
+    rw [d8ActualStoppedOuterLensLabel_endpoint E Q F ρ χ tip hOrder hg.2.1 hg.2.2,hl] at hEq
+    exact congrArg (fun v : D8Row => v.ofLp j) hEq.symm
+  exact ((hCont j).tendsto.mono_left nhdsWithin_le_nhds).congr' hAt
 
 end
 end Nuttall.DeficitI
