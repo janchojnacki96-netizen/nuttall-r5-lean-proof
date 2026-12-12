@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b42-actual-szego-second-order/closure.tsv"
-          test "$(git hash-object "$manifest")" = 108b3d8813ad42f304d5941c7a6661ca567822e0
+          test "$(git hash-object "$manifest")" = 72303673991887bd67eadc578cc42209e3660dbc
           test "$(wc -l < "$manifest")" = 195
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -96,9 +96,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
-          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-108b3d8813ad42f304d5941c7a6661ca567822e0
+          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-72303673991887bd67eadc578cc42209e3660dbc
           restore-keys: |
-            deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-390775187cd86c0fcd00db94ee9bf135546b789d
+            deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-108b3d8813ad42f304d5941c7a6661ca567822e0
             deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
             deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
@@ -139,4 +139,4 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .lake/build
-          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-108b3d8813ad42f304d5941c7a6661ca567822e0
+          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-72303673991887bd67eadc578cc42209e3660dbc

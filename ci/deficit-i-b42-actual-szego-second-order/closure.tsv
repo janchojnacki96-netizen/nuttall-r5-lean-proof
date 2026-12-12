@@ -59,7 +59,7 @@ B	Nuttall/DeficitIStraightSlit.lean	b1e02bf9067e0c20e8d0b4f771a542c203015cd7	-
 B	Nuttall/DeficitISzegoLocalTubeBound.lean	c358bf4a6635169f06fd530919882edbe638819e	-
 O	Nuttall/DeficitISzegoLogCubedBudget.lean	35191072176de22b930591d241d2401b3c30ab38	ci/deficit-i-b42-szego-log-cubed-budget/Nuttall/DeficitISzegoLogCubedBudget.lean
 O	Nuttall/DeficitISzegoPhysicalTube.lean	441fde21520226a1d3ad66ca90323883fd724139	ci/deficit-i-b42-joint-actual-same-anchor/Nuttall/DeficitISzegoPhysicalTube.lean
-O	Nuttall/DeficitISzegoPhysicalTubeSecondOrder.lean	7601679b274f8d3843b42f6f31dbf997104262e8	ci/deficit-i-b42-actual-szego-second-order/Nuttall/DeficitISzegoPhysicalTubeSecondOrder.lean
+O	Nuttall/DeficitISzegoPhysicalTubeSecondOrder.lean	ab35233e123b21d43c39b18feb1d3c9b6ceab91a	ci/deficit-i-b42-actual-szego-second-order/v2/Nuttall/DeficitISzegoPhysicalTubeSecondOrder.lean
 B	Nuttall/DeficitISzegoRegularizedTrace.lean	714a1957e884bf396819525614c9dd9b555f8d11	-
 B	Nuttall/DeficitITruncatedDeformation.lean	20f1d93caa259e188f4574f33bfaa9463e885bf7	-
 B	Nuttall/DeficitIUniformLiftedPhase.lean	191b47feb7c5640c0629331c586b9cc73b7cfb5c	-
