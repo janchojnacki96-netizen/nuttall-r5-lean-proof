@@ -261,11 +261,12 @@ theorem tempoB5_integral_joint_analytic :
 
     rw [d13L_apply]
 
-    dsimp [T, D, tempoB5Base, d13D0]
-
-    try simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-
-    field_simp [d13D0_ne s, d13D0] <;> ring
+    dsimp only [T, D]
+    have hc (j : Fin 3) : (((3 : ℂ) • (x - tempoB5Base)) : TempoB5Input) j =
+        3 * (x j - tempoB5Base j) := rfl
+    rw [hc 0, hc 1, hc 2]
+    norm_num [tempoB5Base]
+    field_simp [d13D0_ne s] <;> unfold d13D0 <;> ring
 
   change
     (d13D0 s)⁻¹ *

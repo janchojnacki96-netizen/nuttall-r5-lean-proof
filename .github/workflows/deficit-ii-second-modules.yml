@@ -26,15 +26,6 @@ jobs:
           - lane: DY4
             module: Nuttall.DeficitIISaddleJointRadial
             declarations: Nuttall.DeficitII.tempoJointJ_analytic Nuttall.DeficitII.tempoJointH1_analytic Nuttall.DeficitII.tempoJointJ1_analytic Nuttall.DeficitII.tempoJointH_factor Nuttall.DeficitII.tempoJointJ_factor
-          - lane: BN2
-            module: Nuttall.DeficitIIFirstModeTempoColumn
-            declarations: Nuttall.DeficitII.firstMode_cdMoment_eq_B11 Nuttall.DeficitII.firstModeTempoU1_eq_cdGaugeY Nuttall.DeficitII.firstModeTempoU1_leftGauge_det Nuttall.DeficitII.firstModeTempoU1_norm_ne_zero_of_adjacent
-          - lane: AN0
-            module: Nuttall.DeficitIIFivePhaseWitness
-            declarations: Nuttall.DeficitII.tempoA14_grid_eq Nuttall.DeficitII.tempoA14_Q_eq_7 Nuttall.DeficitII.tempo_negative_witness_of_fivePhase
-          - lane: DN0
-            module: Nuttall.DeficitIISaddleCurvature
-            declarations: Nuttall.DeficitII.tempoSaddle_multiplier_at_saddle Nuttall.DeficitII.tempoSaddle_curvature_scaled Nuttall.DeficitII.tempoSaddle_curvature_errors Nuttall.DeficitII.tempoSaddle_curvature_positive
           - lane: DN1
             module: Nuttall.DeficitIISaddleLocalWindow
             declarations: Nuttall.DeficitII.tempoSaddleWindowRoot_center Nuttall.DeficitII.tempoSaddleWindowRoot_ne Nuttall.DeficitII.tempoSaddleWindowRoot_data Nuttall.DeficitII.tempoSaddleWindowRoot_hasDerivAt Nuttall.DeficitII.tempoSaddleWindowAction_hasDerivAt Nuttall.DeficitII.tempoSaddleWindow_curvature Nuttall.DeficitII.tempoSaddleWindow_rate_bound Nuttall.DeficitII.tempoSaddleWindow_cauchy_third
@@ -44,15 +35,30 @@ jobs:
           - lane: DN3
             module: Nuttall.DeficitIISaddleWindowTaylor
             declarations: Nuttall.DeficitII.tempoSaddle_taylor_from_jet Nuttall.DeficitII.tempoSaddle_q_window_remainder Nuttall.DeficitII.tempoSaddle_log_window_vanish
-          - lane: AP0
-            module: Nuttall.DeficitIITuningParameterGuards
-            declarations: Nuttall.DeficitII.tempo_physicalEps_ratio_bound Nuttall.DeficitII.tempo_tuning_eps_relative Nuttall.DeficitII.tempo_commonLine_cubic_room Nuttall.DeficitII.eventually_tempo_tuning_parameter_guards
-          - lane: BP0
-            module: Nuttall.DeficitIIFirstModeLensJump
-            declarations: Nuttall.DeficitII.firstMode_lipRawRow_jump Nuttall.DeficitII.firstModeLensDelta_norm_le_signed
-          - lane: BP1
-            module: Nuttall.DeficitIIFirstModeHomogeneousTerminal
-            declarations: Nuttall.DeficitII.FirstModeNativeReceipts.vanish Nuttall.DeficitII.FirstModeRankInput.det_ne_zero Nuttall.DeficitII.firstMode_adjacent_det_ne_zero
+          - lane: BQ0
+            module: Nuttall.DeficitIIFirstModeVerticalSzego
+            declarations: Nuttall.DeficitII.firstModeVertical_tip_distances Nuttall.DeficitII.firstModeSzegoExponent_ray_bound Nuttall.DeficitII.firstModeSzego_ray_norms Nuttall.DeficitII.firstModeOuter_product_ray
+          - lane: BQ1
+            module: Nuttall.DeficitIIFirstModeVerticalJump
+            declarations: Nuttall.DeficitII.firstMode_prefactor_ray_bound Nuttall.DeficitII.firstModeVerticalDelta_eq_jump_sub_one Nuttall.DeficitII.firstModeVerticalJumpConstant_nonneg Nuttall.DeficitII.firstModeVerticalDelta_envelope_signed
+          - lane: CQ0
+            module: Nuttall.DeficitIITwoSaddleMassTransport
+            declarations: Nuttall.DeficitII.c14_weight_eq Nuttall.DeficitII.c14_exterior_deriv_zero Nuttall.DeficitII.c14_windows_disjoint Nuttall.DeficitII.c14_density_translate Nuttall.DeficitII.c14_translate_measure Nuttall.DeficitII.c14_window_receipt Nuttall.DeficitII.c14_two_windows Nuttall.DeficitII.c14_replace_masses
+          - lane: DQ0
+            module: Nuttall.DeficitIISzegoHomotopy
+            declarations: Nuttall.DeficitII.tempoSzego_logIntegral_hasDerivAt Nuttall.DeficitII.tempoSzego_homotopy_slope_reduce Nuttall.DeficitII.tempoSzego_literal_from_unit_log
+          - lane: DQ1
+            module: Nuttall.DeficitIISaddlePrefactorScale
+            declarations: Nuttall.DeficitII.tempoUpperG_selected Nuttall.DeficitII.tempoUpperG_hasDerivAt Nuttall.DeficitII.tempoSaddle_gPrime_scaled Nuttall.DeficitII.tempoSaddle_hessian_scaled_exact
+          - lane: DQ2
+            module: Nuttall.DeficitIISaddlePrefactorGerm
+            declarations: Nuttall.DeficitII.tempoPrefactorRoot_ne Nuttall.DeficitII.tempoPrefactorRoot_square Nuttall.DeficitII.tempoPrefactorRoot_re_pos Nuttall.DeficitII.tempoPrefactorRoot_scale Nuttall.DeficitII.tempoPrefactor_normalization Nuttall.DeficitII.tempoPrefactor_szegoRatio_base Nuttall.DeficitII.tempoPrefactor_regular_germ
+          - lane: DQ3
+            module: Nuttall.DeficitIIPrefactorLog
+            declarations: Nuttall.DeficitII.tempoPrefactor_local_log
+          - lane: DQ4
+            module: Nuttall.DeficitIIPhaseDerivative20
+            declarations: Nuttall.DeficitII.tempoPhaseAmplitude_hasDerivAt Nuttall.DeficitII.tempoPhase20_bounds
     steps:
       - uses: actions/checkout@v4
         with:

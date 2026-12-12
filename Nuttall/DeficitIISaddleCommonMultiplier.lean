@@ -74,6 +74,7 @@ theorem tempoSaddle_common_multiplier_bounds
 
   refine ⟨ha.comp hslice, hn.le, ?_⟩
 
+  change ‖deriv (H ∘ Prod.mk p) t‖ ≤ M
   rw [hder.deriv]
 
   calc
@@ -95,9 +96,7 @@ theorem tempoSaddle_uniform_H_difference
   have hc : Convex ℝ (ball (0 : ℂ) r) := convex_ball _ _
   have hh :=
     hc.norm_image_sub_le_of_norm_hasDerivWithin_le
-        (fun v hv =>
-          (hH v hv).1.differentiableAt.hasDerivAt
-            .hasDerivWithinAt)
+        (fun v hv => (hH v hv).1.differentiableAt.hasDerivAt.hasDerivWithinAt)
         (fun v hv => (hH v hv).2)
         (mem_ball_self hr) ht
 
