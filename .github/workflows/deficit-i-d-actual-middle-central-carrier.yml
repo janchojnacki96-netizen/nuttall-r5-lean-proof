@@ -56,7 +56,7 @@ jobs:
               O) [[ "$src" == .ci-source/ci/*/"$path" ]] ;;
               *) exit 1 ;;
             esac
-            if [[ "$path" == Nuttall/DeficitICauchyActualStoppedLipSources.lean ]]; then src=".ci-source/ci/deficit-i-d-actual-middle-central-carrier/Nuttall/DeficitICauchyActualStoppedLipSources.lean"; fi
+            if [[ "$path" == Nuttall/DeficitICauchyActualStoppedLipSources.lean ]]; then src=".ci-source/ci/deficit-i-d-actual-stopped-lip-sources-with-labels/Nuttall/DeficitICauchyActualStoppedLipSources.lean"; fi
             test "$(git hash-object "$src")" = "$sha"
             if [[ "$kind" != C ]]; then test ! -e "$path"; cp -- "$src" "$path"; fi
           done < "$pins"
