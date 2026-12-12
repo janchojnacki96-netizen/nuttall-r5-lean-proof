@@ -15,12 +15,12 @@ raw rows; outside it, active labels cannot approach, and the actual
 raw-none row is analytic without Mellin real-part clearance. -/
 theorem actual_stopped_H_exterior_ambient_nonreal_off_source
     (E : Bool→CauchyLensEndpointAssemblyData) (Q : Scales) (F F₁ F₂ Z₁ : Bool→ℂ→ℂ)
-    {q p : ℕ} (hq : 0<q) (τ : ℝ) (hX : 0<Real.pi*Real.exp (4*τ)) (c : Fin p→ℂ)
+    {q p : ℕ} (hq : 0 < q) (τ : ℝ) (hX : 0 < Real.pi*Real.exp (4*τ)) (c : Fin p→ℂ)
     {a b u h R lam dTube Xr δ Kmax ρ M L η B G : ℝ} {χ : ℝ→ℝ} {w : ℂ}
     {U V W : Set ℂ}
     (C : ∀ t : Bool, Chart Q (E t).chart.tip (F t) (F₁ t) (F₂ t) (E t).chart.Z
       (Z₁ t) (LensHorizontalOverlap.sideSign t))
-    (hρ : 0<ρ) (hSmall : 2*Q.c₁≤Q.C₁) (hb : 0<b) (hu : 0<u)
+    (hρ : 0<ρ) (hSmall : 2*Q.c₁≤Q.C₁) (hb : 0 < b) (hu : 0 < u)
     (hM : max 1 (max (Q.V*(2*Q.C₁)) (Q.c₁/Q.m)) < M)
     (hAxis : ∀ (tip : Bool) t, t∈Icc 0 Q.S → (E tip).chart.Z (-(t:ℂ))∈curvedCut b χ)
     (hDisk : ∀ j, (E j).ρ<‖w-(E j).chart.tip‖)
@@ -75,7 +75,7 @@ theorem actual_stopped_H_exterior_ambient_nonreal_off_source
         t ell hdEq ha hClear hg j
     let D := max (‖(Raw none w).ofLp j‖+1)
       (max (‖(Raw (some false) w).ofLp j‖+1) (‖(Raw (some true) w).ofLp j‖+1))
-    have hPos : 0<D := (add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one).trans_le
+    have hPos : 0 < D := (add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one).trans_le
       (le_max_left _ _)
     refine ⟨D,hPos,?_⟩
     filter_upwards [hOuter,hPoint none hNone.continuousAt,
@@ -89,11 +89,11 @@ theorem actual_stopped_H_exterior_ambient_nonreal_off_source
       · exact h1.trans ((le_max_left _ _).trans (le_max_right _ _))
       · exact h2.trans ((le_max_right _ _).trans (le_max_right _ _))
   · have hFar : Λ*ρ < infDist w (curvedCut b χ) := by
-      change ¬ infDist w (curvedCut b χ)<M*ρ at hU
+      change ¬ infDist w (curvedCut b χ) < M*ρ at hU
       exact (mul_lt_mul_of_pos_right hM hρ).trans_le (le_of_not_gt hU)
     have hInf : ContinuousAt (fun z : ℂ => infDist z (curvedCut b χ)) w :=
       (Metric.continuous_infDist_pt (curvedCut b χ)).continuousAt
-    have hF : ∀ᶠ z in 𝓝 w, Λ*ρ<infDist z (curvedCut b χ) :=
+    have hF : ∀ᶠ z in 𝓝 w, Λ*ρ < infDist z (curvedCut b χ) :=
       hInf.tendsto.eventually (Ioi_mem_nhds hFar)
     refine ⟨‖(Raw none w).ofLp j‖+1,add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one,?_⟩
     filter_upwards [hOuter,hF,hPoint none hNone.continuousAt] with z hz hf hB
