@@ -92,7 +92,7 @@ theorem exists_d10_actual_stopped_boundary_of_same_physical_data
       if ‖z-(E tip).chart.tip‖<ρ then S tip z ᵥ* (P tip z)⁻¹ else S tip z ᵥ* (NN z)⁻¹
     let CB (tip : Bool) (τ : ℝ) (z : ℂ) :=
       if circle tip*τ=1 then S tip z ᵥ* (P tip z)⁻¹ else S tip z ᵥ* (NN z)⁻¹
-    let γC := fun tip θ => if tip then cauchyD8UpperCircle a b ρ θ else cauchyD8LowerCircle a b ρ θ
+    let γC := fun (tip : Bool) (θ : ℝ) => if tip then cauchyD8UpperCircle a b ρ θ else cauchyD8LowerCircle a b ρ θ
     let μC : Measure ℝ := ENNReal.ofReal ρ • volume.restrict (Ico (0:ℝ) (2*Real.pi))
     let Z (tip : Bool) (s : ℝ) := physicalMellinTailPoint a b (physicalMellinBankSign tip) 0 s
     let Y₂ (tip : Bool) := physicalMellinY₂HeightPart n p a b d ε χ c
@@ -125,7 +125,7 @@ theorem exists_d10_actual_stopped_boundary_of_same_physical_data
       | some true => -lU
     let loSeam := d8ActualStoppedLensSeam E Q false
     let hiSeam := d8ActualStoppedLensSeam E Q true
-    let rExit := fun tip j => ((E tip).collar j).start
+    let rExit := fun (tip j : Bool) => ((E tip).collar j).start
     let model := fun tip j => modelSupport ρ Q.c₁ Q.C₁ (rExit tip j) Q.upper j
     let middle := fun right =>
       graphPoint (d8LipMiddleAbscissa rL (-rU) (g right (some false)) (g right none)
