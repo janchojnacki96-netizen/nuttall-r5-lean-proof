@@ -121,9 +121,11 @@ theorem actual_stopped_growing_square_coordinates_from_fixed_events
     apply (hf.biUnion (fun v _ => hFib v j)).subset
     intro s hs
     exact mem_iUnion₂.mpr ⟨y j s,hs.2,hs.1,rfl⟩
-  exact actual_stopped_square_coordinates_from_physical_event_rows E Q M R D DC
+  have hFixed := actual_stopped_square_coordinates_from_physical_event_rows E Q M R D DC
     hb χ χ₁ χ₂ hχ marks₀ exit hOut hZ hR hCut hSeed hT Y hY hBot hTop hRange
     hGap hContacts hFrame.2.2 hK hRay hExtrema hShort hEnds hFin hStat hAxis
+  intro marks B
+  simpa only [B, marks, A, y, carrier, C, Par, J] using hFixed
 
 end
 end Nuttall.DeficitI
