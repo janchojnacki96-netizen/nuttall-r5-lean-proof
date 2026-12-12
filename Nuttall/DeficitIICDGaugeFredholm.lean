@@ -82,7 +82,7 @@ theorem cd_tempo_leftGauge_det (c : ℂ) :
     (cdTempoLeftGauge c).det = 1 := by
   have h10 : (1 : Fin 2) ≠ 0 := by decide
   rw [cdTempoLeftGauge, Matrix.det_diagonal, Fin.prod_univ_two]
-  simp only [if_pos rfl, if_neg h10, ← Complex.exp_add,
+  simp only [if_true, if_pos rfl, if_neg h10, ← Complex.exp_add,
     neg_add_cancel, Complex.exp_zero]
 
 /-- The literal complex density identity for the phase in Tempo §4. -/
@@ -159,6 +159,7 @@ theorem cd_ratio_gauged_weighted
       exact cd_columnKernel_congr
         (hU (x i)) (hU (x j))
 
+    dsimp only
     rw [hmat,
       cd_gauge_kernelMatrix_det ℓ n h0 h1 A hA s z hs x]
 

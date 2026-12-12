@@ -41,7 +41,7 @@ theorem firstModeWeighted_analyticOnNhd
 theorem signed_im_mul_arg_lower
     {w : ℂ} (hy : 0 < |w.im|)
     (hxy : |w.re| ≤ |w.im|) :
-    |w.im|/2 ≤ w.im*w.arg := by
+    |w.im| / 2 ≤ w.im*w.arg := by
 
   have hn : ‖w‖ ≤ 2*|w.im| :=
     (Complex.norm_le_abs_re_add_abs_im w).trans
@@ -57,14 +57,14 @@ theorem signed_im_mul_arg_lower
   rw [Complex.sin_arg, abs_div,
     abs_of_nonneg (norm_nonneg w)] at H
 
-  have hhalf : (1/2:ℝ) ≤ |w.im|/‖w‖ :=
+  have hhalf : (1/2:ℝ) ≤ |w.im| / ‖w‖ :=
     (le_div_iff₀ hn0).2 (by linarith only [hn])
 
   have harg : (1/2:ℝ) ≤ |w.arg| :=
     hhalf.trans H
 
   have hsign :
-      w.im*w.arg = |w.im|*|w.arg| := by
+      w.im*w.arg = |w.im| * |w.arg| := by
     by_cases hi : 0 ≤ w.im
     · rw [abs_of_nonneg hi,
         abs_of_nonneg
@@ -77,7 +77,7 @@ theorem signed_im_mul_arg_lower
 
   rw [hsign]
   calc
-    _ = |w.im|*(1/2:ℝ) := by ring
+    _ = |w.im| * (1/2:ℝ) := by ring
     _ ≤ _ :=
       mul_le_mul_of_nonneg_left
         harg (abs_nonneg _)
@@ -254,8 +254,8 @@ theorem firstModeWeighted_highStrip
   have hCross : -(C*w.re) ≤ M*|C| := by
     calc
       _ ≤ |C*w.re| := neg_le_abs _
-      _ = |C|*|w.re| := abs_mul _ _
-      _ ≤ |C|*M :=
+      _ = |C| * |w.re| := abs_mul _ _
+      _ ≤ |C| * M :=
         mul_le_mul_of_nonneg_left hx (abs_nonneg _)
       _ = _ := by ring
 

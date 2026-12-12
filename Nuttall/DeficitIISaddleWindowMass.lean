@@ -29,8 +29,9 @@ theorem c12_vertical_deriv
         (1 : ℂ) s := by
     simpa using hF.hasDerivAt
 
-  simpa [c12Vertical] using
-    (h.const_mul Complex.I).const_add z
+  have hi : HasDerivAt (fun x : ℝ => Complex.I * (x : ℂ)) Complex.I s := by
+    simpa only [mul_one] using h.const_mul Complex.I
+  exact hi.const_add z
 
 /-- Exact differential factor on the upward segment. -/
 theorem c12_vertical_jacobian :
@@ -260,7 +261,6 @@ theorem c12_factored_integrable
       (c12Window W) := by
     intro s hs
     unfold c12RawDensity c12OriginalWeight
-      c12Amplitude
     rw [h11 s hs]
     dsimp [c, G, c12Amplitude]
 
@@ -300,8 +300,12 @@ theorem c12_factored_integrable
   have H' :=
     H.const_mul c⁻¹
 
-  simpa only [← mul_assoc,
-    inv_mul_cancel₀ hc, one_mul] using H'
+  have heq : (fun y : ℝ => c⁻¹ * (c * G y)) = G := by
+    funext y
+    simp only [← mul_assoc, inv_mul_cancel₀ hc, one_mul]
+  change Integrable (fun y : ℝ => c⁻¹ * (c * G y)) (volume.restrict (c12Window W)) at H'
+  rw [heq] at H'
+  exact H'
 
 end
 
