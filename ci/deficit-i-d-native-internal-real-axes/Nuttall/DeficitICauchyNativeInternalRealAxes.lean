@@ -81,7 +81,11 @@ theorem d8InternalAiryUnitAxis_isCompact
       rw [mem_closedBall,dist_zero_right,norm_mul,hu,one_mul,Complex.norm_of_nonneg ht.1]
       exact ht.2.trans hCut
     have hc : Continuous (fun t : ℝ => u*(t:ℂ)) := continuous_const.mul Complex.continuous_ofReal
-    exact ((D.analytic _ htD).continuousAt.comp hc.continuousAt).continuousWithinAt
+    have hi : ContinuousAt (fun v : ℝ => u*(v:ℂ)) t := hc.continuousAt
+    have ha : ContinuousAt D.Z (u*(t:ℂ)) := (D.analytic _ htD).continuousAt
+    have hab : ContinuousAt (D.Z ∘ (fun v : ℝ => u*(v:ℂ))) t :=
+      ContinuousAt.comp_of_eq ha hi rfl
+    exact hab.continuousWithinAt
   exact (isCompact_Icc.image_of_continuousOn hcont).inter_right isClosed_closedBall
 
 theorem d8InternalAiryUnitAxis_circle_singleton
