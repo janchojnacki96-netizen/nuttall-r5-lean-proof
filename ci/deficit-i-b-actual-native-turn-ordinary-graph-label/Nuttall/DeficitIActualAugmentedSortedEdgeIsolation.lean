@@ -38,7 +38,7 @@ theorem actual_augmented_sorted_height_edge_locally_isolated
         ((hCont j w.im hy).continuousAt (Ioo_mem_nhds hy.1 hy.2)).comp hI
       have hD : ContinuousAt (fun z : ℂ => z.re - X j z.im) w := hR.sub hX
       have hN : ∀ᶠ z : ℂ in 𝓝 w, z.re - X j z.im ≠ 0 :=
-        hD.eventually ((isOpen_ne continuous_id continuous_const).mem_nhds (sub_ne_zero.mpr hne))
+        hD.eventually ((isOpen_ne : IsOpen {r : ℝ | r ≠ 0}).mem_nhds (sub_ne_zero.mpr hne))
       exact hN.mono (fun z hz h => (hz (sub_eq_zero.mpr h)).elim)
   have hAll : ∀ᶠ z : ℂ in 𝓝 w, ∀ j, z.re=X j z.im → j=i :=
     Filter.eventually_all.mpr hEach
