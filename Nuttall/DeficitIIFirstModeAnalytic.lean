@@ -123,7 +123,8 @@ theorem firstMode_factors_analyticAt
 
   have hgam : AnalyticAt ℂ (gammaFactor d) w := by
     change AnalyticAt ℂ (gammaRatio ∘ fun z : ℂ => (d : ℂ) * z / 4) w
-    exact (gammaRatio_analyticOnNhd_slitPlane _ hv).comp harg
+    exact (gammaRatio_analyticOnNhd_slitPlane _ hv).comp
+      (f := fun z : ℂ => (d : ℂ) * z / 4) harg
 
   exact ⟨hrat, hgam⟩
 

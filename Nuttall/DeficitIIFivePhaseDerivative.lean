@@ -51,7 +51,9 @@ theorem fivePhase_derivative_to_raw
     intro t ht
     have hlin : HasDerivAt (fun u : ℝ => (2 * B * q) * u)
         (2 * B * q) t := hasDerivAt_const_mul (2 * B * q)
-    simpa only [G, Pi.add_apply] using (hderiv t ht).add hlin.hasDerivWithinAt
+    change HasDerivWithinAt (phase + fun u : ℝ => (2 * B * q) * u)
+      (phase' t + 2 * B * q) (Set.Icc lstart (lstart + 4 / q)) t
+    exact (hderiv t ht).add hlin.hasDerivWithinAt
   have hbound : ∀ t ∈ Set.Ico lstart (lstart + 4 / q),
       ‖phase' t + 2 * B * q‖ ≤ C * q * eps0 := by
     intro t ht
@@ -62,7 +64,7 @@ theorem fivePhase_derivative_to_raw
   have hj0 : 0 ≤ (j.val : ℝ) := Nat.cast_nonneg _
   have hjmem : lstart + (j.val : ℝ) / q ∈ Set.Icc lstart (lstart + 4 / q) :=
     ⟨le_add_of_nonneg_right (div_nonneg hj0 hq.le),
-      add_le_add_left (div_le_div_of_nonneg_right hj4 hq.le) lstart⟩
+      by linarith only [div_le_div_of_nonneg_right hj4 hq.le]⟩
   have hmv := norm_image_sub_le_of_norm_deriv_le_segment'
     (f := G) (f' := fun t => phase' t + 2 * B * q)
     (C := C * q * eps0) hG hbound _ hjmem

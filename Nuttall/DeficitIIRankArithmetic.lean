@@ -59,7 +59,7 @@ theorem absorb_floor_error {r q : ℕ} {B C : ℝ}
     calc
       _ = ((r : ℝ)/B*B)*C + B*C := by ring
       _ = (r : ℝ)*C + B*C := by rw [div_mul_cancel₀ _ hB0.ne']
-      _ ≤ (r : ℝ)*C + (r : ℝ)*(B-C) := add_le_add_left hgap _
+      _ ≤ (r : ℝ)*C + (r : ℝ)*(B-C) := by linarith only [hgap]
       _ = _ := by ring
   have hcancel : ((r : ℝ)/B+1)*C ≤ (r : ℝ) := by
     by_contra! hbad
