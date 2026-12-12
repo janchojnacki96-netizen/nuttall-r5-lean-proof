@@ -100,7 +100,7 @@ theorem d8ActualStoppedH_middle_native_sequence_and_jump
   · intro i
     filter_upwards [hNormal] with s hs
     have hT := (hEval i).continuousAt.tendsto.comp ((hs 1 (Or.inl rfl)).comp hκ)
-    simpa only [Function.comp_def,one_mul,if_pos rfl] using hT
+    simpa only [Function.comp_def,one_mul,if_pos rfl,ite_true] using hT
   · intro i
     filter_upwards [hNormal] with s hs
     have hT := (hEval i).continuousAt.tendsto.comp ((hs (-1) (Or.inr rfl)).comp hκ)
