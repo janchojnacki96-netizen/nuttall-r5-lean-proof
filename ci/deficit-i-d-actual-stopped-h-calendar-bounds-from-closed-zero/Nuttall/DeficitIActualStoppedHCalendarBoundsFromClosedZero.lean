@@ -68,7 +68,7 @@ theorem actual_stopped_H_calendar_bounds_from_closedZero
   constructor
   · intro j l r y s hy hs
     obtain ⟨D₀,hD,e,he,hB⟩ := actual_stopped_H_uniform_on_nonreal_horizontal_section_off_tips
-      E Q F F₁ F₂ Z₁ (u:=u) (h:=h) (R:=R) (lam:=lam) hq τ hX c C hTip hRadius hOut
+      E Q F F₁ F₂ Z₁ (u:=u) (h:=h) (R:=R) (lam:=lam) (w:=(0:ℂ)) hq τ hX c C hTip hRadius hOut
       hρ hρb hSmall hu hρR hρS hM hPad hWidth hOrder hAxis hχm HS.graph.graph_cont
       hEnds hRight hEven hDeriv hDerivCont hSecond HT HS hL ell j l r y s hy hs hMid rfl hInt
     exact ⟨D₀,hD,e,he,fun x hx hL' hR' => hB x ⟨hx,hL',hR'⟩⟩
