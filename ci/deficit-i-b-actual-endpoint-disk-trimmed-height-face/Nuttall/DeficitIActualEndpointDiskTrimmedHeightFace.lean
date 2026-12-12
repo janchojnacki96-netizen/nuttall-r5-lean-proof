@@ -112,7 +112,8 @@ theorem actual_endpoint_disk_trimmed_height_band
         rw [Complex.sq_norm,Complex.normSq_apply,Complex.sub_re,Complex.sub_im]
         have H := pow_le_pow_left₀ (abs_nonneg _) hAbs 2
         change (r z.im)^2=ρ^2-(z.im-C.im)^2 at hD
-        nlinarith only [H,hD,sq_abs ((z-C).re),Complex.sub_re z C]
+        rw [sq_abs,Complex.sub_re] at H
+        nlinarith only [H,hD]
       exact ⟨hy,le_of_not_gt (fun h => (not_lt_of_ge hs) (pow_lt_pow_left₀ h hρ.le (by decide : 2≠0)))⟩
     · rintro ⟨hy,hN⟩
       have hD := Real.sq_sqrt (hRad z.im hy).le
@@ -122,7 +123,8 @@ theorem actual_endpoint_disk_trimmed_height_band
         by_contra! hn
         have H := pow_lt_pow_left₀ hn (hr z.im hy).le (by decide : 2≠0)
         change (r z.im)^2=ρ^2-(z.im-C.im)^2 at hD
-        nlinarith only [H,hD,hs,sq_abs ((z-C).re),Complex.sub_re z C]
+        rw [sq_abs,Complex.sub_re] at H
+        nlinarith only [H,hD,hs]
       rw [Complex.sub_re,abs_le] at hAbs
       exact ⟨hy,by linarith only [hAbs.1],by linarith only [hAbs.2]⟩
 

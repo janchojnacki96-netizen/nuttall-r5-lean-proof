@@ -63,7 +63,9 @@ theorem actual_native_event_strips_exhaust_literal_Cauchy_integrals
       have hd : 0 < abs (y j s-h) := abs_pos.mpr (sub_ne_zero.mpr (fun e => hy (e ▸ hh)))
       have hI : Iio (abs (y j s-h)) ∈ 𝓝[>] (0:ℝ) :=
         mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hd)
-      exact hI.mono (fun δ h' => (show δ < abs (y j s-h) from h').le)
+      have hEvent : ∀ᶠ δ : ℝ in 𝓝[>] (0:ℝ), δ∈Iio (abs (y j s-h)) := hI
+      filter_upwards [hEvent] with δ hδ
+      exact (show δ < abs (y j s-h) from hδ).le
     exact he.mono (fun δ h => ⟨hs,h⟩)
   have hLim (j : D8StoppedArcIndex E M R) :
       Tendsto (fun δ : ℝ => ∫ s in kept j δ, G j s) (𝓝[>] (0:ℝ))

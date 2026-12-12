@@ -15,11 +15,13 @@ open Complex Set Filter Metric
 open Nuttall.DeficitI.LensCommonCollar Nuttall.DeficitI.LensHorizontalOverlap
 open Nuttall.DeficitI.CurvedRoot Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.PhysicalCutClearance Nuttall.DeficitI.SzegoLocalTubeBound
+open Nuttall.DeficitI.SzegoPhysicalTube Nuttall.DeficitI.RightStripBoundary
 open Nuttall.DeficitI.OuterLog Nuttall.DeficitI.Airy Nuttall.DeficitI.Airy.Saddle
 open scoped Matrix Matrix.Norms.Operator Topology
 
 set_option autoImplicit false
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem d8AnalyticMatInverse_entry {P : ℂ→Mat} {w : ℂ}
     (hP : ∀ i j : Fin 2, AnalyticAt ℂ (fun z => P z i j) w)
     (hdet : (P w).det≠0) (i j : Fin 2) :
@@ -34,8 +36,10 @@ private theorem d8AnalyticMatInverse_entry {P : ℂ→Mat} {w : ℂ}
     · exact (hP 0 1).neg
     · exact (hP 1 0).neg
     · exact hP 0 0
-  simpa only [Matrix.inv_def,Ring.inverse_eq_inv,Matrix.smul_apply,smul_eq_mul] using
-    (hD.inv hdet).mul hAdj
+  simp only [Matrix.inv_def,Ring.inverse_eq_inv,Matrix.smul_apply,smul_eq_mul]
+  change AnalyticAt ℂ (((fun z : ℂ => (P z).det)⁻¹) *
+    (fun z : ℂ => (P z).adjugate i j)) w
+  exact (hD.inv hdet).mul hAdj
 
 private theorem d8D7PhysicalParametrix_unit (N F : Matˣ) (S : Sector) {ζ : ℂ} (hζ : ζ≠0) :
     IsUnit (d7PhysicalParametrix N F S ζ ζ.arg) := by
@@ -87,10 +91,10 @@ theorem actualD7UpperCircleValue_analyticAt_posModelIm
     (Complex.continuousAt_arg hSlit).comp hChart.continuousAt
   have hθ : 0≤l₀.arg := Complex.arg_nonneg_iff.mpr hIm.le
   have hθ₀ : l₀.arg≠0 := fun h => hIm.ne' ((Complex.arg_eq_zero_iff.mp h).2)
-  have hθ₋ : l₀.arg≠ -(2*Real.pi/3) := by
+  have hThetaNeg : l₀.arg≠ -(2*Real.pi/3) := by
     intro h
     linarith only [h,hθ,Real.pi_pos]
-  have hSec := d7CircleTableSector_eventually_const hArg hθ₋ hθ₀ hLip
+  have hSec := d7CircleTableSector_eventually_const hArg hThetaNeg hθ₀ hLip
   have hImN : ∀ᶠ z in 𝓝 w, 0<(chart z).im :=
     (Complex.continuous_im.continuousAt.comp hChart.continuousAt).tendsto.eventually (Ioi_mem_nhds hIm)
   have hModelN : ∀ᶠ z in 𝓝 w, chart z∈ball (0:ℂ) Q.S :=
