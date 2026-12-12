@@ -253,7 +253,7 @@ theorem actualD7UpperCircleValue_analyticAt_negModelIm
       (d7PhysicalParametrix (actualD7OuterUnit a b d χ (deriv χ) z) (actualD7HalfWeightUnit d z)
         (d7CircleTableSector (chart z).arg) (ζ (chart z)) (chart z).arg) (c z)
     change W z ↔ W w at hIw
-    simp only [P0,hIw,hs,base,N,F,hBack,hArgZ]
+    simp only [P0,hIw,hs,base,N,F,hBack,hArgZ,sector,l₀]
   have hBase (i j : Fin 2) : AnalyticAt ℂ (fun z => base (chart z) i j) w := by
     have hb := physical_upper_fixed_sector_P_entry_analyticAt (q := q)
       sector hd hρ HT HS D (ball_subset_closedBall hModel) hζSlit
