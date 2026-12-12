@@ -26,7 +26,8 @@ private theorem source_horizontal_event_probes
     ∀ᵐ s ∂volume.restrict A.support, ∀ e : ℝ, e≠0 →
       ∀ᶠ n in atTop, A.point s+((e*κ n:ℝ):ℂ)*I*A.tangent s
         ∉ cauchyHorizontalEventExceptions Y Xcut := by
-  have hS := ae_restrict_mem A.support_measurable
+  have hS : ∀ᵐ s ∂(volume : Measure ℝ).restrict A.support, s∈A.support :=
+    ae_restrict_mem A.support_measurable
   have hDeriv : ∀ᵐ s ∂volume.restrict A.support, HasDerivAt (fun t => (γ t).im) (v s).im s := by
     filter_upwards [hS] with s hs
     change HasDerivAt (⇑Complex.imCLM ∘ γ) (v s).im s
@@ -110,8 +111,8 @@ theorem D10NativeBoundaryData.normal_probes_miss_horizontal_events
   have he := d8StoppedContourOrientation_sign D.circle D.kind D.hCircle i.1
   have he' : d10StoppedOrientation D.circle D.kind i≠0 := by
     change d8StoppedContourOrientation D.circle D.kind i.1≠0
-    rcases he with hh|hh <;> simp only [hh,one_ne_zero,neg_ne_zero]
-  have ht' : τ≠0 := by rcases hτ with hh|hh <;> simp only [hh,one_ne_zero,neg_ne_zero]
+    rcases he with hh|hh <;> rw [hh] <;> norm_num
+  have ht' : τ≠0 := by rcases hτ with hh|hh <;> rw [hh] <;> norm_num
   exact hs (d10StoppedOrientation D.circle D.kind i*τ) (mul_ne_zero he' ht')
 
 end Nuttall.DeficitI
