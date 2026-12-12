@@ -59,7 +59,7 @@ theorem phaseAmplitude_exp_near_zero
     _ ≤ |Real.exp h - 1 - h| + |h| :=
       abs_add_le _ _
     _ ≤ η * |h| + |h| :=
-      add_le_add_right hbound _
+      add_le_add_left hbound _
     _ = (1 + η) * |h| := by ring
 
 /-- The assumed amplitude envelope implies H → 0. -/

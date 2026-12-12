@@ -456,9 +456,8 @@ theorem eventually_mellin_quartic_buffer
 
   change K ≤ (q:ℝ)*ε^4
 
-  exact
-    (mul_le_mul_right₀
-      (pow_pos hl 4)).mp hcompare
+  by_contra! hbad
+  exact (not_lt_of_ge hcompare) (mul_lt_mul_of_pos_right hbad (pow_pos hl 4))
 
 /-- Every fixed Mellin threshold is eventually
     exceeded uniformly over the entire Gamma,

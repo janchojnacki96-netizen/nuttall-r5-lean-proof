@@ -120,7 +120,9 @@ theorem c7_pair_integral_error
       integral_mono hdiff.norm
         (hn.const_mul η) hb
     _ = _ := by
-      rw [integral_const_mul, c7_integral_pair]
+      rw [integral_const_mul]
+      exact congrArg (fun x : ℝ => η * x)
+        (c7_integral_pair (𝕜 := ℝ) μ (fun y => ‖f y‖) (fun y => ‖g y‖))
 
 /-- Both mixed orders cancel the factor 2! exactly.
 No symmetry assumption on K is needed. -/

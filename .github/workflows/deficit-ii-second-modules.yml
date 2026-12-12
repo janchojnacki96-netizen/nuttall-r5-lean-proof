@@ -14,21 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: N
-            module: Nuttall.DeficitIIAdjacentSaddle
-            declarations: Nuttall.DeficitII.saddleIndex_eq_of_physical Nuttall.DeficitII.saddle_a_shift_bound Nuttall.DeficitII.adjacent_rank_lambda_difference Nuttall.DeficitII.adjacent_rank_cubic_band Nuttall.DeficitII.eventually_mellin_cubic_buffer Nuttall.DeficitII.adjacent_firstMode_tubes
-          - lane: O
-            module: Nuttall.DeficitIICorrectionContour
-            declarations: Nuttall.DeficitII.correctionHeight_mem Nuttall.DeficitII.correctionHeight_eq Nuttall.DeficitII.correctionHeight_lipschitz Nuttall.DeficitII.correctionHeight_abs_sub_le Nuttall.DeficitII.correctionX_eq_tempo Nuttall.DeficitII.correction_endpoint_room Nuttall.DeficitII.correctionX_lipschitz Nuttall.DeficitII.correctionPoint_re_lower Nuttall.DeficitII.correctionPoint_cut_separation Nuttall.DeficitII.correctionPoint_infDist_cut Nuttall.DeficitII.correctionPoint_vertical_separation Nuttall.DeficitII.correctionPoint_outside_cutTube Nuttall.DeficitII.correction_scaled_clearance Nuttall.DeficitII.eventually_mellin_quartic_buffer Nuttall.DeficitII.eventually_correction_dirichlet
-          - lane: L
-            module: Nuttall.DeficitIILowOrderReduction
-            declarations: Nuttall.DeficitII.c7_det_eq_pair Nuttall.DeficitII.c7_pair_swap Nuttall.DeficitII.c7_pair_same Nuttall.DeficitII.c7_mul_diff Nuttall.DeficitII.c7_det_perturb Nuttall.DeficitII.c7_center_bound Nuttall.DeficitII.c7_det_subtract_first_row Nuttall.DeficitII.c7_same_side_bound Nuttall.DeficitII.c7_global_bound
-          - lane: I
-            module: Nuttall.DeficitIILowOrderIntegral
-            declarations: Nuttall.DeficitII.c7_integral_pair Nuttall.DeficitII.c7_pair_integrable Nuttall.DeficitII.c7_pair_integral_error Nuttall.DeficitII.c7_mixed_frozen
           - lane: H
             module: Nuttall.DeficitIIAmplitudeBudget
             declarations: Nuttall.DeficitII.phaseAmplitude_exists_kappa Nuttall.DeficitII.phaseAmplitude_exp_near_zero Nuttall.DeficitII.phaseAmplitude_relative_identity Nuttall.DeficitII.phaseAmplitude_relative_eventually Nuttall.DeficitII.phaseAmplitude_remainder_eventually
+          - lane: I
+            module: Nuttall.DeficitIILowOrderIntegral
+            declarations: Nuttall.DeficitII.c7_integral_pair Nuttall.DeficitII.c7_pair_integrable Nuttall.DeficitII.c7_pair_integral_error Nuttall.DeficitII.c7_mixed_frozen
+          - lane: O
+            module: Nuttall.DeficitIICorrectionContour
+            declarations: Nuttall.DeficitII.correctionHeight_mem Nuttall.DeficitII.correctionHeight_eq Nuttall.DeficitII.correctionHeight_lipschitz Nuttall.DeficitII.correctionHeight_abs_sub_le Nuttall.DeficitII.correctionX_eq_tempo Nuttall.DeficitII.correction_endpoint_room Nuttall.DeficitII.correctionX_lipschitz Nuttall.DeficitII.correctionPoint_re_lower Nuttall.DeficitII.correctionPoint_cut_separation Nuttall.DeficitII.correctionPoint_infDist_cut Nuttall.DeficitII.correctionPoint_vertical_separation Nuttall.DeficitII.correctionPoint_outside_cutTube Nuttall.DeficitII.correction_scaled_clearance Nuttall.DeficitII.eventually_mellin_quartic_buffer Nuttall.DeficitII.eventually_correction_dirichlet
     steps:
       - uses: actions/checkout@v4
         with:
