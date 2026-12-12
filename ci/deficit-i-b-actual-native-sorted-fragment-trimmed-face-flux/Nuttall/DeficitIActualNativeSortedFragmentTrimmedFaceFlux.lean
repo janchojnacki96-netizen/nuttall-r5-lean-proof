@@ -88,7 +88,9 @@ theorem actual_native_sorted_fragment_trimmed_face_flux
     have he : inv (h s) = s := hInj (Ioo_subset_Icc_self hv.1)
       (Ioo_subset_Icc_self (hIn s hs)) hv.2.1
     rw [he] at hv
-    exact ⟨hv.2.2.1,hv.2.2.2.1,hv.2.2.2.2⟩
+    refine ⟨hv.2.2.1.trans ?_,hv.2.2.2.1,hv.2.2.2.2⟩
+    unfold cartPoint
+    ring
   have hJetY (s : ℝ) (hs : s ∈ uIcc m n) : HasDerivAt h (A.tangent s).im s := by
     simpa only [h, Function.comp_def,Complex.imCLM_apply] using
       Complex.imCLM.hasFDerivAt.comp_hasDerivAt s (hJet s (hIn s hs))
@@ -103,7 +105,7 @@ theorem actual_native_sorted_fragment_trimmed_face_flux
       have hS := hIn s hs
       have hU := uniqueDiffOn_Icc (hS.1.trans hS.2) s (Ioo_subset_Icc_self hS)
       have hN : 0 ≤ derivWithin h (Icc l r) s := hM.monotoneOn.derivWithin_nonneg
-      rw [(hJetY s hs).derivWithin hU] at hN
+      rw [(hJetY s hs).hasDerivWithinAt.derivWithin hU] at hN
       simpa only [one_mul] using lt_of_le_of_ne hN (hBranch s hs).2.2.symm
     · refine ⟨-1,Or.inr rfl,?_,?_⟩
       · simpa only [if_neg (by norm_num : (-1 : ℝ) ≠ 1)] using hM.antitoneOn hm hn hmn
@@ -111,7 +113,7 @@ theorem actual_native_sorted_fragment_trimmed_face_flux
         have hS := hIn s hs
         have hU := uniqueDiffOn_Icc (hS.1.trans hS.2) s (Ioo_subset_Icc_self hS)
         have hN : derivWithin h (Icc l r) s ≤ 0 := hM.antitoneOn.derivWithin_nonpos
-        rw [(hJetY s hs).derivWithin hU] at hN
+        rw [(hJetY s hs).hasDerivWithinAt.derivWithin hU] at hN
         simpa only [neg_one_mul] using neg_pos.mpr (lt_of_le_of_ne hN (hBranch s hs).2.2)
   obtain ⟨τ,hτ,hOrd,hSign⟩ := hTau
   refine ⟨τ,hτ,hSign,?_⟩
@@ -125,7 +127,7 @@ theorem actual_native_sorted_fragment_trimmed_face_flux
   rw [←hEnds.1,←hEnds.2] at hW' hE'
   have hMain := actual_native_trimmed_face_jump_eq_upward_height_flux E M R circle kind
     hCircle j Hminus Hplus Δ west east z k m n τ hτ x x₁
-    hOrd (fun s hs => hJet s (hIn s hs)) (hVC.mono (fun hs => hIn _ hs)) hSign
+    hOrd (fun s hs => hJet s (hIn s hs)) (hVC.mono (show uIcc m n ⊆ Ioo l r from fun s hs => hIn s hs)) hSign
     (fun s hs => (hBranch s hs).1) (fun s hs => (hBranch s hs).2.1) hC hJump hBank hW' hE'
   change (∫ s in m..n, cauchyArcCauchyScale (ε:ℂ) *
       (A.tangent s/(A.point s-z)) * (d8RowMul (Hminus s) (Δ s)).ofLp k) =
