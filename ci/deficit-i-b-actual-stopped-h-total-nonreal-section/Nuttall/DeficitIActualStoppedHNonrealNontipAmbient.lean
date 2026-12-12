@@ -7,7 +7,7 @@ import Nuttall.DeficitICauchyActualStoppedHExteriorRays
 
 namespace Nuttall.DeficitI
 open Complex Set Filter Metric MeasureTheory TruncatedDeformation CurvedRoot
-open HomogeneousRow LensCommonCollar LensPhysicalOrientation PhysicalCutClearance SzegoLocalTubeBound OuterLog
+open HomogeneousRow LensCommonCollar LensPhysicalOrientation PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube SzegoInfinity OuterLog
 open scoped Topology
 noncomputable section
 
