@@ -1,4 +1,4 @@
-name: Lean Deficit I deficit-i-c-actual-stopped-delta
+name: Lean Deficit I B literal physical opened lip jump
 on:
   push:
     branches: [work/deficit-i-targeted-ci]
@@ -17,8 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C
-            sha: 5fbbe2525ab7b382fded5177013478374d30f771
+          - lane: B
+            sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitICauchyActualStoppedDelta
             decls: Nuttall.DeficitI.d8ActualStoppedDelta_cases
     steps:
@@ -30,11 +30,6 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: .ci-source
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
-          path: .ci-B
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -51,30 +46,25 @@ jobs:
           ref: 5fbbe2525ab7b382fded5177013478374d30f771
           path: .ci-C
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 82c9df2d4d6aca74dd0fc13350ce793573e35f63
-          path: .ci-closed
-          persist-credentials: false
       - name: Stage exact actual Airy ambient dependencies
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-actual-stopped-delta/closure.tsv"
-          test "$(git hash-object "$manifest")" = 8b176f0bb346320bb5e0d0528d267db9bf6ae2c1
+          test "$(git hash-object "$manifest")" = 8b6c1c98c761391102b2664ba24e20ede838d624
           test "$(wc -l < "$manifest")" = 401
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
             case "$kind" in
               B) test "$(git hash-object "$path")" = "$sha"; continue ;;
-              X) src=".ci-B/$path" ;;
               A|C|D) src=".ci-$kind/$path" ;;
-              O) if [[ "$src" == ci/*.lean ]]; then src=".ci-source/$src"; else [[ "$src" == .ci-closed/ci/deficit-i-b-closed-face-ordinary/*.lean ]]; fi ;;
+              O) [[ "$src" == ci/*.lean ]]; src=".ci-source/$src" ;;
               *) exit 1 ;;
             esac
             test "$(git hash-object "$src")" = "$sha"
-            if [[ -e "$path" ]]; then
-              test "$(git hash-object "$path")" = "$sha"
-              continue
+            if [[ "$path" == Nuttall/DeficitISzegoPhysicalTube.lean ]]; then
+              test "$(git hash-object "$path")" = de926f831d7d62d7592e603f88c8543de986be13
+            else
+              test ! -e "$path"
             fi
             cp -- "$src" "$path"
           done < "$manifest"
