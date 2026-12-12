@@ -37,4 +37,11 @@ W A wybierz 0 < 4t₀ < η/2 i q = ⌊r − r/(L(r)+1−η/2)⌋. Wykaż p ≤ r
 
 | Etap | Stan | Deklaracja i SHA | Przesłanki i aksjomaty | Build i log CI | Następny krok |
 |---|---|---|---|---|---|
-| II.0 | OPEN | — | — | — | Ustalić wspólny SHA oraz typ I.§10 |
+| II.0 | VERIFIED | `0cb0825`: `eventually_deficit_lower_of_actual_stopped_geometry`, `eventually_deficit_second_order_of_actual_stopped_geometry` | Rzeczywiste kwantyfikatory I; standardowe + istniejący Andréief dla granic | [CI i świeży import](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49018617182) | Bazę I przeniesiono bez nadpisywania wcześniej istniejących źródeł. |
+| II.A1 | CI GREEN | `af2b6c5`: `Nuttall.deficitII_reverseSignRegular_psi_succ`, `Nuttall.deficitII_two_mul_lt_m_of_not_rr` | Faktyczne pełne `psi`; p ≤ r, świadectwo braku RR; standardowe + istniejący Andréief | [Kompilacja i audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49020411491/job/150780437639) | Wpiąć istniejącą przeszkodę Wrońskianu. |
+| II.B1 | CI GREEN | `5c97877`: `fullWeight_eq_firstMode_mul`, `dirichlet_domain_of_saddle_lower` | Jawny zapas dla szeregu; standardowe aksjomaty | [Kompilacja i audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49019781682/job/150778371473) | Przedłużyć pierwszą wagę osobno; zbudować rzeczywisty kontur poprawki. |
+| II.C1 | CI GREEN | `187bb72`: `det_add_div_det_eq_sum_principalMinors` | Mianownik niezerowy; standardowe aksjomaty | [Kompilacja i audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49020165699/job/150779623507) | Prostokątny Cauchy–Binet i zespolony most całkowy. |
+| II.D1 | CI GREEN | `af2b6c5`: `fivePhase_stable_cover` | Jawny błąd reprezentantów; standardowe aksjomaty | [Kompilacja i audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49020411491/job/150780437924) | Wyprowadzić ten błąd z pochodnej rzeczywistej fazy. |
+| II.E1 | CI GREEN | `5c97877`: `reciprocal_deficit_error_le` | Dwie jawne nierówności i dodatnie mianowniki; standardowe aksjomaty | [Kompilacja i audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49019781682/job/150778371402) | Użyć po udowodnieniu II.(1); to nie jest dowód (2). |
+
+Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
