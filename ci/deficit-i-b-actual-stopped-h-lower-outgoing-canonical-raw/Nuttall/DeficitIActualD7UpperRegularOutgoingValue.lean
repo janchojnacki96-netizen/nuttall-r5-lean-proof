@@ -51,8 +51,13 @@ theorem actualD7UpperCircleValue_eq_regular_outgoing_formula
     · simp [hWedge.mpr hw, hw]
     · simp [show ¬physicalSameRadiusExitWedge F (cartPoint a b) I 1 (2*ρ) w
         from fun hp => hw (hWedge.mp hp), hw]
-  rw [hd,hF,hSector,actualD7PhysicalParametrix_value]
-  simp only [P₀,Cexit,N,Fplus,Fminus,hBack,hArgZ,Matrix.mul_assoc]
+  have hBase : d7PhysicalParametrix (actualD7OuterUnit a b d χ (deriv χ) w)
+      (actualD7HalfWeightUnit d w) .lowerRight (ζ (chart w)) (chart w).arg = P₀ (chart w) := by
+    rw [←hArgZ]
+    simpa only [P₀,N,Fplus,Fminus,hBack] using
+      (actualD7PhysicalParametrix_value a b d χ (deriv χ) w (ζ (chart w)) .lowerRight)
+  rw [hd,hF,hSector,hBase]
+  simp only [Cexit,hBack]
 
 end
 end Nuttall.DeficitI
