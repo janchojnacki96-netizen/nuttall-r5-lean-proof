@@ -235,7 +235,7 @@ theorem firstMode_base_rectangle_eq
     · intro y hy
 
       have hγD :=
-        firstModeBase_hasDerivAt hder
+        firstModeBase_hasDerivAt (a := a) hder
           (htips y hy).1 (htips y hy).2
 
       exact

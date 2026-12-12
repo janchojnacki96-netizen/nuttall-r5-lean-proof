@@ -103,11 +103,7 @@ theorem c13_potential_conj
   unfold physicalMellinPotential
   rw [Complex.log_conj _
     (c13_arg_ne_pi hw)]
-  have hLog : Complex.log (2 : ℂ) = (Real.log (2 : ℝ) : ℂ) := by
-    simpa using (Complex.ofReal_log (x := (2 : ℝ)) (by norm_num)).symm
-  rw [hLog]
-  simp only [map_sub, map_mul, Complex.conj_ofReal, map_one]
-  <;> ring
+  simp only [map_sub, map_mul, Complex.conj_ofReal, Complex.conj_ofNat]
 
 theorem c13_firstModeWeight_conj
     (q : ℕ)

@@ -202,6 +202,10 @@ theorem tempo_firstModeMoment_eq_fixedLine
       change 128 ≤ d*(cartPoint (c/d) y).re
       rwa [cartPoint_re,hline]
     have hF := tempo_firstModeWeight_reflected hq t hX w hw
+    change firstModeWeight q d ε w =
+      ((d / mellinNormalizer q d : ℝ) : ℂ) *
+        mellinIntegratedModeFactor Real.pi (2*q) (-((d:ℂ)*w)) *
+        Complex.exp ((-((d:ℂ)*w))*(t:ℂ)) at hF
     change w^j*firstModeWeight q d ε w =
       ((d:ℂ)*S)*(z^j*mellinIntegratedModeFactor Real.pi (2*q) z *
         Complex.exp (z*(t:ℂ)))
@@ -213,7 +217,7 @@ theorem tempo_firstModeMoment_eq_fixedLine
       S*(∫ y : ℝ, f y) := by
     rw [integral_const_mul, Measure.integral_comp_mul_left]
     have hAbs : |(-d)⁻¹| = d⁻¹ := by
-      rw [neg_inv,abs_neg,abs_of_pos (inv_pos.mpr hd)]
+      rw [abs_inv, abs_neg, abs_of_pos hd]
     rw [hAbs,Algebra.smul_def]
     change ((d:ℂ)*S)*(((d⁻¹:ℝ):ℂ)*(∫ y : ℝ, f y)) = _
     rw [Complex.ofReal_inv]
@@ -291,6 +295,7 @@ theorem tempo_firstMode_det_re_continuousOn_commonLine
     apply (eq_div_iff (tempo_commonD_pos q hq (t x)).ne').2
     rw [mul_comm]
     exact hline x hx
+  dsimp only [Function.comp_apply]
   rw [he]
 
 end

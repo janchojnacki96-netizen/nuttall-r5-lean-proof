@@ -113,7 +113,7 @@ theorem firstModeLog_norm_le_annulus
         ‖Complex.log (ratFactor d w)‖ +
         ‖Complex.log (gammaFactor d w)‖ :=
       (norm_add_le _ _).trans
-        (add_le_add_right (norm_add_le _ _) _)
+        (add_le_add_left (norm_add_le _ _) _)
 
     _ ≤ _ := by
       linarith only [hMain,hRatLog,hGammaLog]

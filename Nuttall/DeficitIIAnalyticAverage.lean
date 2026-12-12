@@ -129,7 +129,7 @@ theorem analyticAt_interval_linear_average
         (fun _ : Fin n => E) ℂ
         (fun _ : Fin n => y)
 
-    have hi :=
+    have hi : IntervalIntegrable (c n) volume (0 : ℝ) 1 :=
       (hc n).intervalIntegrable_of_Icc
         (by norm_num : (0 : ℝ) ≤ 1)
 
