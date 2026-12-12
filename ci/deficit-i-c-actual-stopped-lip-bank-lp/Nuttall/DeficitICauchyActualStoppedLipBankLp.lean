@@ -14,9 +14,9 @@ noncomputable section
 namespace Nuttall.DeficitI
 
 open Complex Set Filter MeasureTheory Metric
-open LensCommonCollar LensEndpointAngles
+open LensCommonCollar LensEndpointAngles LensPhysicalOrientation
 open PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube TruncatedDeformation
-open HomogeneousRow CurvedRoot
+open HomogeneousRow CurvedRoot OuterLog
 open scoped Topology Matrix Matrix.Norms.Operator
 
 set_option autoImplicit false
@@ -110,7 +110,7 @@ theorem d8ActualStoppedLip_negativeBank_memLp
     {U V T : Set ℂ}
     (HS : SzegoLocalTubeData a b Xr L η B Gcap χ (deriv χ) (weightLog d) U V T) :
     let ε := (mellinW q (Real.pi*Real.exp (4*t)) hq hX)⁻¹
-    let RR : D8StoppedArcRefinement N := fun right j => (W right j).cells
+    let RR : D8StoppedArcRefinement N := W
     let A := CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents E N RR)
     let guard (w : ℂ) := w∈physicalCutTube (curvedCut b χ) (M*ρ) ∧
       w∉curvedCut b χ ∧ w∉range (physicalMomentPoint a b χ)

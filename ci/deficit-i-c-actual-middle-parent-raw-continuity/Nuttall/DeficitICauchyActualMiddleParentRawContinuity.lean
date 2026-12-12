@@ -15,7 +15,7 @@ namespace Nuttall.DeficitI
 open Complex Set Filter MeasureTheory Metric
 open LensCommonCollar LensHorizontalOverlap LensEndpointAngles LensPhysicalOrientation
 open PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube TruncatedDeformation
-open HomogeneousRow CurvedRoot
+open HomogeneousRow CurvedRoot OuterLog
 open scoped Topology Matrix Matrix.Norms.Operator
 
 set_option autoImplicit false

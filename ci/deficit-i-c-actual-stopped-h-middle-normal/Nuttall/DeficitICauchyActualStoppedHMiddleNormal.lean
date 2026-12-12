@@ -62,7 +62,7 @@ theorem d8ActualStoppedH_native_middle_both_normal
     let L := d8ActualStoppedLensSeam E Q false
     let U := d8ActualStoppedLensSeam E Q true
     let D := W right (.inr j)
-    let RR : D8StoppedArcRefinement N := fun bank k => (W bank k).cells
+    let RR : D8StoppedArcRefinement N := W
     let A := CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents E N RR)
     let raw := d8ActualMellinLipRawRow n p a b u h R lam d ε χ c ell
     let r (τ : ℝ) : Option Bool :=
