@@ -45,7 +45,7 @@ private theorem physicalNativeCell_parent_hasDerivAt
     funext t
     change γ (offset+(t-offset))=γ t
     rw [show offset+(t-offset)=t by ring]
-  simpa only [hCompose,one_smul] using hNat.scomp_of_eq hAff hSub
+  simpa only [hCompose,one_smul] using HasDerivAt.scomp_of_eq x hNat hAff hSub
 
 set_option maxHeartbeats 2200000 in
 theorem d8ActualStoppedH_native_middle_both_normal
