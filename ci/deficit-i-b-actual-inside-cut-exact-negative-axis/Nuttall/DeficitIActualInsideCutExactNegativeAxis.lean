@@ -1,5 +1,5 @@
 import Nuttall.DeficitIActualInsideDiskCutNegativeAxisNoReentry
-import Nuttall.DeficitICauchyNativeInternalRealAxes
+import Nuttall.DeficitICauchyActualInternalAirySectorInterfaces
 
 namespace Nuttall.DeficitI
 open Complex Set Metric TruncatedDeformation CurvedRoot LensCommonCollar
@@ -62,7 +62,45 @@ theorem actual_inside_cut_eq_clipped_negative_axis
     rw [←he]
     exact hK t ⟨ht.1,ht.2.trans hCut⟩
 
+/-- The three actual artificial Airy interfaces not already represented
+by the old cut. They are stored with the same selected inverse chart. -/
+def actualInternalAiryOffCutInterfaces
+    {A : ℂ} {L : ℂ→ℂ} {r S dlo dhi K : ℝ}
+    (D : PhysicalEndpointInverseCertificate A L r S dlo dhi K) (C₁ ρ : ℝ) : Set ℂ :=
+  d8InternalAiryUnitAxis D 1 C₁ ρ ∪
+    (d8InternalAiryOblique D false C₁ ρ ∪ d8InternalAiryOblique D true C₁ ρ)
+
+/-- Replacing four internal arcs and the existing curved cut by
+three arcs and the cut does not change the physical exceptional set
+in the strict disk. Circle contact levels stay separate. -/
+theorem actual_internalAiry_offCut_interfaces_reduce_open_disk
+    {A : ℂ} {L : ℂ→ℂ} {r S dlo dhi K C₁ ρ b : ℝ} {χ : ℝ→ℝ}
+    (D : PhysicalEndpointInverseCertificate A L r S dlo dhi K)
+    (hAxis : curvedCut b χ ∩ ball A ρ =
+      d8InternalAiryUnitAxis D (-1) C₁ ρ ∩ ball A ρ) :
+    (curvedCut b χ ∪ d8InternalAirySectorInterfaces D C₁ ρ) ∩ ball A ρ =
+      (curvedCut b χ ∪ actualInternalAiryOffCutInterfaces D C₁ ρ) ∩ ball A ρ := by
+  ext z
+  constructor
+  · rintro ⟨hz,hb⟩
+    rcases hz with hK|((hPos|hNeg)|(hL|hR))
+    · exact ⟨Or.inl hK,hb⟩
+    · exact ⟨Or.inr (Or.inl hPos),hb⟩
+    · have hh : z ∈ d8InternalAiryUnitAxis D (-1) C₁ ρ ∩ ball A ρ := ⟨hNeg,hb⟩
+      rw [←hAxis] at hh
+      exact ⟨Or.inl hh.1,hb⟩
+    · exact ⟨Or.inr (Or.inr (Or.inl hL)),hb⟩
+    · exact ⟨Or.inr (Or.inr (Or.inr hR)),hb⟩
+  · rintro ⟨hz,hb⟩
+    rcases hz with hK|(hPos|(hL|hR))
+    · exact ⟨Or.inl hK,hb⟩
+    · exact ⟨Or.inr (Or.inl (Or.inl hPos)),hb⟩
+    · exact ⟨Or.inr (Or.inr (Or.inl hL)),hb⟩
+    · exact ⟨Or.inr (Or.inr (Or.inr hR)),hb⟩
+
 end
 end Nuttall.DeficitI
+
+#print axioms Nuttall.DeficitI.actual_internalAiry_offCut_interfaces_reduce_open_disk
 
 #print axioms Nuttall.DeficitI.actual_inside_cut_eq_clipped_negative_axis

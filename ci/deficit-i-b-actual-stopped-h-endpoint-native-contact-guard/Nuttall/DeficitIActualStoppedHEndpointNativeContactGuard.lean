@@ -56,6 +56,9 @@ theorem actual_stopped_endpoint_angle_contact_in_literal_lip
     exact (hStart tip).1.1
   have hs₁ : st ≤ Q.C₁*ρ := by
     have hO := ((E tip).collar side).regular.ordered
+    change ((E tip).collar (endpointLensUpper tip right)).start ≤
+      ((E tip).collar (endpointLensUpper tip right)).stop at hO
+    change ((E tip).collar (endpointLensUpper tip right)).start ≤ Q.C₁*ρ
     cases tip
     · exact by simpa only [hStopL] using hO
     · exact by simpa only [hStopU] using hO
