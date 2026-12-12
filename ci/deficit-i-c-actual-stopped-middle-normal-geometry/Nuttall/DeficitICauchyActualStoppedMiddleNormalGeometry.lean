@@ -173,9 +173,9 @@ theorem d8ActualStoppedMiddle_native_normal_geometry
   have hRight := hSign j true y (Ioo_subset_Icc_self hy)
   refine ⟨(hDiff j false y hy).continuousAt,(hDiff j true y hy).continuousAt,
     (hχ y (hyχ j hy)).continuousAt,?_,?_⟩
-  · simp only [sideSign,neg_one_mul] at hLeft
+  · rw [show sideSign false = (-1 : ℝ) by simp [sideSign]] at hLeft
     linarith only [hLeft]
-  · simp only [sideSign,one_mul] at hRight
+  · rw [show sideSign true = (1 : ℝ) by simp [sideSign]] at hRight
     linarith only [hRight]
 
 end Nuttall.DeficitI
