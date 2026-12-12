@@ -252,8 +252,10 @@ theorem c8_rect_error
       rw [← c8_rect_frozen μ w S T d]
       simp only [c8_rect_eq_setIntegral]
     _ ≤ _ := by
-      simpa only [integral_const_mul,
-        setIntegral_prod_mul, c8AbsMass] using H
+      have hprod := setIntegral_prod_mul (μ := μ) (ν := μ)
+        (fun x : α => ‖w x‖) (fun x : α => ‖w x‖) S T
+      rw [integral_const_mul, hprod] at H
+      exact H
 
 /-- Exact cancellation of the factor two
 for the two frozen mixed rectangles. -/
@@ -299,8 +301,11 @@ theorem c8_far_pair_mass
   have hN := hU.union hV
   have hp := hw.norm.mul_prod hw.norm
   unfold c8FarPairs
-  rw [setIntegral_compl (hN.prod hN) hp,
-    integral_prod_mul, setIntegral_prod_mul]
+  have hfull := integral_prod_mul (μ := μ) (ν := μ)
+    (fun x : α => ‖w x‖) (fun x : α => ‖w x‖)
+  have hnear := setIntegral_prod_mul (μ := μ) (ν := μ)
+    (fun x : α => ‖w x‖) (fun x : α => ‖w x‖) (U ∪ V) (U ∪ V)
+  rw [setIntegral_compl (hN.prod hN) hp, hfull, hnear]
   change
     (∫ x, ‖w x‖ ∂μ) *
       (∫ x, ‖w x‖ ∂μ) -
