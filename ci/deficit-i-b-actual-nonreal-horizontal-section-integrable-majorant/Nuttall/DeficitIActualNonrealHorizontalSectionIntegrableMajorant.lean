@@ -58,10 +58,12 @@ theorem actual_nonreal_horizontal_section_same_H_integrable_majorant
     change volume ({a}:Set ℝ)=0
     exact measure_singleton a
   filter_upwards [physical_horizontal_ae_off_original_source a b t χ,hn] with x hOff hxa
+  have hOff' : cartPoint x t ∉ range (physicalMomentPoint a b χ) := by
+    simpa only [cartPoint, mul_comm (t : ℂ) I] using hOff
   intro hx
   by_cases hFarL : s≤‖cartPoint x y-(E false).chart.tip‖
   · by_cases hFarR : s≤‖cartPoint x y-(E true).chart.tip‖
-    · exact (hReg x hx hFarL hFarR t htE hOff).trans
+    · exact (hReg x hx hFarL hFarR t htE hOff').trans
         (le_add_of_nonneg_right (mul_nonneg hC (Real.rpow_nonneg (abs_nonneg _) _)))
     · have hNear : ‖cartPoint x y-(E true).chart.tip‖<s := lt_of_not_ge hFarR
       have hDelta : ‖cartPoint x t-cartPoint x y‖=|t-y| := by
@@ -78,7 +80,7 @@ theorem actual_nonreal_horizontal_section_same_H_integrable_majorant
         simpa only [Complex.sub_re,hTip,cartPoint_re] using e
       have hP : ‖cartPoint x t-(E true).chart.tip‖^(-(1/2):ℝ)≤|x-a|^(-(1/2):ℝ) :=
         Real.rpow_le_rpow_of_nonpos (abs_pos.mpr (sub_ne_zero.mpr hxa)) hDist (by norm_num)
-      have hR' := hR (cartPoint x t) hBall hOff
+      have hR' := hR (cartPoint x t) hBall hOff'
       exact (hR'.trans (mul_le_mul (le_max_right _ _) hP (Real.rpow_nonneg (norm_nonneg _) _) hC)).trans
         (le_add_of_nonneg_left hD.le)
   · have hNear : ‖cartPoint x y-(E false).chart.tip‖<s := lt_of_not_ge hFarL
@@ -96,7 +98,7 @@ theorem actual_nonreal_horizontal_section_same_H_integrable_majorant
       simpa only [Complex.sub_re,hTip,cartPoint_re] using e
     have hP : ‖cartPoint x t-(E false).chart.tip‖^(-(1/2):ℝ)≤|x-a|^(-(1/2):ℝ) :=
       Real.rpow_le_rpow_of_nonpos (abs_pos.mpr (sub_ne_zero.mpr hxa)) hDist (by norm_num)
-    have hL' := hL (cartPoint x t) hBall hOff
+    have hL' := hL (cartPoint x t) hBall hOff'
     exact (hL'.trans (mul_le_mul (le_max_left _ _) hP (Real.rpow_nonneg (norm_nonneg _) _) hC)).trans
       (le_add_of_nonneg_left hD.le)
 
