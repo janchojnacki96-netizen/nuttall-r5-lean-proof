@@ -45,8 +45,12 @@ theorem d8ActualEndpoint_axisChart_beyondTurn
   have hYa : (-sideSign tip)*(z.im-(E tip).chart.tip.im) ≤
       |z.im-(E tip).chart.tip.im| := by
     cases tip
-    · simpa only [sideSign,neg_neg,one_mul] using le_abs_self (z.im-(E false).chart.tip.im)
-    · simpa only [sideSign,neg_one_mul] using neg_le_abs (z.im-(E true).chart.tip.im)
+    · have hs : -(sideSign false)=1 := by norm_num [LensHorizontalOverlap.sideSign]
+      rw [hs,one_mul]
+      exact le_abs_self _
+    · have hs : -(sideSign true)= -1 := by norm_num [LensHorizontalOverlap.sideSign]
+      rw [hs,neg_one_mul]
+      exact neg_le_abs _
   have hYb : |z.im-(E tip).chart.tip.im| ≤ ‖z-(E tip).chart.tip‖ := by
     rw [←Complex.sub_im]
     exact Complex.abs_im_le_norm _

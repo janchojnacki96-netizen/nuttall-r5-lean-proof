@@ -52,7 +52,8 @@ theorem physical_endpoint_multiplier_oblique_seed_strict
     have him : (D t).im = t*b := by simp [D, phaseDenom,A,Complex.mul_im]
     have hq := physical_endpoint_multiplier_oblique_seed_integrand (D t).re (D t).im t b him
       (show (⟨(D t).re,(D t).im⟩ : ℂ)≠0 from hne t ht)
-    simpa only [hL,hK,U,V,div_eq_mul_inv,inv_pow] using hq
+    have he : (⟨(D t).re,(D t).im⟩ : ℂ) = D t := by apply Complex.ext <;> rfl
+    simpa only [hL,hK,U,V,he,div_eq_mul_inv,inv_pow,add_assoc] using hq
   have hRe (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : 0 ≤ (D t).re := by
     have he : (D t).re=(1-t)*(u+h*t)+t*a := by simp [D,phaseDenom,A,Complex.mul_re]
     rw [he]
@@ -61,11 +62,13 @@ theorem physical_endpoint_multiplier_oblique_seed_strict
   have hIntegral : 0 < ∫ t in (0:ℝ)..1, (L (V t)+K (U t)) := by
     apply intervalIntegral.integral_pos (by norm_num) (hFVc.add hFUc)
     · intro t ht
+      change 0 ≤ L (V t)+K (U t)
       rw [hSeed t (Ioc_subset_Icc_self ht)]
       exact div_nonneg (mul_nonneg (hRe t (Ioc_subset_Icc_self ht))
         (add_nonneg (sq_nonneg _) (sq_nonneg _))) (sq_nonneg _)
     · have h0 : (0:ℝ) ∈ Icc 0 1 := by norm_num
       refine ⟨0,h0,?_⟩
+      change 0 < L (V 0)+K (U 0)
       rw [hSeed 0 h0]
       have hD0 : D 0 = (u:ℂ) := by simp [D,phaseDenom]
       rw [hD0, Complex.ofReal_re, Complex.ofReal_im]
@@ -77,7 +80,7 @@ theorem physical_endpoint_multiplier_oblique_seed_strict
       exact hb.ne' this
     have hr := physical_endpoint_multiplier_oblique_seed_integrand a b 1 b (by ring) ha0
     have heq : L (-(1:ℂ)/A^2) + K A⁻¹ = a*((a-2*b)^2+b^2)/(a^2+b^2)^2 := by
-      simpa only [hL,hK,A,Complex.ofReal_one,div_eq_mul_inv,inv_pow] using hr
+      simpa only [hL,hK,A,Complex.ofReal_one,div_eq_mul_inv,inv_pow,add_assoc] using hr
     rw [heq]
     exact div_nonneg (mul_nonneg ha (add_nonneg (sq_nonneg _) (sq_nonneg _))) (sq_nonneg _)
   have hDer := Filter.Eventually.self_of_nhds (phaseM_hasDerivAt_eventually_endpoint
