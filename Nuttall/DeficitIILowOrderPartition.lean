@@ -254,7 +254,8 @@ theorem c8_rect_error
     _ ≤ _ := by
       have hprod := setIntegral_prod_mul (μ := μ) (ν := μ)
         (fun x : α => ‖w x‖) (fun x : α => ‖w x‖) S T
-      rw [integral_const_mul, hprod] at H
+      simp only [integral_const_mul] at H
+      rw [hprod] at H
       exact H
 
 /-- Exact cancellation of the factor two
