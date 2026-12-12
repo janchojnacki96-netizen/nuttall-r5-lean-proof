@@ -78,7 +78,10 @@ theorem actual_stopped_H_upper_K_trimmed_faces_shared_flux
   rw [uIcc_of_le hαβ.le] at hy
   let k := (χ y:ℂ)+(y:ℂ)*I
   have h := hEq y hy
-  change W k=G k at h
+  have hk : cartPoint (χ y) y = k := by
+    change (χ y:ℂ)+I*(y:ℂ) = (χ y:ℂ)+(y:ℂ)*I
+    rw [mul_comm I (y:ℂ)]
+  rw [hk] at h
   change ((↑(deriv χ y):ℂ)+I)*(W k/(k-w)) = ((↑(deriv χ y):ℂ)+I)*(G k/(k-w))
   rw [h]
 

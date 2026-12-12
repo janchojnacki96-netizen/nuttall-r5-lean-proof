@@ -69,7 +69,11 @@ theorem actual_stopped_H_upper_K_axis_strip_common_ordinary
     have h := hSameAxis r hr
     change (D.Z (-(r:ℂ))).im = y at hrY
     rw [hrY] at h
-    exact h
+    calc
+      k = graphPoint χ y := by
+        change cartPoint (χ y) y = graphPoint χ y
+        simp only [cartPoint,graphPoint,mul_comm I (y:ℂ)]
+      _ = D.Z (-(r:ℂ)) := h
   have hModelEq : F true k= -(r:ℂ) := by
     rw [hk]
     exact C.right _ hModel
