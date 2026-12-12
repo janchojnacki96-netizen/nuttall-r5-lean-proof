@@ -14,18 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: P
-            module: Nuttall.DeficitIILowOrderPartition
-            declarations: Nuttall.DeficitII.c8_integral_finTwo Nuttall.DeficitII.c8_rect_eq_setIntegral Nuttall.DeficitII.c8_rect_union_left Nuttall.DeficitII.c8_rect_union_right Nuttall.DeficitII.c8_four_rectangles Nuttall.DeficitII.c8_pair_partition Nuttall.DeficitII.c8_single_partition Nuttall.DeficitII.c8_set_error Nuttall.DeficitII.c8_rect_frozen Nuttall.DeficitII.c8_rect_error Nuttall.DeficitII.c8_mixed_factor Nuttall.DeficitII.c8_absMass_union Nuttall.DeficitII.c8_far_pair_mass Nuttall.DeficitII.c8_far_error Nuttall.DeficitII.c8_half_error Nuttall.DeficitII.c8_second_order_bound Nuttall.DeficitII.c8_single_error Nuttall.DeficitII.c8_first_order_bound
-          - lane: C
-            module: Nuttall.DeficitIITwoSaddleReduction
-            declarations: Nuttall.DeficitII.c9_choose_rows Nuttall.DeficitII.c9_row_receipt Nuttall.DeficitII.c9_term_bound Nuttall.DeficitII.c9_first_term Nuttall.DeficitII.c9_second_term Nuttall.DeficitII.c9_mass_norm_le Nuttall.DeficitII.c9_two_saddle_ratio
-          - lane: F
-            module: Nuttall.DeficitIICorrectionPathFTC
-            declarations: Nuttall.DeficitII.complex_interval_FTC_ae Nuttall.DeficitII.correction_path_primitive_FTC
-          - lane: Q
-            module: Nuttall.DeficitIILimitingSaddleProfile
-            declarations: Nuttall.DeficitII.tempoLimitingProfile_factor Nuttall.DeficitII.tempoLimitingProfile_gap
+          - lane: E
+            module: Nuttall.DeficitIISaddleExpansion
+            declarations: Nuttall.DeficitII.tempoSaddle_cubic_residual Nuttall.DeficitII.tempoSaddle_cubic_expansion Nuttall.DeficitII.tempoSaddle_im_square_of_residual Nuttall.DeficitII.tempoSaddle_im_square_expansion Nuttall.DeficitII.tempoSaddle_right_displacement
+          - lane: EC
+            module: Nuttall.DeficitIISaddleCenterCoefficient
+            declarations: Nuttall.DeficitII.tempoSaddleH_im_exact Nuttall.DeficitII.tempoSaddle_verticalKernel_limit Nuttall.DeficitII.tempoSaddle_verticalKernel_integral_half
     steps:
       - uses: actions/checkout@v4
         with:
