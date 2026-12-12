@@ -114,19 +114,25 @@ theorem actual_stopped_H_sorted_native_probe_value_eq_completed_face
     a b u h R₀ lam d ε ρ χ c ell k X i hαβ hX hO hy west east
     (by rwa [hPoint]) (by rwa [hPoint])
   rw [hPoint] at hWE
+  have hWest : GW P = west := hWE.1
+  have hEast : GE P = east := hWE.2
+  change Tendsto (openedLipPhysicalNormal P v σ) (𝓝[>] (0:ℝ))
+    (𝓝[{z : ℂ | if 0 < σ * v.im then z.re < X mid z.im else X mid z.im < z.re}] P) at hSide
   by_cases hs : 0<σ*τ
   · have hs' : 0<σ*v.im := hSign.mpr hs
     have hF : Tendsto (openedLipPhysicalNormal P v σ) (𝓝[>] (0:ℝ))
         (𝓝[{z : ℂ | z.re<X mid z.im}] P) := by simpa only [if_pos hs'] using hSide
     have hOrd := (hW.comp hF).comp hp
     have heq : native=west := tendsto_nhds_unique hNative hOrd
-    rw [if_pos hs,hWE.1,heq]
+    rw [if_pos hs]
+    exact heq.trans hWest.symm
   · have hs' : ¬ 0<σ*v.im := fun h => hs (hSign.mp h)
     have hF : Tendsto (openedLipPhysicalNormal P v σ) (𝓝[>] (0:ℝ))
         (𝓝[{z : ℂ | X mid z.im<z.re}] P) := by simpa only [if_neg hs'] using hSide
     have hOrd := (hE.comp hF).comp hp
     have heq : native=east := tendsto_nhds_unique hNative hOrd
-    rw [if_neg hs,hWE.2,heq]
+    rw [if_neg hs]
+    exact heq.trans hEast.symm
 
 end
 end Nuttall.DeficitI
