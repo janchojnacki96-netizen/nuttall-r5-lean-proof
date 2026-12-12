@@ -180,11 +180,6 @@ theorem actual_K_exterior_and_raw_ordinary_banks
   exact ⟨⟨Sp ᵥ* Npi,k_tendsto_vecMul hSP hNP,
     by rw [hEqual]; exact k_tendsto_vecMul hSM hNM⟩, ⟨Sp,Sm,hSP,hSM,hRaw⟩⟩
 
-end
-end Nuttall.DeficitI
-
-#print axioms Nuttall.DeficitI.actual_K_exterior_common_ordinary_H
-
 /-- The exterior-only projection, unchanged for all existing clients. -/
 theorem actual_K_exterior_common_ordinary_H
     {q p : ℕ} (hq : 0<q) (τ : ℝ) (hX : 0<Real.pi*Real.exp (4*τ))
@@ -216,4 +211,8 @@ theorem actual_K_exterior_common_ordinary_H
     hu hh hb ha hb₂ hDegree hRight hy Y₂plus hdEq hClearA hR hYP hYM).1
 
 
+end
+end Nuttall.DeficitI
+
+#print axioms Nuttall.DeficitI.actual_K_exterior_common_ordinary_H
 #print axioms Nuttall.DeficitI.actual_K_exterior_and_raw_ordinary_banks

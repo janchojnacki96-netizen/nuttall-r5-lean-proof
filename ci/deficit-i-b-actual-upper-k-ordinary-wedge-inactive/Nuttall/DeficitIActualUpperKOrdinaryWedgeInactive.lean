@@ -80,8 +80,12 @@ theorem actual_upper_K_wedge_inactive_ordinary_banks
   have hXT : ContinuousAt (fun z => X (T z)) k :=
     (hX.continuousAt : ContinuousAt X (T k)).comp hTC
   have hFC : ContinuousAt F (X (T k)) := (C.forward _ hRefR).1.continuousAt
-  have hFX : ContinuousAt (fun z => F (X (T z))) k := hFC.comp hXT
-  have hg : ContinuousAt g k := (Complex.continuousAt_arg hRefSlit).comp hFX
+  have hXTT : Tendsto (fun z => X (T z)) (𝓝 k) (𝓝 (X (T k))) := hXT
+  have hFX : Tendsto (fun z => F (X (T z))) (𝓝 k) (𝓝 (F (X (T k)))) :=
+    hFC.tendsto.comp hXTT
+  have hArg : Tendsto Complex.arg (𝓝 (F (X (T k)))) (𝓝 (F (X (T k))).arg) :=
+    Complex.continuousAt_arg hRefSlit
+  have hg : ContinuousAt g k := hArg.comp hFX
   have hMono := actual_forward_ray_radius_strictMono D C hdhi Complex.norm_I
     (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hρ.le) hρR hSmall
   constructor
