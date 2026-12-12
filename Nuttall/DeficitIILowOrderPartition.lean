@@ -256,6 +256,7 @@ theorem c8_rect_error
         (fun x : α => ‖w x‖) (fun x : α => ‖w x‖) S T
       simp only [integral_const_mul] at H
       rw [hprod] at H
+      rw [integral_const_mul]
       exact H
 
 /-- Exact cancellation of the factor two
