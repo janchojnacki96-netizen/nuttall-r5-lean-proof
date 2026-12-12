@@ -4,6 +4,7 @@ import Nuttall.DeficitIPhysicalUpperObliqueShiftInactive
 import Nuttall.DeficitIMellinActualLensRowIdentity
 import Nuttall.DeficitIPhysicalLowerDiskLensExterior
 import Nuttall.DeficitIActualInternalAiryInterfacesReflection
+import Nuttall.DeficitIPhysicalUpperVerticalGSum
 
 /-! Literal strict bank identities at a lower stopped-disk oblique.
 Only P is reflected: the coefficient-indexed physical lower S row and
@@ -210,10 +211,15 @@ theorem d8ActualStoppedH_lowerOblique_eq_canonical_on_strict_sides
     (CU.forward _ (ball_subset_closedBall hw)).1.continuousAt
   have hCj : Tendsto (conj : ℂ→ℂ) (𝓝 w) (𝓝 (conj w)) := Complex.continuous_conj.tendsto w
   have hLocal : ∀ᶠ z : ℂ in 𝓝 (conj w),
-      z∈ball (cartPoint a b) Q.R ∧ F true z∈ball (0:ℂ) Q.S ∧ F true z∈slitPlane :=
-    (isOpen_ball.mem_nhds hw).and
-      ((hCu.eventually (isOpen_ball.mem_nhds hModel)).and
-        (hCu.eventually (Complex.isOpen_slitPlane.mem_nhds hSlit)))
+      z∈ball (cartPoint a b) Q.R ∧ F true z∈ball (0:ℂ) Q.S ∧ F true z∈slitPlane := by
+    have hRnear : ∀ᶠ z : ℂ in 𝓝 (conj w), z∈ball (cartPoint a b) Q.R :=
+      isOpen_ball.mem_nhds hw
+    have hMnear : ∀ᶠ z : ℂ in 𝓝 (conj w), F true z∈ball (0:ℂ) Q.S :=
+      hCu.eventually (isOpen_ball.mem_nhds hModel)
+    have hSnear : ∀ᶠ z : ℂ in 𝓝 (conj w), F true z∈slitPlane :=
+      hCu.eventually (Complex.isOpen_slitPlane.mem_nhds hSlit)
+    filter_upwards [hRnear,hMnear,hSnear] with z hz hm hs
+    exact ⟨hz,hm,hs⟩
   have hP₀ := actualD7UpperCircleValue_eq_canonical_near_oblique
     hq a b u h R lam d ε ρ χ CU hw hModel hSlit hρR hρS upper hAngle
   have hInN : ∀ᶠ z in 𝓝 w, ‖z-(E false).chart.tip‖<(E false).ρ :=
