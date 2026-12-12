@@ -54,8 +54,8 @@ theorem actual_circle_sorted_graph_strict_sides
     have he : (0:ℝ)*B z = 0 := zero_mul _
     simp only [if_pos hc]
     constructor
-    · rw [←sq_lt_sq₀ (norm_nonneg _) hρ'.le,←sub_neg,hFact z hz,←he,mul_lt_mul_iff_right₀ hb,sub_neg]
-    · rw [←sq_lt_sq₀ hρ'.le (norm_nonneg _),←sub_pos,hFact z hz,←he,mul_lt_mul_iff_right₀ hb,sub_pos]
+    · rw [←sq_lt_sq₀ (norm_nonneg _) hρ'.le,←sub_neg,hFact z hz,←he,mul_lt_mul_iff_left₀ hb,sub_neg]
+    · rw [←sq_lt_sq₀ hρ'.le (norm_nonneg _),←sub_pos,hFact z hz,←he,mul_lt_mul_iff_left₀ hb,sub_pos]
   · have hn : B w<0 := by
       rw [hB0]
       have hl : w.re < A.re := lt_of_le_of_ne (le_of_not_gt hc) hC

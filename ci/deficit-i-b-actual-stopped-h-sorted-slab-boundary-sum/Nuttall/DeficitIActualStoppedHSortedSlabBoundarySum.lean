@@ -116,8 +116,8 @@ theorem actual_stopped_H_sorted_slab_boundary_sum
         apply intervalIntegral.integral_congr
         intro t _
         have hCart : cartPoint t y = (t:ℂ)+(y:ℂ)*I := by unfold cartPoint; ring
-        rw [←hCart]
-        rfl
+        change f t = W ((t:ℂ)+(y:ℂ)*I)
+        rw [←hCart] <;> rfl
   have hY : α ≤ β := hAB
   have hA := hCap α (by simp) (show α ∈ Icc α β from ⟨le_rfl,hY⟩)
   have hB := hCap β (by simp) (show β ∈ Icc α β from ⟨hY,le_rfl⟩)
@@ -133,7 +133,11 @@ theorem actual_stopped_H_sorted_slab_boundary_sum
       (graphHorizontal (Wᵢ i) α (X i.castSucc α) (X i.succ α) -
       graphHorizontal (Wᵢ i) β (X i.castSucc β) (X i.succ β) + Rᵢ i - Lᵢ i)) = _
     simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,hA,hB]
-    linear_combination hLR
+    calc
+      _ = (graphHorizontal W α (X 0 α) (X (Fin.last (n+1)) α) -
+          graphHorizontal W β (X 0 β) (X (Fin.last (n+1)) β)) +
+          ((∑ i : Fin (n+1), Rᵢ i) - ∑ i : Fin (n+1), Lᵢ i) := by ring
+      _ = _ := by rw [hLR]; ring
   rw [hFlux,mul_add,Finset.mul_sum]
   exact congrArg (fun v : ℂ => _ + v) (Finset.sum_congr rfl (fun i _ => hEdge i))
 
