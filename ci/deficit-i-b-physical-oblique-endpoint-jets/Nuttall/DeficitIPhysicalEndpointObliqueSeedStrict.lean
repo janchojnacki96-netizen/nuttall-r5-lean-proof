@@ -40,8 +40,8 @@ theorem physical_endpoint_multiplier_oblique_seed_strict
   have hVc : ContinuousOn V (Icc (0:ℝ) 1) := by
     exact (show ContinuousOn (fun t : ℝ => -(t:ℂ)) (Icc 0 1) by fun_prop).div₀
       (hDc.pow 2) (fun t ht => pow_ne_zero 2 (hne t ht))
-  have hUi := hUc.intervalIntegrable_of_Icc (by norm_num : (0:ℝ) ≤ 1)
-  have hVi := hVc.intervalIntegrable_of_Icc (by norm_num : (0:ℝ) ≤ 1)
+  have hUi : IntervalIntegrable U volume 0 1 := hUc.intervalIntegrable_of_Icc (by norm_num : (0:ℝ) ≤ 1)
+  have hVi : IntervalIntegrable V volume 0 1 := hVc.intervalIntegrable_of_Icc (by norm_num : (0:ℝ) ≤ 1)
   have hFVc : ContinuousOn (fun t => L (V t)) (Icc (0:ℝ) 1) :=
     L.continuous.comp_continuousOn hVc
   have hFUc : ContinuousOn (fun t => K (U t)) (Icc (0:ℝ) 1) :=

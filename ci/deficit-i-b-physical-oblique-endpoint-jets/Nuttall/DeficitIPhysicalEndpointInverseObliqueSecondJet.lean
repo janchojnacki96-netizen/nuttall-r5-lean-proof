@@ -42,7 +42,7 @@ theorem endpoint_inverse_oblique_second_im_ne_zero
   have hZero : ((4/5:ℂ)*J*l*d)*d+l*e=0 := by
     have hp : HasDerivAt (fun z => deriv L (Z z)*deriv Z z)
         (((4/5:ℂ)*J*l*d)*d+l*e) 0 := by
-      simpa only [hZ₀,hL₀,d,e] using hA.mul hZ.deriv.differentiableAt.hasDerivAt
+      simpa only [Pi.mul_def,hZ₀,hL₀,d,e] using hA.mul hZ.deriv.differentiableAt.hasDerivAt
     exact hp.unique ((hasDerivAt_const (0:ℂ) (1:ℂ)).congr_of_eventuallyEq hProd)
   have hId : l*d=1 := by
     have hh := Filter.Eventually.self_of_nhds hProd
@@ -67,7 +67,7 @@ theorem endpoint_inverse_oblique_second_im_ne_zero
   have hIm : (-(4/5:ℝ))*J.im*((d*v).re)^2=0 := by
     have hh : (-(4/5:ℂ)) = ((-(4/5:ℝ)):ℂ) := by norm_num
     rw [hh,← Complex.ofReal_pow] at hz
-    simpa only [Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,mul_zero,zero_mul,
+    simpa only [Complex.mul_im,Complex.neg_re,Complex.neg_im,Complex.ofReal_re,Complex.ofReal_im,neg_zero,mul_zero,zero_mul,
       add_zero,zero_add] using hz
   exact mul_ne_zero (mul_ne_zero (by norm_num) (ne_of_gt hLog)) (pow_ne_zero 2 hn) hIm
 
