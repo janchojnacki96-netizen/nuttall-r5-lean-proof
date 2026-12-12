@@ -19,7 +19,7 @@ jobs:
         include:
           - lane: C
             sha: 5fbbe2525ab7b382fded5177013478374d30f771
-            module: Nuttall.Nuttall.DeficitICauchyActualStoppedHLowerObliqueModel
+            module: Nuttall.DeficitICauchyActualStoppedHLowerObliqueModel
             decls: Nuttall.DeficitI.actualD7UpperCircleValue_eq_canonical_near_oblique Nuttall.DeficitI.d8ActualStoppedH_lowerOblique_eq_canonical_on_strict_sides Nuttall.DeficitI.tendsto_nhdsWithin_of_eventually_eq_on_face
     steps:
       - uses: actions/checkout@v4
@@ -115,7 +115,7 @@ jobs:
           python3 -u - <<'PY'
           from pathlib import Path
           import os, re, subprocess
-          admissions = {"Nuttall.Nuttall.DeficitICauchyActualStoppedHLowerObliqueModel":["Nuttall.DeficitI.actualD7UpperCircleValue_eq_canonical_near_oblique","Nuttall.DeficitI.d8ActualStoppedH_lowerOblique_eq_canonical_on_strict_sides","Nuttall.DeficitI.tendsto_nhdsWithin_of_eventually_eq_on_face"]}
+          admissions = {"Nuttall.DeficitICauchyActualStoppedHLowerObliqueModel":["Nuttall.DeficitI.actualD7UpperCircleValue_eq_canonical_near_oblique","Nuttall.DeficitI.d8ActualStoppedH_lowerOblique_eq_canonical_on_strict_sides","Nuttall.DeficitI.tendsto_nhdsWithin_of_eventually_eq_on_face"]}
           modules = os.environ["LEAN_MODULE"].split()
           assert modules == list(admissions)
           assert os.environ["LEAN_DECLS"].split() == [d for m in modules for d in admissions[m]]
