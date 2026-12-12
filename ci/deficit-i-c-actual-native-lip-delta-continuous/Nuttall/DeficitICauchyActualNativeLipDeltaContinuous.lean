@@ -89,6 +89,7 @@ theorem d8ActualMellinLipDelta_aestronglyMeasurable_of_native_tube
       A.point s ∈ physicalCutTube (curvedCut b χ) (M*ρ) \ curvedCut b χ) :
     AEStronglyMeasurable (fun s => d8ActualMellinLipDelta q a b u h R lam d ε χ (A.point s))
       (volume.restrict A.support) := by
+  classical
   let D := physicalCutTube (curvedCut b χ) (M*ρ) \ curvedCut b χ
   let Δ := d8ActualMellinLipDelta q a b u h R lam d ε χ
   have hD : MeasurableSet D := HT.tube_open.measurableSet.diff
@@ -101,6 +102,9 @@ theorem d8ActualMellinLipDelta_aestronglyMeasurable_of_native_tube
     hC.measurable_piecewise continuousOn_const hD
   letI : TopologicalSpace.PseudoMetrizableSpace D8JumpMatrix := by
     change TopologicalSpace.PseudoMetrizableSpace (Fin 2 → Fin 2 → ℂ)
+    infer_instance
+  letI : SecondCountableTopology D8JumpMatrix := by
+    change SecondCountableTopology (Fin 2 → Fin 2 → ℂ)
     infer_instance
   apply AEMeasurable.aestronglyMeasurable
   refine (hP.comp A.point_measurable).aemeasurable.congr ?_
