@@ -50,9 +50,9 @@ theorem tendsto_tempo_limits_of_reciprocal
 
   have hnormalized : Tendsto (fun r : ℕ =>
       (2*(r : ℝ)/d r)/ell r) atTop (𝓝 1) := by
-    have H :=
-      (((tendsto_const_nhds (x := (1 : ℝ))).sub hLL)
-        .add hC).add hEDiv
+    have H₀ := (tendsto_const_nhds (x := (1 : ℝ))).sub hLL
+    have H₁ := H₀.add hC
+    have H := H₁.add hEDiv
     simp only [sub_zero,add_zero] at H
     refine H.congr' ?_
     filter_upwards [

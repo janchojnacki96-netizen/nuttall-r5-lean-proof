@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: T
-            module: Nuttall.DeficitIIPhysicalTime
-            declarations: Nuttall.DeficitII.tempo_physicalW_pos Nuttall.DeficitII.tempo_physicalEps_pos Nuttall.DeficitII.tempo_physicalW_log_eq Nuttall.DeficitII.tempo_physicalTime_at_mellinEps Nuttall.DeficitII.tempo_mellinEps_at_physicalTime Nuttall.DeficitII.tempo_central_time_scale Nuttall.DeficitII.tempo_physicalTime_diff_le Nuttall.DeficitII.tempo_physicalTime_cubic_bound Nuttall.DeficitII.eventually_tempo_physicalEps_small Nuttall.DeficitII.eventually_tempo_physical_tuning Nuttall.DeficitII.eventually_tempo_mesh_le_cubic Nuttall.DeficitII.eventually_tempo_tuning_window_physical
-          - lane: B
-            module: Nuttall.DeficitIISecondModeTail
-            declarations: Nuttall.DeficitII.secondMode_eq_tempo Nuttall.DeficitII.secondMode_ne_zero Nuttall.DeficitII.tail_div_second_sub_one Nuttall.DeficitII.dirichlet_relative_tail_power Nuttall.DeficitII.dirichlet_relative_tail_exp Nuttall.DeficitII.correction_relative_tail_bound
-          - lane: P
-            module: Nuttall.DeficitIILowOrderPartition
-            declarations: Nuttall.DeficitII.c8_integral_finTwo Nuttall.DeficitII.c8_rect_eq_setIntegral Nuttall.DeficitII.c8_rect_union_left Nuttall.DeficitII.c8_rect_union_right Nuttall.DeficitII.c8_four_rectangles Nuttall.DeficitII.c8_pair_partition Nuttall.DeficitII.c8_single_partition Nuttall.DeficitII.c8_set_error Nuttall.DeficitII.c8_rect_frozen Nuttall.DeficitII.c8_rect_error Nuttall.DeficitII.c8_mixed_factor Nuttall.DeficitII.c8_absMass_union Nuttall.DeficitII.c8_far_pair_mass Nuttall.DeficitII.c8_far_error Nuttall.DeficitII.c8_half_error Nuttall.DeficitII.c8_second_order_bound Nuttall.DeficitII.c8_single_error Nuttall.DeficitII.c8_first_order_bound
+          - lane: K
+            module: Nuttall.DeficitIIFinalLimits
+            declarations: Nuttall.DeficitII.tendsto_tempo_limits_of_reciprocal Nuttall.DeficitII.tendsto_tempo_limits_of_negative_witness
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,6 +37,7 @@ jobs:
           key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
+            deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-Z-${{ hashFiles('lean-toolchain','lakefile.toml') }}-4e254478f3667324bfcff19775f86379f821089d
       - name: Download exact compiled Mathlib
         run: |
           set -euo pipefail
