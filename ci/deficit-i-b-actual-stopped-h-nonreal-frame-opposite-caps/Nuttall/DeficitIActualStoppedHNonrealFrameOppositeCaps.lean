@@ -60,7 +60,7 @@ theorem actual_stopped_H_nonreal_frame_opposite_caps_cancel
   · intro t ht z hz hzY
     have hTC : t≠0 := by
       intro hzero
-      have ht' : |t-y|<|y|/2 := ht.trans_le (min_le_right _ _)
+      have ht' : |t-y| < |y| / 2 := ht.trans_le (min_le_right _ _)
       rw [hzero,zero_sub,abs_neg] at ht'
       linarith only [ht',abs_nonneg y]
     exact (hLoc z hz (hzY.symm ▸ hTC)).continuousAt
