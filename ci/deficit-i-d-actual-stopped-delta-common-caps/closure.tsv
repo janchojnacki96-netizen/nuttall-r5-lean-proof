@@ -416,4 +416,4 @@ B	W5/ThetaSingleTermClosedForm.lean	42fc81558a59348de23b3e3c5e41d8b5821f9ad9	-
 B	W5/ThetaTermIntegrability.lean	cfde90275d96c32e78cfda3a4022d757b3a39e5b	-
 B	W5/ThetaYFubini.lean	d648241e30bd8d211514b814f3bcd28a8e2a22d4	-
 B	W5/WronskianLowOrder.lean	a533815663a0da8d3b2f9e093ccacb61a32a3ae5	-
-O	Nuttall/DeficitICauchyActualStoppedDeltaCommonCaps.lean	af7785428d6caf8cde4199b4bec0a03a0b9fc2fe	ci/deficit-i-d-actual-stopped-delta-common-caps/Nuttall/DeficitICauchyActualStoppedDeltaCommonCaps.lean
+O	Nuttall/DeficitICauchyActualStoppedDeltaCommonCaps.lean	f496c5d70970a8b1e1dfba9f448049f67095e10c	ci/deficit-i-d-actual-stopped-delta-common-caps/v2/Nuttall/DeficitICauchyActualStoppedDeltaCommonCaps.lean
