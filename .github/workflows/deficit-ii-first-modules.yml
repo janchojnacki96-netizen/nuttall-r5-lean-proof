@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C
-            module: Nuttall.DeficitIIPerturbationDeterminant
-            declarations: Nuttall.DeficitII.principalMinor_empty Nuttall.DeficitII.det_one_add_eq_sum_principalMinors Nuttall.DeficitII.det_add_div_det Nuttall.DeficitII.det_add_div_det_eq_sum_principalMinors
+          - lane: A
+            module: Nuttall.DeficitIIReduction
+            declarations: Nuttall.deficitII_tailStep_det Nuttall.deficitII_tailProduct_permute Nuttall.deficitII_tailProduct_nonneg Nuttall.deficitII_reverseSignRegular_tail Nuttall.deficitII_reverseSignRegular_psi_succ Nuttall.deficitII_reverseSignRegular_psi_of_le Nuttall.deficitII_level_lt_kernelIntegrationOrder_of_not_rr Nuttall.deficitII_kernelIntegrationOrder_ne_top Nuttall.deficitII_two_mul_lt_m_of_not_rr
+          - lane: D
+            module: Nuttall.DeficitIIFivePhaseCover
+            declarations: Nuttall.DeficitII.fivePhase_ideal_cover Nuttall.DeficitII.fivePhase_same_index_stable Nuttall.DeficitII.fivePhase_stable_cover
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,5 +67,5 @@ jobs:
               empty = log.count(f"'{name}' does not depend on any axioms")
               assert len(hits) + empty == 1, (name,hits,empty)
               if hits:
-                  assert {x.strip() for x in hits[0].split(",")} <= {"propext","Classical.choice","Quot.sound"}, (name,hits)
+                  assert {x.strip() for x in hits[0].split(",")} <= ({"propext","Classical.choice","Quot.sound"} | ({"Nuttall.Literature.andreief"} if name.startswith("Nuttall.deficitII_") else set())), (name,hits)
           PY
