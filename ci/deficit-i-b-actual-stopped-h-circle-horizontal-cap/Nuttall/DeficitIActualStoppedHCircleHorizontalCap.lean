@@ -89,7 +89,7 @@ theorem actual_stopped_H_circle_horizontal_cap_tendsto_zero
     unfold graphHorizontal
     apply intervalIntegral.norm_integral_le_of_norm_le_const_ae
     filter_upwards [physical_horizontal_ae_off_original_source a b (y i) χ] with x hx hMem
-    obtain ⟨hB,hDen⟩ := hBox (hi x hMem)
+    obtain ⟨hB,hDen⟩ := hBox ((x:ℂ)+(y i:ℂ)*I) (hi x hMem)
     rw [norm_div]
     exact (div_le_div_of_nonneg_right (hB hx) (norm_nonneg _)).trans
       (div_le_div_of_nonneg_left hC hd₀ hDen)
