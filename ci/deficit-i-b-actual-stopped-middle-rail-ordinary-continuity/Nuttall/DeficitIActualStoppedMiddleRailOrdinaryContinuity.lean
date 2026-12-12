@@ -83,7 +83,9 @@ theorem actual_stopped_middle_rail_continuousAt
   · have hEq : g =ᶠ[𝓝 y] gUpper := by
       filter_upwards [Ioi_mem_nhds hAbove] with t ht
       change -rU < t at ht
-      simp only [g,d8LipMiddleAbscissa,if_neg (not_le_of_gt (hCentral.trans ht)),if_pos ht.le]
+      have hLT : rL < -rU := hCentral
+      have hn : ¬ t ≤ rL := not_le_of_gt (hLT.trans ht)
+      simp only [g,d8LipMiddleAbscissa,if_neg hn,if_pos ht.le]
     change Tendsto g (𝓝 y) (𝓝 (g y))
     rw [hEq.eq_of_nhds]
     exact (UC y ⟨hAbove.le,hyu⟩).tendsto.congr' hEq.symm
