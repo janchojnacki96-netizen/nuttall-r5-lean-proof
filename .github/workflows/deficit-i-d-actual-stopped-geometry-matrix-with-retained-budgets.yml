@@ -19,7 +19,7 @@ jobs:
         include:
           - lane: C
             sha: 5fbbe2525ab7b382fded5177013478374d30f771
-            module: Nuttall.DeficitICauchyActualStoppedGeometryAndMatrixWithSeams Nuttall.DeficitICauchyActualStoppedGeometryAndMatrixWithAnchors
+            module: Nuttall.DeficitICauchyActualStoppedGeometryAndMatrixWithAnchors
             decls: Nuttall.DeficitI.d8ActualStoppedContour_nativeGeometryAndMatrixWithSeams Nuttall.DeficitI.d8ActualStoppedContour_nativeGeometryAndMatrixWithSeamsAndBudgets Nuttall.DeficitI.d8ActualStoppedContour_nativeGeometryAndMatrixWithAnchors Nuttall.DeficitI.d8ActualStoppedContour_nativeGeometryAndMatrixWithAnchorsAndBudgets
     steps:
       - uses: actions/checkout@v4
