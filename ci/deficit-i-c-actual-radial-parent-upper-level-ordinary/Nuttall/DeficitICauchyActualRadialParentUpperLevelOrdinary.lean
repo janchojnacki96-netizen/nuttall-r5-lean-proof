@@ -15,7 +15,7 @@ namespace Nuttall.DeficitI
 open Complex Set Filter MeasureTheory Metric
 open LensCommonCollar LensEndpointAngles LensPhysicalOrientation LensHorizontalOverlap
 open LensActualEndpointSupport
-open OuterLog LowerEndpointGraph PhysicalPhaseAdapter HomogeneousRow CurvedRoot
+open OuterLog LowerEndpointGraph PhysicalPhaseAdapter HomogeneousRow CurvedRoot RightStripBoundary
 open PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube TruncatedDeformation
 open scoped Topology Matrix Matrix.Norms.Operator
 
@@ -33,7 +33,7 @@ theorem PhysicalEndpointInverseCertificate.actual_radial_parent_upper_level_ordi
     (hρ : ρ∈Ioc 0 Q.ρmax) (hρb : ρ<b) (hSmall : 2*Q.c₁≤Q.C₁)
     (hdlo : 0<dlo) (hdhi : 0<dhi) (hDhi : 2*dhi≤Q.C₁)
     (hDepth : Q.V*Q.S≤b)
-    (hStop₀ : 2*(Q.C₁*ρ)≤stop) (hStop : stop<Q.upper)
+    (hStop₀ : 2*(Q.C₁*ρ) ≤ stop) (hStop : stop<Q.upper)
     (hExit₀ : 0<rExit) (hExit : rExit≤Q.C₁*ρ)
     (hF : AnalyticOnNhd ℂ Lc (ball (0:ℂ) Q.R))
     (hu : 0<u) (hh : 0<h) (ha : a=u-h) (hb₂ : b^2=4*u*h)
