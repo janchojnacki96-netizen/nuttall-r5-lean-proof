@@ -47,7 +47,7 @@ theorem actual_stopped_H_sorted_slab_frame_walls_eq_literal
     fun y hy => (hJet e y (hY y hy)).continuousAt.continuousWithinAt
   have hWidth (i : Fin (n+1)) (y : ℝ) (hy : y∈Icc α β) :
       X i.castSucc y<X i.succ y :=
-    hO y (hY y hy) (show i.castSucc<i.succ from by change i.val < i.val+1; omega)
+    hO y (hY y hy) (show i.castSucc < i.succ from by change i.val < i.val+1; omega)
   have hG_R (y : ℝ) (hy : y∈Icc α β) : G (Fin.last n) (cartPoint T y)=H (cartPoint T y) := by
     let P := cartPoint T y
     have hz : P∈physicalClosedHorizontalStripFace X α β (Fin.last n) := by
@@ -76,7 +76,8 @@ theorem actual_stopped_H_sorted_slab_frame_walls_eq_literal
     apply intervalIntegral.integral_congr
     intro y hy
     have hy' : y∈Icc α β := by simpa only [uIcc_of_le hαβ.le] using hy
-    rw [hXR,hLast y (hY y hy'),hZero _ T hLast y hy',Complex.ofReal_zero,zero_add,←hCart]
+    simp only [hXR,hLast y (hY y hy'),hZero _ T hLast y hy',Complex.ofReal_zero,zero_add]
+    rw [← hCart T y]
     change I*(G (Fin.last n) (cartPoint T y)/(cartPoint T y-pole))=_
     rw [hG_R y hy']
     exact mul_comm _ _
@@ -84,7 +85,8 @@ theorem actual_stopped_H_sorted_slab_frame_walls_eq_literal
     apply intervalIntegral.integral_congr
     intro y hy
     have hy' : y∈Icc α β := by simpa only [uIcc_of_le hαβ.le] using hy
-    rw [hXL,hFirst y (hY y hy'),hZero _ (-T) hFirst y hy',Complex.ofReal_zero,zero_add,←hCart]
+    simp only [hXL,hFirst y (hY y hy'),hZero _ (-T) hFirst y hy',Complex.ofReal_zero,zero_add]
+    rw [← hCart (-T) y]
     change I*(G 0 (cartPoint (-T) y)/(cartPoint (-T) y-pole))=_
     rw [hG_L y hy']
     exact mul_comm _ _
