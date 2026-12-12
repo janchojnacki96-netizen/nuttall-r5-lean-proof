@@ -3,7 +3,7 @@ import Nuttall.DeficitIActualAiryLensDirectionCube
 
 namespace Nuttall.DeficitI
 open Complex Set Metric Filter
-open scoped Topology
+open scoped Topology ComplexConjugate
 noncomputable section
 
 /-- Transfer an arbitrarily near upper nonhorizontal seed to the lower

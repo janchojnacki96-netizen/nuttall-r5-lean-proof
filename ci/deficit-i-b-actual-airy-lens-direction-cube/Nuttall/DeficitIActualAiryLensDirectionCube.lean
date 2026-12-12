@@ -2,13 +2,14 @@ import Nuttall.DeficitICauchyLensCircleMeet
 
 namespace Nuttall.DeficitI
 open Complex
+open scoped ComplexConjugate
 noncomputable section
 
 /-- The two literal directions on the actual collar are conjugate
 nontrivial cube roots of one. -/
 theorem actual_airy_lens_direction_conj (side : Bool) :
     conj (cauchyAiryLensDirection side) = cauchyAiryLensDirection (!side) := by
-  cases side <;> apply Complex.ext <;> simp [cauchyAiryLensDirection]
+  cases side <;> apply Complex.ext <;> simp [cauchyAiryLensDirection,neg_div]
 
 theorem actual_airy_lens_direction_cube (side : Bool) :
     (cauchyAiryLensDirection side)^3=1 := by
@@ -17,7 +18,7 @@ theorem actual_airy_lens_direction_cube (side : Bool) :
   have hh : v^2=conj v := by
     change (cauchyAiryLensDirection side)^2=conj (cauchyAiryLensDirection side)
     cases side <;> apply Complex.ext <;>
-      simp [pow_two,cauchyAiryLensDirection,Complex.mul_re,Complex.mul_im] <;>
+      simp [pow_two,cauchyAiryLensDirection,Complex.mul_re,Complex.mul_im,neg_div] <;>
       nlinarith only [hs]
   change v^3=1
   rw [pow_succ,hh,mul_comm,Complex.mul_conj,← Complex.sq_norm]
