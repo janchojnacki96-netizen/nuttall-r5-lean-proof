@@ -48,7 +48,7 @@ theorem d8ActualMellinLipRawRow_continuousAt_of_tube
   have hWW : 128≤(4*(q:ℝ)*ε)*w.re := by rwa [←hD]
   have hII : Integrable (physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c)
       (scaledMellinWeight q t (4*(q:ℝ)*ε))) := by rwa [←hD]
-  have hB := actual_mellin_outer_lip_fixed_label_H_continuousAt hq c t hX ell region
+  have hB := actual_mellin_outer_lip_fixed_label_H_continuousAt (R:=R) hq c t hX ell region
     hu hh hb hρ ha hb₂ hDegree hχ hEnds hRight hwK hwSrc HT HS hD hAA hWW hII
   have hB' : ContinuousAt (fun z => physicalMellinLensRow region q p a b u h R lam d ε χ c ell z
       ᵥ* physicalMellinOuterModelInv a b d χ z) w := by
