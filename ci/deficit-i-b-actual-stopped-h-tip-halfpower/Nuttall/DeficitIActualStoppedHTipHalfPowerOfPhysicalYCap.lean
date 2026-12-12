@@ -89,14 +89,15 @@ theorem actual_stopped_H_tip_halfPower_of_physical_Y_cap
     actual_tip_and_conjugate_original_source_guards hb hends hEven tip hOff
   have hwr : ‖w-A‖<r := by simpa only [mem_ball,dist_eq_norm] using hw
   have hbY : w∈ball A rY := mem_ball.mpr (by rw [dist_eq_norm]; exact hwr.trans_le (min_le_left _ _))
-  have hbG : w∈ball A rG := mem_ball.mpr (by rw [dist_eq_norm]; exact hwr.trans_le
-    ((min_le_right rY _).trans (min_le_left _ _)))
-  have htail : ‖w-A‖<min rP (min rZ (min (M*ρ) ρ)) := hwr.trans_le
-    ((min_le_right rY _).trans (min_le_right rG _))
+  have hbG : w∈ball A rG := by
+    rw [mem_ball,dist_eq_norm]
+    exact hwr.trans_le ((min_le_right rY _).trans (min_le_left _ _))
+  have htail : ‖w-A‖ < min rP (min rZ (min (M*ρ) ρ)) := by
+    exact hwr.trans_le ((min_le_right rY _).trans (min_le_right rG _))
   have hbP : wM∈ball Aplus rP := mem_ball.mpr (by rw [dist_eq_norm,hDist]; exact htail.trans_le (min_le_left _ _))
-  have htZ := htail.trans_le (min_le_right rP _)
+  have htZ : ‖w-A‖ < min rZ (min (M*ρ) ρ) := htail.trans_le (min_le_right _ _)
   have hbZ : wM∈ball Aplus rZ := mem_ball.mpr (by rw [dist_eq_norm,hDist]; exact htZ.trans_le (min_le_left _ _))
-  have htTube := htZ.trans_le (min_le_right rZ _)
+  have htTube : ‖w-A‖ < min (M*ρ) ρ := htZ.trans_le (min_le_right _ _)
   have hrt : ‖w-A‖<ρ := htTube.trans_le (min_le_right _ _)
   have hbTube : w∈ball A (M*ρ) := mem_ball.mpr (by rw [dist_eq_norm]; exact htTube.trans_le (min_le_left _ _))
   have hbTubeM : wM∈ball Aplus (M*ρ) := mem_ball.mpr (by rwa [dist_eq_norm,hDist,←dist_eq_norm])
