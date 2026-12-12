@@ -44,7 +44,7 @@ theorem actual_internalAiry_outgoing_original_segment_no_contact
     exact (lt_irrefl _) hI
   have core (dir : ℂ) (hDir : ‖dir‖=1)
       (hA : z∈d8InternalAiryUnitAxis D dir Q.C₁ ρ) :
-      ∃ u>0, F z=dir*(u:ℂ) := by
+      ∃ u : ℝ, 0 < u ∧ F z=dir*(u:ℂ) := by
     obtain ⟨⟨u,hu,he⟩,_⟩ := hA
     change D.Z (dir*(u:ℂ))=z at he
     have hM : dir*(u:ℂ)∈closedBall (0:ℂ) Q.S := by

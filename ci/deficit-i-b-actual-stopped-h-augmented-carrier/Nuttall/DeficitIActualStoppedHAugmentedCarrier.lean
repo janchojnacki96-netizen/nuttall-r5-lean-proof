@@ -131,10 +131,10 @@ theorem actual_stopped_bad_eq_augmented_physical_carrier
         rcases hI.1 with hK|hF
         · exact Or.inl (Or.inl (Or.inr hK))
         · exact Or.inr (mem_iUnion_of_mem tip hF)
-      · have hΣ : z∈nativeCarrier := by
+      · have hNativePoint : z∈nativeCarrier := by
           rw [hNative]
           exact Or.inl (mem_iUnion_of_mem tip (Or.inl hSphere))
-        exact Or.inl (Or.inl (Or.inl hΣ))
+        exact Or.inl (Or.inl (Or.inl hNativePoint))
   · rintro (hz|hz)
     · exact Or.inl hz
     · obtain ⟨tip,ht⟩ := mem_iUnion.mp hz

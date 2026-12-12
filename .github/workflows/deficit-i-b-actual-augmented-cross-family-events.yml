@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-augmented-cross-family-events/closure.tsv"
-          test "$(git hash-object "$manifest")" = 33ae3ea518f56dd0de45fda4c24ad77139d8b5bd
+          test "$(git hash-object "$manifest")" = 351cbbcfd700c686742682dcad2bdc94499e5554
           test "$(wc -l < "$manifest")" = 580
           trap 'echo "Failed staging ${kind:-} ${path:-} ${src:-}" >&2' ERR
           while IFS=
