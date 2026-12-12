@@ -23,9 +23,14 @@ theorem c10_off_swap
     c10Off z v gz gv Dz Dv =
       c10Off v z gv gz Dv Dz := by
   unfold c10Off
-  rw [show gz - gv = -(gv - gz) by ring, Complex.sinh_neg,
-    show (z-v)*Dv*Dz = -((v-z)*Dz*Dv) by ring,
-    ← neg_mul, neg_div_neg_eq]
+  have hgap : (z-v)*Dv*Dz = -((v-z)*Dz*Dv) := by ring
+  have hnum : Complex.I * Complex.sinh (gz-gv) =
+      -(Complex.I * Complex.sinh (gv-gz)) := by
+    rw [show gz - gv = -(gv - gz) by ring, Complex.sinh_neg, mul_neg]
+  calc
+    _ = (-(Complex.I * Complex.sinh (gv-gz))) / (-((v-z)*Dz*Dv)) :=
+      (neg_div_neg_eq _ _).symm
+    _ = _ := congrArg₂ (· / ·) hnum.symm hgap.symm
 
 /-- Reflection of the diagonal kernel.
 The derivative reflection has a minus sign. -/

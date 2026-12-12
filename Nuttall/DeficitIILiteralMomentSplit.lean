@@ -86,7 +86,7 @@ def tempoB9GraphMatrix
   tempoB9Matrix q p d ε
     (correctionPoint b xstar ε χ)
     (fun y =>
-      (deriv (correctionX b xstar ε χ) y : ℂ) +
+      ((deriv (correctionX b xstar ε χ) y : ℝ) : ℂ) +
         Complex.I)
 
 theorem tempo_full_integrand_split
@@ -142,8 +142,7 @@ theorem tempo_vertical_monomials_integrable
         change 1 < d*(cartPoint a y).re
         linarith only [hw y]
       exact
-        ((correctionMoment_analyticOnNhd hd q j ε _ hy)
-          .continuousAt).comp
+        ((correctionMoment_analyticOnNhd hd q j ε _ hy).continuousAt).comp
           (vertical_hasDerivAt a y).continuousAt
 
     refine (hFull j).norm.mono' hc.aestronglyMeasurable ?_
@@ -166,7 +165,10 @@ theorem tempo_vertical_monomials_integrable
   intro j
   refine ((hFull j).sub' (hCorr j)).congr ?_
   exact Filter.Eventually.of_forall (fun y => by
-    rw [tempo_full_integrand_split (j := j) hd (hw y)]
+    change (cartPoint a y)^j * physicalMellinExpWeight q d ε (cartPoint a y) -
+      correctionMomentIntegrand q j d ε (cartPoint a y) =
+      (cartPoint a y)^j * firstModeWeight q d ε (cartPoint a y)
+    rw [tempo_full_integrand_split (q := q) (j := j) (ε := ε) hd (hw y)]
     ring)
 
 /-- Exact splitting of every normalized moment
@@ -206,7 +208,7 @@ theorem tempo_vertical_moment_split
   unfold normalizedStraightMoment
   simp_rw [hsplit]
   rw [integral_add (hF j) (hJ j), smul_add]
-  simp only [tempoB9Weight, correctionMomentIntegrand, mul_assoc]
+  simp only [tempoB9Weight, correctionMomentIntegrand, d, ε, mul_assoc]
 
 /-- The matrix splitting on the original common vertical line. -/
 theorem tempo_vertical_matrix_split
@@ -298,6 +300,7 @@ theorem tempo_B9Matrix_eq_c3
   rw [tempo_b9Moment_eq_contour, tempoContourMoment]
   apply integral_congr_ae
   exact Filter.Eventually.of_forall (fun y => by
+    dsimp only
     rw [pow_add]
     ring)
 

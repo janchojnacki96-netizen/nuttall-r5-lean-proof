@@ -187,7 +187,7 @@ theorem tempoSaddleH_im_quadratic_error
     _ ≤
         (|r * T| + |r * e * (J - 1 / 2)|) +
           |(r - 2) * (e / 2)| :=
-      add_le_add_right (abs_add_le _ _) _
+      add_le_add (abs_add_le _ _) le_rfl
     _ ≤
         (6 * L * e ^ 3 + 18 * C * e ^ 2) +
           (C / 2) * e ^ 2 :=

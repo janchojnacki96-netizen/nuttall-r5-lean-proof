@@ -126,8 +126,13 @@ theorem cd_gaugeY_hasDerivAt (ℓ : CDFunctional) (n : ℕ)
   have hA : HasDerivAt
       (fun w => (A *ᵥ cdTempoY ℓ n w) i)
       ((A *ᵥ cdTempoYPrime ℓ n z) i) z := by
-    simpa only [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
-      using
+    have heq : (fun w => (A *ᵥ cdTempoY ℓ n w) i) =
+        (fun w => A i 0 * cdTempoY ℓ n w 0) +
+        (fun w => A i 1 * cdTempoY ℓ n w 1) := by
+      funext w
+      simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.add_apply]
+    rw [heq]
+    simpa only [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using
       ((HasDerivAt.const_mul (A i 0) (cd_tempoY_hasDerivAt ℓ n z (0 : Fin 2))).add
         (HasDerivAt.const_mul (A i 1) (cd_tempoY_hasDerivAt ℓ n z (1 : Fin 2))))
 

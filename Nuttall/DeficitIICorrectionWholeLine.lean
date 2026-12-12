@@ -210,7 +210,7 @@ theorem correctionMoment_rectangle_eq
 
     · intro x hx
 
-      simpa only [mul_one] using
+      simpa only [mul_one, Function.comp_def] using
         (hPS _ (hmap hx)).comp
           (h := fun x => cartPoint x Y)
           x (horizontal_hasDerivAt Y x)
@@ -660,7 +660,7 @@ theorem correctionMoment_wholeLine_eq
 
   refine ⟨hΓI,hLineI,?_⟩
 
-  refine correction_wholeLine_eq_of_caps hΓI hLineI hA ?_ hcap
+  refine correction_wholeLine_eq_of_caps (b := b) hΓI hLineI hA ?_ hcap
   intro T hT
   exact
     correctionMoment_rectangle_eq
