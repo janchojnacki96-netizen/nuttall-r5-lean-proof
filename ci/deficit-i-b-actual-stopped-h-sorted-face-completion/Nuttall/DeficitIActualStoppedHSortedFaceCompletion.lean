@@ -35,7 +35,8 @@ theorem actual_stopped_H_sorted_face_completion
     (∀ y∈Icc α β, ∃ v : ℂ,
       Tendsto H (𝓝[{z : ℂ | z.re < X i.succ z.im}] (cartPoint (X i.succ y) y)) (𝓝 v)) →
     let G := extendFrom Face H
-    ContinuousOn G Closed ∧ EqOn G H Face ∧ DifferentiableOn ℂ G Face := by
+    ContinuousOn G Closed ∧ EqOn G H Face ∧ DifferentiableOn ℂ G Face ∧
+    EqOn G H {z ∈ Closed | X i.castSucc z.im < z.re ∧ z.re < X i.succ z.im} := by
   intro carrier H Face Closed hOrd hDX hFibre hAnalytic hLeft hRight G
   have hY (y : ℝ) (hy : y ∈ Icc α β) : y ∈ Ioo lo hi :=
     ⟨hα.trans_le hy.1,hy.2.trans_lt hβ⟩
@@ -82,10 +83,17 @@ theorem actual_stopped_H_sorted_face_completion
     (fun y hy => (hDX i.castSucc y (hY y hy)).continuousAt.continuousWithinAt)
     (fun y hy => (hDX i.succ y (hY y hy)).continuousAt.continuousWithinAt)
     hWidth H hCont hTrace
-  refine ⟨hExt,hEq,?_⟩
-  have hDiff : DifferentiableOn ℂ H Face :=
-    fun z hz => (hFanalytic z hz).differentiableAt.differentiableWithinAt
-  exact hDiff.congr hEq
+  refine ⟨hExt,hEq,?_,?_⟩
+  · have hDiff : DifferentiableOn ℂ H Face :=
+      fun z hz => (hFanalytic z hz).differentiableAt.differentiableWithinAt
+    exact hDiff.congr hEq
+  · intro z hz
+    have hCl := physical_closed_band_face_subset_closure X hαβ i
+      (fun y hy => (hDX i.castSucc y (hY y hy)).continuousAt.continuousWithinAt)
+      (fun y hy => (hDX i.succ y (hY y hy)).continuousAt.continuousWithinAt) hWidth hz.1
+    have hZ := hY z.im hz.1.1
+    have hA := hAnalytic z hZ (hGap hZ hz.2.1 hz.2.2)
+    exact extendFrom_eq hCl hA.continuousAt.continuousWithinAt
 
 end
 end Nuttall.DeficitI
