@@ -96,16 +96,6 @@ theorem cb_minor_factor
     _ = ((U.submatrix (cbIndex s hs) id) *
           (V.submatrix id (cbIndex s hs))).det := by
       congr 1
-      change
-        (U * V).submatrix
-          (cbIndex s hs) (cbIndex s hs) =
-        U.submatrix (cbIndex s hs) id *
-          V.submatrix id (cbIndex s hs)
-      exact
-        (Matrix.submatrix_mul_equiv U V
-          (cbIndex s hs)
-          (Equiv.refl (Fin k))
-          (cbIndex s hs)).symm
     _ = _ := Matrix.det_mul _ _
 
 /-- Rectangular Cauchy–Binet over any commutative ring.
@@ -114,8 +104,7 @@ theorem cb_det_mul_eq_sum_rectangular_minors
     (U : Matrix (Fin p) (Fin k) R)
     (V : Matrix (Fin k) (Fin p) R) :
     (V * U).det =
-      ∑ s ∈ ((Finset.univ : Finset (Fin p))
-        .powersetCard k).attach,
+      ∑ s ∈ ((Finset.univ : Finset (Fin p)).powersetCard k).attach,
         (U.submatrix
           (cbIndex s.val
             (Finset.mem_powersetCard.mp s.property).2)
@@ -130,8 +119,7 @@ theorem cb_det_mul_eq_sum_rectangular_minors
             (Subtype.val : s → Fin p)
             (Subtype.val : s → Fin p)).det :=
       cb_det_mul_eq_sum_restricted U V
-    _ = ∑ s ∈ ((Finset.univ : Finset (Fin p))
-          .powersetCard k).attach,
+    _ = ∑ s ∈ ((Finset.univ : Finset (Fin p)).powersetCard k).attach,
           ((U * V).submatrix
             (Subtype.val : s.val → Fin p)
             (Subtype.val : s.val → Fin p)).det :=

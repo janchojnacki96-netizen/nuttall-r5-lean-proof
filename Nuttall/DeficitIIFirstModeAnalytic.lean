@@ -122,10 +122,8 @@ theorem firstMode_factors_analyticAt
     by fun_prop
 
   have hgam : AnalyticAt ℂ (gammaFactor d) w := by
-    unfold gammaFactor
-    exact
-      (gammaRatio_analyticOnNhd_slitPlane _ hv).comp
-        harg
+    change AnalyticAt ℂ (gammaRatio ∘ fun z : ℂ => (d : ℂ) * z / 4) w
+    exact (gammaRatio_analyticOnNhd_slitPlane _ hv).comp harg
 
   exact ⟨hrat, hgam⟩
 
@@ -147,7 +145,7 @@ theorem firstModeWeight_analyticOnNhd_slitPlane
       (fun z : ℂ => z) w).cpow
         analyticAt_const hw
 
-  have hl := Complex.analyticAt_clog hw
+  have hl := (analyticAt_id : AnalyticAt ℂ (fun z : ℂ => z) w).clog hw
 
   have hV :
       AnalyticAt ℂ (physicalMellinPotential ε) w := by
@@ -191,7 +189,7 @@ theorem firstModeLog_analyticOnNhd
   unfold firstModeLog
   exact
     ((analyticAt_const.mul
-      (Complex.analyticAt_clog hs)).add
+      ((analyticAt_id : AnalyticAt ℂ (fun z : ℂ => z) w).clog hs)).add
         (hrat.clog hA)).add (hgam.clog hG)
 
 /-- Exponentiation recovers the literal first
