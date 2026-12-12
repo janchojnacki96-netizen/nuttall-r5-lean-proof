@@ -157,7 +157,8 @@ theorem d8ActualStoppedH_upperOblique_eq_canonical_on_strict_sides
     rw [d7PhysicalParametrix,hNv,hFv,hFi] <;> rfl
   have hLabel : endpointCircleLensRegion true (chart z)=physicalUpperDiskLensRegion (chart z) := by
     simp [endpointCircleLensRegion,physicalUpperDiskLensRegion,endpointLensUpper]
-  have hRow := actualMellin_lensRow_eq_rawYUSRow hq τ hX c hRight hClear
+  have hRow := actualMellin_lensRow_eq_rawYUSRow hq τ hX
+    (u:=u) (h:=h) (R:=R) (lam:=lam) c hRight hClear
     (physicalUpperDiskLensRegion (chart z)) ell z
   have hH := d8ActualStoppedH_inside E Q F q p a b u h R lam d ε ρ χ c ell true hzIn hzOther.le
   have hPhysical : (H z).ofLp =

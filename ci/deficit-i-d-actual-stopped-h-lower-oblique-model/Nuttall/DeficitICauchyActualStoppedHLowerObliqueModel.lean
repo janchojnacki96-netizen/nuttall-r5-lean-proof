@@ -244,7 +244,8 @@ theorem d8ActualStoppedH_lowerOblique_eq_canonical_on_strict_sides
   have hLabel : endpointCircleLensRegion false (F false z)=physicalLowerDiskLensRegion (F false z) := by
     rw [hG]
     exact actualLowerOblique_circle_eq _ hz.2.2
-  have hRow := actualMellin_lensRow_eq_rawYUSRow hq τ hX c hRight hClear
+  have hRow := actualMellin_lensRow_eq_rawYUSRow hq τ hX
+    (u:=u) (h:=h) (R:=R) (lam:=lam) c hRight hClear
     (physicalLowerDiskLensRegion (F false z)) ell z
   have hH := d8ActualStoppedH_inside E Q F q p a b u h R lam d ε ρ χ c ell false hzIn hzOther.le
   have hPhysical : (H z).ofLp =
