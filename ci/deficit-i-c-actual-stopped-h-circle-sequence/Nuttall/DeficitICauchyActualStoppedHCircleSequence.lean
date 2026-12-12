@@ -1,6 +1,7 @@
 import Nuttall.DeficitICauchyActualStoppedHCircle
 import Nuttall.DeficitICauchyLensEndpointOffContour
 import Nuttall.DeficitID8RowNorm
+import Nuttall.DeficitIAiryActualCircleDelta
 
 /-! Same literal stopped H on the actual native circle normals.
 The finite-cell C limit is used only after D's ambient germ
