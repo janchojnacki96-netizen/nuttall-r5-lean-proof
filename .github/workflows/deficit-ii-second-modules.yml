@@ -14,54 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: A
-            module: Nuttall.DeficitIICDDiagonal
-            declarations: Nuttall.DeficitII.cd_kernel_diagonal Nuttall.DeficitII.cd_tempoY_hasDerivAt Nuttall.DeficitII.cd_kernel_tempo_diagonal Nuttall.DeficitII.cd_kernel_tempo_offdiag Nuttall.DeficitII.cd_gaugeY_hasDerivAt Nuttall.DeficitII.cd_columnKernel_congr Nuttall.DeficitII.cd_gauge_kernel_eq
-          - lane: AG
-            module: Nuttall.DeficitIICDGaugeFredholm
-            declarations: Nuttall.DeficitII.cd_c4Kernel_eq Nuttall.DeficitII.cd_gauge_kernelMatrix_det Nuttall.DeficitII.cd_tempo_leftGauge_det Nuttall.DeficitII.cd_tempo_phase_weight Nuttall.DeficitII.cd_ratio_gauged_weighted
-          - lane: CC
-            module: Nuttall.DeficitIIBetaCancellation
-            declarations: Nuttall.DeficitII.c10_off_swap Nuttall.DeficitII.c10_diagonal_conj Nuttall.DeficitII.c10_sinh_branch Nuttall.DeficitII.c10_conj_gap Nuttall.DeficitII.c10_off_real_value Nuttall.DeficitII.c10_off_real Nuttall.DeficitII.c10_diagonal_ne_zero Nuttall.DeficitII.c10_beta_cancel_D
-          - lane: CL
-            module: Nuttall.DeficitIIBetaLimit
-            declarations: Nuttall.DeficitII.c10_sinh_scale Nuttall.DeficitII.c10_derivative_norm_limit Nuttall.DeficitII.c10_beta_div_epsilon_limit Nuttall.DeficitII.c10_B_pos
-          - lane: AS
-            module: Nuttall.DeficitIILiteralMomentSplit
-            declarations: Nuttall.DeficitII.tempo_firstModeGeometry_cdMoment Nuttall.DeficitII.tempo_b9Moment_eq_contour Nuttall.DeficitII.tempo_full_integrand_split Nuttall.DeficitII.tempo_vertical_monomials_integrable Nuttall.DeficitII.tempo_vertical_moment_split Nuttall.DeficitII.tempo_vertical_matrix_split Nuttall.DeficitII.tempo_full_vertical_eq_geometry_add_B9 Nuttall.DeficitII.tempo_B9Matrix_eq_c3 Nuttall.DeficitII.tempo_B9_ratio
-          - lane: DC
-            module: Nuttall.DeficitIISaddleCenterStability
-            declarations: Nuttall.DeficitII.tempoSaddleH_im_quadratic_error
-          - lane: DA
-            module: Nuttall.DeficitIISaddleActionRadial
-            declarations: Nuttall.DeficitII.tempoSaddle_action_radial_error
-          - lane: W
-            module: Nuttall.DeficitIICorrectionWholeLine
-            declarations: Nuttall.DeficitII.correctionMoment_rectangle_eq Nuttall.DeficitII.integrable_of_continuous_invSq_B10 Nuttall.DeficitII.correctionPathDensity_integrable Nuttall.DeficitII.correction_wholeLine_eq_of_caps Nuttall.DeficitII.correctionMoment_wholeLine_eq
-          - lane: AF
-            module: Nuttall.DeficitIILiteralFullFredholm
-            declarations: Nuttall.DeficitII.tempo_B10_normalized Nuttall.DeficitII.tempo_d10F_integrable Nuttall.DeficitII.tempo_d10F_moment_eq Nuttall.DeficitII.tempo_literal_matrix_B10 Nuttall.DeficitII.tempo_full_mellin_matrix_eq Nuttall.DeficitII.tempo_literal_ratio_reproducing Nuttall.DeficitII.tempo_phase_density_eq Nuttall.DeficitII.tempo_literal_ratio_U1
-          - lane: BT0
-            module: Nuttall.DeficitIIFirstModeRawTails
-            declarations: Nuttall.DeficitII.firstModeWeighted_analyticOnNhd Nuttall.DeficitII.signed_im_mul_arg_lower Nuttall.DeficitII.firstMode_raw_exponent_re Nuttall.DeficitII.polynomial_exp_invSq Nuttall.DeficitII.firstModeWeighted_highStrip
-          - lane: BT1
-            module: Nuttall.DeficitIIFirstModeRayFarField
-            declarations: Nuttall.DeficitII.firstModeWeighted_rayData Nuttall.DeficitII.firstModeWeighted_verticalTails_farField
-          - lane: BT2
-            module: Nuttall.DeficitIIFirstModeD7FarField
-            declarations: Nuttall.DeficitII.firstMode_weightedSource_integrable Nuttall.DeficitII.firstMode_source_D7_farField
-          - lane: CG0
-            module: Nuttall.DeficitIISaddleGaussian
-            declarations: Nuttall.DeficitII.c12_half_sq Nuttall.DeficitII.c12_half_re_pos Nuttall.DeficitII.c12_positive_square_unique Nuttall.DeficitII.c12_gaussian_normalized Nuttall.DeficitII.c12_gaussian_integrable Nuttall.DeficitII.c12_gaussian_norm Nuttall.DeficitII.c12_gaussian_norm_integral
-          - lane: CG1
-            module: Nuttall.DeficitIISaddleGaussianError
-            declarations: Nuttall.DeficitII.c12_amplitude_phase_error Nuttall.DeficitII.c12_effective_amplitude Nuttall.DeficitII.c12_gaussian_tail Nuttall.DeficitII.c12_window_vs_full Nuttall.DeficitII.c12_saddle_error
-          - lane: CG2
-            module: Nuttall.DeficitIISaddleWindowMass
-            declarations: Nuttall.DeficitII.c12_vertical_deriv Nuttall.DeficitII.c12_vertical_jacobian Nuttall.DeficitII.c12_jacobian_theta Nuttall.DeficitII.c12_phase_factor Nuttall.DeficitII.c12_contour_factor Nuttall.DeficitII.c12_model_at_curvature Nuttall.DeficitII.c12_factored_integrable
-          - lane: CG3
-            module: Nuttall.DeficitIISaddleMassReflection
-            declarations: Nuttall.DeficitII.c12_vertical_reflection Nuttall.DeficitII.c12_window_reflection Nuttall.DeficitII.c12_jacobian_real Nuttall.DeficitII.c12_contour_reflection Nuttall.DeficitII.c12_reflected_mass_error
+          - lane: DX0
+            module: Nuttall.DeficitIISaddleActionLift
+            declarations: Nuttall.DeficitII.tempoSaddle_lifted_phase_radial
+          - lane: DX1
+            module: Nuttall.DeficitIISaddleJointBranch
+            declarations: Nuttall.DeficitII.tempoSaddle_joint_branch
+          - lane: DX2
+            module: Nuttall.DeficitIISaddleActionFactor
+            declarations: Nuttall.DeficitII.tempoSaddle_action_factor Nuttall.DeficitII.tempoSaddle_action_remainder_analytic Nuttall.DeficitII.tempoSaddle_remainder_uniform_C1
     steps:
       - uses: actions/checkout@v4
         with:
