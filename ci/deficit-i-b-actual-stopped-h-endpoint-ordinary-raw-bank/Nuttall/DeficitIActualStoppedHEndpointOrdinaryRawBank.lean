@@ -63,9 +63,11 @@ theorem actual_stopped_H_endpoint_eventually_fixed_raw_bank
   have hA : ContinuousAt A w := (Complex.continuousAt_arg hSlit).comp hF
   have hf₀ : F tip w ≠ 0 := (Complex.mem_slitPlane_iff_arg.mp hSlit).2
   have hP : 0 < ‖F tip w‖^2 := pow_pos (norm_pos_iff.mpr hf₀) 2
-  have hN : ContinuousAt (fun z : ℂ => ‖F tip z‖^2) w := hF.norm.pow 2
-  have hBT : ContinuousAt T (‖F tip w‖^2) := lensTurnAngleAtSq_continuousAt_pos ρ Q.c₁ Q.C₁ hP
-  have hB : ContinuousAt B w := hBT.comp hN
+  let N : ℂ → ℝ := fun z => ‖F tip z‖^2
+  have hN : ContinuousAt N w := hF.norm.pow 2
+  have hBT : ContinuousAt T (N w) := lensTurnAngleAtSq_continuousAt_pos ρ Q.c₁ Q.C₁ hP
+  have hB' : ContinuousAt (T ∘ N) w := hBT.comp hN
+  have hB : ContinuousAt B w := hB'
   let Bneg : ℂ → ℝ := fun z => -B z
   have hNB : ContinuousAt Bneg w := by
     exact ((continuous_neg : Continuous (fun x : ℝ => -x)).continuousAt :
