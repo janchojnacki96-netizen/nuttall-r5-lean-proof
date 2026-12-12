@@ -9,7 +9,7 @@ open PhysicalPhaseAdapter LowerEndpointGraph Airy Airy.Saddle
 open scoped Topology Matrix ComplexConjugate
 noncomputable section
 
-set_option maxHeartbeats 1400000 in
+set_option maxHeartbeats 3000000 in
 /-- At either genuine physical tip the literal stopped H has exactly
 the older factorization used for the half-power bound: same Y,
 coefficient, normalization, half-weights, true upper exit decision,
@@ -26,7 +26,7 @@ theorem actual_stopped_H_inside_eq_tip_factorization
     let wM := if tip then w else conj w
     let l := F true wM
     let θ := l.arg
-    let z := (((q:ℝ)^(2/3:ℝ)):ℂ)*l
+    let z := (Real.rpow (q:ℝ) (2/3:ℝ) : ℂ)*l
     let sector := d7CircleTableSector θ
     let dinf := szegoInfinity a b χ (deriv χ) (weightLog d)
     let D := szegoFunction a b χ (deriv χ) (weightLog d) wM
@@ -62,6 +62,7 @@ theorem actual_stopped_H_inside_eq_tip_factorization
     · have hp := hExit.mp rfl
       simp [hp]
   have hPU : actualD7UpperCircleValue (q:ℝ) ρ a b d χ (deriv χ) (F true) φ wM=P := by
+    unfold actualD7UpperCircleValue
     change d7ShiftExit (decide (physicalSameRadiusExitWedge (F true) (cartPoint a b) I 1 (2*ρ) wM))
       (d7PhysicalParametrix (actualD7OuterUnit a b d χ (deriv χ) wM) (actualD7HalfWeightUnit d wM)
         sector z θ) (d7ExitCoefficient (Complex.exp (weightLog d wM)) (φ wM) (q:ℝ))=P

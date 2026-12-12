@@ -85,6 +85,6 @@ O	Nuttall/DeficitICauchyCommonTipRow.lean	5f5dbd48ae61590a47eb2aebe7234d6545c562
 O	Nuttall/DeficitICauchyCommonTipRowBound.lean	08e8cf1ce0bcc0c259f54b7db0ed2eb5ea1b2367	ci/deficit-i-common-tip/B/Nuttall/DeficitICauchyCommonTipRowBound.lean
 O	Nuttall/DeficitICauchyCommonTipChart.lean	1516e95da12f87510d22968275085ea0f9715f8e	ci/deficit-i-b-joined-tip-chart/Nuttall/DeficitICauchyCommonTipChart.lean
 O	Nuttall/DeficitIPhysicalY2TipBound.lean	76b7a09c158e4c5b8184e238f36d9f0eaf23b976	ci/deficit-i-b-y2-tip-bound/Nuttall/DeficitIPhysicalY2TipBound.lean
-O	Nuttall/DeficitIPhysicalY2TipChartInputs.lean	fe0919c655f106fdb7be657bf3b624221f45d698	ci/deficit-i-b-y2-tip-chart-inputs/Nuttall/DeficitIPhysicalY2TipChartInputs.lean
+O	Nuttall/DeficitIPhysicalY2TipChartInputs.lean	a942e95fcacee4a8f4fc8dd1c3f84b45b7ab19bc	ci/deficit-i-b-y2-tip-chart-inputs-compatible/Nuttall/DeficitIPhysicalY2TipChartInputs.lean
 O	Nuttall/DeficitIPhysicalY2ClosedZeroTip.lean	a364ddec06bb46fce45f5a00f8586fc06bae81e7	ci/deficit-i-b-y2-closed-zero-tip/Nuttall/DeficitIPhysicalY2ClosedZeroTip.lean
 O	Nuttall/DeficitIPhysicalHomogeneousYClosedZeroTipCap.lean	c153758f73a6dc83a3fe132ca1bc7ecce517c396	ci/deficit-i-b-actual-homogeneous-y-closed-zero-tip-cap/Nuttall/DeficitIPhysicalHomogeneousYClosedZeroTipCap.lean
