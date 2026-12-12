@@ -46,7 +46,7 @@ theorem firstMode_cdMoment_eq_B11
     funext y
 
     simp [physicalMomentDensity,
-      firstModeMonomialDensity] <;> first | trivial | ring
+      firstModeMonomialDensity] <;> ring <;> exact Or.inl True.intro
 
   rw [tempo_firstModeGeometry_cdMoment]
 

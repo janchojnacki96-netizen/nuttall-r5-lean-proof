@@ -175,7 +175,7 @@ theorem tempoSaddle_curvature_errors
 
   · have hNi : N.im = 2 * B * e * Q.re := by
       unfold N
-      simp [Complex.mul_re, Complex.mul_im] <;> ring
+      simp [Complex.mul_re, Complex.mul_im] <;> ring <;> exact Or.inl True.intro
 
     have hlin :
         N.im - 2 * e =
@@ -225,7 +225,7 @@ theorem tempoSaddle_curvature_positive
     nlinarith only [hlo, hEe]
 
   have hge : 1 ≤ 2 * B * Q.re :=
-    (mul_le_mul_right₀ he).mp hmul
+    (le_of_mul_le_mul_right hmul he)
 
   have hpos : 0 < 2 * B := by positivity
 

@@ -101,10 +101,14 @@ structure TempoA14Analytic
     (q : ℕ) (hq : 0 < q) (t₀ : ℝ)
     (u : ℕ → ℝ) (M c : ℝ) where
 
-  phase phase' : ℝ → ℝ
-  theta theta' : Fin 5 → ℝ → ℝ
+  phase : ℝ → ℝ
+  phase' : ℝ → ℝ
+  theta : Fin 5 → ℝ → ℝ
+  theta' : Fin 5 → ℝ → ℝ
   center : Fin 5 → ℝ
-  C κ κA : ℝ
+  C : ℝ
+  κ : ℝ
+  κA : ℝ
 
   C_nonneg : 0 ≤ C
   κ_pos : 0 < κ
@@ -149,7 +153,9 @@ structure TempoA14Analytic
   nonzero : ∀ j, ∀ e ∈ tempoA14Window q (center j),
     tempoA14Den q (tempoA14Rank t₀ u q j) c e ≠ 0
 
-  amp beta err : Fin 5 → ℝ → ℝ
+  amp : Fin 5 → ℝ → ℝ
+  beta : Fin 5 → ℝ → ℝ
+  err : Fin 5 → ℝ → ℝ
 
   model : ∀ j, ∀ e ∈ tempoA14Window q (center j),
     (tempoA14Q q (tempoA14Rank t₀ u q j) c e).re =

@@ -230,7 +230,7 @@ theorem tempoB5_integral_joint_analytic :
       AnalyticAt ℂ T tempoB5Base := by
     have hi : AnalyticAt ℂ (fun x : TempoB5Input => x) tempoB5Base := analyticAt_id
     have hc : AnalyticAt ℂ (fun _ : TempoB5Input => tempoB5Base) tempoB5Base := analyticAt_const
-    exact (hi.sub hc).const_smul (3 : ℂ)
+    exact (hi.sub hc).const_smul (c := (3 : ℂ))
 
   have hT0 : T tempoB5Base = 0 := by
     simp [T]
@@ -238,8 +238,8 @@ theorem tempoB5_integral_joint_analytic :
   have hGT :
       AnalyticAt ℂ (fun x => G (T x))
         tempoB5Base := by
-    apply AnalyticAt.comp _ hT
-    rwa [hT0]
+    have hG' : AnalyticAt ℂ G (T tempoB5Base) := hT0.symm ▸ hG
+    exact hG'.comp hT
 
   apply hGT.congr
 
@@ -263,8 +263,7 @@ theorem tempoB5_integral_joint_analytic :
 
     dsimp [T, D, tempoB5Base, d13D0]
 
-    simp only [Pi.smul_apply, Pi.sub_apply,
-      smul_eq_mul]
+    try simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
 
     field_simp [d13D0_ne s, d13D0] <;> ring
 

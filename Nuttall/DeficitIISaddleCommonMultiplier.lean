@@ -33,7 +33,7 @@ theorem tempoSaddle_common_multiplier_bounds
   have hbound :
       ∀ᶠ x in 𝓝 (p0, (0 : ℂ)), ‖H x‖ < 2 :=
     Filter.Tendsto.eventually_lt_const
-      (by rw [hzero, norm_one]; norm_num)
+      (show ‖H (p0, (0 : ℂ))‖ < (2 : ℝ) by rw [hzero, norm_one]; norm_num)
       hH.continuousAt.norm
 
   have hdbound :
@@ -78,7 +78,7 @@ theorem tempoSaddle_common_multiplier_bounds
 
   calc
     _ ≤ ‖fderiv ℂ H (p, t)‖ *
-        ‖(0, 1 : P × ℂ)‖ :=
+        ‖((0 : P), (1 : ℂ))‖ :=
       (fderiv ℂ H (p, t)).le_opNorm _
     _ = ‖fderiv ℂ H (p, t)‖ := by
       simp [Prod.norm_def]
@@ -92,9 +92,9 @@ theorem tempoSaddle_uniform_H_difference
       AnalyticAt ℂ H v ∧ ‖deriv H v‖ ≤ M) :
     ‖H t - H 0‖ ≤ M * ‖t‖ := by
 
+  have hc : Convex ℝ (ball (0 : ℂ) r) := convex_ball _ _
   have hh :=
-    (convex_ball (0 : ℂ) r)
-      .norm_image_sub_le_of_norm_hasDerivWithin_le
+    hc.norm_image_sub_le_of_norm_hasDerivWithin_le
         (fun v hv =>
           (hH v hv).1.differentiableAt.hasDerivAt
             .hasDerivWithinAt)

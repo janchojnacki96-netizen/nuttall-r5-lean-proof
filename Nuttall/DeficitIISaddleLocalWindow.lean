@@ -104,7 +104,7 @@ theorem tempoSaddleWindowRoot_hasDerivAt
   have hsq :
       HasDerivAt (fun v : ℂ => Z v ^ 2)
         (2 * Z t * deriv Z t) t := by
-    simpa using hd.pow 2
+    simpa only [Pi.pow_apply, Nat.cast_ofNat, pow_one] using hd.pow 2
 
   have heq :
       (fun v : ℂ => v) =ᶠ[𝓝 t]
@@ -173,8 +173,7 @@ theorem tempoSaddleWindowAction_hasDerivAt
         (fun v : ℂ => c * (A + Complex.I * v))
         (c * Complex.I) t := by
     simpa using
-      (((hasDerivAt_id' t).const_mul Complex.I)
-        .const_add A).const_mul c
+      ((((hasDerivAt_id' t).const_mul Complex.I).const_add A).const_mul c)
 
   have hh := (hPhi.comp t hZ).sub hlin
 
@@ -227,8 +226,7 @@ theorem tempoSaddleWindow_curvature
         ((1 / (2 * z)) * H (z ^ 2) +
           z * deriv H (z ^ 2)) (z ^ 2) := by
 
-    simpa [tempoSaddleWindowRate,
-      tempoSaddleWindowRoot_center] using hd
+    simpa only [tempoSaddleWindowRate, tempoSaddleWindowRoot_center] using hd
 
   rw [hRate.deriv]
   field_simp [hz, Complex.I_ne_zero] <;> ring
@@ -336,7 +334,7 @@ theorem tempoSaddleWindow_rate_bound
       _ ≤ ((K + B) * e) * M + B * e := by
         rw [Complex.norm_mul,
           Complex.norm_of_nonneg hBe.le]
-        exact add_le_add_right
+        exact add_le_add_left
           (mul_le_mul hZn (hH t htH).2
             (norm_nonneg _) (by positivity)) _
       _ = _ := by ring
