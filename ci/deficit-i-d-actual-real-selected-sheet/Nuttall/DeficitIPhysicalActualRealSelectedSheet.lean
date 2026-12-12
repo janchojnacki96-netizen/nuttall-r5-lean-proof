@@ -71,8 +71,10 @@ theorem physical_selectedRootSheet_far_right_real_slit
     change (T (x:ℂ)).im= -(T (x:ℂ)).im at HH
     linarith only [HH]
   have hSq : (T (x:ℂ)).re^2=(x-a)^2+b^2 := by
-    have h := congrArg Complex.re (curvedRoot_square hN₁ hN₂)
-    change (T (x:ℂ)^2).re=(((x:ℂ)-cartPoint a b)*((x:ℂ)-cartPoint a (-b))).re at h
+    have hRootSq : T (x:ℂ)^2=((x:ℂ)-cartPoint a b)*((x:ℂ)-cartPoint a (-b)) :=
+      curvedRoot_square (χ := χ) hN₁ hN₂
+    have h : (T (x:ℂ)^2).re=(((x:ℂ)-cartPoint a b)*((x:ℂ)-cartPoint a (-b))).re :=
+      congrArg Complex.re hRootSq
     simp only [pow_two,Complex.mul_re,hTIm,zero_mul,sub_zero,Complex.sub_re,
       Complex.sub_im,Complex.ofReal_re,Complex.ofReal_im,cartPoint_re,cartPoint_im,zero_sub] at h
     nlinarith only [h]
