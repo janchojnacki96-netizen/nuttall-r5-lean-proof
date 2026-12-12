@@ -69,7 +69,7 @@ theorem actual_stopped_H_middle_and_splice_local_geometry
     rw [hu]
     exact d8ActualStoppedH_upperSeam_matches_raw_even_when_switches E Q F F₁ F₂ Z₁ χ DU hχU
       hρ hSmall hTiny hOffset hCentral' hOrder n p a b u h R lam d ε c ell
-  have hy' : y∈Ioo yL yU := ⟨lt_of_le_of_ne hy.1 hl.symm,lt_of_le_of_ne hy.2 hu⟩
+  have hy' : y∈Ioo yL yU := ⟨lt_of_le_of_ne hy.1 (Ne.symm hl),lt_of_le_of_ne hy.2 hu⟩
   refine Or.inl ⟨hy',?_⟩
   filter_upwards [Ioo_mem_nhds hy'.1 hy'.2] with t ht
   have ht' : t∈Icc (yRefL+w) (-(yRefU+w)) := by
@@ -83,6 +83,8 @@ theorem actual_stopped_H_middle_and_splice_local_geometry
   have hM : 0<Q.M := by unfold Scales.M; positivity [Q.U_pos,Q.μ_pos]
   have hPos : 0<(min (Q.c₁/Q.M) 1)*ρ :=
     mul_pos (lt_min (div_pos Q.c₁_pos hM) zero_lt_one) hρ.1
+  change (min (Q.c₁/Q.M) 1)*ρ ≤ sideSign false*(g false t-χ t) at hLo
+  change (min (Q.c₁/Q.M) 1)*ρ ≤ sideSign true*(g true t-χ t) at hHi
   have hsL : (min (Q.c₁/Q.M) 1)*ρ ≤ -(g false t-χ t) := by
     simpa only [sideSign,Bool.false_eq_true,if_false,neg_one_mul] using hLo
   have hsR : (min (Q.c₁/Q.M) 1)*ρ ≤ g true t-χ t := by
