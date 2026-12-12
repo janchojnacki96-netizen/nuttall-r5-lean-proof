@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-actual-native-circle-h-family-of-radius/closure.tsv"
-          test "$(git hash-object "$manifest")" = 7c991b4df5f3509334c772c05b6b9372b1f96a09
+          test "$(git hash-object "$manifest")" = dd2c16b0324b9ad2d5a23043508fa2ffcdd1bdd3
           test "$(wc -l < "$manifest")" = 849
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -96,9 +96,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
-          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-7c991b4df5f3509334c772c05b6b9372b1f96a09
+          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-dd2c16b0324b9ad2d5a23043508fa2ffcdd1bdd3
           restore-keys: |
-            deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-55b80d9674ac8ab33a39b7fcefdc9ea3da61f217
+            deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-7c991b4df5f3509334c772c05b6b9372b1f96a09
             deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
             deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
@@ -139,4 +139,4 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .lake/build
-          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-7c991b4df5f3509334c772c05b6b9372b1f96a09
+          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-dd2c16b0324b9ad2d5a23043508fa2ffcdd1bdd3
