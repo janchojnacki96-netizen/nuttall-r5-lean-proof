@@ -82,7 +82,7 @@ theorem physical_closed_height_graph_band_rows
     · intro i y hy
       change (cartPoint (f y) y).im∈Icc a b ∧ (cartPoint (f y) y).re=f (cartPoint (f y) y).im
       simp only [cartPoint_im,cartPoint_re]
-      exact ⟨Ioo_subset_Icc_self (hIn y hy),rfl⟩
+      exact ⟨Ioo_subset_Icc_self (hIn y hy),True.intro⟩
     · intro z hz _
       exact ⟨0,hz.2,fun i _ => Subsingleton.elim i 0⟩
   · refine ⟨⟨0,fun i => i.elim0,fun i => i.elim0,fun i => i.elim0,?_,?_,?_⟩⟩
@@ -117,7 +117,7 @@ theorem actual_short_original_vertical_eq_height_graph
     change (A+(E tip).o*(t:ℂ)).im∈Icc l u ∧ (A+(E tip).o*(t:ℂ)).re=A.re
     rw [hOut]
     cases tip
-    · have hp : (A+(-I)*(t:ℂ)).im=A.im-t := by simp [Complex.add_im,Complex.mul_im]
+    · have hp : (A+(-I)*(t:ℂ)).im=A.im-t := by simp [Complex.add_im,Complex.mul_im,sub_eq_add_neg]
       have hr : (A+(-I)*(t:ℂ)).re=A.re := by simp [Complex.add_re,Complex.mul_re]
       have hh : (A+(-I)*(t:ℂ)).im∈Icc (A.im-ρ) A.im := by
         rw [hp]

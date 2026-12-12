@@ -147,24 +147,25 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
           · intro he
             have hs : h g.1=z.im := by rw [he]; exact hinv.2
             rcases le_total (h g.1) (h g.2) with hle|hle
-            · have hh := hz'.1
+            · have hh : min (h g.1) (h g.2) < z.im := hz'.1
               rw [min_eq_left hle,hs] at hh
               exact (lt_irrefl _) hh
-            · have hh := hz'.2
+            · have hh : z.im < max (h g.1) (h g.2) := hz'.2
               rw [max_eq_left hle,hs] at hh
               exact (lt_irrefl _) hh
           · intro he
             have hs : h g.2=z.im := by rw [←he]; exact hinv.2
             rcases le_total (h g.1) (h g.2) with hle|hle
-            · have hh := hz'.2
+            · have hh : z.im < max (h g.1) (h g.2) := hz'.2
               rw [max_eq_right hle,hs] at hh
               exact (lt_irrefl _) hh
-            · have hh := hz'.1
+            · have hh : min (h g.1) (h g.2) < z.im := hz'.1
               rw [min_eq_right hle,hs] at hh
               exact (lt_irrefl _) hh
         exact ⟨inv z.im,hu,Complex.ext hx.symm hinv.2⟩
     · intro y hy
-      have yy := (hB y hy k).2 hActB'
+      have yy : y ∈ Ioo (min (h g.1) (h g.2)) (max (h g.1) (h g.2)) :=
+        (hB y hy k).2 hActB'
       obtain ⟨hinv,he⟩ := hR y (Ioo_subset_Icc_self yy)
       have hu : inv y ∈ Ioo g.1 g.2 := by
         constructor

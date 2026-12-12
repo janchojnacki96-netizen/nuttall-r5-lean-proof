@@ -35,9 +35,11 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
       ∀ i : Fin rows.count, ∃ (l r : ℝ) (inv : ℝ → ℝ),
         a ≤ l ∧ l < r ∧ r ≤ b ∧ h l ∈ H ∧ h r ∈ H ∧
         Disjoint (Ioo l r) (h ⁻¹' H) ∧
+        (StrictMonoOn h (Icc l r) ∨ StrictAntiOn h (Icc l r)) ∧
         ∀ y ∈ Ioo lo hi,
           inv y ∈ Ioo l r ∧ h (inv y) = y ∧
           A₀.point (inv y) = cartPoint (rows.X i y) y ∧
+          rows.X₁ i y = (A₀.tangent (inv y)).re / (A₀.tangent (inv y)).im ∧
           (A₀.tangent (inv y)).im ≠ 0 ∧
           HasDerivAt inv ((A₀.tangent (inv y)).im)⁻¹ y := by
   intro γ h J hMF hFirst hLast hStat
@@ -94,9 +96,8 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
   have hIm (s : ℝ) (hs : s∈J) : HasDerivAt h (V s).im s := by
     simpa only [h,γ,Function.comp_def,Complex.imCLM_apply] using
       Complex.imCLM.hasFDerivAt.comp_hasDerivAt s (hJet0 s hs)
-  have hGraphData (g : ℝ×ℝ) (hg : g∈G) :=
-    physical_monotone_height_piece_graph ((hG g).mp hg).2.2.1.le (hC.mono (hSub g hg))
-      (strict_height_on_each_critical_gap
+  have hDirection (g : ℝ×ℝ) (hg : g∈G) :=
+      strict_height_on_each_critical_gap
         (Complex.continuous_im.comp_continuousOn (hC.mono (hSub g hg)))
         (by
           have hD : ContinuousOn (fun s => (V s).im) (Ioo g.1 g.2) :=
@@ -105,13 +106,18 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
           exact hD.congr (fun s hs => (hIm s (hSub g hg (Ioo_subset_Icc_self hs))).deriv))
         (fun t ht => by
           rw [(hIm t (hSub g hg (Ioo_subset_Icc_self ht))).deriv]
-          exact hNo g hg t ht))
+          exact hNo g hg t ht)
+  have hGraphData (g : ℝ×ℝ) (hg : g∈G) :=
+    physical_monotone_height_piece_graph ((hG g).mp hg).2.2.1.le (hC.mono (hSub g hg))
+      (hDirection g hg)
   have hA (g : ℝ×ℝ) (hg : g∈A) : Icc g.1 g.2⊆J ∧
       ∃ x x₁ x₂ inv : ℝ→ℝ,
         (∀ y∈Ioo lo hi, HasDerivAt x (x₁ y) y ∧ HasDerivAt x₁ (x₂ y) y) ∧
         (∀ z : ℂ, z.im∈Ioo lo hi → (z∈γ '' Ioo g.1 g.2 ↔ z.re=x z.im)) ∧
         (∀ y ∈ Ioo lo hi, inv y ∈ Ioo g.1 g.2 ∧ h (inv y) = y ∧
-          A₀.point (inv y) = cartPoint (x y) y ∧ (A₀.tangent (inv y)).im ≠ 0 ∧
+          A₀.point (inv y) = cartPoint (x y) y ∧
+          x₁ y = (A₀.tangent (inv y)).re / (A₀.tangent (inv y)).im ∧
+          (A₀.tangent (inv y)).im ≠ 0 ∧
           HasDerivAt inv ((A₀.tangent (inv y)).im)⁻¹ y) := by
     have hgG := ((hAct g).mp hg).1
     let k : (G:Set (ℝ×ℝ)) := ⟨g,hgG⟩
@@ -141,24 +147,25 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
           · intro he
             have hs : h g.1=z.im := by rw [he]; exact hinv.2
             rcases le_total (h g.1) (h g.2) with hle|hle
-            · have hh := hz'.1
+            · have hh : min (h g.1) (h g.2) < z.im := hz'.1
               rw [min_eq_left hle,hs] at hh
               exact (lt_irrefl _) hh
-            · have hh := hz'.2
+            · have hh : z.im < max (h g.1) (h g.2) := hz'.2
               rw [max_eq_left hle,hs] at hh
               exact (lt_irrefl _) hh
           · intro he
             have hs : h g.2=z.im := by rw [←he]; exact hinv.2
             rcases le_total (h g.1) (h g.2) with hle|hle
-            · have hh := hz'.2
+            · have hh : z.im < max (h g.1) (h g.2) := hz'.2
               rw [max_eq_right hle,hs] at hh
               exact (lt_irrefl _) hh
-            · have hh := hz'.1
+            · have hh : min (h g.1) (h g.2) < z.im := hz'.1
               rw [min_eq_right hle,hs] at hh
               exact (lt_irrefl _) hh
         exact ⟨inv z.im,hu,Complex.ext hx.symm hinv.2⟩
     · intro y hy
-      have yy := (hB y hy k).2 hActB'
+      have yy : y ∈ Ioo (min (h g.1) (h g.2)) (max (h g.1) (h g.2)) :=
+        (hB y hy k).2 hActB'
       obtain ⟨hinv,he⟩ := hR y (Ioo_subset_Icc_self yy)
       have hu : inv y ∈ Ioo g.1 g.2 := by
         constructor
@@ -175,8 +182,9 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
       have huJ := hSub g hgG (Ioo_subset_Icc_self hu)
       have hp : A₀.point (inv y) = γ (inv y) := (hPoint huJ).symm
       have hv : A₀.tangent (inv y) = V (inv y) := (hVelocity huJ).symm
-      refine ⟨hu,he,hp.trans ?_,?_,?_⟩
+      refine ⟨hu,he,hp.trans ?_,?_,?_,?_⟩
       · exact Complex.ext (by rw [cartPoint_re] <;> rfl) (by rw [cartPoint_im]; exact he)
+      · rw [hv]
       · rw [hv]
         exact hNo g hgG (inv y) hu
       · rw [hv]
@@ -247,7 +255,7 @@ theorem actual_bounded_native_source_height_band_rows_with_fragments
     let g := take i
     have hg := (hG g.1).mp ((hAct g.1).mp g.2).1
     refine ⟨g.1.1,g.1.2,Inv g,(hSJ _ hg.1).1,hg.2.2.1,
-      (hSJ _ hg.2.1).2,hSE _ hg.1,hSE _ hg.2.1,?_,?_⟩
+      (hSJ _ hg.2.1).2,hSE _ hg.1,hSE _ hg.2.1,?_,hDirection g.1 ((hAct g.1).mp g.2).1,?_⟩
     · exact Set.disjoint_left.mpr (fun t ht htH =>
         Set.disjoint_left.mp hg.2.2.2 ht
           (hMF.mem_toFinset.mpr ⟨(hSub g.1 ((hAct g.1).mp g.2).1) (Ioo_subset_Icc_self ht),htH⟩))
