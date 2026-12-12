@@ -33,7 +33,7 @@ theorem tempo_B10_normalized
     ∀ j : ℕ,
       let γ := correctionPoint b xstar ε χ
       let τ : ℝ → ℂ := fun y =>
-        (deriv (correctionX b xstar ε χ) y : ℂ)+I
+        ((deriv (correctionX b xstar ε χ) y : ℝ) : ℂ)+I
       Integrable (fun y : ℝ => (γ y)^j *
         tempoContourDensity γ τ (tempoB9Weight q d ε) y) ∧
       tempoB9Moment q j d ε γ τ =
@@ -153,10 +153,10 @@ theorem tempo_literal_matrix_B10
     TempoLiteralMatrixReceipt q d ε x₀
       (tempoD10Functional q d ε a b χ hI)
       (correctionPoint b xstar ε χ)
-      (fun y => (deriv (correctionX b xstar ε χ) y : ℂ)+I) := by
+      (fun y => ((deriv (correctionX b xstar ε χ) y : ℝ) : ℂ)+I) := by
   intro ε d hguard hcap hlip hlo hhi hI hTransport
   let γ := correctionPoint b xstar ε χ
-  let τ : ℝ → ℂ := fun y => (deriv (correctionX b xstar ε χ) y : ℂ)+I
+  let τ : ℝ → ℂ := fun y => ((deriv (correctionX b xstar ε χ) y : ℝ) : ℂ)+I
   have B (j : ℕ) : Integrable (fun y : ℝ => (γ y)^j *
       tempoContourDensity γ τ (tempoB9Weight q d ε) y) ∧
       tempoB9Moment q j d ε γ τ = tempoB9Moment q j d ε

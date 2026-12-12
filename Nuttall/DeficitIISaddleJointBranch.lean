@@ -65,7 +65,7 @@ theorem tempoSaddle_joint_branch
         (𝕜 := ℝ) (p := x0)).mul
           hQ.hasStrictFDerivAt
 
-    simpa [x0, hH0, Pi.mul_def] using hh
+    simpa [x0, hH0, Pi.mul_def, zero_smul] using hh
 
   let i := ContinuousLinearEquiv.refl ℝ TempoParamSpace
 
@@ -137,8 +137,10 @@ theorem tempoSaddle_joint_branch
     fun p => U.symm (T p)
 
   have hG : AnalyticAt ℝ G p0 := by
-    apply AnalyticAt.comp _ hT
-    simpa only [hT0] using hInv
+    have hInvT : AnalyticAt ℝ (fun x : TempoParamSpace => U.symm x) (T p0) := by
+      rw [hT0]
+      exact hInv
+    exact hInvT.comp hT
 
   let z : TempoParam → ℂ := fun p => (G p).2
 

@@ -52,7 +52,7 @@ theorem c12_jacobian_real :
       Complex.I /
         (2 * (Real.pi : ℂ) * Complex.I) := by
   rw [c12_vertical_jacobian]
-  simp
+  simp only [map_inv₀, Complex.conj_ofReal]
 
 /-- Actual lower contour mass is the conjugate
 of the upper contour mass.
