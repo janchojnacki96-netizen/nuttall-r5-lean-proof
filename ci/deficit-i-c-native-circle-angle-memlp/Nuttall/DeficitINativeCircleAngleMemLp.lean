@@ -66,8 +66,8 @@ theorem CauchyLensEndpointAssemblyData.cell_memLp_row_of_D8_angular
       volume.restrict (Icc 0 (E.cellLen i))
     exact Measure.restrict_congr_set Ioo_ae_eq_Icc
   rw [hOpen] at hCore
-  have hF : MemLp (fun s : ℝ => f (A.point s)) 2 (volume.restrict A.support) := by
-    apply MeasureTheory.MemLp.congr hCore
+  have hfEq : (fun s : ℝ => f (γ (θ s))) =ᵐ[volume.restrict A.support]
+      (fun s : ℝ => f (A.point s)) := by
     filter_upwards [ae_restrict_mem (μ:=volume) A.support_measurable] with s hs
     have hs₀ : s∈E.support (.inl i) := hAS ▸ hs
     have hP : A.point s=E.point (.inl i) s := E.analyticSource_point (.inl i) hs₀
@@ -77,6 +77,8 @@ theorem CauchyLensEndpointAssemblyData.cell_memLp_row_of_D8_angular
     rw [hP,hEq]
     apply congrArg f
     cases upper <;> exact hC.symm
+  have hF : MemLp (fun s : ℝ => f (A.point s)) 2 (volume.restrict A.support) :=
+    (memLp_congr_ae hfEq).1 hCore
   let J : (Fin 2 → ℂ) →L[ℂ] D8Row :=
     (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin 2 => ℂ)).symm.toContinuousLinearMap
   exact J.comp_memLp' hF
