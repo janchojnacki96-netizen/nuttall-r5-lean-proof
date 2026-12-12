@@ -212,10 +212,15 @@ theorem exists_d10_actual_stopped_boundary_of_same_physical_data
     linarith only [h,hρC]
   have hSep (tip : Bool) : 2*ρ<‖(E tip).chart.tip-(E (!tip)).chart.tip‖ :=
     (mul_lt_mul_of_pos_left hρb (by norm_num : (0:ℝ)<2)).trans_le (hTips tip)
+  have hγ (tip : Bool) (θ : ℝ) :
+      γC tip θ=(if tip then cauchyD8UpperCircle a b ρ else cauchyD8LowerCircle a b ρ) θ := by
+    cases tip <;> rfl
   have hCircleK (tip : Bool) := d8ActualStoppedH_circle_input_of_ordinary
     E Q F F₁ F₂ (fun tip => (D tip).Z₁) n p a b u h R lam d ε ρ χ c ell tip circle (hCC tip)
     (hCircleTip tip) (hRad tip) hρ.1 hρE hρR hWidth hLower hUpper hOrder (hSep tip) hUC hCutρ
-    κ hκ (hCircleOrd tip) (hCircleLp tip).1 (hCircleLp tip).2
+    κ hκ (hCircleOrd tip)
+    (by simpa only [S,P,φ,μC,hγ] using (hCircleLp tip).1)
+    (by simpa only [S,μC,hγ] using (hCircleLp tip).2)
   have hLips := d8ActualStoppedLip_inputs_of_same_physical_supports (R:=R) (lam:=lam)
     E Q F F₁ F₂ Lc N W hn t hX c D C hZ hF hChartA hTip hCutSlit hρ hρb hρE hDepth hWidth hOrder
     hTips hCL hCU hLower hUpper hAxis hdlo hdhi hLarge hSmall hClear hCollarStop stop hStop₀ hStop
