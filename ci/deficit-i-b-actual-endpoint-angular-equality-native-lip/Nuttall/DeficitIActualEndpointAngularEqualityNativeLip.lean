@@ -42,7 +42,8 @@ theorem actual_endpoint_angular_equality_mem_stopped_native_lip
     w ∈ (d8StoppedCollarCarrier E false right ∪ d8StoppedCollarCarrier E true right) ∪
       ⋃ j, (M j).closedSource := by
   intro side start stop hStart0 hStart₁ hExit hStop₀ hStop₁ hStopY
-  have hCρ : 0 ≤ Q.C₁*ρ := mul_nonneg Q.C₁_pos.le hρ.1.le
+  have hC₁ : 0 < Q.C₁ := by linarith only [Q.c₁_pos,hSmall]
+  have hCρ : 0 ≤ Q.C₁*ρ := mul_nonneg hC₁.le hρ.1.le
   have hRadEnd : Q.C₁*ρ ≤ Q.S := by
     linarith only [hCρ,hStop₀,hStop₁]
   have hRad := actual_inverse_lensRay_radius_strictMono D side hdhi hCρ hRadEnd
