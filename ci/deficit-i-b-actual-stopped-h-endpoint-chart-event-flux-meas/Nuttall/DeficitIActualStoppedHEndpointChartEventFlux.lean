@@ -138,8 +138,13 @@ theorem actual_stopped_H_endpoint_chart_horizontal_event_common_flux
         else Rw none (P y x)) := by
       funext x
       rw [hJ _ (hy x x.property)]
-      dsimp only [lab,endpointTwoLipAngularRegion,g,c]
-      split <;> simp_all
+      change Rw (if c (P y x)<g (P y x) then some tip
+          else if g (P y x)< -c (P y x) then some (!tip) else none) (P y x) = _
+      by_cases hUp : c (P y x)<g (P y x)
+      · simp only [if_pos hUp]
+      · by_cases hDn : g (P y x)< -c (P y x)
+        · simp only [if_neg hUp,if_pos hDn]
+        · simp only [if_neg hUp,if_neg hDn]
     have ha : AEMeasurable (fun x => J k (P y x)) (volume.restrict A) :=
       aemeasurable_restrict_of_measurable_subtype measurableSet_uIoc (by rwa [he])
     exact ha.aestronglyMeasurable
