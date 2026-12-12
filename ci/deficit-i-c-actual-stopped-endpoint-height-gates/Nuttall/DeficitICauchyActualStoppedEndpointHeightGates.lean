@@ -69,6 +69,9 @@ theorem d8ActualClippedParallel_strict_endpoint_band
   have hU : Q.upper<Q.S := by unfold Scales.upper; linarith only [Q.t₁_lt_S]
   have hM := d8ActualParallel_inwardHeight_strictMono C hρ hSmall right
     ⟨ht₀,ht.le.trans hStop.le⟩ ⟨ht₀.trans ht.le,hStop.le⟩ ht
+  change -sideSign tip * ((E tip).chart.Z l).im <
+    -sideSign tip * ((E tip).chart.Z
+      (lensHorizontal (Q.c₁ * ρ) (endpointLensUpper tip right) stop)).im at hM
   rw [hStopHeight] at hM
   have hm := mul_pos Q.c₁_pos hρ.1
   have H := mul_le_mul_of_nonneg_right hSmall hρ.1.le
