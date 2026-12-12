@@ -707,4 +707,4 @@ B	W5/ThetaTermIntegrability.lean	cfde90275d96c32e78cfda3a4022d757b3a39e5b	-
 B	W5/ThetaYFubini.lean	d648241e30bd8d211514b814f3bcd28a8e2a22d4	-
 B	W5/WronskianLowOrder.lean	a533815663a0da8d3b2f9e093ccacb61a32a3ae5	-
 O	Nuttall/DeficitIActualStoppedEndpointKOrdinaryRawLabels.lean	c702b9ef9ae048d63a8e983ffc94162f79b77cc5	ci/deficit-i-b-actual-stopped-endpoint-k-ordinary-raw-labels/v3/Nuttall/DeficitIActualStoppedEndpointKOrdinaryRawLabels.lean
-O	Nuttall/DeficitIActualEndpointKAxisAdmissionOfStrictStopHeight.lean	7d506053c191136a5bd860ba52afa60f9a2070f4	ci/deficit-i-b-actual-endpoint-k-axis-admission-of-strict-stop-height/Nuttall/DeficitIActualEndpointKAxisAdmissionOfStrictStopHeight.lean
+O	Nuttall/DeficitIActualEndpointKAxisAdmissionOfStrictStopHeight.lean	82a81be506dad90fbe8d4efe467fa0049b69ef0c	ci/deficit-i-b-actual-endpoint-k-axis-admission-of-strict-stop-height/v2/Nuttall/DeficitIActualEndpointKAxisAdmissionOfStrictStopHeight.lean
