@@ -128,8 +128,9 @@ theorem d8InternalAiryOblique_oppositeSphere_disjoint
   intro z hz hs
   change ‖z-B‖=σ at hs
   have hA : ‖z-A‖≤ρ := by simpa only [dist_eq_norm] using mem_closedBall.mp hz.2
-  have h := norm_sub_le A z B
-  rw [norm_sub_rev A z,hs] at h
+  have hzSum : (A-z)+(z-B)=A-B := by ring
+  have h := norm_add_le (A-z) (z-B)
+  rw [hzSum,norm_sub_rev A z,hs] at h
   have hB : ‖A-B‖≤ρ+σ := by linarith only [h,hA]
   exact (not_lt_of_ge hB) hsep
 

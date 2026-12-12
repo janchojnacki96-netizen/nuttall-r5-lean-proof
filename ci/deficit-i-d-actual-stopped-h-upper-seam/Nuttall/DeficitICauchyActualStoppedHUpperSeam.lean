@@ -85,7 +85,12 @@ theorem d8ActualStoppedUpperSeam_selector_eq_middle
     have h := d8ActualUpperOldRails_profile_eq_graph_in_strip C χ hχ hy hρ.1 hSmall
       ha hb hη he₁ he₀ he₂ hJ₀ hJ₁ hA hB hRe hRad
     have hw : w.im=y := by simp [w,shiftedPoint,graphPoint,Complex.mul_im]
-    exact h.trans (by simp only [openedGraphLipRegion,hw,hJ false,hJ true])
+    have hProfile : endpointTwoLipAngularRegion true (lensTurnAngleAtSq ρ Q.c₁ Q.C₁) (F true w) =
+        openedGraphLipRegion (J false) (J true) χ w := h
+    have hGF : G false w.im = J false w.im := by rw [hw]; exact hJ false
+    have hGT : G true w.im = J true w.im := by rw [hw]; exact hJ true
+    refine hProfile.trans ?_
+    simp only [openedGraphLipRegion,hGF,hGT]
   refine ⟨a,b,ha₀,hb₀,(hJ false).trans hJ₀,(hJ true).trans hJ₁,?_⟩
   exact d8ActualStopped_axisHeight_all_offset_labels E Q F F₁ F₂ Z₁ true χ C'
     hχ hy hρ hSmall hTiny hOffset G ha hb ((hJ false).trans hJ₀) ((hJ true).trans hJ₁) hA hB hSafe hCompare
