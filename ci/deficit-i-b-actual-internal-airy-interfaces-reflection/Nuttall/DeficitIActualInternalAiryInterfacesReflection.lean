@@ -67,7 +67,10 @@ theorem actual_internalAiry_unitAxis_conj_iff
       exact ht.2.trans_lt hCut
     simpa only [map_mul,Complex.conj_ofReal] using hMatch _ hMem
   have hB : w∈closedBall B ρ ↔ conj w∈closedBall A ρ := by
-    rw [hA,mem_closedBall,mem_closedBall,dist_eq_norm,dist_eq_norm,← map_sub,Complex.norm_conj]
+    rw [hA,mem_closedBall,mem_closedBall,dist_eq_norm,dist_eq_norm]
+    have he : conj (w-conj A)=conj w-A := by
+      rw [map_sub,Complex.conj_conj]
+    rw [← he,Complex.norm_conj]
   constructor
   · rintro ⟨⟨t,ht,hL⟩,hw⟩
     refine ⟨⟨t,ht,?_⟩,hB.mp hw⟩
@@ -77,6 +80,7 @@ theorem actual_internalAiry_unitAxis_conj_iff
   · rintro ⟨⟨t,ht,hU⟩,hw⟩
     refine ⟨⟨t,ht,?_⟩,hB.mpr hw⟩
     change U.Z (u*(t:ℂ))=conj w at hU
+    change L.Z (conj u*(t:ℂ))=w
     rw [hp t ht,hU,Complex.conj_conj]
 
 /-- The actual lower internal Airy bad set is exactly the reflection
