@@ -63,8 +63,8 @@ theorem actual_stopped_H_fixed_square_from_sorted_slabs
     rw [hBot] at hR
     rw [hTop] at hL
     linear_combination hR - hL
-  have hCT := (tendsto_finsetSum _ (fun i _ => hLower i)).sub
-    (tendsto_finsetSum _ (fun i _ => hUpper i))
+  have hCT := (tendsto_finsetSum (Finset.univ : Finset (Fin (n+1))) (fun i _ => hLower i)).sub
+    (tendsto_finsetSum (Finset.univ : Finset (Fin (n+1))) (fun i _ => hUpper i))
   rw [hCaps] at hCT
   have hLim := (((hCT.add hWall).const_mul (cauchyArcCauchyScale 1)).add hNative)
   have hOuter : C (-T)-C T +
@@ -138,7 +138,7 @@ theorem actual_stopped_H_hRep_of_fixed_square_formulas
       rw [Measure.restrict_restrict (hB T),inter_comm]
     simpa only [hEq] using hD
   have hL := (hOuter.const_mul (cauchyArcCauchyScale 1)).add
-    (tendsto_finsetSum _ (fun j _ => hNative j))
+    (tendsto_finsetSum (Finset.univ : Finset (D8StoppedArcIndex E M R)) (fun j _ => hNative j))
   rw [mul_zero,zero_add] at hL
   exact tendsto_nhds_unique tendsto_const_nhds (hL.congr' hFixed.symm)
 
