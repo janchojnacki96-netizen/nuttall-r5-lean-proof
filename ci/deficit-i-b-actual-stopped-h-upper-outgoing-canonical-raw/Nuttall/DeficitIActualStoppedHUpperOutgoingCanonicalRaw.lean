@@ -87,7 +87,8 @@ theorem actual_stopped_H_upper_outgoing_eq_canonical_raw
         (actualD7PhysicalParametrix_value a b d χ (deriv χ) w (ζ (chart w)) .lowerRight)
     rw [hd,hF,hSector,hBase]
     simp only [Cexit,hBack]
-  have hS := actualMellin_lensRow_eq_rawYUSRow hq τ hX coef hRight hCut none ell w
+  have hS := actualMellin_lensRow_eq_rawYUSRow (u:=u) (h:=h) (R:=R) (lam:=lam)
+    hq τ hX coef hRight hCut none ell w
   have hTag := physicalUpperDiskLensRegion_eq_none_of_re_pos hRe
   rw [d8ActualStoppedH_inside E Q F q p a b u h R lam d ε ρ χ coef ell true hIn hOut]
   simp only [if_true,hF,hRegion,hSq,WithLp.ofLp_toLp]

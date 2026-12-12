@@ -99,7 +99,8 @@ theorem actual_stopped_H_lower_outgoing_eq_canonical_raw
       physicalLowerRegularExitP a upperBase coeff w := by
     rw [hPReflect,←hU]
     simp [OuterReflection.lowerParametrixReflection,d7Reflection,d7ReflectionGauge,d7EntryConj]
-  have hS := actualMellin_lensRow_eq_rawYUSRow hq τ hX coef hRight hCut none ell w
+  have hS := actualMellin_lensRow_eq_rawYUSRow (u:=u) (h:=h) (R:=R) (lam:=lam)
+    hq τ hX coef hRight hCut none ell w
   rw [d8ActualStoppedH_inside E Q F q p a b u h R lam d ε ρ χ coef ell false hIn hOut]
   simp only [Bool.false_eq_true,if_false,hTag,hSq,WithLp.ofLp_toLp]
   change Matrix.replicateRow (Fin 1)
