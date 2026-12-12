@@ -66,15 +66,17 @@ theorem actual_fixed_square_height_calendar_of_marks
         exact Y.strictMono.monotone (Fin.le_last r))
   refine ⟨Y,hBot,hTop,Y.strictMono,hRange,?_,?_⟩
   · intro i
-    have hI : i.castSucc<i.succ := by change i.val<i.val+1; omega
+    have hI : i.castSucc < i.succ := by
+      change i.val < i.val + 1
+      omega
     have hY := Y.strictMono hI
     refine ⟨⟨by linarith only [hY],by linarith only [hY]⟩,?_⟩
     apply Set.disjoint_left.mpr
     rintro _ hy ⟨j,rfl⟩
-    have hlo : i.castSucc<j := Y.strictMono.lt_iff_lt.mp hy.1
-    have hhi : j<i.succ := Y.strictMono.lt_iff_lt.mp hy.2
-    change i.val<j.val at hlo
-    change j.val<i.val+1 at hhi
+    have hlo : i.castSucc < j := Y.strictMono.lt_iff_lt.mp hy.1
+    have hhi : j < i.succ := Y.strictMono.lt_iff_lt.mp hy.2
+    change i.val < j.val at hlo
+    change j.val < i.val + 1 at hhi
     omega
   · intro y hy h yIn
     rw [hRange] at yIn
