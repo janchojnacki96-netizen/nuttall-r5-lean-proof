@@ -70,8 +70,8 @@ theorem actual_stopped_ordered_band_attach_fixed_frame
       obtain ⟨j,rfl⟩ := Fin.exists_succ_eq_of_ne_zero he0
       rw [Fin.cons_succ]
       rcases Fin.eq_castSucc_or_eq_last j with ⟨i,rfl⟩|rfl
-      · rw [hMid,Y,Fin.snoc_castSucc]
-      · rw [hEnd,hLast,Y,Fin.snoc_last]
+      · simpa only [Y, Fin.snoc_castSucc] using (hMid i y)
+      · simpa only [Y, Fin.snoc_last, hEnd] using (hLast y)
     rw [hEq]
     exact Fin.strictMono_cons.mpr ⟨hLY,hY⟩
   · intro e y hy he0 heLast
