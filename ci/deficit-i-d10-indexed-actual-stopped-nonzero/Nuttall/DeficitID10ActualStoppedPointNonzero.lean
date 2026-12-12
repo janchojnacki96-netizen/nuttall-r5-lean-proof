@@ -49,13 +49,14 @@ abbrev D10ActualStoppedContour.H (G : D10ActualStoppedContour)
 
 /-- The remaining local task, for each actual nonzero singular vector:
 produce the verified D9 boundary/certificate data and the literal
-representation of exactly that same native density. No endpoint or
-outer branch is selected here. -/
+representation of exactly that same native density. The positive numerical
+slack `β` in the D9 contraction budget need not equal the physical
+half-height `b`. No endpoint or outer branch is selected here. -/
 def D10ActualStoppedContour.LiteralBoundaryReceipts
     (G : D10ActualStoppedContour) (q p : ℕ)
     (a b u h R lam d ε ρ : ℝ) (χ : ℝ → ℝ) (ell : ℂ) : Prop :=
   ∀ c : Fin p → ℂ, c ≠ 0 → D10LiteralMomentZero q p a b d ε χ c →
-    ∃ D : D10NativeBoundaryData G.E G.N G.R (q : ℝ) ρ b G.Sasm
+    ∃ β : ℝ, ∃ D : D10NativeBoundaryData G.E G.N G.R (q : ℝ) ρ β G.Sasm
       (G.H q p a b u h R lam d ε ρ χ ell c),
       D.LiteralRepresentation
 
@@ -84,7 +85,7 @@ theorem D10ActualStoppedContour.wronskian_ne_zero_of_literalBoundaryReceipts
     (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (Xr:=Xr) (δ:=δ) (L:=L) (M:=M)
     hq p t hX G.Sasm (G.H q p a b u h R lam d ε ρ χ ell) HT HS ?_
   intro c hc hMom
-  obtain ⟨D,hRep⟩ := hReady c hc hMom
+  obtain ⟨β,D,hRep⟩ := hReady c hc hMom
   refine ⟨D.zero_of_literalRepresentation hRep, ?_⟩
   exact d8ActualStoppedH_real_raw_none_of_native_carrier G.E G.N G.R G.Lip
     G.hLip G.hOut G.Q G.F q p a b u h R lam d ε ρ χ HS.graph.graph_cont c ell G.hSasm
