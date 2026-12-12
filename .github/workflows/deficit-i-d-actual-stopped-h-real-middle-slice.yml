@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-d-actual-stopped-h-real-middle-slice/closure.tsv"
-          test "$(git hash-object "$manifest")" = 5053ba4870ea208ee44211218759f5a20f366e5a
+          test "$(git hash-object "$manifest")" = 25eb422feb767c3eea18880c5181f5ebf7c476c5
           test "$(wc -l < "$manifest")" = 454
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -68,7 +68,7 @@ jobs:
               B) test "$(git hash-object "$path")" = "$sha"; continue ;;
               X) src=".ci-B/$path" ;;
               A|C|D) src=".ci-$kind/$path" ;;
-              O) if [[ "$src" == ci/*.lean ]]; then src=".ci-source/$src"; else [[ "$src" == .ci-closed/ci/deficit-i-b-closed-face-ordinary/*.lean ]]; fi ;;
+              O) if [[ "$src" == ci/*.lean ]]; then src=".ci-source/$src"; elif [[ "$src" == "$path" && "$src" == Nuttall/*.lean ]]; then src=".ci-source/$src"; else [[ "$src" == .ci-closed/ci/deficit-i-b-closed-face-ordinary/*.lean ]]; fi ;;
               *) exit 1 ;;
             esac
             test "$(git hash-object "$src")" = "$sha"

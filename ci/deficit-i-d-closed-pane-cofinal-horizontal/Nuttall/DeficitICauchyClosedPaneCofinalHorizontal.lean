@@ -77,7 +77,7 @@ theorem graphHorizontal_closedPane_slice_convergence
     rw [one_mul] at h1
     rw [hIm,hRe]
     exact ⟨hv.1,by linarith only [h0],by linarith only [h1]⟩
-  have hN : Ioo A B∈𝓝 y₀ := Ioo_mem_nhds hy₀.1 hy₀.2
+  have hN : ∀ᶠ y : ℝ in 𝓝 y₀, y∈Ioo A B := Ioo_mem_nhds hy₀.1 hy₀.2
   have hP : ∀ᶠ y : ℝ in 𝓝 y₀, ∀ t∈Icc (0:ℝ) 1,
       (L y:ℂ)+(t:ℂ)*((R y:ℂ)-(L y:ℂ))+(y:ℂ)*I∈Q :=
     hN.mono (fun y hy t ht => ⟨(y,t),⟨Ioo_subset_Icc_self hy,ht⟩,rfl⟩)

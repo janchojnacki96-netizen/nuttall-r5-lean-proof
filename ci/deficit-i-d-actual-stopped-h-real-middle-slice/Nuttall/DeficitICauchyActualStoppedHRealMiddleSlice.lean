@@ -183,7 +183,8 @@ theorem d8ActualStoppedH_real_middle_horizontal_flux_tendsto
     (𝓝 (graphHorizontal Fw 0 frameL (lL 0) + graphHorizontal Fw 0 (lL 0) (χ 0) +
       graphHorizontal Fw 0 (χ 0) (lR 0) + graphHorizontal Fw 0 (lR 0) frameR)) at ht
   rw [hAdd 0 h0] at ht
-  exact ht.congr' ((Ioo_mem_nhds h0.1 h0.2).mono (fun y hy => hAdd y hy))
+  have hN : ∀ᶠ y : ℝ in 𝓝 0, y∈Ioo α β := Ioo_mem_nhds h0.1 h0.2
+  exact ht.congr' (hN.mono (fun y hy => hAdd y hy))
 
 end
 end Nuttall.DeficitI
