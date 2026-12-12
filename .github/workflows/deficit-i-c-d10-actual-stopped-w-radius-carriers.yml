@@ -2,7 +2,7 @@ name: Lean Deficit I deficit-i-c-d10-actual-stopped-w-radius-carriers
 on:
   push:
     branches: [work/deficit-i-targeted-ci]
-    paths: ['.github/workflows/deficit-i-c-d10-actual-stopped-w-radius-carriers-v2.yml', 'ci/deficit-i-c-d10-actual-stopped-w-radius-carriers/**']
+    paths: ['.github/workflows/deficit-i-c-d10-actual-stopped-w-radius-carriers.yml', 'ci/deficit-i-c-d10-actual-stopped-w-radius-carriers/**']
 permissions:
   contents: read
 concurrency:
@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-d10-actual-stopped-w-radius-carriers/closure.tsv"
-          test "$(git hash-object "$manifest")" = 4fac255141710727cf16f7d4e462940dec51dcc0
+          test "$(git hash-object "$manifest")" = e5f3c932872e519bdf423d01c0aec1b16f5691fa
           test "$(wc -l < "$manifest")" = 715
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
