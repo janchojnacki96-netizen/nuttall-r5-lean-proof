@@ -2,6 +2,7 @@ import Nuttall.DeficitICauchyActualNativeRefinementConstructors
 
 namespace Nuttall.DeficitI
 open Complex Set Filter
+open scoped Topology
 
 /-- A literal compact native child whose physical carrier stays on
 a differentiable rail over height cannot have a stationary height
