@@ -54,7 +54,8 @@ theorem exists_uniform_actual_middle_graph_geometry
   obtain ⟨hTube,hOff,hU,hL,hDecay⟩ := ht
   have hZ : z = graphPoint g y := by
     dsimp only [z]
-    rw [hY',show χ y+(g y-χ y)=g y by ring] <;> rfl
+    rw [hY',show χ y+(g y-χ y)=g y by ring]
+    simp only [cartPoint,graphPoint,mul_comm Complex.I (y:ℂ)]
   have hT : z∈physicalCutTube (curvedCut (p 1) χ) (M*ρ) ∧ z∉curvedCut (p 1) χ :=
     ⟨hTube,hOff⟩
   have hD : ρ ≤ ‖z-cartPoint (p 0) (p 1)‖ ∧ ρ ≤ ‖z-cartPoint (p 0) (-(p 1))‖ :=
