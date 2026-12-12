@@ -137,8 +137,8 @@ theorem d8ActualStoppedH_real_middle_horizontal_flux_tendsto
   have hK : ∀ y∈Icc α β, let k := cartPoint (χ y) y
       let Y := fun x : ℂ => physicalHomogeneousY c a b χ q τ d x 1
       let ω := scaledMellinWeight q τ d
-      ∃ Yplus : ℂ, Tendsto Y (𝓝[betweenCuts a b χ] k) (𝓝 Yplus) ∧
-        Tendsto Y (𝓝[rightPatch a b χ] k) (𝓝 (Yplus-(kernelPolynomial c).eval k*ω k)) := by
+      ∃ Yplus : ℂ, Tendsto Y (𝓝[CurvedQuarterRoot.betweenCuts a b χ] k) (𝓝 Yplus) ∧
+        Tendsto Y (𝓝[CurvedQuarterRoot.rightPatch a b χ] k) (𝓝 (Yplus-(kernelPolynomial c).eval k*ω k)) := by
     intro y hy
     have hJ := hY' hy
     have hc : 128<d*χ y := hClearA.trans_lt (mul_lt_mul_of_pos_left (HS.graph.graph_value y hJ).1 hd)

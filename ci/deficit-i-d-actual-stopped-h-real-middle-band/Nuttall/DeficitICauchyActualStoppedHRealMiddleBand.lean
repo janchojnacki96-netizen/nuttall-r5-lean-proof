@@ -43,7 +43,7 @@ theorem d8ActualStoppedH_exists_real_middle_flux_band
     linarith only [hW.1]
   have haL : rL∈axisHeights Q (E false).chart.Z := HL.2.2.2.2.2 rL ⟨hvl,le_rfl⟩
   have haUr : -rU∈axisHeights Q (d8ConjugateChartFn (E true).chart.Z) :=
-    HU.2.2.2.2.2 (-rU) ⟨hvu,by simp only [rU,neg_neg]⟩
+    HU.2.2.2.2.2 (-rU) ⟨hvu,by simp only [rU,w,neg_neg,le_refl]⟩
   rw [d8ConjChart_axisHeights] at haUr
   obtain ⟨y,hy,hyEq⟩ := haUr
   have hyEq' : y = rU := by
@@ -52,14 +52,14 @@ theorem d8ActualStoppedH_exists_real_middle_flux_band
   have haU : rU∈axisHeights Q (E true).chart.Z := hyEq' ▸ hy
   have hS := actual_two_axis_seams_order DU DL hA hB hDepth haL haU
   let S : Set ℝ := {y | y∈Ioo rL rU ∧ y∈Ioo (-b+ρ) (b-ρ) ∧
-      a<χ y-ρ ∧ frameL<χ y-ρ ∧ χ y+ρ<frameR ∧ |y|<|p.im|}
+      a<χ y-ρ ∧ frameL<χ y-ρ ∧ χ y+ρ<frameR ∧ abs y < abs p.im}
   have hS₀ : S∈𝓝 (0:ℝ) := by
     change ∀ᶠ y in 𝓝 (0:ℝ), y∈S
     have hB₀ : (-b+ρ)<0 := by linarith only [hρb]
     have hB₁ : 0<b-ρ := sub_pos.mpr hρb
     have hNeg : ContinuousAt (fun y : ℝ => χ y-ρ) 0 := hχ.sub continuousAt_const
     have hPos : ContinuousAt (fun y : ℝ => χ y+ρ) 0 := hχ.add continuousAt_const
-    have hAbs : ∀ᶠ y : ℝ in 𝓝 (0:ℝ), |y|<|p.im| := by
+    have hAbs : ∀ᶠ y : ℝ in 𝓝 (0:ℝ), abs y < abs p.im := by
       have t : ContinuousAt (fun y : ℝ => |y|) 0 := continuous_abs.continuousAt
       have hp₀ : |(0:ℝ)| < |p.im| := by simpa only [abs_zero] using abs_pos.mpr hp
       exact t.tendsto.eventually (Iio_mem_nhds hp₀)
@@ -73,7 +73,7 @@ theorem d8ActualStoppedH_exists_real_middle_flux_band
     intro y hy
     apply hBall
     rw [Metric.mem_ball,Real.dist_eq,sub_zero]
-    have hy' : |y|≤t/2 := abs_le.mpr hy
+    have hy' : |y| ≤ t/2 := abs_le.mpr hy
     exact hy'.trans_lt (by linarith only [ht])
   refine ⟨t/2,half_pos ht,?_,?_,?_,?_⟩
   · intro y hy
