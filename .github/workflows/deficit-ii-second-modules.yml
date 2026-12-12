@@ -14,15 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: A
+            module: Nuttall.DeficitIIRankArithmetic
+            declarations: Nuttall.DeficitII.floor_rank_bounds Nuttall.DeficitII.rank_le_of_floor_eq Nuttall.DeficitII.absorb_floor_error Nuttall.DeficitII.tempoL_gap Nuttall.DeficitII.tendsto_tempoRankChoice Nuttall.DeficitII.eventually_tempo_log_gap Nuttall.DeficitII.eventually_tempo_rounding_margin Nuttall.DeficitII.eventually_tempo_rank_bridge
           - lane: B
-            module: Nuttall.DeficitIIFirstModeAnalytic
-            declarations: Nuttall.DeficitII.positive_scale_shift_slit Nuttall.DeficitII.gammaRatio_analyticOnNhd_slitPlane Nuttall.DeficitII.firstMode_factors_analyticAt Nuttall.DeficitII.firstModeWeight_analyticOnNhd_slitPlane Nuttall.DeficitII.firstModeLog_analyticOnNhd Nuttall.DeficitII.exp_firstModeLog
-          - lane: C
-            module: Nuttall.DeficitIICauchyBinet
-            declarations: Nuttall.DeficitII.cb_polynomial_sylvester Nuttall.DeficitII.cb_coeff_top Nuttall.DeficitII.cb_det_mul_eq_sum_restricted Nuttall.DeficitII.cb_minor_factor Nuttall.DeficitII.cb_det_mul_eq_sum_rectangular_minors
-          - lane: K
-            module: Nuttall.DeficitIIComplexAndreief
-            declarations: Nuttall.DeficitII.c3_sign_mul_inv Nuttall.DeficitII.c3_prod_reindex Nuttall.DeficitII.c3_sum_fixed Nuttall.DeficitII.c3_expand Nuttall.DeficitII.c3_integrable_term Nuttall.DeficitII.c3_integral_term Nuttall.DeficitII.c3_integrable_det_product Nuttall.DeficitII.c3_andreief Nuttall.DeficitII.c3_evalDet_weight Nuttall.DeficitII.c3_andreief_weighted
+            module: Nuttall.DeficitIIFirstModeSector
+            declarations: Nuttall.DeficitII.gammaRatio_eq_exp_sector Nuttall.DeficitII.gammaRatio_error_sector Nuttall.DeficitII.firstMode_sector_factor_data Nuttall.DeficitII.firstModeLogDomain_of_sector Nuttall.DeficitII.firstModeLogDomain_of_cubic_clearance Nuttall.DeficitII.firstModeLogDomain_on_cubic_tube
+          - lane: D
+            module: Nuttall.DeficitIIFivePhaseDerivative
+            declarations: Nuttall.DeficitII.fivePhaseRep_eq_raw_sub_reduction Nuttall.DeficitII.fivePhase_derivative_to_raw Nuttall.DeficitII.fivePhase_lift_error_eq Nuttall.DeficitII.fivePhase_derivative_to_representatives
     steps:
       - uses: actions/checkout@v4
         with:
