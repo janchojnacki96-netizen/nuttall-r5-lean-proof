@@ -11,9 +11,6 @@ noncomputable section
 namespace Nuttall.DeficitI
 
 open Complex Set Filter MeasureTheory
-open LensCommonCollar CurvedRoot RightStripGlobalGraphEnds
-open PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube OuterLog
-open HomogeneousRow
 open scoped Topology Matrix Matrix.Norms.Operator BigOperators
 
 set_option autoImplicit false
