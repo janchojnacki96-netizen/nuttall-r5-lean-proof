@@ -14,15 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: H
-            module: Nuttall.DeficitIIAmplitudeBudget
-            declarations: Nuttall.DeficitII.phaseAmplitude_exists_kappa Nuttall.DeficitII.phaseAmplitude_exp_near_zero Nuttall.DeficitII.phaseAmplitude_relative_identity Nuttall.DeficitII.phaseAmplitude_relative_eventually Nuttall.DeficitII.phaseAmplitude_remainder_eventually
-          - lane: I
-            module: Nuttall.DeficitIILowOrderIntegral
-            declarations: Nuttall.DeficitII.c7_integral_pair Nuttall.DeficitII.c7_pair_integrable Nuttall.DeficitII.c7_pair_integral_error Nuttall.DeficitII.c7_mixed_frozen
-          - lane: O
-            module: Nuttall.DeficitIICorrectionContour
-            declarations: Nuttall.DeficitII.correctionHeight_mem Nuttall.DeficitII.correctionHeight_eq Nuttall.DeficitII.correctionHeight_lipschitz Nuttall.DeficitII.correctionHeight_abs_sub_le Nuttall.DeficitII.correctionX_eq_tempo Nuttall.DeficitII.correction_endpoint_room Nuttall.DeficitII.correctionX_lipschitz Nuttall.DeficitII.correctionPoint_re_lower Nuttall.DeficitII.correctionPoint_cut_separation Nuttall.DeficitII.correctionPoint_infDist_cut Nuttall.DeficitII.correctionPoint_vertical_separation Nuttall.DeficitII.correctionPoint_outside_cutTube Nuttall.DeficitII.correction_scaled_clearance Nuttall.DeficitII.eventually_mellin_quartic_buffer Nuttall.DeficitII.eventually_correction_dirichlet
+          - lane: T
+            module: Nuttall.DeficitIIPhysicalTime
+            declarations: Nuttall.DeficitII.tempo_physicalW_pos Nuttall.DeficitII.tempo_physicalEps_pos Nuttall.DeficitII.tempo_physicalW_log_eq Nuttall.DeficitII.tempo_physicalTime_at_mellinEps Nuttall.DeficitII.tempo_mellinEps_at_physicalTime Nuttall.DeficitII.tempo_central_time_scale Nuttall.DeficitII.tempo_physicalTime_diff_le Nuttall.DeficitII.tempo_physicalTime_cubic_bound Nuttall.DeficitII.eventually_tempo_physicalEps_small Nuttall.DeficitII.eventually_tempo_physical_tuning Nuttall.DeficitII.eventually_tempo_mesh_le_cubic Nuttall.DeficitII.eventually_tempo_tuning_window_physical
+          - lane: B
+            module: Nuttall.DeficitIISecondModeTail
+            declarations: Nuttall.DeficitII.secondMode_eq_tempo Nuttall.DeficitII.secondMode_ne_zero Nuttall.DeficitII.tail_div_second_sub_one Nuttall.DeficitII.dirichlet_relative_tail_power Nuttall.DeficitII.dirichlet_relative_tail_exp Nuttall.DeficitII.correction_relative_tail_bound
+          - lane: P
+            module: Nuttall.DeficitIILowOrderPartition
+            declarations: Nuttall.DeficitII.c8_integral_finTwo Nuttall.DeficitII.c8_rect_eq_setIntegral Nuttall.DeficitII.c8_rect_union_left Nuttall.DeficitII.c8_rect_union_right Nuttall.DeficitII.c8_four_rectangles Nuttall.DeficitII.c8_pair_partition Nuttall.DeficitII.c8_single_partition
+          - lane: M
+            module: Nuttall.DeficitIIPhaseAmplitudeComparison
+            declarations: Nuttall.DeficitII.phaseAmplitude_compare Nuttall.DeficitII.phaseAmplitude_from_center Nuttall.DeficitII.phaseAmplitude_scaled_from_center
     steps:
       - uses: actions/checkout@v4
         with:
