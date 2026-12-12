@@ -94,6 +94,7 @@ def completedRows
   classical
   exact if z∈Bad then D.literalIntegral z else H z
 
+set_option maxRecDepth 8192 in
 set_option maxHeartbeats 1000000 in
 /-- Representation off the true contour and an explicit set of
 internal interfaces suffices. Avoidance of Bad by the common
@@ -121,10 +122,15 @@ theorem zero_outside_contour_and_internal_interfaces
   let D' := D.of_eventually_eq_on_normal_probes H' hEq
   have hRep' : D'.LiteralRepresentation := by
     intro k z hz
-    change (H' z).ofLp k=(D.literalIntegral z).ofLp k
-    by_cases hzB : z∈Bad
-    · simp only [H',completedRows,if_pos hzB]
-    · simpa only [H',completedRows,if_neg hzB] using hRepAway k z hz hzB
+    have hValue : (H' z).ofLp k=(D.literalIntegral z).ofLp k := by
+      by_cases hzB : z∈Bad
+      · simp only [H',completedRows,if_pos hzB]
+      · simpa only [H',completedRows,if_neg hzB] using hRepAway k z hz hzB
+    have hSame : D'.literalIntegral z=D.literalIntegral z := rfl
+    have hNative : (H' z).ofLp k=(D'.literalIntegral z).ofLp k := by
+      rw [hSame]
+      exact hValue
+    exact hNative
   intro z hz
   have hzS : z∉Sasm := fun hs => hz (Or.inl hs)
   have hzB : z∉Bad := fun hb => hz (Or.inr hb)
