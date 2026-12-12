@@ -164,7 +164,7 @@ theorem actual_stopped_H_tip_halfPower_of_physical_Y_cap
     change decide (physicalSameRadiusExitWedge (F true) Aplus I 1 (2*ρ) wM)=true ↔ _
     by_cases h' : physicalSameRadiusExitWedge (F true) Aplus I 1 (2*ρ) wM <;> simp [h']
   have hSame := actual_stopped_H_inside_eq_tip_factorization E Q F hq τ hX coef
-    (ρ:=ρ) ell hRight tip inside hIn hOther hClear hExit
+    (u:=u) (h:=h) (R:=R) (lam:=lam) (ρ:=ρ) ell hRight tip inside hIn hOther hClear hExit
   have hBound : ‖Matrix.replicateRow (Fin 1) (H w).ofLp‖ ≤ K/‖w-A‖^(1/2:ℝ) := by
     have hSame' : (H w).ofLp = _ := hSame
     rw [hSame']
