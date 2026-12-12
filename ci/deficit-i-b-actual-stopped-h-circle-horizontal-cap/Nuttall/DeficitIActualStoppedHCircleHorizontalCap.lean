@@ -11,7 +11,7 @@ noncomputable section
 at most one point. In particular no artificial horizontal cap is
 allowed to discard a positive measure piece of that source. -/
 theorem physical_horizontal_ae_off_original_source (a b y : ℝ) (χ : ℝ → ℝ) :
-    ∀ᵐ x ∂(volume : Measure ℝ), (x:ℂ)+(y:ℂ)*I∉range (physicalMomentPoint a b χ) := by
+    ∀ᵐ x : ℝ ∂(volume : Measure ℝ), (x:ℂ)+(y:ℂ)*I∉range (physicalMomentPoint a b χ) := by
   let g := physicalMomentPoint a b χ
   have hg (t : ℝ) : (g t).im=t := by
     unfold g physicalMomentPoint
@@ -28,7 +28,9 @@ theorem physical_horizontal_ae_off_original_source (a b y : ℝ) (χ : ℝ → �
     have hxy : (g y).re=x := by simpa [Complex.add_re,Complex.mul_re] using hr
     exact mem_singleton_iff.mpr hxy.symm
   rw [ae_iff]
-  simpa only [not_not] using hf.measure_zero (volume : Measure ℝ)
+  simp only [not_not]
+  change volume ({x : ℝ | (x:ℂ)+(y:ℂ)*I∈range g})=0
+  exact hf.measure_zero (volume : Measure ℝ)
 
 /-- The shrinking horizontal cap at a true circle contact contributes
 zero when the checked ambient-bank estimate bounds the same literal

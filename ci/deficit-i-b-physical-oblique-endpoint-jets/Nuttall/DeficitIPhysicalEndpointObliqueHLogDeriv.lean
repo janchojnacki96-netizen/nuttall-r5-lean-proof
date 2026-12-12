@@ -19,10 +19,11 @@ theorem physical_endpoint_oblique_endpointH_logDeriv_strict
   intro A G c H hAng hPos
   have hbC : (b:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hb.ne'
   have hc : c ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) Complex.I_ne_zero) hbC
+  have hB' : B^2=c := hB
   have hBn : B ≠ 0 := by
     intro h
-    apply hc
-    simpa [h] using hB.symm
+    rw [h] at hB'
+    exact hc (by simpa only [zero_pow (by decide : (2:ℕ)≠0)] using hB'.symm)
   have hG : AnalyticAt ℂ G 0 :=
     phaseM_analytic_at_endpoint hu hh ha (by change 0 < |b|; rwa [abs_of_pos hb])
   have hGne : G 0 ≠ 0 := by
@@ -33,7 +34,10 @@ theorem physical_endpoint_oblique_endpointH_logDeriv_strict
   have hf0 : f 0 = B := rootFactor_zero c B
   have hfA : AnalyticAt ℂ f 0 := by
     have he := endpointH_analytic (c:=c) (B₀:=B) (show AnalyticAt ℂ (fun _ : ℂ => (1:ℂ)) 0 from analyticAt_const)
-    simpa only [endpointH,mul_one,f] using he
+    have hFn : endpointH c B (fun _ : ℂ => (1:ℂ)) = f := by
+      funext z
+      simp [endpointH,f]
+    rwa [hFn] at he
   have hfDiff := hfA.differentiableAt.hasDerivAt
   have hP0 : (fun ξ : ℂ => 1+ξ/c) 0 ≠ 0 := by simp
   have hE : ∀ᶠ ξ in 𝓝 (0:ℂ), (fun ξ : ℂ => f ξ^2) ξ = (fun ξ : ℂ => c+ξ) ξ := by
@@ -47,17 +51,18 @@ theorem physical_endpoint_oblique_endpointH_logDeriv_strict
     simpa [hf0] using hPow
   have hquot : deriv f 0 / B = (2*c)⁻¹ := by
     field_simp [hc,hBn]
-    rw [← hB]
+    rw [← hB']
     linear_combination B * hfEq
   have hDerivative : deriv H 0 = deriv f 0 * (G 0) + B * deriv G 0 := by
-    simpa only [H,endpointH,f,hf0] using (hfDiff.mul hG.differentiableAt.hasDerivAt).deriv
+    have hFn : f*G=H := by funext z; rfl
+    simpa only [hFn,hf0] using (hfDiff.mul hG.differentiableAt.hasDerivAt).deriv
   have hH0 : H 0 = B * G 0 := by simp [H,endpointH,rootFactor_zero]
   have hSplit : deriv H 0 / H 0 = (2*c)⁻¹ + deriv G 0 / G 0 := by
     rw [← hquot,hDerivative,hH0]
     field_simp [hBn,hGne] <;> ring
   have hRoot : ((2*c)⁻¹).im = -(1/(4*b)) := by
     rw [Complex.inv_im,Complex.normSq_apply]
-    simp only [c,Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
+    simp only [c,Complex.mul_re,Complex.mul_im,Complex.re_ofNat,Complex.im_ofNat,Complex.ofReal_re,Complex.ofReal_im,
       Complex.I_re,Complex.I_im,zero_mul,mul_zero,sub_zero,zero_add,add_zero]
     field_simp [hb.ne']
     ring
