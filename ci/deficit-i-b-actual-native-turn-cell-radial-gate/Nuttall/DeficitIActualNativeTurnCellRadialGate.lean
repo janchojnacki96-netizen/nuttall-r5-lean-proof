@@ -1,4 +1,5 @@
 import Nuttall.DeficitICauchyActualRefinedDiagonalFamily
+import Nuttall.DeficitICauchyActualStoppedLipSources
 
 namespace Nuttall.DeficitI
 open Complex Set LensEndpointAngles
