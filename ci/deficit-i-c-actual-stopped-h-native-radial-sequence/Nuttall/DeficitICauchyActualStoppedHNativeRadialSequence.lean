@@ -34,7 +34,7 @@ theorem d8ActualStoppedH_native_radial_sequence_and_jump
     (hTips : 2*b≤‖(E tip).chart.tip-(E (!tip)).chart.tip‖) (hDepth : Q.V*Q.S≤b)
     (hdlo : 0<dlo) (hdhi : 0<dhi) (hC : 2*dhi≤Q.C₁) (hSmall : 2*Q.c₁≤Q.C₁)
     (hClear : Q.V*(2*(Q.C₁*ρ))<Q.my*Q.t₀)
-    (hStop₀ : 2*(Q.C₁*ρ)≤stop) (hStop : stop<Q.upper)
+    (hStop₀ : 2*(Q.C₁*ρ) ≤ stop) (hStop : stop<Q.upper)
     (hStopHeight : parallel=true → ((E tip).chart.Z
       (lensHorizontal (Q.c₁*ρ) (endpointLensUpper tip right) stop)).im=d8ActualStoppedLensSeam E Q tip)
     {Ap : CauchyAnalyticSource} (W : CauchyPhysicalNativeArcRefinement Ap)
