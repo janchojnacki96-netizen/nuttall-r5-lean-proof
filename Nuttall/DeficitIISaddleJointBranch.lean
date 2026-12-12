@@ -65,7 +65,12 @@ theorem tempoSaddle_joint_branch
         (𝕜 := ℝ) (p := x0)).mul
           hQ.hasStrictFDerivAt
 
-    simpa [x0, hH0, Pi.mul_def, zero_smul] using hh
+    have hz : (0 : ℂ) • fderiv ℝ (fun x : TempoParamSpace => H (x.1, x.2 ^ 2)) (p0, 0) +
+        ContinuousLinearMap.snd ℝ TempoParam ℂ =
+          ContinuousLinearMap.snd ℝ TempoParam ℂ := by
+      ext z
+      simp
+    simpa [x0, hH0, Pi.mul_def, hz] using hh
 
   let i := ContinuousLinearEquiv.refl ℝ TempoParamSpace
 

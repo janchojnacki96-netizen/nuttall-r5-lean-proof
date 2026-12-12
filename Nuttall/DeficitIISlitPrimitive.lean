@@ -155,8 +155,7 @@ theorem slit_primitive_on_compact
     have hGsq :
         DifferentiableAt ℂ
           (fun v : ℂ => G (v^2)) z :=
-      (hG _ (square_mem_slit_of_re_pos hz')).
-        differentiableAt.comp z hsq
+      (hG _ (square_mem_slit_of_re_pos hz')).differentiableAt.comp z hsq
 
     have hlin :
         DifferentiableAt ℂ

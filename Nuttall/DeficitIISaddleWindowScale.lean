@@ -31,7 +31,7 @@ theorem c13_scale_identity
     q * (c13Scale q) ^ 5 = 1 := by
   unfold c13Scale
   rw [← Real.rpow_mul_natCast hq.le,
-    show -(1 / 5 : ℝ) * (5 : ℝ) = -1 by norm_num,
+    show -(1 / 5 : ℝ) * ((5 : ℕ) : ℝ) = -1 by norm_num,
     Real.rpow_neg_one,
     mul_inv_cancel₀ hq.ne']
 
@@ -78,10 +78,10 @@ theorem c13_scale_eventually_le
   have hlog :
       Real.log (q i) ≤
         (a * c) * (q i) ^ (1 / 5 : ℝ) := by
-    simpa only [Real.norm_eq_abs,
+    simpa only [Function.comp_def, Real.norm_eq_abs,
       abs_of_pos hl, abs_of_pos hp] using hi
 
-  apply (mul_le_mul_right₀ hl).mp
+  apply le_of_mul_le_mul_right ?_ hl
 
   calc
     c13Scale (q i) * Real.log (q i) =

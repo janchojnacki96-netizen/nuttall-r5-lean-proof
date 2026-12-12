@@ -103,7 +103,9 @@ theorem c13_potential_conj
   unfold physicalMellinPotential
   rw [Complex.log_conj _
     (c13_arg_ne_pi hw)]
-  simp [Complex.conj_ofNat]
+  have hLog : Complex.log (2 : ℂ) = (Real.log (2 : ℝ) : ℂ) := by
+    simpa using (Complex.ofReal_log (x := (2 : ℝ)) (by norm_num)).symm
+  simp [hLog]
 
 theorem c13_firstModeWeight_conj
     (q : ℕ)
@@ -149,7 +151,8 @@ theorem c13_orientedG_conj
     Complex.log_conj _ hv,
     Complex.log_conj _ hv1,
     map_add, map_sub, map_mul,
-    Complex.conj_ofReal, Complex.conj_ofNat]
+    Complex.conj_ofReal, Complex.conj_ofNat, map_one]
+  rw [he, Complex.log_conj _ hv1]
 
 /-- Exact RH normalizing factor.
 
@@ -185,14 +188,15 @@ theorem c13_gauge_conj
       conj a +
         (p : ℂ) *
           (2 * (Real.pi : ℂ) * Complex.I) := by
-    simp [a, Complex.conj_I]
-    ring
+    have h2 : conj (2 : ℂ) = 2 := by
+      rw [show (2 : ℂ) = 1 + 1 by norm_num, map_add, map_one]
+    simp [a, Complex.conj_I, h2]
+    <;> ring
 
   unfold c13Gauge
   rw [he, Complex.exp_add,
     Complex.exp_nat_mul_two_pi_mul_I,
     mul_one, Complex.exp_conj]
-  rfl
 
 /-- The normalized literal density inherits
 reflection from FJ and the exact RH factor. -/
@@ -210,8 +214,8 @@ theorem c13_normalized_FJ_conj
       ((firstModeWeight q d ε w *
         dirichletTail d w) *
         c13Gauge q p ell0 G) := by
-  rw [c13_literal_FJ_conj q hd hw,
-    c13_gauge_conj, map_mul]
+  rw [c13_literal_FJ_conj q hd hw, c13_gauge_conj]
+  simp only [map_mul]
 
 end
 end Nuttall.DeficitII
