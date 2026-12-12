@@ -112,7 +112,7 @@ theorem d8ActualStoppedLip_inputs_of_closed_guards
     (∀ tip right, let P := (E tip).collar (endpointLensUpper tip right)
       ∀ s∈Ioo 0 P.len, P.physicalExteriorHNormalJump n p a b u h R lam d ε χ c ell
         (E tip).chart.tip (Lc tip) tip right s) →
-    (∀ tip right par,
+    (∀ (tip right par : Bool),
       let j := endpointLensUpper tip right
       let r₀ := Q.C₁*ρ
       let α := if par then 2*r₀ else r₀
@@ -185,8 +185,16 @@ theorem d8ActualStoppedLip_inputs_of_closed_guards
       refine ⟨?_,hFin.2 right (.inr j) k⟩
       intro bank i
       cases bank
-      · simpa only [one_mul,neg_neg,neg_mul] using HH.2.1 i
-      · simpa only [one_mul] using HH.1 i
+      · change ∀ᵐ s ∂volume.restrict S.support,
+          Tendsto (fun m => (H (S.point s+
+            ((((1:ℝ)*(-1)*κ m:ℝ):ℂ)*Complex.I)*S.tangent s)).ofLp i)
+            atTop (𝓝 ((raw (if right then none else some true) (S.point s)).ofLp i))
+        simpa only [one_mul,neg_one_mul] using HH.2.1 i
+      · change ∀ᵐ s ∂volume.restrict S.support,
+          Tendsto (fun m => (H (S.point s+
+            ((((1:ℝ)*1*κ m:ℝ):ℂ)*Complex.I)*S.tangent s)).ofLp i)
+            atTop (𝓝 ((raw (if right then some false else none) (S.point s)).ofLp i))
+        simpa only [one_mul] using HH.1 i
 
 end Nuttall.DeficitI
 

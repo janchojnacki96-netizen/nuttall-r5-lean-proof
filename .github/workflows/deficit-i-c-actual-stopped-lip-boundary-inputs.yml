@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-c-actual-stopped-lip-boundary-inputs/closure.tsv"
-          test "$(git hash-object "$manifest")" = 720f3b4b5bd3fd64abfa36f256b7820f164e429b
+          test "$(git hash-object "$manifest")" = d7c913139c5c1134696834be94798ccc7cc22a05
           test "$(wc -l < "$manifest")" = 434
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
