@@ -60,8 +60,8 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-d-native-circle-internal-contacts/closure.tsv"
-          test "$(git hash-object "$manifest")" = 555e7b91514633f8cc2d30d6c25c6556c3fc410e
-          test "$(wc -l < "$manifest")" = 402
+          test "$(git hash-object "$manifest")" = 7617d49e420559d3ade15a347bcc79457345b51f
+          test "$(wc -l < "$manifest")" = 401
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
             case "$kind" in

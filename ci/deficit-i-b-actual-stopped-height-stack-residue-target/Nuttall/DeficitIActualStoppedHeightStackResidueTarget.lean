@@ -3,7 +3,7 @@ import Nuttall.DeficitICauchyNativeCentralMiddlePaneJump
 import Mathlib.Order.Filter.Finite
 
 namespace Nuttall.DeficitI
-open Complex Set Filter TruncatedDeformation
+open Complex Set Filter TruncatedDeformation CurvedRoot
 open scoped Topology
 noncomputable section
 
@@ -36,10 +36,10 @@ theorem actual_stopped_height_stack_unique_trimmed_residue_face
     ∃ target : Sigma (fun k : Fin n => Fin (m k)),
        (∀ e, w.re≠X target.1 e w.im) ∧
        ∀ᶠ δ : ℝ in 𝓝[>] (0:ℝ),
-         (∀ k, y k.castSucc+δ<y k.succ-δ) ∧
+         (∀ k : Fin n, y k.castSucc+δ<y k.succ-δ) ∧
          w∈physicalHorizontalStripFace (X target.1) (y target.1.castSucc+δ)
            (y target.1.succ-δ) target.2 ∧
-         (∀ k (i : Fin (m k)), (Sigma.mk k i)≠target →
+         (∀ (k : Fin n) (i : Fin (m k)), (Sigma.mk k i)≠target →
            w∉physicalClosedHorizontalStripFace (X k) (y k.castSucc+δ) (y k.succ-δ) i) := by
   intro A Carrier hEdges hOff
   have hYOff (j : Fin (n+1)) : y j≠w.im :=

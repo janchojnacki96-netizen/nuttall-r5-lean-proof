@@ -1,7 +1,6 @@
 import Nuttall.DeficitIActualOriginalSourceCircleAngles
-import Nuttall.DeficitICauchyLensEndpointOffContour
+import Nuttall.DeficitICauchyLensEndpointCarrier
 import Nuttall.DeficitILensEndpointActualExit
-import Nuttall.DeficitINativeCirclePhysicalNormal
 
 /-! Finite contacts on the literal native Fin24 circle cells: the original
 physical Mellin source and the two in-disk oblique Airy chart rays. The latter
@@ -18,15 +17,9 @@ set_option autoImplicit false
 theorem CauchyLensEndpointAssemblyData.nativeCircle_closedSource_subset_sphere
     (E : CauchyLensEndpointAssemblyData) (i : Fin 24) :
     (E.analyticSource (.inl i)).closedSource ⊆ {z : ℂ | ‖z-E.chart.tip‖=E.ρ} := by
-  have himage :
-      (E.analyticSource (.inl i)).closedSource = E.cellPoint i '' Icc 0 (E.cellLen i) := by
-    rw [E.analyticSource_closedSource]
-    exact (isCompact_Icc.image_of_continuousOn (E.cellFinite i).continuousOn).isClosed.closure_eq
-  rw [himage]
-  rintro _ ⟨s,_,rfl⟩
-  change ‖E.point (.inl i) s-E.chart.tip‖=E.ρ
-  simpa only [mul_zero, Complex.ofReal_zero, zero_mul, add_zero, sub_zero,
-    abs_of_pos E.ρ_pos] using E.cell_normal_norm_sub_center i s 0 1 1
+  intro z hz
+  rw [← E.circle_closedSources]
+  exact mem_iUnion_of_mem i hz
 
 /-- This is a point-set result, on the actual parametrized source, not
 merely a statement about angles on an open circle. -/
