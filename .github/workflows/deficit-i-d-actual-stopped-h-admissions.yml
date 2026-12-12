@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
-    name: Audit actual H admissions at central panes, circles and chart shells
+    name: Audit remaining actual H chart limits independently
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -19,8 +19,8 @@ jobs:
         include:
           - lane: C
             sha: 5fbbe2525ab7b382fded5177013478374d30f771
-            module: Nuttall.DeficitICauchyActualStoppedHCentralPanes Nuttall.DeficitICauchyActualStoppedHCircle Nuttall.DeficitICauchyActualStoppedHChartBuffer Nuttall.DeficitICauchyActualStoppedHOutwardChart
-            decls: Nuttall.DeficitI.d8ActualStoppedH_centralHeight_data Nuttall.DeficitI.d8ActualStoppedH_eq_centralPaneH Nuttall.DeficitI.d8ActualStoppedCircle_eventually_height_and_other_disk Nuttall.DeficitI.d8ActualStoppedH_eventually_eq_localCircle Nuttall.DeficitI.LensCommonCollar.Chart.axisHeight_increment_closedModel Nuttall.DeficitI.endpoint_activeProfile_re_neg_abs_im_lt Nuttall.DeficitI.d8ActualStoppedEndpoint_activeLabel_in_chart_buffer Nuttall.DeficitI.LensCommonCollar.Chart.inverse_linear_error_from_tip Nuttall.DeficitI.LensCommonCollar.Chart.outward_vertical_forward_re Nuttall.DeficitI.endpointTwoLipAngularRegion_none_of_re_nonneg
+            module: Nuttall.DeficitICauchyActualStoppedHChartBuffer Nuttall.DeficitICauchyActualStoppedHOutwardChart
+            decls: Nuttall.DeficitI.LensCommonCollar.Chart.axisHeight_increment_closedModel Nuttall.DeficitI.endpoint_activeProfile_re_neg_abs_im_lt Nuttall.DeficitI.d8ActualStoppedEndpoint_activeLabel_in_chart_buffer Nuttall.DeficitI.LensCommonCollar.Chart.inverse_linear_error_from_tip Nuttall.DeficitI.LensCommonCollar.Chart.outward_vertical_forward_re Nuttall.DeficitI.endpointTwoLipAngularRegion_none_of_re_nonneg
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-d-actual-stopped-h-admissions/closure.tsv"
-          test "$(git hash-object "$manifest")" = ada45b0a559a5c3c134186d15b991bcc4465bb6b
+          test "$(git hash-object "$manifest")" = 635e589c1478be9bb73fa68412fa15a7f25db705
           test "$(wc -l < "$manifest")" = 398
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -115,7 +115,7 @@ jobs:
           python3 -u - <<'PY'
           from pathlib import Path
           import os, re, subprocess
-          admissions = {"Nuttall.DeficitICauchyActualStoppedHCentralPanes":["Nuttall.DeficitI.d8ActualStoppedH_centralHeight_data","Nuttall.DeficitI.d8ActualStoppedH_eq_centralPaneH"],"Nuttall.DeficitICauchyActualStoppedHCircle":["Nuttall.DeficitI.d8ActualStoppedCircle_eventually_height_and_other_disk","Nuttall.DeficitI.d8ActualStoppedH_eventually_eq_localCircle"],"Nuttall.DeficitICauchyActualStoppedHChartBuffer":["Nuttall.DeficitI.LensCommonCollar.Chart.axisHeight_increment_closedModel","Nuttall.DeficitI.endpoint_activeProfile_re_neg_abs_im_lt","Nuttall.DeficitI.d8ActualStoppedEndpoint_activeLabel_in_chart_buffer"],"Nuttall.DeficitICauchyActualStoppedHOutwardChart":["Nuttall.DeficitI.LensCommonCollar.Chart.inverse_linear_error_from_tip","Nuttall.DeficitI.LensCommonCollar.Chart.outward_vertical_forward_re","Nuttall.DeficitI.endpointTwoLipAngularRegion_none_of_re_nonneg"]}
+          admissions = {"Nuttall.DeficitICauchyActualStoppedHChartBuffer":["Nuttall.DeficitI.LensCommonCollar.Chart.axisHeight_increment_closedModel","Nuttall.DeficitI.endpoint_activeProfile_re_neg_abs_im_lt","Nuttall.DeficitI.d8ActualStoppedEndpoint_activeLabel_in_chart_buffer"],"Nuttall.DeficitICauchyActualStoppedHOutwardChart":["Nuttall.DeficitI.LensCommonCollar.Chart.inverse_linear_error_from_tip","Nuttall.DeficitI.LensCommonCollar.Chart.outward_vertical_forward_re","Nuttall.DeficitI.endpointTwoLipAngularRegion_none_of_re_nonneg"]}
           modules = os.environ["LEAN_MODULE"].split()
           assert modules == list(admissions)
           assert os.environ["LEAN_DECLS"].split() == [d for m in modules for d in admissions[m]]

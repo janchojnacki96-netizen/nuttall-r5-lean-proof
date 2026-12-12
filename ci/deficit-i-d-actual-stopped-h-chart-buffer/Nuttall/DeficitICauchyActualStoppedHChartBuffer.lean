@@ -106,13 +106,13 @@ theorem d8ActualStoppedEndpoint_activeLabel_in_chart_buffer
   have hY : (-LensHorizontalOverlap.sideSign tip)*(z.im-(Z (-(Q.t₀:ℂ))).im) < w := by
     cases tip
     · have hy' : z.im < ((E false).chart.Z (-(Q.t₀:ℂ))).im+w := hy
-      simp only [LensHorizontalOverlap.sideSign,neg_neg,one_mul]
-      dsimp only [Z]
+      change z.im-(Z (-(Q.t₀:ℂ))).im < w
+      change z.im < (Z (-(Q.t₀:ℂ))).im+w at hy'
       linarith only [hy']
     · have hy' : -((d8ConjugateChartFn (E true).chart.Z) (-(Q.t₀:ℂ))).im-w < z.im := hy
       rw [d8ConjChart_negativeAxis,Complex.conj_im,neg_neg] at hy'
-      simp only [LensHorizontalOverlap.sideSign,neg_one_mul]
-      dsimp only [Z]
+      change -(z.im-(Z (-(Q.t₀:ℂ))).im) < w
+      change (Z (-(Q.t₀:ℂ))).im-w < z.im at hy'
       linarith only [hy']
   have hNorm : ‖ζ‖ < Q.t₁ := by
     by_contra! hFar
@@ -139,6 +139,7 @@ theorem d8ActualStoppedEndpoint_activeLabel_in_chart_buffer
         apply Complex.ext <;> simp [t, Complex.mul_re, Complex.mul_im]
       simp only [he,norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Real.norm_eq_abs]
     have hCl := C.distortion (-(t:ℂ)) ht ζ hZeta
+    change ‖Z ζ-Z (-(t:ℂ))‖ ≤ Q.V*‖ζ-(-(t:ℂ))‖ at hCl
     rw [hZv,hRef] at hCl
     have hErr : |z.im-(Z (-(t:ℂ))).im| ≤ Q.V*(Q.c₁*ρ) := by
       rw [←Complex.sub_im]
@@ -156,12 +157,16 @@ theorem d8ActualStoppedEndpoint_activeLabel_in_chart_buffer
     change Q.V*(Q.c₁*ρ) ≤ w at hPad
     have hw : 0<w := (d8AxisFixedWidth_admissible Q).1
     cases tip
-    · simp only [LensHorizontalOverlap.sideSign,neg_neg,one_mul] at hInc hY
+    · change Q.my*(t-Q.t₀) ≤ (Z (-(t:ℂ))).im-(Z (-(Q.t₀:ℂ))).im at hInc
+      change z.im-(Z (-(Q.t₀:ℂ))).im < w at hY
       linarith only [hInc,hY,hBase,hPad,(abs_le.mp hErr).1,hw]
-    · simp only [LensHorizontalOverlap.sideSign,neg_one_mul] at hInc hY
+    · change Q.my*(t-Q.t₀) ≤ -((Z (-(t:ℂ))).im-(Z (-(Q.t₀:ℂ))).im) at hInc
+      change -(z.im-(Z (-(Q.t₀:ℂ))).im) < w at hY
       linarith only [hInc,hY,hBase,hPad,(abs_le.mp hErr).2,hw]
   have hDist := C.distortion 0 (mem_closedBall_self hS.le) ζ hZeta
-  rw [C.zero,hZv,sub_zero] at hDist
+  change ‖Z ζ-Z 0‖ ≤ Q.V*‖ζ-0‖ at hDist
+  have hZ₀ : Z 0=(E tip).chart.tip := C.zero
+  rw [hZ₀,hZv,sub_zero] at hDist
   exact ⟨hNorm,hDist.trans (mul_le_mul_of_nonneg_left hNorm.le Q.V_pos.le)⟩
 
 end Nuttall.DeficitI

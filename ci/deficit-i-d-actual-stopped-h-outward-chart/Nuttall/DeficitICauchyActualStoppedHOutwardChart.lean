@@ -15,6 +15,7 @@ open scoped ComplexConjugate
 
 set_option autoImplicit false
 
+set_option backward.isDefEq.respectTransparency false in
 theorem LensCommonCollar.Chart.inverse_linear_error_from_tip
     {Q : Scales} {A : ℂ} {F F₁ F₂ Z Z₁ : ℂ → ℂ} {σ : ℝ}
     (D : Chart Q A F F₁ F₂ Z Z₁ σ) {ζ : ℂ}
@@ -23,8 +24,10 @@ theorem LensCommonCollar.Chart.inverse_linear_error_from_tip
   let g : ℂ → ℂ := fun z => Z z-Z₁ 0*z
   have hDiff (x : ℂ) (hx : x∈closedBall (0:ℂ) Q.S) :
       HasDerivAt g (Z₁ x-Z₁ 0) x := by
-    have H := ((D.inverse x hx).1).sub ((hasDerivAt_id' x).const_mul (Z₁ 0))
-    simpa only [g,mul_one] using H
+    have L : HasDerivAt (fun y : ℂ => Z₁ 0*y) (Z₁ 0) x := by
+      simpa only [mul_one] using ((hasDerivAt_id' x).const_mul (Z₁ 0))
+    change HasDerivAt (Z - fun y : ℂ => Z₁ 0*y) (Z₁ x-Z₁ 0) x
+    exact ((D.inverse x hx).1).sub L
   have hQ : 0<Q.S := Q.t₀_pos.trans (Q.t₀_lt_t₁.trans Q.t₁_lt_S)
   have H := (convex_closedBall (0:ℂ) Q.S).norm_image_sub_le_of_norm_hasDerivWithin_le
     (fun x hx => (hDiff x hx).hasDerivWithinAt)
@@ -52,8 +55,9 @@ theorem LensCommonCollar.Chart.outward_vertical_forward_re
   have hb : ‖a‖/2 ≤ LensHorizontalOverlap.sideSign tip*a.im := D.centerVertical
   have hBack : Z ζ=z := D.left z hz hModel
   have hE : ‖e‖ ≤ (‖a‖/8)*‖ζ‖ := by
-    dsimp only [e,a]
-    simpa only [hBack] using D.inverse_linear_error_from_tip hModel
+    have H := D.inverse_linear_error_from_tip (ζ := ζ) hModel
+    rw [hBack] at H
+    exact H
   have hLen : ‖z-A‖ = t := by
     rw [hZ]
     cases tip <;> simp [LensHorizontalOverlap.sideSign,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos ht]
@@ -85,8 +89,10 @@ theorem LensCommonCollar.Chart.outward_vertical_forward_re
   have hSquare : (5/16:ℝ)*‖ζ‖*‖a‖^2 ≤ ζ.re*‖a‖^2 := by
     have hPos := mul_le_mul_of_nonneg_right hb ht.le
     nlinarith only [hScale,hPos,hDot',hBound]
-  have hProjection : (5/16:ℝ)*‖ζ‖ ≤ ζ.re :=
-    (mul_le_mul_iff_right₀ (sq_pos_of_pos ha)).mp hSquare
+  have hProjection : (5/16:ℝ)*‖ζ‖ ≤ ζ.re := by
+    apply (mul_le_mul_iff_right₀ (sq_pos_of_pos ha)).mp
+    rw [mul_comm (‖a‖^2) ((5/16:ℝ)*‖ζ‖),mul_comm (‖a‖^2) ζ.re]
+    exact hSquare
   have hne : ζ≠0 := by
     intro he
     have hz0 : z=A := by rw [he,D.zero] at hBack; exact hBack.symm
