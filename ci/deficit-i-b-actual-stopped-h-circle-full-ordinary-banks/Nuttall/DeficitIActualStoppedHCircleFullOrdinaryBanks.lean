@@ -45,10 +45,18 @@ theorem actual_stopped_H_circle_full_ordinary_bank_limits
     (continuous_apply i).continuousAt.tendsto.comp hS.tendsto
   have hProd (M : ℂ→Matrix (Fin 2) (Fin 2) ℂ) (hC : ContinuousAt M v) :
       ContinuousAt (fun z => (S z ᵥ* M z) j) v := by
-    have hMc (i : Fin 2) : ContinuousAt (fun z => M z i j) v :=
-      (((continuous_apply j).comp (continuous_apply i)).continuousAt).tendsto.comp hC.tendsto
-    simpa only [Matrix.vecMul,dotProduct,Fin.sum_univ_two] using
-      ((hSc 0).mul (hMc 0)).add ((hSc 1).mul (hMc 1))
+    have hMc (i : Fin 2) : ContinuousAt (fun z => M z i j) v := by
+      have hEntry : Continuous (fun B : Matrix (Fin 2) (Fin 2) ℂ => B i j) :=
+        continuous_apply_apply i j
+      change ContinuousAt ((fun B : Matrix (Fin 2) (Fin 2) ℂ => B i j) ∘ M) v
+      exact hEntry.continuousAt.comp hC
+    have hExpand : (fun z : ℂ => (S z ᵥ* M z) j) =
+        ((fun z : ℂ => S z 0) * (fun z : ℂ => M z 0 j)) +
+        ((fun z : ℂ => S z 1) * (fun z : ℂ => M z 1 j)) := by
+      funext z
+      simp only [Matrix.vecMul,dotProduct,Fin.sum_univ_two,Pi.add_apply,Pi.mul_apply]
+    rw [hExpand]
+    exact ((hSc 0).mul (hMc 0)).add ((hSc 1).mul (hMc 1))
   have hiEq : (fun z => (S z ᵥ* (P z)⁻¹) j) =ᶠ[𝓝[In] v] (fun z => (H z).ofLp j) := by
     have hs : ∀ᶠ z : ℂ in 𝓝[In] v, z∈In := self_mem_nhdsWithin
     filter_upwards [hEq.filter_mono (nhdsWithin_le_nhds (s:=In)),hs] with z hz hzi
