@@ -26,7 +26,8 @@ theorem actual_trimmed_square_height_gap_iff
   let G := d8ActualTrimmedSquareHeightGaps marks bottom top
   have hG (g : ℝ×ℝ) : g∈G ↔ g.1∈marks ∧ g.2∈marks ∧
       bottom≤g.1 ∧ g.2≤top ∧ g.1<g.2 ∧ Disjoint (Ioo g.1 g.2) (marks:Set ℝ) := by
-    simp only [G,d8ActualTrimmedSquareHeightGaps,Finset.mem_filter,Finset.mem_product,and_assoc]
+    have hp : g ∈ marks.product marks ↔ g.1 ∈ marks ∧ g.2 ∈ marks := Finset.mem_product
+    simp only [G,d8ActualTrimmedSquareHeightGaps,Finset.mem_filter,hp,and_assoc]
   have hInside (g : (G : Set (ℝ×ℝ))) (h : y ∈ Icc (g.1.1+δ) (g.1.2-δ)) :
       y ∈ Ioo g.1.1 g.1.2 :=
     ⟨by linarith only [h.1,hδ],by linarith only [h.2,hδ]⟩
@@ -207,7 +208,7 @@ theorem actual_native_square_trimmed_fragment_integral_sum
       (inv : ∀ g : G, Fin (rows g).count → ℝ → ℝ),
     (∀ g i v, v∈Ioo g.1.1 g.1.2 →
       inv g i v ∈ A.support ∧ A.point (inv g i v) = cartPoint ((rows g).X i v) v) →
-    (∀ g, g.1.1+δ ≤ g.1.2-δ) →
+    (∀ g : G, g.1.1+δ ≤ g.1.2-δ) →
     (∀ g i, ∃ l r : ℝ,
       (StrictMonoOn y (Icc l r) ∨ StrictAntiOn y (Icc l r)) ∧
         ∀ v∈Ioo g.1.1 g.1.2, inv g i v ∈ Icc l r) →
@@ -259,8 +260,16 @@ theorem actual_native_square_trimmed_fragment_integral_sum
           hGa.2.2.2.2 hGb.2.2.2.2 hne
         exact Set.disjoint_left.mp hDis (hTrim g hg) (hTrim e.1 hv)
       exact hSame
-    rw [hy]
-    exact ⟨⟨⟨h.1,hC⟩,hW⟩,hv,rfl⟩
+    refine ⟨⟨⟨h.1,?_⟩,?_⟩,?_,?_⟩
+    · change ∀ u∈marks, δ≤|y (inv e.1 e.2 v)-u|
+      rw [hy]
+      exact hC
+    · change |y (inv e.1 e.2 v)|≤T
+      rw [hy]
+      exact hW
+    · rw [hy]
+      exact hv
+    · rw [hy]
   have hCover : (⋃ e : Edge, J e) = P := by
     ext s
     constructor
