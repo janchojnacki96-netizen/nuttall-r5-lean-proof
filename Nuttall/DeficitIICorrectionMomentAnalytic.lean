@@ -52,8 +52,8 @@ theorem correctionMoment_analyticOnNhd
   have hM :
       AnalyticOnNhd ℂ mellinZ
         {z : ℂ | 1 < z.re} := by
-    simpa only [mellinZ, dirichletTerm]
-      using cauchyRay_mellinZ_analyticOnNhd
+    unfold mellinZ
+    simpa only [dirichletTerm] using cauchyRay_mellinZ_analyticOnNhd
 
   have hscaled :
       1 < ((d:ℂ)*w).re := by

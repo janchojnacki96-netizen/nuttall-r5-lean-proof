@@ -213,7 +213,8 @@ theorem tempoSaddleMap_analytic
       AnalyticAt ℂ (fun w : ℂ => w ^ 2) z := by
     fun_prop
 
-  have hc := hH.comp hp
+  have hc : AnalyticAt ℂ (fun w : ℂ => H (w ^ 2)) z :=
+    hH.comp (f := fun w : ℂ => w ^ 2) hp
 
   have hid :
       AnalyticAt ℂ (fun w : ℂ => w) z :=
@@ -242,8 +243,9 @@ theorem tempoSaddleMap_hasDerivAt
     (1 * H (z ^ 2) +
       z * (deriv H (z ^ 2) * (2 * z))) z at hm
 
-  simpa only [tempoSaddleMap,
-    tempoSaddleMapDeriv, one_mul] using hm
+  change HasDerivAt (fun w : ℂ => w * H (w ^ 2))
+    (tempoSaddleMapDeriv H z) z
+  simpa only [tempoSaddleMapDeriv, one_mul] using hm
 
 /-- Qualitative analytic small branch at each fixed
 parameter value. Reuses the existing I.§6 inverse. -/
