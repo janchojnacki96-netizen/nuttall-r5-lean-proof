@@ -81,6 +81,8 @@ theorem actual_stopped_H_sorted_slab_boundary_sum
           (show t ∈ Icc (X i.castSucc y) (X i.succ y) from ⟨ht'.1.le,ht'.2⟩)
       have he := hHorizontal i (show cartPoint t y ∈ _ from ⟨hP,by
         simpa only [cartPoint_re,cartPoint_im] using And.intro ht'.1 htr⟩)
+      have hCart : cartPoint t y = (t:ℂ)+(y:ℂ)*I := by unfold cartPoint; ring
+      rw [←hCart]
       exact congrArg (fun v : ℂ => v/(cartPoint t y-pole)) he
     let x : ℕ → ℝ := fun t => if h : t < n+2 then X ⟨t,h⟩ y else X (Fin.last (n+1)) y
     have hx (i : Fin (n+1)) : x i.val = X i.castSucc y ∧ x (i.val+1) = X i.succ y := by
@@ -106,9 +108,16 @@ theorem actual_stopped_H_sorted_slab_boundary_sum
         intro i _
         rw [(hx i).1,(hx i).2]
         exact hOne i
-      _ = ∑ i ∈ Finset.range (n+1), ∫ t in x i..x (i+1), f t := (Finset.sum_range _).symm
+      _ = ∑ i ∈ Finset.range (n+1), ∫ t in x i..x (i+1), f t :=
+        (Finset.sum_range (n:=n+1) (fun i : ℕ => ∫ t in x i..x (i+1), f t)).symm
       _ = _ := by
-        rw [graphFlux_sum_adjacent_intervals f x (n+1) hInt,h0,hLast] <;> rfl
+        rw [graphFlux_sum_adjacent_intervals f x (n+1) hInt,h0,hLast]
+        unfold graphHorizontal
+        apply intervalIntegral.integral_congr
+        intro t _
+        have hCart : cartPoint t y = (t:ℂ)+(y:ℂ)*I := by unfold cartPoint; ring
+        rw [←hCart]
+        rfl
   have hY : α ≤ β := hAB
   have hA := hCap α (by simp) (show α ∈ Icc α β from ⟨le_rfl,hY⟩)
   have hB := hCap β (by simp) (show β ∈ Icc α β from ⟨hY,le_rfl⟩)
@@ -121,8 +130,8 @@ theorem actual_stopped_H_sorted_slab_boundary_sum
        graphHorizontal W β (X 0 β) (X (Fin.last (n+1)) β) +
        Rᵢ (Fin.last n) - Lᵢ 0) + (∑ i : Fin n, (Rᵢ i.castSucc - Lᵢ i.succ)) := by
     change (∑ i : Fin (n+1),
-      graphHorizontal (Wᵢ i) α (X i.castSucc α) (X i.succ α) -
-      graphHorizontal (Wᵢ i) β (X i.castSucc β) (X i.succ β) + Rᵢ i - Lᵢ i) = _
+      (graphHorizontal (Wᵢ i) α (X i.castSucc α) (X i.succ α) -
+      graphHorizontal (Wᵢ i) β (X i.castSucc β) (X i.succ β) + Rᵢ i - Lᵢ i)) = _
     simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,hA,hB]
     linear_combination hLR
   rw [hFlux,mul_add,Finset.mul_sum]
