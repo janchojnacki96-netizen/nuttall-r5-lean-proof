@@ -43,8 +43,10 @@ theorem actual_stopped_H_off_carrier_physical_cases
       ‖w-(E true).chart.tip‖ < (E true).ρ) := by
     rintro ⟨hL,hU⟩
     have hGap := Complex.abs_im_le_norm ((E true).chart.tip-(E false).chart.tip)
-    rw [Complex.sub_im,hTip true,hTip false] at hGap
-    simp only [Bool.true_eq_true,Bool.false_eq_true,if_true,if_false,cartPoint_im] at hGap
+    have hImU : (E true).chart.tip.im=b := by simpa only [ite_true,cartPoint_im] using congrArg Complex.im (hTip true)
+    have hImL : (E false).chart.tip.im= -b := by
+      simpa only [Bool.false_eq_true,ite_false,cartPoint_im] using congrArg Complex.im (hTip false)
+    rw [Complex.sub_im,hImU,hImL] at hGap
     rw [abs_of_nonneg (by linarith only [hb] : 0 ≤ b - -b)] at hGap
     have hTri := norm_sub_le (w-(E false).chart.tip) (w-(E true).chart.tip)
     have hEq : (w-(E false).chart.tip)-(w-(E true).chart.tip) =

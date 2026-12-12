@@ -47,7 +47,8 @@ theorem actual_stopped_H_exterior_analytic_off_native
     dTube=d → 128 ≤ d*a →
     Integrable (physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c)
       (scaledMellinWeight q τ d)) →
-    (∀ (tip right : Bool), d8ActualStoppedEndpointChartRegion E Q F tip w →
+    (∀ (tip right : Bool), (if tip then yU < w.im else w.im < yL) →
+      (E tip).ρ ≤ ‖w-(E tip).chart.tip‖ → d8ActualStoppedEndpointChartRegion E Q F tip w →
       (F tip w).arg=endpointSignedLipAngle tip right (lensTurnAngleAtSq ρ Q.c₁ Q.C₁) (‖F tip w‖^2) →
       w∈Lip right) →
     (∀ hy : w.im ∈ Icc yL yU,
@@ -79,7 +80,7 @@ theorem actual_stopped_H_exterior_analytic_off_native
       hMid hdEq ha hg
     intro right hr ha'
     rw [←hLip right]
-    exact hContact tip right hr ha'
+    exact hContact tip right ht (hDisk tip).le hr ha'
   by_cases hL : w.im<yL
   · exact endpt false hL
   by_cases hU : yU<w.im
