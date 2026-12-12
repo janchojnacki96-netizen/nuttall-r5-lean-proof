@@ -59,7 +59,7 @@ theorem actual_stopped_H_growing_square_outer_flux_bound
       intro _
       have hn := Complex.abs_im_le_norm (cartPoint x t)
       rw [cartPoint_im,ht] at hn
-      exact hWeight _ hn (by simpa only [cartPoint] using hx)
+      exact hWeight _ hn (by simpa only [cartPoint, mul_comm (t : ℂ) I] using hx)
     calc
       _ ≤ (2*K/T^2)*|T-(-T)| := intervalIntegral.norm_integral_le_of_norm_le_const_ae hh
       _ = _ := by
