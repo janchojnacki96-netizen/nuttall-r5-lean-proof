@@ -21,11 +21,11 @@ theorem d8ActualFixedWindow_axis_anchors_and_middle_band
     (DU : Chart q A FU FU₁ FU₂ Z Z₁ 1)
     (DL : Chart q B FL FL₁ FL₂ W W₁ (-1))
     (hA : A.im = b) (hB : B.im = -b) :
-    let w := d8AxisFixedWidth q
-    let yL := (W (-(q.t₀ : ℂ))).im
-    let yU := ((d8ConjugateChartFn Z) (-(q.t₀ : ℂ))).im
-    -b ≤ yL ∧ (Z (-(q.t₀ : ℂ))).im ≤ b ∧
-      Icc (yL+w) (-(yU+w)) ⊆ Icc (-b+q.my*q.t₀) (b-q.my*q.t₀) := by
+    let w : ℝ := d8AxisFixedWidth q;
+    let yL : ℝ := (W (-(q.t₀ : ℂ))).im;
+    let yU : ℝ := ((d8ConjugateChartFn Z) (-(q.t₀ : ℂ))).im;
+    ((-b ≤ yL) ∧ ((Z (-(q.t₀ : ℂ))).im ≤ b) ∧
+      (Icc (yL+w) (-(yU+w)) ⊆ Icc (-b+q.my*q.t₀) (b-q.my*q.t₀))) := by
   intro w yL yU
   have ht : q.t₀ ∈ Icc (0:ℝ) q.S :=
     ⟨q.t₀_pos.le, (q.t₀_lt_t₁.trans q.t₁_lt_S).le⟩
