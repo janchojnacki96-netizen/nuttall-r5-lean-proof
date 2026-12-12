@@ -61,7 +61,7 @@ theorem physicalY2_regular_vertical_both_ordinary_banks
           tendsto_principal.2 (hSideE.mono fun z hz => hside hz)⟩
       have hC : Tendsto (conj : ℂ→ℂ) (𝓝 v) (𝓝 (conj v)) := Complex.continuous_conj.continuousAt
       refine (hC.comp (hv.comp hWithin)).congr' (Eventually.of_forall (fun z => ?_))
-      have hRefl := physicalHomogeneousY_height_reflection hEven
+      have hRefl := physicalHomogeneousY_height_reflection (a := a) hEven
         (fun t ht => (hDeriv t ht).differentiableAt) c q τ d z 1
       change conj (physicalHomogeneousY c' a b χ q τ d (conj z) 1)=Y z
       rw [show physicalHomogeneousY c' a b χ q τ d (conj z) 1=conj (Y z) from hRefl,
