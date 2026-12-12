@@ -93,7 +93,7 @@ theorem actual_stopped_H_nonreal_event_opposite_caps_cancel
       hm hBound (hInt.const_mul Δ⁻¹) (hLim.mono fun _ hx _ => hx)
   refine ⟨hResult,?_⟩
   intro sL sR hL hR
-  simpa only [sub_self] using (hResult.comp hL).sub (hResult.comp hR)
+  simpa only [sub_self,Function.comp_apply] using (hResult.comp hL).sub (hResult.comp hR)
 
 end
 end Nuttall.DeficitI
