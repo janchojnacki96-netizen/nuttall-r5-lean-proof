@@ -20,7 +20,7 @@ jobs:
           - lane: C
             sha: 5fbbe2525ab7b382fded5177013478374d30f771
             module: Nuttall.DeficitID10ActualStoppedBoundaryWithJumpFields
-            decls: Nuttall.DeficitI.exists_actual_firstOrder_stopped_boundary_with_proved_jump_fields
+            decls: Nuttall.DeficitI.exists_actual_firstOrder_stopped_boundary_with_proved_jump_fields_and_receipts Nuttall.DeficitI.exists_actual_firstOrder_stopped_boundary_with_proved_jump_fields
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-d-actual-stopped-boundary-with-jump-fields/closure.tsv"
-          test "$(git hash-object "$manifest")" = 436405397db1535310246ed7614a62904286f7f8
+          test "$(git hash-object "$manifest")" = f80c510606b21d7e4b2fe2fa23c42c241201379e
           test "$(wc -l < "$manifest")" = 613
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -115,7 +115,7 @@ jobs:
           python3 -u - <<'PY'
           from pathlib import Path
           import os, re, subprocess
-          admissions = {"Nuttall.DeficitID10ActualStoppedBoundaryWithJumpFields":["Nuttall.DeficitI.exists_actual_firstOrder_stopped_boundary_with_proved_jump_fields"]}
+          admissions = {"Nuttall.DeficitID10ActualStoppedBoundaryWithJumpFields":["Nuttall.DeficitI.exists_actual_firstOrder_stopped_boundary_with_proved_jump_fields_and_receipts","Nuttall.DeficitI.exists_actual_firstOrder_stopped_boundary_with_proved_jump_fields"]}
           modules = os.environ["LEAN_MODULE"].split()
           assert modules == list(admissions)
           assert os.environ["LEAN_DECLS"].split() == [d for m in modules for d in admissions[m]]
