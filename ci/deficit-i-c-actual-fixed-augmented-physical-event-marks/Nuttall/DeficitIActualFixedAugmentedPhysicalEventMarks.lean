@@ -70,7 +70,7 @@ theorem exists_actual_fixed_augmented_physical_event_marks
   obtain ⟨exit,Haux,hAuxFin,_,hAux⟩ := exists_actual_retained_internal_axis_calendar E Q D DC
     hZ hR hdhi hLarge hCut hSeed
   obtain ⟨Hcross,hCrossFin,hTipOut,hNC,hKC,hAA,hAV,hVV⟩ :=
-    actual_augmented_physical_cross_family_events E M R D
+    actual_augmented_physical_cross_family_events E M R (a := (E false).chart.tip.re) D
       (fun tip => mul_nonneg Q.C₁_nonneg (E tip).ρ_pos.le) (fun tip => (hCut tip).le)
       hFrames hTip hOut hBank hAxis hVclear hNativeK hNativeI
   let B₀ : Set ℝ := ({0,-b,b} : Set ℝ) ∪
