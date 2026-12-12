@@ -6,7 +6,7 @@ import Nuttall.DeficitIAiryPhysicalTipInverse
 
 namespace Nuttall.DeficitI
 open Complex Set Filter CurvedRoot CurvedQuarterRoot TruncatedDeformation OuterLog OuterModel
-open SzegoLocalTubeBound SzegoRegularizedTrace SzegoInfinity
+open SzegoLocalTubeBound SzegoRegularizedTrace SzegoInfinity SzegoPhysicalTube
 open Airy Airy.Saddle
 open scoped Topology Matrix
 noncomputable section
@@ -36,6 +36,7 @@ theorem actual_upper_K_negative_axis_P_two_banks
     (∀ᶠ z in ℓE, ¬ physicalSameRadiusExitWedge F (cartPoint a b) I 1 (2*ρ) z) →
     ∃ Pp Pm : Mat, Tendsto P ℓW (𝓝 Pp) ∧ Tendsto P ℓE (𝓝 Pm) ∧
       Pp=Pm*d7WeightedCore (Complex.exp (weightLog d k)) ∧ Pp.det≠0 ∧ Pm.det≠0 := by
+  classical
   intro k ℓW ℓE P hW hE hShiftW hShiftE
   obtain ⟨hAW,hAE,hSectW,hSectE⟩ := actual_upper_K_negative_axis_argument_and_table_banks hF hRe hIm hW hE
   let Cq := (((q^(2/3:ℝ)):ℝ):ℂ)
@@ -58,7 +59,7 @@ theorem actual_upper_K_negative_axis_P_two_banks
   have hJump : Np=Nm*d7WeightedCore (Complex.exp (weightLog d k)) := hN.2.2.2.2
   have hζ : ContinuousAt ζ k := continuousAt_const.mul hF
   have hζ₀ : ζ k≠0 := mul_ne_zero (Complex.ofReal_ne_zero.mpr (Real.rpow_pos_of_pos hq _).ne')
-    (fun hz => hRe.ne (by simpa only [hz,Complex.zero_re]))
+    (fun hz => hRe.ne (by change (F k).re = 0; rw [hz, Complex.zero_re]))
   have ht₀ : t₀≠0 := Complex.exp_ne_zero _
   have ht : ContinuousAt t k := by
     have hL : AnalyticAt ℂ (weightLog d) k := weightLog_analyticOnNhd_physical_domain hd k
@@ -85,7 +86,7 @@ theorem actual_upper_K_negative_axis_P_two_banks
        (d7CircleTableSector (F z).arg) (ζ z) (F z).arg) _
     rw [hf,hs]
     simp only [d7ShiftExit,Bool.false_eq_true,if_false,d7PhysicalParametrix,
-      d7Prefactor,d7Tail,N,t,actualD7HalfWeightUnit,mul_assoc]
+      d7Prefactor,d7Tail,N,t,actualD7HalfWeightUnit,mul_assoc] <;> rfl
   have hSquare : t₀*t₀=Complex.exp (weightLog d k) := by
     change Complex.exp (weightLog d k/2)*Complex.exp (weightLog d k/2) = _
     rw [← Complex.exp_add]
@@ -107,7 +108,7 @@ theorem actual_upper_K_negative_axis_P_two_banks
     have hU : IsUnit M := ⟨⟨M,Mi,hInv.1,hInv.2⟩,rfl⟩
     have hEq : d7Prefactor (outerModel Dinf g H) (d7Weight t₀) (ζ k) θ *
         physicalAiryMatrix (ζ k) sec * d7Tail (ζ k) θ t₀=M := by
-      simp only [d7Prefactor,d7Tail,M,d7PhysicalParametrix,N₀,F₀,actualD7HalfWeightUnit,t₀,t,mul_assoc]
+      simp only [d7Prefactor,d7Tail,M,d7PhysicalParametrix,N₀,F₀,actualD7HalfWeightUnit,t₀,t,mul_assoc] <;> rfl
     rw [hEq]
     exact ((Matrix.isUnit_iff_isUnit_det _).1 hU).ne_zero
   refine ⟨PW,PE, hSide _ nhdsWithin_le_nhds hNp hAW hSectW hShiftW,
