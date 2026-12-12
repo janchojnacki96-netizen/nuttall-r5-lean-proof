@@ -72,7 +72,8 @@ theorem physical_endpoint_multiplier_oblique_seed_strict
       rw [hSeed 0 h0]
       have hD0 : D 0 = (u:ℂ) := by simp [D,phaseDenom]
       rw [hD0, Complex.ofReal_re, Complex.ofReal_im]
-      positivity
+      simp only [mul_zero,sub_zero,zero_pow (by decide : (2:ℕ)≠0),add_zero]
+      exact div_pos (mul_pos hu (pow_pos hu 2)) (pow_pos (pow_pos hu 2) 2)
   have hRat : 0 ≤ L (-(1:ℂ)/A^2) + K A⁻¹ := by
     have ha0 : A ≠ 0 := by
       intro he
