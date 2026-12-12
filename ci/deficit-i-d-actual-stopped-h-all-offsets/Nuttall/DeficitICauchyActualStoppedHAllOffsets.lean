@@ -62,8 +62,8 @@ theorem d8ActualStopped_axisHeight_all_offset_labels
     have hOut' : z.re<G false z.im ∨ G true z.im<z.re := by
       rw [hzI,hzR,hG₀,hG₁]
       rcases hOut with H|H
-      · exact Or.inl (add_lt_add_left H _)
-      · exact Or.inr (add_lt_add_left H _)
+      · exact Or.inl (by linarith only [H])
+      · exact Or.inr (by linarith only [H])
     simp only [openedGraphLipRegion,if_pos hOut']
   rw [hExt]
   by_cases hAdmit : d8ActualStoppedEndpointChartRegion E Q F tip z
