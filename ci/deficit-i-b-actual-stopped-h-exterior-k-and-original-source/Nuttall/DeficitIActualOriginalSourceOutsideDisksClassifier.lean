@@ -49,7 +49,7 @@ theorem actual_original_source_outside_disks_cut_or_open_native_ray
       have hEq : w-cartPoint a (-b)=-(t:ℂ)*I := by
         apply Complex.ext
         · simp [Complex.sub_re,cartPoint_re,Complex.mul_re,hwre]
-        · simp [Complex.sub_im,cartPoint_im,Complex.mul_im,t]; ring
+        · simp [Complex.sub_im,cartPoint_im,Complex.mul_im,t] <;> ring
       have hD := hDisk false
       rw [hRadius,hTip] at hD
       change ρ<‖w-cartPoint a (-b)‖ at hD
@@ -57,11 +57,11 @@ theorem actual_original_source_outside_disks_cut_or_open_native_ray
       refine ⟨false,t-ρ,sub_pos.mpr hD,?_⟩
       unfold CauchyLensEndpointAssemblyData.outRay cauchyCircleOutRay
       rw [hRadius,hTip,hOut]
-      change w=cartPoint a (-b)+((ρ+(t-ρ):ℝ):ℂ)*(-I)
+      change w=cartPoint a (-b)+(-I)*((ρ+(t-ρ):ℝ):ℂ)
       rw [show ρ+(t-ρ)=t by ring]
       calc
         w = cartPoint a (-b)+(w-cartPoint a (-b)) := by ring
-        _ = _ := by rw [hEq]; ring
+        _ = _ := by rw [hEq] <;> ring
     · let t := w.im-b
       have ht : 0≤t := sub_nonneg.mpr hy
       have hEq : w-cartPoint a b=(t:ℂ)*I := by
@@ -75,11 +75,11 @@ theorem actual_original_source_outside_disks_cut_or_open_native_ray
       refine ⟨true,t-ρ,sub_pos.mpr hD,?_⟩
       unfold CauchyLensEndpointAssemblyData.outRay cauchyCircleOutRay
       rw [hRadius,hTip,hOut]
-      change w=cartPoint a b+((ρ+(t-ρ):ℝ):ℂ)*I
+      change w=cartPoint a b+I*((ρ+(t-ρ):ℝ):ℂ)
       rw [show ρ+(t-ρ)=t by ring]
       calc
         w = cartPoint a b+(w-cartPoint a b) := by ring
-        _ = _ := by rw [hEq]
+        _ = _ := by rw [hEq] <;> ring
 
 end Nuttall.DeficitI
 
