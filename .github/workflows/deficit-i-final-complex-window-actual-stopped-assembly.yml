@@ -55,8 +55,8 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-final-complex-window-actual-stopped-assembly/closure.tsv"
-          test "$(git hash-object "$manifest")" = 204bcdf1a140bee0033de55699319ee5af517e07
-          test "$(wc -l < "$manifest")" = 1159
+          test "$(git hash-object "$manifest")" = c45546a5cd75183faa1c8bbfda5cdbda62499e0c
+          test "$(wc -l < "$manifest")" = 1178
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
             case "$kind" in
@@ -91,7 +91,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
-          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-204bcdf1a140bee0033de55699319ee5af517e07
+          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-c45546a5cd75183faa1c8bbfda5cdbda62499e0c
           restore-keys: |
             deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
             deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
@@ -133,4 +133,4 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .lake/build
-          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-204bcdf1a140bee0033de55699319ee5af517e07
+          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-c45546a5cd75183faa1c8bbfda5cdbda62499e0c
