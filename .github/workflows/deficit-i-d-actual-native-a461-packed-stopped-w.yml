@@ -2,7 +2,7 @@ name: Lean Deficit I deficit-i-d-actual-native-a461-packed-stopped-w
 on:
   push:
     branches: [work/deficit-i-targeted-ci]
-    paths: ['.github/workflows/deficit-i-d-actual-native-a461-packed-stopped-w.yml', 'ci/deficit-i-d-actual-native-a461-packed-stopped-w/**']
+    paths: ['.github/workflows/deficit-i-d-actual-native-a461-packed-stopped-w-v2.yml', 'ci/deficit-i-d-actual-native-a461-packed-stopped-w/**']
 permissions:
   contents: read
 concurrency:
@@ -59,8 +59,8 @@ jobs:
       - name: Stage exact actual Airy ambient dependencies
         run: |
           set -euo pipefail
-          manifest=".ci-source/ci/deficit-i-d-actual-native-a461-packed-stopped-w/closure.tsv"
-          test "$(git hash-object "$manifest")" = 83e003dac05568e14decd7acd71b8b09b68489f5
+          manifest=".ci-source/ci/deficit-i-d-actual-native-a461-packed-stopped-w/v2/closure.tsv"
+          test "$(git hash-object "$manifest")" = 7b5c7bd4d76f7bb6a599c66e6e808f330425c350
           test "$(wc -l < "$manifest")" = 714
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
