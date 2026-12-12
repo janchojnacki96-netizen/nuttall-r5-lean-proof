@@ -110,10 +110,12 @@ theorem actual_stopped_H_decay_cocompact_of_D7
   change (row.ofLp 0,row.ofLp 1) = _ at hPair
   fin_cases j
   · change ‖row.ofLp 0‖ ≤ K/‖z‖
-    rw [congrArg Prod.fst hPair]
+    have he : row.ofLp 0 = _ := congrArg Prod.fst hPair
+    rw [he]
     exact (hz hOff).1
   · change ‖row.ofLp 1‖ ≤ K/‖z‖
-    rw [congrArg Prod.snd hPair]
+    have he : row.ofLp 1 = _ := congrArg Prod.snd hPair
+    rw [he]
     exact (hz hOff).2
 
 end

@@ -3,7 +3,7 @@ import Mathlib.Topology.MetricSpace.Thickening
 
 namespace Nuttall.DeficitI
 open Complex Set Filter Metric MeasureTheory TruncatedDeformation CurvedRoot
-open HomogeneousRow LensCommonCollar LensPhysicalOrientation PhysicalCutClearance SzegoLocalTubeBound OuterLog
+open HomogeneousRow LensCommonCollar LensPhysicalOrientation PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube SzegoInfinity OuterLog
 open scoped Topology
 noncomputable section
 
@@ -70,7 +70,8 @@ theorem actual_stopped_H_uniform_on_nonreal_horizontal_section_off_tips
   have hCover : S ⊆ ⋃ D : ℝ, O D := by
     rintro z ⟨x,hx,rfl⟩
     have hm (tip : Bool) : γ x≠(E tip).chart.tip := by
-      have hh : s≤‖γ x-(E tip).chart.tip‖ := by cases tip
+      have hh : s≤‖γ x-(E tip).chart.tip‖ := by
+        cases tip
         · exact hx.2.1
         · exact hx.2.2
       exact sub_ne_zero.mp (norm_pos_iff.mp (hs.trans_le hh))
@@ -87,8 +88,14 @@ theorem actual_stopped_H_uniform_on_nonreal_horizontal_section_off_tips
   have hDir : Directed (fun x y : Set ℂ => x⊆y) O := by
     intro x y
     refine ⟨max x y, interior_mono ?_,interior_mono ?_⟩
-    · exact fun _ hz => hz.imp id (fun h => h.trans (le_max_left _ _))
-    · exact fun _ hz => hz.imp id (fun h => h.trans (le_max_right _ _))
+    · intro z hz
+      change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖≤x at hz
+      change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖≤max x y
+      exact hz.imp id (fun h => h.trans (le_max_left _ _))
+    · intro z hz
+      change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖≤y at hz
+      change z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖≤max x y
+      exact hz.imp id (fun h => h.trans (le_max_right _ _))
   obtain ⟨D,hDO⟩ := hS.elim_directed_cover O (fun _ => isOpen_interior) hCover hDir
   obtain ⟨e,he,hE⟩ := hS.exists_thickening_subset_open (show IsOpen (O D) from isOpen_interior) hDO
   refine ⟨max 1 D,lt_of_lt_of_le zero_lt_one (le_max_left _ _),e,he,?_⟩
@@ -102,8 +109,9 @@ theorem actual_stopped_H_uniform_on_nonreal_horizontal_section_off_tips
     rw [hEq,Complex.norm_mul,Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs]
   have htS : cartPoint x t ∈ thickening e S :=
     Metric.mem_thickening_iff.mpr ⟨γ x,⟨x,hx,rfl⟩,by rwa [hDist]⟩
-  have hH : cartPoint x t∈range (physicalMomentPoint a b χ) ∨ ‖(H (cartPoint x t)).ofLp j‖≤D :=
+  have hH : cartPoint x t∈{z : ℂ | z∈range (physicalMomentPoint a b χ) ∨ ‖(H z).ofLp j‖≤D} :=
     interior_subset (hE htS)
+  change cartPoint x t∈range (physicalMomentPoint a b χ) ∨ ‖(H (cartPoint x t)).ofLp j‖≤D at hH
   exact (hH.resolve_left hOff).trans (le_max_right _ _)
 
 end
