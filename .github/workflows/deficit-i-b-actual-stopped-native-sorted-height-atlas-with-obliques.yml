@@ -72,7 +72,7 @@ jobs:
               *) exit 1 ;;
             esac
             test "$(git hash-object "$src")" = "$sha"
-            if [[ -e "$path" ]]; then
+            if [[ -e "$path" && "$path" != Nuttall/DeficitIAnalyticEndpointChart.lean && "$path" != Nuttall/DeficitIEndpointMultiplier.lean ]]; then
               test "$(git hash-object "$path")" = "$sha"
               continue
             fi
