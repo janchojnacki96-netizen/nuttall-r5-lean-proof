@@ -19,15 +19,15 @@ theorem actual_K_sorted_strict_side_filters
     𝓝[Seast] (cartPoint (χ y) y) ≤ 𝓝[rightPatch a b χ] (cartPoint (χ y) y) := by
   let k := cartPoint (χ y) y
   have him : Tendsto Complex.im (𝓝 k) (𝓝 y) := by
-    simpa only [k, cartPoint_im] using (Complex.continuous_im.continuousAt :
-      ContinuousAt Complex.im k)
+    simpa only [k, cartPoint_im] using ((Complex.continuous_im.continuousAt :
+      ContinuousAt Complex.im k).tendsto)
   have hyNear : ∀ᶠ z in 𝓝 k, z.im ∈ Ioo (-b) b :=
     him.eventually (Ioo_mem_nhds hy.1 hy.2)
   have hXNear : ∀ᶠ z in 𝓝 k, X z.im = χ z.im := him.eventually hX
   have hre : ∀ᶠ z in 𝓝 k, a < z.re := by
     have hr : Tendsto Complex.re (𝓝 k) (𝓝 (χ y)) := by
-      simpa only [k, cartPoint_re] using (Complex.continuous_re.continuousAt :
-        ContinuousAt Complex.re k)
+      simpa only [k, cartPoint_re] using ((Complex.continuous_re.continuousAt :
+        ContinuousAt Complex.re k).tendsto)
     exact hr.eventually (Ioi_mem_nhds ha)
   change 𝓝[Swest] k ≤ 𝓝[betweenCuts a b χ] k ∧
     𝓝[Seast] k ≤ 𝓝[rightPatch a b χ] k
