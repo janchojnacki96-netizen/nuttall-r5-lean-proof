@@ -24,8 +24,8 @@ theorem physical_closed_height_band_face_weighted_flux_by_pole_location
       physicalClosedBandFaceWeightedFlux x x₁ a b G w i=0) := by
   let L := x i.castSucc
   let R := x i.succ
-  have hIndex : i.castSucc<i.succ := by
-    change i.val<i.val+1
+  have hIndex : i.castSucc < i.succ := by
+    change i.val < i.val + 1
     omega
   have hWidth (y : ℝ) (hy : y∈Icc a b) : L y<R y := hOrder y hy hIndex
   have hIsOpen : IsOpen {z : ℂ | z.im∈Ioo a b ∧ z.re∈Ioo (L z.im) (R z.im)} := by

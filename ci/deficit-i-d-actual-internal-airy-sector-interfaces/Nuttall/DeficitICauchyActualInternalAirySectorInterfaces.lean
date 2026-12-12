@@ -50,7 +50,7 @@ theorem d8ActualObliqueModelAxis_admission
   have hRad := (div_le_iff₀ hDen).mp (hDist.trans hz')
   have hComp : (10/9:ℝ)*dhi<C₁ := by linarith only [hdhi,hC]
   have hl : ‖l‖<C₁*ρ :=
-    hRad.trans_lt (mul_lt_mul_of_pos_left hComp hρ)
+    hRad.trans_lt ((mul_lt_mul_of_pos_left hComp hρ).trans_eq (mul_comm ρ C₁))
   have hDir : lensRay bank ‖l‖=l := by
     have hA : lensAngle bank (Real.pi/3)=l.arg := (lensRay_angle bank).trans harg.symm
     rw [lensRay,lensRayDir,hA]
