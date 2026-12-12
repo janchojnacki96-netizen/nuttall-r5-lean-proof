@@ -1,7 +1,6 @@
 import Nuttall.DeficitIPhysicalHeightGraphStrictSideConnected
 import Nuttall.DeficitIActualAugmentedSortedEdgeIsolation
 import Nuttall.DeficitIActualEndpointAngularEqualityNativeLip
-import Nuttall.DeficitICauchyActualStoppedH
 
 namespace Nuttall.DeficitI
 open Complex Set Filter LensCommonCollar LensPhysicalOrientation
@@ -63,15 +62,15 @@ theorem actual_stopped_endpoint_angular_label_on_strict_sorted_side
     apply hZero z (hJ hz).1.1 tip
     simpa only [endpointSignedLipAngle,show endpointLensUpper tip tip=false by cases tip <;> rfl,
       Bool.false_eq_true,if_false] using he
-  let U₊ := fun z : ℂ => θ (‖F tip z‖^2)-(F tip z).arg
-  let U₋ := fun z : ℂ => (F tip z).arg+θ (‖F tip z‖^2)
-  have hTopC : ContinuousOn U₊ J := fun z hz =>
+  let upperGap := fun z : ℂ => θ (‖F tip z‖^2)-(F tip z).arg
+  let lowerGap := fun z : ℂ => (F tip z).arg+θ (‖F tip z‖^2)
+  have hTopC : ContinuousOn upperGap J := fun z hz =>
     (((hAnal z (hJ hz).1.1).2).sub (hAnal z (hJ hz).1.1).1).continuousWithinAt
-  have hBotC : ContinuousOn U₋ J := fun z hz =>
+  have hBotC : ContinuousOn lowerGap J := fun z hz =>
     (((hAnal z (hJ hz).1.1).1).add (hAnal z (hJ hz).1.1).2).continuousWithinAt
-  have hTopN (z : ℂ) (hz : z∈J) : U₊ z ≠ 0 :=
+  have hTopN (z : ℂ) (hz : z∈J) : upperGap z ≠ 0 :=
     sub_ne_zero.mpr (hTop z hz).symm
-  have hBotN (z : ℂ) (hz : z∈J) : U₋ z ≠ 0 := by
+  have hBotN (z : ℂ) (hz : z∈J) : lowerGap z ≠ 0 := by
     intro he
     apply hBot z hz
     change (F tip z).arg+θ (‖F tip z‖^2)=0 at he
@@ -88,50 +87,23 @@ theorem actual_stopped_endpoint_angular_label_on_strict_sorted_side
   have hEvt : ∀ᶠ z in 𝓝[side] w, z∈J := hJN
   filter_upwards [hEvt] with z hz
   have hp : θ (‖F tip z‖^2)<(F tip z).arg ↔ θ (‖F tip (normal t)‖^2)<(F tip (normal t)).arg := by
-    simpa only [U₊,sub_neg] using hSign U₊ hTopC hTopN z (normal t) hz ht
+    simpa only [upperGap,sub_neg] using hSign upperGap hTopC hTopN z (normal t) hz ht
   have hm : (F tip z).arg < -θ (‖F tip z‖^2) ↔ (F tip (normal t)).arg < -θ (‖F tip (normal t)‖^2) := by
-    have hEq (v : ℂ) : U₋ v<0 ↔ (F tip v).arg < -θ (‖F tip v‖^2) := by
+    have hEq (v : ℂ) : lowerGap v<0 ↔ (F tip v).arg < -θ (‖F tip v‖^2) := by
       change (F tip v).arg+θ (‖F tip v‖^2)<0 ↔ _
       constructor <;> intro h <;> linarith
-    simpa only [hEq] using hSign U₋ hBotC hBotN z (normal t) hz ht
+    simpa only [hEq] using hSign lowerGap hBotC hBotN z (normal t) hz ht
   rw [←hChosen]
   unfold endpointTwoLipAngularRegion
   by_cases he : θ (‖F tip z‖^2)<(F tip z).arg
-  · rw [if_pos he,if_pos (hp.mp he)]
-  · rw [if_neg he,if_neg (fun hh => he (hp.mpr hh))]
-    by_cases hv : (F tip z).arg< -θ (‖F tip z‖^2)
-    · rw [if_pos hv,if_pos (hm.mp hv)]
-    · rw [if_neg hv,if_neg (fun hh => hv (hm.mpr hh))]
-
-
-/-- Turn the actual ordinary endpoint profile label into the full
-ordinary sorted-face H bank, using the exact raw endpoint row and its
-continuous fixed-label germ.  This applies to collar/turn/parallel
-without reselecting the gauge or coefficient. -/
-theorem actual_stopped_H_endpoint_ordinary_graph_bank_of_profile_label
-    (E : Bool → CauchyLensEndpointAssemblyData) (Q : Scales) (F : Bool → ℂ → ℂ)
-    (q p : ℕ) (a b u h R lam d ε ρ : ℝ) (χ : ℝ → ℝ) (c : Fin p → ℂ) (ell : ℂ)
-    (tip west : Bool) (X : ℝ → ℝ) {w : ℂ} (label : Option Bool)
-    (hOrder : d8ActualStoppedLensSeam E Q false ≤ d8ActualStoppedLensSeam E Q true) :
-    let side := {z : ℂ | if west then z.re < X z.im else X z.im < z.re}
-    let Rw := d8ActualMellinLipRawRow q p a b u h R lam d ε χ c ell label
-    let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ c ell
-    (∀ᶠ z in 𝓝 w,
-      (∀ s : Bool, (E s).ρ ≤ ‖z-(E s).chart.tip‖) ∧
-      (if tip then d8ActualStoppedLensSeam E Q true < z.im else
-        z.im < d8ActualStoppedLensSeam E Q false) ∧
-      d8ActualStoppedEndpointChartRegion E Q F tip z) →
-    (∀ᶠ z in 𝓝[side] w,
-      endpointTwoLipAngularRegion tip (lensTurnAngleAtSq ρ Q.c₁ Q.C₁) (F tip z)=label) →
-    (∀ j : Fin 2, ContinuousAt (fun z => (Rw z).ofLp j) w) →
-    ∀ j : Fin 2, Tendsto (fun z => (H z).ofLp j) (𝓝[side] w) (𝓝 ((Rw w).ofLp j)) := by
-  intro side Rw H hGuard hLabel hCont j
-  have hAt : (fun z => (Rw z).ofLp j) =ᶠ[𝓝[side] w] (fun z => (H z).ofLp j) := by
-    filter_upwards [hGuard.filter_mono (nhdsWithin_le_nhds (s:=side)),hLabel] with z hg hl
-    have hEq := d8ActualStoppedH_outer E Q F q p a b u h R lam d ε ρ χ c ell hg.1
-    rw [d8ActualStoppedOuterLensLabel_endpoint E Q F ρ χ tip hOrder hg.2.1 hg.2.2,hl] at hEq
-    exact congrArg (fun v : D8Row => v.ofLp j) hEq.symm
-  exact ((hCont j).tendsto.mono_left nhdsWithin_le_nhds).congr' hAt
+  · simp only [if_pos he,if_pos (hp.mp he)]
+  · have hn : ¬ θ (‖F tip (normal t)‖^2)<(F tip (normal t)).arg :=
+      fun hh => he (hp.mpr hh)
+    by_cases hv : (F tip z).arg < -θ (‖F tip z‖^2)
+    · simp only [if_neg he,if_neg hn,if_pos hv,if_pos (hm.mp hv)]
+    · have hn' : ¬ (F tip (normal t)).arg < -θ (‖F tip (normal t)‖^2) :=
+        fun hh => hv (hm.mpr hh)
+      simp only [if_neg he,if_neg hn,if_neg hv,if_neg hn']
 
 end
 end Nuttall.DeficitI
