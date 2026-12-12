@@ -218,10 +218,14 @@ theorem actual_stopped_H_hRep_of_growing_physical_height_atlases
   obtain ⟨hLo,hHi,hWalls⟩ := hBoundsT Y hBot hTop hPole
     (fun i hi s hs => hBounds.1 j (-T) T (Y i) s hi hs)
   unfold D8StoppedSquareBandReceipts at hRec
-  exact actual_stopped_H_fixed_square_of_physical_height_atlas E Q F q p a b u h R lam d ε ρ χ c ell
+  have hFixed := actual_stopped_H_fixed_square_of_physical_height_atlas E Q F q p a b u h R lam d ε ρ χ c ell
     MM RR D Q.C₁ circle kind Hminus Δ pole j T Y hBot hTop hMono
     P.m P.X P.X₁ P.X₂ P.label P.start P.stop hHits hG hRec.1 hLo hHi hWalls hZI hZR hPole hzC
     P.first P.last P.strict P.jets P.edgeSet P.fibres hLoc' (fun t _ => hAmbient t) hRec.2
+  have hCart (x y : ℝ) : (x:ℂ)+(y:ℂ)*I = cartPoint x y := by
+    unfold cartPoint
+    rw [mul_comm (y:ℂ) I]
+  simpa only [graphHorizontal,hCart] using hFixed
 
 end
 end Nuttall.DeficitI
