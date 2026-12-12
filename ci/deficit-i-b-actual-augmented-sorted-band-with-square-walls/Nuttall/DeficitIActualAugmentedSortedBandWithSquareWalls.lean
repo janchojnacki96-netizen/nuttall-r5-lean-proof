@@ -26,12 +26,12 @@ theorem actual_augmented_sorted_height_band_attach_square_frame
     (∀ z∈carrier, -T<z.re ∧ z.re<T) →
     ∀ rows : ∀ p : P, D8HeightBandArcRows (C p) lo hi,
     ∃ m : ℕ, ∃ ord : Fin m ≃ (Sigma fun p : P => Fin (rows p).count),
-      let x := fun i => (rows (ord i).1).X (ord i).2
-      let x₁ := fun i => (rows (ord i).1).X₁ (ord i).2
-      let x₂ := fun i => (rows (ord i).1).X₂ (ord i).2
-      let X := Fin.cons (fun _ : ℝ => -T) (Fin.snoc x (fun _ : ℝ => T))
-      let X₁ := Fin.cons (fun _ : ℝ => 0) (Fin.snoc x₁ (fun _ : ℝ => 0))
-      let X₂ := Fin.cons (fun _ : ℝ => 0) (Fin.snoc x₂ (fun _ : ℝ => 0))
+      let x : Fin m → ℝ → ℝ := fun i => (rows (ord i).1).X (ord i).2
+      let x₁ : Fin m → ℝ → ℝ := fun i => (rows (ord i).1).X₁ (ord i).2
+      let x₂ : Fin m → ℝ → ℝ := fun i => (rows (ord i).1).X₂ (ord i).2
+      let X : Fin (m+2) → ℝ → ℝ := Fin.cons (fun _ : ℝ => -T) (Fin.snoc x (fun _ : ℝ => T))
+      let X₁ : Fin (m+2) → ℝ → ℝ := Fin.cons (fun _ : ℝ => (0 : ℝ)) (Fin.snoc x₁ (fun _ : ℝ => (0 : ℝ)))
+      let X₂ : Fin (m+2) → ℝ → ℝ := Fin.cons (fun _ : ℝ => (0 : ℝ)) (Fin.snoc x₂ (fun _ : ℝ => (0 : ℝ)))
       (∀ y, X 0 y = -T ∧ X (Fin.last (m+1)) y = T) ∧
       (∀ e y, y∈Ioo lo hi → HasDerivAt (X e) (X₁ e y) y ∧ HasDerivAt (X₁ e) (X₂ e y) y) ∧
       (∀ y∈Ioo lo hi, StrictMono (fun e => X e y)) ∧
@@ -40,14 +40,14 @@ theorem actual_augmented_sorted_height_band_attach_square_frame
   intro P C carrier hContact hFrame rows
   obtain ⟨m,ord,hJet,hOrder,hFib⟩ :=
     actual_augmented_height_band_order_and_fibre E M R D C₁ b χ hAnchor hGap hContact rows
-  let x := fun i => (rows (ord i).1).X (ord i).2
-  let x₁ := fun i => (rows (ord i).1).X₁ (ord i).2
-  let x₂ := fun i => (rows (ord i).1).X₂ (ord i).2
+  let x : Fin m → ℝ → ℝ := fun i => (rows (ord i).1).X (ord i).2
+  let x₁ : Fin m → ℝ → ℝ := fun i => (rows (ord i).1).X₁ (ord i).2
+  let x₂ : Fin m → ℝ → ℝ := fun i => (rows (ord i).1).X₂ (ord i).2
   let xL : ℝ := -T
   let xR : ℝ := T
   let X : Fin (m+2) → ℝ → ℝ := Fin.cons (fun _ : ℝ => xL) (Fin.snoc x (fun _ : ℝ => xR))
-  let X₁ : Fin (m+2) → ℝ → ℝ := Fin.cons (fun _ : ℝ => 0) (Fin.snoc x₁ (fun _ : ℝ => 0))
-  let X₂ : Fin (m+2) → ℝ → ℝ := Fin.cons (fun _ : ℝ => 0) (Fin.snoc x₂ (fun _ : ℝ => 0))
+  let X₁ : Fin (m+2) → ℝ → ℝ := Fin.cons (fun _ : ℝ => (0 : ℝ)) (Fin.snoc x₁ (fun _ : ℝ => (0 : ℝ)))
+  let X₂ : Fin (m+2) → ℝ → ℝ := Fin.cons (fun _ : ℝ => (0 : ℝ)) (Fin.snoc x₂ (fun _ : ℝ => (0 : ℝ)))
   have hLR : xL<xR := by dsimp only [xL,xR]; linarith
   have hEnd : (Fin.last m).succ=Fin.last (m+1) := Fin.ext rfl
   have hZero : X 0=(fun _ => xL) := Fin.cons_zero _ _
@@ -109,6 +109,7 @@ theorem actual_augmented_sorted_height_band_attach_square_frame
     rw [hMid]
     exact hi
 
+end
 end Nuttall.DeficitI
 
 #print axioms Nuttall.DeficitI.actual_augmented_sorted_height_band_attach_square_frame
