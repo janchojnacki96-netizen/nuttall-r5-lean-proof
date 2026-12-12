@@ -1,5 +1,6 @@
 import Nuttall.DeficitILensEndpointActualLift
 import Nuttall.DeficitILensEndpointInwardAxis
+import Nuttall.DeficitILensHorizontalOverlap
 
 /-! Expose actual axis-to-χ agreement before any lens width ρ is
 selected. The real graph and the complex inverse use the same
@@ -18,7 +19,6 @@ open Nuttall.DeficitI.RightStripBoundary
 open Nuttall.DeficitI.RightStripGlobalGraph
 open Nuttall.DeficitI.RightStripGlobalGraphEnds
 open Nuttall.DeficitI.LensHorizontalOverlap
-open Nuttall.DeficitI.LensCommonCollar
 open Nuttall.DeficitI.LensEndpointActualLift
 
 set_option autoImplicit false
