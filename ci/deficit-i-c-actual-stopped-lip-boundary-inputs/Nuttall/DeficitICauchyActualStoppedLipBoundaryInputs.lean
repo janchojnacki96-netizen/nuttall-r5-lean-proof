@@ -2,6 +2,7 @@ import Nuttall.DeficitICauchyActualStoppedHNativeCollarSequence
 import Nuttall.DeficitICauchyActualStoppedHNativeRadialSequence
 import Nuttall.DeficitICauchyActualStoppedMiddleSequence
 import Nuttall.DeficitICauchyActualStoppedLipBankLp
+import Nuttall.DeficitICauchyActualMiddleParentRawContinuity
 
 /-! All finite opened-lip bank inputs on the same native physical W.
 The closed-source guards are those already proved for the actual
@@ -108,7 +109,6 @@ theorem d8ActualStoppedLip_inputs_of_closed_guards
     (∀ right j, let W' := W right (.inr j)
       CauchyPhysicalGraphHeightBudget W'.parentPoint (g right j) W'.parentLength (lo j) (hi j)
         (heightV right j)) →
-    (∀ right j, ∀ z∈(N right (.inr j)).closedSource, ∀ r : Option Bool, ContinuousAt (raw r) z) →
     (∀ tip right, let P := (E tip).collar (endpointLensUpper tip right)
       ∀ s∈Ioo 0 P.len, P.physicalExteriorHNormalJump n p a b u h R lam d ε χ c ell
         (E tip).chart.tip (Lc tip) tip right s) →
@@ -139,7 +139,7 @@ theorem d8ActualStoppedLip_inputs_of_closed_guards
         | .inr _ => 1
       normals S dir right ∧ MemLp (v right false S) 2 (volume.restrict S.support)) := by
   intro ε ell raw H A guard v normals w yL yU lL aL rL lU aU rU g lo hi
-    hd hA hInt hGuardCollar hGuardCont hGeo hRaw hOrdCollar hOrdRadial
+    hd hA hInt hGuardCollar hGuardCont hGeo hOrdCollar hOrdRadial
   have hb := hρ.1.trans hρb
   have hFin := d8ActualStoppedLip_negativeBank_memLp (R := R) E N W hn t hX c ell
     hu hh hb hρ.1.le ha hb₂ hDegree hχc hEnds hRight HT HS
@@ -150,6 +150,11 @@ theorem d8ActualStoppedLip_inputs_of_closed_guards
       (E false).chart.Z (D false).Z₁ (-1) := C' false
   have CU : Chart Q (E true).chart.tip (F true) (F₁ true) (F₂ true)
       (E true).chart.Z (D true).Z₁ 1 := C' true
+  have hRaw (right : Bool) (j : Option Bool) (z : ℂ) (hz : z∈(N right (.inr j)).closedSource)
+      (r : Option Bool) : ContinuousAt (raw r) z := by
+    obtain ⟨hTube,hCut,hSource⟩ := hGuardCont right (.inr j) z hz
+    exact d8ActualMellinLipRawRow_continuousAt_of_tube (R:=R) hn t hX c ell r
+      hu hh hb hρ.1.le ha hb₂ hDegree hχc hEnds hRight HT HS hTube hCut hSource hd hA hInt
   have hMid := d8ActualStoppedH_middle_native_sequence_and_jump E Q F F₁ F₂
     (fun tip => (D tip).Z₁) n p a b u h R lam d ε ρ χ c ell N W heightV CL CU
     hCL hCU hDepth hρ hρE hWidth hLower hUpper hAxis hχ κ hκ hGeo hRaw
