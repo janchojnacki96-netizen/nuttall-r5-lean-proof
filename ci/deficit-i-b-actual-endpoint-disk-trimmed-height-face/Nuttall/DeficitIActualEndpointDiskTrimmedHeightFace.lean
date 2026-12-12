@@ -80,9 +80,11 @@ theorem actual_endpoint_disk_trimmed_height_band
         exact ⟨by linarith only [hl],by linarith only [hh]⟩
       have hs : ‖z-C‖^2<ρ^2 := by
         rw [Complex.sq_norm,Complex.normSq_apply,Complex.sub_re,Complex.sub_im]
-        have H := mul_pos (sub_pos.mpr hAbs) (add_pos_of_nonneg_of_pos (abs_nonneg _) (hr z.im (Ioo_subset_Icc_self hy)))
+        have H := mul_pos (sub_pos.mpr hAbs) (add_pos_of_nonneg_of_pos (abs_nonneg ((z-C).re)) (hr z.im (Ioo_subset_Icc_self hy)))
         change (r z.im)^2=ρ^2-(z.im-C.im)^2 at hD
-        nlinarith only [H,hD,sq_abs ((z-C).re),Complex.sub_re z C]
+        have hAbsSq := sq_abs ((z-C).re)
+        rw [Complex.sub_re] at H hAbsSq
+        nlinarith only [H,hD,hAbsSq]
       exact ⟨hy,lt_of_not_ge (fun h => (not_le_of_gt hs) (pow_le_pow_left₀ hρ.le h 2))⟩
     · rintro ⟨hy,hN⟩
       have hD := Real.sq_sqrt (hRad z.im (Ioo_subset_Icc_self hy)).le
@@ -90,9 +92,11 @@ theorem actual_endpoint_disk_trimmed_height_band
       rw [Complex.sq_norm,Complex.normSq_apply,Complex.sub_re,Complex.sub_im] at hs
       have hAbs : |(z-C).re| < r z.im := by
         by_contra! hn
-        have H := mul_nonneg (sub_nonneg.mpr hn) (add_nonneg (abs_nonneg _) (hr z.im (Ioo_subset_Icc_self hy)).le)
+        have H := mul_nonneg (sub_nonneg.mpr hn) (add_nonneg (abs_nonneg ((z-C).re)) (hr z.im (Ioo_subset_Icc_self hy)).le)
         change (r z.im)^2=ρ^2-(z.im-C.im)^2 at hD
-        nlinarith only [H,hD,hs,sq_abs ((z-C).re),Complex.sub_re z C]
+        have hAbsSq := sq_abs ((z-C).re)
+        rw [Complex.sub_re] at H hAbsSq
+        nlinarith only [H,hD,hs,hAbsSq]
       rw [Complex.sub_re,abs_lt] at hAbs
       exact ⟨hy,by linarith only [hAbs.1],by linarith only [hAbs.2]⟩
   · ext z
