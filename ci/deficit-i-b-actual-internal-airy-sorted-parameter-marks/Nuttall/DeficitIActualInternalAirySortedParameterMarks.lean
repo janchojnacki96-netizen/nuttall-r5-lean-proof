@@ -129,13 +129,13 @@ theorem actual_internalAiry_sorted_parameter_marks
     intro hm
     have hh : x∈range t := by rw [hRange]; exact ⟨hXJ,hm⟩
     obtain ⟨k,hk⟩ := hh
-    by_cases hk' : k≤i.castSucc
+    by_cases hk' : k ≤ i.castSucc
     · apply (not_le_of_gt hx.1)
       rw [←hk]
       exact hMono.monotone hk'
-    · have hk'' : i.succ≤k := by
-        change i.val+1≤k.val
-        change ¬ k.val≤i.val at hk'
+    · have hk'' : i.succ ≤ k := by
+        change i.val+1 ≤ k.val
+        change ¬ (k.val ≤ i.val) at hk'
         omega
       apply (not_le_of_gt hx.2)
       rw [←hk]
