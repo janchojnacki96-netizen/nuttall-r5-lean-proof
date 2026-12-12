@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-stopped-h-off-carrier-physical-cases/closure.tsv"
-          test "$(git hash-object "$manifest")" = 6d25d1f6e72d27c0a2b9c5fb352e4e5837ab6ffe
+          test "$(git hash-object "$manifest")" = ee949de5f3ca638a414f586186f48bb72ceb76a9
           test "$(wc -l < "$manifest")" = 390
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -65,11 +65,17 @@ jobs:
               O) if [[ "$src" == ci/*.lean ]]; then src=".ci-source/$src"; else [[ "$src" == .ci-closed/ci/deficit-i-b-closed-face-ordinary/*.lean ]]; fi ;;
               *) exit 1 ;;
             esac
-            test "$(git hash-object "$src")" = "$sha"
-            if [[ "$path" == Nuttall/DeficitISzegoPhysicalTube.lean ]]; then
-              test "$(git hash-object "$path")" = de926f831d7d62d7592e603f88c8543de986be13
+            test "$(git hash-object "$src")" = "$sha" || { echo "wrong source blob $path from $src"; exit 1; }
+            case "$path" in
+              Nuttall/DeficitISzegoPhysicalTube.lean) old=de926f831d7d62d7592e603f88c8543de986be13 ;;
+              Nuttall/DeficitIAnalyticEndpointChart.lean) old=97a7130fab99bdf30e39c5ece80159e6300c0a51 ;;
+              Nuttall/DeficitIEndpointMultiplier.lean) old=542667979f301536c26d48cb26972727f5c330ba ;;
+              *) old= ;;
+            esac
+            if [[ -n "$old" ]]; then
+              test "$(git hash-object "$path")" = "$old" || { echo "unexpected resident blob $path"; exit 1; }
             else
-              test ! -e "$path"
+              test ! -e "$path" || { echo "unexpected resident path $path"; exit 1; }
             fi
             cp -- "$src" "$path"
           done < "$manifest"

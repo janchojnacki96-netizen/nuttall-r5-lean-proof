@@ -82,7 +82,7 @@ theorem actual_stopped_H_off_carrier_physical_cases
     apply hOld
     rw [physicalMomentPoint_range_eq hEnds]
     apply Or.inl
-    exact ⟨w.im,hyK,pEq he⟩
+    exact ⟨hyK,he⟩
   · intro side he
     apply hOff
     exact Or.inr (mem_iUnion_of_mem side ((pEq he) ▸ hR side))
