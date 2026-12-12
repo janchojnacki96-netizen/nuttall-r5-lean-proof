@@ -393,4 +393,4 @@ O	Nuttall/DeficitIPhysicalMomentSourceGeometry.lean	4438bb138c3b25b97e003db87cf2
 O	Nuttall/DeficitIPhysicalYUSTipRow.lean	80669ab1e1f0e9044e5bc3b08d246272ffd6b78b	ci/deficit-i-b-yus-tip-row/Nuttall/DeficitIPhysicalYUSTipRow.lean
 O	Nuttall/DeficitISzegoPhysicalTube.lean	3e2b0bc03120eb5b829add8791a631b3336730c0	ci/deficit-i-b-actual-exterior-row/Nuttall/DeficitISzegoPhysicalTube.lean
 O	Nuttall/DeficitICauchyJoinedEndpointStripLabels.lean	3b395bcadb2d96dd3e7dd8cce7a9400997249f6f	ci/deficit-i-d-joined-endpoint-strip-labels/Nuttall/DeficitICauchyJoinedEndpointStripLabels.lean
-O	Nuttall/DeficitICauchyActualStoppedHSeamInterior.lean	5f7d3f0dc63fff469ee9594ec77be6b41c3ae35b	ci/deficit-i-d-actual-stopped-h-seam-interior/Nuttall/DeficitICauchyActualStoppedHSeamInterior.lean
+O	Nuttall/DeficitICauchyActualStoppedHSeamInterior.lean	41bea801b017babf2b89b06e9e7b817a2f74cd33	ci/deficit-i-d-actual-stopped-h-seam-interior/Nuttall/DeficitICauchyActualStoppedHSeamInterior.lean

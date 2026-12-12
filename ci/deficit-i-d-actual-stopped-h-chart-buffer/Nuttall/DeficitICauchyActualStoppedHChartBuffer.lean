@@ -85,7 +85,7 @@ positive and use only the fixed chart data. -/
 theorem d8ActualStoppedEndpoint_activeLabel_in_chart_buffer
     (E : Bool → CauchyLensEndpointAssemblyData) (Q : Scales)
     (F F₁ F₂ Z₁ : Bool → ℂ → ℂ) (tip : Bool) {ρ : ℝ} {z : ℂ}
-    (C : Chart Q (E tip).chart.tip (F tip) (F₁ tip) (F₂ tip) (E tip).chart.Z (Z₁ tip) (sideSign tip))
+    (C : Chart Q (E tip).chart.tip (F tip) (F₁ tip) (F₂ tip) (E tip).chart.Z (Z₁ tip) (LensHorizontalOverlap.sideSign tip))
     (hρ : ρ ∈ Ioc 0 Q.ρmax) (hSmall : 2*Q.c₁ ≤ Q.C₁)
     (hPad : Q.V*(Q.c₁*ρ) ≤ d8AxisFixedWidth Q)
     (hWidth : Q.c₁*ρ ≤ (Q.t₁-Q.t₀)/2)
@@ -103,15 +103,15 @@ theorem d8ActualStoppedEndpoint_activeLabel_in_chart_buffer
   have hZeta : ζ ∈ closedBall (0:ℂ) Q.S := by
     simpa only [mem_closedBall,dist_zero_right] using hz2.le
   have hZv : Z ζ=z := C.left z (by simpa only [mem_closedBall,dist_eq_norm] using hz1.le) hZeta
-  have hY : (-sideSign tip)*(z.im-(Z (-(Q.t₀:ℂ))).im) < w := by
+  have hY : (-LensHorizontalOverlap.sideSign tip)*(z.im-(Z (-(Q.t₀:ℂ))).im) < w := by
     cases tip
     · have hy' : z.im < ((E false).chart.Z (-(Q.t₀:ℂ))).im+w := hy
-      simp only [sideSign,neg_neg,one_mul]
+      simp only [LensHorizontalOverlap.sideSign,neg_neg,one_mul]
       dsimp only [Z]
       linarith only [hy']
     · have hy' : -((d8ConjugateChartFn (E true).chart.Z) (-(Q.t₀:ℂ))).im-w < z.im := hy
       rw [d8ConjChart_negativeAxis,Complex.conj_im,neg_neg] at hy'
-      simp only [sideSign,neg_one_mul]
+      simp only [LensHorizontalOverlap.sideSign,neg_one_mul]
       dsimp only [Z]
       linarith only [hy']
   have hNorm : ‖ζ‖ < Q.t₁ := by
@@ -152,13 +152,13 @@ theorem d8ActualStoppedEndpoint_activeLabel_in_chart_buffer
         (show (Q.t₁-Q.t₀)/2≤t-Q.t₀ by linarith only [hT]) Q.my_pos.le
       dsimp only [w,d8AxisFixedWidth,d8AxisHeightSlack]
       nlinarith only [H]
-    change Q.my*(t-Q.t₀) ≤ (-sideSign tip)*((Z (-(t:ℂ))).im-(Z (-(Q.t₀:ℂ))).im) at hInc
+    change Q.my*(t-Q.t₀) ≤ (-LensHorizontalOverlap.sideSign tip)*((Z (-(t:ℂ))).im-(Z (-(Q.t₀:ℂ))).im) at hInc
     change Q.V*(Q.c₁*ρ) ≤ w at hPad
     have hw : 0<w := (d8AxisFixedWidth_admissible Q).1
     cases tip
-    · simp only [sideSign,neg_neg,one_mul] at hInc hY
+    · simp only [LensHorizontalOverlap.sideSign,neg_neg,one_mul] at hInc hY
       linarith only [hInc,hY,hBase,hPad,(abs_le.mp hErr).1,hw]
-    · simp only [sideSign,neg_one_mul] at hInc hY
+    · simp only [LensHorizontalOverlap.sideSign,neg_one_mul] at hInc hY
       linarith only [hInc,hY,hBase,hPad,(abs_le.mp hErr).2,hw]
   have hDist := C.distortion 0 (mem_closedBall_self hS.le) ζ hZeta
   rw [C.zero,hZv,sub_zero] at hDist

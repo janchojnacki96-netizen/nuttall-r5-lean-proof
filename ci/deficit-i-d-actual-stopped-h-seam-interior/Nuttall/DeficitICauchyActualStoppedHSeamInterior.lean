@@ -72,7 +72,7 @@ theorem d8ActualOverlap_admit_endpoint_chart
   have hX := C.distortion 0 (mem_closedBall_self hS.le) (-(t:ℂ)) htS
   rw [C.zero,sub_zero,norm_neg,Complex.norm_of_nonneg ht0] at hX
   have hxV : ‖x-A‖≤Q.V*t := hX
-  have hη := (min_le_left _ _ : Q.η≤(Q.R-Q.V*Q.t₁)/2)
+  have hη : Q.η≤(Q.R-Q.V*Q.t₁)/2 := min_le_left _ _
   have hM : |e|≤Q.η := abs_le.mpr he
   have hz0 : ‖z-A‖≤Q.V*Q.t₁+Q.η := by
     rw [heZ,show x+(e:ℂ)-A=(x-A)+(e:ℂ) by ring]

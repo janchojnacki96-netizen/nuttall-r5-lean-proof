@@ -39,8 +39,8 @@ distortion 5/16. The radius bound is on the chart image, not on the
 whole affine ray. -/
 theorem LensCommonCollar.Chart.outward_vertical_forward_re
     {Q : Scales} {A z : ℂ} {F F₁ F₂ Z Z₁ : ℂ → ℂ} {tip : Bool} {t : ℝ}
-    (D : Chart Q A F F₁ F₂ Z Z₁ (sideSign tip))
-    (ht : 0<t) (hZ : z-A=((sideSign tip*t:ℝ):ℂ)*I)
+    (D : Chart Q A F F₁ F₂ Z Z₁ (LensHorizontalOverlap.sideSign tip))
+    (ht : 0<t) (hZ : z-A=((LensHorizontalOverlap.sideSign tip*t:ℝ):ℂ)*I)
     (hz : z∈closedBall A Q.R) (hModel : F z∈closedBall (0:ℂ) Q.S) :
     (5/16:ℝ)*‖F z‖ ≤ (F z).re ∧ 0<(F z).re := by
   let a := Z₁ 0
@@ -49,14 +49,14 @@ theorem LensCommonCollar.Chart.outward_vertical_forward_re
   have ha : 0<‖a‖ := by
     have H : Q.my ≤ 3*‖a‖/8 := D.verticalTarget
     linarith only [H,Q.my_pos]
-  have hb : ‖a‖/2 ≤ sideSign tip*a.im := D.centerVertical
+  have hb : ‖a‖/2 ≤ LensHorizontalOverlap.sideSign tip*a.im := D.centerVertical
   have hBack : Z ζ=z := D.left z hz hModel
   have hE : ‖e‖ ≤ (‖a‖/8)*‖ζ‖ := by
     dsimp only [e,a]
     simpa only [hBack] using D.inverse_linear_error_from_tip hModel
   have hLen : ‖z-A‖ = t := by
     rw [hZ]
-    cases tip <;> simp [sideSign,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos ht]
+    cases tip <;> simp [LensHorizontalOverlap.sideSign,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos ht]
   have hEq : z-A=a*ζ+e := by dsimp only [e]; ring
   have hT : ‖a‖*‖ζ‖≤t+‖e‖ := by
     have h := norm_sub_le (z-A) e
@@ -66,10 +66,10 @@ theorem LensCommonCollar.Chart.outward_vertical_forward_re
   have hLower : (7/8:ℝ)*‖a‖*‖ζ‖≤t := by linarith only [hT,hE]
   have hScale : (7/16:ℝ)*‖a‖^2*‖ζ‖≤(‖a‖/2)*t := by
     nlinarith only [mul_le_mul_of_nonneg_right hLower (show 0≤‖a‖/2 by positivity)]
-  have hDot : (conj a*(z-A)).re = (sideSign tip*a.im)*t := by
+  have hDot : (conj a*(z-A)).re = (LensHorizontalOverlap.sideSign tip*a.im)*t := by
     rw [hZ]
     simp [Complex.mul_re,Complex.mul_im] <;> ring
-  have hDot' : ‖a‖^2*ζ.re+(conj a*e).re=(sideSign tip*a.im)*t := by
+  have hDot' : ‖a‖^2*ζ.re+(conj a*e).re=(LensHorizontalOverlap.sideSign tip*a.im)*t := by
     have h := hDot
     rw [hEq,mul_add,Complex.add_re] at h
     have hA : (conj a*(a*ζ)).re=‖a‖^2*ζ.re := by

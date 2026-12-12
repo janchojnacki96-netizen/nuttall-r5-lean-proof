@@ -22,7 +22,7 @@ theorem d8ActualStoppedH_centralHeight_data
     y ∈ Ioo rL rU →
       y ∈ Icc (d8ActualStoppedLensSeam E Q false) (d8ActualStoppedLensSeam E Q true) ∧
       ∀ bank, d8ActualStoppedLensMiddleAbscissa E Q ρ χ bank y =
-        χ y+sideSign bank*ρ := by
+        χ y+LensHorizontalOverlap.sideSign bank*ρ := by
   intro w rL rU hy
   have hw : 0 < w := (d8AxisFixedWidth_admissible Q).1
   have hLo : d8ActualStoppedLensSeam E Q false < y := by
@@ -38,6 +38,7 @@ theorem d8ActualStoppedH_centralHeight_data
   exact ⟨⟨hLo.le, hHi.le⟩, fun bank => by
     have hlo : ¬ y ≤ rL := not_le_of_gt hy.1
     have hhi : ¬ rU ≤ y := not_le_of_gt hy.2
+    dsimp only [rL,rU,w] at hlo hhi
     simp only [d8ActualStoppedLensMiddleAbscissa, d8LipMiddleAbscissa, if_neg hlo, if_neg hhi]⟩
 
 /-- On each true central pane the one global H is exactly the row
@@ -64,9 +65,9 @@ theorem d8ActualStoppedH_eq_centralPaneH
       openedGraphLipRegion (fun y => χ y-ρ) (fun y => χ y+ρ) χ z := by
     rw [hMiddle]
     have hL : d8ActualStoppedLensMiddleAbscissa E Q ρ χ false z.im = χ z.im-ρ := by
-      simpa [sideSign,sub_eq_add_neg] using hGraph false
+      simpa [LensHorizontalOverlap.sideSign,sub_eq_add_neg] using hGraph false
     have hR : d8ActualStoppedLensMiddleAbscissa E Q ρ χ true z.im = χ z.im+ρ := by
-      simpa [sideSign] using hGraph true
+      simpa [LensHorizontalOverlap.sideSign] using hGraph true
     simp only [openedGraphLipRegion,hL,hR]
   rw [d8ActualStoppedH_outer E Q F n p a b u h R lam d ε ρ χ c ell hDisk, hG,
     d8ActualCentralMiddleOpenPane_label hρ hz]
