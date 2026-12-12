@@ -57,6 +57,7 @@ jobs:
           manifest=".ci-source/ci/deficit-i-b-actual-native-sorted-fragment-trimmed-face-flux/closure.tsv"
           test "$(git hash-object "$manifest")" = f48cfb0877ffafb7036265c5240d1779f6f4d33d
           test "$(wc -l < "$manifest")" = 588
+          trap 'echo "Failed staging ${kind:-} ${path:-} ${src:-}" >&2' ERR
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
             case "$kind" in

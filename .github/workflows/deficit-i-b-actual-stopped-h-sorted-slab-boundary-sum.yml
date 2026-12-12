@@ -57,6 +57,7 @@ jobs:
           manifest=".ci-source/ci/deficit-i-b-actual-stopped-h-sorted-slab-boundary-sum/closure.tsv"
           test "$(git hash-object "$manifest")" = 934c050f2f4ade22191c945b081241e423bc2537
           test "$(wc -l < "$manifest")" = 590
+          trap 'echo "Failed staging ${kind:-} ${path:-} ${src:-}" >&2' ERR
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
             case "$kind" in
