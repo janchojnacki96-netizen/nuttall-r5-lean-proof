@@ -115,7 +115,7 @@ jobs:
           python3 -u - <<'PY'
           from pathlib import Path
           import os, re, subprocess
-          admissions = {"Nuttall.DeficitID10ActualNativeGeometryPackedStoppedW":["Nuttall.DeficitI.exists_actual_stopped_w_window_from_outerScales","Nuttall.DeficitI.D10ActualNativeGeometry.toStoppedWNative","Nuttall.DeficitI.D10ActualNativeGeometry.stoppedWNativeReceipts","Nuttall.DeficitI.D10ActualNativeGeometry.stoppedW_of_packedWindow"]}
+          admissions = {"Nuttall.DeficitID10ActualStoppedWRadiusCarriers":["Nuttall.DeficitI.D10StoppedWPhysicalReceipts.toAtRadius","Nuttall.DeficitI.D10ActualNativeGeometry.toStoppedWNativeAtRadius_square"]}
           modules = os.environ["LEAN_MODULE"].split()
           assert modules == list(admissions)
           assert os.environ["LEAN_DECLS"].split() == [d for m in modules for d in admissions[m]]
