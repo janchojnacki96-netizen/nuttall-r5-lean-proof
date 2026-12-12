@@ -76,11 +76,11 @@ theorem exists_actualD10_literalBoundaryReceiptsAway_fixedBad
   have hPar : (⋃ i, (d10StoppedSource G.E G.N G.R i).closedSource) =
       ⋃ j, (d8StoppedContourSource G.E G.N j).closedSource :=
     CauchyPhysicalNativeCells.physicalSources_carrier (d8StoppedArcParents G.E G.N G.R)
-  have hΣ : G.Sasm=⋃ i, (d10StoppedSource G.E G.N G.R i).closedSource :=
+  have hSasmEq : G.Sasm=⋃ i, (d10StoppedSource G.E G.N G.R i).closedSource :=
     G.hSasm.trans ((d8StoppedContour_closedSources_eq G.E G.N G.Lip G.hLip).symm.trans hPar.symm)
   obtain ⟨Xcut,hXcut,hRestore⟩ := d10ActualStoppedH_representation_restore_farRight_events_uniform_coefficients
     (p:=p) (R₀:=R₀) (lam:=lam) G.E G.Q G.F hq t hX hu hh hb₂ hρ hEven
-    Xgeom hCenter hRail G.N G.R G.Sasm hΣ J hJ Y hd hda HT HS
+    Xgeom hCenter hRail G.N G.R G.Sasm hSasmEq J hJ Y hd hda HT HS
   refine ⟨Xcut,hXcut,d8ActualInternalAndEventExceptions_eventually_real_exterior G.E D hχ hCut Y Xcut,?_⟩
   intro c hc hMom
   obtain ⟨β,W,hInt,hRep⟩ := hReady c hc hMom
@@ -88,6 +88,5 @@ theorem exists_actualD10_literalBoundaryReceiptsAway_fixedBad
   exact hN P Xr hP hXr G.E hTip G.hOut hSmall G.N G.R (q:ℝ) ρ β G.Sasm (H c)
     W Lchart G.Q.R G.Q.S dlo dhi G.Q.K G.Q.C₁ D hχ hFrames hdhi hC hCut hLipCut hLipRad Y Xcut
 
-end
 end
 end Nuttall.DeficitI
