@@ -3,6 +3,7 @@ import Nuttall.DeficitIActualInternalAiryCriticalEndpointHeights
 
 namespace Nuttall.DeficitI
 open Complex Set Metric LensCommonCollar
+open scoped ComplexConjugate
 
 /-- At a nonstationary height on either actual model-axis arc, the
 corresponding forward chart transverse coordinate has nonzero
