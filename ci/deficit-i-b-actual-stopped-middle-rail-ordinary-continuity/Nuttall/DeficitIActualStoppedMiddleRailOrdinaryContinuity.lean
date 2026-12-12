@@ -37,11 +37,11 @@ theorem actual_stopped_middle_rail_continuousAt
   let aU := yU+2*w
   let xL := d8ActualOldHorizontalBank Q (E false).chart.Z false right ρ
   let xU := fun t => d8ActualOldHorizontalBank Q (E true).chart.Z true right ρ (-t)
-  let GL := joinedPhysical lL rL aL w ρ right χ xL
-  let GUr := joinedPhysical lU rU aU w ρ right (fun t => χ (-t)) xU
-  let GU := fun t : ℝ => GUr (-t)
+  let gLower := joinedPhysical lL rL aL w ρ right χ xL
+  let gUpperRef := joinedPhysical lU rU aU w ρ right (fun t => χ (-t)) xU
+  let gUpper := fun t : ℝ => gUpperRef (-t)
   let c := fun t => χ t+sideSign right*ρ
-  let g := d8LipMiddleAbscissa rL (-rU) GL c GU
+  let g := d8LipMiddleAbscissa rL (-rU) gLower c gUpper
   change ContinuousAt g y
   have hw := d8AxisFixedWidth_admissible Q
   have hL := d8Chart_axisWidthGuard DL hw.1 hw.2
@@ -52,19 +52,19 @@ theorem actual_stopped_middle_rail_continuousAt
     have ht : y≤-yU-w := hy.2
     dsimp only [lU]
     linarith only [ht]
-  have LC : ∀ z∈Icc lL rL, ContinuousAt GL z := by
+  have LC : ∀ z∈Icc lL rL, ContinuousAt gLower z := by
     intro z hz
     have hz' : z∈Ioo yL (((E false).chart.Z (-(Q.t₁:ℂ))).im) :=
       ⟨(show yL<lL from hL.1).trans_le hz.1,hz.2.trans_lt (show rL<_ from hL.2.2.2.1)⟩
     exact (d8ActualReference_axisBandHasDerivAt DL hχL hρ right z hz').1.continuousAt
-  have UC : ∀ z∈Icc (-rU) (-lU), ContinuousAt GU z := by
+  have UC : ∀ z∈Icc (-rU) (-lU), ContinuousAt gUpper z := by
     intro z hz
     have hzL : lU≤-z := by linarith only [hz.2]
     have hzU : -z≤rU := by linarith only [hz.1]
     have hz' : -z∈Ioo yU (((d8ConjugateChartFn (E true).chart.Z)
         (-(Q.t₁:ℂ))).im) :=
       ⟨(show yU<lU from hU.1).trans_le hzL,hzU.trans_lt (show rU<_ from hU.2.2.2.1)⟩
-    have hGUr : ContinuousAt GUr (-z) :=
+    have hGUr : ContinuousAt gUpperRef (-z) :=
       (d8ActualUpperReference_axisBandHasDerivAt DU hχU hρ right (-z) hz').1.continuousAt
     have hNeg : ContinuousAt (fun z : ℝ => -z) z := continuous_neg.continuousAt
     exact hGUr.tendsto.comp hNeg.tendsto
@@ -72,14 +72,14 @@ theorem actual_stopped_middle_rail_continuousAt
   have hCenterL : aL+w<rL := hL.2.2.1
   have hCenterU : aU+w<rU := hU.2.2.1
   by_cases hBelow : y<rL
-  · have hEq : g =ᶠ[𝓝 y] GL := by
+  · have hEq : g =ᶠ[𝓝 y] gLower := by
       filter_upwards [Iio_mem_nhds hBelow] with t ht
       simp only [g,d8LipMiddleAbscissa,if_pos ht.le]
     change Tendsto g (𝓝 y) (𝓝 (g y))
     rw [hEq.eq_of_nhds]
     exact (LC y ⟨hyl,hBelow.le⟩).tendsto.congr' hEq.symm
   by_cases hAbove : -rU<y
-  · have hEq : g =ᶠ[𝓝 y] GU := by
+  · have hEq : g =ᶠ[𝓝 y] gUpper := by
       filter_upwards [Ioi_mem_nhds hAbove] with t ht
       simp only [g,d8LipMiddleAbscissa,if_neg (not_le_of_gt (hCentral.trans ht)),if_pos ht.le]
     change Tendsto g (𝓝 y) (𝓝 (g y))
@@ -95,7 +95,7 @@ theorem actual_stopped_middle_rail_continuousAt
     · by_cases hRight : -rU≤t
       · simp only [g,d8LipMiddleAbscissa,if_neg hLeft,if_pos hRight]
         have ht : aU+w≤-t := by linarith only [htU]
-        simpa only [GU,GUr,c,neg_neg] using
+        simpa only [gUpper,gUpperRef,c,neg_neg] using
           (joinedPhysical_eq_right (ρ:=ρ) (χ:=fun u => χ (-u)) (x:=xU) right hw.1
             (show lU<aU from hU.2.1) ht)
       · simp only [g,d8LipMiddleAbscissa,if_neg hLeft,if_neg hRight]
