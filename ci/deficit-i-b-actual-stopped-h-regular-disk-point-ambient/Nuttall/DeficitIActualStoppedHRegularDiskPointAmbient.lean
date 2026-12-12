@@ -72,7 +72,8 @@ theorem actual_stopped_H_ambient_bounded_at_regular_actual_disk_point
   apply actual_stopped_H_ambient_circle_of_fixed_bank_caps E Q F q p a b u h R lam d ε ρ χ c ell tip z₀ hOpp
   intro tag
   have hCir' : ‖z₀-cartPoint a (if !(!tip) then b else -b)‖=s₀ := by cases tip <;> exact hCir
-  have hB := actual_mellin_H_ambient_banks_bounded_at_any_regular_actual_disk_point hq c τ hX Q DC
+  have hB := actual_mellin_H_ambient_banks_bounded_at_any_regular_actual_disk_point
+    (h:=h) (R:=R) (lam:=lam) (ℓ:=ell) hq c τ hX Q DC
     (fun _ => tag) (!tip) hCir' hs₀ hsρ hρ hρb hM hχm hχ hEnds hRight hEven hDeriv hDerivCont hSecond
     HT HS hL hu hρR hρS hdEq hA hInt
   cases tip <;> simpa using hB
