@@ -29,7 +29,7 @@ theorem actual_stopped_H_growing_square_vertical_trim_tendsto
   have hP : Continuous P :=
     intervalIntegral.continuous_primitive (fun a b => hV.intervalIntegrable a b) (-T)
   have hEq (a b : ℝ) : (∫ t in a..b, v t) = P b-P a := by
-    have h := intervalIntegral.integral_add_adjacent_intervals
+    have h := intervalIntegral.integral_add_adjacent_intervals (μ := volume)
       (hV.intervalIntegrable (-T) a) (hV.intervalIntegrable a b)
     change P a + (∫ t in a..b, v t) = P b at h
     linear_combination h
@@ -38,16 +38,16 @@ theorem actual_stopped_H_growing_square_vertical_trim_tendsto
         (𝓝[>] (0:ℝ)) (𝓝 (P (Y i.succ)-P (Y i.castSucc))) := by
     have hLo : Tendsto (fun δ : ℝ => Y i.castSucc+δ) (𝓝[>] (0:ℝ)) (𝓝 (Y i.castSucc)) := by
       have hC : ContinuousAt (fun δ : ℝ => Y i.castSucc+δ) 0 := continuousAt_const.add continuousAt_id
-      simpa only [add_zero] using hC.continuousWithinAt
+      simpa only [add_zero] using (hC.tendsto.mono_left (nhdsWithin_le_nhds : 𝓝[>] (0:ℝ) ≤ 𝓝 (0:ℝ)))
     have hHi : Tendsto (fun δ : ℝ => Y i.succ-δ) (𝓝[>] (0:ℝ)) (𝓝 (Y i.succ)) := by
       have hC : ContinuousAt (fun δ : ℝ => Y i.succ-δ) 0 := continuousAt_const.sub continuousAt_id
-      simpa only [sub_zero] using hC.continuousWithinAt
+      simpa only [sub_zero] using (hC.tendsto.mono_left (nhdsWithin_le_nhds : 𝓝[>] (0:ℝ) ≤ 𝓝 (0:ℝ)))
     have h₀ : Tendsto (fun δ : ℝ => P (Y i.castSucc+δ)) _ _ :=
       ((show ContinuousAt P (Y i.castSucc) from hP.continuousAt).tendsto).comp hLo
     have h₁ : Tendsto (fun δ : ℝ => P (Y i.succ-δ)) _ _ :=
       ((show ContinuousAt P (Y i.succ) from hP.continuousAt).tendsto).comp hHi
     simpa only [hEq] using h₁.sub h₀
-  have hTotal := tendsto_finsetSum _ (fun i _ => hLim i)
+  have hTotal := tendsto_finsetSum (Finset.univ : Finset (Fin (n+1))) (fun i _ => hLim i)
   have hTel : (∑ i : Fin (n+1), (P (Y i.succ)-P (Y i.castSucc))) = P T-P (-T) := by
     rw [Finset.sum_sub_distrib]
     have hA := Fin.sum_univ_succ (fun i : Fin (n+2) => P (Y i))
