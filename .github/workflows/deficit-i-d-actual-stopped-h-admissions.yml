@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-d-actual-stopped-h-admissions/closure.tsv"
-          test "$(git hash-object "$manifest")" = acae9b1a73fdfdae30d7542ed6e2a45beacfa19d
+          test "$(git hash-object "$manifest")" = ada45b0a559a5c3c134186d15b991bcc4465bb6b
           test "$(wc -l < "$manifest")" = 398
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -112,23 +112,32 @@ jobs:
           LEAN_DECLS: ${{ matrix.decls }}
         run: |
           set -euo pipefail
-          for module in $LEAN_MODULE; do lake build "$module"; done
-          {
-            for module in $LEAN_MODULE; do printf 'import %s\n' "$module"; done
-            for decl in $LEAN_DECLS; do
-              printf '#check %s\n#print axioms %s\n' "$decl" "$decl"
-            done
-          } > DeficitIAuditFresh.lean
-          lake env lean DeficitIAuditFresh.lean | tee deficit-i-axioms.log
-          python3 - <<'PY'
+          python3 -u - <<'PY'
           from pathlib import Path
-          import os, re
-          log = Path("deficit-i-axioms.log").read_text()
+          import os, re, subprocess
+          admissions = {"Nuttall.DeficitICauchyActualStoppedHCentralPanes":["Nuttall.DeficitI.d8ActualStoppedH_centralHeight_data","Nuttall.DeficitI.d8ActualStoppedH_eq_centralPaneH"],"Nuttall.DeficitICauchyActualStoppedHCircle":["Nuttall.DeficitI.d8ActualStoppedCircle_eventually_height_and_other_disk","Nuttall.DeficitI.d8ActualStoppedH_eventually_eq_localCircle"],"Nuttall.DeficitICauchyActualStoppedHChartBuffer":["Nuttall.DeficitI.LensCommonCollar.Chart.axisHeight_increment_closedModel","Nuttall.DeficitI.endpoint_activeProfile_re_neg_abs_im_lt","Nuttall.DeficitI.d8ActualStoppedEndpoint_activeLabel_in_chart_buffer"],"Nuttall.DeficitICauchyActualStoppedHOutwardChart":["Nuttall.DeficitI.LensCommonCollar.Chart.inverse_linear_error_from_tip","Nuttall.DeficitI.LensCommonCollar.Chart.outward_vertical_forward_re","Nuttall.DeficitI.endpointTwoLipAngularRegion_none_of_re_nonneg"]}
+          modules = os.environ["LEAN_MODULE"].split()
+          assert modules == list(admissions)
+          assert os.environ["LEAN_DECLS"].split() == [d for m in modules for d in admissions[m]]
+          failed = False
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for name in os.environ["LEAN_DECLS"].split():
-              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
-              empty = log.count(f"'{name}' does not depend on any axioms")
-              assert len(hits) + empty == 1, (name, hits, empty)
-              if hits:
-                  assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
+          for m in modules:
+              print("Checking independent admission:", m)
+              if subprocess.run(["lake", "build", m]).returncode:
+                  failed = True
+                  continue
+              path = Path("DeficitIAuditFresh.lean")
+              path.write_text(f"import {m}\n" + "".join(f"#check {d}\n#print axioms {d}\n" for d in admissions[m]))
+              audit = subprocess.run(["lake", "env", "lean", str(path)], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              print(audit.stdout)
+              if audit.returncode:
+                  failed = True
+                  continue
+              for d in admissions[m]:
+                  hits = re.findall(r"'" + re.escape(d) + r"' depends on axioms:\s*\[([^\]]*)\]", audit.stdout)
+                  empty = audit.stdout.count(f"'{d}' does not depend on any axioms")
+                  if len(hits) + empty != 1 or (hits and not {x.strip() for x in hits[0].split(",")} <= allowed):
+                      print("Unexpected axioms for", d, hits, empty)
+                      failed = True
+          raise SystemExit(int(failed))
           PY

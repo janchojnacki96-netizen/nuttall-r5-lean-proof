@@ -393,6 +393,6 @@ O	Nuttall/DeficitIPhysicalMomentSourceGeometry.lean	4438bb138c3b25b97e003db87cf2
 O	Nuttall/DeficitIPhysicalYUSTipRow.lean	80669ab1e1f0e9044e5bc3b08d246272ffd6b78b	ci/deficit-i-b-yus-tip-row/Nuttall/DeficitIPhysicalYUSTipRow.lean
 O	Nuttall/DeficitISzegoPhysicalTube.lean	3e2b0bc03120eb5b829add8791a631b3336730c0	ci/deficit-i-b-actual-exterior-row/Nuttall/DeficitISzegoPhysicalTube.lean
 O	Nuttall/DeficitICauchyActualStoppedHCentralPanes.lean	6e2a011c30176e878eaa3840cf7e0d2bfd7835b9	ci/deficit-i-d-actual-stopped-h-central-panes/Nuttall/DeficitICauchyActualStoppedHCentralPanes.lean
-O	Nuttall/DeficitICauchyActualStoppedHCircle.lean	bbceffb69e61c8ca079074530b88c6a14ab97b6e	ci/deficit-i-d-actual-stopped-h-circle/Nuttall/DeficitICauchyActualStoppedHCircle.lean
+O	Nuttall/DeficitICauchyActualStoppedHCircle.lean	80cd8c79fe9a22c2823aae92714c57d630b20130	ci/deficit-i-d-actual-stopped-h-circle/Nuttall/DeficitICauchyActualStoppedHCircle.lean
 O	Nuttall/DeficitICauchyActualStoppedHChartBuffer.lean	f09758a9dea76d0eba58203e215fe69f9ccacca8	ci/deficit-i-d-actual-stopped-h-chart-buffer/Nuttall/DeficitICauchyActualStoppedHChartBuffer.lean
 O	Nuttall/DeficitICauchyActualStoppedHOutwardChart.lean	e6a05b999b29067e851cda7ed4a24af1ca6dca03	ci/deficit-i-d-actual-stopped-h-outward-chart/Nuttall/DeficitICauchyActualStoppedHOutwardChart.lean

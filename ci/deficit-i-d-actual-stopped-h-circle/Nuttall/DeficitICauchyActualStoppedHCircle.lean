@@ -120,7 +120,9 @@ theorem d8ActualStoppedH_eventually_eq_localCircle
     have H := d8ActualStoppedH_inside E Q F n p a b u h R lam d ε ρ χ c ell tip hz hzBand.2.le
     have hP : (if tip then PU z else OuterReflection.lowerParametrixReflection PU z) = P z := by
       cases tip <;> rfl
-    simpa only [Hloc,if_pos hIn,S,hP] using H
+    calc
+      _ = WithLp.toLp 2 (S z ᵥ* (if tip then PU z else OuterReflection.lowerParametrixReflection PU z)⁻¹) := H
+      _ = Hloc z := by simp only [Hloc,if_pos hIn] <;> rw [hP]
   · have hOutside (j : Bool) : (E j).ρ ≤ ‖z-(E j).chart.tip‖ := by
       by_cases hj : j=tip
       · subst j
