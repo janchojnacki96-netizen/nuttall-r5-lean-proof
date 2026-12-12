@@ -25,7 +25,7 @@ theorem actual_native_ray_height_band_rows
     dsimp only [c]
     unfold CauchyLensEndpointAssemblyData.outRay cauchyCircleOutRay
     rw [hOut]
-    cases tip <;> simp [A,ρ,Complex.add_im,Complex.mul_im]
+    cases tip <;> simp [A,ρ,Complex.add_im,Complex.mul_im,sub_eq_add_neg]
   have hSource (z : ℂ) : z∈source ↔ V z.im ∧ z.re=A.re := by
     change z∈((E tip).analyticSource (Sum.inr none)).closedSource ↔ _
     rw [(E tip).ray_closedSource]
