@@ -12,7 +12,7 @@ noncomputable section
 namespace Nuttall.DeficitI
 
 open Complex Set Filter MeasureTheory
-open LensCommonCollar LensEndpointAngles LensPhysicalOrientation
+open LensCommonCollar LensEndpointAngles LensPhysicalOrientation LensHorizontalOverlap
 open scoped Topology Matrix
 
 set_option autoImplicit false
@@ -103,7 +103,7 @@ theorem d8ActualStoppedH_native_collar_sequence_and_jump
   refine ⟨?_,?_,?_⟩
   · intro i
     filter_upwards [hBoth] with s hs
-    simpa only [if_pos rfl] using hs i 1 (Or.inl rfl)
+    simpa only [if_pos rfl,ite_true] using hs i 1 (Or.inl rfl)
   · intro i
     filter_upwards [hBoth] with s hs
     have he : (-1:ℝ)≠1 := by norm_num
