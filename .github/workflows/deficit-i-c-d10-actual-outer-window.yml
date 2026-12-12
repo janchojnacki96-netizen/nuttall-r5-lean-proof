@@ -1,0 +1,134 @@
+name: Lean Deficit I deficit-i-c-d10-actual-outer-window
+on:
+  push:
+    branches: [work/deficit-i-targeted-ci]
+    paths: ['.github/workflows/deficit-i-c-d10-actual-outer-window.yml', 'ci/deficit-i-c-d10-actual-outer-window/**']
+permissions:
+  contents: read
+concurrency:
+  group: deficit-i-c-d10-actual-outer-window
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Audit the exact native boundary to first-order complex-window bridge
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: C
+            sha: 5fbbe2525ab7b382fded5177013478374d30f771
+            module: Nuttall.DeficitID10ActualOuterWindow
+            decls: Nuttall.DeficitI.exists_complex1400_actual_outer_scale_window
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .ci-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
+          path: .ci-B
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 895570968c57965a6c737aaa8d3f1c33126c8977
+          path: .ci-A
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d2c23e4e53d43cee8f6fde20bd205283438d7a61
+          path: .ci-D
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5fbbe2525ab7b382fded5177013478374d30f771
+          path: .ci-C
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 82c9df2d4d6aca74dd0fc13350ce793573e35f63
+          path: .ci-closed
+          persist-credentials: false
+      - name: Stage exact actual Airy ambient dependencies
+        run: |
+          set -euo pipefail
+          manifest=".ci-source/ci/deficit-i-c-d10-actual-outer-window/closure.tsv"
+          test "$(git hash-object "$manifest")" = c715b16e8d32d879e7111b0c9d527170043eb6c2
+          test "$(wc -l < "$manifest")" = 383
+          while IFS=$'\t' read -r kind path sha src; do
+            [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
+            case "$kind" in
+              B) test "$(git hash-object "$path")" = "$sha"; continue ;;
+              X) src=".ci-B/$path" ;;
+              A|C|D) src=".ci-$kind/$path" ;;
+              O) if [[ "$src" == ci/*.lean ]]; then src=".ci-source/$src"; else [[ "$src" == .ci-closed/ci/deficit-i-b-closed-face-ordinary/*.lean ]]; fi ;;
+              *) exit 1 ;;
+            esac
+            test "$(git hash-object "$src")" = "$sha"
+            if [[ -e "$path" ]]; then
+              test "$(git hash-object "$path")" = "$sha"
+              continue
+            fi
+            cp -- "$src" "$path"
+          done < "$manifest"
+      - name: Confirm exact source and install Lean
+        env:
+          CHECKOUT_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_SHA"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mathlib at its pinned revision
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages
+            lake-manifest.json
+          key: w5-lake-sources-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
+      - name: Restore project compilation cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-mellin-actual-d8-exterior-v1
+          restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+      - name: Download compiled Mathlib and check its revision
+        run: |
+          set -euo pipefail
+          if [[ ! -s lake-manifest.json || ! -d .lake/packages/mathlib ]]; then MATHLIB_NO_CACHE_ON_UPDATE=1 lake update; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          lake exe cache get Mathlib
+          if [[ -d "$HOME/.cache/mathlib" ]]; then find "$HOME/.cache/mathlib" -type f -name '*.ltar' -delete; fi
+      - name: Build module and verify an independent import
+        env:
+          LEAN_MODULE: ${{ matrix.module }}
+          LEAN_DECLS: ${{ matrix.decls }}
+        run: |
+          set -euo pipefail
+          for module in $LEAN_MODULE; do lake build "$module"; done
+          {
+            for module in $LEAN_MODULE; do printf 'import %s\n' "$module"; done
+            for decl in $LEAN_DECLS; do
+              printf '#check %s\n#print axioms %s\n' "$decl" "$decl"
+            done
+          } > DeficitIAuditFresh.lean
+          lake env lean DeficitIAuditFresh.lean | tee deficit-i-axioms.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          log = Path("deficit-i-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in os.environ["LEAN_DECLS"].split():
+              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
+              empty = log.count(f"'{name}' does not depend on any axioms")
+              assert len(hits) + empty == 1, (name, hits, empty)
+              if hits:
+                  assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
+          PY
