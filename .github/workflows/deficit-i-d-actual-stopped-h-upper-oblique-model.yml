@@ -115,7 +115,7 @@ jobs:
           python3 -u - <<'PY'
           from pathlib import Path
           import os, re, subprocess
-          admissions = {"Nuttall.DeficitICauchyActualStoppedHChartBuffer":["Nuttall.DeficitI.LensCommonCollar.Chart.axisHeight_increment_closedModel","Nuttall.DeficitI.endpoint_activeProfile_re_neg_abs_im_lt","Nuttall.DeficitI.d8ActualStoppedEndpoint_activeLabel_in_chart_buffer"],"Nuttall.DeficitICauchyActualStoppedHOutwardChart":["Nuttall.DeficitI.LensCommonCollar.Chart.inverse_linear_error_from_tip","Nuttall.DeficitI.LensCommonCollar.Chart.outward_vertical_forward_re","Nuttall.DeficitI.endpointTwoLipAngularRegion_none_of_re_nonneg"]}
+          admissions = {"Nuttall.DeficitICauchyActualStoppedHUpperObliqueModel":["Nuttall.DeficitI.d8ActualStoppedH_upperOblique_eq_canonical_on_strict_sides"]}
           modules = os.environ["LEAN_MODULE"].split()
           assert modules == list(admissions)
           assert os.environ["LEAN_DECLS"].split() == [d for m in modules for d in admissions[m]]
