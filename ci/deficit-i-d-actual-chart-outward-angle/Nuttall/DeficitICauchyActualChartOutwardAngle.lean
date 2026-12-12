@@ -93,7 +93,7 @@ theorem LensCommonCollar.Chart.outward_vertical_signed_im_negative
   calc
     σ*(F w).im=σ*(G w).im+t*(F₁ A).re := by
       rw [hSplit,Complex.add_im,mul_add,hLine]
-    _≤(Q.K*(2*ρ))*t+t*(F₁ A).re := add_le_add_right (hProj.trans hError) _
+    _≤(Q.K*(2*ρ))*t+t*(F₁ A).re := by linarith only [hProj.trans hError]
     _<0 := by
       rw [show (Q.K*(2*ρ))*t+t*(F₁ A).re=t*((F₁ A).re+Q.K*(2*ρ)) by ring]
       exact mul_neg_of_pos_of_neg ht.1 hSlope

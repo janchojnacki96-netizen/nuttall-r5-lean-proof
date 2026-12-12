@@ -12,6 +12,7 @@ namespace Nuttall.DeficitI
 
 open Complex Set Filter Metric
 open Nuttall.DeficitI.LensCommonCollar Nuttall.DeficitI.OuterLog
+open Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.Airy Nuttall.DeficitI.Airy.Saddle
 open scoped Matrix Topology
 

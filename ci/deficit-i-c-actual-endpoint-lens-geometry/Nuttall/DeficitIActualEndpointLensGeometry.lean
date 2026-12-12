@@ -36,7 +36,7 @@ private theorem recovery_transition_norm (ρ c₁ C₁ : ℝ) (upper : Bool)
 private theorem recovery_horizontal_norm (m r : ℝ) (upper : Bool)
     (hm : 0≤m) (hmr : m<r) : ‖lensHorizontal m upper r‖=r := by
   rw [←lensBeta_polar_eq_horizontal m r upper hm hmr]
-  exact lensPoint_norm r upper _ (hm.trans hmr).le
+  exact lensPoint_norm r upper _ (lt_of_le_of_lt hm hmr).le
 
 set_option maxHeartbeats 1400000 in
 /-- The exact interface for the pointwise endpoint B43 application.
@@ -140,7 +140,7 @@ theorem endpoint_support_point_tube_and_tip_distances
       have him : |l.im|=c₁*ρ := by
         rw [←et,lensHorizontal_im]
         cases upper <;> simp [lensHeight,abs_of_pos hm]
-      have hnorm : ‖l-z₀‖=c₁*ρ := by rw [he,norm_mul,Complex.norm_I,mul_one,Complex.norm_real,him]
+      have hnorm : ‖l-z₀‖=c₁*ρ := by rw [he,norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Real.norm_eq_abs,him]
       have H := (D.distortion z₀ hz₀ l hld).2
       rw [div_eq_inv_mul,hnorm] at H
       have hvm : V*(c₁*ρ)<M*ρ := by
@@ -156,7 +156,7 @@ theorem endpoint_support_point_tube_and_tip_distances
     have E : A-Aopp=((2*σ*b:ℝ):ℂ)*I := by
       apply Complex.ext <;>
         simp [A,Aopp,recovery_endpoint_eq_cart,cartPoint,Complex.mul_re,Complex.mul_im] <;> ring
-    rw [E,norm_mul,Complex.norm_I,mul_one,Complex.norm_real,
+    rw [E,norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Real.norm_eq_abs,
       abs_mul,abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2),hσabs,abs_of_pos hb,mul_one]
   have hopp : ρ≤‖w-Aopp‖ := by
     have H := norm_add_le (A-w) (w-Aopp)
