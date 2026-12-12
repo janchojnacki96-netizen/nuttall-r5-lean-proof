@@ -1,6 +1,7 @@
 import Nuttall.DeficitIPhysicalUpperDiskLensExterior
 import Nuttall.DeficitICauchyActualStoppedH
 import Nuttall.DeficitIMellinActualLensRowIdentity
+import Nuttall.DeficitIPhysicalUpperVerticalGSum
 
 namespace Nuttall.DeficitI
 open Complex Set Filter Metric MeasureTheory TruncatedDeformation HomogeneousRow
@@ -52,6 +53,7 @@ theorem actual_stopped_H_upper_outgoing_eq_canonical_raw
     (physicalSameRadiusExitWedge (F true) (cartPoint a b) I 1 (2*ρ) w ↔ w.re<a) →
     Matrix.replicateRow (Fin 1) (d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ coef ell w).ofLp =
       S w*(d7ShiftExit (decide (w.re<a)) (P₀ (chart w)) (Cexit (chart w)))⁻¹ := by
+  classical
   intro ε d ell chart ζ f φ G Fplus Fminus N P₀ Cexit Y S
     hCut hIn hOut hF hBack hRe hIm hWedge
   have hArgRange := abs_lt.mp (Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl hRe))

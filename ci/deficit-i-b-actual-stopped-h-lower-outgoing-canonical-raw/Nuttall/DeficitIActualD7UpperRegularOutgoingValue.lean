@@ -31,6 +31,7 @@ theorem actualD7UpperCircleValue_eq_regular_outgoing_formula
     (physicalSameRadiusExitWedge F (cartPoint a b) I 1 (2*ρ) w ↔ w.re<a) →
     actualD7UpperCircleValue (q:ℝ) ρ a b d χ (deriv χ) F φ w =
       d7ShiftExit (decide (w.re<a)) (P₀ (chart w)) (Cexit (chart w)) := by
+  classical
   intro chart ζ f φ Fplus Fminus N P₀ Cexit hF hBack hRe hIm hWedge
   have hArgRange := abs_lt.mp (Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl hRe))
   have hNotL : ¬ (chart w).arg < -(2*Real.pi/3) := by

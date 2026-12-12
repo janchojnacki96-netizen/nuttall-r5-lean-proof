@@ -2,6 +2,7 @@ import Nuttall.DeficitIActualD7UpperRegularOutgoingValue
 import Nuttall.DeficitIPhysicalLowerRegularExitP
 import Nuttall.DeficitIPhysicalLowerDiskLensExterior
 import Nuttall.DeficitIMellinActualLensRowIdentity
+import Nuttall.DeficitIPhysicalUpperVerticalGSum
 
 namespace Nuttall.DeficitI
 open Complex Set Filter Metric MeasureTheory TruncatedDeformation HomogeneousRow
