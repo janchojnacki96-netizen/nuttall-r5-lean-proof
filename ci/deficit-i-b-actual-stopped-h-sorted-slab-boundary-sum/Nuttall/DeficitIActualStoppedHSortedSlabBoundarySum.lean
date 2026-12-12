@@ -137,7 +137,7 @@ theorem actual_stopped_H_sorted_slab_boundary_sum
       _ = (graphHorizontal W α (X 0 α) (X (Fin.last (n+1)) α) -
           graphHorizontal W β (X 0 β) (X (Fin.last (n+1)) β)) +
           ((∑ i : Fin (n+1), Rᵢ i) - ∑ i : Fin (n+1), Lᵢ i) := by ring
-      _ = _ := by rw [hLR]; ring
+      _ = _ := by rw [hLR, Finset.sum_sub_distrib]; ring
   rw [hFlux,mul_add,Finset.mul_sum]
   exact congrArg (fun v : ℂ => _ + v) (Finset.sum_congr rfl (fun i _ => hEdge i))
 
