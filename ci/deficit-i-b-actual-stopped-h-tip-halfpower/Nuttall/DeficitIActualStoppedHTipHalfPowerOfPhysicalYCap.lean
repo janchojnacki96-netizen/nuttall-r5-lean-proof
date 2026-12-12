@@ -115,7 +115,7 @@ theorem actual_stopped_H_tip_halfPower_of_physical_Y_cap
   have hz : z≠0 := norm_pos_iff.mp ((mul_pos hc hdistPos).trans_le hzL)
   have hGExpBound : ‖(q:ℂ)*(g-ell/2)‖ ≤ (q:ℝ)*(CG+‖ell/2‖) := by
     rw [Complex.norm_mul,Complex.norm_natCast]
-    exact mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans (add_le_add_right hg _)) hq'.le
+    exact mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans (add_le_add hg (le_refl ‖ell/2‖))) hq'.le
   obtain ⟨hgP,hgI⟩ := norm_exp_and_inverse_le hGExpBound
   have hgM : ‖Complex.exp (-((q:ℂ)*(g-ell/2)))‖≤B := by
     rw [Complex.exp_neg]
@@ -152,15 +152,19 @@ theorem actual_stopped_H_tip_halfPower_of_physical_Y_cap
       cases tip
       · rw [hTips]
         change ‖cartPoint a (-b)-cartPoint a b‖=2*b
-        rw [norm_sub_rev,CurvedRoot.endpoints_distance]
+        rw [norm_sub_rev]
+        exact CurvedRoot.endpoints_distance a b hb
       · rw [hTips]
-        exact CurvedRoot.endpoints_distance a b hb.le
+        exact CurvedRoot.endpoints_distance a b hb
     have hTri := norm_add_le (A-w) (w-(E (!tip)).chart.tip)
     rw [sub_add_sub_cancel,hSep,norm_sub_rev A w] at hTri
     rw [hSizes]
     linarith only [hTri,hrt,hρb]
-  have hSame := actual_stopped_H_inside_eq_tip_factorization E Q F hq τ hX coef ell hRight
-    tip inside hIn hOther hClear (by exact decide_eq_true_eq)
+  have hExit : inside=true ↔ physicalSameRadiusExitWedge (F true) Aplus I 1 (2*ρ) wM := by
+    change decide (physicalSameRadiusExitWedge (F true) Aplus I 1 (2*ρ) wM)=true ↔ _
+    by_cases h' : physicalSameRadiusExitWedge (F true) Aplus I 1 (2*ρ) wM <;> simp [h']
+  have hSame := actual_stopped_H_inside_eq_tip_factorization E Q F hq τ hX coef
+    (ρ:=ρ) ell hRight tip inside hIn hOther hClear hExit
   have hBound : ‖Matrix.replicateRow (Fin 1) (H w).ofLp‖ ≤ K/‖w-A‖^(1/2:ℝ) := by
     have hSame' : (H w).ofLp = _ := hSame
     rw [hSame']
