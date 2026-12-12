@@ -47,7 +47,7 @@ jobs:
           test "$(git -C .ci-A rev-parse HEAD)" = 895570968c57965a6c737aaa8d3f1c33126c8977
           support=".ci-source/ci/deficit-i-b-actual-exterior-tails"
           manifest=".ci-source/ci/deficit-i-d-actual-uniform-vertical-delta-radius-choice/closure.sha1"
-          test "$(git hash-object "$manifest")" = 7537c1c0c5418c2dc5ca62ce8bcf494a07258ced
+          test "$(git hash-object "$manifest")" = 6e4e4ffddf97053c03f6294886e1a9ec447e84d7
           test "$(grep -c '^A ' "$manifest" || true)" = 2
           test "$(grep -c '^B ' "$manifest" || true)" = 198
           test "$(grep -c '^O ' "$manifest" || true)" = 46
@@ -64,7 +64,7 @@ jobs:
                 src="$support/$path"
                 if [[ "$path" == Nuttall/DeficitIMellinActualUniformVerticalDelta.lean ]]; then src=".ci-source/ci/deficit-i-c-actual-uniform-vertical-delta/Nuttall/DeficitIMellinActualUniformVerticalDelta.lean"; fi
                 if [[ "$path" == Nuttall/DeficitIMellinActualExteriorVerticalRadiusChoice.lean ]]; then src=".ci-source/ci/deficit-i-d-actual-exterior-vertical-radius-choice/Nuttall/DeficitIMellinActualExteriorVerticalRadiusChoice.lean"; fi
-                if [[ "$path" == Nuttall/DeficitIMellinActualUniformVerticalDeltaRadiusChoice.lean ]]; then src=".ci-source/ci/deficit-i-d-actual-uniform-vertical-delta-radius-choice/Nuttall/DeficitIMellinActualUniformVerticalDeltaRadiusChoice.lean"; fi
+                if [[ "$path" == Nuttall/DeficitIMellinActualUniformVerticalDeltaRadiusChoice.lean ]]; then src=".ci-source/ci/deficit-i-d-actual-uniform-vertical-delta-radius-choice/v2/Nuttall/DeficitIMellinActualUniformVerticalDeltaRadiusChoice.lean"; fi
                 if [[ "$path" == Nuttall/DeficitICauchyFiniteCommonSequence.lean ]]; then src=".ci-source/ci/deficit-i-d-finite-common-sequence/Nuttall/DeficitICauchyFiniteCommonSequence.lean"; fi
                 if [[ "$path" == Nuttall/DeficitIComplexMellinScalarInput.lean ]]; then src=".ci-source/ci/deficit-i-a-complex-mellin-scalar-input/Nuttall/DeficitIComplexMellinScalarInput.lean"; fi
                 if [[ "$path" == Nuttall/DeficitIMellinPhysicalVerticalMoments.lean ]]; then src=".ci-source/ci/deficit-i-b-actual-d7-far-field/Nuttall/DeficitIMellinPhysicalVerticalMoments.lean"; fi
