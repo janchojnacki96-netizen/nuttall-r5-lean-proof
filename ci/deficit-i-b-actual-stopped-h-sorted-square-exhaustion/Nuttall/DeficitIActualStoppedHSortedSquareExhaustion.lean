@@ -1,4 +1,6 @@
 import Nuttall.DeficitIActualNativeWindowedEventStripExhaustion
+import Nuttall.DeficitICauchyActualStoppedH
+import Nuttall.DeficitICauchyFiniteFaceFlux
 
 namespace Nuttall.DeficitI
 open Complex Set Filter MeasureTheory TruncatedDeformation LensCommonCollar
