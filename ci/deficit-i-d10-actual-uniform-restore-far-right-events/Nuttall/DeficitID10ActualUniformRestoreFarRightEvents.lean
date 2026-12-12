@@ -52,4 +52,5 @@ theorem d10ActualStoppedH_representation_restore_farRight_events_uniform_coeffic
   exact W.representation_away_of_offHorizontalEvents hJ hSasm Y Xcut
     (fun k z _ _ hz => hCont c ell hInt k z hz) hRep
 
+end
 end Nuttall.DeficitI
