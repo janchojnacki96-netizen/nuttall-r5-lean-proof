@@ -20,7 +20,7 @@ jobs:
           - lane: C
             sha: 5fbbe2525ab7b382fded5177013478374d30f771
             module: Nuttall.DeficitID10ActualNativeBankRadiusLower
-            decls: Nuttall.DeficitI.D10ActualNativeGeometry.native_bank_radius_lower
+            decls: Nuttall.DeficitI.D10ActualNativeGeometry.native_bank_radius_lower Nuttall.DeficitI.D10ActualNativeGeometry.native_bank_radius_lower_of_operator_radius
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-d10-actual-native-bank-radius-lower/closure.tsv"
-          test "$(git hash-object "$manifest")" = 1541edb976b151f9897b5a94c414734fbf837484
+          test "$(git hash-object "$manifest")" = a911e38286ee2448411418752d9bea405805d476
           test "$(wc -l < "$manifest")" = 551
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
