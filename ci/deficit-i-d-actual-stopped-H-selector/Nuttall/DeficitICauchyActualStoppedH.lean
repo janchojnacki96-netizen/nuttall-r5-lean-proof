@@ -74,12 +74,12 @@ has a representative; no analytical claim about that value is made. -/
 def d8ActualStoppedH (E : Bool → CauchyLensEndpointAssemblyData) (Q : Scales)
     (F : Bool → ℂ → ℂ) (n p : ℕ) (a b u h R lam d ε ρ : ℝ)
     (χ : ℝ → ℝ) (c : Fin p → ℂ) (ell : ℂ) (z : ℂ) : D8Row :=
-  let φ := fun w : ℂ => phaseWithRoot a u h R lam ε w (curvedRoot a b χ w)
+  let φ := fun w : ℂ => LowerEndpointGraph.phaseWithRoot a u h R lam ε w (curvedRoot a b χ w)
   let PU := actualD7UpperCircleValue (n:ℝ) ρ a b d χ (deriv χ) (F true) φ
   let inner (tip : Bool) := WithLp.toLp 2
     (physicalMellinLensRow (endpointCircleLensRegion tip (F tip z))
       n p a b u h R lam d ε χ c ell z ᵥ*
-      (if tip then PU z else lowerParametrixReflection PU z)⁻¹)
+      (if tip then PU z else OuterReflection.lowerParametrixReflection PU z)⁻¹)
   if ‖z-(E false).chart.tip‖ < (E false).ρ then inner false
   else if ‖z-(E true).chart.tip‖ < (E true).ρ then inner true
   else d8ActualMellinLipRawRow n p a b u h R lam d ε χ c ell
@@ -101,12 +101,12 @@ theorem d8ActualStoppedH_inside
     (χ : ℝ → ℝ) (c : Fin p → ℂ) (ell : ℂ) (tip : Bool) {z : ℂ}
     (hz : ‖z-(E tip).chart.tip‖ < (E tip).ρ)
     (hOther : (E (!tip)).ρ ≤ ‖z-(E (!tip)).chart.tip‖) :
-    let φ := fun w : ℂ => phaseWithRoot a u h R lam ε w (curvedRoot a b χ w)
+    let φ := fun w : ℂ => LowerEndpointGraph.phaseWithRoot a u h R lam ε w (curvedRoot a b χ w)
     let PU := actualD7UpperCircleValue (n:ℝ) ρ a b d χ (deriv χ) (F true) φ
     d8ActualStoppedH E Q F n p a b u h R lam d ε ρ χ c ell z =
       WithLp.toLp 2 (physicalMellinLensRow (endpointCircleLensRegion tip (F tip z))
         n p a b u h R lam d ε χ c ell z ᵥ*
-        (if tip then PU z else lowerParametrixReflection PU z)⁻¹) := by
+        (if tip then PU z else OuterReflection.lowerParametrixReflection PU z)⁻¹) := by
   cases tip
   · exact if_pos hz
   · have ho : ¬ ‖z-(E false).chart.tip‖ < (E false).ρ := not_lt_of_ge hOther
@@ -154,7 +154,9 @@ theorem d8ActualStoppedOuterLensLabel_real_none
   · simp only [d8ActualStoppedOuterLensLabel, if_neg hL, if_pos hU, if_neg (hN true)]
   have hR : d8ActualStoppedLensMiddleAbscissa E Q ρ χ true (x:ℂ).im < (x:ℂ).re := by
     simpa only [Complex.ofReal_im, Complex.ofReal_re] using hRail
-  simp [d8ActualStoppedOuterLensLabel, hL, hU, openedGraphLipRegion, hR]
+  have hExt : (x:ℂ).re < d8ActualStoppedLensMiddleAbscissa E Q ρ χ false (x:ℂ).im ∨
+      d8ActualStoppedLensMiddleAbscissa E Q ρ χ true (x:ℂ).im < (x:ℂ).re := Or.inr hR
+  simp only [d8ActualStoppedOuterLensLabel, if_neg hL, if_neg hU, openedGraphLipRegion, if_pos hExt]
 
 set_option maxHeartbeats 700000 in
 /-- The same coefficient-indexed H defined above gives the raw-none
@@ -184,7 +186,8 @@ theorem d8ActualStoppedH_real_raw_none_of_native_carrier
   have hS := (hTail x (mem_Ici.mpr hX)).1
   change (x:ℂ) ∉ Sasm ∪ ((⋃ i, closedBall (E i).chart.tip (E i).ρ) ∪ curvedCut b χ) at hS
   have hNorm (tip : Bool) : max Q.R (max (E false).ρ (E true).ρ) ≤ ‖(x:ℂ)-(E tip).chart.tip‖ := by
-    have hC : (E tip).chart.tip.re ≤ C := by cases tip
+    have hC : (E tip).chart.tip.re ≤ C := by
+      cases tip
       · exact le_max_left _ _
       · exact le_max_right _ _
     have hLarge := (le_max_left _ _ : max Q.R (max (E false).ρ (E true).ρ)+C ≤ T).trans hT.le
@@ -194,7 +197,8 @@ theorem d8ActualStoppedH_real_raw_none_of_native_carrier
     linarith only [hC,hLarge,hRe]
   have hR : ∀ tip : Bool, (E tip).ρ ≤ ‖(x:ℂ)-(E tip).chart.tip‖ := by
     intro tip
-    have hM : (E tip).ρ ≤ max (E false).ρ (E true).ρ := by cases tip
+    have hM : (E tip).ρ ≤ max (E false).ρ (E true).ρ := by
+      cases tip
       · exact le_max_left _ _
       · exact le_max_right _ _
     exact hM.trans ((le_max_right _ _).trans (hNorm tip))
