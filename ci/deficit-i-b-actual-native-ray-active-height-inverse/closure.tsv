@@ -584,4 +584,4 @@ B	W5/ThetaSingleTermClosedForm.lean	42fc81558a59348de23b3e3c5e41d8b5821f9ad9	-
 B	W5/ThetaTermIntegrability.lean	cfde90275d96c32e78cfda3a4022d757b3a39e5b	-
 B	W5/ThetaYFubini.lean	d648241e30bd8d211514b814f3bcd28a8e2a22d4	-
 B	W5/WronskianLowOrder.lean	a533815663a0da8d3b2f9e093ccacb61a32a3ae5	-
-O	Nuttall/DeficitIActualNativeRayActiveHeightInverse.lean	9017ee9ba50b158132a2247d354f671faaf1b629	ci/deficit-i-b-actual-native-ray-active-height-inverse/Nuttall/DeficitIActualNativeRayActiveHeightInverse.lean
+O	Nuttall/DeficitIActualNativeRayActiveHeightInverse.lean	28153e76f202fbac0fb781d6dd593dbba525efe7	ci/deficit-i-b-actual-native-ray-active-height-inverse/v3/Nuttall/DeficitIActualNativeRayActiveHeightInverse.lean
