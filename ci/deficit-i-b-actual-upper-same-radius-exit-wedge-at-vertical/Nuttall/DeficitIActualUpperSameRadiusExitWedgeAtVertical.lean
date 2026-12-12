@@ -4,7 +4,7 @@ import Nuttall.DeficitIPhysicalUpperPolarWedgeCoverage
 
 namespace Nuttall.DeficitI
 open Complex Set Filter Metric LensCommonCollar LensHorizontalOverlap
-open scoped Topology
+open scoped Topology ComplexConjugate
 noncomputable section
 
 set_option maxHeartbeats 2200000 in
