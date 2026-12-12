@@ -3,7 +3,7 @@ import Nuttall.DeficitIPhysicalCanonicalInverseReflection
 
 namespace Nuttall.DeficitI
 open Complex Filter Metric Set EndpointPositivity PhaseGraphSlope AnalyticEndpointChart
-open scoped Topology
+open scoped Topology ComplexConjugate
 noncomputable section
 
 /-- The physical collar assembly already fixes both endpoint charts

@@ -31,7 +31,7 @@ theorem actual_oblique_collar_finite_height_pullback_of_anchor
   have hJU : J⊆U := fun s hs =>
     ⟨by linarith only [C.R_nonneg,T.start_pos,hs.1],hs.2.trans_lt hStop⟩
   have hOpen (s : ℝ) (hs : s∈U) : v*(s:ℂ)∈ball (0:ℂ) C.R := by
-    rw [mem_ball,dist_zero_right,norm_mul,cauchyAiryLensDirection_unit,mul_one,Complex.norm_real,Real.norm_eq_abs]
+    rw [mem_ball,dist_zero_right,norm_mul,cauchyAiryLensDirection_unit,one_mul,Complex.norm_real,Real.norm_eq_abs]
     exact abs_lt.mpr hs
   have hD : DifferentiableOn ℂ C.Z (ball (0:ℂ) C.R) :=
     fun z hz => (C.deriv z (ball_subset_closedBall hz)).differentiableAt.differentiableWithinAt
@@ -43,18 +43,20 @@ theorem actual_oblique_collar_finite_height_pullback_of_anchor
       (analyticAt_const).mul (Complex.ofRealCLM.analyticAt s)
     have hA : AnalyticAt ℝ P s := by
       change AnalyticAt ℝ (C.Z ∘ (fun t : ℝ => v*(t:ℂ))) s
-      exact (hZ _ (hOpen s hs)).restrictScalars.comp hLin
+      have ho : AnalyticAt ℝ C.Z (v*(s:ℂ)) := (hZ _ (hOpen s hs)).restrictScalars
+      exact ho.comp (f := fun t : ℝ => v*(t:ℂ)) hLin
     change AnalyticAt ℝ (((fun z : ℂ => z.im)) ∘ P) s
     exact (Complex.imCLM.analyticAt (P s)).comp hA
   have hHJet : HasDerivAt H (C.velocity T.side r₀).im r₀ := by
     have hLin : HasDerivAt (fun t : ℝ => v*(t:ℂ)) v r₀ := by
       have he : HasDerivAt (fun t : ℝ => (t:ℂ)) 1 r₀ := by
-        simpa only [Complex.ofReal_one] using (hasDerivAt_id r₀).ofReal_comp
+        exact Complex.ofRealCLM.hasFDerivAt.hasDerivAt
       simpa only [mul_one] using he.const_mul v
     have hP : HasDerivAt P (C.velocity T.side r₀) r₀ := by
-      simpa only [P,CauchyLensEndpointChart.point,CauchyLensEndpointChart.velocity,v,
-        Function.comp_def,smul_eq_mul,mul_comm] using
-        (C.deriv _ (ball_subset_closedBall (hOpen r₀ hr₀))).scomp r₀ hLin
+      change HasDerivAt (C.Z ∘ (fun t : ℝ => v*(t:ℂ))) (C.W (v*(r₀:ℂ))*v) r₀
+      have hc := (C.deriv _ (ball_subset_closedBall (hOpen r₀ hr₀))).scomp r₀ hLin
+      have he : v • C.W (v*(r₀:ℂ)) = C.W (v*(r₀:ℂ))*v := by rw [smul_eq_mul,mul_comm]
+      rwa [he] at hc
     simpa only [H,Function.comp_def,Complex.imCLM_apply] using
       Complex.imCLM.hasFDerivAt.comp_hasDerivAt r₀ hP
   have hFib (y : ℝ) : (J ∩ H ⁻¹' {y}).Finite := by
@@ -80,8 +82,11 @@ theorem actual_oblique_collar_finite_height_pullback_of_anchor
   let S := A.support ∩ (fun t => (A.point t).im) ⁻¹' Levels
   have hSupport : A.support=Icc 0 T.len := E.analyticSource_support (Sum.inr (some k))
   have hIm (s : ℝ) (hs : s∈A.support) : H (T.curveIndex s)=(A.point s).im := by
-    have hP := E.analyticSource_point (Sum.inr (some k))
-      (show s∈E.support (Sum.inr (some k)) from hSupport ▸ hs)
+    have hS : s∈E.support (Sum.inr (some k)) := by
+      change s∈Icc 0 T.len
+      rw [← hSupport]
+      exact hs
+    have hP := E.analyticSource_point (Sum.inr (some k)) hS
     exact congrArg Complex.im ((T.point_index s).symm.trans hP.symm)
   have hImage : T.curveIndex '' S ⊆ J ∩ H ⁻¹' Levels := by
     rintro _ ⟨s,hs,rfl⟩
