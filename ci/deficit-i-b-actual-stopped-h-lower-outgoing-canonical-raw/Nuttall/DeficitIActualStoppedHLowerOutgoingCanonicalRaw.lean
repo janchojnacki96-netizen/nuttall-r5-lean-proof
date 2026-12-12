@@ -86,7 +86,7 @@ theorem actual_stopped_H_lower_outgoing_eq_canonical_raw
   let upperBase := fun z => P₀ (chart z)
   have hUpperHeight : b<(conj w).im := by rw [Complex.conj_im]; linarith only [hw]
   have hPReflect :=
-    physicalLowerRegularExitP_height_reflection (q:=(q:ℝ)) (h:=h) (R:=R) (lam:=lam)
+    physicalLowerRegularExitP_height_reflection (q:=(q:ℝ)) (a:=a) (h:=h) (R:=R) (lam:=lam)
       (eps:=ε) (χ:=χ) hu hb hUpperHeight hd hClear upperBase
   change physicalLowerRegularExitP a upperBase coeff (conj (conj w)) =
     d7Reflection false (d7ShiftExit (decide ((conj w).re<a)) (upperBase (conj w)) (coeff (conj w))) at hPReflect

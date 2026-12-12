@@ -38,8 +38,13 @@ theorem actual_sorted_strict_face_eventually_avoids_chart_oblique
     hGuard.filter_mono (nhdsWithin_le_nhds (s:=side)),
     (self_mem_nhdsWithin : ∀ᶠ z in 𝓝[side] w, z∈side)] with z hz hg hs
   intro he
-  have hm : L tip (z-(E tip).chart.tip)∈closedBall (0:ℂ) (S tip) := by rwa [←hg.2.2]
-  have ha : (L tip (z-(E tip).chart.tip)).arg = _ := by rwa [←hg.2.2]
+  have hm : L tip (z-(E tip).chart.tip)∈closedBall (0:ℂ) (S tip) := by
+    rw [←hg.2.2]
+    exact hg.2.1
+  have ha : (L tip (z-(E tip).chart.tip)).arg =
+      (if bank then 2*Real.pi/3 else -(2*Real.pi/3)) := by
+    rw [←hg.2.2]
+    exact he
   have hh := d8ActualObliqueModelAxis_admission (D tip)
     (E tip).ρ_pos hdhi hC hR hS bank hg.1 hm ha
   have hf : z∈carrier := by
@@ -54,6 +59,7 @@ theorem actual_sorted_strict_face_eventually_avoids_chart_oblique
   rw [hEq] at hs
   cases west <;> exact (lt_irrefl _) hs
 
+end
 end Nuttall.DeficitI
 
 #print axioms Nuttall.DeficitI.actual_sorted_strict_face_eventually_avoids_chart_oblique
