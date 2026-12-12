@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-! The integer pullback for the second-order deficit window.
@@ -118,8 +119,11 @@ theorem eventually_secondOrderRankPullback {δ η : ℝ} (hδη : δ < η) (Q : 
       _ = (r : ℝ) * A + A * B := by rw [div_mul_cancel₀ _ hB0.ne']
       _ ≤ (r : ℝ) * A + (r : ℝ) * (η - δ) := add_le_add (le_refl _) hGap
       _ = (r : ℝ) * B := by rw [hBdiff]; ring
+  have hCancel : ((r : ℝ)/B + 1) * A ≤ (r : ℝ) := by
+    by_contra! hbad
+    exact (not_lt_of_ge hSep) (mul_lt_mul_of_pos_right hbad hB0)
   have hnA : (n : ℝ) ≤ (r : ℝ)/A := hnHi.le.trans
-    ((le_div_iff₀ hA0).2 ((mul_le_mul_right hB0).1 hSep))
+    ((le_div_iff₀ hA0).2 hCancel)
   have hnD : (n : ℝ) ≤ (r : ℝ)/(1 + D) :=
     hnA.trans (div_le_div_of_nonneg_left hr0.le (by positivity) hDA)
   have hsum : q + n = r := Nat.sub_add_cancel hnR
