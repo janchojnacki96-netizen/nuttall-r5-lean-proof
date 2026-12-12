@@ -172,10 +172,16 @@ theorem actual_stopped_H_fixed_square_of_physical_height_atlas
       exact ht.2.1)
     (fun e he => ht.2.2 i e (fun hz => he ((hF e).mpr hz)))
     (hFirst i) (hLast i) (fun t ht' => hWallC t (hInc ht')) hIntR hIntL
-  change (if f.isSome then H z else 0) = _ at hSlab
-  rw [hSome] at hSlab
-  by_cases hi' : i=target.1 <;>
-    simpa [hi', H, W, C, V, α, β, lo, hi, Native, localNative, G, A] using hSlab
+  have hSlab' : (if f.isSome then H z else 0) =
+      cauchyArcCauchyScale 1 *
+        (C (α δ i) - C (β δ i) + (∫ t in α δ i..β δ i, V t)) +
+      Native δ i := hSlab
+  rw [hSome] at hSlab'
+  change (if i=target.1 then H z else 0) =
+    cauchyArcCauchyScale 1 *
+      (C (α δ i) - C (β δ i) + (∫ t in α δ i..β δ i, V t)) +
+    Native δ i
+  simpa only [decide_eq_true_eq] using hSlab'
 
 end
 end Nuttall.DeficitI
