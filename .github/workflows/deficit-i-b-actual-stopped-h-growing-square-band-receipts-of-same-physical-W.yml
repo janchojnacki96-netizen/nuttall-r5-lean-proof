@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-stopped-h-growing-square-band-receipts-of-same-physical-W/closure.tsv"
-          test "$(git hash-object "$manifest")" = b34a67166460c7852b21bbcb03e575a36ee38de2
+          test "$(git hash-object "$manifest")" = afc0dea3bfd11e5f75ba56ea5ee7d74f1a4999dd
           test "$(wc -l < "$manifest")" = 870
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -95,11 +95,14 @@ jobs:
             lake-manifest.json
           key: w5-lake-sources-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
       - name: Restore project compilation cache
-        uses: actions/cache@v4
+        id: receipt-cache
+        uses: actions/cache/restore@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-mellin-actual-d8-exterior-v1
-          restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-afc0dea3bfd11e5f75ba56ea5ee7d74f1a4999dd
+          restore-keys: |
+            deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+            deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
           set -euo pipefail
@@ -133,3 +136,9 @@ jobs:
               if hits:
                   assert {x.strip() for x in hits[0].split(",")} <= allowed, (name, hits)
           PY
+      - name: Save reusable dependencies even when the new proof fails
+        if: ${{ !cancelled() && steps.receipt-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/build
+          key: deficit-i-receipts-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-afc0dea3bfd11e5f75ba56ea5ee7d74f1a4999dd
