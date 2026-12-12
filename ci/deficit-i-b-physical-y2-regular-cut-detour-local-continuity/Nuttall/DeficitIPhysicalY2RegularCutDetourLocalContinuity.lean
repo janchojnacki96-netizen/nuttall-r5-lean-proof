@@ -128,7 +128,7 @@ theorem physical_regular_cut_detour_analytic_of_local_continuity
     exact ⟨hy, ⟨(lt_add_of_pos_right _ hδ).le, le_rfl⟩⟩
   have hg : ContinuousOn (fun y => ((χ' y:ℂ)+I) * F (γ y)) (Icc L R) :=
     ((Complex.continuous_ofReal.comp_continuousOn hχ').add continuousOn_const).mul hFc
-  have hG := detourInterval_analytic_of_continuity hlo hV (by positivity : 0 < δ/2) hγm hg
+  have hG := detourInterval_analytic_of_continuity hlo hV (by positivity : 0 < δ/2) hγc hg
     (fun w hw y hy => (hball w hw).2.2.2.2 y hy)
   have hUp : AnalyticOnNhd ℂ (fun w => graphUpward (fun z => F z/(z-w)) L R Q χ') V := by
     simpa only [graphUpward,γ,cartPoint,div_eq_mul_inv,mul_assoc,mul_comm Complex.I] using hG
