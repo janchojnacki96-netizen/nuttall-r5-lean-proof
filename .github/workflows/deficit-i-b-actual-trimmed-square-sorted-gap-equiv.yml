@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-trimmed-square-sorted-gap-equiv/closure.tsv"
-          test "$(git hash-object "$manifest")" = 27ccd4fcb61c9b62542e1dca7c313cf23630544f
+          test "$(git hash-object "$manifest")" = 5ee7ed5d2722310c9bc945c2c375a67dafa7fd20
           test "$(wc -l < "$manifest")" = 588
           trap 'echo "Failed staging ${kind:-} ${path:-} ${src:-}" >&2' ERR
           while IFS=$'\t' read -r kind path sha src; do

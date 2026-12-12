@@ -1,4 +1,5 @@
 import Nuttall.DeficitIActualNativeSquareSliceUniqueFragments
+import Nuttall.DeficitICauchyNativeCentralMiddlePaneJump
 
 namespace Nuttall.DeficitI
 open Complex Set TruncatedDeformation MeasureTheory
@@ -24,7 +25,7 @@ theorem actual_trimmed_square_height_gap_equiv_sorted
     rw [←hRange]
     exact mem_range_self j
   have hAdj (i : Fin n) : (Y i.castSucc,Y i.succ)∈G := by
-    have hlt : i.castSucc < i.succ := by change i.val<i.val+1; omega
+    have hlt : i.castSucc < i.succ := by change i.val < i.val+1; omega
     refine (hG _).mpr ⟨(hMem _).1,(hMem _).1,(hMem _).2.1,(hMem _).2.2,hY hlt,?_⟩
     apply Set.disjoint_left.mpr
     intro t hT hMark
@@ -42,7 +43,7 @@ theorem actual_trimmed_square_height_gap_equiv_sorted
   have hInjective : Function.Injective e := by
     intro i j he
     have h : Y i.castSucc=Y j.castSucc := congrArg (fun p : G => p.val.1) he
-    exact Fin.ext (congrArg Fin.val (hY.injective h))
+    exact Fin.ext (congrArg (fun a : Fin (n+1) => a.val) (hY.injective h))
   have hSurj : Function.Surjective e := by
     intro g
     obtain ⟨hl,hr,hLB,hRT,hlt,hGap⟩ := (hG g.1).mp g.2
@@ -65,11 +66,15 @@ theorem actual_trimmed_square_height_gap_equiv_sorted
         change j.val+1≤k.val
         change j.val < k.val at hjk
         omega
-      have hji : j<i.succ := by change j.val < j.val+1; omega
+      have hji : j < i.succ := by change j.val < j.val+1; omega
       have hA : g.1.1<Y i.succ := by rw [←hj]; exact hY hji
       have hB : Y i.succ<g.1.2 := by rw [←hk]; exact hY hki
       exact Set.disjoint_left.mp hGap ⟨hA,hB⟩ (hMem i.succ).1
-    exact ⟨i,Subtype.ext (Prod.ext (by rw [hj']; exact hj) (by rw [hSame]; exact hk))⟩
+    refine ⟨i,Subtype.ext (Prod.ext ?_ ?_)⟩
+    · change Y i.castSucc = g.1.1
+      exact (congrArg Y hj').trans hj
+    · change Y i.succ = g.1.2
+      exact (congrArg Y hSame).trans hk
   exact ⟨Equiv.ofBijective e ⟨hInjective,hSurj⟩,fun _ => rfl⟩
 
 
