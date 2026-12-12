@@ -21,14 +21,18 @@ theorem physical_height_graph_strict_side_has_preconnected_nhdsWithin
   let u : ℝ × ℝ := (0,w.im)
   have hXu : ContinuousAt X w.im :=
     (hx w.im hy).continuousAt (Ioo_mem_nhds hy.1 hy.2)
-  have hX2 : ContinuousAt (fun g : ℝ×ℝ => X g.2) u :=
-    hXu.comp continuous_snd.continuousAt
+  have hSndAt : ContinuousAt (Prod.snd : ℝ×ℝ → ℝ) u := continuous_snd.continuousAt
+  have hX2 : ContinuousAt (X ∘ (Prod.snd : ℝ×ℝ → ℝ)) u :=
+    ContinuousAt.comp hXu hSndAt
   have hψ : ContinuousAt ψ u := by
     unfold ψ cartPoint
     have hR : ContinuousAt (fun g : ℝ × ℝ => X g.2 + g.1) u :=
       hX2.add continuous_fst.continuousAt
-    exact (Complex.continuous_ofReal.continuousAt.comp hR).add
-      ((Complex.continuous_ofReal.comp continuous_snd).continuousAt.mul continuousAt_const)
+    have hI : ContinuousAt (fun g : ℝ×ℝ => (g.2:ℂ)) u :=
+      (Complex.continuous_ofReal.comp continuous_snd).continuousAt
+    have hB : ContinuousAt (fun g : ℝ×ℝ => I*(g.2:ℂ)) u :=
+      (show ContinuousAt (fun _ : ℝ×ℝ => I) u from continuousAt_const).mul hI
+    exact (Complex.continuous_ofReal.continuousAt.comp hR).add hB
   have he : ψ u = w := by
     exact Complex.ext ((cartPoint_re _ _).trans (by simpa only [u,add_zero] using hw.symm))
       (cartPoint_im _ _)
@@ -60,7 +64,9 @@ theorem physical_height_graph_strict_side_has_preconnected_nhdsWithin
     have hi : ContinuousOn (fun g : ℝ×ℝ => (g.2:ℂ)) S :=
       (Complex.continuous_ofReal.comp continuous_snd).continuousOn
     unfold ψ cartPoint
-    exact (Complex.continuous_ofReal.comp_continuousOn hr).add (hi.mul continuousOn_const)
+    have hi' : ContinuousOn (fun g : ℝ×ℝ => I*(g.2:ℂ)) S :=
+      (show ContinuousOn (fun _ : ℝ×ℝ => I) S from continuousOn_const).mul hi
+    exact (Complex.continuous_ofReal.comp_continuousOn hr).add hi'
   have hImage : C ⊆ U ∩ side := by
     rintro z ⟨g,hg,rfl⟩
     have hg' := hS g hg

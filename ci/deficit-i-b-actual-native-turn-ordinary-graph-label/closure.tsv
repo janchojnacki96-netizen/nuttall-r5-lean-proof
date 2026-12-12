@@ -586,4 +586,4 @@ B	W5/ThetaYFubini.lean	d648241e30bd8d211514b814f3bcd28a8e2a22d4	-
 B	W5/WronskianLowOrder.lean	a533815663a0da8d3b2f9e093ccacb61a32a3ae5	-
 O	Nuttall/DeficitIActualNativeTurnOrdinaryGraphLabel.lean	8d51de9487880a7e65e01fb9873cea59d03f1361	ci/deficit-i-b-actual-native-turn-ordinary-graph-label/Nuttall/DeficitIActualNativeTurnOrdinaryGraphLabel.lean
 O	Nuttall/DeficitIActualAugmentedSortedEdgeIsolation.lean	b45c7aa40806de5e7ca3aec6968daa87b369e1f7	ci/deficit-i-b-actual-native-turn-ordinary-graph-label/Nuttall/DeficitIActualAugmentedSortedEdgeIsolation.lean
-O	Nuttall/DeficitIPhysicalHeightGraphStrictSideConnected.lean	6f22a81b1f80c472a5d954e5cbb838b00c7776d9	ci/deficit-i-b-physical-height-graph-strict-side-connected/Nuttall/DeficitIPhysicalHeightGraphStrictSideConnected.lean
+O	Nuttall/DeficitIPhysicalHeightGraphStrictSideConnected.lean	d0e8f6ac29f14e7e67a7e6c7baf2366f2adb2564	ci/deficit-i-b-physical-height-graph-strict-side-connected/Nuttall/DeficitIPhysicalHeightGraphStrictSideConnected.lean
