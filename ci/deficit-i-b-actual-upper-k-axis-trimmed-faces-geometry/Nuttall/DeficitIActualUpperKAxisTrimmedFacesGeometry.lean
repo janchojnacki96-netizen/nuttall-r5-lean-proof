@@ -1,4 +1,5 @@
 import Nuttall.DeficitILensCommonCollar
+import Nuttall.DeficitITruncatedDeformation
 
 namespace Nuttall.DeficitI
 open Complex Set Filter Metric TruncatedDeformation LensCommonCollar LensHorizontalOverlap
