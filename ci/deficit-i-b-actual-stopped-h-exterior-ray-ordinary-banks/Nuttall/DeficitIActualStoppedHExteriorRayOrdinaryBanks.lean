@@ -46,8 +46,8 @@ theorem actual_stopped_H_ordinary_banks_on_regular_exterior_ray
     have hh := hm.1
     rw [hwY] at hh
     rcases hy with h|h
-    · exact h.not_le hh.2
-    · exact h.not_le hh.1
+    · exact (not_le_of_gt h) hh.2
+    · exact (not_le_of_gt h) hh.1
   have hwIm : w.im≠0 := by
     rw [hwY]
     rcases hy with h|h
@@ -93,7 +93,8 @@ theorem actual_stopped_H_ordinary_banks_on_regular_exterior_ray
       Tendsto (fun z => (H z).ofLp j) (𝓝[S] w) (𝓝 (A w+v*B' w)) := by
     have hwA : Tendsto A (𝓝[S] w) (𝓝 (A w)) := hA.tendsto.mono_left nhdsWithin_le_nhds
     have hwB : Tendsto B' (𝓝[S] w) (𝓝 (B' w)) := hB.tendsto.mono_left nhdsWithin_le_nhds
-    exact (hwA.add (hv.mul hwB)).congr' (hXY'.symm.filter_mono nhdsWithin_le_nhds)
+    have hEqW : (fun z => (H z).ofLp j) =ᶠ[𝓝 w] (fun z => A z + Y z 1 * B' z) := hXY'
+    exact (hwA.add (hv.mul hwB)).congr' (hEqW.symm.filter_mono nhdsWithin_le_nhds)
   exact ⟨_,_,transfer _ vWest hWest,transfer _ vEast hEast⟩
 
 end
