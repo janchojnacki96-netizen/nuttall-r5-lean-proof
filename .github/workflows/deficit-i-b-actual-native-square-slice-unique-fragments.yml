@@ -20,7 +20,7 @@ jobs:
           - lane: B
             sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitIActualNativeSquareSliceUniqueFragments
-            decls: Nuttall.DeficitI.actual_trimmed_square_height_gap_iff Nuttall.DeficitI.actual_native_square_slice_unique_fragment
+            decls: Nuttall.DeficitI.actual_trimmed_square_height_gap_iff Nuttall.DeficitI.actual_native_square_slice_unique_fragment Nuttall.DeficitI.actual_native_trimmed_inverse_image_eq_Icc Nuttall.DeficitI.actual_native_square_trimmed_fragment_integral_sum
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           manifest=".ci-source/ci/deficit-i-b-actual-native-square-slice-unique-fragments/closure.tsv"
-          test "$(git hash-object "$manifest")" = 1a23153e30dd189ed56bb73c546939cdf6e51422
+          test "$(git hash-object "$manifest")" = 98b01188027722c09fb5de15931fa601d2a06abd
           test "$(wc -l < "$manifest")" = 587
           while IFS=$'\t' read -r kind path sha src; do
             [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
