@@ -14,15 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: S
-            module: Nuttall.DeficitIICentralScale
-            declarations: Nuttall.DeficitII.tempo_central_scale
-          - lane: J
-            module: Nuttall.DeficitIIPhaseSignBounds
-            declarations: Nuttall.DeficitII.phaseSign_relative_budget_pos Nuttall.DeficitII.phaseSign_negative Nuttall.DeficitII.phaseSign_positive
-          - lane: N
-            module: Nuttall.DeficitIIAdjacentSaddle
-            declarations: Nuttall.DeficitII.saddleIndex_eq_of_physical Nuttall.DeficitII.saddle_a_shift_bound Nuttall.DeficitII.adjacent_rank_lambda_difference Nuttall.DeficitII.adjacent_rank_cubic_band Nuttall.DeficitII.eventually_mellin_cubic_buffer Nuttall.DeficitII.adjacent_firstMode_tubes
+          - lane: K
+            module: Nuttall.DeficitIIFinalLimits
+            declarations: Nuttall.DeficitII.tendsto_tempo_limits_of_reciprocal Nuttall.DeficitII.tendsto_tempo_limits_of_negative_witness
+          - lane: Y
+            module: Nuttall.DeficitIIProductTail
+            declarations: Nuttall.DeficitII.c6_row_count Nuttall.DeficitII.c6_row_factor_le Nuttall.DeficitII.c6_normalized_row_bound Nuttall.DeficitII.c6_product_density Nuttall.DeficitII.c6_density_receipt Nuttall.DeficitII.c6_integral_product_bound Nuttall.DeficitII.c6_tail_bound
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,5 +67,5 @@ jobs:
               empty = log.count(f"'{name}' does not depend on any axioms")
               assert len(hits) + empty == 1, (name,hits,empty)
               if hits:
-                  assert {x.strip() for x in hits[0].split(",")} <= ({"propext","Classical.choice","Quot.sound"} | ({"Nuttall.Literature.andreief"} if name.split(".")[-1] in ["eventually_tempo_upper_of_selected_rank","eventually_tempo_upper_of_negative_witness_at","eventually_tempo_upper_with_guard","eventually_tempo_deficit_upper_of_negative_witness","eventually_tempo_reciprocal_error_le","tendsto_tempo_reciprocal_deficit_error_of_negative_witness"] else set())), (name,hits)
+                  assert {x.strip() for x in hits[0].split(",")} <= ({"propext","Classical.choice","Quot.sound"} | ({"Nuttall.Literature.andreief"} if name.split(".")[-1] in ["eventually_tempo_upper_of_selected_rank","eventually_tempo_upper_of_negative_witness_at","eventually_tempo_upper_with_guard","eventually_tempo_deficit_upper_of_negative_witness","eventually_tempo_reciprocal_error_le","tendsto_tempo_reciprocal_deficit_error_of_negative_witness","tendsto_tempo_limits_of_reciprocal","tendsto_tempo_limits_of_negative_witness"] else set())), (name,hits)
           PY
