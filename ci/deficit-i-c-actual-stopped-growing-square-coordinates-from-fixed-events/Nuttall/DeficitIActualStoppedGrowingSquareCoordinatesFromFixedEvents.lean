@@ -11,6 +11,7 @@ open scoped Interval BigOperators Topology
 noncomputable section
 set_option autoImplicit false
 
+set_option backward.isDefEq.respectTransparency false in
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 4100000 in
 theorem actual_stopped_growing_square_coordinates_from_fixed_events
@@ -125,7 +126,19 @@ theorem actual_stopped_growing_square_coordinates_from_fixed_events
     hb χ χ₁ χ₂ hχ marks₀ exit hOut hZ hR hCut hSeed hT Y hY hBot hTop hRange
     hGap hContacts hFrame.2.2 hK hRay hExtrema hShort hEnds hFin hStat hAxis
   intro marks B
-  simpa only [B, marks, A, y, carrier, C, Par, J] using hFixed
+  obtain ⟨band,hBand,rows,l,r,inv,hFrag,P,ord,hLabel,hX,hTrim,hCover⟩ := hFixed
+  refine ⟨band,hBand,rows,l,r,inv,?_,P,ord,hLabel,hX,?_,?_⟩
+  · intro e j f
+    obtain ⟨hMono,hJet,hVel,hInv,hSupp⟩ := hFrag e j f
+    refine ⟨hMono,?_,hVel,hInv,hSupp⟩
+    intro s hs
+    exact hJet s hs
+  · intro δ i e
+    cases hOrd : ord i e with
+    | mk p k =>
+      cases p <;> simpa only [hOrd] using hTrim δ i e
+  · intro circle kind Hminus Δ pole k G hInt
+    exact hCover circle kind Hminus Δ pole k (fun j => hInt j)
 
 end
 end Nuttall.DeficitI
