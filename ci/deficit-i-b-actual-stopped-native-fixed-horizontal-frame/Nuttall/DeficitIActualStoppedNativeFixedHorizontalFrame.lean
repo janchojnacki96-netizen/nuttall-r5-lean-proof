@@ -38,7 +38,9 @@ theorem actual_stopped_native_carrier_has_fixed_horizontal_frame
       rw [mem_sphere,dist_eq_norm]
     rw [he]
     exact isCompact_sphere _ _
-  have hK : IsCompact (curvedCut b χ) := isCompact_horizontalGraph hχ
+  have hK : IsCompact (curvedCut b χ) := by
+    rw [curvedCut_eq_horizontalGraph]
+    exact isCompact_horizontalGraph hχ
   have hCP : IsCompact CompactPart :=
     (((hLipC false).union (hLipC true)).union ((hCir false).union (hCir true))).union hK
   obtain ⟨B,hB⟩ := hCP.exists_bound_of_continuousOn (Complex.continuous_re.continuousOn :

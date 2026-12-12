@@ -76,6 +76,9 @@ theorem actual_d7_native_circle_delta_aestronglyMeasurable
   letI : TopologicalSpace.PseudoMetrizableSpace Mat := by
     change TopologicalSpace.PseudoMetrizableSpace (Fin 2 → Fin 2 → ℂ)
     infer_instance
+  letI : SecondCountableTopology Mat := by
+    change SecondCountableTopology (Fin 2 → Fin 2 → ℂ)
+    infer_instance
   apply AEMeasurable.aestronglyMeasurable
   refine hNative.congr ?_
   have hS : MeasurableSet (F.support (.inl i)) := measurableSet_Icc
