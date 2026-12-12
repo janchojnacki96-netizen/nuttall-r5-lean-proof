@@ -37,7 +37,7 @@ theorem actual_stopped_H_tip_halfPower_of_physical_Y_cap
     let ε := (mellinW q (Real.pi*Real.exp (4*τ)) hq hX)⁻¹
     let d := 4*(q:ℝ)*ε
     let A := cartPoint a (if tip then b else -b)
-    let A₊ := cartPoint a b
+    let Aplus := cartPoint a b
     let Y := physicalHomogeneousY coef a b χ q τ d
     let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ coef ell
     PhysicalCutTubeClearance a δ Kmax d ρ M P₀ (curvedCut b χ) →
@@ -50,7 +50,7 @@ theorem actual_stopped_H_tip_halfPower_of_physical_Y_cap
     ∃ r>0, ∃ K≥0, ∀ w∈ball A r, w∉range (physicalMomentPoint a b χ) →
       ∀ j : Fin 2, ‖(H w).ofLp j‖ ≤ K * ‖w-A‖^(-(1/2):ℝ) := by
   classical
-  intro ε d A A₊ Y H HT HS hd hClear hY
+  intro ε d A Aplus Y H HT HS hd hClear hY
   obtain ⟨rG,hrG,CG,hCG,hG⟩ := actual_curvedG_and_phase_common_tip_cap
     (a:=a) (χ:=χ) (h:=h) (R:=R) (lam:=lam) (ε:=ε) hb hu tip
   obtain ⟨rP,hrP,CP,hCP,hPplus⟩ := actual_curvedG_and_phase_common_tip_cap
@@ -83,7 +83,7 @@ theorem actual_stopped_H_tip_halfPower_of_physical_Y_cap
   let z := (scale:ℂ)*l
   let sector := d7CircleTableSector θ
   let D := szegoFunction a b χ (deriv χ) (weightLog d) wM
-  let inside := decide (physicalSameRadiusExitWedge (F true) A₊ I 1 (2*ρ) wM)
+  let inside := decide (physicalSameRadiusExitWedge (F true) Aplus I 1 (2*ρ) wM)
   let region := endpointCircleLensRegion tip (F tip w)
   obtain ⟨hAK,hAplusK,hwK,hwMK,hW1,hW2,hWM1,hWM2,hDist⟩ :=
     actual_tip_and_conjugate_original_source_guards hb hends hEven tip hOff
@@ -93,13 +93,13 @@ theorem actual_stopped_H_tip_halfPower_of_physical_Y_cap
     ((min_le_right rY _).trans (min_le_left _ _)))
   have htail : ‖w-A‖<min rP (min rZ (min (M*ρ) ρ)) := hwr.trans_le
     ((min_le_right rY _).trans (min_le_right rG _))
-  have hbP : wM∈ball A₊ rP := mem_ball.mpr (by rw [dist_eq_norm,hDist]; exact htail.trans_le (min_le_left _ _))
+  have hbP : wM∈ball Aplus rP := mem_ball.mpr (by rw [dist_eq_norm,hDist]; exact htail.trans_le (min_le_left _ _))
   have htZ := htail.trans_le (min_le_right rP _)
-  have hbZ : wM∈ball A₊ rZ := mem_ball.mpr (by rw [dist_eq_norm,hDist]; exact htZ.trans_le (min_le_left _ _))
+  have hbZ : wM∈ball Aplus rZ := mem_ball.mpr (by rw [dist_eq_norm,hDist]; exact htZ.trans_le (min_le_left _ _))
   have htTube := htZ.trans_le (min_le_right rZ _)
   have hrt : ‖w-A‖<ρ := htTube.trans_le (min_le_right _ _)
   have hbTube : w∈ball A (M*ρ) := mem_ball.mpr (by rw [dist_eq_norm]; exact htTube.trans_le (min_le_left _ _))
-  have hbTubeM : wM∈ball A₊ (M*ρ) := mem_ball.mpr (by rwa [dist_eq_norm,hDist,←dist_eq_norm])
+  have hbTubeM : wM∈ball Aplus (M*ρ) := mem_ball.mpr (by rwa [dist_eq_norm,hDist,←dist_eq_norm])
   obtain ⟨hLog,_,_⟩ := actual_tip_weightLog_and_szego_caps HT HS hd hδ hρ.le hL hP hSmall hAK hbTube hwK
   obtain ⟨hLogM,hD₁,hD₂⟩ := actual_tip_weightLog_and_szego_caps HT HS hd hδ hρ.le hL hP hSmall hAplusK hbTubeM hwMK
   obtain ⟨hY₁,hY₂⟩ := hY w hbY hOff

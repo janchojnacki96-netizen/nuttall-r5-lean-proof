@@ -36,8 +36,8 @@ theorem actual_upper_K_axis_neighborhood_contains_both_trimmed_faces
     intro s hs
     exact abs_lt.mpr ⟨by linarith only [hs.1],by linarith only [hs.2]⟩
   have hN : ∀ᶠ s : ℝ in 𝓝 y, s∈Ioo (-b) b ∧ s∈Ioo A B ∧ |χ s-χ y|<e := by
-    have hn₁ : Ioo (-b) b∈𝓝 y := Ioo_mem_nhds hy.1 hy.2
-    have hn₂ : Ioo A B∈𝓝 y := Ioo_mem_nhds hY.1 hY.2
+    have hn₁ : ∀ᶠ s : ℝ in 𝓝 y, s ∈ Ioo (-b) b := Ioo_mem_nhds hy.1 hy.2
+    have hn₂ : ∀ᶠ s : ℝ in 𝓝 y, s ∈ Ioo A B := Ioo_mem_nhds hY.1 hY.2
     exact hn₁.and (hn₂.and hχN)
   obtain ⟨δ,hδ,hδB⟩ := Metric.eventually_nhds_iff_ball.mp hN
   let θ := min (δ/2) (r/4)
