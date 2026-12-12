@@ -47,7 +47,7 @@ theorem actual_internalAiry_sorted_parameter_marks
     have hψ : v*(s:ℂ)=v*(t:ℂ) := by
       have hh := congrArg (fun z : ℂ => L (z-E.chart.tip)) hEq
       change L (D.Z (v*(s:ℂ))-E.chart.tip)=L (D.Z (v*(t:ℂ))-E.chart.tip) at hh
-      rw [D.right _ (hModel hs),D.right _ (hModel ht)] at hh
+      rw [(D.right _ (hModel hs)).2,(D.right _ (hModel ht)).2] at hh
       exact hh
     have hN := congrArg norm hψ
     simpa only [Complex.norm_mul,hv,one_mul,Complex.norm_of_nonneg hs.1,
