@@ -20,7 +20,7 @@ Y₂, G, phase and outer inverse uniform caps bound all labels
 without claiming analyticity through K. -/
 theorem actual_stopped_H_ambient_at_regular_nonreal_exterior_K
     (E : Bool→CauchyLensEndpointAssemblyData) (Q : Scales) (F : Bool→ℂ→ℂ)
-    {q p : ℕ} (hq : 0<q) (τ : ℝ) (hX : 0<Real.pi*Real.exp (4*τ)) (c : Fin p→ℂ)
+    {q p : ℕ} (hq : 0 < q) (τ : ℝ) (hX : 0 < Real.pi*Real.exp (4*τ)) (c : Fin p→ℂ)
     {a b u h R lam ρ dTube δ Kmax M Xr Lcap y : ℝ} {χ χ'' : ℝ→ℝ}
     (hρ : 0 < ρ) (hb : 0 < b) (hu : 0 < u)
     (hχm : Measurable χ) (hχ : ContinuousOn χ (Icc (-b) b))
@@ -33,21 +33,21 @@ theorem actual_stopped_H_ambient_at_regular_nonreal_exterior_K
     (HS : SzegoLocalTubeData a b Xr Lcap (δ/2) (physicalSzegoDerivativeCap δ)
       (physicalSzegoValueCap δ Kmax) χ (deriv χ) (weightLog dTube)
       (physicalCutTube (curvedCut b χ) (M*ρ)) (physicalWeightLogDomain dTube) (physicalSzegoGuard a))
-    (hL : 0≤Lcap) (hy : y∈Ioo (-b) b) (hyN : y≠0) (ell : ℂ) :
+    (hL : 0 ≤ Lcap) (hy : y∈Ioo (-b) b) (hyN : y≠0) (ell : ℂ) :
     let ε := (mellinW q (Real.pi*Real.exp (4*τ)) hq hX)⁻¹
     let d := 4*(q:ℝ)*ε
     let k := cartPoint (χ y) y
     let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ c ell
     (∀ tip, (E tip).ρ<‖k-(E tip).chart.tip‖) →
-    dTube=d → 128≤d*a →
+    dTube=d → 128 ≤ d*a →
     Integrable (physicalMomentDensity a b χ (deriv χ) (kernelPolynomial c)
       (scaledMellinWeight q τ d)) →
     ∃ B≥0, ∀ᶠ z in 𝓝 k, z∉range (physicalMomentPoint a b χ) →
-      ∀ j : Fin 2, ‖(H z).ofLp j‖≤B := by
+      ∀ j : Fin 2, ‖(H z).ofLp j‖ ≤ B := by
   intro ε d k H hDisk hdEq hAclear hInt
   have hqR : 0<(q:ℝ) := by exact_mod_cast hq
-  have hd : 0<d := mul_pos (mul_pos (by norm_num) hqR) (inv_pos.mpr (mellinW_spec hq hX).1)
-  have hClear : 128<d*k.re := by
+  have hd : 0 < d := mul_pos (mul_pos (by norm_num) hqR) (inv_pos.mpr (mellinW_spec hq hX).1)
+  have hClear : 128 < d*k.re := by
     rw [show k.re=χ y from cartPoint_re _ _]
     exact hAclear.trans_lt (mul_lt_mul_of_pos_left (hRight y hy) hd)
   have hkIm : k.im=y := cartPoint_im _ _
@@ -77,17 +77,17 @@ theorem actual_stopped_H_ambient_at_regular_nonreal_exterior_K
   let T := max ‖k-A‖ ‖k-A'‖+1
   have hPos : 0< min ‖k-A‖ ‖k-A'‖ := lt_min (norm_pos_iff.mpr (sub_ne_zero.mpr hp))
     (norm_pos_iff.mpr (sub_ne_zero.mpr hm))
-  have hr : 0<r := by dsimp only [r]; linarith only [hPos]
-  have hTpos : 0<T := by
-    have h : 0≤max ‖k-A‖ ‖k-A'‖ := (norm_nonneg _).trans (le_max_left _ _)
+  have hr : 0 < r := by dsimp only [r]; linarith only [hPos]
+  have hTpos : 0 < T := by
+    have h : 0 ≤ max ‖k-A‖ ‖k-A'‖ := (norm_nonneg _).trans (le_max_left _ _)
     dsimp only [T]; linarith only [h]
   have hDist (A₀ : ℂ) (hLo : min ‖k-A‖ ‖k-A'‖≤‖k-A₀‖)
-      (hHi : ‖k-A₀‖≤max ‖k-A‖ ‖k-A'‖) :
-      ∀ᶠ z in 𝓝 k, r≤‖z-A₀‖ ∧ ‖z-A₀‖≤T := by
+      (hHi : ‖k-A₀‖ ≤ max ‖k-A‖ ‖k-A'‖) :
+      ∀ᶠ z in 𝓝 k, r≤‖z-A₀‖ ∧ ‖z-A₀‖ ≤ T := by
     have hc : ContinuousAt (fun z : ℂ => ‖z-A₀‖) k :=
       (continuous_id.sub continuous_const).norm.continuousAt
     have h1 : r<‖k-A₀‖ := by dsimp only [r]; linarith only [hPos,hLo]
-    have h2 : ‖k-A₀‖<T := by dsimp only [T]; linarith only [hHi]
+    have h2 : ‖k-A₀‖ < T := by dsimp only [T]; linarith only [hHi]
     exact ((hc.tendsto.eventually (Ioo_mem_nhds h1 h2)).mono
       (fun _ hz => ⟨hz.1.le,hz.2.le⟩))
   obtain ⟨BY,hY⟩ := physical_homogeneousY₂_off_source_local_envelope hq c τ hX hb hχm hχ
@@ -95,7 +95,7 @@ theorem actual_stopped_H_ambient_at_regular_nonreal_exterior_K
   let P := kernelPolynomial c
   let B₁ := ‖P.eval k‖+1
   have hPoly : ContinuousAt (fun z => ‖P.eval z‖) k := P.continuous.continuousAt.norm
-  have hB₁ : ∀ᶠ z in 𝓝 k, ‖P.eval z‖≤B₁ :=
+  have hB₁ : ∀ᶠ z in 𝓝 k, ‖P.eval z‖ ≤ B₁ :=
     (hPoly.tendsto.eventually (Iio_mem_nhds (by dsimp only [B₁]; linarith))).mono
       (fun _ hz => le_of_lt hz)
   obtain ⟨Bm,Bp,Bφ,_,hSc⟩ := actual_regular_node_ambient_scalar_exit_caps
@@ -119,20 +119,20 @@ theorem actual_stopped_H_ambient_at_regular_nonreal_exterior_K
     apply hOff
     rw [physicalMomentPoint_range_eq hEnds]
     exact Or.inl hk
-  have hNv : ‖physicalMellinOuterModelInv a b d χ z‖≤Ncap :=
+  have hNv : ‖physicalMellinOuterModelInv a b d χ z‖ ≤ Ncap :=
     (actual_D7_value_caps_off_cut_in_tube HT' HS' hL hr hTpos
       hTube hCut hDa.1 hDb.1 hDa.2 hDb.2).1
   let tag := d8ActualStoppedOuterLensLabel E Q ρ F χ z
   let row := physicalMellinLensRow tag q p a b u h R lam d ε χ c ell z
-  have hRow : ‖row 0‖+‖row 1‖≤S := by
+  have hRow : ‖row 0‖+‖row 1‖ ≤ S := by
     have hEq := actualMellin_lensRow_eq_rawYUSRow (u:=u) (h:=h) (R:=R) (lam:=lam)
       hq τ hX c (fun y hy => (hRight y hy).le) hAclear tag ell z
     change row=_ at hEq
     rw [hEq]
-    have hY₁ : ‖physicalHomogeneousY c a b χ q τ d z 0‖≤B₁ := by
+    have hY₁ : ‖physicalHomogeneousY c a b χ q τ d z 0‖ ≤ B₁ := by
       rwa [physicalHomogeneousY_first]
     exact physicalYUSRow_norm_sum_le hY₁ (hYY hOff) hScW.1 hScW.2.1 hScW.2.2.1
-  have hS : 0≤S := (add_nonneg (norm_nonneg _) (norm_nonneg _)).trans hRow
+  have hS : 0 ≤ S := (add_nonneg (norm_nonneg _) (norm_nonneg _)).trans hRow
   have hDiskZ (tip : Bool) : (E tip).ρ≤‖z-(E tip).chart.tip‖ := by
     cases tip
     · exact hD0.le
@@ -140,7 +140,7 @@ theorem actual_stopped_H_ambient_at_regular_nonreal_exterior_K
   rw [show H z=_ from d8ActualStoppedH_outer E Q F q p a b u h R lam d ε ρ χ c ell hDiskZ]
   let v := row ᵥ* physicalMellinOuterModelInv a b d χ z
   change ‖v j‖ ≤ _
-  have hV : ‖Matrix.replicateRow (Fin 1) v‖≤S*Ncap :=
+  have hV : ‖Matrix.replicateRow (Fin 1) v‖ ≤ S*Ncap :=
     (physicalTip_row_mul_norm_le _ _).trans (mul_le_mul hRow hNv (norm_nonneg _) hS)
   have hV' : ‖Matrix.replicateRow (Fin 1) v‖=∑ i, ‖v i‖ := Matrix.linfty_opNorm_replicateRow (ι:=Fin 1) v
   have hEntry : ‖v j‖≤‖Matrix.replicateRow (Fin 1) v‖ := by
