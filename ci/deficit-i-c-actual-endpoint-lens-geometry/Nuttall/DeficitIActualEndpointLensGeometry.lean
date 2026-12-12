@@ -92,9 +92,12 @@ theorem endpoint_support_point_tube_and_tip_distances
     rw [dist_eq_norm]
     exact hDistU.trans_lt ((mul_le_mul_of_nonneg_left hn hV.le).trans_lt
       (by nlinarith only [mul_lt_mul_of_pos_right hM hρ]))
-  have hLlong (hn : C₁*ρ≤‖l‖) : ρ≤‖w-A‖ :=
-    ((le_div_iff₀ hUp).mpr ((mul_le_mul_of_nonneg_right hU hρ.le).trans
-      (by simpa only [mul_comm] using hn))).trans hDistL
+  have hLlong (hn : C₁*ρ≤‖l‖) : ρ≤‖w-A‖ := by
+    have hstep : ρ*U≤‖l‖ := calc
+      ρ*U = ((10/9:ℝ)*dhi)*ρ := by dsimp [U]; ring
+      _ ≤ C₁*ρ := mul_le_mul_of_nonneg_right hU hρ.le
+      _ ≤ ‖l‖ := hn
+    exact ((le_div_iff₀ hUp).mpr hstep).trans hDistL
   have hlt : w∈physicalCutTube (curvedCut b χ) (M*ρ) ∧ ρ≤‖w-A‖ := by
     change l∈((lensRay upper '' Icc rExit (C₁*ρ)) ∪
       (lensTransition ρ c₁ C₁ upper '' Icc (C₁*ρ) (2*(C₁*ρ)))) ∪
