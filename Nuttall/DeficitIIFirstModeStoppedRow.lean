@@ -1,6 +1,7 @@
 import Nuttall.DeficitIIFirstModeD10
 import Nuttall.DeficitIIFirstModeSzego
 import Nuttall.DeficitICauchyActualStoppedH
+import Nuttall.DeficitID10ActualStoppedPointNonzero
 import Nuttall.DeficitIAiryActualCircleValueFields
 import Mathlib.Tactic
 

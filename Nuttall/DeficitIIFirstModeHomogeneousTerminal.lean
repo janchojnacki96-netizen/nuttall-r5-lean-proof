@@ -2,6 +2,7 @@ import Nuttall.DeficitIIFirstModeLensJump
 import Nuttall.DeficitIIFirstModeNormalizedDecay
 import Nuttall.DeficitIIFirstModeD7FarField
 import Nuttall.DeficitID10NativeBoundaryData
+import Nuttall.DeficitID10ActualStoppedPointNonzero
 import Mathlib.Tactic
 
 namespace Nuttall.DeficitII
