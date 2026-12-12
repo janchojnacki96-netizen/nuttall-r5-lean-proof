@@ -64,7 +64,8 @@ theorem actual_turn_horizontal_angular_exception_finite
     refine ⟨r,⟨hr,?_⟩,?_⟩
     · rw [hi]
       simp [P,Complex.mul_im,Complex.add_im]
-    · rw [hi]
+    · change (Rw side r).re = x
+      rw [hi]
       simp [P,Complex.mul_re,Complex.add_re]
   rcases hArg with hx'|hx'
   · apply Or.inl

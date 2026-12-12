@@ -1,5 +1,6 @@
 import Nuttall.DeficitIActualEndpointLensGeometry
 import Nuttall.DeficitIOuterPhysicalPrefactor
+import Nuttall.DeficitILensCentralDamping
 
 /-! B43 applied to all three exterior endpoint pieces of the actual
 Airy model and to the same chart used by C44 signed phase damping.
@@ -25,6 +26,7 @@ open scoped Matrix.Norms.Operator
 
 noncomputable section
 
+set_option maxHeartbeats 1000000 in
 /-- Exact endpoint jump for a witnessed physical support. The
 geometric premises belong to its same inverse certificate; the
 exponential premise is C44 at N=1, not a second phase hypothesis. -/
