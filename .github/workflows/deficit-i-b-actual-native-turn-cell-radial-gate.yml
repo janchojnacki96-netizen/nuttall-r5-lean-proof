@@ -1,4 +1,4 @@
-name: Lean Deficit I D exact native operator geometry receipts
+name: Lean Deficit I deficit-i-b-actual-native-turn-cell-radial-gate
 on:
   push:
     branches: [work/deficit-i-targeted-ci]
@@ -10,15 +10,15 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
-    name: Audit exact native child radial coordinate and height gate
+    name: Audit actual native radial coordinate and continuous height derivative
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - lane: C
-            sha: 5fbbe2525ab7b382fded5177013478374d30f771
+          - lane: B
+            sha: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
             module: Nuttall.DeficitIActualNativeTurnCellRadialGate
             decls: Nuttall.DeficitI.actual_native_turn_cell_radial_gate
     steps:
@@ -33,32 +33,46 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 2e906b0aeec6ae25e505a837ad1f20da4a1063d4
-          path: .ci-B
+          ref: 895570968c57965a6c737aaa8d3f1c33126c8977
+          path: .ci-A
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           ref: d2c23e4e53d43cee8f6fde20bd205283438d7a61
           path: .ci-D
           persist-credentials: false
-      - name: Stage native source and exact independent imports
+      - uses: actions/checkout@v4
+        with:
+          ref: 5fbbe2525ab7b382fded5177013478374d30f771
+          path: .ci-C
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 82c9df2d4d6aca74dd0fc13350ce793573e35f63
+          path: .ci-closed
+          persist-credentials: false
+      - name: Stage exact actual Airy ambient dependencies
         run: |
           set -euo pipefail
-          pins=".ci-source/ci/deficit-i-b-actual-native-turn-cell-radial-gate/closure.sha1"
-          test "$(git hash-object "$pins")" = 7cf892e224952ba4ddcc186912d89ac594b30086
-          test "$(wc -l < "$pins")" = 168
-          while read -r kind sha path src; do
-            [[ "$sha" =~ ^[0-9a-f]{40}$ && "$path" =~ ^Nuttall/[A-Za-z0-9_]+\.lean$ ]]
+          manifest=".ci-source/ci/deficit-i-b-actual-native-turn-cell-radial-gate/closure.tsv"
+          test "$(git hash-object "$manifest")" = cbc1a3bc10f7e5484d3b48f1df702bffc22e4f63
+          test "$(wc -l < "$manifest")" = 537
+          while IFS=$'\t' read -r kind path sha src; do
+            [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
             case "$kind" in
-              D) test "$src" = ".ci-D/$path" ;;
-              B) test "$src" = ".ci-B/$path" ;;
-              C) test "$src" = "$path" ;;
-              O) [[ "$src" == .ci-source/ci/*/"$path" ]] ;;
+              B) test "$(git hash-object "$path")" = "$sha"; continue ;;
+              A|C|D) src=".ci-$kind/$path" ;;
+              O) if [[ "$src" == ci/*.lean ]]; then src=".ci-source/$src"; else [[ "$src" == .ci-closed/ci/deficit-i-b-closed-face-ordinary/*.lean ]]; fi ;;
               *) exit 1 ;;
             esac
             test "$(git hash-object "$src")" = "$sha"
-            if [[ "$kind" != C ]]; then test ! -e "$path"; cp -- "$src" "$path"; fi
-          done < "$pins"
+            if [[ "$path" == Nuttall/DeficitISzegoPhysicalTube.lean ]]; then
+              test "$(git hash-object "$path")" = de926f831d7d62d7592e603f88c8543de986be13
+            else
+              test ! -e "$path"
+            fi
+            cp -- "$src" "$path"
+          done < "$manifest"
       - name: Confirm exact source and install Lean
         env:
           CHECKOUT_SHA: ${{ matrix.sha }}
@@ -78,7 +92,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-deficit-i-b-actual-native-turn-cell-radial-gate-v1
+          key: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ matrix.sha }}-mellin-actual-d8-exterior-v1
           restore-keys: deficit-i-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Download compiled Mathlib and check its revision
         run: |
@@ -93,9 +107,9 @@ jobs:
           LEAN_DECLS: ${{ matrix.decls }}
         run: |
           set -euo pipefail
-          lake build "$LEAN_MODULE"
+          for module in $LEAN_MODULE; do lake build "$module"; done
           {
-            printf 'import %s\n' "$LEAN_MODULE"
+            for module in $LEAN_MODULE; do printf 'import %s\n' "$module"; done
             for decl in $LEAN_DECLS; do
               printf '#check %s\n#print axioms %s\n' "$decl" "$decl"
             done

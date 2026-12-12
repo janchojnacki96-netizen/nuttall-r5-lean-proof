@@ -1,4 +1,4 @@
-import Nuttall.DeficitICauchyActualNativeRefinementConstructors
+import Nuttall.DeficitICauchyActualRefinedDiagonalFamily
 
 namespace Nuttall.DeficitI
 open Complex Set LensEndpointAngles

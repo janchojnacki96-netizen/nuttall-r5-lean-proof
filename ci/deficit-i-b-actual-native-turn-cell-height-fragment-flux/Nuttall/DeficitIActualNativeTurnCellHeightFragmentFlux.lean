@@ -50,7 +50,7 @@ theorem actual_native_turn_cell_Cauchy_split_at_height_events
       (∀ n<N, ξ n<ξ (n+1)) ∧
       (∀ n<N, (StrictMonoOn h (Icc (ξ n) (ξ (n+1))) ∨ StrictAntiOn h (Icc (ξ n) (ξ (n+1)))) ∧
       (∀ n<N, ∀ s∈Ioo (ξ n) (ξ (n+1)), h s ∉ levels ∧ deriv y (rad s)≠0) ∧
-      (∫ s in A.support, G s) = ∑ n ∈ Finset.range N, ∫ s in ξ n..ξ (n+1), G s := by
+      ((∫ s in A.support, G s) = (Finset.range N).sum (fun n => (∫ s in ξ n..ξ (n+1), G s))) := by
   intro W j A a b y h G hRad hRadCont hRadMono hPoint hY hY' hInt
   classical
   have hAS : A.support=Icc 0 W.length := (W.chart i).support
