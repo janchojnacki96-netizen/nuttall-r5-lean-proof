@@ -706,6 +706,6 @@ B	W5/ThetaSingleTermClosedForm.lean	42fc81558a59348de23b3e3c5e41d8b5821f9ad9	-
 B	W5/ThetaTermIntegrability.lean	cfde90275d96c32e78cfda3a4022d757b3a39e5b	-
 B	W5/ThetaYFubini.lean	d648241e30bd8d211514b814f3bcd28a8e2a22d4	-
 B	W5/WronskianLowOrder.lean	a533815663a0da8d3b2f9e093ccacb61a32a3ae5	-
-O	Nuttall/DeficitIActualStoppedEndpointKOrdinaryRawLabels.lean	26f957b3130700bd67486b4550a31d4412dad87c	ci/deficit-i-b-actual-stopped-endpoint-k-ordinary-raw-labels/v2/Nuttall/DeficitIActualStoppedEndpointKOrdinaryRawLabels.lean
+O	Nuttall/DeficitIActualStoppedEndpointKOrdinaryRawLabels.lean	c702b9ef9ae048d63a8e983ffc94162f79b77cc5	ci/deficit-i-b-actual-stopped-endpoint-k-ordinary-raw-labels/v3/Nuttall/DeficitIActualStoppedEndpointKOrdinaryRawLabels.lean
 O	Nuttall/DeficitIActualEndpointKAxisAdmissionOfStrictStopHeight.lean	7d506053c191136a5bd860ba52afa60f9a2070f4	ci/deficit-i-b-actual-endpoint-k-axis-admission-of-strict-stop-height/Nuttall/DeficitIActualEndpointKAxisAdmissionOfStrictStopHeight.lean
 O	Nuttall/DeficitIActualStoppedHExteriorKRegularOrdinaryCommonBanks.lean	db35ba917cba5aa871424ca0388756e0862d24d7	ci/deficit-i-b-actual-stopped-h-exterior-k-regular-ordinary-common-banks/Nuttall/DeficitIActualStoppedHExteriorKRegularOrdinaryCommonBanks.lean
