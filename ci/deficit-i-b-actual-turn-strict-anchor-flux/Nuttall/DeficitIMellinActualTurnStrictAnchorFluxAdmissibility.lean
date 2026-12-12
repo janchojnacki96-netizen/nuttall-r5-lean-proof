@@ -149,7 +149,7 @@ theorem PhysicalEndpointInverseCertificate.actual_turn_selected_horizontal_flux_
       ∀ t∈Icc (0:ℝ) 1, (cR y:ℂ)+(t:ℂ)*((xR:ℂ)-(cR y:ℂ))+(y:ℂ)*I∈Q := by
     filter_upwards [ELo,hClip] with y hy hc'
     exact hInterp hy hc'.2.1 ⟨hLR,le_rfl⟩ hc'.2.1.2
-  have hPU : ∀ᶠ y in 𝓝[>] z₀.im,
+  have hPU : ∀ᶠ (y : ℝ) in 𝓝[>] z₀.im,
       ∀ t∈Icc (0:ℝ) 1, (xL:ℂ)+(t:ℂ)*((xR:ℂ)-(xL:ℂ))+(y:ℂ)*I∈Q := by
     filter_upwards [EHi] with y hy
     exact hInterp ⟨hLow.le.trans hy.1.le,hy.2.le⟩ ⟨le_rfl,hLR⟩ ⟨hLR,le_rfl⟩ hLR
@@ -162,7 +162,7 @@ theorem PhysicalEndpointInverseCertificate.actual_turn_selected_horizontal_flux_
   refine ⟨c,hc,tag,?_⟩
   exact actual_mellin_native_turn_selected_horizontal_matches_unbroken
     (R:=R₀) hn t hX coef CD tipUpper right hsmall hu hh hb hρ ha hb₂ hDegree HT HS
-    ell w z₀ tag hPole hOff hUp hLo isCompact_closedBall
+    ell w z₀ tag hPole hOff hUp hLo (isCompact_closedBall z₀ e)
     (fun hw => (hGuard w hw).2.2.2.2.1 rfl) (fun z hz => (hGuard z hz).2.2.2.1)
     hConstL hCL hCR hConstR hIdL hPL hPR
     (by dsimp only [xL]; linarith only [hc]) (by dsimp only [xR]; linarith only [hc]) hLine
