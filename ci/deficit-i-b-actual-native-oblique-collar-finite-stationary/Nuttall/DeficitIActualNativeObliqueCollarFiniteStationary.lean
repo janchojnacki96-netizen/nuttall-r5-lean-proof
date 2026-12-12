@@ -52,7 +52,9 @@ theorem actual_oblique_collar_finite_stationary_heights_of_anchor
       hLocal.restrictScalars.comp hLin
     have hMult : AnalyticAt ℝ (fun x : ℝ => deriv C.Z (ψ x)*v) r :=
       hComp.mul analyticAt_const
-    exact (Complex.imCLM.analyticAt (deriv C.Z (ψ r)*v)).comp hMult
+    have hIm : AnalyticAt ℝ Complex.im (deriv C.Z (ψ r)*v) :=
+      Complex.imCLM.analyticAt _
+    exact hIm.comp (f := fun x : ℝ => deriv C.Z (ψ x)*v) hMult
   have hSeed' : f r₀ ≠ 0 := by rwa [hVel r₀ hr₀]
   have hFin := finite_height_critical_on_compact_analytic_piece
     isCompact_Icc hJU (convex_Ioo _ _).isPreconnected hAnalytic hr₀ hSeed'

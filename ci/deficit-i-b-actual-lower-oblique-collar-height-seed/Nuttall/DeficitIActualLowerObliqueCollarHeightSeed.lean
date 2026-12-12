@@ -47,12 +47,13 @@ theorem actual_lower_oblique_collar_height_seed_of_reflection
       exact (abs_lt.mpr hr₀).le
     have hLin : HasDerivAt (fun x : ℝ => v*(x:ℂ)) v r₀ := by
       have he : HasDerivAt (fun x : ℝ => (x:ℂ)) 1 r₀ := by
-        simpa only [Complex.ofReal_one] using (hasDerivAt_id r₀).ofReal_comp
+        exact Complex.ofRealCLM.hasFDerivAt.hasDerivAt
       simpa only [mul_one] using he.const_mul v
     have h := (C₀.deriv _ hDom).scomp r₀ hLin
     have hp : HasDerivAt (C₀.point side) (C₀.velocity side r₀) r₀ := by
-      simpa only [CauchyLensEndpointChart.point,CauchyLensEndpointChart.velocity,v,
-        Function.comp_def,smul_eq_mul,mul_comm] using h
+      change HasDerivAt (C₀.Z ∘ (fun x : ℝ => v*(x:ℂ))) (C₀.W (v*(r₀:ℂ))*v) r₀
+      have he : v • C₀.W (v*(r₀:ℂ)) = C₀.W (v*(r₀:ℂ))*v := by rw [smul_eq_mul,mul_comm]
+      rwa [he] at h
     exact Complex.imCLM.hasFDerivAt.comp_hasDerivAt r₀ hp
   have hEq : HM =ᶠ[𝓝 r] fun x => -HP x := by
     have hBallR : r∈ball (0:ℝ) e := by
