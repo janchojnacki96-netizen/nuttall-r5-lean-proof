@@ -103,7 +103,37 @@ theorem actual_stopped_H_growing_square_outer_flux_bound
       add_le_add (add_le_add h1 h2) (add_le_add h3 h4)
     _ = _ := by ring
 
+/-- The full outward CCW square contributes zero in the exhaustion limit. -/
+theorem actual_stopped_H_growing_square_outer_flux_tendsto_zero
+    (E : Bool→CauchyLensEndpointAssemblyData) (Q : LensCommonCollar.Scales) (F : Bool→ℂ→ℂ)
+    (q p : ℕ) (a b u h R lam d ε ρ δ Kmax M K : ℝ) (χ : ℝ→ℝ) (c : Fin p→ℂ)
+    (ell pole : ℂ) (j : Fin 2) (hK : 0≤K)
+    (hEnds : χ (-b)=a ∧ χ b=a)
+    (HT : PhysicalCutTubeClearance a δ Kmax d ρ M 128 (curvedCut b χ)) :
+    let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ c ell
+    let k := fun z : ℂ => (H z).ofLp j/(z-pole)
+    let outer := fun T : ℝ =>
+      ((∫ x in (-T)..T, k (cartPoint x (-T))) + (∫ y in (-T)..T, k (cartPoint T y)*I)) -
+      ((∫ x in (-T)..T, k (cartPoint x T)) + (∫ y in (-T)..T, k (cartPoint (-T) y)*I))
+    (∀ᶠ z : ℂ in cocompact ℂ, z∉range (physicalMomentPoint a b χ) →
+      ‖(H z).ofLp j‖≤K/‖z‖) →
+    Tendsto outer atTop (𝓝 (0:ℂ)) := by
+  intro H k outer hDecay
+  have hFlux : ∀ᶠ T : ℝ in atTop, ‖outer T‖ ≤ 16*K/T :=
+    actual_stopped_H_growing_square_outer_flux_bound E Q F q p a b u h R lam d ε ρ δ Kmax M K
+      χ c ell pole j hK hEnds HT hDecay
+  apply Metric.tendsto_nhds.mpr
+  intro e he
+  filter_upwards [hFlux,eventually_ge_atTop (1:ℝ),eventually_ge_atTop (16*K/e+1)] with T hBound hT hTh
+  rw [dist_zero_right]
+  refine hBound.trans_lt ((div_lt_iff₀ (zero_lt_one.trans_le hT)).mpr ?_)
+  have h : 16*K/e < T := by linarith only [hTh]
+  have h' := (div_lt_iff₀ he).mp h
+  simpa only [mul_comm] using h'
+
 end
 end Nuttall.DeficitI
 
 #print axioms Nuttall.DeficitI.actual_stopped_H_growing_square_outer_flux_bound
+
+#print axioms Nuttall.DeficitI.actual_stopped_H_growing_square_outer_flux_tendsto_zero

@@ -2,7 +2,7 @@ import Nuttall.DeficitICauchyActualIndexedLipModelCarrier
 import Nuttall.DeficitICauchyActualStoppedH
 
 namespace Nuttall.DeficitI
-open Complex Set LensHorizontalOverlap LensPhysicalOrientation LensGlobalBlend
+open Complex Set TruncatedDeformation LensHorizontalOverlap LensPhysicalOrientation LensGlobalBlend
 noncomputable section
 
 /-- The true stopped rail at any closed middle height, including
