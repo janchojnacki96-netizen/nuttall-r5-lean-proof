@@ -69,10 +69,10 @@ theorem actual_stopped_H_sorted_native_edge_weighted_integrability
     change (X mid t:ℂ)+I*(t:ℂ) = _
     ring
   refine ⟨?_,?_,?_⟩
-  · simpa only [hPCart] using hVel.mul (hw.sub he)
-  · simpa only [hPCart] using
+  · simpa only [hPCart, Pi.mul_apply, Pi.sub_apply] using hVel.mul (hw.sub he)
+  · simpa only [hPCart, Pi.mul_apply, Pi.sub_apply] using
       ((hVel.mul hw).intervalIntegrable_of_Icc hαβ)
-  · simpa only [hPCart] using
+  · simpa only [hPCart, Pi.mul_apply, Pi.sub_apply] using
       ((hVel.mul he).intervalIntegrable_of_Icc hαβ)
 
 end
