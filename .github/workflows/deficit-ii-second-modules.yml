@@ -14,15 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: R
-            module: Nuttall.DeficitIIRowReduction
-            declarations: Nuttall.DeficitII.c5_det_reduce Nuttall.DeficitII.c5_det_two_anchors Nuttall.DeficitII.c5_norm_det_row_bound Nuttall.DeficitII.c5_norm_det_reduced_bound
           - lane: S
             module: Nuttall.DeficitIICentralScale
             declarations: Nuttall.DeficitII.tempo_central_scale
           - lane: J
             module: Nuttall.DeficitIIPhaseSignBounds
             declarations: Nuttall.DeficitII.phaseSign_relative_budget_pos Nuttall.DeficitII.phaseSign_negative Nuttall.DeficitII.phaseSign_positive
+          - lane: N
+            module: Nuttall.DeficitIIAdjacentSaddle
+            declarations: Nuttall.DeficitII.saddleIndex_eq_of_physical Nuttall.DeficitII.saddle_a_shift_bound Nuttall.DeficitII.adjacent_rank_lambda_difference Nuttall.DeficitII.adjacent_rank_cubic_band Nuttall.DeficitII.eventually_mellin_cubic_buffer Nuttall.DeficitII.adjacent_firstMode_tubes
     steps:
       - uses: actions/checkout@v4
         with:

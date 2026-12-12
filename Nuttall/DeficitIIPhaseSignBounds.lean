@@ -55,7 +55,7 @@ theorem phaseSign_negative
     Q = (1 - A) ^ 2 - β ^ 2 * A ^ 2 + R :=
       hQ
     _ ≤ (κ * β * A) ^ 2 - β ^ 2 * A ^ 2 + R :=
-      add_le_add_right
+      add_le_add_left
         (sub_le_sub_right hsq _) _
     _ = R - (1 - κ ^ 2) * β ^ 2 * A ^ 2 := by
       ring

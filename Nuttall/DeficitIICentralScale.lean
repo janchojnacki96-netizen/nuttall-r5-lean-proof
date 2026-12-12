@@ -8,19 +8,19 @@ namespace Nuttall.DeficitII
 /-- At the central locus `a = u - h = 0`, the geometry yields
 exactly the same denominator used in the five candidate ranks. -/
 theorem tempo_central_scale
-    {W ε R u h λ : ℝ} (hW : 0 < W) (hR : 0 < R)
+    {W ε R u h lam : ℝ} (hW : 0 < W) (hR : 0 < R)
     (hε : ε = 1 / W) (hu : u = R - h) (ha : u = h)
-    (hk : h = λ * R / (2 + ε * R))
+    (hk : h = lam * R / (2 + ε * R))
     (hE : 2 / R = 1 + ε * (Real.log u + 1 - tempoSaddleC)) :
     0 < W + Real.log u + 1 - tempoSaddleC ∧
-      λ = 1 + 1 / (W + Real.log u + 1 - tempoSaddleC) := by
+      lam = 1 + 1 / (W + Real.log u + 1 - tempoSaddleC) := by
   have hr : R ≠ 0 := hR.ne'
   have hw : W ≠ 0 := hW.ne'
   have he : 0 < ε := by rw [hε]; positivity
   have h2 : (2 : ℝ) + ε * R ≠ 0 := by positivity
   have hh : h = R / 2 := by linarith only [hu, ha]
-  have hEq : h * (2 + ε * R) = λ * R := (eq_div_iff h2).mp hk
-  have hl : λ = 1 + ε * R / 2 := by
+  have hEq : h * (2 + ε * R) = lam * R := (eq_div_iff h2).mp hk
+  have hl : lam = 1 + ε * R / 2 := by
     apply (mul_right_cancel₀ hr)
     rw [← hEq, hh]
     ring
