@@ -60,10 +60,16 @@ theorem tendsto_physical_d7_fixed_sector_explicit_angle
     apply tendsto_pi_nhds.mpr
     intro j
     exact (physical_Airy_fixed_sector_matrix_entry_analyticAt sector z₀ i j).continuousAt.tendsto.comp hZ
-  have hW : Tendsto (fun x => d7Weight (t x)) l (𝓝 (d7Weight t₀)) :=
-    tendsto_d7_diag_pair ht (ht.inv₀ ht₀)
-  have hWi : Tendsto (fun x => d7WeightInverse (t x)) l (𝓝 (d7WeightInverse t₀)) :=
-    tendsto_d7_diag_pair (ht.inv₀ ht₀) ht
+  have hWgt (v : ℂ) : d7Weight v = Matrix.diagonal (![v,v⁻¹]:Fin 2→ℂ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [d7Weight, Matrix.diagonal_apply]
+  have hWgtI (v : ℂ) : d7WeightInverse v = Matrix.diagonal (![v⁻¹,v]:Fin 2→ℂ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [d7WeightInverse, Matrix.diagonal_apply]
+  have hW : Tendsto (fun x => d7Weight (t x)) l (𝓝 (d7Weight t₀)) := by
+    simpa only [hWgt] using tendsto_d7_diag_pair ht (ht.inv₀ ht₀)
+  have hWi : Tendsto (fun x => d7WeightInverse (t x)) l (𝓝 (d7WeightInverse t₀)) := by
+    simpa only [hWgtI] using tendsto_d7_diag_pair (ht.inv₀ ht₀) ht
   exact (((hN.mul hW).mul hB).mul hAi).mul (hRight.mul hWi)
 
 end

@@ -2,7 +2,7 @@ import Nuttall.DeficitIAiryActualPairedCircleTrace
 import Nuttall.DeficitIActualKAxisStripBanks
 
 namespace Nuttall.DeficitI
-open Complex Set Filter CurvedRoot TruncatedDeformation LensCommonCollar
+open Complex Set Filter CurvedRoot CurvedQuarterRoot TruncatedDeformation LensCommonCollar
 open Airy Airy.Saddle
 open scoped Topology
 noncomputable section
