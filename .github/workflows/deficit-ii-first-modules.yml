@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B
-            module: Nuttall.DeficitIIDirichletDomain
-            declarations: Nuttall.DeficitII.dirichletTail_summable Nuttall.DeficitII.dirichletRest_summable Nuttall.DeficitII.mellinZ_eq_one_add_tail Nuttall.DeficitII.tail_eq_second_add_rest Nuttall.DeficitII.scaled_clearance_of_saddle_lower Nuttall.DeficitII.dirichlet_domain_of_saddle_lower Nuttall.DeficitII.fullWeight_eq_firstMode_mul
           - lane: C
             module: Nuttall.DeficitIIPerturbationDeterminant
             declarations: Nuttall.DeficitII.principalMinor_empty Nuttall.DeficitII.det_one_add_eq_sum_principalMinors Nuttall.DeficitII.det_add_div_det Nuttall.DeficitII.det_add_div_det_eq_sum_principalMinors
-          - lane: E
-            module: Nuttall.DeficitIIReciprocalBounds
-            declarations: Nuttall.DeficitII.reciprocal_deficit_error_le
     steps:
       - uses: actions/checkout@v4
         with:

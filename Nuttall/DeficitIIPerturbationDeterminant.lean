@@ -28,9 +28,9 @@ theorem principalMinor_empty
   apply Matrix.det_eq_one_of_card_eq_zero
   simp
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Exact expansion over every principal minor,
 including the empty minor. -/
-set_option backward.isDefEq.respectTransparency.types false in
 theorem det_one_add_eq_sum_principalMinors
     (M : Matrix n n R) :
     (1 + M).det =
