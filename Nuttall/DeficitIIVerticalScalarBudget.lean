@@ -63,8 +63,10 @@ theorem verticalKernel_global_lower
         (neg_abs_le a) (sq_nonneg s)
     have H' :=
       mul_nonneg hu.le (sub_nonneg.mpr hs2)
-    rw [ha] at H
-    nlinarith only [H, H']
+    calc
+      (-|a|) * s^2 ≤ a * s^2 := H
+      _ ≤ a * s^2 + u * (1 - s^2) := le_add_of_nonneg_right H'
+      _ = u - h*s^2 := by rw [ha]; ring
 
   have hD : s^2*y^2 ≤
       verticalDenSq u h y s := by
