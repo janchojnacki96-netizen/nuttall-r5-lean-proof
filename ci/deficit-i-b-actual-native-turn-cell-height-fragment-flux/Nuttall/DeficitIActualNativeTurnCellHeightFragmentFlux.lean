@@ -63,7 +63,7 @@ theorem actual_native_turn_cell_Cauchy_split_at_height_events
   have hMarks : marks.Finite := by
     refine ((finite_singleton W.length).insert (0:ℝ)).union ?_
     exact (hEvents.subset (show rad '' (J ∩ rad ⁻¹' events) ⊆ events from
-      fun _ ⟨_,hs,rfl⟩ => hs.2)).of_finite_image (hRadMono.injOn.mono inter_subset_left)
+      by rintro _ ⟨u,hu,he⟩; exact he ▸ hu.2)).of_finite_image (hRadMono.injOn.mono inter_subset_left)
   let e := hMarks.toFinset
   have hn : (0:ℝ)∈marks := Or.inl (by simp)
   have hEnd : W.length∈marks := Or.inl (by simp)
@@ -107,7 +107,7 @@ theorem actual_native_turn_cell_Cauchy_split_at_height_events
     exact le_antisymm (hxJ N).2 (hN ▸ hMono hn')
   have hξs (n : ℕ) (hn : n<N) : ξ n<ξ (n+1) := by
     apply (e.orderEmbOfFin hc).strictMono
-    change min n N<min (n+1) N
+    change min n N < min (n+1) N
     rw [min_eq_left hn.le,min_eq_left (Nat.succ_le_of_lt hn)]
     exact Nat.lt_succ_self _
   have hNo (n : ℕ) (hn : n<N) (s : ℝ) (hs : s∈Ioo (ξ n) (ξ (n+1))) : s∉marks := by

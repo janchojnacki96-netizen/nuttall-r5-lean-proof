@@ -145,7 +145,7 @@ theorem actual_native_turn_complete_active_height_gaps
     have hZC : ContinuousOn ZPrime (ball (0:ℂ) q.S) := by
       apply hZA.deriv.continuousOn.congr
       intro v hv
-      exact ((D.inverse v (ball_subset_closedBall hv)).1).deriv
+      exact ((D.inverse v (ball_subset_closedBall hv)).1).deriv.symm
     have hW (s : ℝ) (hs : s∈Icc l r) : ContinuousWithinAt w (Icc l r) s := by
       have hJ := Icc_subset_Icc (hSJ l hl).1 (hSJ r hr).2 hs
       have hT : LensTransitionRange ρ q.c₁ q.C₁ s :=

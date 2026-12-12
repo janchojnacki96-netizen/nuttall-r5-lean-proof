@@ -63,7 +63,9 @@ theorem d8_actual_native_fragments_make_ordered_band_graphs
       · exact (lt_irrefl _ (by simpa only [max_eq_left h] using hY.2))
     have hnR : inv j y≠r j := by
       intro he
-      rw [he,← hEq] at hY
+      have hYeq := hEq
+      rw [he] at hYeq
+      rw [← hYeq] at hY
       rcases le_total (γ (parent j) (l j)).im (γ (parent j) (r j)).im with h|h
       · exact (lt_irrefl _ (by simpa only [max_eq_right h] using hY.2))
       · exact (lt_irrefl _ (by simpa only [min_eq_right h] using hY.1))
