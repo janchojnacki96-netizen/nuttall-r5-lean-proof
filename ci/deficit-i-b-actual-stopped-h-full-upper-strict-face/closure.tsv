@@ -401,3 +401,6 @@ O	Nuttall/DeficitICauchyActualStoppedHUpperCapAnalytic.lean	ecf0c1ee87f1641168ba
 O	Nuttall/DeficitILensActualDiskExitWedge.lean	17ecc6219b38e4661a5cedc9d68c901a8af514e3	ci/deficit-i-b-actual-disk-exit-wedge/Nuttall/DeficitILensActualDiskExitWedge.lean
 O	Nuttall/DeficitIPhysicalCurvedGOffCut.lean	330d9968490a22ea23066e292e9cf2040a5615b5	ci/deficit-i-b-actual-curved-g-offcut/Nuttall/DeficitIPhysicalCurvedGOffCut.lean
 O	Nuttall/DeficitIMellinActualFixedLabelSAnalytic.lean	244707a6fc06773b64711a17b6f94a90995faf62	ci/deficit-i-b-actual-fixed-label-analytic/Nuttall/DeficitIMellinActualFixedLabelSAnalytic.lean
+O	Nuttall/DeficitIPhysicalY2OffSourceHolomorphic.lean	d05835d7881a149e7b8aa84af7f7e2cc4e8b6302	ci/deficit-i-b-actual-upper-strict-h-analytic/Nuttall/DeficitIPhysicalY2OffSourceHolomorphic.lean
+O	Nuttall/DeficitIPhysicalY2OffContour.lean	fe02591967c7241e7208cdc6356ba6904810c71a	ci/deficit-i-b-actual-upper-strict-h-analytic/Nuttall/DeficitIPhysicalY2OffContour.lean
+O	Nuttall/DeficitIPhysicalY2TipSplit.lean	b1932d407a06227ffa26e2f512ef6e6de4c40ce6	ci/deficit-i-b-c-physical-rows/Nuttall/DeficitIPhysicalY2TipSplit.lean
