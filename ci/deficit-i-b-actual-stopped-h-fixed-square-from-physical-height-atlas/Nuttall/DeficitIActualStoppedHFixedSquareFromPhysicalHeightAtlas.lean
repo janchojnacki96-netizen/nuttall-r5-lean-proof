@@ -108,15 +108,16 @@ theorem actual_stopped_H_fixed_square_of_physical_height_atlas
     · obtain ⟨j,jj⟩ := target
       dsimp only at hi'
       subst i
-      simp [f]
+      simp [f, eq_comm]
     · constructor
       · simp [f,hi']
       · intro he
         exact (hi' (congrArg Sigma.fst he)).elim
   have hSome : f.isSome = decide (i=target.1) := by
     by_cases hi' : i=target.1 <;> simp [f,hi']
-  have hαi : lo i < α δ i := by dsimp only [α]; linarith
-  have hβi : β δ i < hi i := by dsimp only [β]; linarith
+  have hδpos : 0 < δ := hδ
+  have hαi : lo i < α δ i := by dsimp only [α]; linarith only [hδpos]
+  have hβi : β δ i < hi i := by dsimp only [β]; linarith only [hδpos]
   have hαβi : α δ i < β δ i := ht.1 i
   have hyL : Y 0 ≤ lo i := hY.monotone (Fin.zero_le _)
   have hyR : hi i ≤ Y (Fin.last (n+1)) := hY.monotone (Fin.le_last _)
@@ -163,15 +164,18 @@ theorem actual_stopped_H_fixed_square_of_physical_height_atlas
     (hOrd i) (hJet i) (hFib i) (hLoc i) (hb i).1 (hb i).2.1 (hb i).2.2.1 (hb i).2.2.2
     (fun e he => by
       have ht' := (hF e).mp he
-      change z ∈ physicalHorizontalStripFace (X (Sigma.mk i e).1)
-        (α δ (Sigma.mk i e).1) (β δ (Sigma.mk i e).1) (Sigma.mk i e).2
+      let ie : Σ j : Fin (n+1), Fin (m j+1) := ⟨i,e⟩
+      change z ∈ physicalHorizontalStripFace (X ie.1)
+        (α δ ie.1) (β δ ie.1) ie.2
+      change ie = target at ht'
       rw [ht']
       exact ht.2.1)
     (fun e he => ht.2.2 i e (fun hz => he ((hF e).mpr hz)))
     (hFirst i) (hLast i) (fun t ht' => hWallC t (hInc ht')) hIntR hIntL
   change (if f.isSome then H z else 0) = _ at hSlab
   rw [hSome] at hSlab
-  by_cases hi' : i=target.1 <;> simpa [hi'] using hSlab
+  by_cases hi' : i=target.1 <;>
+    simpa [hi', H, W, C, V, α, β, lo, hi, Native, localNative, G, A] using hSlab
 
 end
 end Nuttall.DeficitI
