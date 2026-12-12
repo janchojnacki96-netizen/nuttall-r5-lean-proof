@@ -31,19 +31,22 @@ private theorem actual_native_fragment_jets
     (hS : Ioo l r ⊆ A.support)
     (hP : EqOn A.point P A.support) (hV : EqOn A.tangent V A.support)
     (hd : ∀ s∈Ioo l r, HasDerivAt P (V s) s)
-    (hc : ∀ s∈Ioo l r, ContinuousAt V s) :
+    (hc : ∀ s∈Ioo l r, ∃ acc : ℂ, HasDerivAt V acc s) :
     (∀ s∈Ioo l r, HasDerivAt A.point (A.tangent s) s) ∧
       ContinuousOn (fun s => (A.tangent s).im) (Ioo l r) := by
-  have he (s : ℝ) (hs : s∈Ioo l r) : A.point =ᶠ[𝓝 s] P :=
-    (Ioo_mem_nhds hs.1 hs.2).mono (fun t ht => hP (hS ht))
-  have hv (s : ℝ) (hs : s∈Ioo l r) : A.tangent =ᶠ[𝓝 s] V :=
-    (Ioo_mem_nhds hs.1 hs.2).mono (fun t ht => hV (hS ht))
+  have he (s : ℝ) (hs : s∈Ioo l r) : A.point =ᶠ[𝓝 s] P := by
+    filter_upwards [Ioo_mem_nhds hs.1 hs.2] with t ht
+    exact hP (hS ht)
+  have hv (s : ℝ) (hs : s∈Ioo l r) : A.tangent =ᶠ[𝓝 s] V := by
+    filter_upwards [Ioo_mem_nhds hs.1 hs.2] with t ht
+    exact hV (hS ht)
   refine ⟨?_,?_⟩
   · intro s hs
     rw [hV (hS hs)]
     exact (hd s hs).congr_of_eventuallyEq (he s hs)
   · intro s hs
-    have hAt : ContinuousAt A.tangent s := (hv s hs).continuousAt_iff.mpr (hc s hs)
+    obtain ⟨acc,hAcc⟩ := hc s hs
+    have hAt : ContinuousAt A.tangent s := (hAcc.congr_of_eventuallyEq (hv s hs)).continuousAt
     have hIm : ContinuousAt Complex.im (A.tangent s) := Complex.continuous_im.continuousAt
     exact (hIm.comp hAt).continuousWithinAt
 
@@ -62,7 +65,7 @@ private theorem actual_native_bounded_fragments_jets
   have hI (s : ℝ) (hs : s∈Ioo l r) : s∈Icc 0 L := hSupport ▸ hS hs
   obtain ⟨hd,hc⟩ := actual_native_fragment_jets hS hP hV
     (fun s hs => W.curveDeriv s (hI s hs))
-    (fun s hs => (hAcc s (hI s hs)).continuousAt)
+    (fun s hs => ⟨acc s,hAcc s (hI s hs)⟩)
   exact ⟨l,r,inv,hS,hlr,hL,hR,hG,hMono,hd,hc,hInv⟩
 
 set_option maxHeartbeats 1900000 in
@@ -142,7 +145,7 @@ private theorem actual_native_ray_fragments_jet_rows
   obtain ⟨l,r,inv,hS,hlr,hlo,hhi,hB,hM,hI⟩ := hr j
   obtain ⟨hd,hc⟩ := actual_native_fragment_jets hS hP hV
     (fun s _ => cauchyCircleOutRay_hasDerivAt E.chart.tip E.o E.ρ s)
-    (fun _ _ => continuousAt_const)
+    (fun s _ => ⟨0,hasDerivAt_const s (E.o)⟩)
   exact ⟨l,r,inv,hS,hlr,hlo,hhi,hB,hM,hd,hc,hI⟩
 
 set_option maxRecDepth 8192 in
