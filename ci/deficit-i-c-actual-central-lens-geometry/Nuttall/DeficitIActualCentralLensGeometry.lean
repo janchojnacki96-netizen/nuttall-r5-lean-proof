@@ -35,8 +35,11 @@ theorem exists_uniform_actual_central_lens_geometry_clearance {C E δ X : ℝ}
   have hc : 0 < c := centralFloor_pos hs (endpointRMax_pos C)
   refine ⟨s,hs,c,hc,?_⟩
   intro j hj p y χ Φ ρ M κ Md hρ hρ₁ hρB hκ hMd hScale v hlo hhi w
+  have hBox : j.1 ∈ Icc (RightStripBoundary.parameterLower C E)
+      (RightStripBoundary.parameterUpper C E) := hj.1.1
+  have hLo : RightStripBoundary.parameterLower C E ≤ j.1 := hBox.1
   have hbmin : endpointBMin C E ≤ p 1 := by
-    simpa [parameterLower,p] using hj.1.1 1
+    simpa [RightStripBoundary.parameterLower,p] using hLo (1 : Fin 7)
   have hy : y ∈ Icc (-(p 1)+ρ) (p 1-ρ) :=
     central_parameter_height_tip_clearance hδ.le hρB hj (endpointBMin_pos hE).le hbmin
   have hv : v ≠ 0 := abs_pos.mp ((mul_pos hκ hρ).trans_le hlo)
