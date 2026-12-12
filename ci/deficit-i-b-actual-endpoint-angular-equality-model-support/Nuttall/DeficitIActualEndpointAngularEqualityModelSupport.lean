@@ -3,7 +3,7 @@ import Nuttall.DeficitILensActualEndpointSupport
 import Nuttall.DeficitIActualModelHorizontalAfterStopHeight
 
 namespace Nuttall.DeficitI
-open Complex Set Metric LensEndpointAngles LensPhysicalOrientation LensCommonCollar
+open Complex Set Metric LensEndpointAngles LensPhysicalOrientation LensCommonCollar LensActualEndpointSupport
 noncomputable section
 
 private theorem actual_endpoint_angular_point
