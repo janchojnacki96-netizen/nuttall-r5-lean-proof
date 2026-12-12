@@ -63,7 +63,7 @@ theorem actual_upper_K_negative_axis_P_two_banks
   have ht₀ : t₀≠0 := Complex.exp_ne_zero _
   have ht : ContinuousAt t k := by
     have hL : AnalyticAt ℂ (weightLog d) k := weightLog_analyticOnNhd_physical_domain hd k
-      (by simpa only [k,cartPoint_re] using hClear)
+      (by change 128 < d*k.re; simpa only [k,cartPoint_re] using hClear)
     exact (hL.div_const (c := (2:ℂ))).cexp.continuousAt
   let PW := d7Prefactor Np (d7Weight t₀) (ζ k) Real.pi *
     physicalAiryMatrix (ζ k) Ray.negative.plusSide * d7Tail (ζ k) Real.pi t₀
