@@ -26,7 +26,7 @@ theorem d8ActualNestedEndpoint_slitBox_off_K
     (hChart : ∀ y∈Icc 0 (my*(T/2)),
       supportChart p σ (D.Z (-(G.index y:ℂ))-supportTip p σ)= -(G.index y:ℂ))
     (hLocal : ∀ v∈ball (0:ℂ) rLift, AnalyticAt ℂ (supportPhase p σ) v ∧
-      coverL (supportH p σ) (supportKappa σ) v^3= -(3/4:ℂ)*supportPhase p σ v)
+      coverL (supportH p σ) (supportKappa σ) v^3= -(3/4:ℂ)*supportPhase p σ v) :
     ∀ l∈closedBall (0:ℂ) S, l∈Complex.slitPlane →
       D.Z l∉curvedCut (p 1) (supportCut p X) := by
   have hDepthV : S/((8/9:ℝ)*dlo)≤depth := by
