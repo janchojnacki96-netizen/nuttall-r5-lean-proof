@@ -44,8 +44,12 @@ theorem complex_interval_FTC_ae
           Complex.reCLM.hasFDerivAt.comp_hasDerivAt
             y (hy (uIoc_subset_uIcc hmem))
 
-        simpa only [Function.comp_apply, Complex.reCLM_apply]
-          using H.deriv.symm
+        have hf : (⇑Complex.reCLM ∘ f) = (fun x : ℝ => (f x).re) := by
+          funext x
+          exact Complex.reCLM_apply (f x)
+        have gEq := H.deriv.symm
+        rw [hf] at gEq
+        simpa only [Complex.reCLM_apply] using gEq
 
       _ = _ := hre.integral_deriv_eq_sub
 
@@ -65,8 +69,12 @@ theorem complex_interval_FTC_ae
           Complex.imCLM.hasFDerivAt.comp_hasDerivAt
             y (hy (uIoc_subset_uIcc hmem))
 
-        simpa only [Function.comp_apply, Complex.imCLM_apply]
-          using H.deriv.symm
+        have hf : (⇑Complex.imCLM ∘ f) = (fun x : ℝ => (f x).im) := by
+          funext x
+          exact Complex.imCLM_apply (f x)
+        have gEq := H.deriv.symm
+        rw [hf] at gEq
+        simpa only [Complex.imCLM_apply] using gEq
 
       _ = _ := him.integral_deriv_eq_sub
 

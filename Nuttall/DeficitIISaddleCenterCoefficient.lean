@@ -144,7 +144,8 @@ theorem tempoSaddle_verticalKernel_integral_half :
       (fun s _ => hder s)
       (hcont.intervalIntegrable 0 1)
 
-  simpa [f] using hFTC
+  norm_num [f] at hFTC
+  simpa using hFTC
 
 end
 

@@ -14,6 +14,30 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: A
+            module: Nuttall.DeficitIICDDiagonal
+            declarations: Nuttall.DeficitII.cd_kernel_diagonal Nuttall.DeficitII.cd_tempoY_hasDerivAt Nuttall.DeficitII.cd_kernel_tempo_diagonal Nuttall.DeficitII.cd_kernel_tempo_offdiag Nuttall.DeficitII.cd_gaugeY_hasDerivAt Nuttall.DeficitII.cd_columnKernel_congr Nuttall.DeficitII.cd_gauge_kernel_eq
+          - lane: AG
+            module: Nuttall.DeficitIICDGaugeFredholm
+            declarations: Nuttall.DeficitII.cd_c4Kernel_eq Nuttall.DeficitII.cd_gauge_kernelMatrix_det Nuttall.DeficitII.cd_tempo_leftGauge_det Nuttall.DeficitII.cd_tempo_phase_weight Nuttall.DeficitII.cd_ratio_gauged_weighted
+          - lane: F
+            module: Nuttall.DeficitIICorrectionPathFTC
+            declarations: Nuttall.DeficitII.complex_interval_FTC_ae Nuttall.DeficitII.correction_path_primitive_FTC
+          - lane: L
+            module: Nuttall.DeficitIICorrectionLipschitzFTC
+            declarations: Nuttall.DeficitII.correctionX_lipschitzWith Nuttall.DeficitII.correctionPoint_lipschitzWith Nuttall.DeficitII.correctionPoint_deriv_ae Nuttall.DeficitII.primitive_FTC_lipschitz_path Nuttall.DeficitII.correctionPoint_re_mem Nuttall.DeficitII.correctionPoint_eq_vertical_outside
+          - lane: W
+            module: Nuttall.DeficitIICorrectionWholeLine
+            declarations: Nuttall.DeficitII.correctionMoment_rectangle_eq Nuttall.DeficitII.integrable_of_continuous_invSq_B10 Nuttall.DeficitII.correctionPathDensity_integrable Nuttall.DeficitII.correction_wholeLine_eq_of_caps Nuttall.DeficitII.correctionMoment_wholeLine_eq
+          - lane: C
+            module: Nuttall.DeficitIISaddleConjugation
+            declarations: Nuttall.DeficitII.c10_mul_conj_cast Nuttall.DeficitII.c10_beta_nonneg Nuttall.DeficitII.c10_real_square Nuttall.DeficitII.c10_beta_scale Nuttall.DeficitII.c10_conjugate_pair_exact Nuttall.DeficitII.c10_structure17 Nuttall.DeficitII.c10_mixed_nonpos Nuttall.DeficitII.c10_mixed_neg
+          - lane: CC
+            module: Nuttall.DeficitIIBetaCancellation
+            declarations: Nuttall.DeficitII.c10_off_swap Nuttall.DeficitII.c10_diagonal_conj Nuttall.DeficitII.c10_sinh_branch Nuttall.DeficitII.c10_conj_gap Nuttall.DeficitII.c10_off_real_value Nuttall.DeficitII.c10_off_real Nuttall.DeficitII.c10_diagonal_ne_zero Nuttall.DeficitII.c10_beta_cancel_D
+          - lane: CL
+            module: Nuttall.DeficitIIBetaLimit
+            declarations: Nuttall.DeficitII.c10_sinh_scale Nuttall.DeficitII.c10_derivative_norm_limit Nuttall.DeficitII.c10_beta_div_epsilon_limit Nuttall.DeficitII.c10_B_pos
           - lane: E
             module: Nuttall.DeficitIISaddleExpansion
             declarations: Nuttall.DeficitII.tempoSaddle_cubic_residual Nuttall.DeficitII.tempoSaddle_cubic_expansion Nuttall.DeficitII.tempoSaddle_im_square_of_residual Nuttall.DeficitII.tempoSaddle_im_square_expansion Nuttall.DeficitII.tempoSaddle_right_displacement
