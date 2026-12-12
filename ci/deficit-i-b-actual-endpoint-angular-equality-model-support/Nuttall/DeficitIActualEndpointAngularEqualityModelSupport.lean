@@ -49,7 +49,8 @@ theorem actual_endpoint_angular_equality_mem_modelSupport
       change lensPoint r upper (Real.pi-θ) = lensHorizontal (c₁*ρ) upper r at hh
       exact Or.inr ⟨r,⟨hR,hStop hR⟩,hh.symm.trans hPolar.symm⟩
     · have hh : Real.pi-θ = lensAlpha ρ c₁ C₁ r := by
-        simp only [θ,lensTurnAngleAtSq,Real.sqrt_sq (norm_nonneg z),sub_sub_cancel]
+        have hr₀ : 0 ≤ r := norm_nonneg z
+        simp only [θ,lensTurnAngleAtSq,Real.sqrt_sq hr₀,sub_sub_cancel]
       have ht : lensTransition ρ c₁ C₁ upper r = z := by
         change lensPoint r upper (lensAlpha ρ c₁ C₁ r) = z
         rw [← hh]
@@ -80,7 +81,8 @@ theorem actual_endpoint_angular_equality_mem_physical_stopped_support
   have hW : Z (F w) = w := D.left w hw hChart
   have hP : F w = lensPoint r upper (Real.pi-θ) := actual_endpoint_angular_point upper hArg
   have hM : 0 < Q.c₁*ρ := mul_pos Q.c₁_pos hρ
-  have hd : 0 < Q.C₁*ρ := mul_pos Q.C₁_pos hρ
+  have hC : 0 < Q.C₁ := by linarith only [Q.c₁_pos,hSmall]
+  have hd : 0 < Q.C₁*ρ := mul_pos hC hρ
   have hCmp : Q.c₁*ρ < 2*(Q.C₁*ρ) := by
     have H := mul_le_mul_of_nonneg_right hSmall hρ.le
     linarith only [H,hM,hd]
