@@ -71,7 +71,11 @@ theorem exists_actual_anchor_vertical_delta_uniform {Xr δ L : ℝ} (hL : 0≤L)
   obtain ⟨Q,hQ,hVertical⟩ := exists_actual_anchor_exterior_jump_estimate (Xr:=Xr) (δ:=δ) hL
   refine ⟨hcV,hBV,Q,hQ,?_⟩
   intro q hmin hq t ht hX p a b u h R M X lam ε d ρ χ U hp hSolve HT HS σ hσ s hs
-  obtain ⟨DP,haB,hbB,_⟩ := saddleParamDomain_inputs hE hp
+
+  obtain ⟨DPraw,haBraw,hbBraw,_⟩ := saddleParamDomain_inputs hE hp
+  have DP : PhaseData a b u h R lam ε := DPraw
+  have haB : a≤B₀ := haBraw
+  have hbB : b≤B₀ := hbBraw
   have hqR : 0<(q:ℝ) := by exact_mod_cast hq
   have hDeg : (q:ℝ)*lam=(p:ℝ) := by
     dsimp [lam]
@@ -84,7 +88,8 @@ theorem exists_actual_anchor_vertical_delta_uniform {Xr δ L : ℝ} (hL : 0≤L)
       (verticalOuterUniformConstant I₀ B₀ a b/Real.sqrt ρ)*
         Real.exp (-(exteriorRayDecayCoeff u₀ U₀ b₀ B₀*((q:ℝ)*ε))*ρ^(3/2:ℝ)/4) at hx
   rw [physicalMellinExteriorRayJump_sub_one_eq_calibratedVerticalDelta
-    (q:=q) (p:=p) (d:=d) (χ:=χ) DP hs₀ hσ hDeg hSolve] at hx
+    (q:=q) (p:=p) (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (lam:=lam) (ε:=ε)
+    (d:=d) (σ:=σ) (s:=s) (χ:=χ) DP hs₀ hσ hDeg hSolve] at hx
   refine hx.trans ?_
   change (verticalOuterUniformConstant I₀ B₀ a b/Real.sqrt ρ)*
       Real.exp (-(exteriorRayDecayCoeff u₀ U₀ b₀ B₀*((q:ℝ)*ε))*ρ^(3/2:ℝ)/4) ≤ _

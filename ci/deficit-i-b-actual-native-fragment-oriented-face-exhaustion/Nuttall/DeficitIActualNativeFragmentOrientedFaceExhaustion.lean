@@ -55,7 +55,10 @@ theorem actual_native_hRep_of_fragment_oriented_face_receipts
   have hAll := oriented_face_cauchy_sum_limit f₀ left right Jplus Jminus
     outer node ((H z).ofLp k) J hFace hJ hOuter hNode
   have hTrueSum : (H z).ofLp k=∑ f : Fragment, ∫ s in K f.1 f.2, G f.1 s := by
-    simpa only [Fintype.sum_sum_type,J,Sum.elim_inl,Sum.elim_inr,Finset.sum_const_zero,add_zero] using hAll
+    change (H z).ofLp k = ∑ e : Sum Fragment Artificial,
+      Sum.elim (fun f : Fragment => ∫ s in K f.1 f.2, G f.1 s) (fun _ => (0:ℂ)) e at hAll
+    rw [Fintype.sum_sum_type] at hAll
+    simpa only [Sum.elim_inl,Sum.elim_inr,Finset.sum_const_zero,add_zero] using hAll
   have hOne (j : D8StoppedArcIndex E M R) :
       (∑ f : Fin (count j), ∫ s in K j f, G j s) = ∫ s in (A j).support, G j s := by
     have hUni : IntegrableOn (G j) (⋃ f, K j f) := by rw [hCover j]; exact hInt j

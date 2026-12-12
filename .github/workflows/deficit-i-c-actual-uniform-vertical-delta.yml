@@ -47,7 +47,7 @@ jobs:
           test "$(git -C .ci-A rev-parse HEAD)" = 895570968c57965a6c737aaa8d3f1c33126c8977
           support=".ci-source/ci/deficit-i-b-actual-exterior-tails"
           manifest=".ci-source/ci/deficit-i-c-actual-uniform-vertical-delta/closure.sha1"
-          test "$(git hash-object "$manifest")" = d4cc1532ef63260c372f768f32e9877d279752a9
+          test "$(git hash-object "$manifest")" = 6be806d112d533189cf13d0adce348589dc9e990
           test "$(grep -c '^A ' "$manifest" || true)" = 2
           test "$(grep -c '^B ' "$manifest" || true)" = 198
           test "$(grep -c '^O ' "$manifest" || true)" = 44

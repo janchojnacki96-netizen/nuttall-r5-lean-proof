@@ -116,7 +116,9 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
   have hRails (bank : Bool) : d8ActualStoppedLensMiddleAbscissa E Q ρ χ bank w.im =
       χ w.im+sideSign bank*ρ := by
     unfold d8ActualStoppedLensMiddleAbscissa d8LipMiddleAbscissa
-    rw [if_neg (not_le_of_gt hCore.1),if_neg (not_le_of_gt hCore.2)]
+    have hStop : w.im < -(((d8ConjugateChartFn (E true).chart.Z) (-(Q.t₀:ℂ))).im+
+        4*d8AxisFixedWidth Q) := by linarith only [hCore.2]
+    rw [if_neg (not_le_of_gt hCore.1),if_neg (not_le_of_gt hStop)]
   let lab := d8ActualStoppedOuterLensLabel E Q ρ F χ w
   have hSel : (d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ c ell w).ofLp j=raw lab w := by
     rw [d8ActualStoppedH_outer E Q F q p a b u h R lam d ε ρ χ c ell hRad]
@@ -137,7 +139,7 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
     have hTwo : w∉strip lipL χ := fun h => (not_lt_of_gt h1) h.2.1
     have hThree : w∉strip χ lipR := fun h => (not_lt_of_gt (h1.trans hwl)) h.2.1
     have hFour : w∉strip lipR gR := fun h => (not_lt_of_gt (h1.trans (hwl.trans hwr))) h.2.1
-    have hf := hM (hLab.trans (by simp only [openedGraphLipRegion,if_pos (Or.inl h1)]))
+    have hf := hM (tag:=none) (hLab.trans (by simp only [openedGraphLipRegion,if_pos (Or.inl h1)]))
     rw [hf]
     simpa only [if_pos hOne,if_neg hTwo,if_neg hThree,if_neg hFour,add_zero] using hSlab
   have h1' : lipL w.im<w.re := lt_of_le_of_ne (le_of_not_gt h1) hw1.symm
@@ -148,7 +150,7 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
     have hFour : w∉strip lipR gR := fun h => (not_lt_of_gt (h2.trans hwr)) h.2.1
     have hn : ¬ (w.re < lipL w.im ∨ lipR w.im<w.re) :=
       fun h => h.elim h1 (not_lt_of_gt (h2.trans hwr))
-    have hf := hM (hLab.trans (by simp only [openedGraphLipRegion,if_neg hn,if_pos h2]))
+    have hf := hM (tag:=some true) (hLab.trans (by simp only [openedGraphLipRegion,if_neg hn,if_pos h2]))
     rw [hf]
     simpa only [if_neg hOne,if_pos hTwo,if_neg hThree,if_neg hFour,zero_add,add_zero] using hSlab
   have h2' : χ w.im<w.re := lt_of_le_of_ne (le_of_not_gt h2) hwK.symm
@@ -158,7 +160,7 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
     have hThree : w∈strip χ lipR := ⟨hwY,h2',h3⟩
     have hFour : w∉strip lipR gR := fun h => (not_lt_of_gt h3) h.2.1
     have hn : ¬ (w.re < lipL w.im ∨ lipR w.im<w.re) := fun h => h.elim h1 (not_lt_of_gt h3)
-    have hf := hM (hLab.trans (by simp only [openedGraphLipRegion,if_neg hn,if_neg h2]))
+    have hf := hM (tag:=some false) (hLab.trans (by simp only [openedGraphLipRegion,if_neg hn,if_neg h2]))
     rw [hf]
     simpa only [if_neg hOne,if_neg hTwo,if_pos hThree,if_neg hFour,zero_add,add_zero] using hSlab
   have h3' : lipR w.im<w.re := lt_of_le_of_ne (le_of_not_gt h3) hw3.symm
@@ -166,7 +168,7 @@ theorem actual_mellin_middle_slab_flux_eq_global_H_residue
   have hTwo : w∉strip lipL χ := fun h => h2 h.2.2
   have hThree : w∉strip χ lipR := fun h => h3 h.2.2
   have hFour : w∈strip lipR gR := ⟨hwY,h3',hwR⟩
-  have hf := hM (hLab.trans (by simp only [openedGraphLipRegion,if_pos (Or.inr h3')]))
+  have hf := hM (tag:=none) (hLab.trans (by simp only [openedGraphLipRegion,if_pos (Or.inr h3')]))
   rw [hf]
   simpa only [if_neg hOne,if_neg hTwo,if_neg hThree,if_pos hFour,zero_add,add_zero] using hSlab
 

@@ -103,15 +103,19 @@ theorem d8ActualStoppedEndpoint_activeLabel_in_chart_buffer
   have hZeta : ζ ∈ closedBall (0:ℂ) Q.S := by
     simpa only [mem_closedBall,dist_zero_right] using hz2.le
   have hZv : Z ζ=z := C.left z (by simpa only [mem_closedBall,dist_eq_norm] using hz1.le) hZeta
+  have hEqFalse : -LensHorizontalOverlap.sideSign false = (1:ℝ) := by
+    norm_num [LensHorizontalOverlap.sideSign]
+  have hEqTrue : -LensHorizontalOverlap.sideSign true = (-1:ℝ) := by
+    norm_num [LensHorizontalOverlap.sideSign]
   have hY : (-LensHorizontalOverlap.sideSign tip)*(z.im-(Z (-(Q.t₀:ℂ))).im) < w := by
     cases tip
     · have hy' : z.im < ((E false).chart.Z (-(Q.t₀:ℂ))).im+w := hy
-      change z.im-(Z (-(Q.t₀:ℂ))).im < w
+      rw [hEqFalse,one_mul]
       change z.im < (Z (-(Q.t₀:ℂ))).im+w at hy'
       linarith only [hy']
     · have hy' : -((d8ConjugateChartFn (E true).chart.Z) (-(Q.t₀:ℂ))).im-w < z.im := hy
       rw [d8ConjChart_negativeAxis,Complex.conj_im,neg_neg] at hy'
-      change -(z.im-(Z (-(Q.t₀:ℂ))).im) < w
+      rw [hEqTrue,neg_one_mul]
       change (Z (-(Q.t₀:ℂ))).im-w < z.im at hy'
       linarith only [hy']
   have hNorm : ‖ζ‖ < Q.t₁ := by
@@ -157,11 +161,9 @@ theorem d8ActualStoppedEndpoint_activeLabel_in_chart_buffer
     change Q.V*(Q.c₁*ρ) ≤ w at hPad
     have hw : 0<w := (d8AxisFixedWidth_admissible Q).1
     cases tip
-    · change Q.my*(t-Q.t₀) ≤ (Z (-(t:ℂ))).im-(Z (-(Q.t₀:ℂ))).im at hInc
-      change z.im-(Z (-(Q.t₀:ℂ))).im < w at hY
+    · rw [hEqFalse,one_mul] at hInc hY
       linarith only [hInc,hY,hBase,hPad,(abs_le.mp hErr).1,hw]
-    · change Q.my*(t-Q.t₀) ≤ -((Z (-(t:ℂ))).im-(Z (-(Q.t₀:ℂ))).im) at hInc
-      change -(z.im-(Z (-(Q.t₀:ℂ))).im) < w at hY
+    · rw [hEqTrue,neg_one_mul] at hInc hY
       linarith only [hInc,hY,hBase,hPad,(abs_le.mp hErr).2,hw]
   have hDist := C.distortion 0 (mem_closedBall_self hS.le) ζ hZeta
   change ‖Z ζ-Z 0‖ ≤ Q.V*‖ζ-0‖ at hDist
