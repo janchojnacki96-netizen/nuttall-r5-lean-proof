@@ -39,7 +39,7 @@ theorem regularHeightFibre_countable (f v : ℝ→ℝ) (y : ℝ) :
   letI : DiscreteTopology S := isDiscrete_iff_discreteTopology.mp hDisc
   change Countable S
   exact (TopologicalSpace.separableSpace_iff_countable (α := S)).mp
-    (inferInstance : SeparableSpace S)
+    (inferInstance : TopologicalSpace.SeparableSpace S)
 
 /-- At an exact event height, almost every differentiable base has
 zero vertical tangent component. No global graph monotonicity. -/
