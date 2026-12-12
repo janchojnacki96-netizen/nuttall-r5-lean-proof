@@ -67,6 +67,7 @@ theorem actual_stopped_H_upper_K_axis_strip_common_ordinary
     exact (hr.2.trans_lt Q.t₁_lt_S).le
   have hk : k=D.Z (-(r:ℂ)) := by
     have h := hSameAxis r hr
+    change (D.Z (-(r:ℂ))).im = y at hrY
     rw [hrY] at h
     exact h
   have hModelEq : F true k= -(r:ℂ) := by
