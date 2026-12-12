@@ -11,7 +11,7 @@ namespace Nuttall.DeficitI
 
 open Complex Set Filter Metric TruncatedDeformation HomogeneousRow
 open LensCommonCollar LensHorizontalOverlap LensPhysicalOrientation
-open OuterLog OuterModel LowerEndpointGraph PhysicalPhaseAdapter CurvedRoot
+open OuterLog OuterModel LowerEndpointGraph PhysicalPhaseAdapter CurvedRoot CurvedQuarterRoot
 open SzegoInfinity SzegoRegularizedTrace Airy Airy.Saddle
 open scoped Topology Matrix
 
@@ -43,7 +43,7 @@ private theorem actualUpperOblique_sector_eq
     have hN : ¬ l.arg< -(2*Real.pi/3) := by linarith only [hSign,hα]
     simp [d7CircleTableSector,hN,not_lt_of_gt hSign,hSide,Ray.plusSide]
 
-set_option maxHeartbeats 1700000 in
+set_option maxHeartbeats 2600000 in
 theorem d8ActualStoppedH_upperOblique_eq_canonical_on_strict_sides
     (E : Bool→CauchyLensEndpointAssemblyData) (Q : Scales)
     (F F₁ F₂ : Bool→ℂ→ℂ) {q p : ℕ} (hq : 0<q) (τ : ℝ)
@@ -141,7 +141,20 @@ theorem d8ActualStoppedH_upperOblique_eq_canonical_on_strict_sides
       (d7PhysicalParametrix (actualD7OuterUnit a b d χ (deriv χ) z) (actualD7HalfWeightUnit d z)
         (d7CircleTableSector (chart z).arg) (ζ (chart z)) (chart z).arg) _=_
     rw [hDecision,hSec,← hArg]
-    simp only [d7ShiftExit,Bool.false_eq_true,if_false,P,N,t,Glog,hBack,d7PhysicalParametrix] <;> rfl
+    simp only [d7ShiftExit,Bool.false_eq_true,if_false]
+    have hNv : (↑(actualD7OuterUnit a b d χ (deriv χ) z) :
+        Matrix (Fin 2) (Fin 2) ℂ) = N (chart z) := by
+      rw [(actualD7OuterUnit_value a b d χ (deriv χ) z).1]
+      simp only [N,hBack]
+    have hT : t (chart z)=Complex.exp (weightLog d z/2) := by
+      simp only [t,Glog,hBack]
+    have hFv : (↑(actualD7HalfWeightUnit d z) :
+        Matrix (Fin 2) (Fin 2) ℂ) = d7Weight (t (chart z)) := by
+      rw [hT] <;> rfl
+    have hFi : (↑((actualD7HalfWeightUnit d z)⁻¹) :
+        Matrix (Fin 2) (Fin 2) ℂ) = d7WeightInverse (t (chart z)) := by
+      rw [hT] <;> rfl
+    rw [d7PhysicalParametrix,hNv,hFv,hFi] <;> rfl
   have hLabel : endpointCircleLensRegion true (chart z)=physicalUpperDiskLensRegion (chart z) := by
     simp [endpointCircleLensRegion,physicalUpperDiskLensRegion,endpointLensUpper]
   have hRow := actualMellin_lensRow_eq_rawYUSRow hq τ hX c hRight hClear
