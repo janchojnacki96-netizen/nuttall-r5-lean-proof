@@ -87,8 +87,14 @@ theorem actual_stopped_H_uniform_on_trimmed_exterior_horizontal_section
   have hDir : Directed (fun x y : Set ℂ => x⊆y) O := by
     intro x y
     refine ⟨max x y, interior_mono ?_,interior_mono ?_⟩
-    · exact fun _ hz => hz.trans (le_max_left _ _)
-    · exact fun _ hz => hz.trans (le_max_right _ _)
+    · intro z hz
+      change ‖(H z).ofLp j‖ ≤ x at hz
+      change ‖(H z).ofLp j‖ ≤ max x y
+      exact hz.trans (le_max_left _ _)
+    · intro z hz
+      change ‖(H z).ofLp j‖ ≤ y at hz
+      change ‖(H z).ofLp j‖ ≤ max x y
+      exact hz.trans (le_max_right _ _)
   obtain ⟨D,hDO⟩ := hS.elim_directed_cover O (fun _ => isOpen_interior) hCover hDir
   obtain ⟨e,he,hE⟩ := hS.exists_thickening_subset_open (show IsOpen (O D) from isOpen_interior) hDO
   refine ⟨max 1 D,lt_of_lt_of_le zero_lt_one (le_max_left _ _),e,he,?_⟩
@@ -102,7 +108,9 @@ theorem actual_stopped_H_uniform_on_trimmed_exterior_horizontal_section
     rw [hEq,Complex.norm_mul,Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs]
   have htS : cartPoint x t ∈ thickening e S :=
     Metric.mem_thickening_iff.mpr ⟨γ x,⟨x,hx,rfl⟩,by rwa [hDist]⟩
-  have hH : ‖(H (cartPoint x t)).ofLp j‖≤D := interior_subset (hE htS)
+  have hMem : cartPoint x t ∈ {z : ℂ | ‖(H z).ofLp j‖ ≤ D} :=
+    interior_subset (hE htS)
+  have hH : ‖(H (cartPoint x t)).ofLp j‖ ≤ D := hMem
   exact hH.trans (le_max_right _ _)
 
 end
