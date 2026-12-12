@@ -47,7 +47,7 @@ theorem d8ActualStoppedH_eq_raw_none_right_halfPlane
       d8ActualStoppedLensMiddleAbscissa E Q ρ χ true y≤Xcut)
     {z : ℂ} (hz : Xcut<z.re) :
     d8ActualStoppedH E Q F n p a b u h R lam d ε ρ χ c ell z =
-      d8ActualMellinLipRawRow n p a b u h R lam d ε ρ χ c ell none z := by
+      d8ActualMellinLipRawRow n p a b u h R lam d ε χ c ell none z := by
   have hDist (tip : Bool) : max Q.R (E tip).ρ ≤ ‖z-(E tip).chart.tip‖ := by
     have hR := (le_abs_self (z-(E tip).chart.tip).re).trans
       (Complex.abs_re_le_norm (z-(E tip).chart.tip))
@@ -79,7 +79,7 @@ theorem d8ActualStoppedH_eventually_eq_raw_none_right_halfPlane
       d8ActualStoppedLensMiddleAbscissa E Q ρ χ true y≤Xcut)
     {z : ℂ} (hz : Xcut<z.re) :
     d8ActualStoppedH E Q F n p a b u h R lam d ε ρ χ c ell =ᶠ[𝓝 z]
-      d8ActualMellinLipRawRow n p a b u h R lam d ε ρ χ c ell none :=
+      d8ActualMellinLipRawRow n p a b u h R lam d ε χ c ell none :=
   ((Complex.continuous_re.tendsto z).eventually (Ioi_mem_nhds hz)).mono
     (fun _ hw => d8ActualStoppedH_eq_raw_none_right_halfPlane
       E Q F n p a b u h R lam d ε ρ χ c ell Xcut hCenter hRail hw)
@@ -109,7 +109,7 @@ theorem continuousAt_eq_of_eq_off_finite_horizontal_events
       · rw [hh]
         have hPos : ∀ᶠ y : ℝ in 𝓝[>] z.im, z.im<y := self_mem_nhdsWithin
         exact hPos.mono (fun _ hy => hy.ne')
-      · exact eventually_ne_nhdsWithin hh.symm
+      · exact eventually_ne_nhdsWithin (fun H : z.im=v => hh H.symm)
     exact hAll.mono (fun _ h hy => h _ hy rfl)
   have hFg : (fun y => f (P y)) =ᶠ[𝓝[>] z.im] (fun y => g (P y)) := by
     filter_upwards [hPt.eventually hU,hY] with y hy hY'

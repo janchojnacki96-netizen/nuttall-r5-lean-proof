@@ -25,7 +25,9 @@ theorem physical_endpoint_multiplier_oblique_logDeriv_strict
   have hB : 0 < 4*b := mul_pos (by norm_num) hb
   have hEq : (M'/M).im = (M'.re+M'.im)/(2*M.re) := by
     rw [div_eq_mul_inv, Complex.mul_im, Complex.inv_im, Complex.inv_re, Complex.normSq_apply,hI]
-    have hn : M.re*M.re+ -M.re * -M.re ≠ 0 := by positivity
+    have hn : M.re*M.re+ -M.re * -M.re ≠ 0 := by
+      rw [neg_mul_neg]
+      exact (add_pos (mul_pos hPos hPos) (mul_pos hPos hPos)).ne'
     field_simp [hPos.ne',hn]
     ring
   rw [hEq]

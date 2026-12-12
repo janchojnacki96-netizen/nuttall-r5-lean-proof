@@ -58,8 +58,8 @@ theorem actual_turn_common_event_strict_box
     exact (DC.forward z₀ (ball_subset_closedBall hz.1)).1.continuousAt
   have hPhys : ∀ᶠ z in 𝓝 z₀, ‖z-(E tip).chart.tip‖<Q.R := by
     rw [hTip]
-    have h : ball A Q.R ∈ 𝓝 z₀ := isOpen_ball.mem_nhds hz.1
-    simpa only [mem_ball,dist_eq_norm] using h
+    have h : ∀ᶠ z : ℂ in 𝓝 z₀, z∈ball A Q.R := isOpen_ball.mem_nhds hz.1
+    exact h.mono (fun z hz' => by simpa only [mem_ball,dist_eq_norm] using hz')
   have hNorm : ∀ᶠ z in 𝓝 z₀, ‖F tip z‖∈Ioo (Q.C₁*ρ) (2*(Q.C₁*ρ)) := by
     apply hFc.norm.tendsto.eventually
     rw [hF₀,hpn]
@@ -74,7 +74,7 @@ theorem actual_turn_common_event_strict_box
   refine ⟨e/2,half_pos he,?_⟩
   intro z hzB
   obtain ⟨hO',hC',hS',hN'⟩ :=
-    hE (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hzB).trans_lt (half_lt_self he)))
+    hE z (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hzB).trans_lt (half_lt_self he)))
   exact ⟨hO',hC',hS',hN',hEnvelope z hO'⟩
 
 end
