@@ -1,4 +1,5 @@
 import Nuttall.DeficitICauchyActualStoppedHOutwardChart
+import Nuttall.DeficitICauchyActualChartOutwardAngle
 
 namespace Nuttall.DeficitI
 open Complex Set Metric TruncatedDeformation LensCommonCollar LensHorizontalOverlap
@@ -105,6 +106,59 @@ theorem actual_outgoing_vertical_chart_radiusSq_derivative_positive
   refine ⟨v,?_,hd⟩
   rw [hEq]
   exact div_pos (mul_pos (by norm_num) hsgn) (Complex.normSq_pos.mpr ha)
+
+
+/-- The same outgoing physical chart provides all radius and sign
+inputs for the existing local vertical H completion, on a true
+open interval. Guards are the already used strict physical-chart
+angle bounds, unchanged from the original contour. -/
+theorem actual_outgoing_vertical_chart_regular_radius_packet
+    {Q : Scales} {A : ℂ} {F F₁ F₂ Z Z₁ : ℂ → ℂ} {tip : Bool} {ρ μ : ℝ}
+    (D : Chart Q A F F₁ F₂ Z Z₁ (sideSign tip))
+    (hρ : 0<ρ) (hR : 2*ρ≤Q.R) (hS : Q.U*(2*ρ)≤Q.S)
+    (hμ : 0<μ) (hAxis : μ*‖Z₁ 0‖≤(-Z₁ 0).re)
+    (hSmall : Q.K*(2*ρ)<μ/Q.V) :
+    let w := fun t : ℝ => A+((sideSign tip*t:ℝ):ℂ)*I
+    let g := fun t : ℝ => F (w t)
+    ∀ t∈Ioo 0 (2*ρ),
+      g t∈ball (0:ℂ) Q.S ∧ 0<(g t).re ∧ sideSign tip*(g t).im<0 ∧
+      Z (g t)=w t ∧ 0<sideSign tip*(Z₁ (g t)*g t).im ∧
+      (∀ᶠ s : ℝ in 𝓝 t, ContinuousAt g s ∧ Z (g s)=w s ∧
+        ∃ k>0, HasDerivAt (fun v => Complex.normSq (g v)) k s) := by
+  intro w g t ht
+  have hS₀ : 0<Q.S := Q.t₀_pos.trans (Q.t₀_lt_t₁.trans Q.t₁_lt_S)
+  have hFA : F A=0 := by simpa only [D.zero] using D.right 0 (mem_closedBall_self hS₀.le)
+  have hDist (s : ℝ) (hs : s∈Ioo 0 (2*ρ)) : ‖w s-A‖=s := by
+    unfold w
+    rw [add_sub_cancel_left]
+    cases tip <;> simp [sideSign,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hs.1]
+  have hWP (s : ℝ) (hs : s∈Ioo 0 (2*ρ)) : w s∈closedBall A Q.R := by
+    rw [mem_closedBall,dist_eq_norm,hDist s hs]
+    exact hs.2.le.trans hR
+  have hGP (s : ℝ) (hs : s∈Ioo 0 (2*ρ)) : g s∈ball (0:ℂ) Q.S := by
+    have h := (convex_closedBall A Q.R).norm_image_sub_le_of_norm_hasDerivWithin_le
+      (fun x hx => (D.forward x hx).1.hasDerivWithinAt)
+      (fun x hx => (D.forward x hx).2.1)
+      (mem_closedBall_self (le_trans (by positivity : 0≤2*ρ) hR)) (hWP s hs)
+    rw [hFA,sub_zero,hDist s hs] at h
+    rw [mem_ball,dist_zero_right]
+    exact h.trans_lt ((mul_lt_mul_of_pos_left hs.2 Q.U_pos).trans_le hS)
+  have hEq (s : ℝ) : w s-A=((sideSign tip*s:ℝ):ℂ)*I := by dsimp only [w]; ring
+  have hBack (s : ℝ) (hs : s∈Ioo 0 (2*ρ)) : Z (g s)=w s :=
+    D.left _ (hWP s hs) (ball_subset_closedBall (hGP s hs))
+  have hG (s : ℝ) (hs : s∈Ioo 0 (2*ρ)) : ContinuousAt g s := by
+    have hwC : Continuous w := by unfold w; fun_prop
+    exact ((D.forward _ (hWP s hs)).1.continuousAt).comp hwC.continuousAt
+  have hre := (D.outward_vertical_forward_re ht.1 (hEq t) (hWP t ht)
+    (ball_subset_closedBall (hGP t ht))).2
+  have him := D.outward_vertical_signed_im_negative hμ hAxis hR hSmall ht
+  have hGrow := actual_outgoing_vertical_signed_radial_height_positive D ht.1 (hEq t)
+    (hWP t ht) (ball_subset_closedBall (hGP t ht))
+  refine ⟨hGP t ht,hre,him,hBack t ht,hGrow,?_⟩
+  have hN : ∀ᶠ s : ℝ in 𝓝 t, s∈Ioo 0 (2*ρ) := Ioo_mem_nhds ht.1 ht.2
+  filter_upwards [hN] with s hs
+  exact ⟨hG s hs,hBack s hs,actual_outgoing_vertical_chart_radiusSq_derivative_positive
+    D hs.1 (hWP s hs) (ball_subset_closedBall (hGP s hs))⟩
 
 end
 end Nuttall.DeficitI

@@ -584,4 +584,5 @@ B	W5/ThetaSingleTermClosedForm.lean	42fc81558a59348de23b3e3c5e41d8b5821f9ad9	-
 B	W5/ThetaTermIntegrability.lean	cfde90275d96c32e78cfda3a4022d757b3a39e5b	-
 B	W5/ThetaYFubini.lean	d648241e30bd8d211514b814f3bcd28a8e2a22d4	-
 B	W5/WronskianLowOrder.lean	a533815663a0da8d3b2f9e093ccacb61a32a3ae5	-
-O	Nuttall/DeficitIActualOutgoingVerticalChartRadiusSq.lean	14e7afd4199b08f3ec5e9a445eeafad5902fa04f	ci/deficit-i-b-actual-outgoing-vertical-chart-radius-sq/Nuttall/DeficitIActualOutgoingVerticalChartRadiusSq.lean
+O	Nuttall/DeficitIActualOutgoingVerticalChartRadiusSq.lean	bf11b4d8acfcdc71c570b1b9eebb9ce0651ed2ce	ci/deficit-i-b-actual-outgoing-vertical-chart-radius-sq/Nuttall/DeficitIActualOutgoingVerticalChartRadiusSq.lean
+O	Nuttall/DeficitICauchyActualChartOutwardAngle.lean	8ef9c4bdf35b2ac1d238fe75f45f7e30b7b0fb6e	ci/deficit-i-d-actual-chart-outward-angle/Nuttall/DeficitICauchyActualChartOutwardAngle.lean
