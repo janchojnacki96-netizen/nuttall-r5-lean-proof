@@ -10,7 +10,7 @@ noncomputable section
 namespace Nuttall.DeficitI
 
 open Complex Set Metric
-open LensCommonCollar LensEndpointAngles LensPhysicalOrientation
+open LensCommonCollar LensEndpointAngles LensPhysicalOrientation LensHorizontalOverlap
 
 set_option autoImplicit false
 
