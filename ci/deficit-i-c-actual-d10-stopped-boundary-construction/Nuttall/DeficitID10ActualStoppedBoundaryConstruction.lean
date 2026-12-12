@@ -6,7 +6,8 @@ import Nuttall.DeficitICauchyActualStoppedHExteriorRaySequence
 The checked two exterior rays choose a single positive normal sequence.
 The same sequence is used by the physical circles and all finite lips,
 then the literal physical Δ and D10 row dispatcher are used. No density
-formula or global Cauchy representation is asserted. -/
+formula or global Cauchy representation is asserted. The positive D9
+slack β is independent of the physical half-height b. -/
 
 noncomputable section
 
@@ -70,7 +71,7 @@ theorem exists_d10_actual_stopped_boundary_of_same_physical_data
     (hPad : Q.V*(Q.c₁*ρ)≤d8AxisFixedWidth Q) (hWidthPar : Q.c₁*ρ≤(Q.t₁-Q.t₀)/2)
     (hRadius : ρ=1/(Real.log (n:ℝ))^2)
     (Sasm : Set ℂ) (T₀ : ℝ→ℝ→CauchyPaddedBlocks (D8StoppedArcIndex E N W))
-    (aL aV Ap Am BL BV Cnum Bnum : ℝ) :
+    (β : ℝ) (hβ : 0<β) (aL aV Ap Am BL BV Cnum Bnum : ℝ) :
     let ε := (mellinW n (Real.pi*Real.exp (4*t)) hn hX)⁻¹
     let d := 4*(n:ℝ)*ε
     let ell := upperVerticalGConstant a u h R lam ε
@@ -164,8 +165,8 @@ theorem exists_d10_actual_stopped_boundary_of_same_physical_data
         (heightV right j)) →
     D8StoppedArcMatrixCertificate E N W circle kind ((Cnum^2*Bnum)*(ρ^2)⁻¹) T₀ →
     1≤Real.log (n:ℝ) → 0≤Ap → 0≤BL → 0≤BV →
-    b/Real.log (n:ℝ)≤aL → b/Real.log (n:ℝ)≤aV →
-    40320≤b*Real.log (n:ℝ) →
+    β/Real.log (n:ℝ)≤aL → β/Real.log (n:ℝ)≤aV →
+    40320≤β*Real.log (n:ℝ) →
     87178291200*(2*Real.sqrt 2*(Cnum^2*Bnum)*d9JumpConstant Ap Am BL BV)≤(Real.log (n:ℝ))^2 →
     (∀ i, ∀ᵐ s ∂volume.restrict (A i).support, d9FourJumpBounds (n:ℝ) ρ aL aV Ap Am BL BV ‖Δ i s‖) →
     (∀ i, AEStronglyMeasurable (Δ i) (volume.restrict (A i).support)) →
@@ -173,7 +174,7 @@ theorem exists_d10_actual_stopped_boundary_of_same_physical_data
     (∀ i, ∀ᵐ s ∂volume.restrict (A i).support,
       ∀ τ : ℝ, τ=1 ∨ τ= -1 → ∀ᶠ r in 𝓝[>] (0:ℝ), probe τ r i s∉Sasm) →
     ∃ (vR : Bool→Bool→CauchyArcL2) (κ : ℕ→ℝ)
-      (J : D10NativeBoundaryData E N W (n:ℝ) ρ b Sasm H),
+      (J : D10NativeBoundaryData E N W (n:ℝ) ρ β Sasm H),
       D8ExteriorNativeSequence (fun tip => A (d8NativeExteriorRayIndex E N W tip))
         (fun tip => d10StoppedOrientation circle kind (d8NativeExteriorRayIndex E N W tip))
         H κ (rayRow vR) (fun tip => Δ (d8NativeExteriorRayIndex E N W tip)) ∧
@@ -226,7 +227,7 @@ theorem exists_d10_actual_stopped_boundary_of_same_physical_data
       rcases j with ⟨tip,par⟩|j
       · exact hLips.2 right (.inl (tip,par)) k
       · exact hLips.2 right (.inr j) k)
-  let B : D10NativeBoundaryData E N W (n:ℝ) ρ b Sasm H := {
+  let B : D10NativeBoundaryData E N W (n:ℝ) ρ β Sasm H := {
     circle := circle
     kind := kind
     hCircle := hCircleSign
@@ -242,7 +243,7 @@ theorem exists_d10_actual_stopped_boundary_of_same_physical_data
     certificate := hCert
     hq := by exact_mod_cast hn
     hL := hLog
-    hb := hb
+    hb := hβ
     hAp := hAp
     hBL := hBL
     hBV := hBV
