@@ -17,7 +17,7 @@ theorem actual_stopped_H_seam_eventually_fixed_raw_bank
     (hDisk : ∀ tip : Bool, (E tip).ρ<‖w-(E tip).chart.tip‖) :
     let G := d8ActualStoppedLensMiddleAbscissa E Q ρ χ
     let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ coef ell
-    let raw := d8ActualMellinLipRawRow q p a b u h R lam d ε ρ χ coef ell
+    let raw := d8ActualMellinLipRawRow q p a b u h R lam d ε χ coef ell
     ContinuousAt (G false) w.im → ContinuousAt (G true) w.im → ContinuousAt χ w.im →
     w.re≠G false w.im → w.re≠χ w.im → w.re≠G true w.im →
     (∀ᶠ y in 𝓝 w.im, ∃ l r : ℝ, l<0 ∧ 0<r ∧

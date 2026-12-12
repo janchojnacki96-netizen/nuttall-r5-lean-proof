@@ -74,10 +74,16 @@ theorem actual_stopped_H_inside_eq_tip_factorization
   rw [hS]
   cases tip
   · have hPU' : actualD7UpperCircleValue (q:ℝ) ρ a b d χ (deriv χ) (F true) φ (conj w)=P := hPU
-    simp only [Bool.false_eq_true,if_false,lowerParametrixReflection,hPU',
+    simp only [Bool.false_eq_true,if_false,lowerParametrixReflection,
       d7Reflection,d7ReflectionGauge,one_mul,mul_one,d7EntryConj]
+    change S ᵥ* (Matrix.map (actualD7UpperCircleValue (q:ℝ) ρ a b d χ
+      (deriv χ) (F true) φ (conj w)) conj)⁻¹ = S ᵥ* (Matrix.map P conj)⁻¹
+    rw [hPU']
   · have hPU' : actualD7UpperCircleValue (q:ℝ) ρ a b d χ (deriv χ) (F true) φ w=P := hPU
-    simp only [if_true,hPU']
+    simp only [ite_true]
+    change S ᵥ* (actualD7UpperCircleValue (q:ℝ) ρ a b d χ
+      (deriv χ) (F true) φ w)⁻¹ = S ᵥ* P⁻¹
+    rw [hPU']
 
 end
 end Nuttall.DeficitI
