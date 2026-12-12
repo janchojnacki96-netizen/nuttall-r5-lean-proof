@@ -4,7 +4,7 @@ import Nuttall.DeficitIActualEndpointAngularEqualityRefinedStoppedSource
 
 namespace Nuttall.DeficitI
 open Complex Set Filter Metric LensCommonCollar LensPhysicalOrientation
-open PhysicalPhaseAdapter LensEndpointAngles
+open PhysicalPhaseAdapter LensEndpointAngles LensHorizontalOverlap
 open scoped Topology
 noncomputable section
 

@@ -69,14 +69,14 @@ theorem actual_stopped_H_native_trim_AE_banks_from_actual_probes
   by_cases hpos : 0<σ*τ
   · have hn : ¬ 0<(-σ)*τ := by rw [neg_mul]; exact not_lt_of_ge (neg_nonpos.mpr hpos.le)
     simp only [if_pos hpos]
-    exact ⟨WithLp.ext_iff.mpr (funext fun k => by simpa only [if_pos hpos] using (hCoord k).1),
-      WithLp.ext_iff.mpr (funext fun k => by simpa only [if_neg hn] using (hCoord k).2)⟩
+    exact ⟨(WithLp.ofLp_injective 2) (funext fun k => by simpa only [if_pos hpos] using (hCoord k).1),
+      (WithLp.ofLp_injective 2) (funext fun k => by simpa only [if_neg hn] using (hCoord k).2)⟩
   · have hn : 0<(-σ)*τ := by
       rw [neg_mul,neg_pos]
       exact lt_of_le_of_ne (le_of_not_gt hpos) hNZ
     simp only [if_neg hpos]
-    exact ⟨WithLp.ext_iff.mpr (funext fun k => by simpa only [if_neg hpos] using (hCoord k).1),
-      WithLp.ext_iff.mpr (funext fun k => by simpa only [if_pos hn] using (hCoord k).2)⟩
+    exact ⟨(WithLp.ofLp_injective 2) (funext fun k => by simpa only [if_neg hpos] using (hCoord k).1),
+      (WithLp.ofLp_injective 2) (funext fun k => by simpa only [if_pos hn] using (hCoord k).2)⟩
 
 end
 end Nuttall.DeficitI
