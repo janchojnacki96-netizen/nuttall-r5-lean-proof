@@ -16,10 +16,10 @@ theorem actual_native_turn_cell_radial_gate
     (hdlo : 0<dlo) (hdhi : 0<dhi) (hCap : 2*(C₁*ρ)<S)
     (E : Bool→CauchyLensEndpointAssemblyData)
     (M : Bool→D8StoppedLipParent→CauchyAnalyticSource) (R : D8StoppedArcRefinement M)
-    (bank tip : Bool) (i : Fin (R bank (.inl (tip,false))).cells.count)
-    (hLiteral : (R bank (.inl (tip,false))).StoppedRadialLiteral D side false ρ c₁ C₁ (2*(C₁*ρ))) :
-    let W := R bank (.inl (tip,false))
-    let j : D8StoppedArcIndex E M R := ⟨.inr (bank,.inl (tip,false)),i⟩
+    (bank tip : Bool) (i : Fin (R bank ((Sum.inl (tip,false) : D8StoppedLipParent))).cells.count)
+    (hLiteral : (R bank ((Sum.inl (tip,false) : D8StoppedLipParent))).StoppedRadialLiteral D side false ρ c₁ C₁ (2*(C₁*ρ))) :
+    let W := R bank ((Sum.inl (tip,false) : D8StoppedLipParent))
+    let j : D8StoppedArcIndex E M R := ⟨Sum.inr (bank,(Sum.inl (tip,false) : D8StoppedLipParent)),i⟩
     let A := CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents E M R) j
     let a := C₁*ρ
     let b := 2*a

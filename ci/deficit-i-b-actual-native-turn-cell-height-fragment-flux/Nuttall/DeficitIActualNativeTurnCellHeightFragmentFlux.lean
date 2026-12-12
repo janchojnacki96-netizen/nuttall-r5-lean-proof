@@ -25,13 +25,13 @@ theorem actual_native_turn_cell_Cauchy_split_at_height_events
     (M : Bool→D8StoppedLipParent→CauchyAnalyticSource)
     (R : D8StoppedArcRefinement M) (circle : Bool→ℝ)
     (kind : Bool→D8StoppedLipParent→D8StoppedContinuationDirection)
-    (bank tip : Bool) (i : Fin (R bank (.inl (tip,false))).cells.count)
+    (bank tip : Bool) (i : Fin (R bank ((Sum.inl (tip,false) : D8StoppedLipParent))).cells.count)
     (rad : ℝ→ℝ)
     (Hminus : D8StoppedArcIndex E M R→ℝ→D8Row)
     (Δ : D8StoppedArcIndex E M R→ℝ→D8JumpMatrix)
     (k : Fin 2) (z : ℂ) :
-    let W := R bank (.inl (tip,false))
-    let j : D8StoppedArcIndex E M R := ⟨.inr (bank,.inl (tip,false)),i⟩
+    let W := R bank ((Sum.inl (tip,false) : D8StoppedLipParent))
+    let j : D8StoppedArcIndex E M R := ⟨Sum.inr (bank,(Sum.inl (tip,false) : D8StoppedLipParent)),i⟩
     let A := CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents E M R) j
     let a := q.C₁*ρ
     let b := 2*a
@@ -48,7 +48,7 @@ theorem actual_native_turn_cell_Cauchy_split_at_height_events
     ∃ N : ℕ, ∃ ξ : ℕ→ℝ,
       ξ 0=0 ∧ ξ N=W.length ∧
       (∀ n<N, ξ n<ξ (n+1)) ∧
-      (∀ n<N, (StrictMonoOn h (Icc (ξ n) (ξ (n+1))) ∨ StrictAntiOn h (Icc (ξ n) (ξ (n+1)))) ∧
+      (∀ n<N, (StrictMonoOn h (Icc (ξ n) (ξ (n+1))) ∨ StrictAntiOn h (Icc (ξ n) (ξ (n+1))))) ∧
       (∀ n<N, ∀ s∈Ioo (ξ n) (ξ (n+1)), h s ∉ levels ∧ deriv y (rad s)≠0) ∧
       ((∫ s in A.support, G s) = (Finset.range N).sum (fun n => (∫ s in ξ n..ξ (n+1), G s))) := by
   intro W j A a b y h G hRad hRadCont hRadMono hPoint hY hY' hInt
