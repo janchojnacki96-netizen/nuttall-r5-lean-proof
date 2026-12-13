@@ -418,4 +418,8 @@ Audyt na `f20cde3fb278251c3b2083e2f75997f347c93b57` (Lean, niezależny import i 
 | II.B38 (BR0) | `DeficitIIFirstModeBothPositiveAxesAssembly`: `firstMode_positiveAxes_band_before_completion` | INTEGRATED. Wspólny producent śladów i zerowego strumienia na obu dodatnich osiach, przy jawnych fizycznych danych atlasu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49083926253/job/150984908056) |
 | II.D32 (EL0) | `DeficitIISaddleStationaryIdentification`: `d32_stationary_branch_identification` | INTEGRATED. Identyfikacja małego rozwiązania stacjonarnego z literalnym arkuszem przy jawnych wspólnych osłonach; bez twierdzenia o znaku amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49083926253/job/150984908193) |
 
+### 13 grudnia, 09:20 CET — rzeczywisty dolny promień ukośny
+
+II.B39 (BS0), `DeficitIIFirstModeLowerPositiveObliqueAssembly`, `firstMode_lower_positiveOblique_band_before_completion`: INTEGRATED. Konstrukcja śladów i znoszenie sztucznego strumienia przy jawnym kalendarzu i istniejących danych fizycznych. Lean, niezależny import i standardowe aksjomaty na `d99f567b3a656c54e65740701d4e12e3093c3cf1`. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49085239097/job/150989048371). [Audyt bazy](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49085214283) zielony na `fe1626bc8230b6be21a15dfcdc995c7f38ed4bc6`.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
