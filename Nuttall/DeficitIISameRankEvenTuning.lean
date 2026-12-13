@@ -174,8 +174,7 @@ theorem d59_same_rank_even_tuning
     intro t ht
 
     exact
-      ((hLocal t ht).2.1.continuousAt)
-        .continuousWithinAt
+      ((hLocal t ht).2.1).continuousAt.continuousWithinAt
 
   have hderiv :
       ∀ t ∈ Ioo (ec-10/q) (ec+10/q),

@@ -14,9 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: DD59
+            module: Nuttall.DeficitIISameRankEvenTuning
+            declarations: Nuttall.DeficitII.d59_same_rank_even_tuning
           - lane: CC62
             module: Nuttall.DeficitIIFirstModeRayTestBudget
             declarations: Nuttall.DeficitII.c62_native_ray_test_budget
+          - lane: BB60
+            module: Nuttall.DeficitIIFirstModeUpperCircleLocalDispatch
+            declarations: Nuttall.DeficitII.firstMode_upper_circle_local_dispatch
     steps:
       - uses: actions/checkout@v4
         with:

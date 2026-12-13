@@ -1,7 +1,7 @@
 import Nuttall.DeficitIIInhomogeneousPointCorrection
 import Nuttall.DeficitIISameStationaryShift
 import Nuttall.DeficitICauchyNormalKernels
-import Nuttall.DeficitID10NativeBoundaryData
+import Nuttall.DeficitID10ActualStoppedPointNonzero
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic
 
@@ -35,7 +35,7 @@ theorem c62_native_ray_test_budget
     (hB : 0 < B)
 
     (hRadius :
-      ∀ j, (stop.E j).ρ = e^8)
+      ∀ j : Bool, (stop.E j).ρ = e^8)
 
     (hTip :
       ∀ j, (stop.E j).chart.tip =
