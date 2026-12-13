@@ -108,8 +108,7 @@ theorem tempoSaddle_taylor_from_jet
           ((u - c) * F2 c) u := by
 
       convert
-        ((((hasDerivAt_id' u).sub_const c).pow 2)
-          .div_const (2 : ℂ)).mul_const (F2 c)
+        (((((hasDerivAt_id' u).sub_const c).pow 2).div_const (2 : ℂ)).mul_const (F2 c))
         using 1 <;> norm_num <;> ring
 
     exact (hd1 u (hsub hu)).sub hpoly
@@ -147,7 +146,7 @@ theorem tempoSaddle_q_window_remainder
       _ = q ^ (1 : ℝ) *
           q ^ ((-2 / 5 : ℝ) * 3) := by
         rw [Real.rpow_one,
-          Real.rpow_mul hq.le, Real.rpow_natCast]
+          Real.rpow_mul hq.le] <;> rfl
       _ = q ^ (1 + (-2 / 5 : ℝ) * 3) :=
         (Real.rpow_add hq _ _).symm
       _ = _ := by norm_num
@@ -173,7 +172,7 @@ theorem tempoSaddle_log_window_vanish
       atTop (𝓝 0) := by
 
   simpa only [Real.rpow_natCast] using
-    (Real.isLittleO_log_rpow_rpow_atTop
+    (isLittleO_log_rpow_rpow_atTop
       (m : ℝ) ha).tendsto_div_nhds_zero
 
 end

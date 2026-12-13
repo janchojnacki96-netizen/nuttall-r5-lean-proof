@@ -136,9 +136,7 @@ theorem tempoSaddle_gPrime_scaled
 
   rw [Complex.ofReal_pow, he, hgp, h1, h2]
 
-  field_simp [hBc, hz, ht, Complex.I_ne_zero]
-  ring_nf
-  simp [Complex.I_sq] <;> ring
+  field_simp [hBc, hz, ht, Complex.I_ne_zero] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
 
 /-- The corresponding nonsingular Hessian scale,
 using the exact derivative of D13e. -/

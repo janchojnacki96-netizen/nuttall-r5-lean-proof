@@ -176,10 +176,10 @@ theorem firstModeSzegoExponent_ray_bound
 
   have hOff : w ∉ K := by
     intro hw
-    have H := verticalRay_cut_gap_B16 ht hσ hw
+    have H := verticalRay_cut_gap_B16 (a := a) ht hσ hw
     change t ≤ ‖w-w‖ at H
-    simpa using
-      (not_le_of_gt ht : ¬ t ≤ 0) H
+    have hbad : t ≤ (0 : ℝ) := by simpa using H
+    exact (not_le_of_gt ht) hbad
 
   have hA : cartPoint a b ∈ K := by
     change
@@ -265,7 +265,7 @@ theorem firstModeSzegoExponent_ray_bound
         HS.szegoExponent_norm_le hwU hOff
 
       _ ≤ G/2+(r+6)*(max B (2*G/r)*(L+1)/2) :=
-        add_le_add_left
+        add_le_add_right
           (mul_le_mul_of_nonneg_right
             hRootNear hCoef) _
 
@@ -309,10 +309,10 @@ theorem firstModeSzegoExponent_ray_bound
           s.im ∈ Icc (-b) b ∧
             s.re=χ s.im
         simp only [s,cartPoint_re,cartPoint_im]
-        exact ⟨Ioo_subset_Icc_self hy',rfl⟩
+        exact ⟨Ioo_subset_Icc_self hy',True.intro⟩
 
       have hgap : t ≤ ‖s-w‖ :=
-        verticalRay_cut_gap_B16 ht hσ hs
+        verticalRay_cut_gap_B16 (a := a) ht hσ hs
 
       have hg : ‖g s‖ ≤ G :=
         HS.value_bound _ (HS.cut_subset hs)
@@ -415,7 +415,7 @@ theorem firstModeSzegoExponent_ray_bound
 
       _ ≤ (1+6/r)*(G*(L+1)/2) :=
         mul_le_mul_of_nonneg_right
-          (add_le_add_left hRatio 1)
+          (add_le_add_right hRatio 1)
           (by positivity)
 
       _ ≤ _ := le_max_right _ _

@@ -101,8 +101,10 @@ theorem firstMode_lipRawRow_jump
 
   have hΔ :
       Δ = N*lower z*Ni-1 :=
-    outerLensDelta_eq_conjugated_lower_sub_one
-      hi hg hd
+    by
+      simpa only [Δ, firstModeLensDelta, N, Ni, z, firstModeOuterModelInv] using
+        (outerLensDelta_eq_conjugated_lower_sub_one
+          (f := firstModePrefactor d w) (φ := φ) (q := (q : ℝ)) hi hg hd)
 
   have hJump : 1+Δ = N*lower z*Ni := by
     rw [hΔ]
@@ -255,7 +257,7 @@ theorem firstModeLensDelta_norm_le_signed
 
   have hwNorm : ‖w‖ ≤ Kmax+1 :=
     (H.tube_pointwise hw).2.2.trans
-      (add_le_add_left hr Kmax)
+      (add_le_add_right hr Kmax)
 
   have hDist {s : ℂ}
       (hs : s ∈ curvedCut b χ) :

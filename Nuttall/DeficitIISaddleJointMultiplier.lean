@@ -97,9 +97,10 @@ theorem tempoJointH_analytic :
       AnalyticAt ℂ
         (fun x => tempoB5Integral (K x))
         tempoJointBase := by
-    apply AnalyticAt.comp _ hK
-    rw [hK0]
-    exact tempoB5_integral_joint_analytic
+    have hK' : AnalyticAt ℂ tempoB5Integral (K tempoJointBase) := by
+      rw [hK0]
+      exact tempoB5_integral_joint_analytic
+    exact hK'.comp hK
 
   have hM :
       AnalyticAt ℂ
@@ -177,9 +178,7 @@ theorem tempoJointH_literal
 
     congr 1
 
-    simp [phaseDenom]
-    push_cast
-    ring
+    simp [phaseDenom] <;> push_cast <;> ring
 
   simp [tempoJointH, tempoJointW,
     tempoSaddleH, phaseM, W, hInt,

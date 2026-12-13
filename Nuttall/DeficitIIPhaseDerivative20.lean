@@ -53,9 +53,9 @@ theorem tempoPhaseAmplitude_hasDerivAt
         (Real.log q / 2)).sub
           (hlog.const_mul (3 / 2 : ℝ))).add hLr
 
-    simpa [tempoLogAmplitude, Function.comp_def] using hh
+    simpa only [tempoLogAmplitude, Pi.add_apply, Pi.sub_apply] using hh
 
-  · simpa [tempoUnwrappedPhase, Function.comp_def] using
+  · simpa only [tempoUnwrappedPhase, Pi.add_apply] using
       (hSi.const_mul q).add hLi
 
 /-- Quantitative passage from (9) and the bounded
@@ -150,7 +150,7 @@ theorem tempoPhase20_bounds
       _ ≤
           (|q * (Se.re + 2 * B * e)| +
             |-(3 / (2 * e))|) + |Le.re| :=
-        add_le_add_right (abs_add_le _ _) _
+        add_le_add_left (abs_add_le _ _) _
       _ ≤ q * (C * e ^ 2) +
           (3 / 2) * (q * e ^ 2) + L0 :=
         add_le_add
