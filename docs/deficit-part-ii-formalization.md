@@ -591,4 +591,16 @@ Lean, niezależny import i kontrola aksjomatów na `39bb41a`; tylko `propext`, `
 A61 składa dla jednego fizycznego górnego okna kontrolę zaniku, mierzalność i osłony masy przy wskazanych wejściach. C52 wiąże sprawdzony budżet normy z resztą stopni co najmniej trzy po dostarczeniu dokładnej tożsamości jądra i ważonych momentów; nie zastępuje podpisanego błędu stopnia dwa w (17). Świadectwo (22) nadal otwarte.
 
 
+### Zweryfikowane kroki A62a, A63, D47 i D48
+
+Lean, niezależny import i kontrola aksjomatów na `e707edd`; tylko `propext`, `Classical.choice`, `Quot.sound`.
+
+- **VERIFIED A63** `Nuttall/DeficitIILiteralUpperWindowAssembly.lean`, `eventually_a61_literal_upper_window_with_band`, `eventually_a61_literal_upper_window`, `a63_transition_clearance_mono`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49131873834/job/151136606011).
+- **VERIFIED A62a** `Nuttall/DeficitIISamePairUpperWindows.lean`, `eventually_a62_same_pair_windows`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49131873834/job/151136605794).
+- **VERIFIED D47** `Nuttall/DeficitIISaddlePhysicalSignedSlopes.lean`, `d47_physical_signed_slopes`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49131873834/job/151136606182).
+- **VERIFIED D48** `Nuttall/DeficitIICentralZeroMotion.lean`, `d48_zero_motion`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49131873834/job/151136605954).
+
+A62a składa dane dla pary sąsiednich rzędów, A63 dostarcza ścisłe prześwity i zanik w pasie V=26 (nie na całym większym pasie C50). D47 dostarcza ilościowe znaki dwóch pochodnych tej samej amplitudy przy rzeczywistych danych sąsiedzkich D46; D48 ogranicza ruch dwóch zer pod tymi osłonami na wspólnym prostokącie bez założenia różniczkowalności wyboru zera. Nie są to dwa przeciwne znaki ilorazu wyznaczników ani świadectwo (22).
+
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.

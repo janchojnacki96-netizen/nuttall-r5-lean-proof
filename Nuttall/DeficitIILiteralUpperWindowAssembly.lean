@@ -28,7 +28,7 @@ set_option autoImplicit false
     C45 integrates the SAME literal density.
 
     No new saddle or root is selected. -/
-theorem eventually_a61_literal_upper_window
+theorem eventually_a61_literal_upper_window_with_band
     (t₀ M A r : ℝ)
     (α : ℂ)
 
@@ -123,7 +123,24 @@ theorem eventually_a61_literal_upper_window
 
             Cplus*Nstar*
               Real.sqrt
-                (Real.pi/((q:ℝ)/(16*7))) := by
+                (Real.pi/((q:ℝ)/(16*7))) ∧
+
+          -- Full C41a conclusion.
+          (∀ y ∈ Ioc S.b (S.b+e^2*26),
+
+            (c13Action e φ
+              (cartPoint w.re y)).re ≤
+
+              (c13Action e φ
+                (cartPoint w.re w.im)).re -
+                  (y-w.im)^2/(16*7)) ∧
+
+          -- Exact strict window clearances.
+          S.b+c13Width (q:ℝ) < w.im ∧
+
+          w.im+c13Width (q:ℝ) <
+            S.b+e^2*26 := by
+
 
   intro B c D Cplus
 
@@ -308,7 +325,7 @@ theorem eventually_a61_literal_upper_window
   -- Locate the entire window inside
   -- the physical quadratic band V = 26.
 
-  have hz5 : ‖z‖ ≤ 5*e := by
+  have hz5 : ‖z‖ < 5*e := by
 
     have H := hData.size
 
@@ -329,7 +346,7 @@ theorem eventually_a61_literal_upper_window
       cartPoint_im,Complex.I_mul_im] <;> ring
 
   have hHeightCap :
-      w.im-S.b ≤ 25*e^2 := by
+      w.im-S.b < 25*e^2 := by
 
     rw [hHeight]
 
@@ -339,11 +356,19 @@ theorem eventually_a61_literal_upper_window
 
       _ = ‖z‖^2 := norm_pow _ _
 
-      _ ≤ (5*e)^2 :=
-        pow_le_pow_left₀
-          (norm_nonneg _) hz5 2
+      _ < (5*e)^2 :=
+        (sq_lt_sq₀
+          (norm_nonneg z)
+          (show 0 ≤ 5*e by positivity)).mpr
+            hz5
 
       _ = _ := by ring
+
+  have hUpperStrict :
+      w.im+c13Width (q:ℝ) <
+        S.b+e^2*26 := by
+
+    linarith only [hHeightCap,hWidth]
 
   have hBand :
       W ⊆ Ioc S.b (S.b+26*e^2) := by
@@ -579,7 +604,159 @@ theorem eventually_a61_literal_upper_window
       hRate hI
 
   exact ⟨hBand,hMeas,hQuad,
+    hI,hLower,hUpper,
+    hQuadBand,hGap,hUpperStrict⟩
+
+
+theorem eventually_a61_literal_upper_window
+    (t₀ M A r : ℝ)
+    (α : ℂ)
+
+    (ht₀ : 0 < t₀)
+    (hM : 0 ≤ M)
+    (hA : 0 ≤ A)
+    (hr : 0 < r)
+    (hr1 : r ≤ 1)
+    (hα : α^2 = I) :
+
+    let B := 2*Real.log 2
+    let c := B^2/2
+    let D := 3*B^2
+
+    let Cplus :=
+      ‖c12Normalizer‖*
+        (36*(D+5)^(7/4:ℝ))
+
+    ∀ᶠ q : ℕ in atTop,
+
+      ∀ (hq : 0 < q) (ec e lam : ℝ),
+
+        let e₀ :=
+          tempoPhysicalEps q hq t₀
+
+        |ec-e₀| ≤ M*e₀^3 →
+
+        e ∈ Icc
+          (ec-10/(q:ℝ))
+          (ec+10/(q:ℝ)) →
+
+        |lam-(1+e₀*tempoA16CentralU e₀)|
+          ≤ 10/(q:ℝ) →
+
+        ∀ {δ m X J d U s ND : ℝ}
+
+          (S : TempoA16Saddle e lam)
+          (f : ℝ → ℝ)
+          (z : ℂ),
+
+          0 < m →
+
+          |S.a| ≤ A*e^3 →
+
+          A44PhysicalCutData
+            S f δ m X J d U →
+
+          A52StationaryData S f z B →
+
+          A59D33WindowData
+            S f z B r s ND α →
+
+          C28SaddleRoom
+            S (c18W S.a S.b z).re c D →
+
+          let w := c18W S.a S.b z
+
+          let W := c14Window q w.im
+
+          let ν := a51CentralDensity S q f w
+
+          let φ :=
+            c18LiteralPhi
+              S.a S.b S.u S.h S.R lam e f
+
+          let Nstar :=
+            a54CentralNormalizer S q f w
+
+          W ⊆ Ioc S.b (S.b+26*e^2) ∧
+
+          AEStronglyMeasurable ν
+            (volume.restrict W) ∧
+
+          (∀ y ∈ W,
+
+            (c13Action e φ
+              (cartPoint w.re y)).re ≤
+
+              (c13Action e φ
+                (cartPoint w.re w.im)).re -
+                  (y-w.im)^2/(16*7)) ∧
+
+          IntegrableOn ν W volume ∧
+
+          (‖c12Normalizer‖/2)*
+            Real.exp (-10*(D+8))*
+            (Nstar/(q:ℝ)) ≤
+
+              c8AbsMass volume ν W ∧
+
+          c8AbsMass volume ν W ≤
+
+            Cplus*Nstar*
+              Real.sqrt
+                (Real.pi/((q:ℝ)/(16*7))) := by
+
+  intro B c D Cplus
+
+  have H :=
+    eventually_a61_literal_upper_window_with_band
+      t₀ M A r α
+      ht₀ hM hA hr hr1 hα
+
+  filter_upwards [H] with q HQ
+
+  intro hq ec e lam e₀
+    hcenter hwin hnear
+    δ m X J d U s ND
+    S f z hm ha hCut hData hDisk hRoom
+
+  obtain ⟨hBand,hMeas,hQuad,
+    hI,hLower,hUpper,_,_,_⟩ :=
+    HQ hq ec e lam
+      hcenter hwin hnear
+      S f z hm ha
+      hCut hData hDisk hRoom
+
+  exact ⟨hBand,hMeas,hQuad,
     hI,hLower,hUpper⟩
+
+/-- The actual upper window remains strictly
+    inside every larger transition band.
+
+    Only geometric clearance is transported.
+    Quadratic decay is NOT extended here. -/
+theorem a63_transition_clearance_mono
+    {q : ℕ}
+    {e b ystar V : ℝ}
+
+    (hV : 26 ≤ V)
+
+    (hlo :
+      b+c13Width (q:ℝ) < ystar)
+
+    (hhi :
+      ystar+c13Width (q:ℝ) <
+        b+e^2*26) :
+
+    b+c13Width (q:ℝ) < ystar ∧
+
+    ystar+c13Width (q:ℝ) <
+      b+e^2*V := by
+
+  refine ⟨hlo,hhi.trans_le ?_⟩
+
+  exact add_le_add_right
+    (mul_le_mul_of_nonneg_left
+      hV (sq_nonneg e)) b
 
 end
 end Nuttall.DeficitII
