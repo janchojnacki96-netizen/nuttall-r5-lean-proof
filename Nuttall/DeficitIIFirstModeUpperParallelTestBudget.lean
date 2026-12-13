@@ -537,9 +537,10 @@ theorem c65_native_upper_parallel_clearance
     have hLin :
         HasDerivAt (fun t => δ+k*t) k s := by
 
-      simpa only [mul_one,zero_add] using
-        (hasDerivAt_const s δ).add
-          ((hasDerivAt_id' s).const_mul k)
+      have HH := (hasDerivAt_const s δ).add
+        ((hasDerivAt_id' s).const_mul k)
+      change HasDerivAt (fun t : ℝ => δ+k*t) (0+k*1) s at HH
+      simpa only [mul_one,zero_add] using HH
 
     have H :=
       (hasDerivAt_const s (-(1/k))).div
@@ -555,6 +556,7 @@ theorem c65_native_upper_parallel_clearance
           (-(1/k)/(δ+k*0)) := by
 
     apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun t : ℝ => -(1/k)/(δ+k*t)) (f' := F)
 
     · intro s hs
       exact hDeriv s

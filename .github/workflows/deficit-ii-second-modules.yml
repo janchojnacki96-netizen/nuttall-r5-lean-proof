@@ -20,12 +20,18 @@ jobs:
           - lane: BB62
             module: Nuttall.DeficitIIFirstModeUpperRightCircleFlux
             declarations: Nuttall.DeficitII.firstMode_upper_right_circle_band_flux
-          - lane: CC68
-            module: Nuttall.DeficitIIFirstModeUpperTurnGeometry
-            declarations: Nuttall.DeficitII.c68_native_upper_turn_geometry
           - lane: DD63
             module: Nuttall.DeficitIIPhysicalBetaSzegoReflection
             declarations: Nuttall.DeficitII.d63_szego_pair Nuttall.DeficitII.d63_physical_beta_szego_reflection
+          - lane: BB63
+            module: Nuttall.DeficitIIFirstModeUpperLeftCircleBanks
+            declarations: Nuttall.DeficitII.firstMode_upper_left_circle_ordinary_banks
+          - lane: CC69
+            module: Nuttall.DeficitIIFirstModeUpperCollarGeometry
+            declarations: Nuttall.DeficitII.c69_native_upper_collar_geometry
+          - lane: DD64
+            module: Nuttall.DeficitIIPhysicalBetaQuarterLimit
+            declarations: Nuttall.DeficitII.d64_exterior_quarter_ratio Nuttall.DeficitII.d64_physical_beta_quarter_limit
     steps:
       - uses: actions/checkout@v4
         with:

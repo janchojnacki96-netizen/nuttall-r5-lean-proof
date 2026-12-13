@@ -53,7 +53,7 @@ private theorem d63_weight_reflection
 
     subst y
 
-    exact (not_le_of_gt hmid) hre
+    exact (not_le_of_gt hmid) hre.le
 
   rw [Complex.log_conj _ harg]
 

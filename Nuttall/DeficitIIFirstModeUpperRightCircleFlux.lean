@@ -218,7 +218,7 @@ theorem firstMode_upper_right_circle_band_flux
         (uniqueDiffOn_Icc hlr _ (Ioo_subset_Icc_self hAα.1))] at hn
       exact False.elim (not_le_of_gt hPos hn)
 
-  have hInvOrd : inv α<inv β := by
+  have hInvOrd : inv α < inv β := by
     refine lt_of_not_ge ?_
     intro hn
     have he := hMono.monotoneOn
