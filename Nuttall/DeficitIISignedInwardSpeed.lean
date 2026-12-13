@@ -16,12 +16,6 @@ noncomputable section
 
 set_option autoImplicit false
 
-open private physicalArg_signed_bounds
-  physicalArg_endpointFactor
-  physicalAxis_of_q_arg
-  physicalAxis_negative_re
-  from Nuttall.DeficitIPhysicalChartOutwardAxis
-
 /-- Uniform strictly positive inward speed
     for the actual signed inverse.
 

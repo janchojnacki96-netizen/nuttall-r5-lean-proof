@@ -567,17 +567,18 @@ theorem c22_literal_wing_rate
         HasDerivAt Φ (deriv Φ (ray t)) (ray t) :=
       (hΦ (ray t) htU).differentiableAt.hasDerivAt
 
-    have hdΦ' :=
-      (hdΦ.comp_of_eq
-        hWd (hW t).symm).comp_ofReal
+    have hdΦW : HasDerivAt Φ (deriv Φ (ray t)) (W (t : ℂ)) := by
+      rw [hW t]
+      exact hdΦ
+    have hdΦ' := (hdΦW.comp (t : ℂ) hWd).comp_ofReal
 
     have hdB :=
       exteriorPhysicalPhase_hasDerivAt_ray
         hu hb ht hσ hR ha hb₂ hs hl
 
-    have hdB' :=
-      (hdB.comp_of_eq
-        hWd (hW t).symm).comp_ofReal
+    change HasDerivAt _ _ (ray t) at hdB
+    rw [← hW t] at hdB
+    have hdB' := (hdB.comp (t : ℂ) hWd).comp_ofReal
 
     have he :
         (fun s : ℝ => Φ (W (s : ℂ))) =ᶠ[𝓝 t]
