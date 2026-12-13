@@ -263,10 +263,13 @@ theorem jointDivided_factor
         fderiv ℂ F (W s) (0, x.2) =
           x.2 * jointDt F (W s) := by
 
-      rw [show ((0 : P), x.2) =
-        x.2 • ((0 : P), (1 : ℂ)) by simp]
-
-      simp [jointDt, smul_eq_mul]
+      calc
+        _ = fderiv ℂ F (W s) (x.2 • ((0 : P), (1 : ℂ))) := by
+          congr 1
+          simp
+        _ = _ := by
+          rw [map_smul]
+          rfl
 
     change HasDerivAt
       (fun s : ℝ => F (W s))

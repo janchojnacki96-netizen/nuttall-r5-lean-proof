@@ -139,6 +139,7 @@ theorem eventually_a17_window_guards
 
   have hRoom :
       2*(C*ε^3+T*ε^8) ≤ δ/2 := by
+    norm_num at hSum
     nlinarith only [hSum,hr']
 
   have hRadius : T*ε^8 ≤ δ/2 := by
@@ -186,6 +187,7 @@ theorem eventually_a17_window_guards
   refine ⟨he,he100,hd,hBudget,hRadius,hRoom,?_⟩
 
   dsimp only [d]
+  norm_num at hscaled
   nlinarith only [hscaled,hbuf']
 
 /-- The literal Part I coordinate has the correct horizontal
@@ -311,8 +313,10 @@ theorem a17_actual_signed_cut_geometry
         Complex.re_le_norm w,hw.2]
 
     have hlo : δ ≤ ‖w‖ :=
-      (mul_le_mul_left₀
-        (show 0 < 1+L by linarith)).mp hnorm
+      by
+        by_contra! hlt
+        have hs := mul_lt_mul_of_pos_left hlt (show 0 < 1+L by linarith)
+        nlinarith only [hs, hnorm]
 
     have hreAbs : |w.re| ≤ X := by
       apply abs_le.mpr

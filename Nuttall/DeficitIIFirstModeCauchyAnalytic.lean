@@ -24,13 +24,13 @@ noncomputable section
 
 set_option autoImplicit false
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Public L1 version of the existing private
     Cauchy derivative lemma from Part I.
 
     The original measure and density are
     retained. The target derivative has
     positive sign. -/
-set_option backward.isDefEq.respectTransparency.types false in
 theorem cauchySourceTransform_hasDerivAt_l1_B18
     {μ : Measure ℝ}
     {γ g : ℝ → ℂ}
@@ -61,8 +61,7 @@ theorem cauchySourceTransform_hasDerivAt_l1_B18
       Pi.mul_def,Pi.inv_apply,Pi.sub_apply]
       using hg.aestronglyMeasurable.mul
         ((hγ.sub
-          (measurable_const (a := z))).inv.
-            aestronglyMeasurable)
+          (measurable_const (a := z))).inv.aestronglyMeasurable)
 
   have hF' :
       AEStronglyMeasurable (F' w) μ := by
@@ -72,8 +71,7 @@ theorem cauchySourceTransform_hasDerivAt_l1_B18
       Pi.pow_apply]
       using hg.aestronglyMeasurable.mul
         (((hγ.sub
-          (measurable_const (a := w))).
-            pow_const 2).inv.aestronglyMeasurable)
+          (measurable_const (a := w))).pow_const 2).inv.aestronglyMeasurable)
 
   have hI : Integrable (F w) μ :=
     (cauchySourceTransform_integrable_norm_of_gap
@@ -192,8 +190,7 @@ theorem firstModeY₂_analyticOnNhd_signed
 
   exact
     (hD.const_mul
-      (cauchyArcCauchyScale 1)).
-        differentiableAt.differentiableWithinAt
+      (cauchyArcCauchyScale 1)).differentiableAt.differentiableWithinAt
 
 /-- GLOBAL analyticity of the literal F-Szego
     factor away from the actual compact cut.

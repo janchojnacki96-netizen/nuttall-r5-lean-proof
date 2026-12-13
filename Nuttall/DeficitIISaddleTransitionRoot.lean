@@ -71,10 +71,7 @@ theorem c17_root_caps
           ‖I*((e*d : ℝ) : ℂ)‖ :=
         norm_sub_le _ _
       _ = v+e*d := by
-        simp [norm_mul,
-          Complex.norm_of_nonneg hv,
-          Complex.norm_of_nonneg
-            (mul_nonneg he.le hd)]
+        simp [abs_of_nonneg hv, abs_of_nonneg he.le, abs_of_nonneg hd]
       _ ≤ v+d := by
         have H := mul_le_of_le_one_left hd he1
         linarith only [H]

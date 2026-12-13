@@ -144,7 +144,7 @@ theorem tempoSzego_logIntegral_hasDerivAt
         using 1 <;> try ring
       funext t
       change (u : ℂ) + (t : ℂ) * (S y - (a : ℂ)) - (h : ℂ) * (t : ℂ)^2 = _
-      rfl
+      simp only [Pi.sub_apply, Pi.pow_apply] <;> ring
 
     exact
       (hd.clog_real
