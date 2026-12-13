@@ -20,18 +20,12 @@ jobs:
           - lane: AA17
             module: Nuttall.DeficitIISamePairUpperWindows
             declarations: Nuttall.DeficitII.eventually_a62_same_pair_windows
-          - lane: AA18
-            module: Nuttall.DeficitIITransitionAmplitudeReceipt
-            declarations: Nuttall.DeficitII.a62_transition_amplitude_cap Nuttall.DeficitII.eventually_a62_transition_amplitude
-          - lane: CC51
-            module: Nuttall.DeficitIILiteralFullNormBudget
-            declarations: Nuttall.DeficitII.c51_literal_full_norm_budget
-          - lane: BB4
-            module: Nuttall.DeficitIIFirstModeShortVerticalBandAssembly
-            declarations: Nuttall.DeficitII.firstMode_short_vertical_band_before_completion
           - lane: EH7
             module: Nuttall.DeficitIISaddlePhysicalSignedSlopes
             declarations: Nuttall.DeficitII.d47_physical_signed_slopes
+          - lane: CC52
+            module: Nuttall.DeficitIILiteralDeterminantBudget
+            declarations: Nuttall.DeficitII.eventually_c52_norm_gate Nuttall.DeficitII.c52_literal_c9_receipt
     steps:
       - uses: actions/checkout@v4
         with:

@@ -553,7 +553,7 @@ theorem eventually_a61_literal_upper_window
         cartPoint w.re y ∈ c22Wing S.b 1 := by
 
       simpa only [
-        c22Wing,if_pos rfl,
+        c22Wing,if_pos rfl, if_true,
         mem_setOf_eq,cartPoint_im]
         using (hRoomWin hy).1
 

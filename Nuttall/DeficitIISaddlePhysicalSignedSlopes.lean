@@ -98,7 +98,7 @@ theorem d47_physical_signed_slopes
     d41_physical_coefficient_bounds
       t₀ M B hM hB X hX hX0
 
-  obtain ⟨Kλ,hKλ,ρλ,hρλ,H43⟩ :=
+  obtain ⟨Klam,hKlam,ρlam,hρlam,H43⟩ :=
     d43_real_lambda_derivative
       B G hB hG X hX hX0 α hα
 
@@ -106,16 +106,16 @@ theorem d47_physical_signed_slopes
     d44_exact_signed_H_slopes
       B hB X hX hX0
 
-  let Kε := B*tempoA16Band M+B*D+4*N₀
-  let K := max Kε Kλ
+  let Keps := B*tempoA16Band M+B*D+4*N₀
+  let K := max Keps Klam
 
   have hK : 0 < K :=
-    hKλ.trans_le (le_max_right _ _)
+    hKlam.trans_le (le_max_right _ _)
 
-  let ρ := min ρλ (rH/(G+1))
+  let ρ := min ρlam (rH/(G+1))
 
   have hρ : 0 < ρ :=
-    lt_min hρλ (by positivity)
+    lt_min hρlam (by positivity)
 
   refine ⟨K,hK,N,hN,?_⟩
 
@@ -196,7 +196,7 @@ theorem d47_physical_signed_slopes
     rwa [dist_zero_right,Complex.norm_real,
       Real.norm_eq_abs,abs_of_pos he] at J
 
-  have heλ : e < ρλ :=
+  have heλ : e < ρlam :=
     heρ.trans_le (min_le_left _ _)
 
   have hGe : G*e < rH := by
@@ -249,13 +249,13 @@ theorem d47_physical_signed_slopes
   have hErrE :=
     h40.2.1.trans
       (mul_le_mul_of_nonneg_right
-        (show Kε ≤ K from min_le_max_left _ _)
+        (show Keps ≤ K from min_le_max_left _ _)
         (sq_nonneg e))
 
   have hErrL :=
     h43.2.1.trans
       (mul_le_mul_of_nonneg_right
-        (show Kλ ≤ K from le_max_right _ _)
+        (show Klam ≤ K from le_max_right _ _)
         (sq_nonneg e))
 
   -- D44 applies to the ORIGINAL literal A/P.
