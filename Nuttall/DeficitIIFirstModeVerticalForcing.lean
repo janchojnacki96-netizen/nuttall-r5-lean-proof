@@ -66,11 +66,11 @@ theorem c57_native_vertical_forcing
     (hRate : 1920 ≤ q*ε) :
 
     let i : D8StoppedArcIndex E N Rnative :=
-      ⟨.inl (tip,.inr none),0⟩
+      ⟨.inl (tip,.inr none), ⟨0, by change 0 < 1; decide⟩⟩
 
     let A := d10StoppedSource E N Rnative i
 
-    let σ := physicalMellinBankSign tip
+    let σ := sideSign tip
 
     let Bv :=
       (firstModeVerticalJumpConstant
@@ -114,7 +114,7 @@ theorem c57_native_vertical_forcing
 
     unfold σ
     cases tip <;>
-      simp [physicalMellinBankSign]
+      simp [sideSign]
 
   have hBv : 0 ≤ Bv := by
 
@@ -242,12 +242,13 @@ theorem c57_native_vertical_forcing
             (MeasureTheory.L2.integrable_inner
               (𝕜 := ℂ) g₀ g₀)
 
-        simpa only [
-          Function.comp_def,
-          Complex.reCLM_apply,
-          ← InnerProductSpace.norm_sq_eq_re_inner
-            (𝕜 := ℂ)]
-          using H.symm
+        calc
+          _ = ∫ s : ℝ, (inner ℂ (g₀ s) (g₀ s)).re := by
+            simpa only [Function.comp_def, Complex.reCLM_apply] using H.symm
+          _ = _ := by
+            apply integral_congr_ae
+            filter_upwards with s
+            exact (InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℂ) (g₀ s)).symm
 
   have hPadEnergy :
       (∫ s : ℝ, ‖g₀ s‖^2) =

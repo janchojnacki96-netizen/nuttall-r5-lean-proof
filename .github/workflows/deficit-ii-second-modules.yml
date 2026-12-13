@@ -17,6 +17,15 @@ jobs:
           - lane: CC57
             module: Nuttall.DeficitIIFirstModeVerticalForcing
             declarations: Nuttall.DeficitII.c57_native_vertical_forcing
+          - lane: AA67
+            module: Nuttall.DeficitIILiteralGaugedMoments
+            declarations: Nuttall.DeficitII.eventually_a67_literal_gauged_moments
+          - lane: BB57
+            module: Nuttall.DeficitIIFirstModeNativeRayBanks
+            declarations: Nuttall.DeficitII.firstMode_native_ray_none_labels Nuttall.DeficitII.firstMode_native_ray_band_banks
+          - lane: DD54
+            module: Nuttall.DeficitIIPhysicalTunedPhase
+            declarations: Nuttall.DeficitII.d54_physical_tuned_phase
     steps:
       - uses: actions/checkout@v4
         with:
