@@ -169,7 +169,7 @@ theorem firstMode_native_ray_band_flux
     rw [hTip,hRad,hOut]
     cases tip <;>
       simp [cartPoint,Complex.add_im,
-        Complex.mul_im] <;> ring
+        Complex.mul_im, ← Complex.ofReal_pow] <;> ring
 
   have hTan (s : ℝ) (hs : s∈A.support) :
       A.tangent s=(G.E tip).o := by
@@ -233,11 +233,18 @@ theorem firstMode_native_ray_band_flux
   obtain ⟨l,r,v,hSupp,hlr,_,_,_,hMon,hInv⟩ :=
     hFragments j
 
-  rw [←hA] at hSupp hMon hInv
+  rw [←hA] at hSupp hMon
+  have hInvA (y : ℝ) (hy : y ∈ Ioo lo hi) :
+      v y ∈ Ioo l r ∧ (A.point (v y)).im = y ∧
+      A.point (v y) = cartPoint (rows.X j y) y ∧
+      rows.X₁ j y = (A.tangent (v y)).re / (A.tangent (v y)).im ∧
+      (A.tangent (v y)).im ≠ 0 ∧
+      HasDerivAt v (A.tangent (v y)).im⁻¹ y := by
+    simpa only [hA] using hInv y hy
 
   have hInvEq (y : ℝ) (hy : y∈Ioo lo hi) :
       v y=inv y := by
-    have he := (hInv y hy).2.1
+    have he := (hInvA y hy).2.1
     rw [hHeight] at he
     cases tip <;>
       simp only [inv,Bool.false_eq_true,if_false,
@@ -250,7 +257,7 @@ theorem firstMode_native_ray_band_flux
       X₁ mid y=(A.tangent (inv y)).re/
         (A.tangent (inv y)).im ∧
       (A.tangent (inv y)).im≠0 := by
-    obtain ⟨h₀,h₁,h₂,h₃,h₄,_⟩ := hInv y hy
+    obtain ⟨h₀,h₁,h₂,h₃,h₄,_⟩ := hInvA y hy
     rw [hInvEq y hy] at h₀ h₁ h₂ h₃ h₄
     exact ⟨h₀,h₁,
       by simpa only [P,←hMatch y hy] using h₂,

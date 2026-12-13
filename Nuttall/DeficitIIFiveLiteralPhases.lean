@@ -228,8 +228,8 @@ theorem d55_five_literal_phases
     fin_cases j
 
     · norm_num only [Fin.val_mk, Nat.cast_zero, mul_zero, sub_self, sub_zero, abs_zero]
-      change (0:ℝ) ≤ 4*τ
-      exact mul_nonneg (by norm_num : (0:ℝ) ≤ 4) hτ
+      change |F 0-F 0| ≤ 4*τ
+      simpa only [sub_self, abs_zero] using (mul_nonneg (by norm_num : (0:ℝ) ≤ 4) hτ)
 
     · norm_num only [Fin.val_mk, Nat.cast_one, mul_one]
       change |F 0-F 1-2*B| ≤ 4*τ
