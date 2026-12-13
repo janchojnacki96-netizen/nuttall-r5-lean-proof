@@ -267,7 +267,7 @@ theorem c37_far_density_cap
   have hYt : |y| ≤ 4*t := by
     linarith only [hb3,ht1,hbt]
 
-  have hλ : 4 ≤ (q:ℝ)*e/1920 := by
+  have hLambda : 4 ≤ (q:ℝ)*e/1920 := by
     linarith only [hqe]
 
   have hExp :
@@ -293,7 +293,7 @@ theorem c37_far_density_cap
           by linarith)
 
     have E₃ :=
-      mul_le_mul_of_nonneg_right hλ ht.le
+      mul_le_mul_of_nonneg_right hLambda ht.le
 
     linarith only [E₁,E₂,E₃,hYt]
 

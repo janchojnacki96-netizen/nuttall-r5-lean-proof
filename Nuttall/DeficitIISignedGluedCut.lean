@@ -1,4 +1,4 @@
-import Nuttall.DeficitIISignedCommonCutData
+import Nuttall.DeficitIISignedUniformCommonCutData
 import Nuttall.DeficitIISignedSharedSelector
 import Nuttall.DeficitIISignedCentralSlope
 import Nuttall.DeficitIISignedSharedLipschitz
