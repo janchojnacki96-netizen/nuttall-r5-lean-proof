@@ -464,4 +464,11 @@ Audyt 7057ee9 i c90c67b (Lean, niezależny import i wyłącznie aksjomaty standa
 Audyt 74960c8 (Lean, niezależny import i wyłącznie aksjomaty standardowe):
 - **C41a · INTEGRATED** `DeficitIIUpperRingQuadratic`: `c41_quadratic_of_jets`, `c41_upper_quadratic_decay`; kwadratowy zanik fazy na literalnym górnym pierścieniu pod jawnymi przesłankami lokalnymi. Bez całki masy ani dolnego pierścienia. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49096400079/job/151024301166).
 
+Audyt 82518ec (Lean, niezależny import i wyłącznie aksjomaty standardowe):
+- **A49a · INTEGRATED** `DeficitIISameStationaryShift`: `a49_uniform_actual_stationary_shift`; jednostajne przesunięcie już wybranego fizycznego pierwiastka. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49097671583/job/151028317866).
+- **A49b · INTEGRATED** `DeficitIISameWindowSaddleRooms`: `eventually_a49_same_window_rooms`; dodatnia przestrzeń dla obu tych samych fizycznych siodeł przy zadanym punkcie odniesienia i jego marginesie. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49097671583/job/151028317882).
+- **A50 · INTEGRATED** `DeficitIISameWindowCentralDecay`: `eventually_a50_same_window_central_decay`; zanik fazy na centralnym konturze tej samej pary; bez całki masy. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49097671583/job/151028317757).
+- **C41b · INTEGRATED** `DeficitIIUpperRingMass`: `c41_upper_ring_mass`; masa górnego pierścienia względem działania siodła przy jawnej mierzalności i osłonach fazy oraz amplitudy; bez dolnej masy. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49097671583/job/151028317878).
+- **D35c · INTEGRATED** `DeficitIIPhysicalAnalyticGeometry`: `d35_physical_parameter_germ`; analityczny germ wspólnych parametrów, z punktową identyfikacją z fizycznymi siodłami; nie ciągłość całej akcji na oknie. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49097671583/job/151028317923).
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
