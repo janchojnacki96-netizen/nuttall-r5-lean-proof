@@ -422,4 +422,14 @@ Audyt na `f20cde3fb278251c3b2083e2f75997f347c93b57` (Lean, niezależny import i 
 
 II.B39 (BS0), `DeficitIIFirstModeLowerPositiveObliqueAssembly`, `firstMode_lower_positiveOblique_band_before_completion`: INTEGRATED. Konstrukcja śladów i znoszenie sztucznego strumienia przy jawnym kalendarzu i istniejących danych fizycznych. Lean, niezależny import i standardowe aksjomaty na `d99f567b3a656c54e65740701d4e12e3093c3cf1`. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49085239097/job/150989048371). [Audyt bazy](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49085214283) zielony na `fe1626bc8230b6be21a15dfcdc995c7f38ed4bc6`.
 
+### 13 grudnia, 09:35 CET — sklejone cięcie, ostatni sztuczny promień i daleka masa
+
+Audyt na `bb2e481c201d1459c1086c6130a5ba5da1e1f8e9` (Lean, niezależny import i standardowe aksjomaty). [Audyt bazy](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49086555290) zielony na `3c5aa8a4cecb434c7a373c0f1fcd024f563b5617`.
+
+| Etap | Moduł i deklaracja | Stan / ograniczenia |
+|---|---|---|
+| II.A42 (AR0) | `DeficitIISignedGluedCut`: `a42_uniform_glued_signed_cut` | INTEGRATED. Sklejenie obu kart końcowych z centralnym odcinkiem i jednostajny Lipschitz dla tego samego selektora. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49086581724/job/150993285646) |
+| II.B40 (BT0) | `DeficitIIFirstModeLowerNegativeObliqueAssembly`: `firstMode_lower_negativeOblique_band_before_completion` | INTEGRATED. Rzeczywiste ślady i anulowanie sztucznego strumienia na ostatnim dolnym ukośnym brzegu, przy jawnym kalendarzu i danych fazy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49086581724/job/150993285611) |
+| II.C37 (DP0) | `DeficitIIFarLiteralMass`: `c37_far_density_cap`, `c37_far_mass_integrate` | INTEGRATED. Ograniczenie bezwzględnej masy obu dalekich skrzydeł (t≥1), pod jawną geometrią i lokalną mierzalnością; nie oszacowanie całej reszty. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49086581724/job/150993285432) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
