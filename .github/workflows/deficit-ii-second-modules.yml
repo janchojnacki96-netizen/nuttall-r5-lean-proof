@@ -14,18 +14,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AC0
-            module: Nuttall.DeficitIISignedUpperJoinLipschitz
-            declarations: Nuttall.DeficitII.a27_two_interval_abs_bound Nuttall.DeficitII.a27_upper_join_lipschitz
+          - lane: AD0
+            module: Nuttall.DeficitIISignedSharedSelector
+            declarations: Nuttall.DeficitII.a28_shared_selector_receipt
+          - lane: BD0
+            module: Nuttall.DeficitIIFirstModeReflectedObliqueGerm
+            declarations: Nuttall.DeficitII.firstMode_reflected_lowerOblique_samePoint Nuttall.DeficitII.firstMode_reflected_oblique_germ_of_dispatch
+          - lane: DE0
+            module: Nuttall.DeficitIICentralCombinedCaps
+            declarations: Nuttall.DeficitII.c26_combined_caps Nuttall.DeficitII.c26_physical_central_decay
+          - lane: DZ0
+            module: Nuttall.DeficitIISaddleRealActionError
+            declarations: Nuttall.DeficitII.d20_joint_action_data Nuttall.DeficitII.d20_physical_real_action_error
           - lane: BC0
             module: Nuttall.DeficitIIFirstModeLowerObliqueFlux
             declarations: Nuttall.DeficitII.firstMode_lowerOblique_sorted_flux_zero
-          - lane: DD0
-            module: Nuttall.DeficitIIEndpointMultiplierCaps
-            declarations: Nuttall.DeficitII.c26_physical_endpoint_caps
-          - lane: AB0
-            module: Nuttall.DeficitIISignedLowerJoinLipschitz
-            declarations: Nuttall.DeficitII.a26_central_slope_bound Nuttall.DeficitII.a26_lower_join_lipschitz
 
     steps:
       - uses: actions/checkout@v4

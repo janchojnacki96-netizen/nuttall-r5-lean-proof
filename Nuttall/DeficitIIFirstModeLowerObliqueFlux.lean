@@ -173,8 +173,8 @@ theorem firstMode_lowerOblique_sorted_flux_zero
             rw [ht0,Complex.ofReal_zero,mul_zero,
               (D true).zero,hTip]
       apply hSrc
-      rw [he]
-      exact hTipSrc
+      change z ∈ range (physicalMomentPoint a b χ)
+      exact he.symm ▸ hTipSrc
 
     have htM :
         cauchyAiryLensDirection false*(t:ℂ) ∈
@@ -243,5 +243,3 @@ theorem firstMode_lowerOblique_sorted_flux_zero
 
 end
 end Nuttall.DeficitII
-
-#print axioms Nuttall.DeficitII.firstMode_lowerOblique_sorted_flux_zero
