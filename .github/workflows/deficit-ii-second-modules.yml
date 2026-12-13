@@ -14,24 +14,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AS0
-            module: Nuttall.DeficitIISignedCutClearanceDepth
-            declarations: Nuttall.DeficitII.a43_uniform_signed_cut_clearance_depth
-          - lane: AT0
-            module: Nuttall.DeficitIIFiveRankPhysicalDomain
-            declarations: Nuttall.DeficitII.eventually_a44_actual_five_rank_domain
-          - lane: AU0
-            module: Nuttall.DeficitIICorrectionGraphHandoff
-            declarations: Nuttall.DeficitII.a45_c28_graph_data Nuttall.DeficitII.a45_correction_displacement Nuttall.DeficitII.a45_correction_middle_geometry
+          - lane: AV0
+            module: Nuttall.DeficitIIActualSaddleRoom
+            declarations: Nuttall.DeficitII.a46_actual_stationary_shift Nuttall.DeficitII.a46_same_saddle_room_of_action Nuttall.DeficitII.a46_action_upper_of_log_amplitude
           - lane: BU0
             module: Nuttall.DeficitIIFirstModeOldKLiteralBanks
             declarations: Nuttall.DeficitII.firstModeY₂_regular_K_ordinary_banks Nuttall.DeficitII.firstMode_oldK_sorted_literal_banks
+          - lane: BV0
+            module: Nuttall.DeficitIIFirstModeSignedKCoreGauge
+            declarations: Nuttall.DeficitII.signed_K_complementary_logs Nuttall.DeficitII.signed_K_two_sheet_exp_gauge Nuttall.DeficitII.firstMode_two_sheet_core_coefficient_signed
           - lane: DQ0
             module: Nuttall.DeficitIIIntermediateLiteralMass
             declarations: Nuttall.DeficitII.c38_intermediate_literal_mass Nuttall.DeficitII.c38_exp_cubic
-          - lane: EM0
-            module: Nuttall.DeficitIISaddlePhysicalComposition
-            declarations: Nuttall.DeficitII.d33_physical_saddle_composition
+          - lane: DR0
+            module: Nuttall.DeficitIINearRingGeometry
+            declarations: Nuttall.DeficitII.c39_upper_transition_partition Nuttall.DeficitII.c39_ring_gap_scale Nuttall.DeficitII.c39_ring_segment_in_strip Nuttall.DeficitII.c39_upper_band_lift
+          - lane: EN0
+            module: Nuttall.DeficitIICentralPhysicalSigns
+            declarations: Nuttall.DeficitII.d34_physical_endpoint_signs
     steps:
       - uses: actions/checkout@v4
         with:

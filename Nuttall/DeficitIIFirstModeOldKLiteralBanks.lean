@@ -1,4 +1,5 @@
 import Nuttall.DeficitIIFirstModeD10
+import Nuttall.DeficitID10ActualWronskianPhysicalBandsOfRadius
 import Nuttall.DeficitIIFirstModeAnalytic
 import Nuttall.DeficitIPhysicalY2RegularCutDetourLocalContinuity
 import Nuttall.DeficitIActualKOrdinaryLiteralY2

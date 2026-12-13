@@ -366,7 +366,7 @@ theorem c38_exp_cubic
 
     _ ≤ s*((6/k^3)/(1/s)^2) := by
       apply mul_le_mul_of_nonneg_left _ hs.le
-      simpa only [one_div, div_eq_mul_inv, inv_pow, inv_inv] using H
+      simpa only [one_div, div_eq_mul_inv, one_mul, inv_pow, inv_inv] using H
 
     _ = _ := by
       field_simp [hs.ne',hk.ne'] <;> ring
