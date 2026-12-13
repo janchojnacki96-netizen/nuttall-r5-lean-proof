@@ -232,8 +232,7 @@ theorem firstModeStoppedH_lower_positiveOblique_analyticAt
   have hCutN : ∀ᶠ z in 𝓝 w,
       conj z ∉ curvedCut b χ :=
     hConj.eventually
-      ((curvedCut_closed HS.graph.graph_cont)
-        .isOpen_compl.mem_nhds hCutU)
+      ((curvedCut_closed HS.graph.graph_cont).isOpen_compl.mem_nhds hCutU)
 
   have hImN : ∀ᶠ z in 𝓝 w, z.im ≠ 0 :=
     Complex.continuous_im.continuousAt.tendsto.eventually

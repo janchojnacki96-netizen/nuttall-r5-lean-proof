@@ -14,6 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: AH0
+            module: Nuttall.DeficitIISignedCentralBracket
+            declarations: Nuttall.DeficitII.a32_physical_central_bracket
+          - lane: BH0
+            module: Nuttall.DeficitIIFirstModeReflectedObliqueFlux
+            declarations: Nuttall.DeficitII.firstMode_reflected_positiveOblique_sorted_flux_zero
+          - lane: DI0
+            module: Nuttall.DeficitIICentralDensityMeasurable
+            declarations: Nuttall.DeficitII.c30_central_density_measurable
+          - lane: ED0
+            module: Nuttall.DeficitIIPrefactorUniformBudget
+            declarations: Nuttall.DeficitII.d24_prefactor_uniform_budget
           - lane: AG0
             module: Nuttall.DeficitIISignedHorizontalLower
             declarations: Nuttall.DeficitII.a31_signed_horizontal_multiplier Nuttall.DeficitII.a31_horizontal_phase_lower
@@ -26,18 +38,6 @@ jobs:
           - lane: EC0
             module: Nuttall.DeficitIIGPrimeUniform
             declarations: Nuttall.DeficitII.d23_physical_gPrime_uniform
-          - lane: AF0
-            module: Nuttall.DeficitIISignedCentralSlope
-            declarations: Nuttall.DeficitII.a30_central_slope_from_zero_sheet
-          - lane: BF0
-            module: Nuttall.DeficitIIFirstModeReflectedObliqueDispatch
-            declarations: Nuttall.DeficitII.firstMode_reflected_oblique_dispatch_packet
-          - lane: EB0
-            module: Nuttall.DeficitIISaddleCurvatureUniform
-            declarations: Nuttall.DeficitII.d22_physical_curvature_uniform
-          - lane: DY0
-            module: Nuttall.DeficitIISaddleGeometryDerivative
-            declarations: Nuttall.DeficitII.d19_physical_a_derivative
 
     steps:
       - uses: actions/checkout@v4

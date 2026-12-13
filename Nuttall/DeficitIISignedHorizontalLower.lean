@@ -130,8 +130,9 @@ theorem a31_signed_horizontal_multiplier
 
   rw [Complex.mul_re]
 
-  exact sub_le_self _
-    (by linarith only [hTm])
+  calc
+    T.re * M.re = T.re * M.re - 0 := (sub_zero _).symm
+    _ ≤ T.re * M.re - T.im * M.im := sub_le_sub_left hTm _
 
 /-- Literal positive horizontal derivative
     on a whole fixed physical rectangle.

@@ -17,7 +17,7 @@ noncomputable section
 /-- The actual contour tangent, not phaseM. -/
 theorem c29_tangent_cap
     {b xstar e : ℝ}
-    {χ : ℝ → ℝ} {J : ℝ≥0}
+    {χ : ℝ → ℝ} {J : NNReal}
     (hb : 0 ≤ b)
     (hLip : ∀ u ∈ Icc (-b) b,
       ∀ v ∈ Icc (-b) b,
@@ -98,7 +98,7 @@ theorem c29_density_norm
 
   rw [hTransport,hF]
 
-  simp [norm_mul,norm_div,Complex.mul_re] <;> ring
+  simp [norm_mul,norm_div,Complex.norm_exp,Complex.mul_re] <;> ring
 
 /-- Actual amplitude cap, using C13b rather
 than assuming a bounded literal amplitude. -/
@@ -180,9 +180,9 @@ theorem c29_amplitude_cap
       _ ≤
         ‖w^(7/4:ℂ)‖*5 +
           ‖w^(7/4:ℂ)‖ :=
-        add_le_add_right
+        add_le_add_left
           (mul_le_mul_of_nonneg_left
-            hRatio (norm_nonneg _)) _
+            hRatio (norm_nonneg (w^(7/4:ℂ)))) _
 
       _ = 6*‖w^(7/4:ℂ)‖ := by ring
 
@@ -239,7 +239,7 @@ theorem c29_amplitude_cap
     calc
       _ ≤ (6*H^(7/4:ℝ))*6 :=
         mul_le_mul hPref hTail6
-          (norm_nonneg _) (by positivity)
+          (norm_nonneg _) (mul_nonneg (by norm_num) (Real.rpow_nonneg hH.le _))
       _ = _ := by ring
 
   simpa only [
@@ -261,7 +261,7 @@ theorem c29_central_literal_mass
     (q : ℕ)
     (χ : ℝ → ℝ)
     (xstar ystar c k L : ℝ)
-    (J : ℝ≥0)
+    (J : NNReal)
 
     (hq : 0 < q)
     (he : 0 < e)

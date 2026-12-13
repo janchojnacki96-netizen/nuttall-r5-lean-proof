@@ -60,9 +60,11 @@ theorem d23_physical_gPrime_uniform
   let T : ℂ := 2*(b : ℂ)+z^2
 
   -- D14 multiplier estimate.
+  have hlocal' : ‖H (z^2)-H 0‖ ≤ M*‖z‖^2 := by
+    simpa only [norm_pow] using hlocal
   have hmul :=
     tempoSaddle_multiplier_at_saddle
-      he.le he1 hK hM hz hlocal hnear him
+      he.le he1 hK hM hz hlocal' hnear him
 
   have hV : ‖V-1‖ ≤ 1/2 :=
     hmul.1.trans hsmall
