@@ -14,21 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AA6a
-            module: Nuttall.DeficitIIPhysicalActionStability
-            declarations: Nuttall.DeficitII.a52_stationary_data_of_d33 Nuttall.DeficitII.a52_physical_real_action_germ
-          - lane: AA6
-            module: Nuttall.DeficitIIPhysicalNormalizationLower
-            declarations: Nuttall.DeficitII.a52_log_amplitude_transport Nuttall.DeficitII.eventually_a52_same_pair_normalization
-          - lane: ER2
-            module: Nuttall.DeficitIISaddleRealGermFactor
-            declarations: Nuttall.DeficitII.d39_horizontal_jet Nuttall.DeficitII.d39_horizontal_literal Nuttall.DeficitII.d39_cubic_coefficient_analytic Nuttall.DeficitII.d39_physical_real_factor
-          - lane: AA7b
-            module: Nuttall.DeficitIISamePairReferenceTransport
-            declarations: Nuttall.DeficitII.eventually_a53_same_pair_reference
-          - lane: BA3
-            module: Nuttall.DeficitIIFirstModeInsideKCircleLabels
-            declarations: Nuttall.DeficitII.firstMode_inside_K_circle_labels
+          - lane: AA8
+            module: Nuttall.DeficitIISameWindowNormalizedMass
+            declarations: Nuttall.DeficitII.a54_literal_zero_of_d18 Nuttall.DeficitII.a54CentralNormalizer Nuttall.DeficitII.a54_c44_normalizer_eq Nuttall.DeficitII.a54_normalized_from_lower Nuttall.DeficitII.eventually_a54_same_window_normalized_mass
+          - lane: BA4
+            module: Nuttall.DeficitIIFirstModeExteriorKLabels
+            declarations: Nuttall.DeficitII.b47_profile_width Nuttall.DeficitII.firstMode_exterior_K_outer_labels
     steps:
       - uses: actions/checkout@v4
         with:
