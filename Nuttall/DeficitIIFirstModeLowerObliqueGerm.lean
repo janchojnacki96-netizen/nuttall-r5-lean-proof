@@ -27,6 +27,8 @@ noncomputable section
 
 set_option autoImplicit false
 
+set_option maxHeartbeats 1600000 in
+set_option backward.isDefEq.respectTransparency false in
 /-- Literal cancellation of the lower oblique
     at the same physical and model point. -/
 theorem firstMode_lowerOblique_samePoint
@@ -111,9 +113,14 @@ theorem firstMode_lowerOblique_samePoint
     rw [mul_inv_rev,Complex.exp_neg,mul_comm]
 
   have hX : X (some false) = X none * J := by
-    ext i j
+    have hJ : J = JumpAlgebra.lower
+        (f⁻¹*Complex.exp (-((q:ℂ)*φ))) :=
+      congrArg JumpAlgebra.lower hK
+    rw [hJ]
+    apply Matrix.ext
+    intro i j
     fin_cases j <;>
-      simp [X,S,J,hK,f,φ,firstModeLensRow,
+      simp [X,S,f,φ,firstModeLensRow,
         physicalSLensCoefficient,JumpAlgebra.lower,
         Matrix.mul_apply,Fin.sum_univ_two] <;> ring
 
@@ -146,9 +153,11 @@ theorem firstMode_lowerOblique_samePoint
       using H
 
   funext j
+  have hEntry := congrArg (fun M : Mat => M 0 j) hMat
+  change (X (some false) * (P .lowerLeft)⁻¹) 0 j =
+    (X none * (P .lowerRight)⁻¹) 0 j at hEntry
   simpa only [X,Matrix.mul_apply,
-    Matrix.vecMul_apply_eq_sum] using
-      congrArg (fun M : Mat => M 0 j) hMat
+    Matrix.vecMul_apply_eq_sum] using hEntry
 
 /-- Only geometric regular-point conditions.
     Chart admission and shift inactivity are
@@ -243,7 +252,7 @@ theorem firstMode_lowerOblique_analytic_and_banks
     have hTipK : A ∈ curvedCut b χ := by
       change A.im ∈ Icc (-b) b ∧ A.re=χ A.im
       simp only [A,cartPoint_re,cartPoint_im,hEnds.2]
-      exact ⟨⟨by linarith only [hb],le_rfl⟩,rfl⟩
+      exact ⟨⟨by linarith only [hb],le_rfl⟩,True.intro⟩
 
     have hDomain (z : ℂ)
         (hz : ‖z-(G.E true).chart.tip‖ <
@@ -277,9 +286,7 @@ theorem firstMode_lowerOblique_analytic_and_banks
     have hChart : AnalyticAt ℂ chart w := by
       have hD : DifferentiableOn ℂ chart
           (ball A G.Q.R) :=
-        fun z hz => (C.forward z
-          (ball_subset_closedBall hz)).1
-            .differentiableAt.differentiableWithinAt
+        fun z hz => (C.forward z (ball_subset_closedBall hz)).1.differentiableAt.differentiableWithinAt
       exact hD.analyticOnNhd isOpen_ball w hw
 
     have hθ : (chart w).arg < 0 := by
@@ -458,14 +465,14 @@ theorem firstMode_lowerOblique_analytic_and_banks
 
     have hInN : ∀ᶠ z in 𝓝 w,
         ‖z-(G.E true).chart.tip‖ < (G.E true).ρ :=
-      ((continuous_id.sub continuous_const).norm
-        .continuousAt.tendsto).eventually
+      ((show Continuous (fun z : ℂ =>
+        ‖z-(G.E true).chart.tip‖) by fun_prop).continuousAt.tendsto).eventually
           (Iio_mem_nhds hIn)
 
     have hOtherN : ∀ᶠ z in 𝓝 w,
         (G.E false).ρ < ‖z-(G.E false).chart.tip‖ :=
-      ((continuous_id.sub continuous_const).norm
-        .continuousAt.tendsto).eventually
+      ((show Continuous (fun z : ℂ =>
+        ‖z-(G.E false).chart.tip‖) by fun_prop).continuousAt.tendsto).eventually
           (Ioi_mem_nhds hOther)
 
     apply hJ.congr
@@ -587,7 +594,7 @@ theorem firstMode_lowerOblique_analytic_and_banks
             if_neg hUpper,if_neg hs]
 
         rw [hRaw,hReg,hPValue _ hSec]
-        rfl
+
 
     exact (congrFun hEq j).symm
 

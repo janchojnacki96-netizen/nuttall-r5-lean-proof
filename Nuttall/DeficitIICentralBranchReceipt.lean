@@ -253,21 +253,17 @@ theorem c25_central_phase_receipt
           (by simpa using hy)
           (hGuard y hy x hx)
 
-      have HD :=
-        hC.comp
-          (horizontal_hasDerivAt y x).continuousAt
-
-      change
-        ContinuousWithinAt
-          (fun z =>
-            (closedRightStripPhase
-              a b u h R lam e
-              (cartPoint z y)).re)
-          (Icc (χ y) (X y)) x
-
-      exact
-        (Complex.continuous_re.continuousAt.comp
-          HD).continuousWithinAt
+      have hxy : ContinuousAt (fun z : ℝ => cartPoint z y) x :=
+        (horizontal_hasDerivAt y x).continuousAt
+      have HD : ContinuousAt
+          (fun z : ℝ => closedRightStripPhase a b u h R lam e (cartPoint z y)) x :=
+        hC.tendsto.comp hxy.tendsto
+      have hr : ContinuousAt Complex.re
+          (closedRightStripPhase a b u h R lam e (cartPoint x y)) :=
+        Complex.continuous_re.continuousAt
+      exact (show ContinuousAt (fun z : ℝ =>
+        (closedRightStripPhase a b u h R lam e (cartPoint z y)).re) x from
+        hr.tendsto.comp HD.tendsto).continuousWithinAt
 
     -- Derivative only in the open segment.
     · intro x hx

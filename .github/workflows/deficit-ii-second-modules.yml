@@ -14,24 +14,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AB0
-            module: Nuttall.DeficitIISignedLowerJoinLipschitz
-            declarations: Nuttall.DeficitII.a26_central_slope_bound Nuttall.DeficitII.a26_lower_join_lipschitz
-          - lane: BB0
-            module: Nuttall.DeficitIIFirstModeLowerPositiveAxisGerm
-            declarations: Nuttall.DeficitII.b22_reflected_P_analytic_unit Nuttall.DeficitII.firstModeStoppedH_lower_positive_axis_analyticAt
-          - lane: DB0
-            module: Nuttall.DeficitIICentralBranchReceipt
-            declarations: Nuttall.DeficitII.c25_closed_cap Nuttall.DeficitII.c25_segment_guard Nuttall.DeficitII.c25_central_phase_receipt
-          - lane: DY0
-            module: Nuttall.DeficitIISaddleGeometryDerivative
-            declarations: Nuttall.DeficitII.d19_physical_a_derivative
-          - lane: DA0
-            module: Nuttall.DeficitIISignedCentralPhase
-            declarations: Nuttall.DeficitII.c24_closed_branches Nuttall.DeficitII.c24_closed_phase_continuous Nuttall.DeficitII.c24_closed_phase_hasDerivAt Nuttall.DeficitII.c24_literal_re_calibration
+          - lane: AZ0
+            module: Nuttall.DeficitIISignedLowerEndOverlap
+            declarations: Nuttall.DeficitII.a24_signed_phase_reflection Nuttall.DeficitII.a24_lower_end_receipt Nuttall.DeficitII.a24_lower_overlap
+          - lane: BX0
+            module: Nuttall.DeficitIIFirstModeLowerObliqueGerm
+            declarations: Nuttall.DeficitII.firstMode_lowerOblique_samePoint Nuttall.DeficitII.firstMode_lowerOblique_analytic_and_banks
+          - lane: DV0
+            module: Nuttall.DeficitIISaddlePrefactorLiteral
+            declarations: Nuttall.DeficitII.d17_prefactor_germ Nuttall.DeficitII.d17_prefactor_literal
           - lane: DW0
             module: Nuttall.DeficitIICentralAmplitudeZero
             declarations: Nuttall.DeficitII.d18_left_bounds Nuttall.DeficitII.d18_left_geometry Nuttall.DeficitII.d18_action_endpoint_signs Nuttall.DeficitII.d18_center_of_actions
+          - lane: DB0
+            module: Nuttall.DeficitIICentralBranchReceipt
+            declarations: Nuttall.DeficitII.c25_closed_cap Nuttall.DeficitII.c25_segment_guard Nuttall.DeficitII.c25_central_phase_receipt
 
     steps:
       - uses: actions/checkout@v4

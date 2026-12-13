@@ -266,7 +266,8 @@ theorem d18_center_of_actions
     change ContinuousWithinAt (Real.log ∘ (fun x => ‖P x‖)) (Icc l e0) e
     have hne : ‖P e‖ ≠ 0 := norm_ne_zero_iff.mpr (hPne e he)
     have hlog : ContinuousAt Real.log ‖P e‖ := Real.continuousAt_log hne
-    exact hlog.comp_continuousWithinAt ((hP e he).norm)
+    have hnorm : ContinuousWithinAt (fun x : ℝ => ‖P x‖) (Icc l e0) e := (hP e he).norm
+    exact hlog.tendsto.comp hnorm
 
   have hAmp :
       ContinuousOn (d18Amplitude q S P)

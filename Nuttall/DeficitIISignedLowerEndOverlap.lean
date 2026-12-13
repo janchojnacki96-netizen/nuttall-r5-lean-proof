@@ -74,7 +74,7 @@ theorem a24_lower_end_receipt
     let H := endpointH c B₀
       (fun ξ => phaseM u h R e (A+ξ))
 
-    let κ := (-1:ℂ)*(Real.pi:ℂ)*I
+    let κ := ((-1:ℝ):ℂ)*(Real.pi:ℂ)*I
 
     let Φ := physicalLocalPhase
       a u h R lam e A c B₀
@@ -261,7 +261,7 @@ theorem a24_lower_end_receipt
 
     calc
       _ ≤ (V/my)*t+t :=
-        add_le_add_right hUp t
+        by simpa only [add_comm] using add_le_add_right hUp t
       _ = _ := by ring
 
   have hroom :
@@ -359,13 +359,11 @@ theorem a24_lower_overlap
   have E := hEnd t ⟨ht0.le,ht.2.le⟩
 
   have hx : g t ∈ Ioo ℓ X := by
+    have hleft := mul_lt_mul_of_pos_left ht.1 hm
+    have hright := mul_lt_mul_of_pos_left ht.2 hL
     constructor
-    · exact hℓ.trans_lt
-        ((add_lt_add_left
-          (mul_lt_mul_of_pos_left ht.1 hm) a).trans_le E.1)
-    · exact E.2.1.trans_lt
-        ((add_lt_add_left
-          (mul_lt_mul_of_pos_left ht.2 hL) a).trans_le hX)
+    · linarith only [hℓ,hleft,E.1]
+    · linarith only [hX,hright,E.2.1]
 
   have hy :
       -b+t ∈ Ioo
@@ -375,7 +373,7 @@ theorem a24_lower_overlap
 
     · calc
         -(b*(1-θ)) = -b+b*θ := by ring
-        _ < -b+t := add_lt_add_left ht.1 _
+        _ < -b+t := by simpa only [add_comm] using add_lt_add_left ht.1 (-b)
 
     · have H : -b+t ≤ 0 := by
         linarith only [ht.2,hηb]

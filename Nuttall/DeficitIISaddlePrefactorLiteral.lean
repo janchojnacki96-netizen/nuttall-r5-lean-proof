@@ -89,8 +89,11 @@ theorem d17_prefactor_germ
           (c18Square tempoJointBase) := by
       rw [hsq0]
       exact tempoJointH_analytic
-    simpa only [d17Hs, Function.comp_def]
-      using H.comp hsq
+
+    change AnalyticAt ℂ
+      (tempoJointH ∘ c18Square) tempoJointBase
+
+    exact H.comp hsq
 
   have hHt :
       AnalyticAt ℂ d17Ht tempoJointBase := by
@@ -99,8 +102,12 @@ theorem d17_prefactor_germ
           (c18Square tempoJointBase) := by
       rw [hsq0]
       exact jointDt_analytic _ _ tempoJointH_analytic
-    simpa only [d17Ht, Function.comp_def]
-      using H.comp hsq
+
+    change AnalyticAt ℂ
+      ((jointDt tempoJointH) ∘ c18Square)
+      tempoJointBase
+
+    exact H.comp hsq
 
   have hW :
       AnalyticAt ℂ c18JointW tempoJointBase := by
