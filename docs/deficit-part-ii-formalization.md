@@ -180,4 +180,11 @@ W A wybierz 0 < 4t₀ < η/2 i q = ⌊r − r/(L(r)+1−η/2)⌋. Wykaż p ≤ r
 |---|---|---|---|
 | II.B19a | `DeficitIIFirstModeUpperRightAiryAnalytic`: `firstModeStoppedH_upperRight_analyticAt` | INTEGRATED; rzeczywisty zatrzymany wiersz jest analityczny w regularnej górnej prawej komórce Airy’ego, przy jawnych lokalnych warunkach selektora i całkowalności. | [CI, osobny import, #check, #print i standardowe aksjomaty](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49054751962/job/150891973971) na `a0792ddc79c35a402088b3da182814ffe0029902`. Dalej: wspólny germ i anulowanie sztucznego brzegu; bez globalnego hRep i świadectwa (22). |
 
+### 13 grudnia, 03:35 CET — fizyczne podstawienie fazy i gęstość przejściowa
+
+| Etap | Moduł i deklaracje | Stan i jawne przesłanki | Audyt / następny krok |
+|---|---|---|---|
+| II.C18d (CU3) | `DeficitIISaddlePhysicalPhaseReceipt`: `c18_actual_lift_receipt`, `c18_literal_point` | INTEGRATED; rzeczywisty zakrzywiony pierwiastek i lokalna karta przy osłonie sektora, dla górnego obszaru. | [Kompilacja i osobny audyt standardowych aksjomatów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49056032111/job/150896202260) na `403d74696dfc4a7106a2cc4dee7a2c8b11841334`. |
+| II.C19b (CV1) | `DeficitIISaddleTransitionDensity`: `c19_action_period_exp`, `c19_density_vertical_norm` | INTEGRATED; normalizacja i norma gęstości na pionowym odcinku przy jawnych lokalnych warunkach fazy. | [Kompilacja i osobny audyt standardowych aksjomatów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49056032111/job/150896202230) na `403d74696dfc4a7106a2cc4dee7a2c8b11841334`. Wciąż potrzeba osłony całki i globalnej reszty. |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
