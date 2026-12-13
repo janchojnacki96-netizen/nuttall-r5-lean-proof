@@ -406,6 +406,7 @@ theorem a52_physical_real_action_germ
         (show z*tempoJointH
           (c18Params S.a S.b S.u S.h S.R e,z^2) =
             ((B*e:ℝ):ℂ) by
+          unfold c18Params
           rw [tempoJointH_literal]
           exact hData.equation)
 
@@ -429,6 +430,7 @@ theorem a52_physical_real_action_germ
 
     unfold d34Action F
 
+    dsimp only
     rw [hQeq,c18_joint_w_literal,hData.literal]
 
     simp only [

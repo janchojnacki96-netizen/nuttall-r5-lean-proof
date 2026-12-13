@@ -92,7 +92,8 @@ theorem d39_horizontal_jet
         hR.differentiableAt.hasFDerivAt).const_add 2).sub
             (hLd.const_mul 2)
 
-    simpa only [N,Pi.mul_def,Pi.sub_def,
+    have hRp : R p0 = 2 := hR0
+    simpa only [N,Pi.mul_def,Pi.sub_def,hRp,
       he0,hR0,zero_smul,zero_add,
       smul_sub] using J
 
@@ -408,7 +409,7 @@ theorem d39_physical_real_factor
 
   rw [ha]
 
-  simp [p,c,Complex.mul_re,cartPoint_re]
+  simp [p,c,← Complex.ofReal_pow,Complex.mul_re,cartPoint_re]
 
 end
 end Nuttall.DeficitII
