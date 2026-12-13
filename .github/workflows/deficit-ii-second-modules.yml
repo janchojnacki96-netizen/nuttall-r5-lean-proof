@@ -20,9 +20,9 @@ jobs:
           - lane: CC61
             module: Nuttall.DeficitIIFirstModeFullForcing
             declarations: Nuttall.DeficitII.c61_assemble_forcing Nuttall.DeficitII.c61_full_forcing_budget
-          - lane: DD58
-            module: Nuttall.DeficitIISameRankAmplitudeTuning
-            declarations: Nuttall.DeficitII.d58_same_rank_amplitude_tuning
+          - lane: DD59
+            module: Nuttall.DeficitIISameRankEvenTuning
+            declarations: Nuttall.DeficitII.d59_same_rank_even_tuning
     steps:
       - uses: actions/checkout@v4
         with:

@@ -251,6 +251,7 @@ theorem c61_assemble_forcing
       Finset.card_univ,
       nsmul_eq_mul,
       hFrameCount,
+      Fintype.card_fin,
       Nat.cast_one,
       one_mul,
       c61FrameForcing,

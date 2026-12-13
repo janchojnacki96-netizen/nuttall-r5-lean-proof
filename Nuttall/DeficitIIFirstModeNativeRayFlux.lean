@@ -530,7 +530,7 @@ theorem firstMode_native_ray_band_flux
     intro s hs
     have J : 0 < d8StoppedContourOrientation circle
         (fun _ => d8StoppedLipParent_direction) src.fst * τ := hPositive
-    simp only [if_pos J, Hp, Hm, A])
+    simp only [if_pos J, Hp, Hm, A, and_self])
 
   rw [hIndex]
   exact hFinal.symm
