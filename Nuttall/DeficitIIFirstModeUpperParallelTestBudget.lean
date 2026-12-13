@@ -168,8 +168,9 @@ theorem c65_uniform_vertical_displacement
   change (B^2/2)*e^2 ≤
     (cartPoint S.a S.b+I*z^2).im-S.b
 
-  rw [Complex.add_im,cartPoint_im,
-    Complex.I_mul_im,pow_two,Complex.mul_re]
+  have hzRe : (z ^ 2).re = z.re*z.re-z.im*z.im :=
+    (congrArg Complex.re (pow_two z)).trans (Complex.mul_re z z)
+  rw [Complex.add_im,cartPoint_im,Complex.I_mul_im,hzRe]
 
   nlinarith only [hRe₂,hIm₂]
 
@@ -363,7 +364,9 @@ theorem c65_native_upper_parallel_clearance
       (U.Z (lensHorizontal m j (2*d)) -
         (stop.E true).chart.tip)).trans hDriftNorm
 
-  rw [Complex.sub_im,hTip,cartPoint_im] at hStart
+  have hTipIm := congrArg Complex.im hTip
+  rw [cartPoint_im] at hTipIm
+  rw [Complex.sub_im,hTipIm] at hStart
 
   have hDrift : stop.Q.V*(2*d) ≤ δ := by
 
