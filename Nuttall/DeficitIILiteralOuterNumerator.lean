@@ -52,7 +52,7 @@ theorem c55_outer_pair_det
   simp [
     cdColumnDet,outerModel,outer0,
     outerBasis,outerBasisInv,
-    gaugeInv,gauge,
+    gaugeInv,Nuttall.DeficitI.JumpAlgebra.gauge,
     Matrix.mul_apply,Fin.sum_univ_two] <;>
     field_simp [hi,hgp,hgm,hdp,hdm] <;>
     ring

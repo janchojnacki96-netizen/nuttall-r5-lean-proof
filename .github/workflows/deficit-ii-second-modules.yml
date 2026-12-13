@@ -17,6 +17,12 @@ jobs:
           - lane: CC55
             module: Nuttall.DeficitIILiteralOuterNumerator
             declarations: Nuttall.DeficitII.c55_outer_pair_det Nuttall.DeficitII.c55_literal_outer_det Nuttall.DeficitII.c55_literal_numerator_replacement
+          - lane: BB56
+            module: Nuttall.DeficitIIFirstModeNativeMiddleFlux
+            declarations: Nuttall.DeficitII.native_height_child_strictMono Nuttall.DeficitII.firstMode_native_middle_band_flux
+          - lane: DD51
+            module: Nuttall.DeficitIICommonTuningRectangle
+            declarations: Nuttall.DeficitII.d51_common_tuning_rectangle
     steps:
       - uses: actions/checkout@v4
         with:
