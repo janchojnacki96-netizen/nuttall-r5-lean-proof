@@ -232,4 +232,13 @@ Dokładna rewizja audytu: `f8ddd09781bbc3e838fa659215547ff7cab0bc3d`. Kompilacja
 | II.D17 (DV0) | `DeficitIISaddlePrefactorLiteral`: `d17_prefactor_germ`, `d17_prefactor_literal` | INTEGRATED. Analityczny germ i identyfikacja z literalnym prefaktorem (19) przy jawnych danych fazy, gałęzi i Szegő. Nadal potrzeba jednostajnej osłony na całym oknie. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49062307295/job/150916516634) |
 | II.D18 (DW0) | `DeficitIICentralAmplitudeZero`: `d18_left_bounds`, `d18_left_geometry`, `d18_action_endpoint_signs`, `d18_center_of_actions` | INTEGRATED. Z warunków geometrii, reszty działania i niezerowego prefaktora wynika istnienie punktu dostrojenia amplitudy przez wartość pośrednią. Nie jest to jeszcze fizyczny punkt bez przesłanek ani świadectwo (22). [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49062307295/job/150916516415) |
 
+### 13 grudnia, 05:05 CET — odbita oś Airy’ego i osłona mnożnika
+
+Audyt na `b4b76f900f4347cd371b6a23fda9b2048575e6e0`: kompilacja, osobny import, `#check`, `#print` i wyłącznie standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.B22 (BB0) | `DeficitIIFirstModeLowerPositiveAxisGerm`: `b22_reflected_P_analytic_unit`, `firstModeStoppedH_lower_positive_axis_analyticAt` | INTEGRATED. Odbicie samej macierzy parametryksu i analityczność literalnego wiersza przy dodatniej osi modelowej dolnego dysku, przy jawnych lokalnych danych. Nie odbijamy całego wiersza. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49063605104/job/150920683414) |
+| II.C26a (DC0) | `DeficitIICentralMultiplierCaps`: `c26_positive_multiplier_cap`, `c26_physical_central_caps` | INTEGRATED. Jawna osłona mnożnika 3/δ na pasie dodatniej części rzeczywistej i oszacowanie odległości od końców przy jawnej geometrii. Nie obejmuje kołnierzy ani całego konturu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49063605104/job/150920683704) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
