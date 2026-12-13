@@ -539,4 +539,15 @@ Pozostają rzeczywista reprezentacja i niezerowość mianownika, pełne złożen
 
 Świadectwo (22) nadal jest otwarte. Następne kroki: podłączenie literalnych osłon okien i skrzydeł, pełne pochodne amplitudy.
 
+### II.A58 / II.C47–48 / II.D42: wejścia dla osłon i strojenia
+
+**INTEGRATED / CI GREEN**. Niezależny import, typy, wydruk deklaracji i audyt aksjomatów: tylko standardowe aksjomaty Lean.
+
+- `DeficitIISaddlePrefactorDerivativeBounds`: D42 `d42_physical_prefactor_log_bounds`: analityczny logarytm literalnego prefaktora i osłony pochodnych. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49114755145/job/151082382920) z `630ea00e1faec55c886dca44f3e51f542450dbb9`.
+- `DeficitIIExteriorDensityMeasurable`: C47 `c47ExteriorSet`, `c47_exterior_density_measurable`: mierzalność literalnej gęstości na zewnętrznych podzbiorach przy jawnych parametrach. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49114755145/job/151082382955) z `630ea00e1faec55c886dca44f3e51f542450dbb9`.
+- `DeficitIIGaussianWindowScalarGuards`: A58 `eventually_a58_gaussian_window_guards`: jednostajne progi skalarne C45a na rzeczywistym oknie. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49114936269/job/151082947714) z `800e6f984421f0895943740e0634a7e79a66eb88`.
+- `DeficitIIExteriorSetReceipts`: C48 `c48_exterior_set_receipts`, `c48_literal_exterior_measurable`: inkluzje i mierzalność dokładnych zewnętrznych skrzydeł; nie oszacowanie całej reszty. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49114936269/job/151082948012) z `800e6f984421f0895943740e0634a7e79a66eb88`.
+
+Świadectwo (22) nadal jest otwarte. Następne kroki: podłączenie osłony Gaussa, złożenie fizycznego budżetu i pochodnych amplitudy.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
