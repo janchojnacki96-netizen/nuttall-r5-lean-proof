@@ -554,4 +554,8 @@ Pozostają rzeczywista reprezentacja i niezerowość mianownika, pełne złożen
 
 Lean, niezależny import, `#check`, `#print` i `#print axioms` (tylko trzy standardowe aksjomaty) na `5fb3e168`: [A57](../../actions/runs/49116257537/job/151087093035) `a57_actual_upper_window_subset`, `a57_literal_upper_window_measurable`; [A59](../../actions/runs/49116257537/job/151087092760) `eventually_a56_reference_to_central_with_disk` wraz z zachowaną projekcją A56; [B49](../../actions/runs/49116257537/job/151087093127) `firstMode_vertical_Y₂_ordinary_banks`, `firstMode_vertical_none_row_banks`, `firstMode_short_vertical_sorted_anchor`. Z A59 ten sam wybór siodła zachowuje fizyczny dysk C18 i punkt stacjonarny; A57 daje mierzalność górnego okna przy jawnych przesłankach; B49 dostarcza pionowe ślady oraz punkt odniesienia do wygaszenia sztucznego strumienia. Do zrobienia: A60 (ilościowe przesłanki C41), fizyczna kompensacja B50 i dalsza reprezentacja Cauchy'ego; (22) nadal otwarte.
 
+### 15:05 CET — zweryfikowane D43
+
+[CI i osobny import](../../actions/runs/49117802868/job/151091985936) na `6fa40bb`: `DeficitIISaddleRealLambdaDerivative.d43_real_lambda_derivative` oblicza pochodną rzeczywistą w kierunku λ na tym samym germie siodła; audyt tylko standardowe aksjomaty. Samo D43 nie daje pochodnych pełnej log-amplitudy, ruchu zera ani świadectwa (22).
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
