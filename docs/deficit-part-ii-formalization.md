@@ -399,4 +399,14 @@ Audyt na `3e40409f454c2f6085f262076d779f584d3c0d7e` (Lean, niezależny import i 
 | II.C36 (DO0) | `DeficitIIShiftedExteriorDecay`: `c36_original_ray_decay`, `c36_shift_budget`, `c36_physical_shifted_decay` | INTEGRATED. Przesunięcie pochłonięte przez punktowy zanik fazy na obu zewnętrznych skrzydłach przy jawnych fizycznych osłonach; nie całkowita masa. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49081306635/job/150976723258) |
 | II.D30 (EJ0) | `DeficitIISaddlePhysicalCenterError`: `d30_physical_center_im_error`, `eventually_d30_physical_center_im_error` | INTEGRATED. Dla rzeczywistej rodziny kontrola Im H(0) z resztą rzędu ε²; nie znaki amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49081306635/job/150976723250) |
 
+### 13 grudnia, 08:50 CET — wspólne dane cięcia, oś Airy’ego i reszta radialna
+
+Audyt na `556cb43052d1d6575ca6aa9b4b9dc0c92f84ed21` (Lean, niezależny import i standardowe aksjomaty). [Audyt bazy](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49082617493) zielony na `9303a9c2190960c3daaf2d8339551f1aacdfb1bc`.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A41 (AQ0) | `DeficitIISignedUniformCommonCutData`: `a41_uniform_common_cut_data` | INTEGRATED. Jednostajne wspólne parametry obu kart i centralne dane; jeszcze bez sklejenia. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49082637099/job/150980887070) |
+| II.B37 (BQ0) | `DeficitIIFirstModePositiveAxisBandAssembly`: `firstMode_positiveAxis_band_before_completion` | INTEGRATED. Rzeczywiste ślady oraz anulowanie strumienia na dodatniej osi górnego dysku, przy jawnym kalendarzu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49082637099/job/150980887317) |
+| II.D31 (EK0) | `DeficitIISaddlePhysicalRadialEstimates`: `d31_joint_multiplier_lipschitz`, `d31_physical_radial_estimates` | INTEGRATED. Jednostajne osłony mnożnika i radialnej reszty rzeczywistej rodziny; nie końcowe znaki amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49082637099/job/150980887327) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
