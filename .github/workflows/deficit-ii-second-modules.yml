@@ -14,33 +14,27 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AW0
-            module: Nuttall.DeficitIISignedEndpointUniformInverse
-            declarations: Nuttall.DeficitII.a20_uniform_signed_endpoint_inverse
-          - lane: BV1
-            module: Nuttall.DeficitIIFirstModeAiryObliqueGerm
-            declarations: Nuttall.DeficitII.firstMode_upperOblique_samePoint Nuttall.DeficitII.firstModeStoppedH_upperOblique_common_germ
-          - lane: BX0
-            module: Nuttall.DeficitIIFirstModeLowerObliqueGerm
-            declarations: Nuttall.DeficitII.firstMode_lowerOblique_samePoint Nuttall.DeficitII.firstMode_lowerOblique_analytic_and_banks
-          - lane: DW0
-            module: Nuttall.DeficitIICentralAmplitudeZero
-            declarations: Nuttall.DeficitII.d18_left_bounds Nuttall.DeficitII.d18_left_geometry Nuttall.DeficitII.d18_action_endpoint_signs Nuttall.DeficitII.d18_center_of_actions
-          - lane: AY0
-            module: Nuttall.DeficitIISignedUpperEndOverlap
-            declarations: Nuttall.DeficitII.a23_upper_end_receipt Nuttall.DeficitII.a23_upper_overlap
-          - lane: CV2
-            module: Nuttall.DeficitIISaddleTransitionMass
-            declarations: Nuttall.DeficitII.c19_remoteBand_measurable Nuttall.DeficitII.c19_bounded_piece_integral Nuttall.DeficitII.c19_transition_remote_mass
-          - lane: DQ2
-            module: Nuttall.DeficitIISaddlePrefactorGerm
-            declarations: Nuttall.DeficitII.tempoPrefactor_normalization Nuttall.DeficitII.tempoPrefactor_szegoRatio_base Nuttall.DeficitII.tempoPrefactor_regular_germ
+          - lane: AZ0
+            module: Nuttall.DeficitIISignedLowerEndOverlap
+            declarations: Nuttall.DeficitII.a24_signed_phase_reflection Nuttall.DeficitII.a24_lower_end_receipt Nuttall.DeficitII.a24_lower_overlap
+          - lane: BY0
+            module: Nuttall.DeficitIIFirstModePositiveAxisGerm
+            declarations: Nuttall.DeficitII.firstModeUpperCircleValue_eventually_eq_upperRightAtOldExit Nuttall.DeficitII.firstModeStoppedH_positive_axis_analyticAt
+          - lane: DA0
+            module: Nuttall.DeficitIISignedCentralPhase
+            declarations: Nuttall.DeficitII.c24_closed_branches Nuttall.DeficitII.c24_closed_phase_continuous Nuttall.DeficitII.c24_closed_phase_hasDerivAt Nuttall.DeficitII.c24_literal_re_calibration
+          - lane: DX0
+            module: Nuttall.DeficitIICentralAmplitudeScale
+            declarations: Nuttall.DeficitII.eventually_tempo_amplitude_ratio_small Nuttall.DeficitII.eventually_tempo_amplitude_scale
           - lane: BW0
             module: Nuttall.DeficitIIFirstModeObliqueFlux
             declarations: Nuttall.DeficitII.firstMode_upperOblique_sorted_common_banks Nuttall.DeficitII.b19c_trimmed_band_flux_without_edge Nuttall.DeficitII.b19c_same_band_horizontal_slice_cancel
-          - lane: DV0
-            module: Nuttall.DeficitIISaddlePrefactorLiteral
-            declarations: Nuttall.DeficitII.d17_prefactor_germ Nuttall.DeficitII.d17_prefactor_literal
+          - lane: DW0
+            module: Nuttall.DeficitIICentralAmplitudeZero
+            declarations: Nuttall.DeficitII.d18_left_bounds Nuttall.DeficitII.d18_left_geometry Nuttall.DeficitII.d18_action_endpoint_signs Nuttall.DeficitII.d18_center_of_actions
+          - lane: BX0
+            module: Nuttall.DeficitIIFirstModeLowerObliqueGerm
+            declarations: Nuttall.DeficitII.firstMode_lowerOblique_samePoint Nuttall.DeficitII.firstMode_lowerOblique_analytic_and_banks
           - lane: CW0
             module: Nuttall.DeficitIISaddleThinRingMass
             declarations: Nuttall.DeficitII.c20_literal_lift_jets Nuttall.DeficitII.c20_hessian_lower Nuttall.DeficitII.c20_quadratic_drop Nuttall.DeficitII.c20_vertical_drop Nuttall.DeficitII.c20_signed_density_norm Nuttall.DeficitII.c20_literal_ring_mass

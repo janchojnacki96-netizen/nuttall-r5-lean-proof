@@ -18,6 +18,8 @@ open Nuttall.DeficitI.PhysicalCutClearance
 
 open scoped Topology Matrix BigOperators Interval
 
+open scoped Classical
+
 noncomputable section
 
 set_option autoImplicit false
@@ -147,8 +149,7 @@ theorem firstMode_upperOblique_sorted_common_banks
 
   have hDiskN : ∀ᶠ z in 𝓝 w,
       ‖z-(G.E true).chart.tip‖ < (G.E true).ρ :=
-    ((continuous_id.sub continuous_const).norm
-      .continuousAt.tendsto).eventually
+    ((show Continuous (fun z : ℂ => ‖z-(G.E true).chart.tip‖) by fun_prop).continuousAt.tendsto).eventually
         (Iio_mem_nhds hIn)
 
   have hModelN : ∀ᶠ z in 𝓝 w,
@@ -379,7 +380,7 @@ theorem b19c_trimmed_band_flux_without_edge
     intro j _
     by_cases hj : j=i
     · subst j
-      simpa only [if_pos rfl] using hZero
+      simpa using hZero
     · rw [if_neg hj]
 
   refine ⟨hZero,?_⟩

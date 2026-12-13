@@ -90,6 +90,8 @@ theorem d18_action_endpoint_signs
   let l := d18Left B e0
   obtain ⟨hhalf,hlt⟩ :=
     d18_left_bounds hB he hsmall
+  change e0/2 ≤ l at hhalf
+  change a l ≤ -2*B^2*e0^3 at haL
 
   have hl0 : 0 ≤ l :=
     (by positivity : 0 ≤ e0/2).trans hhalf
@@ -255,8 +257,7 @@ theorem d18_center_of_actions
         (Icc l e0) := by
     intro e he
     exact (Real.continuousAt_log
-      (norm_ne_zero_iff.mpr (hPne e he)))
-        .comp_continuousWithinAt ((hP e he).norm)
+      (norm_ne_zero_iff.mpr (hPne e he))).comp_continuousWithinAt ((hP e he).norm)
 
   have hAmp :
       ContinuousOn (d18Amplitude q S P)
@@ -267,8 +268,7 @@ theorem d18_center_of_actions
 
     exact
       (((continuousOn_const.mul
-        (Complex.continuous_re.comp_continuousOn hS))
-        .sub continuousOn_const).sub
+        (Complex.continuous_re.comp_continuousOn hS)).sub continuousOn_const).sub
           (continuousOn_const.mul heLog)).add hpLog
 
   have hzeroMem :

@@ -17,9 +17,7 @@ noncomputable section
 
 /-- Differentiate the literal C18 lift.
 The full period is retained, and disappears
-under differentiation.
-
-No assumption about the sign of the Hessian. -/
+under differentiation.No assumption about the sign of the Hessian. -/
 theorem c20_literal_lift_jets
     (S Phi H : ℂ → ℂ)
     (A z c : ℂ)
@@ -66,17 +64,14 @@ theorem c20_literal_lift_jets
           (fun t : ℂ => A+I*t^2)
           (2*I*v) v := by
       convert
-        (((hasDerivAt_pow 2 v).const_mul I).
-          const_add A)
+        (((hasDerivAt_pow 2 v).const_mul I).const_add A)
         using 1 <;> ring
 
     have hd₁ :=
       ha.differentiableAt.hasDerivAt.comp v hW
 
     have hd₂ :=
-      ((hp.sub (hW.const_mul c)).
-        add_const (c18Period lam)).
-          congr_of_eventuallyEq he
+      ((hp.sub (hW.const_mul c)).add_const (c18Period lam)).congr_of_eventuallyEq he
 
     have H :=
       hd₁.unique hd₂
@@ -323,8 +318,7 @@ theorem c20_quadratic_drop
       HasDerivAt g (f₂ y+c) y := by
     simpa [g] using
       (hd₂ y hy).add
-        (((hasDerivAt_id' y).sub_const a).
-          const_mul c)
+        (((hasDerivAt_id' y).sub_const a).const_mul c)
 
   have hanti : AntitoneOn g (Icc l r) := by
 
@@ -333,8 +327,7 @@ theorem c20_quadratic_drop
       (fun y hy =>
         (hg y hy).continuousAt.continuousWithinAt)
       (fun y hy =>
-        (hg y (interior_subset hy)).
-          differentiableAt.differentiableWithinAt)
+        (hg y (interior_subset hy)).differentiableAt.differentiableWithinAt)
 
     intro y hy
     rw [(hg y (interior_subset hy)).deriv]
@@ -349,8 +342,7 @@ theorem c20_quadratic_drop
 
     convert
       (hd₁ y hy).add
-        ((((hasDerivAt_id' y).sub_const a).
-          pow 2).const_mul (c/2))
+        ((((hasDerivAt_id' y).sub_const a).pow 2).const_mul (c/2))
       using 1 <;> simp [Q,g] <;> ring
 
   have hL : Icc l a ⊆ Icc l r :=
@@ -364,11 +356,9 @@ theorem c20_quadratic_drop
     apply monotoneOn_of_deriv_nonneg
       (convex_Icc l a)
       (fun y hy =>
-        (hQ y (hL hy)).
-          continuousAt.continuousWithinAt)
+        (hQ y (hL hy)).continuousAt.continuousWithinAt)
       (fun y hy =>
-        (hQ y (hL (interior_subset hy))).
-          differentiableAt.differentiableWithinAt)
+        (hQ y (hL (interior_subset hy))).differentiableAt.differentiableWithinAt)
 
     intro y hy
     have hy' := interior_subset hy
@@ -381,11 +371,9 @@ theorem c20_quadratic_drop
     apply antitoneOn_of_deriv_nonpos
       (convex_Icc a r)
       (fun y hy =>
-        (hQ y (hR hy)).
-          continuousAt.continuousWithinAt)
+        (hQ y (hR hy)).continuousAt.continuousWithinAt)
       (fun y hy =>
-        (hQ y (hR (interior_subset hy))).
-          differentiableAt.differentiableWithinAt)
+        (hQ y (hR (interior_subset hy))).differentiableAt.differentiableWithinAt)
 
     intro y hy
     have hy' := interior_subset hy
@@ -444,16 +432,14 @@ theorem c20_vertical_drop
   have hw (y : ℝ) :
       HasDerivAt W I (y : ℂ) := by
     convert
-      (((hasDerivAt_id' (y : ℂ)).
-        const_mul I).const_add (x : ℂ))
+      (((hasDerivAt_id' (y : ℂ)).const_mul I).const_add (x : ℂ))
       using 1 <;> simp [W] <;> ring
 
   have hd₁ (y : ℝ) (hy : y ∈ Icc l r) :
       HasDerivAt f (f₁ y) y := by
 
     have hh :=
-      ((hS y hy).differentiableAt.hasDerivAt.
-        comp (y : ℂ) (hw y)).real_of_complex
+      ((hS y hy).differentiableAt.hasDerivAt.comp (y : ℂ) (hw y)).real_of_complex
 
     simpa [f,f₁,W,cartPoint] using hh
 
@@ -461,10 +447,7 @@ theorem c20_vertical_drop
       HasDerivAt f₁ (f₂ y) y := by
 
     have hh :=
-      (((hS y hy).deriv.
-        differentiableAt.hasDerivAt.
-          comp (y : ℂ) (hw y)).
-            mul_const I).real_of_complex
+      (((hS y hy).deriv.differentiableAt.hasDerivAt.comp (y : ℂ) (hw y)).mul_const I).real_of_complex
 
     simpa [f₁,f₂,W,cartPoint,
       Complex.mul_re,Complex.mul_im] using hh
@@ -545,9 +528,7 @@ def c20Ring
     (c14Window q a ∪
       c14Window q (-a))ᶜ
 
-/-- Literal remote mass on a bounded ring.
-
-Works with either signed saddle a. The phase
+/-- Literal remote mass on a bounded ring.Works with either signed saddle a. The phase
 drop is supplied by c20_vertical_drop, or by
 reflection of that result on the lower half. -/
 theorem c20_literal_ring_mass
