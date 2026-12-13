@@ -26,12 +26,15 @@ jobs:
           - lane: ES0
             module: Nuttall.DeficitIISaddleRealEpsDerivative
             declarations: Nuttall.DeficitII.d40_real_eps_derivative
-          - lane: EA0
-            module: Nuttall.DeficitIIGaussianAbsoluteLower
-            declarations: Nuttall.DeficitII.c45_literal_amplitude_lower Nuttall.DeficitII.c45_small_window_width Nuttall.DeficitII.c45_upper_vertical_rate_cap Nuttall.DeficitII.c45_upper_absolute_lower
           - lane: EA1
             module: Nuttall.DeficitIIGaussianAbsoluteUpper
             declarations: Nuttall.DeficitII.c45_upper_absolute_upper
+          - lane: EA2
+            module: Nuttall.DeficitIINormalizedTransitionBudget
+            declarations: Nuttall.DeficitII.c46UpperTransition Nuttall.DeficitII.c46_transition_cover Nuttall.DeficitII.c46_upper_transition_receipt
+          - lane: EA3
+            module: Nuttall.DeficitIIExteriorRelativeBudget
+            declarations: Nuttall.DeficitII.c46LowerConstant Nuttall.DeficitII.c46_exp_eight Nuttall.DeficitII.c46_relative_absorption Nuttall.DeficitII.c46_same_window_relative_budget
     steps:
       - uses: actions/checkout@v4
         with:

@@ -195,7 +195,7 @@ theorem d40_real_eps_derivative
 
   exact ⟨hnegative,
     hnegative.trans_lt
-      (neg_lt_zero.mpr (mul_pos hB he))⟩
+      (mul_neg_of_neg_of_pos (neg_lt_zero.mpr hB) he)⟩
 
 end
 end Nuttall.DeficitII

@@ -133,12 +133,7 @@ theorem c45_upper_absolute_upper
           (hQuad y hy)
           (show 0 ≤ (q:ℝ) by positivity)
 
-      change
-        (q:ℝ)*(c13Action e φ
-          (cartPoint xstar y)).re ≤
-          (q:ℝ)*Sstar.re-
-            ((q:ℝ)/(16*K))*(y-ystar)^2
-
+      simp only [β, Complex.ofReal_re]
       exact H.trans_eq (by ring)
 
     unfold ν

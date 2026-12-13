@@ -72,7 +72,7 @@ theorem firstMode_oldK_band_before_completion
     (hRad : ∀ tip, (G.E tip).ρ=ε^8)
     (hAxis : ∀ tip r, r∈Icc 0 G.Q.S →
       (D tip).Z (-(r:ℂ))∈curvedCut b χ)
-    (hSingle : ∀ tip, ∃ v : ℂ,
+    (hSingle : ∀ tip : Bool, ∃ v : ℂ,
       curvedCut b χ ∩
         {z : ℂ | ‖z-cartPoint a
           (if tip then b else -b)‖=ε^8}={v})
@@ -304,7 +304,7 @@ theorem firstMode_oldK_band_before_completion
     have hkK : k∈curvedCut b χ := by
       change k.im∈Icc (-b) b ∧ k.re=χ k.im
       simp only [k,cartPoint_re,cartPoint_im]
-      exact ⟨hg.1,rfl⟩
+      exact ⟨hg.1,True.intro⟩
 
     -- Circle contacts are calendar events,
     -- never regular points of this band.

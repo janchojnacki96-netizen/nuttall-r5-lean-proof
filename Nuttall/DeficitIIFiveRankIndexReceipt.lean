@@ -147,7 +147,7 @@ theorem eventually_a56_five_rank_indices
     _ ≤ _ := abs_add_le _ _
     _ ≤ 1/(q:ℝ)+4/(q:ℝ) := by
       rw [hPrev]
-      exact add_le_add_left hNear _
+      exact add_le_add (le_refl _) hNear
     _ = _ := by ring
 
 end
