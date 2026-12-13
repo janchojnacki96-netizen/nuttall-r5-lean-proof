@@ -59,7 +59,7 @@ theorem d38_joint_phase_flat
             (Y+v • U,(0:ℂ))) 0) := by
       simpa only [zero_smul,add_zero] using hD
 
-    have H := hD'.comp_hasDerivAt (g := fun v : ℂ => (Y + v • U, (0:ℂ))) 0 hpath
+    have H := hD'.comp_hasDerivAt (f := fun v : ℂ => (Y + v • U, (0:ℂ))) 0 hpath
 
     change HasDerivAt
       (fun v : ℂ =>

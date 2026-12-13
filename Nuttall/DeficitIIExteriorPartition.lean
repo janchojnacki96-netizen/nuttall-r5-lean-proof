@@ -331,13 +331,13 @@ theorem c43_full_partition
 
     linarith only [hy,J,hVsmall]
 
-  simpa only [
-    inter_eq_left.mpr hMid,
-    inter_eq_left.mpr hInt,
-    inter_eq_left.mpr hFar]
-    using
-      c43_exact_partition
-        q e b V B r₀ ystar hb
+  have H := c43_exact_partition q e b V B r₀ ystar hb
+  dsimp only at H
+  change Icc (-b) b ⊆ c43Remainder q ystar at hMid
+  change c38IntermediateSet b e V ⊆ c43Remainder q ystar at hInt
+  change c37FarSet b ⊆ c43Remainder q ystar at hFar
+  rw [inter_eq_left.mpr hMid, inter_eq_left.mpr hInt, inter_eq_left.mpr hFar] at H
+  exact H
 
 /-- Transfer an integrable piece through
 reflection of the parameter and conjugation
@@ -415,6 +415,7 @@ theorem c43_reflect_abs_mass
 
       intro y hy
 
+      change ‖ν y‖ = ‖ν (-y)‖
       rw [hRefL y hy,Complex.norm_conj]
 
     _ = ∫ y in U, ‖ν y‖ :=

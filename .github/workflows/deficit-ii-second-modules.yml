@@ -14,27 +14,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BA2
-            module: Nuttall.DeficitIIFirstModeOldKInsideTransfer
-            declarations: Nuttall.DeficitII.firstMode_stopped_inside_K_common_banks_of_labels
-          - lane: AA4
-            module: Nuttall.DeficitIISameCutCentralMass
-            declarations: Nuttall.DeficitII.a51_central_mass_from_decay
-          - lane: AA5
-            module: Nuttall.DeficitIISamePairCentralMass
-            declarations: Nuttall.DeficitII.eventually_a51_same_pair_central_mass
-          - lane: ER1
-            module: Nuttall.DeficitIISaddlePhaseGermSlopes
-            declarations: Nuttall.DeficitII.d38_joint_phase_flat Nuttall.DeficitII.d38_action_germ_slopes
-          - lane: EP0
-            module: Nuttall.DeficitIIPhysicalAnalyticBranch
-            declarations: Nuttall.DeficitII.d35_physical_analytic_branch
           - lane: EQ0
             module: Nuttall.DeficitIICentralPhysicalIVT
             declarations: Nuttall.DeficitII.d36_uniform_physical_ivt
+          - lane: ER1
+            module: Nuttall.DeficitIISaddlePhaseGermSlopes
+            declarations: Nuttall.DeficitII.d38_joint_phase_flat Nuttall.DeficitII.d38_action_germ_slopes
           - lane: DS4
             module: Nuttall.DeficitIIExteriorPartition
             declarations: Nuttall.DeficitII.c43_lower_remote_eq Nuttall.DeficitII.c43_exact_partition Nuttall.DeficitII.c43_full_partition Nuttall.DeficitII.c43_reflect_abs_mass Nuttall.DeficitII.c43_literal_remote_reflection
+          - lane: AA6
+            module: Nuttall.DeficitIIPhysicalNormalizationLower
+            declarations: Nuttall.DeficitII.a52_log_amplitude_transport Nuttall.DeficitII.eventually_a52_same_pair_normalization
+          - lane: ER2
+            module: Nuttall.DeficitIISaddleRealGermFactor
+            declarations: Nuttall.DeficitII.d39_horizontal_jet Nuttall.DeficitII.d39_horizontal_literal Nuttall.DeficitII.d39_cubic_coefficient_analytic Nuttall.DeficitII.d39_physical_real_factor
     steps:
       - uses: actions/checkout@v4
         with:

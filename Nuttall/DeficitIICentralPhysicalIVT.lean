@@ -262,7 +262,7 @@ theorem d36_uniform_physical_ivt
     change dist (a18Parameters S) a18P0 ≤
       L*e at hdist
 
-    have hλ : |lam-1| ≤ L*e := by
+    have hLam : |lam-1| ≤ L*e := by
       have J :=
         (dist_pi_le_iff
           (mul_nonneg hL.le hepos.le)).mp hdist
@@ -275,17 +275,17 @@ theorem d36_uniform_physical_ivt
           (heρ.trans_le hρL)
       nlinarith only [J,hepos.le]
 
-    have hλδ : |lam-1| < δ :=
-      hλ.trans_lt hLe
+    have hLamδ : |lam-1| < δ :=
+      hLam.trans_lt hLe
 
-    have hλquarter : |lam-1| < 1/4 :=
-      hλδ.trans_le (min_le_right _ _)
+    have hLamquarter : |lam-1| < 1/4 :=
+      hLamδ.trans_le (min_le_right _ _)
 
     have hlam0 : 0 < lam := by
-      linarith only [(abs_lt.mp hλquarter).1]
+      linarith only [(abs_lt.mp hLamquarter).1]
 
     have hlam1 : lam ≤ 4/3 := by
-      linarith only [(abs_lt.mp hλquarter).2]
+      linarith only [(abs_lt.mp hLamquarter).2]
 
     have hp : (e,lam) ∈
         ball ((0,1):TempoParam) η := by
@@ -298,7 +298,7 @@ theorem d36_uniform_physical_ivt
           (hρδ.trans (min_le_left _ _)))
         (by
           rw [Real.dist_eq]
-          exact hλδ.trans_le (min_le_left _ _))
+          exact hLamδ.trans_le (min_le_left _ _))
 
     obtain ⟨⟨hXa,hPa,hIdent⟩,hPhia⟩ :=
       Hgerm (e,lam) hp
