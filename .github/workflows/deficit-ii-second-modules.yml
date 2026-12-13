@@ -17,15 +17,15 @@ jobs:
           - lane: CC65
             module: Nuttall.DeficitIIFirstModeUpperParallelTestBudget
             declarations: Nuttall.DeficitII.c65_native_upper_parallel_clearance
-          - lane: CC66
-            module: Nuttall.DeficitIIFirstModeUpperParallelNativeEnergy
-            declarations: Nuttall.DeficitII.c66_native_upper_parallel_energy
           - lane: BB62
             module: Nuttall.DeficitIIFirstModeUpperRightCircleFlux
             declarations: Nuttall.DeficitII.firstMode_upper_right_circle_band_flux
-          - lane: CC67
-            module: Nuttall.DeficitIIFirstModeUpperParallelTestNorm
-            declarations: Nuttall.DeficitII.c67_point_test_norm_sq_eq_energy Nuttall.DeficitII.c67_contour_test_norm_sq_eq_energy Nuttall.DeficitII.c67_native_upper_parallel_test_budget
+          - lane: CC68
+            module: Nuttall.DeficitIIFirstModeUpperTurnGeometry
+            declarations: Nuttall.DeficitII.c68_native_upper_turn_geometry
+          - lane: DD63
+            module: Nuttall.DeficitIIPhysicalBetaSzegoReflection
+            declarations: Nuttall.DeficitII.d63_szego_pair Nuttall.DeficitII.d63_physical_beta_szego_reflection
     steps:
       - uses: actions/checkout@v4
         with:

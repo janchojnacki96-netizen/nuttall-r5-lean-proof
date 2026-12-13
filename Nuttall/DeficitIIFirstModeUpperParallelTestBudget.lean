@@ -518,7 +518,7 @@ theorem c65_native_upper_parallel_clearance
         (hParentGap s hs)).ne'
 
   have hMono :=
-    intervalIntegral.integral_mono_on hParentLen
+    intervalIntegral.integral_mono_on (μ := volume) hParentLen
       (hActualC.intervalIntegrable_of_Icc hParentLen)
       (hFc.intervalIntegrable_of_Icc hParentLen)
       (fun s hs => by

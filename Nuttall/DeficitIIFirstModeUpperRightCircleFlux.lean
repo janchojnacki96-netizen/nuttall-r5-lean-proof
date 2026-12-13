@@ -219,7 +219,8 @@ theorem firstMode_upper_right_circle_band_flux
       exact False.elim (not_le_of_gt hPos hn)
 
   have hInvOrd : inv α<inv β := by
-    by_contra! hn
+    refine lt_of_not_ge ?_
+    intro hn
     have he := hMono.monotoneOn
       (Ioo_subset_Icc_self hAβ.1)
       (Ioo_subset_Icc_self hAα.1) hn
@@ -286,10 +287,10 @@ theorem firstMode_upper_right_circle_band_flux
       ContinuousAt (fun z => (Hin z).ofLp k) (P y) ∧
       ContinuousAt (fun z => (Hout z).ofLp k) (P y) := by
     obtain ⟨hc,hS,hPU,hUnit⟩ := hLocal y hy
-    have hPi : ContinuousAt (fun z => (PU z)⁻¹) (P y) :=
-      (physical_matrix_inverse_continuousAt
-        (((Matrix.isUnit_iff_isUnit_det _).1 hUnit).ne_zero))
-          .tendsto.comp hPU.tendsto
+    have hPi : ContinuousAt (fun z => (PU z)⁻¹) (P y) := by
+      have hi := physical_matrix_inverse_continuousAt
+        (((Matrix.isUnit_iff_isUnit_det _).1 hUnit).ne_zero)
+      exact hi.comp hPU
     have hNi : ContinuousAt
         (firstModeOuterModelInv a b d χ) (P y) := by
       apply continuousAt_pi.2
@@ -337,7 +338,7 @@ theorem firstMode_upper_right_circle_band_flux
         (FW ((X mid y:ℂ)+(y:ℂ)*I)-
          FE ((X mid y:ℂ)+(y:ℂ)*I))) (Icc α β) := by
     intro y hy
-    simpa only [hCart] using
+    simpa only [hCart, Pi.mul_def, Pi.sub_def] using
       (hVel y hy).mul ((hNW y hy).sub (hNE y hy))
 
   have hIW := (hVel.mul hNW).intervalIntegrable_of_Icc hαβ.le
