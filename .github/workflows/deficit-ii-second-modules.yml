@@ -14,27 +14,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: EE0
-            module: Nuttall.DeficitIIPhysicalJointNeighborhood
-            declarations: Nuttall.DeficitII.d25_physical_joint_ball Nuttall.DeficitII.eventually_d25_physical_joint_ball
-          - lane: DI0
-            module: Nuttall.DeficitIICentralDensityMeasurable
-            declarations: Nuttall.DeficitII.c30_central_density_measurable
           - lane: AK0
             module: Nuttall.DeficitIISignedUniformLiftedPhase
             declarations: Nuttall.DeficitII.a35_uniform_signed_lifted_phase
-          - lane: BK0
-            module: Nuttall.DeficitIIFirstModeFinalObliqueFlux
-            declarations: Nuttall.DeficitII.firstMode_reflected_negativeOblique_sorted_flux_zero
-          - lane: DK0
-            module: Nuttall.DeficitIICentralMassReceipt
-            declarations: Nuttall.DeficitII.c32_central_mass_receipt
           - lane: DL0
             module: Nuttall.DeficitIIExteriorMultiplierCap
             declarations: Nuttall.DeficitII.c32_exterior_denom_lower Nuttall.DeficitII.c32_exterior_multiplier_cap Nuttall.DeficitII.c32_physical_shifted_multiplier_cap
-          - lane: EF0
-            module: Nuttall.DeficitIIPhysicalPrefactorBudget
-            declarations: Nuttall.DeficitII.d26_joint_prefactor_budget Nuttall.DeficitII.eventually_d26_physical_prefactor_budget
+          - lane: AL0
+            module: Nuttall.DeficitIISignedEndpointLiteralPhase
+            declarations: Nuttall.DeficitII.a36_literal_endpoint_ray
+          - lane: BL0
+            module: Nuttall.DeficitIIFirstModeGrowingSquareDecay
+            declarations: Nuttall.DeficitII.firstModeStoppedH_decay_cocompact Nuttall.DeficitII.firstModeStoppedH_outer_square_flux_tendsto_zero
+          - lane: DM0
+            module: Nuttall.DeficitIIExteriorRootNorm
+            declarations: Nuttall.DeficitII.c33_shifted_root_norm Nuttall.DeficitII.c33_physical_shifted_root_norm
+          - lane: EG0
+            module: Nuttall.DeficitIICentralEndpointMargin
+            declarations: Nuttall.DeficitII.eventually_d27_right_endpoint_margin
     steps:
       - uses: actions/checkout@v4
         with:

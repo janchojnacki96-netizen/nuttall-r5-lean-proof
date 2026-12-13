@@ -125,7 +125,7 @@ theorem c32_exterior_multiplier_cap
 
           norm_num at H
 
-          exact H)
+          simpa only [one_div] using H)
 
     simpa using H
 
@@ -185,6 +185,8 @@ theorem c32_physical_shifted_multiplier_cap
       simp [w,exteriorPhaseRayPoint,H,
         Complex.mul_im,
         abs_of_nonneg (add_nonneg S.b_pos.le ht)]
+    rw [abs_of_nonpos (by linarith only [S.b_pos, ht] : -t + -S.b ≤ 0)]
+    ring
 
   have hx : -(1/16:ℝ) ≤ w.re := by
     rw [hwre]

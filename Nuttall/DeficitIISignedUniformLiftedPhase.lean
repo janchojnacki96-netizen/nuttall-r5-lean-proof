@@ -20,7 +20,7 @@ noncomputable section
 
 set_option autoImplicit false
 
-open private lift_mem_ball_sq liftedTip_data
+open private liftedTip_data
   liftedSheet_clearance liftedG_analyticAt_of_slit
   from Nuttall.DeficitIUniformLiftedPhase
 
@@ -177,7 +177,7 @@ theorem a35_uniform_signed_lifted_phase
       rw [hAi]
       exact hb1
 
-    simpa using
+    simpa only [show (1 / 2 : ℝ) * (1 / 4) = 1 / 8 by norm_num] using
       (liftedSheet_clearance
         (umin:=1/2) (U:=2)
         (bmin:=1) (r:=τ)
@@ -235,6 +235,7 @@ theorem a35_uniform_signed_lifted_phase
 
     intro E
 
+    change ‖c‖ = 2 * S.b at hc
     rw [E,norm_zero] at hc
 
     linarith only [hc,S.b_pos]
