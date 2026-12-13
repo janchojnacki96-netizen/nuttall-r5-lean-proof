@@ -355,7 +355,7 @@ theorem c40_physical_hessian_positive
   have hZero :
       (7/16:ℝ)*‖(0:ℂ)‖ ≤
         ‖((K*e:ℝ):ℂ)‖ := by
-    simp
+    simpa only [norm_zero, mul_zero] using (norm_nonneg (((K*e:ℝ):ℂ)))
 
   have hPoint :=
     (d25_physical_joint_ball

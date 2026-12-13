@@ -107,9 +107,9 @@ theorem d35_physical_parameter_germ :
 
   have hba : AnalyticAt ℝ b p0 := by
     unfold b
-    exact
-      ((hbArg.log
-        (by rw [hu0,hh0]; norm_num)).div_const).rexp'
+    have hp : 0 < 4*u p0*h p0 := by rw [hu0,hh0]; norm_num
+    have hl := hbArg.log hp
+    exact (hl.div_const (2:ℝ)).rexp'
 
   have hcArg :
       AnalyticAt ℝ
@@ -118,9 +118,9 @@ theorem d35_physical_parameter_germ :
 
   have hca : AnalyticAt ℝ c p0 := by
     unfold c
-    exact
-      ((hcArg.log
-        (by rw [hb0]; norm_num)).div_const).rexp'
+    have hp : 0 < 2*b p0 := by rw [hb0]; norm_num
+    have hl := hcArg.log hp
+    exact (hl.div_const (2:ℝ)).rexp'
 
   have lift {f : TempoParam → ℝ}
       (hf : AnalyticAt ℝ f p0) :
@@ -183,7 +183,6 @@ theorem d35_physical_parameter_germ :
   have hUeq :
       scalarU p.2 p.1 (R p) = u p := by
     rw [scalarU_eq_sub,hHscaled]
-    rfl
 
   have hRec : 2/R p = k p := by
     unfold R
@@ -214,7 +213,7 @@ theorem d35_physical_parameter_germ :
     exact S.solve
 
   have hSR : S.R = R p :=
-    (huniq S.R ⟨S.R_pos,hSsolve⟩).trans
+    (huniq S.R ⟨by linarith only [S.R_box.1],hSsolve⟩).trans
       (huniq (R p) ⟨hRpos,hSolve⟩).symm
 
   have hSH : S.h = h p := by
@@ -224,14 +223,13 @@ theorem d35_physical_parameter_germ :
 
   have hSU : S.u = u p := by
     rw [S.u_eq,hSR,hSH]
-    rfl
 
   have hSA : S.a = a p := by
     rw [S.a_eq,hSU,hSH]
-    rfl
 
   have hbPos : 0 < 4*u p*h p := by
-    rw [← hSU,← hSH]
+    have huPos : 0 < u p := by rw [← hSU]; linarith only [S.u_lower]
+    have hhPos : 0 < h p := div_pos hlam hplus
     positivity
 
   have hSB : S.b = b p := by
@@ -243,7 +241,7 @@ theorem d35_physical_parameter_germ :
   have hcEq : c p = Real.sqrt (2*S.b) := by
     unfold c
     rw [← hSB]
-    exact d35_expHalf_eq_sqrt (by positivity)
+    exact d35_expHalf_eq_sqrt (mul_pos (by norm_num) S.b_pos)
 
   simp [Y,c18Params,hSA,hSB,hSU,hSH,hSR,hcEq]
 

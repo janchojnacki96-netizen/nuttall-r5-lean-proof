@@ -490,7 +490,7 @@ theorem firstMode_K_opened_row_ordinary_core_jump
         (𝓝 (![P.eval k*T⁻¹+(Z*T)*E₁,Z*T] :
           Row2)) := by
 
-    simp only [hRow]
+    rw [show S region = _ from funext (hRow region)]
 
     apply tendsto_pi_nhds.mpr
 

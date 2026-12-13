@@ -208,7 +208,7 @@ theorem eventually_a47_physical_log_cost
           hlogq,hloge,hloglo,hPR]⟩
 
   exact ⟨hPne,hPlog,
-    (add_le_add_right hCost Hmax).trans hScale⟩
+    (show |a47LogCost (q:ℝ) e P| + Hmax ≤ 2*Real.log (q:ℝ)+L+Hmax by linarith only [hCost]).trans hScale⟩
 
 end
 end Nuttall.DeficitII
