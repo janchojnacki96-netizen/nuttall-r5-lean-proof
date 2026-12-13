@@ -438,4 +438,9 @@ Audyt 8aac356 (Lean, niezależny import i wyłącznie aksjomaty standardowe):
 - **A45 · INTEGRATED** `DeficitIICorrectionGraphHandoff`: `a45_c28_graph_data`, `a45_correction_displacement`, `a45_correction_middle_geometry`; dokładne przesunięcie grafu korekty względem cięcia; miejsce rzeczywistych siodeł pozostaje osobne. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49088000189/job/150997860922).
 - **D33 · INTEGRATED** `DeficitIISaddlePhysicalComposition`: `d33_physical_saddle_composition`; wspólna fizyczna gałąź siodła i osłona akcji; bez znaków na końcach. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49088000189/job/150997860720).
 
+Audyt 8772fd4 (Lean, niezależny import i wyłącznie aksjomaty standardowe):
+- **B41 · INTEGRATED** `DeficitIIFirstModeOldKLiteralBanks`: `firstModeY₂_regular_K_ordinary_banks`, `firstMode_oldK_sorted_literal_banks`; literalne brzegi Y₂ starego K i ślady Szegő, bez pełnego skoku H. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49089375329/job/151002159464).
+- **C38 · INTEGRATED** `DeficitIIIntermediateLiteralMass`: `c38_intermediate_literal_mass`, `c38_exp_cubic`; całkowa masa przedziału pośredniego z rzeczywistą normalizacją i lokalną mierzalnością jako przesłankami. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49089375329/job/151002159431).
+- **D34 · INTEGRATED** `DeficitIICentralPhysicalSigns`: `d34_physical_endpoint_signs`; przeciwne znaki log-amplitudy na fizycznych końcach pod przesłankami regularnego prefaktora; bez ciągłości i świadectwa (22). [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49089375329/job/151002159156).
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
