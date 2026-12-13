@@ -451,5 +451,6 @@ Audyt 6251cc9 (Lean, niezależny import i wyłącznie aksjomaty standardowe):
 Audyt c90c67b (Lean, niezależny import i wyłącznie aksjomaty standardowe):
 - **A47a · INTEGRATED** `DeficitIIPhysicalLogAmplitudeBudget`: `eventually_a47_physical_log_cost`; jednostajna osłona logarytmicznej normalizacji; nie daje dostrojonego zera amplitudy. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49093586836/job/151015384360).
 - **C40 · INTEGRATED** `DeficitIINearRingHessian`: `c40_literal_second_at_lift`, `c40_joint_H_caps`, `c40_physical_hessian_positive`; druga pochodna na literalnym odcinku i dodatnia osłona hesjanu przy jawnych przesłankach; bez oszacowania masy. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49093586836/job/151015384327).
+- **B43 · INTEGRATED** `DeficitIIFirstModeSignedKBankGauges`: `signed_K_tendsto_exp_gauge_of_root`, `firstMode_K_opened_row_ordinary_core_jump`; podpisane granice czynnika i skok faktycznie otwartego wiersza na regularnym K. Nie wynika jeszcze skok całego H. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49093586836/job/151015384104).
 
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
