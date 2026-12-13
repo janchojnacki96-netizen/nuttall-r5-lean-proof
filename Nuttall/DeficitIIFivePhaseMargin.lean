@@ -229,11 +229,9 @@ theorem eventually_d57_phase_margin
 
         field_simp [hB.ne'] <;> ring
 
-  have hδD : δ ≤ D :=
-    hδ.trans
-      (by simpa only [mul_one] using
-        mul_le_mul_of_nonneg_left
-          he₀1 hD.le)
+  have hδD : δ ≤ D := by
+    have H : D * e₀ ≤ D * (1 : ℝ) := mul_le_mul_of_nonneg_left he₀1 hD.le
+    exact hδ.trans (H.trans_eq (mul_one D))
 
   -- D54 phase error divided by q.
   have hPhaseBudget :

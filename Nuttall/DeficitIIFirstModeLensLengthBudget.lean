@@ -13,6 +13,8 @@ open scoped BigOperators
 
 noncomputable section
 
+set_option maxHeartbeats 1500000
+
 /-- Uniform cell-length constant from
 the existing endpoint and radial charts. -/
 def c60LengthConstant
@@ -211,13 +213,11 @@ theorem c60_native_lip_length_budget
           ((stop.E tip).collar j).len
             ≤ Cℓ*ρ
 
-        have H := (stop.E tip).len_bound j
-
-        rw [hRadius tip] at H
-
-        exact H.trans
-          (mul_le_mul_of_nonneg_right
-            (hFrame tip) hρ.le)
+        calc
+          ((stop.E tip).collar j).len ≤
+              (stop.E tip).C * (stop.E tip).ρ := (stop.E tip).len_bound j
+          _ = (stop.E tip).C * ρ := congrArg (fun t : ℝ => (stop.E tip).C * t) (hRadius tip)
+          _ ≤ Cℓ * ρ := mul_le_mul_of_nonneg_right (hFrame tip) hρ.le
 
     · rcases j with ⟨tip,par⟩|j
 
@@ -244,7 +244,7 @@ theorem c60_native_lip_length_budget
           (D8StoppedArcIndex
             stop.E stop.N stop.R):ℝ)*
               (Cℓ*ρ) := by
-      simp [nsmul_eq_mul]
+      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
     _ ≤ (C₀/ρ)*(Cℓ*ρ) :=
       mul_le_mul_of_nonneg_right

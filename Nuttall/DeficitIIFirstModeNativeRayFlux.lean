@@ -169,7 +169,7 @@ theorem firstMode_native_ray_band_flux
     rw [hTip,hRad,hOut]
     cases tip <;>
       simp [cartPoint,Complex.add_im,
-        Complex.mul_im, ← Complex.ofReal_pow] <;> ring
+        Complex.mul_im] <;> ring
 
   have hTan (s : ℝ) (hs : s∈A.support) :
       A.tangent s=(G.E tip).o := by
@@ -485,8 +485,11 @@ theorem firstMode_native_ray_band_flux
         (FW ((X mid y:ℂ)+(y:ℂ)*I)-
          FE ((X mid y:ℂ)+(y:ℂ)*I))) (Icc α β) := by
     intro y hy
-    simpa only [hCart] using
+    have H : ContinuousWithinAt
+        (fun t : ℝ => ((X₁ mid t:ℂ)+I)*(FW (P t)-FE (P t)))
+        (Icc α β) y :=
       (hVel y hy).mul ((hNW y hy).sub (hNE y hy))
+    simpa only [hCart] using H
 
   have hIW := (hVel.mul hNW).intervalIntegrable_of_Icc
     hαβ.le
