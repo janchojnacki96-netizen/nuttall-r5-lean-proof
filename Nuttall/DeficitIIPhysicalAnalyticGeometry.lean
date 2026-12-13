@@ -108,7 +108,8 @@ theorem d35_physical_parameter_germ :
   have hba : AnalyticAt ℝ b p0 := by
     unfold b
     have hp : 0 < 4*u p0*h p0 := by rw [hu0,hh0]; norm_num
-    have hl := hbArg.log hp
+    have hl : AnalyticAt ℝ (fun p => Real.log (4*u p*h p)) p0 :=
+      (Real.analyticAt_log hp.ne').comp hbArg
     exact (hl.div_const (2:ℝ)).rexp'
 
   have hcArg :
@@ -119,7 +120,8 @@ theorem d35_physical_parameter_germ :
   have hca : AnalyticAt ℝ c p0 := by
     unfold c
     have hp : 0 < 2*b p0 := by rw [hb0]; norm_num
-    have hl := hcArg.log hp
+    have hl : AnalyticAt ℝ (fun p => Real.log (2*b p)) p0 :=
+      (Real.analyticAt_log hp.ne').comp hcArg
     exact (hl.div_const (2:ℝ)).rexp'
 
   have lift {f : TempoParam → ℝ}

@@ -182,9 +182,13 @@ theorem eventually_a48_same_window_safe_slab
 
     apply abs_le.mpr
 
-    exact ⟨
-      by linarith only [hwin.1,hrwin.2],
-      by linarith only [hwin.2,hrwin.1]⟩
+    constructor
+    · calc
+        -(20/(q:ℝ)) = (ec - 10/(q:ℝ)) - (ec + 10/(q:ℝ)) := by ring
+        _ ≤ e - er := sub_le_sub hwin.1 hrwin.2
+    · calc
+        e - er ≤ (ec + 10/(q:ℝ)) - (ec - 10/(q:ℝ)) := sub_le_sub hwin.2 hrwin.1
+        _ = 20/(q:ℝ) := by ring
 
   have hMove : |S.a-Sr.a| ≤ 60/(q:ℝ) := by
 
@@ -228,7 +232,7 @@ theorem eventually_a48_same_window_safe_slab
       abs_sub_comm er e]
 
     calc
-      _ ≤ |e-er|*3 :=
+      _ ≤ |e-er| *3 :=
         mul_le_mul_of_nonneg_left
           hFac (abs_nonneg _)
       _ ≤ (20/(q:ℝ))*3 :=

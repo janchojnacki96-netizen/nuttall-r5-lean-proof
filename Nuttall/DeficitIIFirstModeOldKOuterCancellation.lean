@@ -390,7 +390,7 @@ theorem firstMode_K_outer_raw_common_banks
 
   obtain ⟨Np,Nm,hNp,hNm,hNpi,hNmi,
     hPd,hMd,hNJ⟩ :=
-    firstMode_K_outer_model_ordinary_banks HS hy
+    firstMode_K_outer_model_ordinary_banks (V := V) HS hy
 
   have hPd₀ : Np.det ≠ 0 := by
     rw [hPd]

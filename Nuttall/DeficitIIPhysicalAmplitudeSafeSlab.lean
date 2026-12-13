@@ -135,15 +135,13 @@ theorem a47_same_pair_safe_slab
     have hAction :
         AS.re ≤ (B^3/48)*e^4 := by
 
-      apply (mul_le_mul_left₀ hq).mp
-      nlinarith only [hScaled]
+      by_contra! hbad
+      have H := mul_lt_mul_of_pos_left hbad hq
+      nlinarith only [hScaled, H]
 
-    apply (mul_le_mul_left₀
-      (mul_pos hB he)).mp
-
-    nlinarith only [
-      (abs_le.mp hActS).1,
-      hAction,hErr]
+    by_contra! hbad
+    have H := mul_lt_mul_of_pos_left hbad (mul_pos hB he)
+    nlinarith only [(abs_le.mp hActS).1, hAction, hErr, H]
 
   · intro hSafeS
 
