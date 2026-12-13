@@ -199,4 +199,10 @@ Wszystkie poniższe moduły skompilowano z osobnym importem, `#check`, `#print` 
 | CV2 | `DeficitIISaddleTransitionMass`: `c19_remoteBand_measurable`, `c19_bounded_piece_integral`, `c19_transition_remote_mass` | INTEGRATED. Całkowe ograniczenie masy poza oknami na ograniczonym pasie przejściowym, przy jawnych założeniach profilu i amplitudy; nie całe skrzydła. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49057276523/job/150900302621) |
 | DQ2 | `DeficitIISaddlePrefactorGerm`: `tempoPrefactor_normalization`, `tempoPrefactor_szegoRatio_base`, `tempoPrefactor_regular_germ` | INTEGRATED. Normalizacja, bazowa wartość Szegő i analityczny prefaktor z jawnych przesłanek trzech czynników; literalna identyfikacja (19) jeszcze osobno. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49057276523/job/150900302641) |
 
+### 13 grudnia, 04:05 CET — usunięcie sztucznego brzegu Airy’ego
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.B19c (BW0) | `DeficitIIFirstModeObliqueFlux`: `firstMode_upperOblique_sorted_common_banks`, `b19c_trimmed_band_flux_without_edge`, `b19c_same_band_horizontal_slice_cancel` | INTEGRATED. W obrębie regularnego przyciętego pasa wspólny germ daje równe ślady dwóch ścisłych stron, zerowy wkład górnego ukośnego promienia i anulowanie sztucznego przekroju poziomego. Hipotezy pozostałych ścian i całkowalności są jawne; nie jest to reprezentacja całego konturu. [Kompilacja, osobny import, #check, #print i standardowe aksjomaty](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49058567040/job/150904480808) na `9067c86d9395fbd7b77819f9d551ac7b91685552`. |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
