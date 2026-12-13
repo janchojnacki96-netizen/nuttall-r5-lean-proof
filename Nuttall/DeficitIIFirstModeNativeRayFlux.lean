@@ -491,11 +491,13 @@ theorem firstMode_native_ray_band_flux
       (hVel y hy).mul ((hNW y hy).sub (hNE y hy))
     simpa only [hCart] using H
 
-  have hIW := (hVel.mul hNW).intervalIntegrable_of_Icc
-    hαβ.le
+  have hIW : IntervalIntegrable
+      ((fun y : ℝ => (X₁ mid y:ℂ)+I) * (fun y => FW (P y))) volume α β :=
+    (hVel.mul hNW).intervalIntegrable_of_Icc hαβ.le
 
-  have hIE := (hVel.mul hNE).intervalIntegrable_of_Icc
-    hαβ.le
+  have hIE : IntervalIntegrable
+      ((fun y : ℝ => (X₁ mid y:ℂ)+I) * (fun y => FE (P y))) volume α β :=
+    (hVel.mul hNE).intervalIntegrable_of_Icc hαβ.le
 
   -- Existing Part I signed native substitution.
 

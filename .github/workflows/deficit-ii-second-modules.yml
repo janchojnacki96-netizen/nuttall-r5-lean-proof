@@ -17,9 +17,12 @@ jobs:
           - lane: BB58
             module: Nuttall.DeficitIIFirstModeNativeRayFlux
             declarations: Nuttall.DeficitII.firstMode_native_ray_band_flux
-          - lane: DD57
-            module: Nuttall.DeficitIIFivePhaseMargin
-            declarations: Nuttall.DeficitII.d57_phase_radius_bounds Nuttall.DeficitII.eventually_d57_phase_margin Nuttall.DeficitII.d57_retain_cover_witness
+          - lane: CC61
+            module: Nuttall.DeficitIIFirstModeFullForcing
+            declarations: Nuttall.DeficitII.c61_assemble_forcing Nuttall.DeficitII.c61_full_forcing_budget
+          - lane: DD58
+            module: Nuttall.DeficitIISameRankAmplitudeTuning
+            declarations: Nuttall.DeficitII.d58_same_rank_amplitude_tuning
     steps:
       - uses: actions/checkout@v4
         with:
