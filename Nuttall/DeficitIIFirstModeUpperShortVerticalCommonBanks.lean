@@ -27,12 +27,14 @@ set_option autoImplicit false
 
 set_option maxHeartbeats 3200000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- Actual upper short vertical: the old source
-    jump and the exit shear cancel on the same
-    physical ordinary filters. -/
-theorem firstMode_upper_short_vertical_common_banks
+/-- Exact matrix banks of the literal upper
+    short-vertical parametrix.
+
+    Independent of the homogeneous source row.
+    The actual sector and exit wedge are retained. -/
+theorem firstMode_upper_short_vertical_parametrix_banks
     (G : D10ActualStoppedContour)
-    {q p : ℕ}
+    {q : ℕ}
     {a b u h R lam d ε t Xr L η B K r
       dlo dhi μ : ℝ}
     {χ : ℝ → ℝ} {W : Set ℂ}
@@ -42,25 +44,15 @@ theorem firstMode_upper_short_vertical_common_banks
       G.Q.R G.Q.S dlo dhi G.Q.K)
     (C : Chart G.Q (cartPoint a b)
       (G.F true) F₁ F₂ D.Z D.Z₁ 1)
-    (c : Fin p → ℂ)
     (HS : SzegoLocalTubeData
       a b Xr L η B K χ (deriv χ)
       (firstModeLog d)
       (physicalCutTube (curvedCut b χ) r)
       (firstModeLogDomain d) W)
-    (hq : 0<q) (hu : 0<u)
-    (hh : 0<h) (hd : 0<d)
-    (ha : a=u-h) (hb₂ : b^2=4*u*h)
-    (hDegree : (q:ℝ)*lam=(p:ℝ))
-    (hR : 2/R=1+ε*(Real.log u+1-
-      (9/4-2*Real.log 2)))
-    (hI : Integrable
-      (firstModeSourceDensity q p a b d ε χ c))
+    (hq : 0<q)
+    (hu : 0<u)
+    (hd : 0<d)
     (ht : t∈Ioo 0 (ε^8))
-    (hTip : (G.E true).chart.tip=cartPoint a b)
-    (hRad : (G.E true).ρ=ε^8)
-    (hOther : (G.E false).ρ<
-      ‖cartPoint a (b+t)-(G.E false).chart.tip‖)
     (hTube : ε^8≤r)
     (hdhi : 0<dhi)
     (hρR : 2*ε^8≤G.Q.R)
@@ -72,31 +64,42 @@ theorem firstMode_upper_short_vertical_common_banks
 
     let w := cartPoint a (b+t)
 
-    let ell :=
-      upperVerticalGConstant a u h R lam ε
+    let φ := fun z =>
+      phaseWithRoot a u h R lam ε z
+        (curvedRoot a b χ z)
 
-    let H := fun z => (firstModeStoppedH
-      G q p a b u h R lam d ε (ε^8)
-      χ c ell z).ofLp
+    let coeff := fun z =>
+      d7ExitCoefficient
+        (firstModePrefactor d z) (φ z) (q:ℝ)
 
-    ∃ v : Row2,
-      Tendsto H (𝓝[{z : ℂ | z.re<a}] w) (𝓝 v) ∧
-      Tendsto H (𝓝[{z : ℂ | a<z.re}] w) (𝓝 v) := by
+    let PU := firstModeUpperCircleValue
+      (q:ℝ) (ε^8) a b d χ (G.F true) φ
+
+    ‖w-cartPoint a b‖=t ∧
+
+    (∀ᶠ z in 𝓝 w,
+      endpointCircleLensRegion true
+        (G.F true z)=none) ∧
+
+    (∃ Pp Pm : Mat,
+
+      Tendsto PU
+        (𝓝[{z : ℂ | z.re<a}] w) (𝓝 Pp) ∧
+
+      Tendsto PU
+        (𝓝[{z : ℂ | a<z.re}] w) (𝓝 Pm) ∧
+
+      Pp=Pm*upper (coeff w) ∧
+
+      Pp.det≠0 ∧ Pm.det≠0) := by
 
   classical
-  intro w ell H
+  intro w φ coeff PU
 
   let west := 𝓝[{z : ℂ | z.re<a}] w
   let east := 𝓝[{z : ℂ | a<z.re}] w
+
   let chart := G.F true
-
-  let φ := fun z =>
-    phaseWithRoot a u h R lam ε z
-      (curvedRoot a b χ z)
-
-  let coeff := fun z =>
-    d7ExitCoefficient
-      (firstModePrefactor d z) (φ z) (q:ℝ)
 
   let ζ := fun z =>
     (((q:ℝ)^(2/3:ℝ):ℝ):ℂ)*chart z
@@ -106,12 +109,6 @@ theorem firstMode_upper_short_vertical_common_banks
       (firstModeOuterUnit a b d χ z)
       (firstModeHalfWeightUnit d z)
       .lowerRight (ζ z) (ζ z).arg
-
-  let PU := firstModeUpperCircleValue
-    (q:ℝ) (ε^8) a b d χ chart φ
-
-  let S := firstModeLensRow none
-    q p a b u h R lam d ε χ c ell
 
   have hρ := ht.1.trans ht.2
   have hb := HS.graph.height_pos
@@ -349,6 +346,101 @@ theorem firstMode_upper_short_vertical_common_banks
     rw [d7ExitShear_det,mul_one]
     exact hDet
 
+  exact ⟨hNorm,
+    hDispatch.mono (fun _ hz => hz.1),
+    base w*upper (coeff w),
+    base w,
+    hPW,hPE,rfl,hDetW,hDet⟩
+
+set_option maxHeartbeats 3200000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- Actual upper short vertical: the old source
+    jump and the exit shear cancel on the same
+    physical ordinary filters. -/
+theorem firstMode_upper_short_vertical_common_banks
+    (G : D10ActualStoppedContour)
+    {q p : ℕ}
+    {a b u h R lam d ε t Xr L η B K r
+      dlo dhi μ : ℝ}
+    {χ : ℝ → ℝ} {W : Set ℂ}
+    {Lc F₁ F₂ : ℂ → ℂ}
+    (D : PhysicalEndpointInverseCertificate
+      (cartPoint a b) Lc
+      G.Q.R G.Q.S dlo dhi G.Q.K)
+    (C : Chart G.Q (cartPoint a b)
+      (G.F true) F₁ F₂ D.Z D.Z₁ 1)
+    (c : Fin p → ℂ)
+    (HS : SzegoLocalTubeData
+      a b Xr L η B K χ (deriv χ)
+      (firstModeLog d)
+      (physicalCutTube (curvedCut b χ) r)
+      (firstModeLogDomain d) W)
+    (hq : 0<q) (hu : 0<u)
+    (hh : 0<h) (hd : 0<d)
+    (ha : a=u-h) (hb₂ : b^2=4*u*h)
+    (hDegree : (q:ℝ)*lam=(p:ℝ))
+    (hR : 2/R=1+ε*(Real.log u+1-
+      (9/4-2*Real.log 2)))
+    (hI : Integrable
+      (firstModeSourceDensity q p a b d ε χ c))
+    (ht : t∈Ioo 0 (ε^8))
+    (hTip : (G.E true).chart.tip=cartPoint a b)
+    (hRad : (G.E true).ρ=ε^8)
+    (hOther : (G.E false).ρ<
+      ‖cartPoint a (b+t)-(G.E false).chart.tip‖)
+    (hTube : ε^8≤r)
+    (hdhi : 0<dhi)
+    (hρR : 2*ε^8≤G.Q.R)
+    (hρS : G.Q.U*(2*ε^8)≤G.Q.S)
+    (hSmall : G.Q.K*(2*ε^8)≤G.Q.V⁻¹/8)
+    (hμ : 0<μ)
+    (hAxis : μ*‖D.Z₁ 0‖≤(-D.Z₁ 0).re)
+    (hAngle : G.Q.K*(2*ε^8)<μ/G.Q.V) :
+
+    let w := cartPoint a (b+t)
+
+    let ell :=
+      upperVerticalGConstant a u h R lam ε
+
+    let H := fun z => (firstModeStoppedH
+      G q p a b u h R lam d ε (ε^8)
+      χ c ell z).ofLp
+
+    ∃ v : Row2,
+      Tendsto H (𝓝[{z : ℂ | z.re<a}] w) (𝓝 v) ∧
+      Tendsto H (𝓝[{z : ℂ | a<z.re}] w) (𝓝 v) := by
+
+  classical
+  intro w ell H
+
+  let west := 𝓝[{z : ℂ | z.re<a}] w
+  let east := 𝓝[{z : ℂ | a<z.re}] w
+  let chart := G.F true
+
+  let φ := fun z =>
+    phaseWithRoot a u h R lam ε z
+      (curvedRoot a b χ z)
+
+  let coeff := fun z =>
+    d7ExitCoefficient
+      (firstModePrefactor d z) (φ z) (q:ℝ)
+
+  let PU := firstModeUpperCircleValue
+    (q:ℝ) (ε^8) a b d χ chart φ
+
+  let S := firstModeLensRow none
+    q p a b u h R lam d ε χ c ell
+
+  obtain ⟨hNorm,hTag,hMatrices⟩ :=
+    firstMode_upper_short_vertical_parametrix_banks
+      (q:=q) (h:=h) (R:=R)
+      (lam:=lam) (ε:=ε) (t:=t)
+      G D C HS hq hu hd ht hTube hdhi
+      hρR hρS hSmall hμ hAxis hAngle
+
+  obtain ⟨Pp,Pm,hPW,hPE,hPJ,hDetW,hDet⟩ :=
+    hMatrices
+
   -- B49: source banks, with the original coefficient c.
 
   obtain ⟨Sp,Sm,hSp,hSm,hSJ⟩ :=
@@ -364,7 +456,7 @@ theorem firstMode_upper_short_vertical_common_banks
 
   obtain ⟨v,hW,hE⟩ :=
     d8ActualK_common_weighted_S_P_limits
-      hSp hSm hPW hPE hSJ' rfl hDetW hDet
+      hSp hSm hPW hPE hSJ' hPJ hDetW hDet
 
   have hIn :
       ‖w-(G.E true).chart.tip‖<(G.E true).ρ := by
@@ -378,9 +470,10 @@ theorem firstMode_upper_short_vertical_common_banks
   have hInN := (show ContinuousAt (fun z : ℂ => ‖z-(G.E true).chart.tip‖) w from hInCont.continuousAt).tendsto.eventually (Iio_mem_nhds hIn)
   have hOutN := (show ContinuousAt (fun z : ℂ => ‖z-(G.E false).chart.tip‖) w from hOutCont.continuousAt).tendsto.eventually (Ioi_mem_nhds hOther)
 
-  have hLiteral : H =ᶠ[𝓝 w] (fun z => S z ᵥ* (PU z)⁻¹) := by
+  have hLiteral :
+      H =ᶠ[𝓝 w] (fun z => S z ᵥ* (PU z)⁻¹) := by
 
-    filter_upwards [hInN,hOutN,hDispatch]
+    filter_upwards [hInN,hOutN,hTag]
       with z hzIn hzOut hz
 
     simp only [H,firstModeStoppedH,
@@ -392,7 +485,7 @@ theorem firstMode_upper_short_vertical_common_banks
       q p a b u h R lam d ε χ c ell z ᵥ*
       (PU z)⁻¹=_
 
-    rw [hz.1]
+    rw [hz]
 
   have hwEq : (fun z => S z ᵥ* (PU z)⁻¹) =ᶠ[west] H :=
     hLiteral.symm.filter_mono nhdsWithin_le_nhds

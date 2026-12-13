@@ -20,12 +20,15 @@ jobs:
           - lane: CC50
             module: Nuttall.DeficitIIActualExteriorMass
             declarations: Nuttall.DeficitII.c50_exterior_union Nuttall.DeficitII.c50_actual_exterior_mass
-          - lane: EH5
-            module: Nuttall.DeficitIIAmplitudeDominanceScale
-            declarations: Nuttall.DeficitII.eventually_d45_amplitude_dominance
-          - lane: EH4
-            module: Nuttall.DeficitIISaddleSignedAmplitudeSlopes
-            declarations: Nuttall.DeficitII.d44_exact_signed_H_slopes
+          - lane: BB2
+            module: Nuttall.DeficitIIFirstModeUpperShortVerticalCommonBanks
+            declarations: Nuttall.DeficitII.firstMode_upper_short_vertical_parametrix_banks Nuttall.DeficitII.firstMode_upper_short_vertical_common_banks
+          - lane: AA16
+            module: Nuttall.DeficitIILiteralUpperWindowAssembly
+            declarations: Nuttall.DeficitII.eventually_a61_literal_upper_window
+          - lane: EH6
+            module: Nuttall.DeficitIINeighboringAmplitudeIdentity
+            declarations: Nuttall.DeficitII.d46_neighboring_amplitude_identity
     steps:
       - uses: actions/checkout@v4
         with:

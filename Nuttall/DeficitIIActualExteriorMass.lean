@@ -89,7 +89,9 @@ theorem c50_exterior_union
         -y ∈ c43Remainder q ystar at H
 
     exact ⟨
-      by simpa only [abs_neg] using H.1,
+      by
+        change b < |y|
+        simpa only [abs_neg] using H.1,
       (c43_remainder_neg_mem
         q ystar y).mp H.2⟩
 
@@ -319,7 +321,7 @@ theorem c50_actual_exterior_mass
         ((q:ℝ)*e/1920)
         hC hMeasF
         (fun y hy => by
-          simpa only [neg_div,neg_mul]
+          simpa only [ν,a51CentralDensity,xstar,neg_div,neg_mul]
             using hCap y hy)
 
     simpa only [c44Receipt,Bf,neg_div,neg_mul]

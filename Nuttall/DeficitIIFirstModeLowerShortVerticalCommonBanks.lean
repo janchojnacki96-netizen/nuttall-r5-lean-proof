@@ -225,7 +225,7 @@ theorem firstMode_lower_short_vertical_common_banks
         (𝓝[A] wL) (𝓝[A] wU) :=
     tendsto_nhdsWithin_iff.mpr
       ⟨hConjN.mono_left nhdsWithin_le_nhds,
-       self_mem_nhdsWithin.mono
+       (show ∀ᶠ z in 𝓝[A] wL, z ∈ A from self_mem_nhdsWithin).mono
          (fun z hz => hA hz)⟩
 
   have hCW : Tendsto (conj : ℂ→ℂ) west
