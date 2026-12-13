@@ -558,4 +558,8 @@ Lean, niezależny import, `#check`, `#print` i `#print axioms` (tylko trzy stand
 
 [CI i osobny import](../../actions/runs/49117802868/job/151091985936) na `6fa40bb`: `DeficitIISaddleRealLambdaDerivative.d43_real_lambda_derivative` oblicza pochodną rzeczywistą w kierunku λ na tym samym germie siodła; audyt tylko standardowe aksjomaty. Samo D43 nie daje pochodnych pełnej log-amplitudy, ruchu zera ani świadectwa (22).
 
+### 15:20 CET — zweryfikowane A60 i C49
+
+[A60](../../actions/runs/49119213923/job/151096411043), `DeficitIIPhysicalMultiplierGuards.eventually_a60_physical_multiplier_guards`, daje wspólne osłony mnożnika przy istniejącym promieniu i tym samym punkcie stacjonarnym. [C49](../../actions/runs/49119213923/job/151096411233), `DeficitIISameWindowUpperNormalizer.c49_upper_from_reference_zero` i `eventually_c49_same_window_upper`, daje górną osłonę znormalizowanej masy z jawnego wspólnego zera i transportu amplitudy. Na `549418e`: Lean, niezależny import i kontrola aksjomatów (tylko standardowe). Osłony nie zastępują złożenia rzeczywistych mas i błędów; świadectwo (22) nadal otwarte.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
