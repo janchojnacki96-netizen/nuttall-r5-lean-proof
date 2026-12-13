@@ -530,4 +530,13 @@ Następne kroki: podłączenie A55 do tej samej pary A54, złożenie regularnych
 
 Pozostają rzeczywista reprezentacja i niezerowość mianownika, pełne złożenie fizycznego budżetu i przeciwnych znaków w tym samym rzędzie.
 
+### II.C46b / II.D41: osłona względna i współczynniki fazy
+
+**INTEGRATED / CI GREEN**. Źródło: `56d38d4e73227bc57d0563e15f52c40ca826edf1`. Niezależny import, typy, wydruk deklaracji i audyt aksjomatów: tylko standardowe aksjomaty Lean.
+
+- `DeficitIISaddleRealCoefficientBounds`: D41 `d41_physical_coefficient_bounds`: osłony pochodnych współczynników z lokalnej analitycznej gałęzi i skali fizycznej; nie jest to pochodna całej amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49113243039/job/151077614051).
+- `DeficitIIExteriorRelativeBudget`: C46b `c46LowerConstant`, `c46_exp_eight`, `c46_relative_absorption`, `c46_same_window_relative_budget`: względna osłona rzeczywistej reszty przy podaniu jej lokalnych osłon na tym samym oknie. Pozostaje wyprowadzić i podłączyć fizyczne wejścia. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49113243039/job/151077614183).
+
+Świadectwo (22) nadal jest otwarte. Następne kroki: podłączenie literalnych osłon okien i skrzydeł, pełne pochodne amplitudy.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
