@@ -312,7 +312,7 @@ theorem firstMode_upper_short_vertical_common_banks
         (coeff z)=_
 
       have hSecZ : d7CircleTableSector (ζ z).arg = Sector.lowerRight := by
-        rw [← hArgZ, hSec]
+        exact (congrArg d7CircleTableSector hArgZ).trans hSec
       by_cases hz : z.re<a
       · have he := hzW.mpr hz
         simp [he,hSec,hSecZ,hArgZ,d7ShiftExit,
@@ -331,7 +331,7 @@ theorem firstMode_upper_short_vertical_common_banks
         (show west≤𝓝 w from nhdsWithin_le_nhds),
       (self_mem_nhdsWithin :
         ∀ᶠ z in west,z.re<a)] with z hz hs
-    simpa only [if_pos hs] using hz.2.symm
+    simpa only [Pi.mul_apply, if_pos hs] using hz.2.symm
 
   have hPE : Tendsto PU east (𝓝 (base w)) := by
     apply (hBC.tendsto.mono_left
@@ -378,8 +378,7 @@ theorem firstMode_upper_short_vertical_common_banks
   have hInN := (show ContinuousAt (fun z : ℂ => ‖z-(G.E true).chart.tip‖) w from hInCont.continuousAt).tendsto.eventually (Iio_mem_nhds hIn)
   have hOutN := (show ContinuousAt (fun z : ℂ => ‖z-(G.E false).chart.tip‖) w from hOutCont.continuousAt).tendsto.eventually (Ioi_mem_nhds hOther)
 
-  have hLiteral : ∀ᶠ z in 𝓝 w,
-      H z=S z ᵥ* (PU z)⁻¹ := by
+  have hLiteral : H =ᶠ[𝓝 w] (fun z => S z ᵥ* (PU z)⁻¹) := by
 
     filter_upwards [hInN,hOutN,hDispatch]
       with z hzIn hzOut hz
@@ -394,13 +393,12 @@ theorem firstMode_upper_short_vertical_common_banks
       (PU z)⁻¹=_
 
     rw [hz.1]
-    rfl
 
-  exact ⟨v,
-    hW.congr' ((hLiteral.filter_mono
-      nhdsWithin_le_nhds).symm),
-    hE.congr' ((hLiteral.filter_mono
-      nhdsWithin_le_nhds).symm)⟩
+  have hwEq : (fun z => S z ᵥ* (PU z)⁻¹) =ᶠ[west] H :=
+    hLiteral.symm.filter_mono nhdsWithin_le_nhds
+  have heEq : (fun z => S z ᵥ* (PU z)⁻¹) =ᶠ[east] H :=
+    hLiteral.symm.filter_mono nhdsWithin_le_nhds
+  exact ⟨v, hW.congr' hwEq, hE.congr' heEq⟩
 
 end
 end Nuttall.DeficitII
