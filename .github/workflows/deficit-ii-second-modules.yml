@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB5
-            module: Nuttall.DeficitIIFirstModeArtificialBandAssembly
-            declarations: Nuttall.DeficitII.firstMode_artificial_band_before_completion
-          - lane: CC53
-            module: Nuttall.DeficitIILiteralMixedKernel
-            declarations: Nuttall.DeficitII.c53_literal_mixed_kernel
-          - lane: AA20
-            module: Nuttall.DeficitIILargeTransitionBand
-            declarations: Nuttall.DeficitII.eventually_a64_large_transition_band
+          - lane: EH9
+            module: Nuttall.DeficitIITunedPhaseDifference
+            declarations: Nuttall.DeficitII.d49_tuned_phase_difference
     steps:
       - uses: actions/checkout@v4
         with:
