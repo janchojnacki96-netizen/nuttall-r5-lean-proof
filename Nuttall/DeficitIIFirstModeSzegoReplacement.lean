@@ -14,6 +14,7 @@ open Nuttall.DeficitI.CurvedRoot
 open Nuttall.DeficitI.CurvedCauchyDeformation
 open Nuttall.DeficitI.CurvedCauchyAnalytic
 open Nuttall.DeficitI.SzegoRegularizedTrace
+open Nuttall.DeficitI.SzegoLocalTubeBound
 open scoped Interval ComplexConjugate Topology
 
 noncomputable section
@@ -230,10 +231,7 @@ theorem c54_szegoExponent_error
 
     apply continuousOn_const.mul
 
-    exact
-      (Complex.differentiableOn_log
-        ).continuousOn.comp'
-          hγ (fun y hy => (hDomain y hy).1)
+    exact hγ.clog (fun y hy => (hDomain y hy).1)
 
   -- B18 provides the actual Cauchy density.
   have hP :
@@ -376,10 +374,12 @@ theorem c54_szegoExponent_error
     rw [← mul_sub,← sub_div,
       ← intervalIntegral.integral_sub hId hI₀]
 
-    congr 2
-    funext y
-    unfold f
-    ring
+    have hIntegrand :
+        (fun y => firstModeLog d (γ y) * P y - g₀ (γ y) * P y) = f := by
+      funext y
+      unfold f
+      ring
+    rw [hIntegrand]
 
   rw [hDiff,norm_mul,norm_div]
 

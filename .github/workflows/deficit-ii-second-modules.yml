@@ -14,12 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB6
-            module: Nuttall.DeficitIIFirstModeNativeMiddleBand
-            declarations: Nuttall.DeficitII.firstMode_native_middle_band_banks Nuttall.DeficitII.native_row_regular_band_faces_from_receipts
           - lane: CC54
             module: Nuttall.DeficitIIFirstModeSzegoReplacement
             declarations: Nuttall.DeficitII.c54_firstModeLog_error Nuttall.DeficitII.c54_szegoExponent_error
+          - lane: AA21
+            module: Nuttall.DeficitIISamePairActualExterior
+            declarations: Nuttall.DeficitII.eventually_a65_same_pair_exterior
+          - lane: EJ1
+            module: Nuttall.DeficitIIPhysicalNeighboringWindow
+            declarations: Nuttall.DeficitII.d50_open_window Nuttall.DeficitII.d50_physical_neighboring_window
     steps:
       - uses: actions/checkout@v4
         with:
