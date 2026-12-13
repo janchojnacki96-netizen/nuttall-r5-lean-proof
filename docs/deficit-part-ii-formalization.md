@@ -487,4 +487,16 @@ Audyt 82518ec (Lean, niezależny import i wyłącznie aksjomaty standardowe):
 - **II.C43 — VERIFIED / INTEGRATED:** DeficitIIExteriorPartition; `c43_lower_remote_eq`, `c43_exact_partition`, `c43_full_partition`, `c43_reflect_abs_mass`, `c43_literal_remote_reflection`. Dokładne pokrycie dopełnienia dwóch okien przez rzeczywiste części konturu, z wymaganym prześwitem dla wersji bez przecinania. Lean, osobny import, `#check`, `#print` i standardowe aksjomaty: [audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49103205787/job/151045807277). SHA `a705a6f0ffa64f8132123aa94a8d97a7c29ce264`.
 - **II.C44 — VERIFIED / INTEGRATED:** DeficitIIExteriorMassAssembly; `c44_receipt_restrict`, `c44_receipt_union`, `c44_assemble_exterior_mass`, `c44_total_from_windows`. Składa lokalnie całkowalne składniki i ograniczenia masy, bez postulowania globalnej całkowalności ani rozłącznych końców. Nie stwierdza jeszcze, że fizyczne osłony dają wymagany budżet C11c. Lean, osobny import, `#check`, `#print` i standardowe aksjomaty: [audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49103205787/job/151045807303). SHA `a705a6f0ffa64f8132123aa94a8d97a7c29ce264`.
 
+### II.A52–A53 / II.B46r / II.D39: transport normalizacji, etykiety i faktoryzacja fazy
+
+**INTEGRATED / CI GREEN**. Źródło: `d903524a8495350b8e1b2e294bf18b9106f3f6c4`. Niezależny import, `#check`, `#print` i `#print axioms` przeszły; tylko standardowe aksjomaty Lean.
+
+- DeficitIIFirstModeInsideKCircleLabels, B46r – `firstMode_inside_K_circle_labels`: literalne etykiety wnętrz obu dysków na starym K; zewnętrzne etykiety i reprezentacja nadal otwarte. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49104662515/job/151050405305).
+- DeficitIISamePairReferenceTransport, A53b – `eventually_a53_same_pair_reference`: transport normalizacji i zapasu z punktu odniesienia tej samej pary; wymaga literalnej wartości odniesienia. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49104662515/job/151050405383).
+- DeficitIIPhysicalNormalizationLower, A52b – `a52_log_amplitude_transport`, `eventually_a52_same_pair_normalization`: dolna normalizacja po transporcie pod jawnymi przesłankami. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49104662515/job/151050405421).
+- DeficitIISaddleRealGermFactor, D39 – `d39_horizontal_jet`, `d39_horizontal_literal`, `d39_cubic_coefficient_analytic`, `d39_physical_real_factor`: rzeczywista faktoryzacja fazy na tej samej gałęzi; dominacja pochodnej pozostaje otwarta. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49104662515/job/151050405503).
+- DeficitIIPhysicalActionStability, A52a – `a52_stationary_data_of_d33`, `a52_physical_real_action_germ`: rzeczywisty analityczny germ akcji i identyfikacja z danymi D33. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49104662515/job/151050405505).
+
+Świadectwo (22) nadal jest otwarte. Następne kroki: podłączenie mas na wspólnym oknie i jawne etykiety zewnętrzne, osłona pochodnej dla rzeczywistej fazy.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
