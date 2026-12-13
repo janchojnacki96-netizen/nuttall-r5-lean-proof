@@ -14,18 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD55
-            module: Nuttall.DeficitIIFiveLiteralPhases
-            declarations: Nuttall.DeficitII.d55_five_literal_phases
-          - lane: BB58
-            module: Nuttall.DeficitIIFirstModeNativeRayFlux
-            declarations: Nuttall.DeficitII.firstMode_native_ray_band_flux
-          - lane: CC59
-            module: Nuttall.DeficitIIFirstModeLensForcing
-            declarations: Nuttall.DeficitII.c59_lip_support_receipt Nuttall.DeficitII.c59_literal_parent_length_sum Nuttall.DeficitII.c59_native_lip_forcing
-          - lane: DD56
-            module: Nuttall.DeficitIIFivePhysicalPairReceipts
-            declarations: Nuttall.DeficitII.eventually_d56_five_physical_pairs
+          - lane: AA69
+            module: Nuttall.DeficitIISignedLiteralMatrixReceipt
+            declarations: Nuttall.DeficitII.tempo_literal_matrix_of_signed_transport
     steps:
       - uses: actions/checkout@v4
         with:
