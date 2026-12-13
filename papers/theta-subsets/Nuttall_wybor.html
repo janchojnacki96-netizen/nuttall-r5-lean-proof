@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimum całkowań · Wybór składników theta</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f2f5f5;color:#142f45;font:16px/1.48 system-ui,sans-serif}
+main{width:min(890px,100%);margin:0 auto;padding:clamp(16px,4vw,36px)}h1{font:600 clamp(28px,5vw,41px)/1.08 Georgia,serif;margin:8px 0 16px}
+small,.section{font-size:12px;letter-spacing:1.6px;font-weight:700;color:#12695e;text-transform:uppercase}
+p{margin:10px 0}section{border:1px solid #d6e0e0;border-radius:16px;background:white;padding:clamp(14px,3vw,23px)}
+.controls{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin:12px 0}
+button{color:#193d53;border:1px solid #bcccd0;border-radius:9px;padding:10px 12px;cursor:pointer;background:white;font:600 14px/1.3 system-ui;min-height:44px}
+.controls button{font-size:17px;padding:10px 0;border-radius:10px;font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{background:#d6f1e8;color:#004638;border-color:#76b9ac}
+button.main[aria-pressed=true]{background:#086857;color:#fff;border-color:#086857}
+button:hover{box-shadow:0 0 0 2px #839499}button:focus-visible{outline:3px solid #ce8839;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.note{font-size:14px;color:#425e70}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+output{display:block;color:#076959;font-size:43px;font-weight:670;letter-spacing:-.7px;line-height:1.1;margin-top:8px}
+output.blank{color:#546976;font-size:22px;letter-spacing:0}
+.result p{margin-bottom:0;font-size:14px}
+#side{border-left:4px solid #b37930;padding:5px 12px;font-size:15px;margin-top:17px}
+#chosen{font-size:17px;margin:0 0 6px;font-weight:650;overflow-wrap:anywhere}
+#last{flex-grow:1}.examples{margin:8px 0 15px}
+@media(max-width:570px){.controls{grid-template-columns:repeat(6,1fr)}.result{grid-template-columns:1fr;gap:10px}.result section{padding:12px 16px}output{font-size:37px}.examples button{font-size:13px;padding:8px} main{padding-bottom:30px}}
+</style>
+<main>
+<small>Projekt Zrozumienie &nbsp; / &nbsp; 13.12.2026</small>
+<h1>Które składniki theta zostają?</h1>
+<p>Zacznij od przykładu lub wybierz dowolne indeksy. Ciemna zieleń wyróżnia dwa najmniejsze zachowane indeksy.</p>
+<div class="row examples"><button data-set="2,3,4">2, 3, 4</button><button data-set="2,4,7,10">2, 4, 7, 10</button><button data-set="3,5,8,11">3, 5, 8, 11</button><button data-set="2,14,16,19">2, 14, 16, 19…</button><button data-set="3,16,19">3, 16, 19…</button></div>
+<section>
+<div class="section">Zachowane składniki</div>
+<div class="controls" id="indices"></div>
+<div class="row"><button id="last" aria-pressed="false">Wszystkie od 19 wzwyż</button>
+<button id="all">Zaznacz wszystko</button><button id="none">Wyczyść</button></div>
+</section>
+<div aria-live="polite">
+<p id="side"></p>
+<div class="result">
+<section><div class="section">Rząd 39</div><output id="r39"></output><p id="w39"></p></section>
+<section><div class="section">Rząd 133</div><output id="r133"></output><p id="w133"></p></section>
+</div>
+<div id="chosen"></div><div class="note" id="explain"></div>
+</div>
+<p class="note">Wyniki pochodzą z tabel w nocie „Dowolne podzbiory składników theta”. Wybór oznacza wagę 1, pominięcie wagę 0. Zamiast całego ogona od 19 można zachować dowolny jego niepusty podzbiór. Dla podanych wyników liczby pozostaną takie same.</p>
+<p class="note">Aplikacja odczytuje wyniki dowodu wspomaganego komputerowo, który wymaga niezależnego audytu. Brak wyniku oznacza przypadek poza zakresem tabeli. Dla rzędu 133 pokazano też wcześniejszy próg 17 przy pierwszym indeksie 1.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let set=new Set([2,3,4]);
+function values(a,b=Infinity){
+ if(!a)return [null,null];
+ let table={1:[0,0,44,40,36,33,27,21,13],2:[0,0,0,22,24,18,14,9,1],3:[0,0,0,0,3,4]};
+ const r39=a>=4?0:(table[a][b]??(a===1?9:0));
+ let r133=null;
+ if(a===1 && b>=17)r133=39;
+ if(a===2 && b>=14)r133=({14:56,15:40,16:24})[b]??21;
+ if(a===3 && b>=13)r133=({13:47,14:33,15:17})[b]??7;
+ if(a>=7)r133=0;
+ return [r39,r133];
+}
+function show(){
+ const idx=[...set].sort((a,b)=>a-b), [a,b]=idx, ans=values(a,b);
+ for(let i=1;i<=19;i++){
+ let btn=i===19?$('last'):$('v'+i);
+ btn.setAttribute('aria-pressed',String(set.has(i)));btn.classList.toggle('main',i===a||i===b);
+ }
+ for(let [i,r] of [39,133].entries()){
+ let out=$('r'+r), v=ans[i];out.value=!a?'Wybierz indeks':v===null?'Brak wyniku':String(v);
+ out.classList.toggle('blank',v===null);
+ $('w'+r).textContent=!a?'Potrzebny jest niepusty zbiór.':v===null?'Ta para lub pierwszy indeks wymaga osobnego badania.':v===0?'Warunek zachodzi bez całkowania.':'Minimalna liczba całkowań';
+ }
+ $('chosen').textContent='Zachowane indeksy '+(idx.length?idx.map(v=>v===19?'19, 20, …':v).join(', '):'—');
+ $('explain').textContent=!a?'':a>=4?'Od indeksu 4 każdy wybór wystarcza bez całkowania przy rzędzie 39.':b?'Przy rzędzie 39 dalsze składniki po dwóch pierwszych można zmieniać bez wpływu na wynik.':'Wybrano tylko jeden składnik.';
+ $('side').textContent=!a?'Wybierz co najmniej jeden składnik.':a===2&&b===3&&set.has(4)?'Usuń teraz 3. Przy rzędzie 39 minimum wzrośnie z 22 do 24.':a===2&&b===4?'Przywrócenie 3 obniży minimum dla rzędu 39 z 24 do 22.':a===3&&b===5?'Przywrócenie 4 obniży minimum dla rzędu 39 z 4 do 3.':'Sprawdź, co się zmieni po usunięciu jednego z dwóch pierwszych składników.';
+}
+function toggle(i){if(set.has(i))set.delete(i);else set.add(i);show()}
+for(let i=1;i<=18;i++){let b=document.createElement('button');b.textContent=i;b.id='v'+i;b.onclick=()=>toggle(i);$('indices').append(b)}
+$('last').onclick=()=>toggle(19);$('none').onclick=()=>{set.clear();show()};
+$('all').onclick=()=>{set=new Set(Array.from({length:19},(_,i)=>i+1));show()};
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{set=new Set(b.dataset.set.split(',').map(Number));show()});
+show();
+</script></html>

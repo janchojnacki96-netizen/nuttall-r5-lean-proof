@@ -1,5 +1,7 @@
 # nuttall-r5-lean-proof
 
+[Theta kernel subsets · orders 39 and 133 · draft for review](papers/theta-subsets/README.md) · [Polski PDF](papers/theta-subsets/Nuttall_indeksy.pdf) · [Code and certificates (ZIP)](papers/theta-subsets/Nuttall_dowolne_indeksy.zip)
+
 [Integration order of the Riemann theta kernel · Parts I–IV · drafts awaiting independent review](papers/deficit-asymptotics/README.md) · [Część IV (PDF)](papers/deficit-asymptotics/Prog.pdf) · [Część III (PDF)](papers/deficit-asymptotics/Reszta.pdf) · [Części I–II (PDF)](papers/deficit-asymptotics/Tempo_Nuttalla.pdf) · [All four parts and tests (ZIP)](papers/deficit-asymptotics/Prog_materialy.zip)
 
 [Limit 2: candidate proof and supplements](papers/limit-two/README.md) · [Polski PDF](papers/limit-two/PL/limit-two-preprint-PL.pdf) · [Complete package](papers/limit-two/limit-two-preprint-and-supplements.zip)
