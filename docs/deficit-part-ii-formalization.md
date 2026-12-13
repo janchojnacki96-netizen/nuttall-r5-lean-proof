@@ -603,4 +603,14 @@ Lean, niezależny import i kontrola aksjomatów na `e707edd`; tylko `propext`, `
 A62a składa dane dla pary sąsiednich rzędów, A63 dostarcza ścisłe prześwity i zanik w pasie V=26 (nie na całym większym pasie C50). D47 dostarcza ilościowe znaki dwóch pochodnych tej samej amplitudy przy rzeczywistych danych sąsiedzkich D46; D48 ogranicza ruch dwóch zer pod tymi osłonami na wspólnym prostokącie bez założenia różniczkowalności wyboru zera. Nie są to dwa przeciwne znaki ilorazu wyznaczników ani świadectwo (22).
 
 
+### Zweryfikowane kroki A64 i C53
+
+Lean, niezależny import i kontrola aksjomatów na `a6b0934`; tylko `propext`, `Classical.choice`, `Quot.sound`.
+
+- **VERIFIED C53** `Nuttall/DeficitIILiteralMixedKernel.lean`, `c53_literal_mixed_kernel`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49133407891/job/151141561051).
+- **VERIFIED A64** `Nuttall/DeficitIILargeTransitionBand.lean`, `eventually_a64_large_transition_band`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49133407891/job/151141561195).
+
+A64 uogólnia kwadratowy zanik na cały parametryzowany pas rzeczywistego siodła przy właściwej osłonie dysku. C53 zachowuje czynnik parzystości z półfazy w dokładnej tożsamości mieszanego wpisu CD; wymaga niezerowości dwóch rzeczywistych macierzy momentów i identyfikacji kolumny. Nie daje jeszcze ilościowego błędu tego wpisu ani świadectwa (22).
+
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
