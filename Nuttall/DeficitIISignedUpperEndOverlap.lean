@@ -115,15 +115,13 @@ theorem a23_upper_end_receipt
       DifferentiableOn ℝ G.X
         (interior (Icc 0 t)) :=
     fun z hz =>
-      (HD z (interior_subset hz)).1.
-        differentiableAt.differentiableWithinAt
+      (HD z (interior_subset hz)).1.differentiableAt.differentiableWithinAt
 
   have hLo :
       (mx/V)*t ≤ G.X t-a := by
 
     have J :=
-      (convex_Icc (0:ℝ) t).
-        mul_sub_le_image_sub_of_le_deriv
+      (convex_Icc (0:ℝ) t).mul_sub_le_image_sub_of_le_deriv
           hcont hdiff
           (fun z hz => by
             have D := HD z (interior_subset hz)
@@ -139,8 +137,7 @@ theorem a23_upper_end_receipt
       G.X t-a ≤ (V/my)*t := by
 
     have J :=
-      (convex_Icc (0:ℝ) t).
-        image_sub_le_mul_sub_of_deriv_le
+      (convex_Icc (0:ℝ) t).image_sub_le_mul_sub_of_deriv_le
           hcont hdiff
           (C:=V/my)
           (fun z hz => by

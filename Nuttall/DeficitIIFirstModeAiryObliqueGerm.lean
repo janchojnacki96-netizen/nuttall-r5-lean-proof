@@ -28,6 +28,8 @@ noncomputable section
 
 set_option autoImplicit false
 
+set_option maxHeartbeats 1600000 in
+set_option backward.isDefEq.respectTransparency false in
 /-- Exact cancellation at the SAME physical and
     model arguments, not merely on the ray.
 
@@ -42,19 +44,19 @@ theorem firstMode_upperOblique_samePoint
     (hDom : w ∈ firstModeLogDomain d)
     (hζ : ζ ≠ 0) :
     let φ := phaseWithRoot a u h R lam ε w
-      (curvedRoot a b χ w)
+      (curvedRoot a b χ w);
     let P := fun s : Sector =>
       d7PhysicalParametrix
         (firstModeOuterUnit a b d χ w)
         (firstModeHalfWeightUnit d w)
-        s ζ ζ.arg
-    let S := fun region =>
+        s ζ ζ.arg;
+    let S : Option Bool → Fin 2 → ℂ := fun region =>
       firstModeLensRow region
-        q p a b u h R lam d ε χ c ell w
-    -(4/3:ℂ)*d7PolarPower ‖ζ‖ ζ.arg (3/2)
-      = (q:ℂ)*φ →
-    S none ᵥ* (P .upperRight)⁻¹ =
-      S (some true) ᵥ* (P .upperLeft)⁻¹ := by
+        q p a b u h R lam d ε χ c ell w;
+    (-(4/3:ℂ)*d7PolarPower ‖ζ‖ ζ.arg (3/2)
+      = (q:ℂ)*φ) →
+    (S none ᵥ* (P .upperRight)⁻¹) =
+      (S (some true) ᵥ* (P .upperLeft)⁻¹) := by
 
   intro φ P S hPhase
 
@@ -131,12 +133,15 @@ theorem firstMode_upperOblique_samePoint
 
   have hX :
       X none = X (some true) * J := by
-
+    have hJ : J = JumpAlgebra.lower
+        (f⁻¹*Complex.exp (-((q:ℂ)*φ))) :=
+      congrArg JumpAlgebra.lower hK
+    rw [hJ]
     apply Matrix.ext
     intro i j
 
     fin_cases j <;>
-      simp [X, S, J, hK, f, φ,
+      simp [X, S, f, φ,
         firstModeLensRow,
         physicalSLensCoefficient,
         JumpAlgebra.lower,
@@ -298,9 +303,7 @@ theorem firstModeStoppedH_upperOblique_common_germ
   have hChart : AnalyticAt ℂ chart w := by
     have H₀ : DifferentiableOn ℂ chart
         (ball (cartPoint a b) G.Q.R) :=
-      fun z hz => (C.forward z
-        (ball_subset_closedBall hz)).1
-          .differentiableAt.differentiableWithinAt
+      fun z hz => (C.forward z (ball_subset_closedBall hz)).1.differentiableAt.differentiableWithinAt
     exact H₀.analyticOnNhd isOpen_ball w hw
 
   have hqR : 0 < (q:ℝ) := by exact_mod_cast hq
@@ -421,13 +424,14 @@ theorem firstModeStoppedH_upperOblique_common_germ
   have hS (j : Fin 2) :
       AnalyticAt ℂ (fun z => S none z j) w := by
     fin_cases j
-    · simpa [S, firstModeLensRow,
-        firstModeNormalizedRow,
-        physicalSLensCoefficient, e] using
-          hPoly.div he he₀
-    · simpa [S, firstModeLensRow,
-        firstModeNormalizedRow, e] using
-          hY.mul he
+    · have hU : AnalyticAt ℂ
+          (fun z => Polynomial.eval z (kernelPolynomial c) / e z) w :=
+        hPoly.div he he₀
+      simpa [S, firstModeLensRow, firstModeNormalizedRow,
+        physicalSLensCoefficient, e] using hU
+    · change AnalyticAt ℂ
+        (fun z => firstModeY₂ q p a b d ε χ c z * e z) w
+      exact hY.mul he
 
   have hA (j : Fin 2) :
       AnalyticAt ℂ (fun z => A z j) w := by
@@ -454,15 +458,13 @@ theorem firstModeStoppedH_upperOblique_common_germ
 
   have hInN : ∀ᶠ z in 𝓝 w,
       ‖z-(G.E true).chart.tip‖ < (G.E true).ρ :=
-    ((continuous_id.sub continuous_const).norm
-      .continuousAt.tendsto).eventually
-        (Iio_mem_nhds hIn)
+    ((show Continuous (fun z : ℂ => ‖z-(G.E true).chart.tip‖) by fun_prop).continuousAt.tendsto).eventually
+      (Iio_mem_nhds hIn)
 
   have hOtherN : ∀ᶠ z in 𝓝 w,
       (G.E false).ρ < ‖z-(G.E false).chart.tip‖ :=
-    ((continuous_id.sub continuous_const).norm
-      .continuousAt.tendsto).eventually
-        (Ioi_mem_nhds hOther)
+    ((show Continuous (fun z : ℂ => ‖z-(G.E false).chart.tip‖) by fun_prop).continuousAt.tendsto).eventually
+      (Ioi_mem_nhds hOther)
 
   filter_upwards [hImN, hModelN, hInN, hOtherN,
     isOpen_ball.mem_nhds hw]
@@ -585,7 +587,6 @@ theorem firstModeStoppedH_upperOblique_common_germ
         if_neg (not_lt_of_ge hlt.le), if_neg hNeg]
 
     rw [hH, hreg, hPValue _ hs]
-    rfl
 
   · -- Actual upperLeft strict face.
 

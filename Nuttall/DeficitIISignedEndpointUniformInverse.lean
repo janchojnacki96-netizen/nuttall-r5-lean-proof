@@ -326,7 +326,20 @@ theorem a20_uniform_signed_endpoint_inverse :
           (show 0 < 9*K by positivity)).mp
           (hzN.trans (min_le_right _ _))
 
-      nlinarith only [J]
+      apply (le_div_iff₀
+        (by norm_num : (0:ℝ) < 9)).2
+
+      calc
+        (K*‖z‖)*9 = ‖z‖*(9*K) := by ring
+        _ ≤ dlo := J
+
+    have hDstep :
+        dlo/9 ≤ (1/9:ℝ)*‖deriv L 0‖ := by
+      calc
+        dlo/9 = (1/9:ℝ)*dlo := by ring
+        _ ≤ _ :=
+          mul_le_mul_of_nonneg_left
+            hDlo (by norm_num)
 
     refine ⟨hLa z (houter (hsub hz)),
       hL₂ z (hsub hz),?_⟩
@@ -334,7 +347,7 @@ theorem a20_uniform_signed_endpoint_inverse :
     exact
       (by simpa using hchange :
         ‖deriv L z-deriv L 0‖ ≤ K*‖z‖).trans
-        (hstep.trans (by linarith only [hDlo]))
+        (hstep.trans hDstep)
 
   -- Construct the actual physical inverse.
   -- No separately postulated inverse germ.

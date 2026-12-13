@@ -240,15 +240,16 @@ theorem tempoPrefactor_regular_germ
 
   have hWi : (W p0).im = -(2 * Real.pi / B) := by
 
+    have hQ' : Q p0 = ((-(1 / (2 * B)) : ℝ) : ℂ) * I := by
+      rw [hQ0]
+      push_cast
+      field_simp [hBc]
+      <;> ring
     unfold W
-    rw [hQ0]
-
-    rw [show 2 * (B : ℂ) =
-      ((2 * B : ℝ) : ℂ) by push_cast; ring]
-
-    simp [Complex.mul_im, Complex.mul_re, ← Complex.ofReal_inv]
-
-    field_simp [hB.ne'] <;> ring
+    rw [hQ']
+    simp [Complex.mul_im, Complex.mul_re]
+    <;> field_simp [hB.ne']
+    <;> ring
 
   have hWslit : W p0 ∈ slitPlane :=
     Complex.mem_slitPlane_iff.mpr

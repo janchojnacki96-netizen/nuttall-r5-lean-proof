@@ -5,7 +5,7 @@ namespace Nuttall.DeficitII
 open Complex Set MeasureTheory Filter
 open Nuttall.DeficitI
 open Nuttall.DeficitI.TruncatedDeformation
-open scoped Topology Filter
+open scoped Topology Filter ENNReal
 
 noncomputable section
 
@@ -37,8 +37,7 @@ theorem c19_remoteBand_measurable
       MeasurableSet
         {y : ℝ |
           r₀ ≤ |(y-b)/e^2-B^2|} :=
-    (isClosed_le continuous_const hc).
-      measurableSet
+    (isClosed_le continuous_const hc).measurableSet
 
   unfold c19RemoteBand
 
@@ -211,8 +210,7 @@ theorem c19_transition_remote_mass
     have hyI := hsub hy
 
     have hv : 0 ≤ v := by
-      dsimp [v]
-      positivity
+      exact div_nonneg (sub_nonneg.mpr hyI.1.le) (sq_nonneg e)
 
     have hvV : v ≤ V := by
       apply (div_le_iff₀
@@ -294,8 +292,8 @@ theorem c19_transition_remote_mass
     c19_bounded_piece_integral
       ν U b (b+e^2*V)
       (M*Real.exp (-k*(q : ℝ)*e^4))
-      (by positivity)
-      (by positivity)
+      (le_add_of_nonneg_right (mul_nonneg (sq_nonneg e) hV))
+      (mul_nonneg hM (Real.exp_pos _).le)
       hU hsub hMeas hpoint
 
   refine ⟨hI,hMass.trans_eq ?_⟩
