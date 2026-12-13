@@ -128,9 +128,10 @@ theorem c61_assemble_forcing
         (gl.ofLp i : ℝ → D8Row) =ᵐ[volume]
           (0 : ℝ → D8Row) := by
 
-      simpa [hs] using hl i
+      change _ =ᵐ[volume] (fun _ : ℝ => (0 : D8Row))
+      simpa only [hs, Set.indicator_empty] using hl i
 
-    exact H.trans Lp.coeFn_zero.symm
+    exact H.trans (Lp.coeFn_zero D8Row 2 (volume : Measure ℝ)).symm
 
   -- Explicit disjointness of the three
   -- native classes, at the L² fibre level.
@@ -161,40 +162,40 @@ theorem c61_assemble_forcing
 
         apply Fin.ext
         have H : k.val < 1 := k.isLt
-        omega
+        exact Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ H)
 
       subst k
 
       rcases piece with j|(_|j)
 
       · change
-          ((gc.ofLp (tip,j) +
+          ⇑((gc.ofLp (tip,j) +
             gl.ofLp (c58CircleIndex stop (tip,j)))
-              : ℝ → D8Row) =ᵐ[volume] _
+              : Lp D8Row 2 (volume : Measure ℝ)) =ᵐ[volume] _
 
         rw [hZero _ rfl,add_zero]
         exact hc (tip,j)
 
       · change
-          ((gv tip +
+          ⇑((gv tip +
             gl.ofLp (c61RayIndex stop tip))
-              : ℝ → D8Row) =ᵐ[volume] _
+              : Lp D8Row 2 (volume : Measure ℝ)) =ᵐ[volume] _
 
         rw [hZero _ rfl,add_zero]
         exact hv tip
 
       · change
-          ((0 + gl.ofLp
+          ⇑((0 + gl.ofLp
             ⟨.inl (tip,.inr (some j)),
               ⟨0,by change 0 < 1; decide⟩⟩)
-              : ℝ → D8Row) =ᵐ[volume] _
+              : Lp D8Row 2 (volume : Measure ℝ)) =ᵐ[volume] _
 
         rw [zero_add]
         exact hl _
 
     · change
-        ((0 + gl.ofLp ⟨.inr (bank,j),k⟩)
-          : ℝ → D8Row) =ᵐ[volume] _
+        ⇑((0 + gl.ofLp ⟨.inr (bank,j),k⟩)
+          : Lp D8Row 2 (volume : Measure ℝ)) =ᵐ[volume] _
 
       rw [zero_add]
       exact hl _
@@ -247,7 +248,7 @@ theorem c61_assemble_forcing
       Fintype.sum_prod_type,
       Fintype.sum_option,
       Finset.sum_const,
-      Fintype.card_fin,
+      Finset.card_univ,
       nsmul_eq_mul,
       hFrameCount,
       Nat.cast_one,
@@ -256,7 +257,6 @@ theorem c61_assemble_forcing
       norm_zero,
       zero_pow (by decide : (2:ℕ) ≠ 0),
       mul_zero,
-      Finset.sum_zero,
       add_zero,
       zero_add,
       Finset.sum_add_distrib] <;> ring

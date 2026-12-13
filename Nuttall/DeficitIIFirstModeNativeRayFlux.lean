@@ -492,11 +492,11 @@ theorem firstMode_native_ray_band_flux
     simpa only [hCart] using H
 
   have hIW : IntervalIntegrable
-      ((fun y : ℝ => (X₁ mid y:ℂ)+I) * (fun y => FW (P y))) volume α β :=
+      (fun y : ℝ => ((X₁ mid y:ℂ)+I) * FW (P y)) volume α β :=
     (hVel.mul hNW).intervalIntegrable_of_Icc hαβ.le
 
   have hIE : IntervalIntegrable
-      ((fun y : ℝ => (X₁ mid y:ℂ)+I) * (fun y => FE (P y))) volume α β :=
+      (fun y : ℝ => ((X₁ mid y:ℂ)+I) * FE (P y)) volume α β :=
     (hVel.mul hNE).intervalIntegrable_of_Icc hαβ.le
 
   -- Existing Part I signed native substitution.
@@ -508,8 +508,8 @@ theorem firstMode_native_ray_band_flux
       hCircle src Hm Hp Δ West East pole k
       hα hαβ hβ (X mid) (X₁ mid) inv
       hMon hJet hVC hI hC hJump
-      (by simpa only [Pi.mul_apply,hCart] using hIW)
-      (by simpa only [Pi.mul_apply,hCart] using hIE)
+      (by simpa only [hCart, FW] using hIW)
+      (by simpa only [hCart, FE] using hIE)
 
   have hStart : inv α∈uIcc s₀ s₁ := by
     rw [uIcc_of_le h01]
@@ -528,7 +528,9 @@ theorem firstMode_native_ray_band_flux
 
   have hFinal := hFlux (by
     intro s hs
-    simp only [hPositive,if_true,Hp,Hm])
+    have J : 0 < d8StoppedContourOrientation circle
+        (fun _ => d8StoppedLipParent_direction) src.fst * τ := hPositive
+    simp only [if_pos J, Hp, Hm, A])
 
   rw [hIndex]
   exact hFinal.symm

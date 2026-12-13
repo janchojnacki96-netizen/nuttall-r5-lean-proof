@@ -343,8 +343,7 @@ theorem d58_same_rank_amplitude_tuning
 
     intro t ht
 
-    exact (hLocal t ht).2.2.2.1
-      .continuousAt.continuousWithinAt
+    exact ((hLocal t ht).2.2.2.1).continuousAt.continuousWithinAt
 
   have hθcont :
       ContinuousOn θ
@@ -352,8 +351,7 @@ theorem d58_same_rank_amplitude_tuning
 
     intro t ht
 
-    exact (hLocal t ht).2.2.2.2.1
-      .continuousAt.continuousWithinAt
+    exact ((hLocal t ht).2.2.2.2.1).continuousAt.continuousWithinAt
 
   have hHd :
       ∀ t ∈ Ioo (ec-10/q) (ec+10/q),
