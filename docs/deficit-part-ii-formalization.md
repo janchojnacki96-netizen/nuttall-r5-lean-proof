@@ -241,4 +241,14 @@ Audyt na `b4b76f900f4347cd371b6a23fda9b2048575e6e0`: kompilacja, osobny import, 
 | II.B22 (BB0) | `DeficitIIFirstModeLowerPositiveAxisGerm`: `b22_reflected_P_analytic_unit`, `firstModeStoppedH_lower_positive_axis_analyticAt` | INTEGRATED. Odbicie samej macierzy parametryksu i analityczność literalnego wiersza przy dodatniej osi modelowej dolnego dysku, przy jawnych lokalnych danych. Nie odbijamy całego wiersza. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49063605104/job/150920683414) |
 | II.C26a (DC0) | `DeficitIICentralMultiplierCaps`: `c26_positive_multiplier_cap`, `c26_physical_central_caps` | INTEGRATED. Jawna osłona mnożnika 3/δ na pasie dodatniej części rzeczywistej i oszacowanie odległości od końców przy jawnej geometrii. Nie obejmuje kołnierzy ani całego konturu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49063605104/job/150920683704) |
 
+### 13 grudnia, 05:20 CET — osłony złączy i obu kołnierzy
+
+Audyt na `afc5cc217a1a15cb568336a221a7144373f2d83e`: kompilacja, niezależny import, `#check`, `#print` i wyłącznie standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A26 (AB0) | `DeficitIISignedLowerJoinLipschitz`: `a26_central_slope_bound`, `a26_lower_join_lipschitz` | INTEGRATED. Oszacowanie Lipschitza na dolnym złączu z tej samej stałej przy jawnych lokalnych danych. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49064948988/job/150924957729) |
+| II.A27 (AC0) | `DeficitIISignedUpperJoinLipschitz`: `a27_two_interval_abs_bound`, `a27_upper_join_lipschitz` | INTEGRATED. Analogiczna kontrola na górnym złączu, bez założenia globalnej geometrii. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49064948988/job/150924958060) |
+| II.C26b (DD0) | `DeficitIIEndpointMultiplierCaps`: `c26_physical_endpoint_caps` | INTEGRATED. Osłona mnożnika na obu kołnierzach końcowych dla przesunięcia ε⁶ i jawnych geometrycznych warunków małości; nie jest to osłona ogona na całym konturze. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49064948988/job/150924957991) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
