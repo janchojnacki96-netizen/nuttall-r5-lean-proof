@@ -310,7 +310,7 @@ theorem c37_far_density_cap
         2
 
     norm_num [Nat.factorial] at E
-    exact E
+    simpa only [sq_abs] using E
 
   have hySq : 1 ≤ y^2 := by
     have E :=

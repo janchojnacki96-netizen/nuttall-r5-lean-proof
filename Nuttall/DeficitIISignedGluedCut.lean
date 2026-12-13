@@ -258,9 +258,14 @@ theorem a42_uniform_glued_signed_cut :
 
     apply hReC y
 
-    exact ⟨
-      by nlinarith only [hy.1,hOverlap],
-      by nlinarith only [hy.2,hOverlap]⟩
+    change S.b * θ < η at hOverlap
+    have hyl : -S.b + (S.b * θ + η) / 2 ≤ y := hy.1
+    have hyr : y ≤ S.b - (S.b * θ + η) / 2 := hy.2
+    constructor
+    · change -(S.b * (1 - θ)) ≤ y
+      nlinarith only [hyl, hOverlap]
+    · change y ≤ S.b * (1 - θ)
+      nlinarith only [hyr, hOverlap]
 
   -- A30: actual derivative of THIS χ.
 

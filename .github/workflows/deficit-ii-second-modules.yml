@@ -20,12 +20,21 @@ jobs:
           - lane: AS0
             module: Nuttall.DeficitIISignedCutClearanceDepth
             declarations: Nuttall.DeficitII.a43_uniform_signed_cut_clearance_depth
-          - lane: BS0
-            module: Nuttall.DeficitIIFirstModeLowerPositiveObliqueAssembly
-            declarations: Nuttall.DeficitII.firstMode_lower_positiveOblique_band_before_completion
+          - lane: AT0
+            module: Nuttall.DeficitIIFiveRankPhysicalDomain
+            declarations: Nuttall.DeficitII.eventually_a44_actual_five_rank_domain
+          - lane: BT0
+            module: Nuttall.DeficitIIFirstModeLowerNegativeObliqueAssembly
+            declarations: Nuttall.DeficitII.firstMode_lower_negativeOblique_band_before_completion
           - lane: DP0
             module: Nuttall.DeficitIIFarLiteralMass
             declarations: Nuttall.DeficitII.c37_far_density_cap Nuttall.DeficitII.c37_far_mass_integrate
+          - lane: DQ0
+            module: Nuttall.DeficitIIIntermediateLiteralMass
+            declarations: Nuttall.DeficitII.c38_intermediate_literal_mass Nuttall.DeficitII.c38_exp_cubic
+          - lane: EM0
+            module: Nuttall.DeficitIISaddlePhysicalComposition
+            declarations: Nuttall.DeficitII.d33_physical_saddle_composition
     steps:
       - uses: actions/checkout@v4
         with:
