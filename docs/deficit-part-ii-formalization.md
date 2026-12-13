@@ -174,4 +174,10 @@ W A wybierz 0 < 4t₀ < η/2 i q = ⌊r − r/(L(r)+1−η/2)⌋. Wykaż p ≤ r
 | II.C19a | CI GREEN | `ee02762`: `c19_literal_profile_upper` | Ilościowy profil rzeczywisty z dokładnej lokalnej fazy i osłon pierwiastka/amplitudy. | [Kompilacja i audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49053318112/job/150887249646) | Przenieść na literalną masę i osłonić całe dopełnienie okien. |
 | II.D16c | CI GREEN | `ee02762`: `tempoSzego_unit_log_exact; tempoSzego_literal_exact` | Dokładny wzór Szegő dla rzeczywistego łuku przy jawnych warunkach jego geometrii. | [Kompilacja i audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49053318112/job/150887249713) | Podłączyć wspólny fizyczny prefaktor i strojenie fazy. |
 
+### 13 grudnia, 03:20 CET — B19a
+
+| Etap | Moduł i deklaracja | Stan i przesłanki | Audyt / następny krok |
+|---|---|---|---|
+| II.B19a | `DeficitIIFirstModeUpperRightAiryAnalytic`: `firstModeStoppedH_upperRight_analyticAt` | INTEGRATED; rzeczywisty zatrzymany wiersz jest analityczny w regularnej górnej prawej komórce Airy’ego, przy jawnych lokalnych warunkach selektora i całkowalności. | [CI, osobny import, #check, #print i standardowe aksjomaty](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49054751962/job/150891973971) na `a0792ddc79c35a402088b3da182814ffe0029902`. Dalej: wspólny germ i anulowanie sztucznego brzegu; bez globalnego hRep i świadectwa (22). |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
