@@ -251,4 +251,15 @@ Audyt na `afc5cc217a1a15cb568336a221a7144373f2d83e`: kompilacja, niezależny imp
 | II.A27 (AC0) | `DeficitIISignedUpperJoinLipschitz`: `a27_two_interval_abs_bound`, `a27_upper_join_lipschitz` | INTEGRATED. Analogiczna kontrola na górnym złączu, bez założenia globalnej geometrii. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49064948988/job/150924958060) |
 | II.C26b (DD0) | `DeficitIIEndpointMultiplierCaps`: `c26_physical_endpoint_caps` | INTEGRATED. Osłona mnożnika na obu kołnierzach końcowych dla przesunięcia ε⁶ i jawnych geometrycznych warunków małości; nie jest to osłona ogona na całym konturze. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49064948988/job/150924957991) |
 
+### 13 grudnia, 05:35 CET — akcja siodła, osłony środkowe i dwa ślady ukośne
+
+Audyt na `b2cdec1a0f69683ab53bb19ad8388745aa88ebd5`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.B23 (BC0) | `DeficitIIFirstModeLowerObliqueFlux`: `firstMode_lowerOblique_sorted_flux_zero` | INTEGRATED. Usunięcie wkładu dolnego ukośnego brzegu na jednym przyciętym pasie górnego dysku; nie jest to reprezentacja Cauchy'ego całego konturu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49066207475/job/150929008223) |
+| II.B24 (BD0) | `DeficitIIFirstModeReflectedObliqueGerm`: `firstMode_reflected_lowerOblique_samePoint`, `firstMode_reflected_oblique_germ_of_dispatch` | INTEGRATED. Równość po odbiciu parametryksu dolnego dysku i germ przy jawnym lokalnym rozpoznaniu sektora. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49066207475/job/150929007911) |
+| II.C26c (DE0) | `DeficitIICentralCombinedCaps`: `c26_combined_caps`, `c26_physical_central_decay` | INTEGRATED. Wspólna osłona mnożnika i wynikający z niej zanik na środkowych odcinkach z przesunięciem ε⁶; wymaga literalnej geometrii i jawnych osłon. To nie jest oszacowanie masy na całym konturze. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49066207475/job/150929008172) |
+| II.D20 (DZ0) | `DeficitIISaddleRealActionError`: `d20_joint_action_data`, `d20_physical_real_action_error` | INTEGRATED. Reszta rzeczywistej akcji siodła rzędu ε⁵, z zachowaniem normalizacji i przy jawnych fizycznych osłonach wejściowych. Nie ustala niezerowości prefaktora. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49066207475/job/150929008157) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
