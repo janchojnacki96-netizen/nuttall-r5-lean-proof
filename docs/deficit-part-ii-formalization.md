@@ -633,4 +633,11 @@ Lean, niezależny import i kontrola aksjomatów na `0a1b428`; tylko `propext`, `
 A65 składa literalne osłony zewnętrzne dla pary sąsiednich rzędów przy jawnych fizycznych danych tej pary. C54 ogranicza błąd zamiany wykładnika Szegő, nie błąd całego mieszanego wpisu. D50 dostarcza fizyczne świadectwo sąsiedztwa na otwartym oknie dla tego samego germu D35 przy jego jawnej jednoznaczności. Połączenie z rzeczywistymi zerami, niezerowy mianownik i świadectwo (22) pozostają otwarte.
 
 
+### Zweryfikowane kroki C55 i D51
+
+Lean, niezależny import i kontrola aksjomatów na `c0f8edf`; tylko `propext`, `Classical.choice`, `Quot.sound`.
+
+- **VERIFIED C55** `DeficitIILiteralOuterNumerator`: `c55_outer_pair_det`, `c55_literal_outer_det`, `c55_literal_numerator_replacement`. Wspólna normalizacja znika dokładnie z wyznacznika kolumn; oszacowano zamianę licznika modelu zewnętrznego przy jawnych fizycznych osłonach. Nie oszacowano jeszcze różnicy rzeczywistej kolumny względem modelu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49141389080/job/151166905984).
+- **VERIFIED D51** `DeficitIICommonTuningRectangle.d51_common_tuning_rectangle`. Wspólny prostokąt i osłony pochodnych dla literalnych funkcji oraz transfer dostarczonych zer; bez osobnego wyboru fazy. Nie produkuje pary rzeczywistych zer. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49141389080/job/151166905655).
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
