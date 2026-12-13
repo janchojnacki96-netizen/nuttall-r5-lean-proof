@@ -766,7 +766,8 @@ theorem eventually_tempoA16_fiveRank_geometry
   have hbuf : 9 ≤ (q:ℝ)*e^3 := by
     have H := Hcubic hq hX hπ
     change 9 ≤ (q:ℝ)*(tempoCommonEps q hq t)^3 at H
-    simpa only [hE] using H
+    have heq : tempoCommonEps q hq t = e := by simpa only [t] using hE
+    rwa [heq] at H
 
   -- B6: compare p-1 and p at the same actual epsilon.
 

@@ -186,7 +186,7 @@ theorem jointDivided_analytic
     AnalyticAt ℂ (jointDivided F) (p0, 0) := by
 
   unfold jointDivided
-  simpa only [jointRadial, pow_one, pow_zero, one_mul] using
+  simpa only [pow_one, pow_zero, one_mul] using
     jointRadial_analytic
       (jointDt F) p0 1 0
       (jointDt_analytic F p0 hF)
@@ -218,10 +218,11 @@ theorem jointDivided_factor
     have hcontract :
         ‖jointScale 1 s (x - (p0, 0))‖ ≤
           ‖x - (p0, 0)‖ :=
-      ((jointScale 1 s).le_opNorm _).trans
-        (mul_le_of_le_one_left
-          (norm_nonneg _)
-          (jointScale_norm 1 hs))
+      calc
+        _ ≤ ‖jointScale (P := P) 1 s‖ * ‖x - (p0, (0 : ℂ))‖ :=
+          (jointScale (P := P) 1 s).le_opNorm _
+        _ ≤ _ := mul_le_of_le_one_left (norm_nonneg _)
+          (jointScale_norm (P := P) 1 hs)
 
     have hEq :
         W s - (p0, 0) =
@@ -309,8 +310,8 @@ theorem jointDivided_factor
     intervalIntegral.integral_eq_sub_of_hasDerivAt
       (a := (0 : ℝ)) (b := 1)
       (fun s hs => hd s
-        (by simpa [uIcc_of_le
-          (by norm_num : (0 : ℝ) ≤ 1)] using hs))
+        (by have hz : (0 : ℝ) ≤ 1 := by norm_num
+            simpa only [uIcc_of_le hz] using hs))
       hi
 
   rw [intervalIntegral.integral_const_mul] at hFTC

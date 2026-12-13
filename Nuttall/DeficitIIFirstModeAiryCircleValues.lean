@@ -203,6 +203,14 @@ theorem firstModeOuterUnit_reflection
     exact firstModeLog_conj_of_domain hd
       (HS.tube_subset (HS.cut_subset hk))
 
+  have hwa : w ≠ cartPoint a b := by
+    intro e
+    apply hoff
+    rwa [e]
+  have hwb : w ≠ cartPoint a (-b) := by
+    intro e
+    apply hoff
+    rwa [e]
   have H :=
     outerModel_at_conj
       HS.graph.height_pos
@@ -210,8 +218,7 @@ theorem firstModeOuterUnit_reflection
       (fun y hy => (HS.graph.graph_value y hy).1)
       HS.graph.graph_deriv
       hLog
-      (fun e => hoff (e ▸ hA))
-      (fun e => hoff (e ▸ hB))
+      hwa hwb
 
   change
     reflectedOuterModelData

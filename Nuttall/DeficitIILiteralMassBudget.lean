@@ -256,6 +256,7 @@ theorem c15_scaled_cubic
       mul_le_mul_of_nonneg_left
         hTaylor hqR.le
     _ ≤ (q : ℝ)*(T*(s^2)^3) := by
+      have hu' : |u| ≤ s ^ 2 := by simpa only [s, c13Width] using hu
       gcongr
     _ = T*((q : ℝ)*s^5)*s := by ring
     _ = T*s := by rw [hs, mul_one]
