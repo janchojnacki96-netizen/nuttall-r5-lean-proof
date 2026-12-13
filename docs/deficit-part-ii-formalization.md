@@ -581,4 +581,14 @@ Na `da4e3b9` wszystkie niżej przeszły Lean, osobny import, kontrolę typów i 
 B53 składa oba rzeczywiste krótkie pionowe brzegi w jednym posortowanym pasie, przed domknięciem komórek. A62b ogranicza amplitudę przejścia przy jawnych prześwitach geometrycznych. C51 składa ograniczenie pełnej masy i zewnętrznej reszty przy jawnych lokalnych wejściach dla tego samego okna; nie dowodzi podpisanego członu mieszanego (17). Świadectwo (22), pełna reprezentacja i niezerowość mianownika pozostają otwarte. Następne kroki: regularne pasy Cauchy'ego, rzeczywiste wejścia geometryczne i zastosowanie C51 do wyznacznika.
 
 
+### Zweryfikowane kroki A61 i C52
+
+Lean, niezależny import i kontrola aksjomatów na `39bb41a`; tylko `propext`, `Classical.choice`, `Quot.sound`.
+
+- **VERIFIED A61** `Nuttall/DeficitIILiteralUpperWindowAssembly.lean`, `eventually_a61_literal_upper_window`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49128657957/job/151126305893).
+- **VERIFIED C52** `Nuttall/DeficitIILiteralDeterminantBudget.lean`, `eventually_c52_norm_gate`, `c52_literal_c9_receipt`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49128657957/job/151126306147).
+
+A61 składa dla jednego fizycznego górnego okna kontrolę zaniku, mierzalność i osłony masy przy wskazanych wejściach. C52 wiąże sprawdzony budżet normy z resztą stopni co najmniej trzy po dostarczeniu dokładnej tożsamości jądra i ważonych momentów; nie zastępuje podpisanego błędu stopnia dwa w (17). Świadectwo (22) nadal otwarte.
+
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
