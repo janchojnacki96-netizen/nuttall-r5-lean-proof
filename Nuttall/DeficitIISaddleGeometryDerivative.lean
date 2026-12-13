@@ -82,8 +82,8 @@ private theorem d19_reciprocal_germ :
   -- at the limiting point.
   have hpen :
       HasStrictFDerivAt
-        (fun x => E x*Real.log (U x))
-        0 x0 := by
+        (fun x : D19Space => E x*Real.log (U x))
+        (0 : D19Space →L[ℝ] ℝ) x0 := by
 
     have H :=
       hE.hasStrictFDerivAt.mul
@@ -95,6 +95,7 @@ private theorem d19_reciprocal_germ :
 
     simpa only [Pi.mul_def,he0,hl0,
       zero_smul,zero_add] using H
+
 
   have hsecond :
       HasStrictFDerivAt
@@ -395,10 +396,26 @@ theorem d19_physical_a_derivative :
         HasFDerivAt A (fderiv ℝ A p) p :=
       ha.differentiableAt.hasFDerivAt
 
+    have hpEta : (p.1,p.2) = p := by
+      cases p
+      rfl
+
+    have hAdpAt :
+        HasFDerivAt A (fderiv ℝ A p)
+          ((fun e : ℝ => (e,p.2)) p.1) := by
+      change HasFDerivAt A
+        (fderiv ℝ A p) (p.1,p.2)
+      rw [hpEta]
+      exact hAdp
+
     have hslice :
         HasDerivAt (fun e : ℝ => A (e,p.2))
-          (fderiv ℝ A p (1,0)) p.1 :=
-      hAdp.comp_hasDerivAt p.1 hpath
+          (fderiv ℝ A p (1,0)) p.1 := by
+      change HasDerivAt
+        (A ∘ (fun e : ℝ => (e,p.2)))
+        (fderiv ℝ A p (1,0)) p.1
+      exact hAdpAt.comp_hasDerivAt p.1 hpath
+
 
     refine ⟨hslice,hm.le,?_⟩
 

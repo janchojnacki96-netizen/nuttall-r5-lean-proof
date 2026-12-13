@@ -146,21 +146,25 @@ theorem a28_shared_selector_receipt
 
   have hLBranch (y : ℝ) (hy : y ≤ jL) :
       fL y = glo (y+b) := by
-    simpa only [fL,a25LowerJoin,if_pos hy]
+    have hy' : y ≤ -b+d := hy
+    simp only [fL,a25LowerJoin,if_pos hy']
 
   have hMBranch (y : ℝ) (hy : jL < y) :
       fL y = χ y := by
     have H : ¬ y ≤ jL := not_le.mpr hy
-    simpa only [fL,a25LowerJoin,if_neg H]
+    have H' : ¬ y ≤ -b+d := H
+    simp only [fL,a25LowerJoin,if_neg H']
 
   have hBefore (y : ℝ) (hy : y ≤ jU) :
       f y = fL y := by
-    simpa only [f,a28SharedSelector,if_pos hy]
+    have hy' : y ≤ b-d := hy
+    simp only [f,fL,a28SharedSelector,if_pos hy']
 
   have hAfter (y : ℝ) (hy : jU < y) :
       f y = ghi (b-y) := by
     have H : ¬ y ≤ jU := not_le.mpr hy
-    simpa only [f,a28SharedSelector,if_neg H]
+    have H' : ¬ y ≤ b-d := H
+    simp only [f,a28SharedSelector,if_neg H']
 
   -- A27 uses fL, not a separately
   -- chosen central selector.

@@ -17,18 +17,21 @@ jobs:
           - lane: AD0
             module: Nuttall.DeficitIISignedSharedSelector
             declarations: Nuttall.DeficitII.a28_shared_selector_receipt
-          - lane: BD0
-            module: Nuttall.DeficitIIFirstModeReflectedObliqueGerm
-            declarations: Nuttall.DeficitII.firstMode_reflected_lowerOblique_samePoint Nuttall.DeficitII.firstMode_reflected_oblique_germ_of_dispatch
-          - lane: DE0
-            module: Nuttall.DeficitIICentralCombinedCaps
-            declarations: Nuttall.DeficitII.c26_combined_caps Nuttall.DeficitII.c26_physical_central_decay
-          - lane: DZ0
-            module: Nuttall.DeficitIISaddleRealActionError
-            declarations: Nuttall.DeficitII.d20_joint_action_data Nuttall.DeficitII.d20_physical_real_action_error
-          - lane: BC0
-            module: Nuttall.DeficitIIFirstModeLowerObliqueFlux
-            declarations: Nuttall.DeficitII.firstMode_lowerOblique_sorted_flux_zero
+          - lane: AE0
+            module: Nuttall.DeficitIISignedSharedLipschitz
+            declarations: Nuttall.DeficitII.a29_shared_selector_lipschitz
+          - lane: BE0
+            module: Nuttall.DeficitIIFirstModeObliqueParametrixPacket
+            declarations: Nuttall.DeficitII.firstMode_fixed_sector_parametrix_analytic_unit Nuttall.DeficitII.firstMode_lowerOblique_parametrix_packet
+          - lane: DF0
+            module: Nuttall.DeficitIICentralEventualGuards
+            declarations: Nuttall.DeficitII.c27_choose_constants Nuttall.DeficitII.eventually_c27_window_small Nuttall.DeficitII.eventually_c27_caps_guards Nuttall.DeficitII.c27_actual_saddle_guards
+          - lane: EA0
+            module: Nuttall.DeficitIISzegoFactorUniform
+            declarations: Nuttall.DeficitII.d21_szego_factor_uniform Nuttall.DeficitII.d21_szego_factor_literal
+          - lane: DY0
+            module: Nuttall.DeficitIISaddleGeometryDerivative
+            declarations: Nuttall.DeficitII.d19_reciprocal_germ Nuttall.DeficitII.d19_physical_a_derivative
 
     steps:
       - uses: actions/checkout@v4
