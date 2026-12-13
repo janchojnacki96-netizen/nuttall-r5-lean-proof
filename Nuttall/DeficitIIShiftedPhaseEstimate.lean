@@ -120,9 +120,10 @@ theorem c35_shifted_phase_estimate
         HasDerivAt φ (F ξ) (w ξ) :=
       hRate ξ hξ
 
-    have H' :=
-      H.comp_of_eq
-        (hWd (ξ:ℂ)) (hW ξ).symm
+    have HW : HasDerivAt φ (F ξ) (W (ξ : ℂ)) := by
+      rw [hW ξ]
+      exact H
+    have H' := HW.comp (ξ : ℂ) (hWd (ξ : ℂ))
 
     have H'' := H'.comp_ofReal
 

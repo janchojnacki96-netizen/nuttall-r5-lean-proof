@@ -14,24 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AM0
-            module: Nuttall.DeficitIISignedInwardSpeed
-            declarations: Nuttall.DeficitII.a37_actual_signed_inward_speed
-          - lane: CY0
-            module: Nuttall.DeficitIIExteriorLiteralDerivative
-            declarations: Nuttall.DeficitII.c22_denom_ne Nuttall.DeficitII.c22_multiplier_analytic Nuttall.DeficitII.c22_wing_open Nuttall.DeficitII.c22_wing_preconnected Nuttall.DeficitII.c22_ray_mem Nuttall.DeficitII.c22_literal_analytic Nuttall.DeficitII.c22_ray_value Nuttall.DeficitII.c22_literal_wing_rate Nuttall.DeficitII.c22_horizontal_rate
-          - lane: AN0
-            module: Nuttall.DeficitIISignedInwardGraph
-            declarations: Nuttall.DeficitII.a38_actual_signed_inward_graph
-          - lane: BN0
-            module: Nuttall.DeficitIIGenericArtificialEdgeFlux
-            declarations: Nuttall.DeficitII.native_row_sorted_edge_values Nuttall.DeficitII.native_row_sorted_artificial_edge_flux_zero
           - lane: DN0
             module: Nuttall.DeficitIIShiftedPhaseEstimate
             declarations: Nuttall.DeficitII.c35_shifted_phase_estimate
-          - lane: EI0
-            module: Nuttall.DeficitIICentralEndpointBrackets
-            declarations: Nuttall.DeficitII.d29_physical_endpoint_brackets
+          - lane: AO0
+            module: Nuttall.DeficitIISignedUniformEndpointData
+            declarations: Nuttall.DeficitII.a39_uniform_endpoint_data
+          - lane: BO0
+            module: Nuttall.DeficitIIGenericSortedFaceCompletion
+            declarations: Nuttall.DeficitII.native_row_sorted_face_completion
+          - lane: EJ0
+            module: Nuttall.DeficitIISaddlePhysicalCenterError
+            declarations: Nuttall.DeficitII.d30_physical_center_im_error Nuttall.DeficitII.eventually_d30_physical_center_im_error
     steps:
       - uses: actions/checkout@v4
         with:
