@@ -14,24 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AA11a
-            module: Nuttall.DeficitIIFiveRankIndexReceipt
-            declarations: Nuttall.DeficitII.eventually_a56_five_rank_indices
-          - lane: AA11b
-            module: Nuttall.DeficitIIReferenceToCentral
-            declarations: Nuttall.DeficitII.eventually_a56_reference_to_central
-          - lane: BB0
-            module: Nuttall.DeficitIIFirstModeOldKBandAssembly
-            declarations: Nuttall.DeficitII.firstMode_oldK_band_before_completion
-          - lane: ES0
-            module: Nuttall.DeficitIISaddleRealEpsDerivative
-            declarations: Nuttall.DeficitII.d40_real_eps_derivative
-          - lane: EA1
-            module: Nuttall.DeficitIIGaussianAbsoluteUpper
-            declarations: Nuttall.DeficitII.c45_upper_absolute_upper
-          - lane: EA2
-            module: Nuttall.DeficitIINormalizedTransitionBudget
-            declarations: Nuttall.DeficitII.c46UpperTransition Nuttall.DeficitII.c46_transition_cover Nuttall.DeficitII.c46_upper_transition_receipt
+          - lane: AA12
+            module: Nuttall.DeficitIILiteralUpperWindowMeasurable
+            declarations: Nuttall.DeficitII.a57_actual_upper_window_subset Nuttall.DeficitII.a57_literal_upper_window_measurable
+          - lane: EA4
+            module: Nuttall.DeficitIIExteriorDensityMeasurable
+            declarations: Nuttall.DeficitII.c47ExteriorSet Nuttall.DeficitII.c47_exterior_density_measurable
+          - lane: ES1
+            module: Nuttall.DeficitIISaddleRealCoefficientBounds
+            declarations: Nuttall.DeficitII.d41_physical_coefficient_bounds
           - lane: EA3
             module: Nuttall.DeficitIIExteriorRelativeBudget
             declarations: Nuttall.DeficitII.c46LowerConstant Nuttall.DeficitII.c46_exp_eight Nuttall.DeficitII.c46_relative_absorption Nuttall.DeficitII.c46_same_window_relative_budget

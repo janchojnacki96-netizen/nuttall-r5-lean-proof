@@ -35,15 +35,15 @@ theorem c46_exp_eight
 
   calc
     _ =
-        s^6*((1/s)^6*
-          Real.exp (-(k*(1/s)))) := by
+        s^6*((s^6)⁻¹*
+          Real.exp (-(k*s⁻¹))) := by
 
-      rw [show -(k*(1/s)) =
+      rw [show -(k*s⁻¹) =
         -k/s by ring]
 
       field_simp [hs.ne'] <;> ring
 
-    _ ≤ s^6*((40320/k^8)/(1/s)^2) :=
+    _ ≤ s^6*((40320/k^8)*s^2) :=
       mul_le_mul_of_nonneg_left
         H (pow_nonneg hs.le 6)
 
@@ -381,6 +381,7 @@ theorem c46_same_window_relative_budget
 
     refine hNormalized.trans_eq ?_
 
+    change (Bm + 2*Br + Bi + Bf)/Nstar + 2*Bn = _
     unfold Bm Br
     field_simp [hN.ne'] <;> ring
 
@@ -424,7 +425,7 @@ theorem c46_same_window_relative_budget
       div_le_div_of_nonneg_right ha hs.le
 
     change -a/s ≤ -k/s
-    linarith only [H]
+    simpa only [neg_div] using neg_le_neg H
 
   have hExpTime (a t : ℝ)
       (ha : k ≤ a)
