@@ -9,12 +9,33 @@ open scoped Topology
 
 noncomputable section
 
+/-- Preserve the actual physical identification
+    and the already established D33 error. -/
+structure D36ReferenceReceipt
+    {e lam : ℝ}
+    (B E : ℝ)
+    (X : TempoParam → TempoJointSpace)
+    (Ae : ℂ)
+    (S : TempoA16Saddle e lam)
+    (z : ℂ) : Prop where
+
+  joint :
+    X (e,lam) =
+      (c18Params S.a S.b S.u S.h S.R e,z)
+
+  band :
+    |S.a| ≤ tempoA16Band (2*B^2)*e^3
+
+  error :
+    |Ae.re+B*e*(S.a+(2/3)*B^2*e^3)| ≤
+      E*e^5
+
 /-- The actual D34 action and prefactor agree
 with one analytic germ throughout the D29 interval.
 
 The amplitude-zero center is then obtained
 from the existing D18 theorem. -/
-theorem d36_uniform_physical_ivt
+theorem d36_uniform_physical_ivt_with_receipt
     (t₀ B : ℝ)
     (hB : 0 < B)
     (α : ℂ)
@@ -25,6 +46,7 @@ theorem d36_uniform_physical_ivt
       AnalyticAt ℝ X (0,1) ∧
       X (0,1) = tempoJointBase ∧
 
+      ∃ E ≥ 0,
       ∀ᶠ q : ℕ in atTop,
         ∀ (hq : 0 < q) (lam : ℝ),
 
@@ -59,7 +81,22 @@ theorem d36_uniform_physical_ivt
 
           ∃ ec ∈ Ioo l e₀,
             d18Amplitude (q:ℝ) A P ec = 0 ∧
-            |ec-e₀| ≤ 2*B^2*e₀^3 := by
+
+            |ec-e₀| ≤ 2*B^2*e₀^3 ∧
+
+            ∀ (Sr : TempoA16Saddle ec lam)
+              (zr : ℂ),
+
+              (7/16:ℝ)*‖zr‖ ≤
+                ‖((B*ec:ℝ):ℂ)‖ →
+
+              zr*tempoSaddleH
+                Sr.a Sr.b Sr.u Sr.h Sr.R
+                ec (zr^2) =
+                  ((B*ec:ℝ):ℂ) →
+
+              D36ReferenceReceipt
+                B E X (A ec) Sr zr := by
 
   let M := 2*B^2
   let L := 3*tempoA16L+tempoA16Band M+3
@@ -130,7 +167,7 @@ theorem d36_uniform_physical_ivt
     d33_physical_saddle_composition
       t₀ M B hM hB α hα
 
-  refine ⟨X,hX,hX0,?_⟩
+  refine ⟨X,hX,hX0,E,hE,?_⟩
 
   filter_upwards [
     H34,H29,H33,
@@ -221,7 +258,21 @@ theorem d36_uniform_physical_ivt
 
       |(A e).re+
         B*e*(a (e,lam)+(2/3)*B^2*e^3)|
-          ≤ E*e^5 := by
+          ≤ E*e^5 ∧
+
+      ∀ (S' : TempoA16Saddle e lam)
+        (v : ℂ),
+
+        (7/16:ℝ)*‖v‖ ≤
+          ‖((B*e:ℝ):ℂ)‖ →
+
+        v*tempoSaddleH
+          S'.a S'.b S'.u S'.h S'.R
+          e (v^2) =
+            ((B*e:ℝ):ℂ) →
+
+        D36ReferenceReceipt
+          B E X (A e) S' v := by
 
     have hcl := hclose e he
 
@@ -389,7 +440,47 @@ theorem d36_uniform_physical_ivt
       rw [hAe]
       simpa only [d34Action,ha] using herr
 
-    exact ⟨hXa,hPa,hPhia,hAeq,hPeq,hErr⟩
+    refine ⟨hXa,hPa,hPhia,hAeq,hPeq,hErr,?_⟩
+
+    intro S' v hvsize hvstat
+
+    -- Reuse the SAME D25 neighborhood.
+    -- No new physical saddle is selected.
+
+    obtain ⟨hvBand,hvJoint,_⟩ :=
+      hAll25 S' v hvsize
+
+    have hvRoot : v ∈ ball (0:ℂ) s := by
+
+      change
+        (c18Params
+          S'.a S'.b S'.u S'.h S'.R e,v) ∈
+          ball
+            (tempoJointBase.1,(0:ℂ)) ρ
+        at hvJoint
+
+      rw [mem_ball,Prod.dist_eq] at hvJoint
+
+      exact mem_ball.mpr
+        (((le_max_right _ _).trans_lt
+          hvJoint).trans_le hρs)
+
+    -- SAME D35 germ, supplied D33 root.
+
+    have hvX :=
+      hIdent hepos.le hlam0 hlam1
+        S' v hvRoot hvstat
+
+    -- SAME D29 physical geometry.
+
+    have hva : S'.a = a (e,lam) :=
+      (hGeom e he).2 S'
+
+    refine ⟨hvX,hvBand,?_⟩
+
+    rw [hva]
+
+    exact hErr
 
   -- Continuity is derived on the original
   -- closed interval, not assumed for A or P.
@@ -451,7 +542,10 @@ theorem d36_uniform_physical_ivt
     d18_action_endpoint_signs
       (fun e => a (e,lam)) A
       hB he₀ hsmall hE hEs haR haL
-      (fun e he => (hPoint e he).2.2.2.2.2)
+      (fun e he => by
+        obtain ⟨_,_,_,_,_,hErr,_⟩ :=
+          hPoint e he
+        exact hErr)
 
   have hqR : (1:ℝ) ≤ (q:ℝ) := by
     exact_mod_cast (show 1 ≤ q by omega)
@@ -475,14 +569,88 @@ theorem d36_uniform_physical_ivt
     dsimp [l,d18Left]
     ring
 
-  refine ⟨A,P,hAc,hPc,?_,ec,hec,hzero,?_⟩
+  refine
+    ⟨A,P,hAc,hPc,?_,
+      ec,hec,hzero,?_,?_⟩
 
   · intro e he
-    obtain ⟨_,_,_,hAe,hPe,_⟩ :=
+
+    obtain ⟨_,_,_,hAe,hPe,_,_⟩ :=
       hPoint e he
+
     exact ⟨hAe,hPe,hP e he⟩
 
   · rwa [hgap] at hDist
+
+  · obtain ⟨_,_,_,_,_,_,hReceipt⟩ :=
+      hPoint ec
+        (Ioo_subset_Icc_self hec)
+
+    exact hReceipt
+
+theorem d36_uniform_physical_ivt
+    (t₀ B : ℝ)
+    (hB : 0 < B)
+    (α : ℂ)
+    (hα : α^2 = I) :
+
+    ∃ X : TempoParam → TempoJointSpace,
+
+      AnalyticAt ℝ X (0,1) ∧
+      X (0,1) = tempoJointBase ∧
+
+      ∀ᶠ q : ℕ in atTop,
+        ∀ (hq : 0 < q) (lam : ℝ),
+
+        let e₀ := tempoPhysicalEps q hq t₀
+
+        |lam-(1+e₀*tempoA16CentralU e₀)| ≤
+          10/(q:ℝ) →
+
+        let l := d18Left B e₀
+
+        ∀ χ : ℝ → ℝ → ℝ,
+
+        ∃ A P : ℝ → ℂ,
+
+          ContinuousOn A (Icc l e₀) ∧
+          ContinuousOn P (Icc l e₀) ∧
+
+          (∀ e ∈ Icc l e₀,
+
+            A e =
+              c18JointPhi (X (e,lam))+
+              c18Period lam-
+              ((B*e:ℝ):ℂ)*
+                c18JointW (X (e,lam)) ∧
+
+            P e = d17P B (X (e,lam)) ∧
+
+            P e ≠ 0 ∧
+
+            |Real.log ‖P e‖| ≤
+              d24LogBudget B) ∧
+
+          ∃ ec ∈ Ioo l e₀,
+            d18Amplitude (q:ℝ) A P ec = 0 ∧
+            |ec-e₀| ≤ 2*B^2*e₀^3 := by
+
+  obtain ⟨X,hX,hX0,E,hE,H⟩ :=
+    d36_uniform_physical_ivt_with_receipt
+      t₀ B hB α hα
+
+  refine ⟨X,hX,hX0,?_⟩
+
+  filter_upwards [H] with q Hq
+
+  intro hq lam e₀ hnear l χ
+
+  obtain ⟨A,P,hAc,hPc,hReg,
+    ec,hec,hzero,hDist,_⟩ :=
+    Hq hq lam hnear χ
+
+  exact ⟨A,P,hAc,hPc,hReg,
+    ec,hec,hzero,hDist⟩
 
 end
 end Nuttall.DeficitII

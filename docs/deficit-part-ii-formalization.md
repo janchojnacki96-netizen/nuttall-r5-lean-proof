@@ -503,4 +503,14 @@ Audyt 82518ec (Lean, niezależny import i wyłącznie aksjomaty standardowe):
 
 **INTEGRATED / CI GREEN**. `DeficitIISameWindowNormalizedMass`: `a54_literal_zero_of_d18`, `a54CentralNormalizer`, `a54_c44_normalizer_eq`, `a54_normalized_from_lower`, `eventually_a54_same_window_normalized_mass`. [Kompilacja, osobny import, typy i aksjomaty](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49105973968/job/151054547656) z `d893bf556a8503a15dfb17992224a645c71253c6`; tylko standardowe aksjomaty Lean. Wspólny wykładnik jest identyczny z normalizacją C44, bez dodatkowego przelicznika. Pozostaje dostarczyć literalną identyfikację zera w tej samej parze (A55) i pełny fizyczny budżet błędu.
 
+### II.A55 / II.B47: rzeczywiste zero i zewnętrzne etykiety starego K
+
+**INTEGRATED / CI GREEN**. Źródło: `3c3200e2761521971ef744f4752cc409fe1f886d`. Niezależny import, typy, wydruk deklaracji i audyt aksjomatów: tylko standardowe aksjomaty Lean.
+
+- B47 `DeficitIIFirstModeExteriorKLabels.firstMode_exterior_K_outer_labels`: literalne zewnętrzne etykiety przy przesłankach geometrii; połączenie z B46r i reprezentacja nadal do wykonania. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49107444657/job/151059200722).
+- A55 `DeficitIIReferenceZeroReceipt.eventually_a55_reference_zero_receipt`: zero literalnej amplitudy wynika z D36 dla dostarczonego fizycznego świadka A52/D33, nie stanowi dodatkowej przesłanki. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49107444657/job/151059200891).
+- D36 `d36_uniform_physical_ivt_with_receipt`: zachowuje identyfikację fizycznego pierwiastka w punkcie odniesienia; dawny `d36_uniform_physical_ivt` zachowuje sygnaturę. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49107444657/job/151059201005).
+
+Następne kroki: podłączenie A55 do tej samej pary A54, złożenie regularnych części starego K i rozpatrzenie punktów łączenia. Świadectwo (22) nadal jest otwarte.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
