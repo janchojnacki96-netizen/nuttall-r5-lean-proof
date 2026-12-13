@@ -456,7 +456,8 @@ theorem firstMode_native_ray_band_banks
 
   obtain ⟨hDisk,hTag⟩ :=
     firstMode_native_ray_none_labels
-      (χ:=χ) G tip C₀ hRad hTipIm
+      (χ:=χ) (F₁:=F₁) (F₂:=F₂) (Z₁:=fun e => (D e).Z₁)
+      G tip C₀ hRad hTipIm
       (hOut tip) hb hs hρ hSmall
       hPad hWidth hOrder
 

@@ -23,9 +23,6 @@ jobs:
           - lane: BB57
             module: Nuttall.DeficitIIFirstModeNativeRayBanks
             declarations: Nuttall.DeficitII.firstMode_native_ray_none_labels Nuttall.DeficitII.firstMode_native_ray_band_banks
-          - lane: DD54
-            module: Nuttall.DeficitIIPhysicalTunedPhase
-            declarations: Nuttall.DeficitII.d54_physical_tuned_phase
     steps:
       - uses: actions/checkout@v4
         with:

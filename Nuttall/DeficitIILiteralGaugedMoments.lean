@@ -217,8 +217,9 @@ theorem eventually_a67_literal_gauged_moments
 
     calc
       _ ≤ X+e^6 :=
-        add_le_add_right
-          (hCut.level_depth y hy).1.2 _
+        by
+          have hx := (hCut.level_depth y hy).1.2
+          linarith
 
       _ ≤ xmax :=
         le_max_right _ _

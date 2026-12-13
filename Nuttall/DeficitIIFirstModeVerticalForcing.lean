@@ -70,7 +70,7 @@ theorem c57_native_vertical_forcing
 
     let A := d10StoppedSource E N Rnative i
 
-    let σ := sideSign tip
+    let σ : ℝ := if tip then 1 else -1
 
     let Bv :=
       (firstModeVerticalJumpConstant
@@ -114,7 +114,7 @@ theorem c57_native_vertical_forcing
 
     unfold σ
     cases tip <;>
-      simp [sideSign]
+      simp
 
   have hBv : 0 ≤ Bv := by
 
