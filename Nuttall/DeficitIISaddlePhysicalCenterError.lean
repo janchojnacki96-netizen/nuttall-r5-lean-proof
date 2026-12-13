@@ -174,7 +174,7 @@ theorem eventually_d30_physical_center_im_error
   -- it is not selected as the physical saddle.
 
   obtain ⟨hband,_,_⟩ :=
-    hAll S (0:ℂ) (by simp)
+    hAll S (0:ℂ) (by simp <;> positivity)
 
   exact d30_physical_center_im_error
     S he.le he1 hL hband hsmall

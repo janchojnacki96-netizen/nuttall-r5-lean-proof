@@ -14,15 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DN0
-            module: Nuttall.DeficitIIShiftedPhaseEstimate
-            declarations: Nuttall.DeficitII.c35_shifted_phase_estimate
-          - lane: AO0
-            module: Nuttall.DeficitIISignedUniformEndpointData
-            declarations: Nuttall.DeficitII.a39_uniform_endpoint_data
-          - lane: BO0
-            module: Nuttall.DeficitIIGenericSortedFaceCompletion
-            declarations: Nuttall.DeficitII.native_row_sorted_face_completion
+          - lane: AP0
+            module: Nuttall.DeficitIISignedUniformInwardGraphs
+            declarations: Nuttall.DeficitII.a40_uniform_inward_graphs
+          - lane: BP0
+            module: Nuttall.DeficitIIFirstModeLowerObliqueBandAssembly
+            declarations: Nuttall.DeficitII.firstMode_lowerOblique_band_before_completion
+          - lane: DO0
+            module: Nuttall.DeficitIIShiftedExteriorDecay
+            declarations: Nuttall.DeficitII.c36_original_ray_decay Nuttall.DeficitII.c36_shift_budget Nuttall.DeficitII.c36_physical_shifted_decay
           - lane: EJ0
             module: Nuttall.DeficitIISaddlePhysicalCenterError
             declarations: Nuttall.DeficitII.d30_physical_center_im_error Nuttall.DeficitII.eventually_d30_physical_center_im_error
