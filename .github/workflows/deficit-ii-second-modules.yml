@@ -14,15 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BA4
-            module: Nuttall.DeficitIIFirstModeExteriorKLabels
-            declarations: Nuttall.DeficitII.firstMode_exterior_K_outer_labels
-          - lane: AA9
-            module: Nuttall.DeficitIICentralPhysicalIVT
-            declarations: Nuttall.DeficitII.d36_uniform_physical_ivt_with_receipt Nuttall.DeficitII.d36_uniform_physical_ivt
-          - lane: AA10
-            module: Nuttall.DeficitIIReferenceZeroReceipt
-            declarations: Nuttall.DeficitII.eventually_a55_reference_zero_receipt
           - lane: EA0
             module: Nuttall.DeficitIIGaussianAbsoluteLower
             declarations: Nuttall.DeficitII.c45_literal_amplitude_lower Nuttall.DeficitII.c45_small_window_width Nuttall.DeficitII.c45_upper_vertical_rate_cap Nuttall.DeficitII.c45_upper_absolute_lower

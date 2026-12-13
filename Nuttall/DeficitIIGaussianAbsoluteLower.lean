@@ -278,7 +278,7 @@ theorem c45_upper_vertical_rate_cap
     linarith only [S.R_box.1]
 
   have hRate :=
-    c32_exterior_multiplier_cap
+    c32_exterior_multiplier_cap (w := w)
       S.u_lower S.h_pos.le hR he.le
       (by
         change -(1/16:ℝ) ≤ xstar
