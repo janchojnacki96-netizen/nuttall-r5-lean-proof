@@ -72,7 +72,7 @@ structure A59D33WindowData
       (c18W S.a S.b z) =
         ((B*e:ℝ):ℂ)
 
-theorem eventually_a56_reference_to_central_with_disk
+theorem eventually_a56_reference_to_central_with_reference
     (t₀ C κ U : ℝ)
     (ht₀ : 0 < t₀)
     (hC : 128 ≤ C)
@@ -110,6 +110,22 @@ theorem eventually_a56_reference_to_central_with_disk
         ∃ er ∈ Icc (d18Left B e₀) e₀,
 
           |er-e₀| ≤ M*e₀^3 ∧
+          ∃ (Sr : TempoA16Saddle er
+              ((p:ℝ)/(q:ℝ)))
+            (fr : ℝ → ℝ)
+            (zr : ℂ),
+
+            |Sr.a| ≤
+              (tempoA16Band M+1)*er^3 ∧
+
+            A52StationaryData Sr fr zr B ∧
+
+            tempoLogAmplitude
+              (q:ℝ) er
+              (d34Action B Sr fr zr)
+              (Complex.log
+                (d34Prefactor B Sr zr)) = 0 ∧
+
 
           ∀ e ∈ Icc
             (er-10/(q:ℝ))
@@ -323,7 +339,15 @@ theorem eventually_a56_reference_to_central_with_disk
     har.trans (mul_le_mul_of_nonneg_right
       (le_max_left _ _) (pow_nonneg herPos.le 3))
 
-  refine ⟨er,her,hDist,?_⟩
+  have harRef :
+      |Sr.a| ≤ (tempoA16Band M+1)*er^3 :=
+    har.trans
+      (mul_le_mul_of_nonneg_right
+        (by linarith)
+        (pow_nonneg herPos.le 3))
+
+  refine ⟨er,her,hDist,
+    Sr,fr,zr,harRef,hDataR,hZero,?_⟩
 
   intro e hwin
 
@@ -366,6 +390,129 @@ theorem eventually_a56_reference_to_central_with_disk
     hRoomS,hRoomT,hMassS,hMassT,
     hNormS,hNormT,
     hDiskS,hDiskT,haS,haT⟩
+
+theorem eventually_a56_reference_to_central_with_disk
+    (t₀ C κ U : ℝ)
+    (ht₀ : 0 < t₀)
+    (hC : 128 ≤ C)
+    (hκ : 0 < κ)
+    (hU : 0 < U)
+    (α : ℂ)
+    (hα : α^2 = I)
+    (W : ℕ → ℝ)
+    (hW : ∀ᶠ q : ℕ in atTop,
+      ∀ hq : 0 < q,
+        W q = tempoPhysicalW q hq t₀)
+    (χ : ℝ → ℝ → ℝ) :
+
+    let B := 2*Real.log 2
+    let M := 2*B^2
+    let c := B^2/2
+    let D := 3*B^2
+
+    ∃ δ > 0, ∃ m > 0, ∃ X > 0,
+    ∃ J : NNReal, 0 < (J:ℝ) ∧
+    ∃ H₀ : ℝ,
+
+    ∃ r > 0, r ≤ 1 ∧
+    ∃ s > 0, s < r ∧
+    ∃ N > 0,
+
+    ∀ᶠ q : ℕ in atTop,
+
+      ∀ (hq : 0 < q) (j : Fin 5),
+
+        let e₀ := tempoPhysicalEps q hq t₀
+        let p := tempoCandidateRank W
+          (tempoA16U W) q j.val
+
+        ∃ er ∈ Icc (d18Left B e₀) e₀,
+
+          |er-e₀| ≤ M*e₀^3 ∧
+
+          ∀ e ∈ Icc
+            (er-10/(q:ℝ))
+            (er+10/(q:ℝ)),
+
+            ∃ (S : TempoA16Saddle e
+                ((p:ℝ)/(q:ℝ)))
+              (T : TempoA16Saddle e
+                (((p-1:ℕ):ℝ)/(q:ℝ))),
+
+            ∃ (fS fT : ℝ → ℝ)
+              (zS zT : ℂ),
+
+              let wS := c18W S.a S.b zS
+              let wT := c18W T.a T.b zT
+
+              A44PhysicalCutData S fS
+                δ m X (J:ℝ) (4*(q:ℝ)*e) U ∧
+
+              A44PhysicalCutData T fT
+                δ m X (J:ℝ) (4*(q:ℝ)*e) U ∧
+
+              A52StationaryData S fS zS B ∧
+              A52StationaryData T fT zT B ∧
+
+              C28SaddleRoom S wS.re c D ∧
+              C28SaddleRoom T wT.re c D ∧
+
+              A51CentralMassData S q fS wS
+                (a51PhysicalPrefactor S zS)
+                c D (J:ℝ) (d24LogBudget B) ∧
+
+              A51CentralMassData T q fT wT
+                (a51PhysicalPrefactor T zT)
+                c D (J:ℝ) (d24LogBudget B) ∧
+
+              a51CentralMass S q fS wS /
+                a54CentralNormalizer S q fS wS
+                ≤
+                (a51CentralConstant D (J:ℝ) *
+                  Real.exp (H₀+d24LogBudget B)) *
+                Real.exp
+                  (-(c*Real.log 2)/c13Scale (q:ℝ)) ∧
+
+              a51CentralMass T q fT wT /
+                a54CentralNormalizer T q fT wT
+                ≤
+                (a51CentralConstant D (J:ℝ) *
+                  Real.exp (H₀+d24LogBudget B)) *
+                Real.exp
+                  (-(c*Real.log 2)/c13Scale (q:ℝ)) ∧
+
+              A59D33WindowData
+                S fS zS B r s N α ∧
+
+              A59D33WindowData
+                T fT zT B r s N α ∧
+
+              |S.a| ≤
+                (tempoA16Band M+1)*e^3 ∧
+
+              |T.a| ≤
+                (tempoA16Band M+1)*e^3 := by
+  intro B M c D
+
+  obtain ⟨δ,hδ,m,hm,X,hX,J,hJ,H₀,
+    r,hr,hr1,s,hs,hsr,N,hN,H⟩ :=
+    eventually_a56_reference_to_central_with_reference
+      t₀ C κ U
+      ht₀ hC hκ hU
+      α hα W hW χ
+
+  refine ⟨δ,hδ,m,hm,X,hX,J,hJ,H₀,
+    r,hr,hr1,s,hs,hsr,N,hN,?_⟩
+
+  filter_upwards [H] with q HQ
+
+  intro hq j e₀ p
+
+  obtain ⟨er,her,hDist,
+    Sr,fr,zr,_,_,_,hAll⟩ :=
+    HQ hq j
+
+  exact ⟨er,her,hDist,hAll⟩
 
 theorem eventually_a56_reference_to_central
     (t₀ C κ U : ℝ)

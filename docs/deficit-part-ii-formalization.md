@@ -640,4 +640,11 @@ Lean, niezależny import i kontrola aksjomatów na `c0f8edf`; tylko `propext`, `
 - **VERIFIED C55** `DeficitIILiteralOuterNumerator`: `c55_outer_pair_det`, `c55_literal_outer_det`, `c55_literal_numerator_replacement`. Wspólna normalizacja znika dokładnie z wyznacznika kolumn; oszacowano zamianę licznika modelu zewnętrznego przy jawnych fizycznych osłonach. Nie oszacowano jeszcze różnicy rzeczywistej kolumny względem modelu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49141389080/job/151166905984).
 - **VERIFIED D51** `DeficitIICommonTuningRectangle.d51_common_tuning_rectangle`. Wspólny prostokąt i osłony pochodnych dla literalnych funkcji oraz transfer dostarczonych zer; bez osobnego wyboru fazy. Nie produkuje pary rzeczywistych zer. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49141389080/job/151166905655).
 
+### Zweryfikowany eksport fizycznych świadków
+
+- **VERIFIED A66a** `DeficitIIReferenceToCentral.eventually_a56_reference_to_central_with_reference`: zachowano oryginalne siodło odniesienia i jego dokładne zero wraz z dwiema dotychczasowymi sygnaturami. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49143082567/job/151172289153) na `0a8f45c`.
+- **VERIFIED D52a** `DeficitIICentralPhysicalIVT.d36_uniform_physical_ivt_with_branch_receipt`: eksportuje promień i jednoznaczność tego samego germu D35 bez nowego wyboru, przy zachowaniu obu wcześniejszych sygnatur. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49143024596/job/151172104299) na `9a3015b`.
+
+Oba audyty obejmują Lean, osobny import, kontrolę typów i tylko `propext`, `Classical.choice`, `Quot.sound`. Pełne osłony norm tej samej pary i połączenie wybranych zer z oszacowaniem ruchu pozostają osobnymi krokami.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.

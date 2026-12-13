@@ -35,7 +35,7 @@ with one analytic germ throughout the D29 interval.
 
 The amplitude-zero center is then obtained
 from the existing D18 theorem. -/
-theorem d36_uniform_physical_ivt_with_receipt
+theorem d36_uniform_physical_ivt_with_branch_receipt
     (t₀ B : ℝ)
     (hB : 0 < B)
     (α : ℂ)
@@ -45,6 +45,26 @@ theorem d36_uniform_physical_ivt_with_receipt
 
       AnalyticAt ℝ X (0,1) ∧
       X (0,1) = tempoJointBase ∧
+
+      ∃ s > 0,
+
+        (∀ᶠ p in 𝓝 ((0,1):TempoParam),
+
+          0 ≤ p.1 →
+          0 < p.2 →
+          p.2 ≤ 4/3 →
+
+          ∀ (S : TempoA16Saddle p.1 p.2)
+            (z : ℂ),
+
+            z ∈ ball (0:ℂ) s →
+
+            z*tempoSaddleH S.a S.b S.u S.h S.R
+              p.1 (z^2) = ((B*p.1:ℝ):ℂ) →
+
+            X p =
+              (c18Params
+                S.a S.b S.u S.h S.R p.1,z)) ∧
 
       ∃ E ≥ 0,
       ∀ᶠ q : ℕ in atTop,
@@ -167,7 +187,7 @@ theorem d36_uniform_physical_ivt_with_receipt
     d33_physical_saddle_composition
       t₀ M B hM hB α hα
 
-  refine ⟨X,hX,hX0,E,hE,?_⟩
+  refine ⟨X,hX,hX0,s,hs,H35.mono (fun _ hp => hp.2.2),E,hE,?_⟩
 
   filter_upwards [
     H34,H29,H33,
@@ -587,6 +607,122 @@ theorem d36_uniform_physical_ivt_with_receipt
         (Ioo_subset_Icc_self hec)
 
     exact hReceipt
+
+abbrev D36LiteralSlice
+    (B E q e₀ l lam : ℝ)
+    (X : TempoParam → TempoJointSpace) : Prop :=
+
+  ∃ A P : ℝ → ℂ,
+
+    ContinuousOn A (Icc l e₀) ∧
+    ContinuousOn P (Icc l e₀) ∧
+
+    (∀ e ∈ Icc l e₀,
+
+      A e =
+        c18JointPhi (X (e,lam))+
+          c18Period lam-
+          ((B*e:ℝ):ℂ)*
+            c18JointW (X (e,lam)) ∧
+
+      P e = d17P B (X (e,lam)) ∧
+
+      P e ≠ 0 ∧
+
+      |Real.log ‖P e‖| ≤
+        d24LogBudget B) ∧
+
+    ∃ ec ∈ Ioo l e₀,
+
+      d18Amplitude q A P ec = 0 ∧
+
+      |ec-e₀| ≤ 2*B^2*e₀^3 ∧
+
+      ∀ (Sr : TempoA16Saddle ec lam)
+        (zr : ℂ),
+
+        (7/16:ℝ)*‖zr‖ ≤
+          ‖((B*ec:ℝ):ℂ)‖ →
+
+        zr*tempoSaddleH
+          Sr.a Sr.b Sr.u Sr.h Sr.R
+          ec (zr^2) =
+            ((B*ec:ℝ):ℂ) →
+
+        D36ReferenceReceipt
+          B E X (A ec) Sr zr
+
+
+/-- Backward-compatible public D36 API. -/
+theorem d36_uniform_physical_ivt_with_receipt
+    (t₀ B : ℝ)
+    (hB : 0 < B)
+    (α : ℂ)
+    (hα : α^2 = I) :
+
+    ∃ X : TempoParam → TempoJointSpace,
+
+      AnalyticAt ℝ X (0,1) ∧
+      X (0,1) = tempoJointBase ∧
+
+      ∃ E ≥ 0,
+      ∀ᶠ q : ℕ in atTop,
+        ∀ (hq : 0 < q) (lam : ℝ),
+
+        let e₀ := tempoPhysicalEps q hq t₀
+
+        |lam-(1+e₀*tempoA16CentralU e₀)| ≤
+          10/(q:ℝ) →
+
+        let l := d18Left B e₀
+
+        ∀ χ : ℝ → ℝ → ℝ,
+
+        ∃ A P : ℝ → ℂ,
+
+          ContinuousOn A (Icc l e₀) ∧
+          ContinuousOn P (Icc l e₀) ∧
+
+          (∀ e ∈ Icc l e₀,
+
+            A e =
+              c18JointPhi (X (e,lam))+
+              c18Period lam-
+              ((B*e:ℝ):ℂ)*
+                c18JointW (X (e,lam)) ∧
+
+            P e = d17P B (X (e,lam)) ∧
+
+            P e ≠ 0 ∧
+
+            |Real.log ‖P e‖| ≤
+              d24LogBudget B) ∧
+
+          ∃ ec ∈ Ioo l e₀,
+            d18Amplitude (q:ℝ) A P ec = 0 ∧
+
+            |ec-e₀| ≤ 2*B^2*e₀^3 ∧
+
+            ∀ (Sr : TempoA16Saddle ec lam)
+              (zr : ℂ),
+
+              (7/16:ℝ)*‖zr‖ ≤
+                ‖((B*ec:ℝ):ℂ)‖ →
+
+              zr*tempoSaddleH
+                Sr.a Sr.b Sr.u Sr.h Sr.R
+                ec (zr^2) =
+                  ((B*ec:ℝ):ℂ) →
+
+              D36ReferenceReceipt
+                B E X (A ec) Sr zr := by
+
+  obtain ⟨X,hX,hX0,s,hs,h35,E,hE,H⟩ :=
+    d36_uniform_physical_ivt_with_branch_receipt
+      t₀ B hB α hα
+
+  exact ⟨X,hX,hX0,E,hE,H⟩
+
 
 theorem d36_uniform_physical_ivt
     (t₀ B : ℝ)
