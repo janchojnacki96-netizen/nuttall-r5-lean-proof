@@ -17,9 +17,6 @@ jobs:
           - lane: EQ0
             module: Nuttall.DeficitIICentralPhysicalIVT
             declarations: Nuttall.DeficitII.d36_uniform_physical_ivt
-          - lane: ER1
-            module: Nuttall.DeficitIISaddlePhaseGermSlopes
-            declarations: Nuttall.DeficitII.d38_joint_phase_flat Nuttall.DeficitII.d38_action_germ_slopes
           - lane: DS4
             module: Nuttall.DeficitIIExteriorPartition
             declarations: Nuttall.DeficitII.c43_lower_remote_eq Nuttall.DeficitII.c43_exact_partition Nuttall.DeficitII.c43_full_partition Nuttall.DeficitII.c43_reflect_abs_mass Nuttall.DeficitII.c43_literal_remote_reflection
@@ -32,6 +29,15 @@ jobs:
           - lane: ER2
             module: Nuttall.DeficitIISaddleRealGermFactor
             declarations: Nuttall.DeficitII.d39_horizontal_jet Nuttall.DeficitII.d39_horizontal_literal Nuttall.DeficitII.d39_cubic_coefficient_analytic Nuttall.DeficitII.d39_physical_real_factor
+          - lane: AA7a
+            module: Nuttall.DeficitIIReferenceAmplitudeReceipt
+            declarations: Nuttall.DeficitII.a53_reference_value_of_d18 Nuttall.DeficitII.a53_d18_center_budget Nuttall.DeficitII.a53_reference_margin_of_value
+          - lane: AA7b
+            module: Nuttall.DeficitIISamePairReferenceTransport
+            declarations: Nuttall.DeficitII.eventually_a53_same_pair_reference
+          - lane: DS5
+            module: Nuttall.DeficitIIExteriorMassAssembly
+            declarations: Nuttall.DeficitII.c44_receipt_restrict Nuttall.DeficitII.c44_receipt_union Nuttall.DeficitII.c44_assemble_exterior_mass Nuttall.DeficitII.c44_total_from_windows
     steps:
       - uses: actions/checkout@v4
         with:

@@ -1,3 +1,4 @@
+import Nuttall.DeficitIICentralParameterLimit
 import Nuttall.DeficitIIPhysicalAnalyticGeometry
 import Nuttall.DeficitIISaddleJointRadial
 import Nuttall.DeficitIISaddleLiteralPhaseMatch
@@ -88,8 +89,7 @@ theorem d39_horizontal_jet
 
     have J :=
       ((hEd.mul
-        hR.differentiableAt.hasFDerivAt)
-          .const_add 2).sub
+        hR.differentiableAt.hasFDerivAt).const_add 2).sub
             (hLd.const_mul 2)
 
     simpa only [N,Pi.mul_def,Pi.sub_def,

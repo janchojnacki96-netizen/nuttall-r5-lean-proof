@@ -357,7 +357,7 @@ theorem d36_uniform_physical_ivt
       c18_literal_point
         S.a S.b S.u S.h S.R lam e r
         α (χ e) (c18W S.a S.b z)
-        hr hr1 hα S.u_pos S.h_pos S.b_pos
+        hr hr1 hα (by linarith [S.u_lower]) S.h_pos S.b_pos
         S.a_eq S.b_eq hsolve disk
         hwR hwI.le hwMove
 
@@ -408,10 +408,10 @@ theorem d36_uniform_physical_ivt
         (continuous_id.prodMk
           continuous_const).continuousAt
 
-      have h1 := hPhia.continuousAt.comp hp
+      have h1 := ContinuousAt.comp (f := fun v : ℝ => (v,lam)) hPhia.continuousAt hp
 
       have h2 := hW.continuousAt.comp
-        (hXa.continuousAt.comp hp)
+        (ContinuousAt.comp (f := fun v : ℝ => (v,lam)) hXa.continuousAt hp)
 
       have h3 :
           ContinuousAt
@@ -439,8 +439,8 @@ theorem d36_uniform_physical_ivt
           continuous_const).continuousAt
 
       exact
-        ((hPoint e he).2.1.continuousAt.comp
-          hp).continuousWithinAt
+        (ContinuousAt.comp (f := fun v : ℝ => (v,lam))
+          (hPoint e he).2.1.continuousAt hp).continuousWithinAt
 
     exact hc.congr
       (fun e he => (hPoint e he).2.2.2.2.1)

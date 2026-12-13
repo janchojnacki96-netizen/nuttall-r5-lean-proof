@@ -398,8 +398,7 @@ theorem c43_reflect_abs_mass
     (Complex.conjLIE.integrable_comp_iff).2 hMap
 
   have hEq :
-      (fun y : ℝ => conj (ν (-y))) =
-        ᵐ[volume.restrict L] ν :=
+      (fun y : ℝ => conj (ν (-y))) =ᵐ[volume.restrict L] ν :=
     (ae_restrict_iff' hL).2
       (Eventually.of_forall
         (fun y hy => (hRefL y hy).symm))

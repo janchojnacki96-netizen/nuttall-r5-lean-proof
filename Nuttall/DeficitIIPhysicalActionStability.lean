@@ -99,8 +99,6 @@ theorem a52_stationary_data_of_d33
       S.a_eq S.b_eq hsolve disk
       hright htop hsmall
 
-  dsimp only at hPhase
-
   rw [hLift] at hPhase
 
   refine ⟨hz,hstat,?_⟩
@@ -164,10 +162,10 @@ theorem a52_physical_real_action_germ
   have hMap :
       AnalyticAt ℝ
         (fun x : TempoParamSpace =>
-          (Y x.1,x.2)) (p₀,0) :=
-
-    (hYa.comp analyticAt_fst).prod
-      analyticAt_snd
+          (Y x.1,x.2)) (p₀,0) := by
+    have hfst : AnalyticAt ℝ (fun x : TempoParamSpace => x.1) (p₀,(0:ℂ)) := analyticAt_fst
+    have hsnd : AnalyticAt ℝ (fun x : TempoParamSpace => x.2) (p₀,(0:ℂ)) := analyticAt_snd
+    exact (AnalyticAt.comp (f := fun x : TempoParamSpace => x.1) hYa hfst).prod hsnd
 
   have hMap0 :
       (Y p₀,(0:ℂ)) =
@@ -190,7 +188,7 @@ theorem a52_physical_real_action_germ
       exact tempoJointH_analytic.restrictScalars
         (𝕜:=ℝ)
 
-    exact E.comp hMap
+    exact AnalyticAt.comp (f := fun x : TempoParamSpace => (Y x.1,x.2)) E hMap
 
   have hbase :
       tempoJointH tempoJointBase = 1 := by
@@ -375,8 +373,7 @@ theorem a52_physical_real_action_germ
 
       exact
         (by simpa [p₀,Real.dist_eq]
-          using H.trans_le
-            (min_le_left _ _))
+          using (H.trans_le (min_le_left _ _)))
 
     have hlam : 0 < lam := by
       linarith only [(abs_lt.mp hLamDist).1]
