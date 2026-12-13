@@ -82,7 +82,8 @@ theorem d25_physical_joint_ball
       at H
 
     have H' := mul_le_mul_of_nonneg_left
-      (show 2 ≤ Real.sqrt (2*S.b)+2 by positivity)
+      (show 2 ≤ Real.sqrt (2*S.b)+2 by
+        linarith only [Real.sqrt_nonneg (2*S.b)])
       (abs_nonneg (Real.sqrt (2*S.b)-2))
 
     nlinarith only [H,H']

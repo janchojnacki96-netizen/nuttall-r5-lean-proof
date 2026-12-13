@@ -253,7 +253,8 @@ theorem c30_central_density_measurable
       by ring,
       Complex.exp_add]
 
-    ring_nf
+    simp only [Pi.mul_apply]
+    ring
 
   -- The tangent is Borel measurable.
   -- No differentiability at switches needed.
