@@ -191,13 +191,13 @@ theorem a26_lower_join_lipschitz
     rw [hfR y hy.1,hfR x hx.1]
 
     have J :=
-      (convex_Icc j Y).norm_image_sub_le_of_norm_hasDerivWithin_le
+      (convex_Icc j Y).norm_image_sub_le_of_norm_hasDerivWithin_le (C := K)
         (fun z hz =>
           (hCentral z hz).1.hasDerivWithinAt)
         (fun z hz => by
           rw [Real.norm_eq_abs]
           exact (hCentral z hz).2.trans
-            (le_max_right _ _))
+            (le_max_right (V/my) C))
         hx hy
 
     simpa only [Real.norm_eq_abs] using J

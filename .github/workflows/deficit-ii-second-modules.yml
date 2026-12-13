@@ -14,18 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: AC0
+            module: Nuttall.DeficitIISignedUpperJoinLipschitz
+            declarations: Nuttall.DeficitII.a27_two_interval_abs_bound Nuttall.DeficitII.a27_upper_join_lipschitz
+          - lane: BC0
+            module: Nuttall.DeficitIIFirstModeLowerObliqueFlux
+            declarations: Nuttall.DeficitII.firstMode_lowerOblique_sorted_flux_zero
+          - lane: DD0
+            module: Nuttall.DeficitIIEndpointMultiplierCaps
+            declarations: Nuttall.DeficitII.c26_physical_endpoint_caps
           - lane: AB0
             module: Nuttall.DeficitIISignedLowerJoinLipschitz
             declarations: Nuttall.DeficitII.a26_central_slope_bound Nuttall.DeficitII.a26_lower_join_lipschitz
-          - lane: BB0
-            module: Nuttall.DeficitIIFirstModeLowerPositiveAxisGerm
-            declarations: Nuttall.DeficitII.b22_reflected_P_analytic_unit Nuttall.DeficitII.firstModeStoppedH_lower_positive_axis_analyticAt
-          - lane: DC0
-            module: Nuttall.DeficitIICentralMultiplierCaps
-            declarations: Nuttall.DeficitII.c26_positive_multiplier_cap Nuttall.DeficitII.c26_physical_central_caps
-          - lane: DY0
-            module: Nuttall.DeficitIISaddleGeometryDerivative
-            declarations: Nuttall.DeficitII.d19_physical_a_derivative
 
     steps:
       - uses: actions/checkout@v4
