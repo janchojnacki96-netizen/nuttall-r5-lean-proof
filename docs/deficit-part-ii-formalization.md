@@ -513,4 +513,8 @@ Audyt 82518ec (Lean, niezależny import i wyłącznie aksjomaty standardowe):
 
 Następne kroki: podłączenie A55 do tej samej pary A54, złożenie regularnych części starego K i rozpatrzenie punktów łączenia. Świadectwo (22) nadal jest otwarte.
 
+### II.C45a: dolna masa bezwzględna rzeczywistego okna
+
+**INTEGRATED / CI GREEN**. `DeficitIIGaussianAbsoluteLower`: `c45_literal_amplitude_lower`, `c45_small_window_width`, `c45_upper_vertical_rate_cap`, `c45_upper_absolute_lower`. [Kompilacja, osobny import, typy i audyt aksjomatów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49110278223/job/151068194670) z `126bfd4e686a899a415eb09456db9540d8ff71ca`; tylko standardowe aksjomaty Lean. Dolna masa normy na rzeczywistym górnym oknie skaluje się co najmniej jak `Nstar/q` przy jawnych warunkach pomieszczenia okna, pochodnej i całkowalności. Nie jest to wartość zespolonej całki ani dowód pełnego oszacowania reszty. Następne kroki: wyprowadzenie lokalnej mierzalności i złożenie fizycznego budżetu C46.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
