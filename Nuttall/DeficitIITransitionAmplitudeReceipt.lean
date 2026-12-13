@@ -65,9 +65,7 @@ theorem a62_transition_amplitude_cap
   have hMove : xstar-S.a ≤ D :=
 
     hRoom.shift.trans
-      (by simpa using
-        mul_le_mul_of_nonneg_left
-          he3 hD)
+      (by simpa only [mul_one] using (mul_le_mul_of_nonneg_left he3 hD))
 
   intro y hy
 

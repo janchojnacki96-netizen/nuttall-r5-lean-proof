@@ -319,7 +319,7 @@ theorem eventually_a61_literal_upper_window
       mul_le_mul_of_nonneg_right
         hBHi he.le
 
-    linarith only [H,H']
+    linarith only [H,H',he]
 
   have hHeight :
       w.im-S.b = (z^2).re := by
@@ -418,7 +418,7 @@ theorem eventually_a61_literal_upper_window
       hA hC.le hNL.le ha
       hSize hD30 hLip hCenter
       hSmallRe hSmallIm
-      hStarPoint hStar hDisk.stationary
+      hStarPoint (by simpa only [mul_comm (26:ℝ) (e^2)] using hStar) hDisk.stationary
 
   have hQuad :
       ∀ y ∈ W,
@@ -429,7 +429,7 @@ theorem eventually_a61_literal_upper_window
           (c13Action e φ
             (cartPoint w.re w.im)).re -
               (y-w.im)^2/(16*7) :=
-    fun y hy => hQuadBand y (hBand hy)
+    fun y hy => hQuadBand y (by simpa only [mul_comm (26:ℝ) (e^2)] using hBand hy)
 
   -- C29: the literal amplitude upper cap.
 
@@ -443,9 +443,7 @@ theorem eventually_a61_literal_upper_window
   have hMove : w.re-S.a ≤ D := by
 
     exact hRoom.shift.trans
-      (by simpa using
-        mul_le_mul_of_nonneg_left
-          he3 hD)
+      (by simpa only [mul_one] using (mul_le_mul_of_nonneg_left he3 hD))
 
   have hAmp :
       ∀ y ∈ W,

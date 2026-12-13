@@ -197,7 +197,7 @@ theorem c51_literal_full_norm_budget
 
     rw [show
       Real.pi/((q:ℝ)/(16*K)) =
-        (16*Real.pi*K)/(q:ℝ) by ring]
+        (16*Real.pi*K)/(q:ℝ) by field_simp <;> ring]
 
     rw [Real.sqrt_div
       (show 0 ≤ 16*Real.pi*K by positivity)]

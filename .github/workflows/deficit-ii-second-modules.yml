@@ -26,6 +26,12 @@ jobs:
           - lane: CC51
             module: Nuttall.DeficitIILiteralFullNormBudget
             declarations: Nuttall.DeficitII.c51_literal_full_norm_budget
+          - lane: BB4
+            module: Nuttall.DeficitIIFirstModeShortVerticalBandAssembly
+            declarations: Nuttall.DeficitII.firstMode_short_vertical_band_before_completion
+          - lane: EH7
+            module: Nuttall.DeficitIISaddlePhysicalSignedSlopes
+            declarations: Nuttall.DeficitII.d47_physical_signed_slopes
     steps:
       - uses: actions/checkout@v4
         with:
