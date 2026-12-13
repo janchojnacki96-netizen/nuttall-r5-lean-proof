@@ -14,15 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC55
-            module: Nuttall.DeficitIILiteralOuterNumerator
-            declarations: Nuttall.DeficitII.c55_outer_pair_det Nuttall.DeficitII.c55_literal_outer_det Nuttall.DeficitII.c55_literal_numerator_replacement
           - lane: BB56
             module: Nuttall.DeficitIIFirstModeNativeMiddleFlux
             declarations: Nuttall.DeficitII.native_height_child_strictMono Nuttall.DeficitII.firstMode_native_middle_band_flux
-          - lane: DD51
-            module: Nuttall.DeficitIICommonTuningRectangle
-            declarations: Nuttall.DeficitII.d51_common_tuning_rectangle
+          - lane: CC56
+            module: Nuttall.DeficitIIInhomogeneousPointCorrection
+            declarations: Nuttall.DeficitII.c56_inhomogeneous_jump_bound Nuttall.DeficitII.c56_test_memLp Nuttall.DeficitII.c56_apply_eq_inner Nuttall.DeficitII.c56_actual_point_correction
+          - lane: DD52A
+            module: Nuttall.DeficitIICentralPhysicalIVT
+            declarations: Nuttall.DeficitII.d36_uniform_physical_ivt_with_branch_receipt Nuttall.DeficitII.d36_uniform_physical_ivt_with_receipt Nuttall.DeficitII.d36_uniform_physical_ivt
+          - lane: DD52B
+            module: Nuttall.DeficitIILiteralZeroPair
+            declarations: Nuttall.DeficitII.d52_two_literal_zeros
     steps:
       - uses: actions/checkout@v4
         with:

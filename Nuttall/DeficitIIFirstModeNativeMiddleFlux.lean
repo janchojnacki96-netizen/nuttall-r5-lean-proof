@@ -299,9 +299,12 @@ theorem firstMode_native_middle_band_flux
            FE ((X mid y:ℂ)+(y:ℂ)*I)))
         (Icc α β) := by
 
-    simpa only [Pi.mul_apply,Pi.sub_apply,
-      hPCart,FW,FE] using
-      hVel.mul ((hFC tagW).sub (hFC tagE))
+    have hh := hVel.mul ((hFC tagW).sub (hFC tagE))
+    change ContinuousOn
+      (fun y : ℝ => ((X₁ mid y:ℂ)+I)*
+        ((Raw tagW (P y)).ofLp k / (P y-pole) -
+         (Raw tagE (P y)).ofLp k / (P y-pole))) (Icc α β) at hh
+    simpa only [hPCart, FW, FE] using hh
 
   have hIW :
       IntervalIntegrable
@@ -309,10 +312,11 @@ theorem firstMode_native_middle_band_flux
           FW ((X mid y:ℂ)+(y:ℂ)*I))
         volume α β := by
 
-    have he := (hVel.mul (hFC tagW)).
-      intervalIntegrable_of_Icc hαβ.le
-
-    simpa only [Pi.mul_apply,hPCart,FW] using he
+    have hh := hVel.mul (hFC tagW)
+    change ContinuousOn
+      (fun y : ℝ => ((X₁ mid y:ℂ)+I)*
+        ((Raw tagW (P y)).ofLp k / (P y-pole))) (Icc α β) at hh
+    simpa only [hPCart,FW] using hh.intervalIntegrable_of_Icc hαβ.le
 
   have hIE :
       IntervalIntegrable
@@ -320,10 +324,11 @@ theorem firstMode_native_middle_band_flux
           FE ((X mid y:ℂ)+(y:ℂ)*I))
         volume α β := by
 
-    have he := (hVel.mul (hFC tagE)).
-      intervalIntegrable_of_Icc hαβ.le
-
-    simpa only [Pi.mul_apply,hPCart,FE] using he
+    have hh := hVel.mul (hFC tagE)
+    change ContinuousOn
+      (fun y : ℝ => ((X₁ mid y:ℂ)+I)*
+        ((Raw tagE (P y)).ofLp k / (P y-pole))) (Icc α β) at hh
+    simpa only [hPCart,FE] using hh.intervalIntegrable_of_Icc hαβ.le
 
   -- B15: the literal nonzero native jump.
   -- No new matrix is chosen from the limits.
@@ -401,8 +406,10 @@ theorem firstMode_native_middle_band_flux
 
     intro s hs
 
-    simp only [hOrient,hτOne,one_mul,
-      zero_lt_one,if_true,Hplus,Hminus])
+    have ho : d8StoppedContourOrientation circle
+        (fun x => d8StoppedLipParent_direction) src.fst = 1 := hOrient
+    simp only [ho,hτOne,one_mul,
+      zero_lt_one,ite_true,Hplus,Hminus,A])
 
   -- B55 -> B34:
   -- identify the ACTUAL neighboring extendFrom
