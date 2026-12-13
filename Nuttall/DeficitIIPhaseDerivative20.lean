@@ -53,10 +53,9 @@ theorem tempoPhaseAmplitude_hasDerivAt
         (Real.log q / 2)).sub
           (hlog.const_mul (3 / 2 : ℝ))).add hLr
 
-    simpa only [tempoLogAmplitude, Pi.add_apply, Pi.sub_apply] using hh
+    exact hh
 
-  · simpa only [tempoUnwrappedPhase, Pi.add_apply] using
-      (hSi.const_mul q).add hLi
+  · exact (hSi.const_mul q).add hLi
 
 /-- Quantitative passage from (9) and the bounded
 derivatives of log P to all four bounds in (20). -/

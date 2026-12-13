@@ -13,6 +13,8 @@ open scoped Topology Interval
 
 noncomputable section
 
+set_option maxHeartbeats 800000
+
 variable {P : Type*}
 variable [NormedAddCommGroup P] [NormedSpace ℂ P]
 
@@ -75,8 +77,7 @@ private theorem jointScale_norm
     exact
       (mul_le_of_le_one_left
         (norm_nonneg _)
-        (pow_le_one₀ (norm_nonneg _) hsn))
-        .trans (norm_snd_le x)
+        (pow_le_one₀ (norm_nonneg _) hsn)).trans (norm_snd_le x)
 
 /-- Common analytic weighted radial transform,
 with fixed integer powers k and m. -/
@@ -124,6 +125,7 @@ theorem jointRadial_analytic
 
   intro s hs
 
+  dsimp only
   rw [jointScale_apply, smul_eq_mul]
 
   have heq :
@@ -168,7 +170,7 @@ theorem jointDt_analytic
 
   exact
     (ContinuousLinearMap.apply ℂ ℂ
-      (0, 1 : P × ℂ)).analyticAt _
+      ((0 : P), (1 : ℂ))).analyticAt _
         |>.comp hF.fderiv
 
 /-- The regular coefficient of t in
@@ -183,7 +185,8 @@ theorem jointDivided_analytic
     (hF : AnalyticAt ℂ F (p0, 0)) :
     AnalyticAt ℂ (jointDivided F) (p0, 0) := by
 
-  simpa [jointDivided] using
+  unfold jointDivided
+  simpa only [jointRadial, pow_one, pow_zero, one_mul] using
     jointRadial_analytic
       (jointDt F) p0 1 0
       (jointDt_analytic F p0 hF)
@@ -260,8 +263,8 @@ theorem jointDivided_factor
         fderiv ℂ F (W s) (0, x.2) =
           x.2 * jointDt F (W s) := by
 
-      rw [show (0, x.2 : P × ℂ) =
-        x.2 • (0, 1 : P × ℂ) by simp]
+      rw [show ((0 : P), x.2) =
+        x.2 • ((0 : P), (1 : ℂ)) by simp]
 
       simp [jointDt, smul_eq_mul]
 
@@ -288,7 +291,7 @@ theorem jointDivided_factor
       have ha :
           AnalyticAt ℂ (jointDt F) v :=
         (ContinuousLinearMap.apply ℂ ℂ
-          (0, 1 : P × ℂ)).analyticAt _
+          ((0 : P), (1 : ℂ))).analyticAt _
             |>.comp (hball v hv).fderiv
 
       exact ha.continuousAt.continuousWithinAt
