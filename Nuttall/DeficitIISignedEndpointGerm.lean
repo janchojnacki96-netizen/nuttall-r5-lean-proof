@@ -74,7 +74,8 @@ theorem a19_actual_signed_chart_germ
     rw [hz]
 
   · filter_upwards [hright] with z hz
-    rw [show A+Z z-A = Z z by ring,hz]
+    rw [show A+Z z-A = Z z by ring]
+    exact hz
 
 end
 end Nuttall.DeficitII

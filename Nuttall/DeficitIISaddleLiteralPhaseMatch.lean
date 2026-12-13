@@ -346,7 +346,7 @@ theorem c18_common_physical_disk :
       analyticAt_id.pow 2
 
     have hh : AnalyticAt ℂ (fun v : ℂ => H (v^2)) z := by
-      exact AnalyticAt.comp (f := H) (g := fun v : ℂ => v^2) (hH (z^2) (hsq hz)) hz2
+      exact AnalyticAt.comp (g := H) (f := fun v : ℂ => v^2) (hH (z^2) (hsq hz)) hz2
     exact (analyticAt_const.mul hz2).mul hh
 
   -- D12a supplies only a parameter-dependent
@@ -671,8 +671,8 @@ theorem c18_upper_G_sum
         1+(e : ℂ)*
           ((Real.log u : ℂ)+1-
             (9/4-2*(Real.log 2 : ℂ))) := by
-    push_cast
-    exact_mod_cast hsolve
+    have hh := congrArg (fun x : ℝ => (x : ℂ)) hsolve
+    convert hh using 1 <;> push_cast <;> ring
 
   unfold localG physicalMellinPotential
     upperVerticalGConstant

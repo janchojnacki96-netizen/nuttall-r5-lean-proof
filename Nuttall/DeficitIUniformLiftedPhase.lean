@@ -23,7 +23,7 @@ open Nuttall.DeficitI.EndpointPhaseFTC
 
 namespace Nuttall.DeficitI
 
-private theorem lift_mem_ball_sq {r : ℝ} {v : ℂ}
+theorem lift_mem_ball_sq {r : ℝ} {v : ℂ}
     (hr : 0 < r) (hv : v ∈ ball (0:ℂ) r) :
     v^2 ∈ ball (0:ℂ) (r^2) := by
   simp only [mem_ball_iff_norm, sub_zero, norm_pow] at hv ⊢
@@ -56,7 +56,7 @@ theorem liftedPhase_analyticOnNhd_ball {H : ℂ → ℂ} {r : ℝ}
   exact ⟨fun v hv => (hPa v hv).congr (hev v hv),
     fun v hv => (hP v hv).congr_of_eventuallyEq (hev v hv).symm⟩
 
-private theorem liftedTip_data {a b σ : ℝ} (hb : 0 ≤ b) (hσ : σ = 1 ∨ σ = -1) :
+theorem liftedTip_data {a b σ : ℝ} (hb : 0 ≤ b) (hσ : σ = 1 ∨ σ = -1) :
     let A := endpointPoint a b σ
     let B₀ := endpointFactor b σ
     let c := 2*(A-(a:ℂ))
@@ -113,7 +113,7 @@ private theorem liftedRoot_uniform
 /-- The sheet remains strictly inside both principal-log domains. The
 first log uses a quantitative nonzero imaginary component; the second
 uses a positive real part of 1-p. -/
-private theorem liftedSheet_clearance
+theorem liftedSheet_clearance
     {a u umin U bmin r M β : ℝ} {A c B₀ s v : ℂ}
     (hu₀ : 0 < umin) (hu : umin ≤ u) (huU : u ≤ U)
     (hb₀ : 0 < bmin) (hb : bmin ≤ |A.im|) (hA : A.re = a)
@@ -181,7 +181,7 @@ private theorem liftedSheet_clearance
   exact ⟨hre,him,Complex.mem_slitPlane_iff.mpr (Or.inr himne),
     Complex.mem_slitPlane_iff.mpr (Or.inl hp₁)⟩
 
-private theorem liftedG_analyticAt_of_slit
+theorem liftedG_analyticAt_of_slit
     {a u h R lam ε : ℝ} {A c B₀ s v : ℂ}
     (hroot : AnalyticAt ℂ (rootFactor c B₀) (v^2))
     (hps : liftedSheet a u A c B₀ s v ∈ Complex.slitPlane)

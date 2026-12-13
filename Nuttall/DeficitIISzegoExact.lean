@@ -245,7 +245,7 @@ theorem tempoSzego_unit_log_exact
         tempoSzegoPole a u h r ≤ 0 := by
       rw [hpole]
       exact mul_nonpos_of_nonpos_of_nonneg
-        (sub_nonpos.mpr hr.2.le) (by positivity)
+        (sub_nonpos.mpr hr.2.le) (add_nonneg (div_nonneg hu.le hr.1.le) hh.le)
 
     have hζoff : ζ ∉ curvedCut b χ := by
       intro H
@@ -281,7 +281,7 @@ theorem tempoSzego_unit_log_exact
       rw [hroot]
       exact neg_ne_zero.mpr
         (Complex.ofReal_ne_zero.mpr
-          (by positivity : 0 < u/r+h*r).ne')
+          (add_pos_of_pos_of_nonneg (div_pos hu hr.1) (mul_nonneg hh.le hr.1.le)).ne')
 
     have H :=
       tempoSzego_integrated_slope

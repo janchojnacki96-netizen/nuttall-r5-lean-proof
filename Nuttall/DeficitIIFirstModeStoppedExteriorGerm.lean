@@ -144,8 +144,7 @@ theorem firstModeStopped_label_none_rightMiddle
             stop.E stop.Q false)
           (d8ActualStoppedLensSeam
             stop.E stop.Q true) :=
-    Complex.continuous_im.continuousAt.
-      tendsto.eventually
+    Complex.continuous_im.continuousAt.tendsto.eventually
         (Ioo_mem_nhds hMid.1 hMid.2)
 
   have hC :
@@ -269,11 +268,8 @@ theorem firstModeStoppedH_regular_normal_limit
         (𝓝[>] (0:ℝ))
         (𝓝 w) := by
 
-    have H :=
-      (hPath.tendsto 0).mono_left
-        nhdsWithin_le_nhds
-
-    simpa using H
+    simpa using (hPath.tendsto 0).mono_left
+      (show 𝓝[Set.Ioi (0 : ℝ)] 0 ≤ 𝓝 0 from nhdsWithin_le_nhds)
 
   exact hA.continuousAt.tendsto.comp hT
 

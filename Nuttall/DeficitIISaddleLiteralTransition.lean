@@ -375,11 +375,10 @@ theorem c19_literal_profile_upper
 
       unfold P Z
 
-      rw [mul_pow,← Complex.ofReal_pow]
-      simp only [Complex.ofReal_re, Complex.ofReal_im]
-
-      simp [Complex.mul_re,
-        Complex.mul_im] <;> ring
+      rw [mul_pow]
+      have hrp : ((e : ℂ)^3).re = e^3 := by rw [← Complex.ofReal_pow, Complex.ofReal_re]
+      have hip : ((e : ℂ)^3).im = 0 := by rw [← Complex.ofReal_pow, Complex.ofReal_im]
+      norm_num [Complex.mul_re,Complex.mul_im,hrp,hip,Complex.div_re] <;> ring
 
     rw [H,hCubeIm]
 

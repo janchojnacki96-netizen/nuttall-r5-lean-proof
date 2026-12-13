@@ -32,7 +32,7 @@ noncomputable section
 
 set_option autoImplicit false
 
-private theorem b19_mul_entries
+theorem b19_mul_entries
     {A B : ℂ → Mat} {w : ℂ}
     (hA : ∀ i j : Fin 2,
       AnalyticAt ℂ (fun z => A z i j) w)
@@ -45,7 +45,7 @@ private theorem b19_mul_entries
   exact ((hA i 0).mul (hB 0 j)).add
     ((hA i 1).mul (hB 1 j))
 
-private theorem b19_weight_entries
+theorem b19_weight_entries
     {f : ℂ → ℂ} {w : ℂ}
     (hf : AnalyticAt ℂ f w)
     (h₀ : f w ≠ 0)
@@ -101,7 +101,7 @@ private theorem b19_inverse_entries
 
 /-- Genuine unit property of the literal Airy
     factorization. No moment determinant enters. -/
-private theorem b19_parametrix_isUnit
+theorem b19_parametrix_isUnit
     (N F : Matˣ) (sector : Sector)
     {ζ : ℂ} (hζ : ζ ≠ 0) :
     IsUnit
@@ -129,7 +129,7 @@ private theorem b19_parametrix_isUnit
 
 /-- Analyticity of the actual first-mode outer unit,
     using the signed Szego theorem B18a. -/
-private theorem b19_outer_entries
+theorem b19_outer_entries
     {a b d Xr L η B K : ℝ}
     {χ : ℝ → ℝ} {U V W : Set ℂ}
     (HS : SzegoLocalTubeData
@@ -293,8 +293,7 @@ theorem firstModeStoppedH_upperRight_analyticAt
     have H : DifferentiableOn ℂ chart
         (ball (cartPoint a b) G.Q.R) :=
       fun z hz => (C.forward z
-        (ball_subset_closedBall hz)).1
-          .differentiableAt.differentiableWithinAt
+        (ball_subset_closedBall hz)).1.differentiableAt.differentiableWithinAt
     exact H.analyticOnNhd isOpen_ball w hw
 
   have hqR : 0 < (q : ℝ) := by exact_mod_cast hq
@@ -424,11 +423,10 @@ theorem firstModeStoppedH_upperRight_analyticAt
   have hS (i : Fin 2) :
       AnalyticAt ℂ (fun z => S z i) w := by
     fin_cases i
-    · simpa [S, firstModeLensRow,
-        firstModeNormalizedRow, physicalSLensCoefficient,
-        e] using hPoly.div he he₀
-    · simpa [S, firstModeLensRow,
-        firstModeNormalizedRow, e] using hY.mul he
+    · change AnalyticAt ℂ (fun z => Polynomial.eval z (kernelPolynomial c) / e z) w
+      exact hPoly.div he he₀
+    · change AnalyticAt ℂ (fun z => firstModeY₂ q p a b d ε χ c z * e z) w
+      exact hY.mul he
 
   have hRow : AnalyticAt ℂ
       (fun z => (S z ᵥ* (base z)⁻¹) j) w := by
@@ -457,15 +455,11 @@ theorem firstModeStoppedH_upperRight_analyticAt
 
   have hDiskN : ∀ᶠ z in 𝓝 w,
       ‖z-(G.E true).chart.tip‖ < (G.E true).ρ :=
-    ((continuous_id.sub continuous_const).norm
-      .continuousAt.tendsto).eventually
-        (Iio_mem_nhds hIn)
+    ((show Continuous (fun z : ℂ => ‖z-(G.E true).chart.tip‖) by fun_prop).continuousAt.tendsto).eventually (Iio_mem_nhds hIn)
 
   have hOtherN : ∀ᶠ z in 𝓝 w,
       (G.E false).ρ < ‖z-(G.E false).chart.tip‖ :=
-    ((continuous_id.sub continuous_const).norm
-      .continuousAt.tendsto).eventually
-        (Ioi_mem_nhds hOther)
+    ((show Continuous (fun z : ℂ => ‖z-(G.E false).chart.tip‖) by fun_prop).continuousAt.tendsto).eventually (Ioi_mem_nhds hOther)
 
   let φ (z : ℂ) :=
     phaseWithRoot a u h R lam ε z
