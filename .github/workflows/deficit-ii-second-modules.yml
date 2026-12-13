@@ -23,6 +23,9 @@ jobs:
           - lane: DS4
             module: Nuttall.DeficitIIExteriorPartition
             declarations: Nuttall.DeficitII.c43_lower_remote_eq Nuttall.DeficitII.c43_exact_partition Nuttall.DeficitII.c43_full_partition Nuttall.DeficitII.c43_reflect_abs_mass Nuttall.DeficitII.c43_literal_remote_reflection
+          - lane: AA6a
+            module: Nuttall.DeficitIIPhysicalActionStability
+            declarations: Nuttall.DeficitII.a52_stationary_data_of_d33 Nuttall.DeficitII.a52_physical_real_action_germ
           - lane: AA6
             module: Nuttall.DeficitIIPhysicalNormalizationLower
             declarations: Nuttall.DeficitII.a52_log_amplitude_transport Nuttall.DeficitII.eventually_a52_same_pair_normalization
