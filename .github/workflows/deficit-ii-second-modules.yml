@@ -14,15 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB61
-            module: Nuttall.DeficitIIFirstModeUpperRightCircleBanks
-            declarations: Nuttall.DeficitII.firstMode_upper_right_circle_ordinary_banks
           - lane: CC64
             module: Nuttall.DeficitIIFirstModeCentralTestBudget
             declarations: Nuttall.DeficitII.c64_native_central_test_budget
-          - lane: DD60
-            module: Nuttall.DeficitIIPhysicalBetaMargin
-            declarations: Nuttall.DeficitII.eventually_d60_physical_beta_margin
+          - lane: CC65
+            module: Nuttall.DeficitIIFirstModeUpperParallelTestBudget
+            declarations: Nuttall.DeficitII.c65_native_upper_parallel_clearance
+          - lane: DD61
+            module: Nuttall.DeficitIIPhysicalBetaGap
+            declarations: Nuttall.DeficitII.d61_physical_beta_gap
     steps:
       - uses: actions/checkout@v4
         with:

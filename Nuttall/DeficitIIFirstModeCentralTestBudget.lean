@@ -1,5 +1,6 @@
 import Nuttall.DeficitICauchyActualStoppedLipRefinements
 import Nuttall.DeficitIISaddleStationaryIdentification
+import Nuttall.DeficitIISameStationaryShift
 import Nuttall.DeficitIIFirstModeLensForcing
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
@@ -231,8 +232,8 @@ private theorem c64_height_family_energy
       apply continuousOn_const.div
 
       · exact
-          (C.shortData.toFiniteArcData.continuousOn
-            .sub continuousOn_const).norm.pow 2
+          (C.shortData.toFiniteArcData.continuousOn.sub
+            continuousOn_const).norm.pow 2
 
       · intro s hs
 
@@ -265,6 +266,7 @@ private theorem c64_height_family_energy
             ‖R.parentTangent (R.start j+s)‖ = 1 :=
           C.shortData.unit s hs
 
+        dsimp only [f]
         rw [C.point hs',C.tangent hs',hu,one_pow]
 
       _ ≤ ∫ s in Icc 0 R.length,
@@ -329,10 +331,11 @@ private theorem c64_height_family_energy
 
     have hD' : HasDerivAt D (-1/V) t := by
 
-      simpa only [D,zero_sub,zero_add] using
-        (hasDerivAt_const t d).add
-          (((hasDerivAt_const t L).sub
-            (hasDerivAt_id' t)).div_const V)
+      have HH := (hasDerivAt_const t d).add
+        (((hasDerivAt_const t L).sub
+          (hasDerivAt_id' t)).div_const V)
+      change HasDerivAt D (0 + (0 - 1) / V) t at HH
+      simpa only [zero_sub,zero_add] using HH
 
     have H₁ :=
       (hasDerivAt_const t V).div
