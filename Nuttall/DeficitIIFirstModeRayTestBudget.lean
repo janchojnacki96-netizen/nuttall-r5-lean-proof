@@ -121,7 +121,7 @@ theorem c62_native_ray_test_budget
       apply Complex.ext <;>
       simp [cartPoint_re,cartPoint_im,
         Complex.mul_re,Complex.mul_im] <;>
-      ring
+      rw [← Complex.ofReal_pow] <;> simp only [Complex.ofReal_re, Complex.ofReal_im] <;> ring
 
   have hTangent (t : ℝ) :
       ‖A.tangent t‖ = 1 := by
@@ -150,6 +150,7 @@ theorem c62_native_ray_test_budget
       show S.a-v.re = -d by unfold d; ring,
       abs_neg,abs_of_pos hd] at H
 
+    rw [hPoint t ht]
     exact H
 
   have hoff : v ∉ A.closedSource :=
