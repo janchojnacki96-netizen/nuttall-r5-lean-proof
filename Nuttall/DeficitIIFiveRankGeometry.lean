@@ -26,10 +26,10 @@ private theorem tempoA16_log_bound {v : ℝ}
   have h₁ := Real.log_le_log (by norm_num : (0:ℝ)<1/2) hv
   have h₂ := Real.log_le_log hpos hv'
   unfold tempoA16L
-  exact abs_le.mpr ⟨by linarith [neg_abs_le (Real.log (1/2)),
-      neg_abs_le (1-tempoSaddleC), abs_nonneg (Real.log 3)],
-    by linarith [le_abs_self (Real.log 3), le_abs_self (1-tempoSaddleC),
-      abs_nonneg (Real.log (1/2))]⟩
+  apply abs_le.mpr
+  constructor
+  · linarith only [h₁, neg_abs_le (Real.log (1/2)), neg_abs_le (1-tempoSaddleC), abs_nonneg (Real.log 3)]
+  · linarith only [h₂, le_abs_self (Real.log 3), le_abs_self (1-tempoSaddleC), abs_nonneg (Real.log (1/2))]
 
 private theorem tempoA16_penalty {e v : ℝ} (he : 0 ≤ e)
     (hsmall : e*tempoA16L ≤ 1/4) (hv : 1/2 ≤ v) (hv' : v ≤ 3) :
@@ -178,7 +178,7 @@ theorem tempoA16_central_lambda_move {e e₀ v v₀ : ℝ}
       congr 1 <;> ring
     _ ≤ |e*(v-v₀)|+|(e-e₀)*v₀| :=
       abs_add_le _ _
-    _ ≤ 4*tempoA16L*|e-e₀|+|e-e₀|*2 := by
+    _ ≤ 4*tempoA16L*|e-e₀|+|e-e₀| * 2 := by
       rw [abs_mul,abs_mul,abs_of_nonneg he,
         abs_of_nonneg hv₀n]
       exact add_le_add
@@ -343,7 +343,8 @@ theorem tempoA16_saddle_central_bound {e lam v : ℝ}
 
     rw [abs_of_nonpos (sub_nonpos.mpr h)]
     rw [sub_zero] at hn hb
-    rwa [abs_of_nonneg hn]
+    rw [abs_of_nonneg hn]
+    linarith only [hb]
 
   · obtain ⟨hn,hb⟩ := saddle_a_shift_bound
       he hR S.R_pos hRhi S.R_box.2
@@ -609,8 +610,9 @@ theorem eventually_tempoA16_fiveRank_geometry
 
   have hsol₀ : 2/(2*v₀) =
       1+e₀*(Real.log v₀+1-tempoSaddleC) := by
-    rw [← hv₀spec.2]
-    field_simp [hv₀p.ne'] <;> ring
+    calc
+      2/(2*v₀) = 1/v₀ := by field_simp [hv₀p.ne']
+      _ = _ := hv₀spec.2
 
   have hh₀ : v₀ =
       lam₀*(2*v₀)/(2+e₀*(2*v₀)) := by
@@ -619,7 +621,7 @@ theorem eventually_tempoA16_fiveRank_geometry
     dsimp only [lam₀]
     ring
 
-  obtain ⟨_,hλ⟩ := tempo_central_scale
+  obtain ⟨_,hLam⟩ := tempo_central_scale
     hWq (show 0 < 2*v₀ by positivity)
     he₀eq (show v₀=2*v₀-v₀ by ring)
     rfl hh₀ hsol₀
@@ -629,7 +631,7 @@ theorem eventually_tempoA16_fiveRank_geometry
       (1+1/tempoScaleDenom W (tempoA16U W) q)⌋₊+
         j.val = _
     unfold tempoScaleDenom
-    rw [hv₀eq,← hλ]
+    rw [hv₀eq,← hLam]
 
   have hj : j.val ≤ 4 := by
     have := j.isLt
@@ -655,7 +657,7 @@ theorem eventually_tempoA16_fiveRank_geometry
 
   have hpow := pow_le_pow_left₀ he₀.le he₀s 3
 
-  have hλup : lam₀ ≤ 1+1/8 := by
+  have hLamup : lam₀ ≤ 1+1/8 := by
     have H := mul_le_mul he₀s hv₀.2
       hv₀p.le (by norm_num : (0:ℝ)≤1/12)
     dsimp only [lam₀]
@@ -669,7 +671,7 @@ theorem eventually_tempoA16_fiveRank_geometry
 
   have hlp' : (p:ℝ)/(q:ℝ) ≤ 4/3 := by
     have H := (abs_le.mp hnear).2
-    linarith only [H,hmesh,hpow,hλup]
+    linarith only [H,hmesh,hpow,hLamup]
 
   have hprev : 0 < (((p-1:ℕ):ℝ)/(q:ℝ)) :=
     div_pos
@@ -702,7 +704,7 @@ theorem eventually_tempoA16_fiveRank_geometry
   have hmove := tempoA16_central_lambda_move
     he.le he₁ hv hv₀ hvspec.2 hv₀spec.2
 
-  have hλnear : |(p:ℝ)/(q:ℝ)-(1+e*v)| ≤
+  have hLamnear : |(p:ℝ)/(q:ℝ)-(1+e*v)| ≤
       (1+(2+4*tempoA16L)*(M+1))*e₀^3 := by
 
     have hC : 0 ≤ 2+4*tempoA16L := by positivity
@@ -738,7 +740,7 @@ theorem eventually_tempoA16_fiveRank_geometry
     calc
       _ ≤ 9*((1+(2+4*tempoA16L)*(M+1))*e₀^3) :=
         H.trans
-          (mul_le_mul_of_nonneg_left hλnear (by norm_num))
+          (mul_le_mul_of_nonneg_left hLamnear (by norm_num))
 
       _ ≤ 9*((1+(2+4*tempoA16L)*(M+1))*(2*e)^3) :=
         mul_le_mul_of_nonneg_left

@@ -102,7 +102,7 @@ theorem firstMode_lipRawRow_jump
   have hΔ :
       Δ = N*lower z*Ni-1 :=
     by
-      simpa only [Δ, firstModeLensDelta, N, Ni, z, firstModeOuterModelInv] using
+      simpa only [Δ, firstModeLensDelta, N, Ni, z, firstModeOuterModelInv, dinf, γ, Dw, neg_mul] using
         (outerLensDelta_eq_conjugated_lower_sub_one
           (f := firstModePrefactor d w) (φ := φ) (q := (q : ℝ)) hi hg hd)
 

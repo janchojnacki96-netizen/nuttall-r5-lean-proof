@@ -67,8 +67,7 @@ theorem c14_exterior_deriv_zero
       continuous_abs).mem_nhds hy
 
   have he :
-      correctionX b xstar ε χ =
-       ᶠ[𝓝 y] (fun _ : ℝ => xstar) := by
+      Filter.EventuallyEq (𝓝 y) (correctionX b xstar ε χ) (fun _ : ℝ => xstar) := by
     filter_upwards [hN] with v hv
     change b < |v| at hv
     rw [correctionX_eq_tempo hb hlo hhi,

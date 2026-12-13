@@ -210,8 +210,8 @@ theorem firstModeOuterUnit_reflection
       (fun y hy => (HS.graph.graph_value y hy).1)
       HS.graph.graph_deriv
       hLog
-      (fun e => hoff (e.symm ▸ hA))
-      (fun e => hoff (e.symm ▸ hB))
+      (fun e => hoff (e ▸ hA))
+      (fun e => hoff (e ▸ hB))
 
   change
     reflectedOuterModelData
@@ -392,7 +392,7 @@ theorem firstMode_circle_value_caps
 
     exact
       (HS.szegoExponent_norm_le hwU hoff).trans
-        (add_le_add_left
+        (add_le_add_right
           (mul_le_mul_of_nonneg_right
             hRoot hCoef) _)
 
