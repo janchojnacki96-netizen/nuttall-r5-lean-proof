@@ -262,4 +262,17 @@ Audyt na `b2cdec1a0f69683ab53bb19ad8388745aa88ebd5`: kompilacja, niezależny imp
 | II.C26c (DE0) | `DeficitIICentralCombinedCaps`: `c26_combined_caps`, `c26_physical_central_decay` | INTEGRATED. Wspólna osłona mnożnika i wynikający z niej zanik na środkowych odcinkach z przesunięciem ε⁶; wymaga literalnej geometrii i jawnych osłon. To nie jest oszacowanie masy na całym konturze. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49066207475/job/150929008172) |
 | II.D20 (DZ0) | `DeficitIISaddleRealActionError`: `d20_joint_action_data`, `d20_physical_real_action_error` | INTEGRATED. Reszta rzeczywistej akcji siodła rzędu ε⁵, z zachowaniem normalizacji i przy jawnych fizycznych osłonach wejściowych. Nie ustala niezerowości prefaktora. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49066207475/job/150929008157) |
 
+### 13 grudnia, 05:50 CET — wspólny selektor, skala fizyczna i czynnik Szegő
+
+Audyt na `3659685345137a90214167afc0ab506ee3882649`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A28 (AD0) | `DeficitIISignedSharedSelector`: `a28_shared_selector_receipt` | INTEGRATED. Wspólny podpisany selektor sklejony w obu złączach, przy jawnych lokalnych danych kart i poziomicy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49067442148/job/150932971602) |
+| II.A29 (AE0) | `DeficitIISignedSharedLipschitz`: `a29_shared_selector_lipschitz` | INTEGRATED. Jedna osłona Lipschitza po sklejeniu obu końców przez środkowy przedział; lokalna osłona środkowa nadal jawna. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49067442148/job/150932971679) |
+| II.C27 (DF0) | `DeficitIICentralEventualGuards`: `c27_choose_constants`, `eventually_c27_window_small`, `eventually_c27_caps_guards`, `c27_actual_saddle_guards` | INTEGRATED. Wspólne skalarne warunki małości dla całego okna fizycznego; pozostają warunki geometrii i położenia siodła. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49067442148/job/150932971474) |
+| II.D21 (EA0) | `DeficitIISzegoFactorUniform`: `d21_szego_factor_uniform`, `d21_szego_factor_literal` | INTEGRATED. Jednostajna dodatnia dolna i skończona górna osłona normy literalnego czynnika Szegő przy jawnym wspólnym germie, nie całego prefaktora. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49067442148/job/150932971673) |
+
+Ponowny [audyt bazy Deficytu I](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49067186281/job/150932150145) na `8bdc610fb6560ee2de37ccb826b95c9ec1beeb1d` zakończył się sukcesem: przypięty manifest 1207 źródeł z dokładnym sprawdzeniem uzgodnionych trzech zmian widoczności, kompilacja i osobny import, z ujawnionym istniejącym Andréiefem.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
