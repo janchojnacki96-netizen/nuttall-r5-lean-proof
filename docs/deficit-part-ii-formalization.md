@@ -307,4 +307,14 @@ Audyt na `cfcc7d636f5b865009e56e19968e93abca3f9b90`: kompilacja, niezależny imp
 | II.B27 (BG0) | `DeficitIIFirstModeReflectedObliqueActual`: `firstModeStoppedH_lower_positiveOblique_analyticAt` | INTEGRATED. Analityczność literalnego wiersza na dodatnim ukośnym brzegu dolnego dysku, przy lokalnych danych kart. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49071175023/job/150944840969) |
 | II.D23 (EC0) | `DeficitIIGPrimeUniform`: `d23_physical_gPrime_uniform` | INTEGRATED. Dwustronna osłona normy znormalizowanej pochodnej g przy jawnych fizycznych osłonach wejściowych. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49071175023/job/150944840900) |
 
+### 13 grudnia, 06:50 CET — poziomica, ostatnia tożsamość ukośna i masa środka
+
+Audyt na `c5158d4cbc9edb42374daf30c5208e4ac51ea157`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A33 (AI0) | `DeficitIISignedCentralZero`: `a33_unique_horizontal_zero`, `a33_actual_central_zero` | INTEGRATED. Jednoznaczność rzeczywistej środkowej poziomicy przy jawnych dwóch znakach na krańcach A32. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49072399858/job/150948748539) |
+| II.B29 (BI0) | `DeficitIIFirstModeReflectedUpperObliquePoint`: `firstMode_reflected_upperOblique_samePoint` | INTEGRATED. Równość literalnego wiersza w tym samym punkcie po odbiciu ostatniego ukośnego brzegu dolnego dysku, przy jawnych lokalnych danych fazy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49072399858/job/150948748581) |
+| II.C29 (DH0) | `DeficitIICentralLiteralMass`: `c29_tangent_cap`, `c29_density_norm`, `c29_amplitude_cap`, `c29_central_literal_mass` | INTEGRATED. Oszacowanie masy środkowego konturu z zachowaniem normalizacji przy jawnych przesłankach; nie obejmuje skrzydeł. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49072399858/job/150948748520) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
