@@ -14,18 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AP0
-            module: Nuttall.DeficitIISignedUniformInwardGraphs
-            declarations: Nuttall.DeficitII.a40_uniform_inward_graphs
-          - lane: BP0
-            module: Nuttall.DeficitIIFirstModeLowerObliqueBandAssembly
-            declarations: Nuttall.DeficitII.firstMode_lowerOblique_band_before_completion
-          - lane: DO0
-            module: Nuttall.DeficitIIShiftedExteriorDecay
-            declarations: Nuttall.DeficitII.c36_original_ray_decay Nuttall.DeficitII.c36_shift_budget Nuttall.DeficitII.c36_physical_shifted_decay
-          - lane: EJ0
-            module: Nuttall.DeficitIISaddlePhysicalCenterError
-            declarations: Nuttall.DeficitII.d30_physical_center_im_error Nuttall.DeficitII.eventually_d30_physical_center_im_error
+          - lane: EK0
+            module: Nuttall.DeficitIISaddlePhysicalRadialEstimates
+            declarations: Nuttall.DeficitII.d31_joint_multiplier_lipschitz Nuttall.DeficitII.d31_physical_radial_estimates
     steps:
       - uses: actions/checkout@v4
         with:
