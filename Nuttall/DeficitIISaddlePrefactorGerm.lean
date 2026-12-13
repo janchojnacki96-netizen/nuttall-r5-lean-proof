@@ -148,8 +148,8 @@ theorem tempoPrefactor_normalization
   · simp [hD]
 
   · field_simp [hD, heC, tempoPrefactorRoot_ne]
-    linear_combination
-      (f * (Complex.I * gp)) * hpC
+    rw [← hpC]
+    ring
 
 /-- Exact value of the logarithmic Szego ratio
 at the limiting upper endpoint. -/
@@ -194,7 +194,7 @@ theorem tempoPrefactor_szegoRatio_base :
         Complex.log 1 - 2 * Complex.log x)) = 1
 
   rw [hlog, Complex.log_one]
-
+  rw [show (Complex.log x + Complex.log x - 0 - 2 * Complex.log x) = 0 by ring]
   simp
 
 /-- Nonsingular prefactor assembled from the three
@@ -246,8 +246,7 @@ theorem tempoPrefactor_regular_germ
     rw [show 2 * (B : ℂ) =
       ((2 * B : ℝ) : ℂ) by push_cast; ring]
 
-    simp [Complex.mul_im, Complex.mul_re,
-      Complex.div_ofReal_im]
+    simp [Complex.mul_im, Complex.mul_re, ← Complex.ofReal_inv]
 
     field_simp [hB.ne'] <;> ring
 

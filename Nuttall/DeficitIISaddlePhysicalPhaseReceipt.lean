@@ -76,6 +76,7 @@ theorem c18_actual_lift_receipt
       Complex.sub_re,Complex.sub_im,
       cartPoint_re,cartPoint_im]
 
+    rw [← add_div]
     apply div_pos _
       (Complex.normSq_pos.mpr
         (sub_ne_zero.mpr hB))
@@ -212,7 +213,7 @@ theorem c18_actual_lift_receipt
     rw [hzF,Complex.mul_re]
 
     have h1 :
-        F.im*Q.im ≤ |F.im|*|Q.im| := by
+        F.im * Q.im ≤ |F.im| * |Q.im| := by
       rw [← abs_mul]
       exact le_abs_self _
 
