@@ -14,9 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BA1
-            module: Nuttall.DeficitIIFirstModeOldKAiryCancellation
-            declarations: Nuttall.DeficitII.firstMode_upper_inside_K_parametrix_banks Nuttall.DeficitII.firstMode_lower_K_reflected_parametrix_banks Nuttall.DeficitII.firstMode_K_Airy_raw_common_banks
           - lane: BA2
             module: Nuttall.DeficitIIFirstModeOldKInsideTransfer
             declarations: Nuttall.DeficitII.firstMode_stopped_inside_K_common_banks_of_labels
@@ -26,21 +23,18 @@ jobs:
           - lane: AA5
             module: Nuttall.DeficitIISamePairCentralMass
             declarations: Nuttall.DeficitII.eventually_a51_same_pair_central_mass
-          - lane: ER0
-            module: Nuttall.DeficitIISaddleStationaryDerivative
-            declarations: Nuttall.DeficitII.d37_reduced_action_analytic Nuttall.DeficitII.d37_stationary_horizontal_derivative Nuttall.DeficitII.d37_physical_phase_path
           - lane: ER1
             module: Nuttall.DeficitIISaddlePhaseGermSlopes
             declarations: Nuttall.DeficitII.d38_joint_phase_flat Nuttall.DeficitII.d38_action_germ_slopes
-          - lane: DS3
-            module: Nuttall.DeficitIILowerRingReflection
-            declarations: Nuttall.DeficitII.c42_literal_phase_reflection Nuttall.DeficitII.c42_literal_weight_reflection Nuttall.DeficitII.c42_literal_density_reflection Nuttall.DeficitII.c42_window_neg_mem Nuttall.DeficitII.c42_lower_band_eq Nuttall.DeficitII.c42_lower_ring_mass_reflection
           - lane: EP0
             module: Nuttall.DeficitIIPhysicalAnalyticBranch
             declarations: Nuttall.DeficitII.d35_physical_analytic_branch
           - lane: EQ0
             module: Nuttall.DeficitIICentralPhysicalIVT
             declarations: Nuttall.DeficitII.d36_uniform_physical_ivt
+          - lane: DS4
+            module: Nuttall.DeficitIIExteriorPartition
+            declarations: Nuttall.DeficitII.c43_lower_remote_eq Nuttall.DeficitII.c43_exact_partition Nuttall.DeficitII.c43_full_partition Nuttall.DeficitII.c43_reflect_abs_mass Nuttall.DeficitII.c43_literal_remote_reflection
     steps:
       - uses: actions/checkout@v4
         with:

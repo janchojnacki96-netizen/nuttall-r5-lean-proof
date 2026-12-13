@@ -45,7 +45,7 @@ theorem firstMode_stopped_inside_K_common_banks_of_labels
         (q:ℝ) (ε^8) a b d χ (G.F true) φ
 
     let P :=
-      if tip then PU else lowerParametrixReflection PU
+      if tip then PU else OuterReflection.lowerParametrixReflection PU
 
     let H :=
       firstModeStoppedH
@@ -135,7 +135,7 @@ theorem firstMode_stopped_inside_K_common_banks_of_labels
             WithLp.toLp 2
               (S (endpointCircleLensRegion false
                 (G.F false z)) z ᵥ*
-                (lowerParametrixReflection PU z)⁻¹) := by
+                (OuterReflection.lowerParametrixReflection PU z)⁻¹) := by
 
         simp only [H,firstModeStoppedH,
           if_pos hzIn,S,PU,φ,
@@ -145,12 +145,10 @@ theorem firstMode_stopped_inside_K_common_banks_of_labels
 
       change
         S region z ᵥ*
-          (lowerParametrixReflection PU z)⁻¹ =
+          (OuterReflection.lowerParametrixReflection PU z)⁻¹ =
           (H z).ofLp
 
       rw [he]
-
-      rfl
 
     · -- Actual UPPER disk.
 
@@ -162,7 +160,7 @@ theorem firstMode_stopped_inside_K_common_banks_of_labels
                 (PU z)⁻¹) := by
 
         simp only [H,firstModeStoppedH,
-          if_neg (not_lt_of_ge hzOut.le),
+          if_neg (not_lt_of_ge (show (G.E false).ρ ≤ ‖z - (G.E false).chart.tip‖ from hzOut.le)),
           if_pos hzIn,S,PU,φ,if_true]
 
       rw [hzTag] at he
@@ -172,8 +170,6 @@ theorem firstMode_stopped_inside_K_common_banks_of_labels
           (H z).ofLp
 
       rw [he]
-
-      rfl
 
   exact ⟨v,
     hW.congr'

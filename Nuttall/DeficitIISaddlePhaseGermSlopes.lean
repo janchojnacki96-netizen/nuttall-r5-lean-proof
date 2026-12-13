@@ -44,8 +44,7 @@ theorem d38_joint_phase_flat
           (fun v : ℂ => Y+v • U) U 0 := by
 
       simpa using
-        ((hasDerivAt_id' (0:ℂ)).smul_const U)
-          .const_add Y
+        ((hasDerivAt_id' (0:ℂ)).smul_const U).const_add Y
 
     have hpath :
         HasDerivAt
@@ -60,7 +59,7 @@ theorem d38_joint_phase_flat
             (Y+v • U,(0:ℂ))) 0) := by
       simpa only [zero_smul,add_zero] using hD
 
-    have H := hD'.comp_hasDerivAt 0 hpath
+    have H := hD'.comp_hasDerivAt (g := fun v : ℂ => (Y + v • U, (0:ℂ))) 0 hpath
 
     change HasDerivAt
       (fun v : ℂ =>
@@ -257,8 +256,7 @@ theorem d38_action_germ_slopes
     rw [show X p0 = tempoJointBase from hX0]
 
     have H :=
-      c18_joint_analytic.2.1
-        .differentiableAt.hasFDerivAt
+      c18_joint_analytic.2.1.differentiableAt.hasFDerivAt
 
     rw [d38_joint_phase_flat α hα] at H
 
@@ -269,7 +267,7 @@ theorem d38_action_germ_slopes
         (fun p => c18JointPhi (X p))
         (0:TempoParam →L[ℝ] ℂ) p0 := by
 
-    simpa using
+    simpa only [ContinuousLinearMap.restrictScalars_zero, ContinuousLinearMap.zero_comp, Function.comp_def] using
       (hPhiD₀.restrictScalars ℝ).comp p0
         hX.differentiableAt.hasFDerivAt
 
@@ -303,7 +301,7 @@ theorem d38_action_germ_slopes
         -(2*I*(B:ℂ)*(v.1:ℂ)) := by
 
     change fderiv ℝ
-      (fun p => c18JointPhi (X p)-E p*W p)
+      ((fun p => c18JointPhi (X p))-E*W)
       p0 v = _
 
     rw [hAd.fderiv]
@@ -351,9 +349,9 @@ theorem d38_action_germ_slopes
     rw [← ContinuousLinearMap.sub_apply]
 
     exact
-      ((fderiv ℝ (d38Action B X) p-
-        fderiv ℝ (d38Action B X) p0)
-          .le_opNorm_of_le hv).trans
+      (ContinuousLinearMap.le_opNorm_of_le
+        (fderiv ℝ (d38Action B X) p-
+         fderiv ℝ (d38Action B X) p0) hv).trans
         (by simpa using hn)
 
   have hε :=

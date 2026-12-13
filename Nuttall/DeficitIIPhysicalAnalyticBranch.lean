@@ -76,7 +76,7 @@ theorem d35_physical_analytic_branch
       (tempoJointH ∘
         (fun x : TempoParamSpace =>
           (Y x.1,x.2))) (p0,0)
-    exact hOuter.comp hMap
+    exact AnalyticAt.comp (f := fun x : TempoParamSpace => (Y x.1,x.2)) hOuter hMap
 
   have hbase : tempoJointH tempoJointBase = 1 := by
     have J := tempoJointH_literal 0 2 1 1 2 0 0
@@ -108,7 +108,7 @@ theorem d35_physical_analytic_branch
     hY.prod hZ
 
   have hX0 : X p0 = tempoJointBase := by
-    simp [X,hY0,hZ0,tempoJointBase]
+    exact Prod.ext hY0 hZ0
 
   have hP :=
     (d17_prefactor_germ
@@ -129,8 +129,10 @@ theorem d35_physical_analytic_branch
   have hYeq := hYp he hlam hlamU S
 
   have hEq : z*H (p,z^2) = w p := by
-    unfold H w
-    rw [hYeq,tempoJointH_literal]
+    change z * tempoJointH (Y p,z^2) = ((B*p.1:ℝ):ℂ)
+    rw [hYeq]
+    unfold c18Params
+    rw [tempoJointH_literal]
     exact hstat
 
   have hZeq : z = Z p :=

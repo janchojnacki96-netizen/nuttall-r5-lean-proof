@@ -237,8 +237,9 @@ theorem a51_central_mass_from_decay
     have H :=
       mul_le_mul_of_nonneg_left
         hRoom.lower
-        (show 0 ≤ 4*(q:ℝ)*e
-          by positivity)
+        (mul_nonneg
+          (mul_nonneg (by norm_num : (0:ℝ) ≤ 4)
+            (Nat.cast_nonneg q)) G.eps_pos.le)
 
     nlinarith only [H,hlarge]
 
