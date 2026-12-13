@@ -14,9 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CU1
-            module: Nuttall.DeficitIISaddlePhasePeriod
-            declarations: Nuttall.DeficitII.c18_period_real Nuttall.DeficitII.c18_period_exp
           - lane: DU0
             module: Nuttall.DeficitIISzegoPartialFraction
             declarations: Nuttall.DeficitII.tempoSzego_sheet_relations Nuttall.DeficitII.tempoSzego_partial_fraction

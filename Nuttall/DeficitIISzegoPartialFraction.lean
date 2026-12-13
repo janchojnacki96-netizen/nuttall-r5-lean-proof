@@ -1,4 +1,4 @@
-import Nuttall.DeficitIILowerEndpointGraph
+import Nuttall.DeficitILowerEndpointGraph
 import Mathlib.Tactic
 
 namespace Nuttall.DeficitII
