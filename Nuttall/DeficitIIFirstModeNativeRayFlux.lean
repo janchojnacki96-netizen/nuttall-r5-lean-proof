@@ -169,7 +169,7 @@ theorem firstMode_native_ray_band_flux
     rw [hTip,hRad,hOut]
     cases tip <;>
       simp [cartPoint,Complex.add_im,
-        Complex.mul_im] <;> ring
+        Complex.mul_im] <;> rw [← Complex.ofReal_pow, Complex.ofReal_re] <;> ring
 
   have hTan (s : ℝ) (hs : s∈A.support) :
       A.tangent s=(G.E tip).o := by

@@ -244,7 +244,7 @@ theorem eventually_d57_phase_margin
         field_simp [hqR.ne'] <;> ring
 
       _ ≤ 3*C*e₀+Nθ*e₀ :=
-        add_le_add_left
+        add_le_add_right
           (mul_le_mul_of_nonneg_left
             hInvQ hNθ) _
 
@@ -277,7 +277,7 @@ theorem eventually_d57_phase_margin
 
           (mul_le_mul
             hPhaseBudget
-            (add_le_add_left hδD 2)
+            (add_le_add_right hδD 2)
             (by positivity)
             (by positivity))
 

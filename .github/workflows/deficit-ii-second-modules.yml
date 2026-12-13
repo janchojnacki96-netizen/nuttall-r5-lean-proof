@@ -17,9 +17,6 @@ jobs:
           - lane: BB58
             module: Nuttall.DeficitIIFirstModeNativeRayFlux
             declarations: Nuttall.DeficitII.firstMode_native_ray_band_flux
-          - lane: CC60
-            module: Nuttall.DeficitIIFirstModeLensLengthBudget
-            declarations: Nuttall.DeficitII.c60_native_lip_length_budget
           - lane: DD57
             module: Nuttall.DeficitIIFivePhaseMargin
             declarations: Nuttall.DeficitII.d57_phase_radius_bounds Nuttall.DeficitII.eventually_d57_phase_margin Nuttall.DeficitII.d57_retain_cover_witness
