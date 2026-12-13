@@ -157,8 +157,7 @@ theorem firstMode_upper_short_vertical_common_banks
     have hc : DifferentiableOn ℂ chart
         (ball (cartPoint a b) G.Q.R) :=
       fun z hz =>
-        (C.forward z (ball_subset_closedBall hz)).1
-          .differentiableAt.differentiableWithinAt
+        ((C.forward z (ball_subset_closedBall hz)).1.differentiableAt).differentiableWithinAt
     exact hc.analyticOnNhd isOpen_ball w hwR
 
   have hIm : w.im≠0 := by
@@ -312,14 +311,16 @@ theorem firstMode_upper_short_vertical_common_banks
           (ζ z) (chart z).arg)
         (coeff z)=_
 
+      have hSecZ : d7CircleTableSector (ζ z).arg = Sector.lowerRight := by
+        rw [← hArgZ, hSec]
       by_cases hz : z.re<a
       · have he := hzW.mpr hz
-        simp [he,hSec,←hArgZ,d7ShiftExit,
+        simp [he,hSec,hSecZ,hArgZ,d7ShiftExit,
           base,hz,d7ExitShear,upper]
       · have he : ¬ physicalSameRadiusExitWedge chart
             (cartPoint a b) I 1 (2*ε^8) z :=
           fun h => hz (hzW.mp h)
-        simp [he,hSec,←hArgZ,d7ShiftExit,base,hz]
+        simp [he,hSec,hSecZ,hArgZ,d7ShiftExit,base,hz]
 
   have hPW : Tendsto PU west
       (𝓝 (base w*upper (coeff w))) := by
@@ -330,7 +331,7 @@ theorem firstMode_upper_short_vertical_common_banks
         (show west≤𝓝 w from nhdsWithin_le_nhds),
       (self_mem_nhdsWithin :
         ∀ᶠ z in west,z.re<a)] with z hz hs
-    exact (by simpa only [if_pos hs] using hz.2).symm
+    simpa only [if_pos hs] using hz.2.symm
 
   have hPE : Tendsto PU east (𝓝 (base w)) := by
     apply (hBC.tendsto.mono_left
@@ -340,8 +341,7 @@ theorem firstMode_upper_short_vertical_common_banks
         (show east≤𝓝 w from nhdsWithin_le_nhds),
       (self_mem_nhdsWithin :
         ∀ᶠ z in east,a<z.re)] with z hz hs
-    exact (by simpa only [if_neg (not_lt_of_gt hs)]
-      using hz.2).symm
+    simpa only [if_neg (not_lt_of_gt hs)] using hz.2.symm
 
   have hDetW : (base w*upper (coeff w)).det≠0 := by
     rw [Matrix.det_mul]
@@ -371,11 +371,12 @@ theorem firstMode_upper_short_vertical_common_banks
     rw [hTip,hRad,hNorm]
     exact ht.2
 
-  have hInN := ((continuous_id.sub continuous_const).norm
-    .continuousAt.tendsto).eventually (Iio_mem_nhds hIn)
-
-  have hOutN := ((continuous_id.sub continuous_const).norm
-    .continuousAt.tendsto).eventually (Ioi_mem_nhds hOther)
+  have hInCont : Continuous (fun z : ℂ => ‖z-(G.E true).chart.tip‖) :=
+    (continuous_id.sub continuous_const).norm
+  have hOutCont : Continuous (fun z : ℂ => ‖z-(G.E false).chart.tip‖) :=
+    (continuous_id.sub continuous_const).norm
+  have hInN := (show ContinuousAt (fun z : ℂ => ‖z-(G.E true).chart.tip‖) w from hInCont.continuousAt).tendsto.eventually (Iio_mem_nhds hIn)
+  have hOutN := (show ContinuousAt (fun z : ℂ => ‖z-(G.E false).chart.tip‖) w from hOutCont.continuousAt).tendsto.eventually (Ioi_mem_nhds hOther)
 
   have hLiteral : ∀ᶠ z in 𝓝 w,
       H z=S z ᵥ* (PU z)⁻¹ := by

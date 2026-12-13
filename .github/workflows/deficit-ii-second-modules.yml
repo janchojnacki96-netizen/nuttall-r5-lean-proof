@@ -14,12 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: AA15
+            module: Nuttall.DeficitIIPhysicalMultiplierGuards
+            declarations: Nuttall.DeficitII.eventually_a60_physical_multiplier_guards
+          - lane: CC49
+            module: Nuttall.DeficitIISameWindowUpperNormalizer
+            declarations: Nuttall.DeficitII.c49_upper_from_reference_zero Nuttall.DeficitII.eventually_c49_same_window_upper
           - lane: BB2
             module: Nuttall.DeficitIIFirstModeUpperShortVerticalCommonBanks
             declarations: Nuttall.DeficitII.firstMode_upper_short_vertical_common_banks
-          - lane: EH3
-            module: Nuttall.DeficitIISaddleRealLambdaDerivative
-            declarations: Nuttall.DeficitII.d43_real_lambda_derivative
     steps:
       - uses: actions/checkout@v4
         with:
