@@ -43,7 +43,7 @@ def c58CircleIndex
     (stop : D10ActualStoppedContour)
     (j : Bool × Fin 24) :
     D8StoppedArcIndex stop.E stop.N stop.R :=
-  ⟨.inl (j.1,.inl j.2),0⟩
+  ⟨.inl (j.1,.inl j.2), ⟨0, by change 0 < 1; decide⟩⟩
 
 /-- Exact energy identity for the same
 Euclidean L² row space used by D8. -/
@@ -65,12 +65,13 @@ private theorem c58_lp_energy
           (MeasureTheory.L2.integrable_inner
             (𝕜 := ℂ) f f)
 
-      simpa only [
-        Function.comp_def,
-        Complex.reCLM_apply,
-        ← InnerProductSpace.norm_sq_eq_re_inner
-          (𝕜 := ℂ)]
-        using H.symm
+      calc
+        _ = ∫ s : ℝ, (inner ℂ (f s) (f s)).re := by
+          simpa only [Function.comp_def, Complex.reCLM_apply] using H.symm
+        _ = _ := by
+          apply integral_congr_ae
+          filter_upwards with s
+          exact (InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℂ) (f s)).symm
 
 /-- Forcing on BOTH actual Airy circles.
 
@@ -363,7 +364,7 @@ theorem c58_native_circle_forcing
 
         integral_congr_ae
           ((hg j).mono
-            (fun s hs => by rw [hs]))
+            (fun s hs => congrArg (fun w : D8Row => ‖w‖^2) hs))
 
       _ = ∫ s in (A j).support, ‖f j s‖^2 := by
 
@@ -386,7 +387,9 @@ theorem c58_native_circle_forcing
       (∑ j : Bool × Fin 24, ℓ j) =
         4*Real.pi*ε^8 := by
 
-    rw [Fintype.sum_prod_type, sum_bool]
+    rw [Fintype.sum_prod_type]
+    have hbFin : (Finset.univ : Finset Bool) = {false, true} := by decide
+    rw [hbFin, Finset.sum_insert (by decide), Finset.sum_singleton]
 
     simp only [ℓ,c58_circle_length_sum,hRadius]
 

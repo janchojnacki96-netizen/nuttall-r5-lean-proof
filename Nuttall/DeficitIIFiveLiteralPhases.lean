@@ -129,8 +129,7 @@ theorem d55_five_literal_phases
 
     · intro e he
 
-      exact (hDer j e he).1
-        .continuousAt.continuousWithinAt
+      exact ((hDer j e he).1.continuousAt).continuousWithinAt
 
     · intro e he
 
@@ -228,12 +227,10 @@ theorem d55_five_literal_phases
 
     fin_cases j
 
-    · change |F 0-F 0-2*B*0| ≤ 4*τ
-      simp only [sub_self,mul_zero,
-        sub_zero,abs_zero]
-      positivity
+    · norm_num only [Fin.val_mk, Nat.cast_zero, mul_zero, sub_self, sub_zero, abs_zero]
+      exact mul_nonneg (by norm_num) hτ
 
-    · change |F 0-F 1-2*B*1| ≤ 4*τ
+    · norm_num only [Fin.val_mk, Nat.cast_one, mul_one]
       exact abs_le.mpr
         ⟨by linarith only [h0R,hτ],
          by linarith only [h0L,hτ]⟩

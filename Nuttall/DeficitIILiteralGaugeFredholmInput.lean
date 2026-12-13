@@ -85,6 +85,8 @@ theorem a68_gauged_moment_matrix
         tempo_phase_density_eq
           q (4*(q:ℝ)*e) e G ell γ τ y
 
+      change tempoContourDensity γ τ (tempoB9Weight q (4*(q:ℝ)*e) e) y *
+        (γ y)^i.val * (γ y)^j.val = ν y * F i y * F j y
       rw [hGauge]
 
       change
