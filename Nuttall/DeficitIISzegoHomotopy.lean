@@ -85,8 +85,7 @@ theorem tempoSzego_logIntegral_hasDerivAt
 
     have hl : ContinuousOn Complex.log slitPlane :=
       fun z hz =>
-        (Complex.differentiableAt_log hz).continuousAt
-          .continuousWithinAt
+        (Complex.differentiableAt_log hz).continuousAt.continuousWithinAt
 
     exact hl.comp (hDen x)
       (fun y hy => hclear x hx y hy)
@@ -99,8 +98,7 @@ theorem tempoSzego_logIntegral_hasDerivAt
     unfold tempoSzegoSlope
 
     exact
-      ((hS.sub continuousOn_const).sub continuousOn_const)
-        .div (hDen x)
+      ((hS.sub continuousOn_const).sub continuousOn_const).div (hDen x)
           (fun y hy =>
             Complex.slitPlane_ne_zero
               (hclear x hx y hy))
@@ -144,12 +142,13 @@ theorem tempoSzego_logIntegral_hasDerivAt
           (u : ℂ)).sub
             ((hc.pow 2).const_mul (h : ℂ))
         using 1 <;>
-        simp [tempoSzegoDen] <;> ring
+        simp [tempoSzegoDen] <;> try ring <;> funext t <;> ring
 
     exact
       (hd.clog_real
         (hclear x hx y hy)).mul_const (P y)
 
+  have hUm : ∀ᶠ x in 𝓝 r, x ∈ U := hU
   have H :=
     intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
       (a := -b) (b := b) (μ := volume)
@@ -159,7 +158,7 @@ theorem tempoSzego_logIntegral_hasDerivAt
         tempoSzegoSlope a u h x (S y) * P y)
       (bound := fun y => C * ‖P y‖)
       hU
-      (hU.mono fun x hx =>
+      (hUm.mono fun x hx =>
         (intervalIntegrable_iff.mp
           (hFi x hx)).aestronglyMeasurable)
       (hFi r hrU)
