@@ -275,4 +275,13 @@ Audyt na `3659685345137a90214167afc0ab506ee3882649`: kompilacja, niezależny imp
 
 Ponowny [audyt bazy Deficytu I](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49067186281/job/150932150145) na `8bdc610fb6560ee2de37ccb826b95c9ec1beeb1d` zakończył się sukcesem: przypięty manifest 1207 źródeł z dokładnym sprawdzeniem uzgodnionych trzech zmian widoczności, kompilacja i osobny import, z ujawnionym istniejącym Andréiefem.
 
+### 13 grudnia, 06:05 CET — pakiet sektorowy i wspólny zanik środkowy
+
+Audyt na `1915d9b8e92ee6610e5c00c4f68a806a95b11ceb`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.B25 (BE0) | `DeficitIIFirstModeObliqueParametrixPacket`: `firstMode_fixed_sector_parametrix_analytic_unit`, `firstMode_lowerOblique_parametrix_packet` | INTEGRATED. Jednostka analityczna ustalonego sektora i pakiet lokalnego parametryksu na dolnym ukośnym brzegu górnego dysku. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49068607817/job/150936683608) |
+| II.C28 (DG0) | `DeficitIIFiveRankCentralDecay`: `c28_decay_from_guards`, `eventually_c28_five_rank_decay` | INTEGRATED. Jedna osłona zaniku na środkowym konturze dla pięciu rang i ich poprzedników przy jawnych fizycznych danych geometrii i siodeł. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49068607817/job/150936683363) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
