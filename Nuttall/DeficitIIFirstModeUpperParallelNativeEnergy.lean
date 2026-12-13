@@ -434,6 +434,7 @@ theorem c66_native_upper_parallel_energy
     have hp := mul_pos stop.Q.my_pos
       (sub_pos.mpr hrt)
 
+    change (P t).im < (P s).im
     rw [hPoint s hs,hPoint t ht]
 
     linarith only [H,hp]
@@ -483,7 +484,7 @@ theorem c66_native_upper_parallel_energy
     apply ContinuousOn.integrableOn_Icc
 
     apply continuousOn_const.div
-      (hCont.sub continuousOn_const).norm.pow
+      ((hCont.sub continuousOn_const).norm.pow 2)
 
     intro s hs
 

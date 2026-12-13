@@ -437,6 +437,7 @@ theorem c65_native_upper_parallel_clearance
     rw [Complex.sub_im,
       norm_sub_rev w (P s),hPoint] at hNorm
 
+    rw [hPoint]
     linarith only [hBase,hInc,hRate,hNorm]
 
   have hParentGap (s : ℝ)
@@ -508,7 +509,7 @@ theorem c65_native_upper_parallel_clearance
       (Icc 0 R.parentLength) := by
 
     apply continuousOn_const.div
-      (hPC.sub continuousOn_const).norm.pow
+      ((hPC.sub continuousOn_const).norm.pow 2)
 
     intro s hs
 

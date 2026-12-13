@@ -20,9 +20,12 @@ jobs:
           - lane: CC66
             module: Nuttall.DeficitIIFirstModeUpperParallelNativeEnergy
             declarations: Nuttall.DeficitII.c66_native_upper_parallel_energy
-          - lane: DD62
-            module: Nuttall.DeficitIIPhysicalBetaLogReflection
-            declarations: Nuttall.DeficitII.d62_exterior_log_pair Nuttall.DeficitII.d62_physical_beta_log_reflection
+          - lane: BB62
+            module: Nuttall.DeficitIIFirstModeUpperRightCircleFlux
+            declarations: Nuttall.DeficitII.firstMode_upper_right_circle_band_flux
+          - lane: CC67
+            module: Nuttall.DeficitIIFirstModeUpperParallelTestNorm
+            declarations: Nuttall.DeficitII.c67_point_test_norm_sq_eq_energy Nuttall.DeficitII.c67_contour_test_norm_sq_eq_energy Nuttall.DeficitII.c67_native_upper_parallel_test_budget
     steps:
       - uses: actions/checkout@v4
         with:
