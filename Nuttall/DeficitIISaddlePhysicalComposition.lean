@@ -6,6 +6,7 @@ import Mathlib.Tactic
 namespace Nuttall.DeficitII
 
 open Complex Set Metric Filter
+open Nuttall.DeficitI.PhaseGraphSlope
 open Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.CurvedRoot
 open scoped Topology
@@ -281,7 +282,7 @@ theorem d33_physical_saddle_composition
   have disk₀ :=
     hDisk S.a S.b S.u S.h S.R lam e α
       (hpNorm.trans_le (hρr.trans hrC'))
-      hα S.u_pos S.b_pos S.R_pos
+      hα (by linarith only [S.u_lower]) S.b_pos (by linarith only [S.R_box.1])
       S.a_eq S.b_eq hsum
       (a18_lambda_eq S he.le)
 
@@ -357,7 +358,7 @@ theorem d33_physical_saddle_composition
       (B:=B) (K:=K) (M:=N₀)
       (C:=C) (D:=D) (M0:=M₀)
       (χ:=χ) (w:=w)
-      hr hr1 hα S.u_pos S.h_pos S.b_pos
+      hr hr1 hα (by linarith only [S.u_lower]) S.h_pos S.b_pos
       S.a_eq S.b_eq hsolve disk
       hright htop.le hmove
       hB.le he.le he1 hK.le

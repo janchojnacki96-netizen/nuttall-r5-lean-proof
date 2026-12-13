@@ -195,8 +195,9 @@ theorem a43_uniform_signed_cut_clearance_depth :
 
     intro x hx y hy
 
-    simpa [Real.dist_eq]
-      using hLip y hy x hx
+    rw [Real.dist_eq, Real.dist_eq]
+    change |f x - f y| ≤ J * |x - y|
+    exact hLip y hy x hx
 
   have hCont :
       ContinuousOn f (Icc (-S.b) S.b) :=
@@ -345,6 +346,7 @@ theorem a43_uniform_signed_cut_clearance_depth :
           have H := hCollar.2
 
           rw [E] at H
+          change f y = Ghi.X t at H
           rw [H]
 
           exact (hEndHi t htC).1
@@ -360,6 +362,7 @@ theorem a43_uniform_signed_cut_clearance_depth :
           have H := hCollar.1
 
           rw [E] at H
+          change f y = Glo.X t at H
           rw [H]
 
           exact (hEndLo t htC).1
