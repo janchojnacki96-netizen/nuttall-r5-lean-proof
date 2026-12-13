@@ -254,9 +254,9 @@ theorem firstMode_artificial_band_before_completion
     have hs : 0<G.Q.S :=
       G.Q.t₀_pos.trans
         (G.Q.t₀_lt_t₁.trans G.Q.t₁_lt_S)
-    exact (isOpen_ball.mem_nhds
-      (mem_ball_self hs)).mono
-        (fun z hz => hInv z hz)
+    have hb : ∀ᶠ l : ℂ in 𝓝 (0:ℂ), l ∈ ball (0:ℂ) G.Q.S :=
+      isOpen_ball.mem_nhds (mem_ball_self hs)
+    exact hb.mono (fun z hz => hInv z hz)
 
   have CU : Chart G.Q (cartPoint a b)
       (G.F true) (F₁ true) (F₂ true)
@@ -320,7 +320,7 @@ theorem firstMode_artificial_band_before_completion
         G.E true (hTip true) (hOut true)
         (hRadiusB true) hIn hEnds hK (hV true)
 
-    exact ⟨by simpa only [hTip true] using hwR,
+    exact ⟨by simpa only [hTip true, if_true] using hwR,
       hModel,hIn,hOther,hSrc,hIm,
       (actual_auxiliary_oblique_model_argument
         bank hs hFw).2⟩

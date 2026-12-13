@@ -159,7 +159,7 @@ theorem c53_literal_mixed_kernel
 
     unfold c18Period
 
-    push_cast
+    push_cast at hpC ⊢
 
     linear_combination
       (-((Real.pi:ℂ)*I))*hpC
