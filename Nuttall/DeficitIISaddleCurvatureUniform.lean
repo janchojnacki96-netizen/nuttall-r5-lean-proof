@@ -72,9 +72,11 @@ theorem d22_physical_curvature_uniform
     positivity
 
   -- D14: actual multiplier at the saddle.
+  have hlocal' : ‖H (z^2)-H 0‖ ≤ M*‖z‖^2 := by
+    simpa only [norm_pow] using hlocal
   have hmul :=
     tempoSaddle_multiplier_at_saddle
-      he.le he1 hK hM hz hlocal hnear him
+      he.le he1 hK hM hz hlocal' hnear him
 
   have hscaled :=
     tempoSaddle_curvature_scaled

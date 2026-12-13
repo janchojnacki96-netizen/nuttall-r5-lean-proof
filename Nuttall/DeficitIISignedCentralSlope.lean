@@ -151,8 +151,7 @@ theorem a30_central_slope_from_zero_sheet
 
   have hDiff : DifferentiableOn ℂ F U :=
     fun z hz =>
-      (hDA z hz).differentiableAt.
-        differentiableWithinAt
+      (hDA z hz).differentiableAt.differentiableWithinAt
 
   have hFA : AnalyticOnNhd ℂ F U :=
     hDiff.analyticOnNhd hU
@@ -286,8 +285,7 @@ theorem a30_central_slope_from_zero_sheet
         y := by
 
     have H :=
-      Complex.reCLM.hasFDerivAt.
-        comp_hasDerivAt y hChain
+      Complex.reCLM.hasFDerivAt.comp_hasDerivAt y hChain
 
     simpa only [
       Function.comp_def,

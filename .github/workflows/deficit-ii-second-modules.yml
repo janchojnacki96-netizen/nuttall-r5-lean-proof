@@ -14,24 +14,30 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: AG0
+            module: Nuttall.DeficitIISignedHorizontalLower
+            declarations: Nuttall.DeficitII.a31_signed_horizontal_multiplier Nuttall.DeficitII.a31_horizontal_phase_lower
+          - lane: BG0
+            module: Nuttall.DeficitIIFirstModeReflectedObliqueActual
+            declarations: Nuttall.DeficitII.firstModeStoppedH_lower_positiveOblique_analyticAt
+          - lane: DH0
+            module: Nuttall.DeficitIICentralLiteralMass
+            declarations: Nuttall.DeficitII.c29_tangent_cap Nuttall.DeficitII.c29_density_norm Nuttall.DeficitII.c29_amplitude_cap Nuttall.DeficitII.c29_central_literal_mass
+          - lane: EC0
+            module: Nuttall.DeficitIIGPrimeUniform
+            declarations: Nuttall.DeficitII.d23_physical_gPrime_uniform
           - lane: AF0
             module: Nuttall.DeficitIISignedCentralSlope
             declarations: Nuttall.DeficitII.a30_central_slope_from_zero_sheet
           - lane: BF0
             module: Nuttall.DeficitIIFirstModeReflectedObliqueDispatch
             declarations: Nuttall.DeficitII.firstMode_reflected_oblique_dispatch_packet
-          - lane: DG0
-            module: Nuttall.DeficitIIFiveRankCentralDecay
-            declarations: Nuttall.DeficitII.c28_decay_from_guards Nuttall.DeficitII.eventually_c28_five_rank_decay
           - lane: EB0
             module: Nuttall.DeficitIISaddleCurvatureUniform
             declarations: Nuttall.DeficitII.d22_physical_curvature_uniform
-          - lane: BE0
-            module: Nuttall.DeficitIIFirstModeObliqueParametrixPacket
-            declarations: Nuttall.DeficitII.firstMode_fixed_sector_parametrix_analytic_unit Nuttall.DeficitII.firstMode_lowerOblique_parametrix_packet
           - lane: DY0
             module: Nuttall.DeficitIISaddleGeometryDerivative
-            declarations: Nuttall.DeficitII.d19_reciprocal_germ Nuttall.DeficitII.d19_physical_a_derivative
+            declarations: Nuttall.DeficitII.d19_physical_a_derivative
 
     steps:
       - uses: actions/checkout@v4

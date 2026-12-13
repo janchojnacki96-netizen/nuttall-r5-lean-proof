@@ -150,8 +150,9 @@ theorem firstMode_reflected_oblique_dispatch_packet
 
     rw [hForward]
 
-    simp [Complex.arg_conj,
-      Complex.slitPlane_arg_ne_pi hzS]
+    have hπ : (chart (conj z)).arg ≠ Real.pi :=
+      ne_of_lt (hzNeg.trans Real.pi_pos)
+    simp [Complex.arg_conj, hπ]
 
   · -- Literal hPnear required by B24.
 
