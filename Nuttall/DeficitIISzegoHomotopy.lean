@@ -141,8 +141,10 @@ theorem tempoSzego_logIntegral_hasDerivAt
         ((hc.mul_const (S y - (a : ℂ))).const_add
           (u : ℂ)).sub
             ((hc.pow 2).const_mul (h : ℂ))
-        using 1 <;>
-        simp [tempoSzegoDen] <;> try ring <;> funext t <;> ring
+        using 1 <;> try ring
+      funext t
+      change (u : ℂ) + (t : ℂ) * (S y - (a : ℂ)) - (h : ℂ) * (t : ℂ)^2 = _
+      rfl
 
     exact
       (hd.clog_real

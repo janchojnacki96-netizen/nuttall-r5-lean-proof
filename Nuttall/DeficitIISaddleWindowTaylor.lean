@@ -146,7 +146,9 @@ theorem tempoSaddle_q_window_remainder
       _ = q ^ (1 : ℝ) *
           q ^ ((-2 / 5 : ℝ) * 3) := by
         rw [Real.rpow_one,
-          Real.rpow_mul hq.le] <;> rfl
+          Real.rpow_mul hq.le]
+        exact congrArg (fun y : ℝ => q * y) (by
+          simpa using (Real.rpow_natCast (q ^ (-2 / 5 : ℝ)) 3).symm)
       _ = q ^ (1 + (-2 / 5 : ℝ) * 3) :=
         (Real.rpow_add hq _ _).symm
       _ = _ := by norm_num

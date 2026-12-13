@@ -254,8 +254,7 @@ theorem jointDivided_factor
           (hasDerivAt_id' (s : ℂ)).mul_const x.2)
 
     have hD :=
-      (hball (W s) (hW s hs)).differentiableAt
-        .hasFDerivAt.comp_hasDerivAt
+      (hball (W s) (hW s hs)).differentiableAt.hasFDerivAt.comp_hasDerivAt
           (s : ℂ) hPath
 
     have hReal := hD.comp_ofReal
@@ -303,8 +302,7 @@ theorem jointDivided_factor
       IntervalIntegrable
         (fun s => x.2 * jointDt F (W s))
         volume 0 1 :=
-    (continuousOn_const.mul hDtCont)
-      .intervalIntegrable_of_Icc (by norm_num)
+    (continuousOn_const.mul hDtCont).intervalIntegrable_of_Icc (by norm_num)
 
   have hFTC :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt

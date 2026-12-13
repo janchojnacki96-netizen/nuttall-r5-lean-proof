@@ -106,7 +106,7 @@ theorem firstMode_d7_budget_eps8
 
   refine ⟨hq,hρ,hc,hK,hW,hM,?_,?_⟩
 
-  · exact
+  · simpa only [mul_assoc] using
       d9_absorb_of_quadratic_size
         hq hρ (mul_nonneg hκ he.le)
         hSize
@@ -225,8 +225,9 @@ theorem firstMode_paired_circle_trace_stopped
       ‖conj w-(stop.E false).chart.tip‖ =
         (stop.E false).ρ := by
 
-    rw [hTip false,hRadius false,if_false,
-      ←hConjTip,←map_sub,Complex.norm_conj]
+    rw [hTip false,hRadius false]
+    change ‖conj w - cartPoint a (-b)‖ = ε ^ 8
+    rw [← hConjTip, ← map_sub, Complex.norm_conj]
 
     exact hwA
 

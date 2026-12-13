@@ -70,8 +70,7 @@ theorem c17_literal_multiplier_bounds :
     H (c17Params a b u h R e) hp t ht
 
   rw [heq] at hh
-
-  exact hh
+  exact ⟨hh.1, by simpa only [congrFun heq t] using hh.2.1, hh.2.2⟩
 
 /-- Uniform fifth-order radial error.
 
@@ -119,8 +118,8 @@ theorem c17_radial_error
     rw [mem_ball, dist_zero_right, norm_pow]
 
     exact pow_lt_pow_left₀
-      (norm_nonneg ξ)
       ((hDn ξ hξ).trans_lt hzr)
+      (norm_nonneg ξ)
       (by norm_num)
 
   have hder (ξ : ℂ) (hξ : ξ ∈ D) :

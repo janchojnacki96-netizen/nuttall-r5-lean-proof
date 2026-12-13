@@ -14,12 +14,51 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: DY3
+            module: Nuttall.DeficitIIJointRadial
+            declarations: Nuttall.DeficitII.jointRadial_analytic Nuttall.DeficitII.jointRadialJ_analytic Nuttall.DeficitII.jointDt_analytic Nuttall.DeficitII.jointDivided_analytic Nuttall.DeficitII.jointDivided_factor
+          - lane: DY4
+            module: Nuttall.DeficitIISaddleJointRadial
+            declarations: Nuttall.DeficitII.tempoJointJ_analytic Nuttall.DeficitII.tempoJointH1_analytic Nuttall.DeficitII.tempoJointJ1_analytic Nuttall.DeficitII.tempoJointH_factor Nuttall.DeficitII.tempoJointJ_factor
+          - lane: DN3
+            module: Nuttall.DeficitIISaddleWindowTaylor
+            declarations: Nuttall.DeficitII.tempoSaddle_taylor_from_jet Nuttall.DeficitII.tempoSaddle_q_window_remainder Nuttall.DeficitII.tempoSaddle_log_window_vanish
+          - lane: BR2
+            module: Nuttall.DeficitIIFirstModeAiryCircleTrace
+            declarations: Nuttall.DeficitII.firstMode_d7_budget_eps8 Nuttall.DeficitII.firstMode_paired_circle_trace_stopped Nuttall.DeficitII.firstMode_stopped_circle_bounds
+          - lane: BR3
+            module: Nuttall.DeficitIIFirstModeAiryCircleRowJump
+            declarations: Nuttall.DeficitII.firstModeCircle_commonS_row_jump Nuttall.DeficitII.firstModeCircle_commonS_D9_jump
+          - lane: CT0
+            module: Nuttall.DeficitIISaddleTransitionProfile
+            declarations: Nuttall.DeficitII.c17_literal_multiplier_bounds Nuttall.DeficitII.c17_radial_error
+          - lane: CT1
+            module: Nuttall.DeficitIISaddleTransitionRoot
+            declarations: Nuttall.DeficitII.c17_root_caps
+          - lane: CT2
+            module: Nuttall.DeficitIISaddleTransitionHessian
+            declarations: Nuttall.DeficitII.c17_multiplier_signs Nuttall.DeficitII.c17_hessian_positive
           - lane: DQ0
             module: Nuttall.DeficitIISzegoHomotopy
             declarations: Nuttall.DeficitII.tempoSzego_logIntegral_hasDerivAt Nuttall.DeficitII.tempoSzego_homotopy_slope_reduce Nuttall.DeficitII.tempoSzego_literal_from_unit_log
           - lane: DT0
             module: Nuttall.DeficitIISzegoHomotopyGeometry
             declarations: Nuttall.DeficitII.tempoCurvedRoot_radicand Nuttall.DeficitII.tempoCurvedRoot_real_left Nuttall.DeficitII.tempoSzegoPole_root Nuttall.DeficitII.tempoSzegoHomotopy_clearance
+          - lane: AT0
+            module: Nuttall.DeficitIIVerticalLinearBudget
+            declarations: Nuttall.DeficitII.vertical_phase_budget_absorb_linear
+          - lane: AT1
+            module: Nuttall.DeficitIISignedContourAdapter
+            declarations: Nuttall.DeficitII.a17_vertical_budget Nuttall.DeficitII.eventually_a17_window_guards Nuttall.DeficitII.a17_closed_coordinate_mem Nuttall.DeficitII.a17_center_from_reference Nuttall.DeficitII.a17_actual_signed_cut_geometry Nuttall.DeficitII.a17_firstMode_domains
+          - lane: BT0
+            module: Nuttall.DeficitIIFirstModeCauchyAnalytic
+            declarations: Nuttall.DeficitII.cauchySourceTransform_hasDerivAt_l1_B18 Nuttall.DeficitII.firstModeY₂_analyticOnNhd_signed Nuttall.DeficitII.firstModeSzego_analyticOnNhd_signed
+          - lane: BT1
+            module: Nuttall.DeficitIIFirstModeExteriorAnalytic
+            declarations: Nuttall.DeficitII.firstModeOuterModelInv_analyticAt_signed Nuttall.DeficitII.firstMode_fixed_lensRow_analyticAt Nuttall.DeficitII.firstModeLipRawRow_analyticAt_signed
+          - lane: BT2
+            module: Nuttall.DeficitIIFirstModeStoppedExteriorGerm
+            declarations: Nuttall.DeficitII.firstModeStoppedH_exterior_germ Nuttall.DeficitII.firstModeStopped_label_none_rightMiddle Nuttall.DeficitII.firstModeStoppedH_rightMiddle_analytic Nuttall.DeficitII.firstModeStoppedH_regular_normal_limit
     steps:
       - uses: actions/checkout@v4
         with:
