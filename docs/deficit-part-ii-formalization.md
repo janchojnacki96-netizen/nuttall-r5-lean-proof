@@ -295,4 +295,16 @@ Audyt na `fbbc807b77b31f198b287c95dfcac0fa95d71491`: kompilacja, niezależny imp
 | II.D22 (EB0) | `DeficitIISaddleCurvatureUniform`: `d22_physical_curvature_uniform` | INTEGRATED. Dwustronna osłona normy znormalizowanej krzywizny oraz dodatniej części rzeczywistej fizycznego Hessianu przy jawnych osłonach mnożnika i skali. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49069942872/job/150940917930) |
 | II.D19b (DY0) | `DeficitIISaddleGeometryDerivative`: `d19_physical_a_derivative` | INTEGRATED. Pochodna rzeczywistego parametru a z analitycznej odwrotności, przy jawnych przesłankach. Osobny import audytuje deklarację publiczną wraz z prywatną zależnością. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49069942872/job/150940917848) |
 
+### 13 grudnia, 06:35 CET — wspólna osłona prefaktora i odbity strumień
+
+Audyt na `cfcc7d636f5b865009e56e19968e93abca3f9b90`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.B28 (BH0) | `DeficitIIFirstModeReflectedObliqueFlux`: `firstMode_reflected_positiveOblique_sorted_flux_zero` | INTEGRATED. Znoszenie strumienia na jednym odbitym przyciętym pasie; nie reprezentacja Cauchy'ego całego konturu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49071175023/job/150944840922) |
+| II.D24 (ED0) | `DeficitIIPrefactorUniformBudget`: `d24_prefactor_uniform_budget` | INTEGRATED. Jednostajna niezerowość prefaktora i osłona logarytmu jego modułu, gdy trzy osłony i wspólne otoczenie są dostępne; nie dowód niezerowości mianownika. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49071175023/job/150944840682) |
+| II.A31 (AG0) | `DeficitIISignedHorizontalLower`: `a31_signed_horizontal_multiplier`, `a31_horizontal_phase_lower` | INTEGRATED. Dolna osłona pochodnej poziomej przy jawnych lokalnych danych podpisanej fazy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49071175023/job/150944840938) |
+| II.B27 (BG0) | `DeficitIIFirstModeReflectedObliqueActual`: `firstModeStoppedH_lower_positiveOblique_analyticAt` | INTEGRATED. Analityczność literalnego wiersza na dodatnim ukośnym brzegu dolnego dysku, przy lokalnych danych kart. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49071175023/job/150944840969) |
+| II.D23 (EC0) | `DeficitIIGPrimeUniform`: `d23_physical_gPrime_uniform` | INTEGRATED. Dwustronna osłona normy znormalizowanej pochodnej g przy jawnych fizycznych osłonach wejściowych. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49071175023/job/150944840900) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
