@@ -409,4 +409,13 @@ Audyt na `556cb43052d1d6575ca6aa9b4b9dc0c92f84ed21` (Lean, niezależny import i 
 | II.B37 (BQ0) | `DeficitIIFirstModePositiveAxisBandAssembly`: `firstMode_positiveAxis_band_before_completion` | INTEGRATED. Rzeczywiste ślady oraz anulowanie strumienia na dodatniej osi górnego dysku, przy jawnym kalendarzu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49082637099/job/150980887317) |
 | II.D31 (EK0) | `DeficitIISaddlePhysicalRadialEstimates`: `d31_joint_multiplier_lipschitz`, `d31_physical_radial_estimates` | INTEGRATED. Jednostajne osłony mnożnika i radialnej reszty rzeczywistej rodziny; nie końcowe znaki amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49082637099/job/150980887327) |
 
+### 13 grudnia, 09:05 CET — obie osie modelowe i rzeczywisty arkusz siodła
+
+Audyt na `f20cde3fb278251c3b2083e2f75997f347c93b57` (Lean, niezależny import i standardowe aksjomaty). [Audyt bazy](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49083906710) zielony na `b41e3ae85e0a37b0685ee372e131eff7f072fb1c`.
+
+| Etap | Moduł i deklaracja | Stan / ograniczenia |
+|---|---|---|
+| II.B38 (BR0) | `DeficitIIFirstModeBothPositiveAxesAssembly`: `firstMode_positiveAxes_band_before_completion` | INTEGRATED. Wspólny producent śladów i zerowego strumienia na obu dodatnich osiach, przy jawnych fizycznych danych atlasu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49083926253/job/150984908056) |
+| II.D32 (EL0) | `DeficitIISaddleStationaryIdentification`: `d32_stationary_branch_identification` | INTEGRATED. Identyfikacja małego rozwiązania stacjonarnego z literalnym arkuszem przy jawnych wspólnych osłonach; bez twierdzenia o znaku amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49083926253/job/150984908193) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
