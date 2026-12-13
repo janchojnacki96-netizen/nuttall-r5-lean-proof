@@ -132,7 +132,7 @@ theorem c47_exterior_density_measurable
     intro y hy
 
     have hAbove : S.b < (γ y).im := by
-      simpa only [γ,cartPoint_im] using hy.1
+      simpa only [γ,cartPoint_im] using (show S.b < y from hy.1)
 
     have hOff :
         γ y ∉ curvedCut S.b χ := by

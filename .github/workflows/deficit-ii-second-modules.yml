@@ -20,12 +20,12 @@ jobs:
           - lane: EA4
             module: Nuttall.DeficitIIExteriorDensityMeasurable
             declarations: Nuttall.DeficitII.c47ExteriorSet Nuttall.DeficitII.c47_exterior_density_measurable
-          - lane: ES1
-            module: Nuttall.DeficitIISaddleRealCoefficientBounds
-            declarations: Nuttall.DeficitII.d41_physical_coefficient_bounds
-          - lane: EA3
-            module: Nuttall.DeficitIIExteriorRelativeBudget
-            declarations: Nuttall.DeficitII.c46LowerConstant Nuttall.DeficitII.c46_exp_eight Nuttall.DeficitII.c46_relative_absorption Nuttall.DeficitII.c46_same_window_relative_budget
+          - lane: BB1
+            module: Nuttall.DeficitIIFirstModeShortVerticalBanks
+            declarations: Nuttall.DeficitII.firstMode_vertical_Y₂_ordinary_banks Nuttall.DeficitII.firstMode_vertical_none_row_banks Nuttall.DeficitII.firstMode_short_vertical_sorted_anchor
+          - lane: ES2
+            module: Nuttall.DeficitIISaddlePrefactorDerivativeBounds
+            declarations: Nuttall.DeficitII.d42_physical_prefactor_log_bounds
     steps:
       - uses: actions/checkout@v4
         with:

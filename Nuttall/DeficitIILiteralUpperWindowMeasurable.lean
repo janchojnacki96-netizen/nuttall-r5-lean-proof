@@ -2,6 +2,7 @@ import Nuttall.DeficitIIExteriorLiteralDerivative
 import Nuttall.DeficitIICorrectionMomentAnalytic
 import Nuttall.DeficitIIPhysicalActionStability
 import Nuttall.DeficitIISameCutCentralMass
+import Nuttall.DeficitIIReferenceToCentral
 import Mathlib.Tactic
 
 namespace Nuttall.DeficitII
@@ -196,7 +197,7 @@ theorem a57_actual_upper_window_subset
     linarith only [hWidth,hHeightStrict]
 
   have hB2Hi : B^2 ≤ 4 := by
-    simpa using
+    simpa only [show (2 : ℝ)^2 = 4 by norm_num] using
       pow_le_pow_left₀ hB.le hBHi 2
 
   have he2 : e^2 ≤ 1/16 := by
@@ -375,7 +376,7 @@ theorem a57_literal_upper_window_measurable
         hInterior hWing
 
     have him : (γ y).im ≠ 0 := by
-      rw [γ,cartPoint_im]
+      simp only [γ,cartPoint_im]
       exact (S.b_pos.trans hy).ne'
 
     have hlog :
@@ -426,6 +427,9 @@ theorem a57_literal_upper_window_measurable
         by ring,
       Complex.exp_add]
 
+    simp only [Pi.mul_apply]
+    dsimp only [D]
+    rw [add_comm ((q:ℂ) * physicalMellinPotential e (γ y)) ((q:ℂ) * φ (γ y))]
     ring
 
   have hlo : f (-S.b)+e^6 ≤ w.re := by
@@ -445,7 +449,7 @@ theorem a57_literal_upper_window_measurable
         (Ioi S.b) := by
 
     apply
-      ((continuousOn_const.mul hWeight).div_const
+      ((((continuousOn_const : ContinuousOn (fun _ : ℝ => I) (Ioi S.b))).mul hWeight).div_const
         tempoContourDen).congr
 
     intro y hy
@@ -454,8 +458,13 @@ theorem a57_literal_upper_window_measurable
       rw [abs_of_pos (S.b_pos.trans hy)]
       exact hy
 
-    unfold a51CentralDensity
-      c14GlobalDensity tempoContourDensity
+    change
+      (((deriv (correctionX S.b w.re e f) y : ℝ) : ℂ) + I) *
+        tempoFredholmWeight q (4*(q:ℝ)*e) e
+          (c18LiteralG S.a S.b S.u S.h S.R lam e f)
+          (calibratedMellinLevel S.a S.u S.h S.R lam e)
+          (correctionPoint S.b w.re e f y) / tempoContourDen =
+        I * c13RHWeight q e φ (γ y) / tempoContourDen
 
     rw [c14_exterior_deriv_zero
           S.b_pos.le hlo hhi hyAbs,
