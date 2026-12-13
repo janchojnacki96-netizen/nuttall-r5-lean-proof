@@ -622,4 +622,15 @@ A64 uogólnia kwadratowy zanik na cały parametryzowany pas rzeczywistego siodł
 **VERIFIED B55** `Nuttall/DeficitIIFirstModeNativeMiddleBand.lean`, `firstMode_native_middle_band_banks`, `native_row_regular_band_faces_from_receipts`; Lean, niezależny import i kontrola aksjomatów (tylko `propext`, `Classical.choice`, `Quot.sound`) na `e9c2ee7`, [audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49136690123/job/151151964476). Rzeczywiste dwa brzegi i podpisany skok środkowej szyny z fragmentami splice poza wysokością zero, oraz domknięcie regularnej komórki przy jawnych pozostałych danych. Nadal brakuje ważonego strumienia natywnego i pełnej reprezentacji.
 
 
+### Zweryfikowane kroki A65, C54 i D50
+
+Lean, niezależny import i kontrola aksjomatów na `0a1b428`; tylko `propext`, `Classical.choice`, `Quot.sound`.
+
+- **VERIFIED C54** `Nuttall/DeficitIIFirstModeSzegoReplacement.lean`, `c54_firstModeLog_error`, `c54_szegoExponent_error`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49138208684/job/151156788696).
+- **VERIFIED A65** `Nuttall/DeficitIISamePairActualExterior.lean`, `eventually_a65_same_pair_exterior`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49138208684/job/151156788382).
+- **VERIFIED D50** `Nuttall/DeficitIIPhysicalNeighboringWindow.lean`, `d50_open_window`, `d50_physical_neighboring_window`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49138208684/job/151156788745).
+
+A65 składa literalne osłony zewnętrzne dla pary sąsiednich rzędów przy jawnych fizycznych danych tej pary. C54 ogranicza błąd zamiany wykładnika Szegő, nie błąd całego mieszanego wpisu. D50 dostarcza fizyczne świadectwo sąsiedztwa na otwartym oknie dla tego samego germu D35 przy jego jawnej jednoznaczności. Połączenie z rzeczywistymi zerami, niezerowy mianownik i świadectwo (22) pozostają otwarte.
+
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
