@@ -448,4 +448,8 @@ Audyt 6251cc9 (Lean, niezależny import i wyłącznie aksjomaty standardowe):
 - **B42 · INTEGRATED** `DeficitIIFirstModeSignedKCoreGauge`: `signed_K_complementary_logs`, `signed_K_two_sheet_exp_gauge`, `firstMode_two_sheet_core_coefficient_signed`; algebra dwu gałęzi na slitPlane z osobną dziedziną logarytmu pierwszej wagi; bez pełnego skoku H. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49090728086/job/151006380485).
 - **C39 · INTEGRATED** `DeficitIINearRingGeometry`: `c39_upper_transition_partition`, `c39_ring_gap_scale`, `c39_ring_segment_in_strip`, `c39_upper_band_lift`; dokładne pokrycie pierścienia i podniesienie do rzeczywistej karty; nie zanik masy. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49090728086/job/151006380213).
 
+Audyt c90c67b (Lean, niezależny import i wyłącznie aksjomaty standardowe):
+- **A47a · INTEGRATED** `DeficitIIPhysicalLogAmplitudeBudget`: `eventually_a47_physical_log_cost`; jednostajna osłona logarytmicznej normalizacji; nie daje dostrojonego zera amplitudy. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49093586836/job/151015384360).
+- **C40 · INTEGRATED** `DeficitIINearRingHessian`: `c40_literal_second_at_lift`, `c40_joint_H_caps`, `c40_physical_hessian_positive`; druga pochodna na literalnym odcinku i dodatnia osłona hesjanu przy jawnych przesłankach; bez oszacowania masy. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49093586836/job/151015384327).
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
