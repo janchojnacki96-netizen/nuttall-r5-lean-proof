@@ -14,18 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AA12
-            module: Nuttall.DeficitIILiteralUpperWindowMeasurable
-            declarations: Nuttall.DeficitII.a57_actual_upper_window_subset Nuttall.DeficitII.a57_literal_upper_window_measurable
-          - lane: EA4
-            module: Nuttall.DeficitIIExteriorDensityMeasurable
-            declarations: Nuttall.DeficitII.c47ExteriorSet Nuttall.DeficitII.c47_exterior_density_measurable
-          - lane: BB1
-            module: Nuttall.DeficitIIFirstModeShortVerticalBanks
-            declarations: Nuttall.DeficitII.firstMode_vertical_Y₂_ordinary_banks Nuttall.DeficitII.firstMode_vertical_none_row_banks Nuttall.DeficitII.firstMode_short_vertical_sorted_anchor
-          - lane: ES2
-            module: Nuttall.DeficitIISaddlePrefactorDerivativeBounds
-            declarations: Nuttall.DeficitII.d42_physical_prefactor_log_bounds
+          - lane: AA13
+            module: Nuttall.DeficitIIGaussianWindowScalarGuards
+            declarations: Nuttall.DeficitII.eventually_a58_gaussian_window_guards
+          - lane: EA5
+            module: Nuttall.DeficitIIExteriorSetReceipts
+            declarations: Nuttall.DeficitII.c48_exterior_set_receipts Nuttall.DeficitII.c48_literal_exterior_measurable
     steps:
       - uses: actions/checkout@v4
         with:
