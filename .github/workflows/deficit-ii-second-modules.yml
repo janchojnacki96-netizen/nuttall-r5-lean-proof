@@ -14,15 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AQ0
-            module: Nuttall.DeficitIISignedUniformCommonCutData
-            declarations: Nuttall.DeficitII.a41_uniform_common_cut_data
-          - lane: BQ0
-            module: Nuttall.DeficitIIFirstModePositiveAxisBandAssembly
-            declarations: Nuttall.DeficitII.firstMode_positiveAxis_band_before_completion
-          - lane: EK0
-            module: Nuttall.DeficitIISaddlePhysicalRadialEstimates
-            declarations: Nuttall.DeficitII.d31_joint_multiplier_lipschitz Nuttall.DeficitII.d31_physical_radial_estimates
+          - lane: AR0
+            module: Nuttall.DeficitIISignedGluedCut
+            declarations: Nuttall.DeficitII.a42_uniform_glued_signed_cut
+          - lane: BR0
+            module: Nuttall.DeficitIIFirstModeBothPositiveAxesAssembly
+            declarations: Nuttall.DeficitII.firstMode_positiveAxes_band_before_completion
+          - lane: DP0
+            module: Nuttall.DeficitIIFarLiteralMass
+            declarations: Nuttall.DeficitII.c37_far_density_cap Nuttall.DeficitII.c37_far_mass_integrate
+          - lane: EL0
+            module: Nuttall.DeficitIISaddleStationaryIdentification
+            declarations: Nuttall.DeficitII.d32_stationary_branch_identification
     steps:
       - uses: actions/checkout@v4
         with:
