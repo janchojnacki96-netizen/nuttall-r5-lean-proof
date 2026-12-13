@@ -570,4 +570,15 @@ Lean, niezależny import, `#check`, `#print` i `#print axioms` (tylko trzy stand
 
 Na `da4e3b9` wszystkie niżej przeszły Lean, osobny import, kontrolę typów i audyt wyłącznie standardowych aksjomatów. [B51](../../actions/runs/49124030673/job/151111580744) `firstMode_lower_short_vertical_common_banks`: wspólny dolny ślad przy dokładnym świadectwie górnych macierzy. [B52](../../actions/runs/49124030673/job/151111580993) `firstMode_upper_short_vertical_parametrix_banks` eksportuje te macierze; zachowany stary interfejs B50. [C50](../../actions/runs/49124030673/job/151111581026) `c50_exterior_union`, `c50_actual_exterior_mass`: ścisły podział i budżet gęstości na zewnątrz obu okien przy jawnych fizycznych osłonach. [D46](../../actions/runs/49124030673/job/151111581055) `d46_neighboring_amplitude_identity`: tożsamość w otoczeniu dla tego samego germu. Nie zamknięto pełnej reprezentacji konturowej, pełnego błędu ani świadectwa (22).
 
+### Zweryfikowane kroki B53, A62b i C51
+
+Źródłowy commit CI `f330522`; każdy moduł przeszedł Lean, niezależny import i kontrolę deklaracji. Aksjomaty: wyłącznie `propext`, `Classical.choice`, `Quot.sound`.
+
+- **VERIFIED A62b** `DeficitIITransitionAmplitudeReceipt`: `a62_transition_amplitude_cap`, `eventually_a62_transition_amplitude`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49127011315/job/151121033496).
+- **VERIFIED C51** `DeficitIILiteralFullNormBudget`: `c51_literal_full_norm_budget`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49127011315/job/151121033241).
+- **VERIFIED B53** `DeficitIIFirstModeShortVerticalBandAssembly`: `firstMode_short_vertical_band_before_completion`. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49127011315/job/151121033537).
+
+B53 składa oba rzeczywiste krótkie pionowe brzegi w jednym posortowanym pasie, przed domknięciem komórek. A62b ogranicza amplitudę przejścia przy jawnych prześwitach geometrycznych. C51 składa ograniczenie pełnej masy i zewnętrznej reszty przy jawnych lokalnych wejściach dla tego samego okna; nie dowodzi podpisanego członu mieszanego (17). Świadectwo (22), pełna reprezentacja i niezerowość mianownika pozostają otwarte. Następne kroki: regularne pasy Cauchy'ego, rzeczywiste wejścia geometryczne i zastosowanie C51 do wyznacznika.
+
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
