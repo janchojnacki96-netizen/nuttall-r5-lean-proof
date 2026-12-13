@@ -43,7 +43,7 @@ theorem eventually_a61_literal_upper_window
     let c := B^2/2
     let D := 3*B^2
 
-    let C₊ :=
+    let Cplus :=
       ‖c12Normalizer‖*
         (36*(D+5)^(7/4:ℝ))
 
@@ -121,11 +121,11 @@ theorem eventually_a61_literal_upper_window
 
           c8AbsMass volume ν W ≤
 
-            C₊*Nstar*
+            Cplus*Nstar*
               Real.sqrt
                 (Real.pi/((q:ℝ)/(16*7))) := by
 
-  intro B c D C₊
+  intro B c D Cplus
 
   have hBLo : (4/3:ℝ) ≤ B := by
     unfold B
@@ -452,7 +452,7 @@ theorem eventually_a61_literal_upper_window
 
         ‖c12Normalizer‖*
           ‖c13Amplitude q e
-            (cartPoint w.re y) 0‖ ≤ C₊ := by
+            (cartPoint w.re y) 0‖ ≤ Cplus := by
 
     intro y hy
 
@@ -498,8 +498,8 @@ theorem eventually_a61_literal_upper_window
     rw [hCut.ends.2]
     exact hEndpoint
 
-  have hC₊ : 0 ≤ C₊ := by
-    unfold C₊
+  have hCplus : 0 ≤ Cplus := by
+    unfold Cplus
     positivity
 
   -- C45b: integrability and Gaussian
@@ -507,7 +507,7 @@ theorem eventually_a61_literal_upper_window
 
   obtain ⟨hI,hUpper⟩ :=
     c45_upper_absolute_upper
-      q e S.b w.re w.im 7 C₊ f
+      q e S.b w.re w.im 7 Cplus f
 
       (c18LiteralG
         S.a S.b S.u S.h S.R lam e f)
@@ -515,7 +515,7 @@ theorem eventually_a61_literal_upper_window
       (calibratedMellinLevel
         S.a S.u S.h S.R lam e)
 
-      hq S.b_pos.le (by norm_num) hC₊
+      hq S.b_pos.le (by norm_num) hCplus
       hlo hhi hGap
       hMeas hQuad hAmp
 

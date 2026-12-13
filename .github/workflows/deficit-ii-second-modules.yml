@@ -14,21 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB3
-            module: Nuttall.DeficitIIFirstModeLowerShortVerticalCommonBanks
-            declarations: Nuttall.DeficitII.firstMode_lower_short_vertical_common_banks
-          - lane: CC50
-            module: Nuttall.DeficitIIActualExteriorMass
-            declarations: Nuttall.DeficitII.c50_exterior_union Nuttall.DeficitII.c50_actual_exterior_mass
-          - lane: BB2
-            module: Nuttall.DeficitIIFirstModeUpperShortVerticalCommonBanks
-            declarations: Nuttall.DeficitII.firstMode_upper_short_vertical_parametrix_banks Nuttall.DeficitII.firstMode_upper_short_vertical_common_banks
           - lane: AA16
             module: Nuttall.DeficitIILiteralUpperWindowAssembly
             declarations: Nuttall.DeficitII.eventually_a61_literal_upper_window
-          - lane: EH6
-            module: Nuttall.DeficitIINeighboringAmplitudeIdentity
-            declarations: Nuttall.DeficitII.d46_neighboring_amplitude_identity
+          - lane: AA17
+            module: Nuttall.DeficitIISamePairUpperWindows
+            declarations: Nuttall.DeficitII.eventually_a62_same_pair_windows
+          - lane: AA18
+            module: Nuttall.DeficitIITransitionAmplitudeReceipt
+            declarations: Nuttall.DeficitII.a62_transition_amplitude_cap Nuttall.DeficitII.eventually_a62_transition_amplitude
+          - lane: CC51
+            module: Nuttall.DeficitIILiteralFullNormBudget
+            declarations: Nuttall.DeficitII.c51_literal_full_norm_budget
     steps:
       - uses: actions/checkout@v4
         with:
