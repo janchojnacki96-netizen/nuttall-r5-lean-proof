@@ -499,4 +499,8 @@ Audyt 82518ec (Lean, niezależny import i wyłącznie aksjomaty standardowe):
 
 Świadectwo (22) nadal jest otwarte. Następne kroki: podłączenie mas na wspólnym oknie i jawne etykiety zewnętrzne, osłona pochodnej dla rzeczywistej fazy.
 
+### II.A54: wspólna normalizacja masy centralnej
+
+**INTEGRATED / CI GREEN**. `DeficitIISameWindowNormalizedMass`: `a54_literal_zero_of_d18`, `a54CentralNormalizer`, `a54_c44_normalizer_eq`, `a54_normalized_from_lower`, `eventually_a54_same_window_normalized_mass`. [Kompilacja, osobny import, typy i aksjomaty](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49105973968/job/151054547656) z `d893bf556a8503a15dfb17992224a645c71253c6`; tylko standardowe aksjomaty Lean. Wspólny wykładnik jest identyczny z normalizacją C44, bez dodatkowego przelicznika. Pozostaje dostarczyć literalną identyfikację zera w tej samej parze (A55) i pełny fizyczny budżet błędu.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
