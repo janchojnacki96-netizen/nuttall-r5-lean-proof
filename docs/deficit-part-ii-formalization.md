@@ -517,4 +517,17 @@ Następne kroki: podłączenie A55 do tej samej pary A54, złożenie regularnych
 
 **INTEGRATED / CI GREEN**. `DeficitIIGaussianAbsoluteLower`: `c45_literal_amplitude_lower`, `c45_small_window_width`, `c45_upper_vertical_rate_cap`, `c45_upper_absolute_lower`. [Kompilacja, osobny import, typy i audyt aksjomatów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49110278223/job/151068194670) z `126bfd4e686a899a415eb09456db9540d8ff71ca`; tylko standardowe aksjomaty Lean. Dolna masa normy na rzeczywistym górnym oknie skaluje się co najmniej jak `Nstar/q` przy jawnych warunkach pomieszczenia okna, pochodnej i całkowalności. Nie jest to wartość zespolonej całki ani dowód pełnego oszacowania reszty. Następne kroki: wyprowadzenie lokalnej mierzalności i złożenie fizycznego budżetu C46.
 
+### II.A56 / II.B48 / II.C45–46 / II.D40: domknięte lokalne kroki
+
+**INTEGRATED / CI GREEN**. Źródło: `60573a65e450f6a2b08a80a3491c9e56a4f20ccf`. Niezależny import, typy, wydruk deklaracji i audyt aksjomatów: tylko standardowe aksjomaty Lean.
+
+- `DeficitIIReferenceToCentral`: A56b `eventually_a56_reference_to_central`: punkt odniesienia rzędu p i wspólne okno dla obu mas centralnych przy jawnych parametrach; nie zakłada zera poprzednika. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49111727777/job/151072814108).
+- `DeficitIIGaussianAbsoluteUpper`: C45b `c45_upper_absolute_upper`: górna osłona masy normy, pod lokalną mierzalnością, osłoną kwadratową i amplitudą. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49111727777/job/151072814404).
+- `DeficitIISaddleRealEpsDerivative`: D40r `d40_real_eps_derivative`: dokładna pochodna po ε i dominujący składnik przy jawnych lokalnych osłonach współczynników. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49111727777/job/151072814405).
+- `DeficitIIFirstModeOldKBandAssembly`: B48 `firstMode_oldK_band_before_completion`: anulowanie na regularnych częściach starego K, po wykluczeniu zdarzeń Y i z jawnymi przesłankami śladu; nie równa się pełnej reprezentacji. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49111727777/job/151072814414).
+- `DeficitIINormalizedTransitionBudget`: C46a `c46UpperTransition`, `c46_transition_cover`, `c46_upper_transition_receipt`: kontrola całego górnego obszaru przejściowego z tego samego zaniku kwadratowego. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49111727777/job/151072814499).
+- `DeficitIIFiveRankIndexReceipt`: A56a `eventually_a56_five_rank_indices`: dokładne odległości indeksów od centralnego parametru dla p oraz p−1. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49111727777/job/151072814552).
+
+Pozostają rzeczywista reprezentacja i niezerowość mianownika, pełne złożenie fizycznego budżetu i przeciwnych znaków w tym samym rzędzie.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
