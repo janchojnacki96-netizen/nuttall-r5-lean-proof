@@ -258,6 +258,7 @@ theorem firstMode_vertical_Y₂_ordinary_banks
 
     rw [hSplit z hz (ne_of_lt hs),
       show J z=T z from hLocal.1 z hs]
+    rfl
 
   have hE : Tendsto Y₂ east
       (𝓝 (T k+B k-F k)) := by
@@ -279,6 +280,7 @@ theorem firstMode_vertical_Y₂_ordinary_banks
       show J z=T z-F z from
         hLocal.2 z hz.1 hz.2 hs hr]
 
+    simp only [Pi.add_apply, Pi.sub_apply]
     ring
 
   refine ⟨T k+B k,T k+B k-F k,hW,hE,?_⟩
@@ -407,15 +409,13 @@ theorem firstMode_vertical_none_row_banks
 
   have hA : k≠cartPoint a b := by
     intro he
-    have hi := congrArg Complex.im he
-    rw [cartPoint_im] at hi
+    have hi : k.im = b := by simpa only [cartPoint_im] using congrArg Complex.im he
     rcases hHeight with h | h <;>
       linarith only [h,hi,hb]
 
   have hB : k≠cartPoint a (-b) := by
     intro he
-    have hi := congrArg Complex.im he
-    rw [cartPoint_im] at hi
+    have hi : k.im = -b := by simpa only [cartPoint_im] using congrArg Complex.im he
     rcases hHeight with h | h <;>
       linarith only [h,hi,hb]
 
@@ -468,7 +468,7 @@ theorem firstMode_vertical_none_row_banks
       _ = (ω k*Ep*Em)*(Ep/Em) := by
         rw [hEp]
         field_simp [hEm] <;> ring
-      _ = _ := by rw [hCore,←hRatio]; rfl
+      _ = _ := by rw [hCore,←hRatio]
 
   have hScalar :
       (P.eval k/E k)*v=P.eval k*ω k*E k := by
@@ -514,8 +514,8 @@ theorem firstMode_vertical_none_row_banks
       Matrix.cons_val_one]
     have hY : Yp=Ym+P.eval k*ω k := by
       linear_combination hYJ
-    simp only [mul_one]
-    rw [hScalar,hY]
+    change Yp * E k = (P.eval k / E k) * v + Ym * E k * 1
+    rw [mul_one,hScalar,hY]
     ring
 
 /-- The selected sorted edge is the literal

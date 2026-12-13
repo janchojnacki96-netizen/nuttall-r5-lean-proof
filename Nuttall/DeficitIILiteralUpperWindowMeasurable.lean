@@ -392,9 +392,8 @@ theorem a57_literal_upper_window_measurable
       unfold physicalMellinPotential
       fun_prop
 
-    have H :=
-      (analyticAt_const.mul
-        (hφ.add hPot)).cexp
+    have hQ : AnalyticAt ℂ (fun _ : ℂ => (q:ℂ)) (γ y) := analyticAt_const
+    have H := (hQ.mul (hφ.add hPot)).cexp
 
     exact
       (H.continuousAt.comp
@@ -429,7 +428,6 @@ theorem a57_literal_upper_window_measurable
 
     simp only [Pi.mul_apply]
     dsimp only [D]
-    rw [add_comm ((q:ℂ) * physicalMellinPotential e (γ y)) ((q:ℂ) * φ (γ y))]
     ring
 
   have hlo : f (-S.b)+e^6 ≤ w.re := by
