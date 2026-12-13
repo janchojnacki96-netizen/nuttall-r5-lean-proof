@@ -378,4 +378,14 @@ Audyt na `61050bb7ffa62d51438f849d9c693a01b79bae83`: kompilacja, niezależny imp
 
 Źródło A37 to dokładny audytowany blob z czterema publicznymi pomocniczymi deklaracjami w `Nuttall/DeficitIPhysicalChartOutwardAxis.lean`. Audyt odwraca tylko te cztery zmiany widoczności i sprawdza poprzedni przypięty blob; ciała deklaracji bez zmian.
 
+### 13 grudnia, 08:20 CET — wspólne końce, komórki i przesunięcie fazy
+
+Audyt na `444991e0051ffff5744981d31d5a625a49f6ce49`: Lean, niezależny import i wyłącznie standardowe aksjomaty dla trzech modułów; bez zmian w ich importowanych źródłach. [Ponowny audyt bazy](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49080058661) przeszedł na poprzednim HEAD.
+
+| Etap | Moduł i deklaracja | Stan / ograniczenia |
+|---|---|---|
+| II.A39 (AO0) | `DeficitIISignedUniformEndpointData`: `a39_uniform_endpoint_data` | INTEGRATED. Wspólne stałe lokalnych danych odwrotności obu końców, nie całe cięcie. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49080060393/job/150972796324) |
+| II.B35 (BO0) | `DeficitIIGenericSortedFaceCompletion`: `native_row_sorted_face_completion` | INTEGRATED. Ukończenie pojedynczej komórki przy jawnych śladach i danych wnętrza. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49080060393/job/150972796236) |
+| II.C35 (DN0) | `DeficitIIShiftedPhaseEstimate`: `c35_shifted_phase_estimate` | INTEGRATED. Różnica rzeczywistej fazy przy przesuwaniu pionu poziomo, blisko i daleko od końców; nie oszacowanie całkowitej masy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49080060393/job/150972796069) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
