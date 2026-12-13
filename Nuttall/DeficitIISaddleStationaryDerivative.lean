@@ -333,20 +333,20 @@ theorem d37_physical_phase_path
 
   -- Keep the exact C18 period when
   -- differentiating the literal action.
-  have hλ :=
+  have hLam :=
     (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt
       .comp_hasDerivAt t hγ
 
   change HasDerivAt
-    (fun v => (γ v).2) d.2 t at hλ
+    (fun v => (γ v).2) d.2 t at hLam
 
-  have hλc :=
+  have hLamc :=
     Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt
-      t hλ
+      t hLam
 
   change HasDerivAt
     (fun v => ((γ v).2:ℂ))
-    (d.2:ℂ) t at hλc
+    (d.2:ℂ) t at hLamc
 
   have hPeriod :
       HasDerivAt
@@ -356,7 +356,7 @@ theorem d37_physical_phase_path
     unfold c18Period
 
     exact
-      ((hλc.const_mul (2:ℂ)).mul_const
+      ((hLamc.const_mul (2:ℂ)).mul_const
         (Real.pi:ℂ)).mul_const I
 
   have hLiteral := hA.add hPeriod

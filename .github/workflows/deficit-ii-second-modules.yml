@@ -32,15 +32,15 @@ jobs:
           - lane: EO0
             module: Nuttall.DeficitIIPhysicalAnalyticGeometry
             declarations: Nuttall.DeficitII.d35_physical_parameter_germ
-          - lane: DS1
-            module: Nuttall.DeficitIIUpperRingQuadratic
-            declarations: Nuttall.DeficitII.c41_quadratic_of_jets Nuttall.DeficitII.c41_upper_quadratic_decay
           - lane: ER0
             module: Nuttall.DeficitIISaddleStationaryDerivative
             declarations: Nuttall.DeficitII.d37_reduced_action_analytic Nuttall.DeficitII.d37_stationary_horizontal_derivative Nuttall.DeficitII.d37_physical_phase_path
           - lane: DS2
             module: Nuttall.DeficitIIUpperRingMass
             declarations: Nuttall.DeficitII.c41_upper_ring_mass
+          - lane: DS3
+            module: Nuttall.DeficitIILowerRingReflection
+            declarations: Nuttall.DeficitII.c42_literal_phase_reflection Nuttall.DeficitII.c42_literal_weight_reflection Nuttall.DeficitII.c42_literal_density_reflection Nuttall.DeficitII.c42_window_neg_mem Nuttall.DeficitII.c42_lower_band_eq Nuttall.DeficitII.c42_lower_ring_mass_reflection
           - lane: EQ0
             module: Nuttall.DeficitIICentralPhysicalIVT
             declarations: Nuttall.DeficitII.d36_uniform_physical_ivt

@@ -194,7 +194,7 @@ theorem firstMode_upper_inside_K_parametrix_banks
 
   obtain ⟨Np,Nm,hNp,hNm,hNpi,hNmi,
     hPd,hMd,hNJ⟩ :=
-    firstMode_K_outer_model_ordinary_banks HS hy
+    firstMode_K_outer_model_ordinary_banks (V := V) HS hy
 
   let Cq := (((q^(2/3:ℝ)):ℝ):ℂ)
   let ζ := fun z : ℂ => Cq*F z
@@ -371,9 +371,9 @@ theorem firstMode_upper_inside_K_parametrix_banks
     hDet Np hPd _ _,
     hDet Nm hMd _ _⟩
 
+set_option maxHeartbeats 1600000 in
 /-- Reflection of matrices only.
     The original coefficient row is not reflected. -/
-set_option maxHeartbeats 1600000 in
 theorem firstMode_lower_K_reflected_parametrix_banks
     {a b d Xr L η B K y : ℝ}
     {χ : ℝ → ℝ} {U V W : Set ℂ}

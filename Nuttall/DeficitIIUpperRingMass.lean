@@ -138,7 +138,8 @@ theorem c41_upper_ring_mass
           ring
 
         _ ≤ _ := by
-          linarith only [hLoss]
+          simpa only [sub_eq_add_neg, neg_div] using
+            (sub_le_sub_left hLoss ((q:ℝ)*Sstar.re))
 
     unfold ν
 
