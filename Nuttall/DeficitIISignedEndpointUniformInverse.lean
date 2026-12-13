@@ -211,7 +211,8 @@ theorem a20_uniform_signed_endpoint_inverse :
     rw [chartQ_zero,
       show (2:ℂ) = ((2:ℝ):ℂ) by norm_num,
       Complex.div_ofReal_re]
-    linarith only [hH₀']
+    change (1/27 : ℝ) ≤ (H 0).re / 2
+    linarith only [hH₀]
 
   have hQn : c₀ ≤ ‖chartQ H 0‖ :=
     hQr.trans (Complex.re_le_norm _)
@@ -308,13 +309,10 @@ theorem a20_uniform_signed_endpoint_inverse :
         (1/9)*‖deriv L 0‖ := by
 
     have hchange :=
-      (convex_closedBall (0:ℂ) r).
-        norm_image_sub_le_of_norm_hasDerivWithin_le
+      (convex_closedBall (0:ℂ) r).norm_image_sub_le_of_norm_hasDerivWithin_le
           (fun w hw =>
             ((hLa.deriv w
-              (houter (hsub hw))).
-                differentiableAt.hasDerivAt).
-                  hasDerivWithinAt)
+              (houter (hsub hw))).differentiableAt.hasDerivAt).hasDerivWithinAt)
           (fun w hw => hL₂ w (hsub hw))
           (mem_closedBall_self hr.le) hz
 

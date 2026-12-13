@@ -14,36 +14,42 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BT2
-            module: Nuttall.DeficitIIFirstModeStoppedExteriorGerm
-            declarations: Nuttall.DeficitII.firstModeStoppedH_exterior_germ Nuttall.DeficitII.firstModeStopped_label_none_rightMiddle Nuttall.DeficitII.firstModeStoppedH_rightMiddle_analytic Nuttall.DeficitII.firstModeStoppedH_regular_normal_limit
-          - lane: AV1
-            module: Nuttall.DeficitIISignedEndpointGerm
-            declarations: Nuttall.DeficitII.a19_actual_signed_chart_germ
-          - lane: CU2
-            module: Nuttall.DeficitIISaddleLiteralPhaseMatch
-            declarations: Nuttall.DeficitII.c18_joint_factor_literal Nuttall.DeficitII.c18_joint_w_literal Nuttall.DeficitII.c18_joint_sheet_literal Nuttall.DeficitII.c18_lifted_phase_literal Nuttall.DeficitII.c18_joint_phi_literal Nuttall.DeficitII.c18_common_physical_disk Nuttall.DeficitII.c18_upper_G_sum
-          - lane: CV0
-            module: Nuttall.DeficitIISaddleLiteralTransition
-            declarations: Nuttall.DeficitII.c19_literal_profile_upper
           - lane: BV0
             module: Nuttall.DeficitIIFirstModeUpperRightAiryAnalytic
             declarations: Nuttall.DeficitII.firstModeStoppedH_upperRight_analyticAt
-          - lane: DU2
-            module: Nuttall.DeficitIISzegoExact
-            declarations: Nuttall.DeficitII.tempoSzego_unit_log_exact Nuttall.DeficitII.tempoSzego_literal_exact
           - lane: BV1
             module: Nuttall.DeficitIIFirstModeAiryObliqueGerm
             declarations: Nuttall.DeficitII.firstMode_upperOblique_samePoint Nuttall.DeficitII.firstModeStoppedH_upperOblique_common_germ
-          - lane: CX0
-            module: Nuttall.DeficitIICorrectionVerticalDecay
-            declarations: Nuttall.DeficitII.c21_denom_lower Nuttall.DeficitII.c21_multiplier_cap Nuttall.DeficitII.c21_shifted_root_cap Nuttall.DeficitII.c21_ray_phase Nuttall.DeficitII.c21_horizontal_shift Nuttall.DeficitII.c21_shift_absorb Nuttall.DeficitII.c21_correction_vertical_decay
           - lane: AW0
             module: Nuttall.DeficitIISignedEndpointUniformInverse
             declarations: Nuttall.DeficitII.a20_uniform_signed_endpoint_inverse
           - lane: AW1
             module: Nuttall.DeficitIISignedLiftedPhase
             declarations: Nuttall.DeficitII.a21_uniform_signed_lifted_phase
+          - lane: AX0
+            module: Nuttall.DeficitIISignedEndpointInwardGraph
+            declarations: Nuttall.DeficitII.a22_signed_inward_graph
+          - lane: BW0
+            module: Nuttall.DeficitIIFirstModeObliqueFlux
+            declarations: Nuttall.DeficitII.firstMode_upperOblique_sorted_common_banks Nuttall.DeficitII.b19c_trimmed_band_flux_without_edge Nuttall.DeficitII.b19c_same_band_horizontal_slice_cancel
+          - lane: CY0
+            module: Nuttall.DeficitIIExteriorLiteralDerivative
+            declarations: Nuttall.DeficitII.c22_denom_ne Nuttall.DeficitII.c22_multiplier_analytic Nuttall.DeficitII.c22_wing_open Nuttall.DeficitII.c22_wing_preconnected Nuttall.DeficitII.c22_ray_mem Nuttall.DeficitII.c22_literal_analytic Nuttall.DeficitII.c22_ray_value Nuttall.DeficitII.c22_literal_wing_rate Nuttall.DeficitII.c22_horizontal_rate
+          - lane: DV0
+            module: Nuttall.DeficitIISaddlePrefactorLiteral
+            declarations: Nuttall.DeficitII.d17_prefactor_germ Nuttall.DeficitII.d17_prefactor_literal
+          - lane: CV1
+            module: Nuttall.DeficitIISaddleTransitionDensity
+            declarations: Nuttall.DeficitII.c19_action_period_exp Nuttall.DeficitII.c19_density_vertical_norm
+          - lane: CU3
+            module: Nuttall.DeficitIISaddlePhysicalPhaseReceipt
+            declarations: Nuttall.DeficitII.c18_actual_lift_receipt Nuttall.DeficitII.c18_literal_point
+          - lane: CW0
+            module: Nuttall.DeficitIISaddleThinRingMass
+            declarations: Nuttall.DeficitII.c20_literal_lift_jets Nuttall.DeficitII.c20_hessian_lower Nuttall.DeficitII.c20_quadratic_drop Nuttall.DeficitII.c20_vertical_drop Nuttall.DeficitII.c20_signed_density_norm Nuttall.DeficitII.c20_literal_ring_mass
+          - lane: CV2
+            module: Nuttall.DeficitIISaddleTransitionMass
+            declarations: Nuttall.DeficitII.c19_remoteBand_measurable Nuttall.DeficitII.c19_bounded_piece_integral Nuttall.DeficitII.c19_transition_remote_mass
     steps:
       - uses: actions/checkout@v4
         with:

@@ -423,8 +423,8 @@ theorem firstModeStoppedH_upperRight_analyticAt
   have hS (i : Fin 2) :
       AnalyticAt ℂ (fun z => S z i) w := by
     fin_cases i
-    · change AnalyticAt ℂ (fun z => Polynomial.eval z (kernelPolynomial c) / e z) w
-      exact hPoly.div he he₀
+    · have H : AnalyticAt ℂ (fun z => Polynomial.eval z (kernelPolynomial c) / e z) w := hPoly.div he he₀
+      simpa [S, firstModeLensRow, firstModeNormalizedRow, physicalSLensCoefficient, e] using H
     · change AnalyticAt ℂ (fun z => firstModeY₂ q p a b d ε χ c z * e z) w
       exact hY.mul he
 

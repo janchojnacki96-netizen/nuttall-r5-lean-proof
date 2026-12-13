@@ -212,7 +212,8 @@ theorem a21_uniform_signed_lifted_phase
         (by norm_num)
         hτ1 hτB hs hv hroot
 
-    simpa using J
+    rcases J with ⟨j₁,j₂,j₃,j₄⟩
+    exact ⟨j₁, by simpa only [show (1/8:ℝ) = (2:ℝ)⁻¹ * (4:ℝ)⁻¹ by norm_num] using j₂, j₃,j₄⟩
 
   have hΦa :
       AnalyticOnNhd ℂ Φ (ball 0 τ) := by
@@ -352,7 +353,7 @@ theorem a21_uniform_signed_lifted_phase
 
   refine ⟨
     (hRadD v hv).congr_of_eventuallyEq
-      hEqEv.symm,
+      hEqEv,
     hEq,
     coverL_square H κ v,
     ?_⟩
