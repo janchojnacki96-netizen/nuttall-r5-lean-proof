@@ -272,7 +272,7 @@ theorem d44_exact_signed_H_slopes
   have hm : 0 < B*q*e := by positivity
 
   exact ⟨hNeg,hPos,
-    hNeg.trans_lt (neg_lt_zero.mpr hm),
+    hNeg.trans_lt (by linarith only [hm]),
     hm.trans_le hPos⟩
 
 end

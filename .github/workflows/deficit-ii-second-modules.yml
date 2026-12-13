@@ -14,9 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB2
-            module: Nuttall.DeficitIIFirstModeUpperShortVerticalCommonBanks
-            declarations: Nuttall.DeficitII.firstMode_upper_short_vertical_common_banks
+          - lane: BB3
+            module: Nuttall.DeficitIIFirstModeLowerShortVerticalCommonBanks
+            declarations: Nuttall.DeficitII.firstMode_lower_short_vertical_common_banks
+          - lane: CC50
+            module: Nuttall.DeficitIIActualExteriorMass
+            declarations: Nuttall.DeficitII.c50_exterior_union Nuttall.DeficitII.c50_actual_exterior_mass
+          - lane: EH5
+            module: Nuttall.DeficitIIAmplitudeDominanceScale
+            declarations: Nuttall.DeficitII.eventually_d45_amplitude_dominance
           - lane: EH4
             module: Nuttall.DeficitIISaddleSignedAmplitudeSlopes
             declarations: Nuttall.DeficitII.d44_exact_signed_H_slopes
