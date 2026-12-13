@@ -104,7 +104,7 @@ private theorem d19_reciprocal_germ :
         (ContinuousLinearMap.snd ℝ D19Param ℝ)
         x0 := by
 
-    simpa only [sub_zero] using
+    simpa only [sub_zero,Pi.sub_def] using
       (hasStrictFDerivAt_snd
         (𝕜 := ℝ) (p := x0)).sub hpen
 

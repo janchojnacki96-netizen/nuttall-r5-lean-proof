@@ -14,21 +14,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AD0
-            module: Nuttall.DeficitIISignedSharedSelector
-            declarations: Nuttall.DeficitII.a28_shared_selector_receipt
-          - lane: AE0
-            module: Nuttall.DeficitIISignedSharedLipschitz
-            declarations: Nuttall.DeficitII.a29_shared_selector_lipschitz
+          - lane: AF0
+            module: Nuttall.DeficitIISignedCentralSlope
+            declarations: Nuttall.DeficitII.a30_central_slope_from_zero_sheet
+          - lane: BF0
+            module: Nuttall.DeficitIIFirstModeReflectedObliqueDispatch
+            declarations: Nuttall.DeficitII.firstMode_reflected_oblique_dispatch_packet
+          - lane: DG0
+            module: Nuttall.DeficitIIFiveRankCentralDecay
+            declarations: Nuttall.DeficitII.c28_decay_from_guards Nuttall.DeficitII.eventually_c28_five_rank_decay
+          - lane: EB0
+            module: Nuttall.DeficitIISaddleCurvatureUniform
+            declarations: Nuttall.DeficitII.d22_physical_curvature_uniform
           - lane: BE0
             module: Nuttall.DeficitIIFirstModeObliqueParametrixPacket
             declarations: Nuttall.DeficitII.firstMode_fixed_sector_parametrix_analytic_unit Nuttall.DeficitII.firstMode_lowerOblique_parametrix_packet
-          - lane: DF0
-            module: Nuttall.DeficitIICentralEventualGuards
-            declarations: Nuttall.DeficitII.c27_choose_constants Nuttall.DeficitII.eventually_c27_window_small Nuttall.DeficitII.eventually_c27_caps_guards Nuttall.DeficitII.c27_actual_saddle_guards
-          - lane: EA0
-            module: Nuttall.DeficitIISzegoFactorUniform
-            declarations: Nuttall.DeficitII.d21_szego_factor_uniform Nuttall.DeficitII.d21_szego_factor_literal
           - lane: DY0
             module: Nuttall.DeficitIISaddleGeometryDerivative
             declarations: Nuttall.DeficitII.d19_reciprocal_germ Nuttall.DeficitII.d19_physical_a_derivative

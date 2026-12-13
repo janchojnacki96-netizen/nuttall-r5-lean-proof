@@ -6,6 +6,7 @@ namespace Nuttall.DeficitII
 
 open Complex Set Filter Metric
 open Nuttall.DeficitI
+open Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.CurvedRoot
 open Nuttall.DeficitI.LensCommonCollar
 open Nuttall.DeficitI.LensHorizontalOverlap
