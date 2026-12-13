@@ -17,18 +17,21 @@ jobs:
           - lane: AH0
             module: Nuttall.DeficitIISignedCentralBracket
             declarations: Nuttall.DeficitII.a32_physical_central_bracket
-          - lane: DH0
-            module: Nuttall.DeficitIICentralLiteralMass
-            declarations: Nuttall.DeficitII.c29_tangent_cap Nuttall.DeficitII.c29_density_norm Nuttall.DeficitII.c29_amplitude_cap Nuttall.DeficitII.c29_central_literal_mass
           - lane: DI0
             module: Nuttall.DeficitIICentralDensityMeasurable
             declarations: Nuttall.DeficitII.c30_central_density_measurable
-          - lane: AI0
-            module: Nuttall.DeficitIISignedCentralZero
-            declarations: Nuttall.DeficitII.a33_unique_horizontal_zero Nuttall.DeficitII.a33_actual_central_zero
-          - lane: BI0
-            module: Nuttall.DeficitIIFirstModeReflectedUpperObliquePoint
-            declarations: Nuttall.DeficitII.firstMode_reflected_upperOblique_samePoint
+          - lane: AJ0
+            module: Nuttall.DeficitIISignedEndpointCompatibility
+            declarations: Nuttall.DeficitII.a34_physical_endpoint_compatibility
+          - lane: BJ0
+            module: Nuttall.DeficitIIFirstModeReflectedUpperObliqueGerm
+            declarations: Nuttall.DeficitII.firstModeStoppedH_lower_negativeOblique_common_germ
+          - lane: DJ0
+            module: Nuttall.DeficitIIMiddleNormalizedBudget
+            declarations: Nuttall.DeficitII.eventually_c31_window_scale Nuttall.DeficitII.c31_normalizer_inverse_cap Nuttall.DeficitII.c31_normalized_middle_budget
+          - lane: EE0
+            module: Nuttall.DeficitIIPhysicalJointNeighborhood
+            declarations: Nuttall.DeficitII.d25_physical_joint_ball Nuttall.DeficitII.eventually_d25_physical_joint_ball
     steps:
       - uses: actions/checkout@v4
         with:

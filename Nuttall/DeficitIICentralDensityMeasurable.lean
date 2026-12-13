@@ -253,7 +253,6 @@ theorem c30_central_density_measurable
       by ring,
       Complex.exp_add]
 
-    dsimp only
     ring_nf
 
   -- The tangent is Borel measurable.
@@ -276,7 +275,7 @@ theorem c30_central_density_measurable
         q d e G ell (γ y) / tempoContourDen)
     (volume.restrict U)
 
-  simpa only [div_eq_mul_inv] using
+  simpa only [div_eq_mul_inv, Pi.mul_def] using
     ((hτ.aestronglyMeasurable.mul
       (hWeight.aestronglyMeasurable hU)).mul
         (aestronglyMeasurable_const (b := tempoContourDen⁻¹)))

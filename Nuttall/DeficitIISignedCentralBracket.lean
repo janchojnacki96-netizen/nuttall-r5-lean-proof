@@ -311,13 +311,11 @@ theorem a32_physical_central_bracket
     have E := hRefN s hs
 
     have hL :=
-      (a32_phase_continuousAt_P0 hℓ hs').
-        tendsto.eventually (Iio_mem_nhds E.1)
+      (a32_phase_continuousAt_P0 hℓ hs').tendsto.eventually (Iio_mem_nhds E.1)
 
     have hR :=
       (a32_phase_continuousAt_P0
-        (hℓ.trans hℓX) hs').
-        tendsto.eventually (Ioi_mem_nhds E.2)
+        (hℓ.trans hℓX) hs').tendsto.eventually (Ioi_mem_nhds E.2)
 
     filter_upwards [hL,hR] with j h₁ h₂
 
