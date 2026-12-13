@@ -340,4 +340,14 @@ Audyt na `fd0eba486312f32b8b24f78372e78d77b5601e02`: kompilacja, niezależny imp
 | II.C30 (DI0) | `DeficitIICentralDensityMeasurable`: `c30_central_density_measurable` | INTEGRATED. Mierzalność literalnej gęstości na środku dla jawnego Lipschitza i dodatniej dziedziny Dirichleta. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49074857364/job/150956395653) |
 | II.C32a (DK0) | `DeficitIICentralMassReceipt`: `c32_central_mass_receipt` | INTEGRATED. Łączy fizyczny zanik i osłonę znormalizowanej masy środka przy jawnych danych konturu i amplitudy; nie dotyczy skrzydeł. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49074857364/job/150956395686) |
 
+### 13 grudnia, 07:35 CET — fizyczne osłony skrzydeł i margines prawego końca
+
+Audyt na `0ed7fc0f56ec1b24c0771dd5078bc3e8c29f8481`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.C32b (DL0) | `DeficitIIExteriorMultiplierCap`: `c32_exterior_denom_lower`, `c32_exterior_multiplier_cap`, `c32_physical_shifted_multiplier_cap` | INTEGRATED. Jednostajna osłona mnożnika i prześwit mianownika na obu przesuniętych skrzydłach fazy; nie dotyczy mianownika ilorazu wyznaczników. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49076172211/job/150960606974) |
+| II.C33 (DM0) | `DeficitIIExteriorRootNorm`: `c33_shifted_root_norm`, `c33_physical_shifted_root_norm` | INTEGRATED. Kontrola normy rzeczywistego wybranego pierwiastka dla obu skrzydeł, przy jawnej osłonie przesunięcia. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49076172211/job/150960607149) |
+| II.D27 (EG0) | `DeficitIICentralEndpointMargin`: `eventually_d27_right_endpoint_margin` | INTEGRATED. Ostry margines parametru a na prawym końcu, wspólny dla otoczenia pięciu rang. Nie daje jeszcze znaku amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49076172211/job/150960607147) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
