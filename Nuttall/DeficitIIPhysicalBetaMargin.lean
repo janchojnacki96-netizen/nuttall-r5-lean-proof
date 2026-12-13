@@ -5,7 +5,7 @@ import Mathlib.Tactic
 namespace Nuttall.DeficitII
 
 open Complex Set Metric Filter
-open scoped Topology
+open scoped Topology ComplexConjugate
 
 noncomputable section
 
@@ -231,7 +231,7 @@ theorem eventually_d60_physical_beta_margin
 
   have hLower :
       ∀ᶠ i in F, a < β i/i.e :=
-    hBeta.eventually (gt_mem_nhds haB)
+    hBeta.eventually (Ioi_mem_nhds haB)
 
   have hFactor :
       a*(1-η) = b := by
