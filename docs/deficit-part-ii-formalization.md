@@ -364,4 +364,18 @@ Audyt na `a91a3ade66d27634f013453407fae1a6be102b56`: kompilacja, niezależny imp
 
 A35 importuje dokładny audytowany blob źródłowy z czterema publicznymi deklaracjami z Deficytu I. Kontrola bazy odtwarza poprzedni przypięty blob przez cofnięcie wyłącznie tych czterech zmian widoczności. Ponowny audyt bazy uruchamia się na tym commicie.
 
+### 13 grudnia, 08:05 CET — literalna pochodna skrzydeł, grafy i dwa marginesy
+
+Audyt na `61050bb7ffa62d51438f849d9c693a01b79bae83`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A37 (AM0) | `DeficitIISignedInwardSpeed`: `a37_actual_signed_inward_speed` | INTEGRATED. Dodatnia podpisana prędkość odwrotności w kierunku wnętrza przy jawnych lokalnych danych karty. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49078736310/job/150968669947) |
+| II.A38 (AN0) | `DeficitIISignedInwardGraph`: `a38_actual_signed_inward_graph` | INTEGRATED. Konstrukcja fizycznych grafów przy dostarczeniu certyfikowanej odwrotności z zachowaniem wspólnego promienia. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49078736310/job/150968670183) |
+| II.B34 (BN0) | `DeficitIIGenericArtificialEdgeFlux`: `native_row_sorted_edge_values`, `native_row_sorted_artificial_edge_flux_zero` | INTEGRATED. Równość sąsiednich wartości brzegowych oraz zerowanie sztucznego strumienia bez uprzedniego ukończenia komórek, przy jawnych wspólnych granicach. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49078736310/job/150968670169) |
+| II.D29 (EI0) | `DeficitIICentralEndpointBrackets`: `d29_physical_endpoint_brackets` | INTEGRATED. Oba fizyczne marginesy parametru a na wspólnym przedziale strojenia, nie znaki logarytmicznej amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49078736310/job/150968670209) |
+| II.C22 (CY0) | `DeficitIIExteriorLiteralDerivative`: `c22_denom_ne`, `c22_multiplier_analytic`, `c22_wing_open`, `c22_wing_preconnected`, `c22_ray_mem`, `c22_literal_analytic`, `c22_ray_value`, `c22_literal_wing_rate`, `c22_horizontal_rate` | INTEGRATED. Dokładna pochodna literalnej fazy na obu zewnętrznych skrzydłach dla jawnej geometrii cięcia i parametrów. Nie jest to jeszcze zanik ich pełnej masy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49078736310/job/150968670218) |
+
+Źródło A37 to dokładny audytowany blob z czterema publicznymi pomocniczymi deklaracjami w `Nuttall/DeficitIPhysicalChartOutwardAxis.lean`. Audyt odwraca tylko te cztery zmiany widoczności i sprawdza poprzedni przypięty blob; ciała deklaracji bez zmian.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.

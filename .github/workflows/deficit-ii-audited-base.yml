@@ -49,6 +49,16 @@ jobs:
                 continue
               fi
             fi
+            # AM0 exposes four exact declarations required by the inward speed.
+            if [[ "$path" == Nuttall/DeficitIPhysicalChartOutwardAxis.lean &&
+                  "$sha" == cacd45b08b2056e945021e37bbb1d6a11a6dfb0f &&
+                  "$actual" == 77bde3342029c4116c61c08ca6a2f83c1d69d190 ]]; then
+              restored=$(sed -E 's/^theorem (physicalArg_signed_bounds|physicalArg_endpointFactor|physicalAxis_of_q_arg|physicalAxis_negative_re)([^A-Za-z0-9_]|$)/private theorem \1\2/' "$path" | git hash-object --stdin)
+              if [[ "$restored" == "$sha" ]]; then
+                printf 'Verified audited visibility-only change: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+                continue
+              fi
+            fi
             printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
             exit 1
           done < "$manifest"

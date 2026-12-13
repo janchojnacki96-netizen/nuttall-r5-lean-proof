@@ -87,7 +87,7 @@ theorem phaseM_endpoint_quadrant
   have h := mul_nonneg he hJi
   nlinarith only [h]
 
-private theorem physicalArg_signed_bounds {M : ℂ} {σ : ℝ}
+theorem physicalArg_signed_bounds {M : ℂ} {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hM : 0 ≤ M.re) (hMi : 0 < -σ*M.im) :
     let θ := -σ*Complex.arg M
     0 < θ ∧ θ ≤ Real.pi/2 ∧ Complex.arg M = -σ*θ := by
@@ -116,7 +116,7 @@ private theorem physicalArg_signed_bounds {M : ℂ} {σ : ℝ}
     · simp only [θ,hs,neg_one_mul]; linarith [hargs.1]
     · simpa [θ,hs] using hargs.2
 
-private theorem physicalArg_endpointFactor {b σ : ℝ} (hb : 0 < b)
+theorem physicalArg_endpointFactor {b σ : ℝ} (hb : 0 < b)
     (hσ : σ = 1 ∨ σ = -1) :
     let B₀ := endpointFactor b σ
     B₀ ≠ 0 ∧ Complex.arg B₀ = σ*(Real.pi/4) := by
@@ -137,7 +137,7 @@ private theorem physicalArg_endpointFactor {b σ : ℝ} (hb : 0 < b)
   rw [hBs, Complex.arg_real_mul o (by positivity), ho] at H
   exact ⟨hBne, by linarith⟩
 
-private theorem physicalAxis_of_q_arg {Q : ℂ} {σ θ : ℝ}
+theorem physicalAxis_of_q_arg {Q : ℂ} {σ θ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hθ₀ : 0 ≤ θ) (hθ : θ ≤ Real.pi/2)
     (hargQ : Complex.arg Q = σ*(Real.pi/4-θ)) :
     let κ := (σ:ℂ)*(Real.pi:ℂ)*I
@@ -319,7 +319,7 @@ theorem endpointNegativeRayHorizontalMargin_pos {C E : ℝ} (hE : 0 ≤ E) :
   unfold endpointNegativeRayHorizontalMargin endpointAxisMultiplierUpper
   positivity
 
-private theorem physicalAxis_negative_re
+theorem physicalAxis_negative_re
     {V : ℂ} {σ θ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (hv : V = (‖V‖:ℂ)*(((σ:ℂ)*I)*Complex.exp (((σ*(2*θ/3):ℝ):ℂ)*I))) :
     (-V).re = ‖V‖*Real.sin (2*θ/3) := by
