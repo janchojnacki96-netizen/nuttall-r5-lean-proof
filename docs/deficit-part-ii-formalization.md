@@ -388,4 +388,15 @@ Audyt na `444991e0051ffff5744981d31d5a625a49f6ce49`: Lean, niezależny import i 
 | II.B35 (BO0) | `DeficitIIGenericSortedFaceCompletion`: `native_row_sorted_face_completion` | INTEGRATED. Ukończenie pojedynczej komórki przy jawnych śladach i danych wnętrza. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49080060393/job/150972796236) |
 | II.C35 (DN0) | `DeficitIIShiftedPhaseEstimate`: `c35_shifted_phase_estimate` | INTEGRATED. Różnica rzeczywistej fazy przy przesuwaniu pionu poziomo, blisko i daleko od końców; nie oszacowanie całkowitej masy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49080060393/job/150972796069) |
 
+### 13 grudnia, 08:35 CET — przesunięte skrzydła, wspólne grafy i rzeczywisty ślad
+
+Audyt na `3e40409f454c2f6085f262076d779f584d3c0d7e` (Lean, niezależny import i standardowe aksjomaty). [Audyt bazy](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49081278153) zielony na `0ba303220ab51a27ed5bdf1700344b5d6f4fa8cf`.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A40 (AP0) | `DeficitIISignedUniformInwardGraphs`: `a40_uniform_inward_graphs` | INTEGRATED. Jednostajne rzeczywiste grafy obu końców; nie sklejony kontur. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49081306635/job/150976723029) |
+| II.B36 (BP0) | `DeficitIIFirstModeLowerObliqueBandAssembly`: `firstMode_lowerOblique_band_before_completion` | INTEGRATED. Ślady i zerowy sztuczny strumień dla jednego ukośnego brzegu przy jawnym regularnym kalendarzu; bez ukończonych sąsiednich komórek. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49081306635/job/150976723307) |
+| II.C36 (DO0) | `DeficitIIShiftedExteriorDecay`: `c36_original_ray_decay`, `c36_shift_budget`, `c36_physical_shifted_decay` | INTEGRATED. Przesunięcie pochłonięte przez punktowy zanik fazy na obu zewnętrznych skrzydłach przy jawnych fizycznych osłonach; nie całkowita masa. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49081306635/job/150976723258) |
+| II.D30 (EJ0) | `DeficitIISaddlePhysicalCenterError`: `d30_physical_center_im_error`, `eventually_d30_physical_center_im_error` | INTEGRATED. Dla rzeczywistej rodziny kontrola Im H(0) z resztą rzędu ε²; nie znaki amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49081306635/job/150976723250) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
