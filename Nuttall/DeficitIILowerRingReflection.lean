@@ -240,7 +240,7 @@ theorem c42_literal_density_reflection
       hVertical y hyAbs,
       hpoint,hF]
 
-  simp [map_div₀,map_mul]
+  simp [map_div₀,map_mul,map_ofNat]
 
 /-- The exact reflected near ring.
 
@@ -411,8 +411,7 @@ theorem c42_lower_ring_mass_reflection
     (Complex.conjLIE.integrable_comp_iff).2 hMap
 
   have hEq :
-      (fun y : ℝ => conj (ν (-y))) =
-        ᵐ[volume.restrict L] ν := by
+      (fun y : ℝ => conj (ν (-y))) =ᵐ[volume.restrict L] ν := by
 
     apply (ae_restrict_iff' hL).2
 
@@ -430,6 +429,7 @@ theorem c42_lower_ring_mass_reflection
 
       intro y hy
 
+      change ‖ν y‖ = ‖ν (-y)‖
       rw [hRefL y hy,Complex.norm_conj]
 
     _ = ∫ y in U, ‖ν y‖ :=

@@ -59,9 +59,10 @@ theorem d35_physical_analytic_branch
   have hMap :
       AnalyticAt ℝ
         (fun x : TempoParamSpace =>
-          (Y x.1,x.2)) (p0,0) :=
-    (hY.comp analyticAt_fst).prod
-      analyticAt_snd
+          (Y x.1,x.2)) (p0,0) := by
+    have hfst : AnalyticAt ℝ (fun x : TempoParamSpace => x.1) (p0, (0:ℂ)) := analyticAt_fst
+    have hsnd : AnalyticAt ℝ (fun x : TempoParamSpace => x.2) (p0, (0:ℂ)) := analyticAt_snd
+    exact (AnalyticAt.comp (f := fun x : TempoParamSpace => x.1) hY hfst).prod hsnd
 
   have hOuter :
       AnalyticAt ℝ tempoJointH

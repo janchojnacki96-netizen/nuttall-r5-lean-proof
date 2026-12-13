@@ -389,7 +389,7 @@ theorem firstMode_lower_K_reflected_parametrix_banks
       PU a b d χ (-y)) :
 
     FirstModeKParametrixBanks
-      (lowerParametrixReflection PU)
+      (fun w => (PU (conj w)).map conj)
       a b d χ y := by
 
   classical

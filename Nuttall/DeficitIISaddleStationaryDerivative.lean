@@ -334,8 +334,7 @@ theorem d37_physical_phase_path
   -- Keep the exact C18 period when
   -- differentiating the literal action.
   have hLam :=
-    (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt
-      .comp_hasDerivAt t hγ
+    (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt t hγ
 
   change HasDerivAt
     (fun v => (γ v).2) d.2 t at hLam
