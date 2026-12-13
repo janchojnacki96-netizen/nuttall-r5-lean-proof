@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC54
-            module: Nuttall.DeficitIIFirstModeSzegoReplacement
-            declarations: Nuttall.DeficitII.c54_firstModeLog_error Nuttall.DeficitII.c54_szegoExponent_error
-          - lane: AA21
-            module: Nuttall.DeficitIISamePairActualExterior
-            declarations: Nuttall.DeficitII.eventually_a65_same_pair_exterior
-          - lane: EJ1
-            module: Nuttall.DeficitIIPhysicalNeighboringWindow
-            declarations: Nuttall.DeficitII.d50_open_window Nuttall.DeficitII.d50_physical_neighboring_window
+          - lane: CC55
+            module: Nuttall.DeficitIILiteralOuterNumerator
+            declarations: Nuttall.DeficitII.c55_outer_pair_det Nuttall.DeficitII.c55_literal_outer_det Nuttall.DeficitII.c55_literal_numerator_replacement
     steps:
       - uses: actions/checkout@v4
         with:
