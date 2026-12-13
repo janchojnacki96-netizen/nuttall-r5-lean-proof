@@ -39,6 +39,16 @@ jobs:
               fi
               printf 'Restored blob for %s: %s\n' "$path" "$restored" >&2
             fi
+            # AK0 exposes four exact declarations required by the signed lifted phase.
+            if [[ "$path" == Nuttall/DeficitIUniformLiftedPhase.lean &&
+                  "$sha" == 191b47feb7c5640c0629331c586b9cc73b7cfb5c &&
+                  "$actual" == 20512c42c5b236ad64d19c8bbac64b8e7b576fbb ]]; then
+              restored=$(sed -E 's/^theorem (lift_mem_ball_sq|liftedTip_data|liftedSheet_clearance|liftedG_analyticAt_of_slit)([^A-Za-z0-9_]|$)/private theorem \1\2/' "$path" | git hash-object --stdin)
+              if [[ "$restored" == "$sha" ]]; then
+                printf 'Verified audited visibility-only change: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+                continue
+              fi
+            fi
             printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
             exit 1
           done < "$manifest"

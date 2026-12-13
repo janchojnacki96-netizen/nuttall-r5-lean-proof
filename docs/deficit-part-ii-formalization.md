@@ -350,4 +350,18 @@ Audyt na `0ed7fc0f56ec1b24c0771dd5078bc3e8c29f8481`: kompilacja, niezależny imp
 | II.C33 (DM0) | `DeficitIIExteriorRootNorm`: `c33_shifted_root_norm`, `c33_physical_shifted_root_norm` | INTEGRATED. Kontrola normy rzeczywistego wybranego pierwiastka dla obu skrzydeł, przy jawnej osłonie przesunięcia. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49076172211/job/150960607149) |
 | II.D27 (EG0) | `DeficitIICentralEndpointMargin`: `eventually_d27_right_endpoint_margin` | INTEGRATED. Ostry margines parametru a na prawym końcu, wspólny dla otoczenia pięciu rang. Nie daje jeszcze znaku amplitudy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49076172211/job/150960607147) |
 
+### 13 grudnia, 07:50 CET — fazy końców, granica strumienia i pochodna strojenia
+
+Audyt na `a91a3ade66d27634f013453407fae1a6be102b56`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A35 (AK0) | `DeficitIISignedUniformLiftedPhase`: `a35_uniform_signed_lifted_phase` | INTEGRATED. Wspólny mały promień dla literalnych podpisanych faz końców, przy jawnych fizycznych osłonach A19/A20. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49077529534/job/150964862595) |
+| II.A36 (AL0) | `DeficitIISignedEndpointLiteralPhase`: `a36_literal_endpoint_ray` | INTEGRATED. Zgodność literalnej fazy z zewnętrzną gałęzią przy obu końcach, z zachowaniem podpisanego okresu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49077529534/job/150964862634) |
+| II.B32 (BL0) | `DeficitIIFirstModeGrowingSquareDecay`: `firstModeStoppedH_decay_cocompact`, `firstModeStoppedH_outer_square_flux_tendsto_zero` | INTEGRATED. Zanik strumienia na rosnących kwadratach pod jawnymi osłonami wiersza; nie daje skończonych formuł kwadratowych. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49077529534/job/150964862600) |
+| II.B33 (BM0) | `DeficitIIGenericFixedSquareLimit`: `native_row_hRep_of_fixed_square_formulas` | INTEGRATED. Przejście do globalnej reprezentacji z formuł skończonych i całkowalności, a nie dowód dla gotowego literalnego wiersza. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49077529534/job/150964862375) |
+| II.D28 (EH0) | `DeficitIICentralGeometrySlope`: `d28_physical_geometry_slope` | INTEGRATED. Fizyczna dolna osłona pochodnej parametru a na drodze strojenia przy jawnej osłonie wspólnej rodziny. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49077529534/job/150964862637) |
+
+A35 importuje dokładny audytowany blob źródłowy z czterema publicznymi deklaracjami z Deficytu I. Kontrola bazy odtwarza poprzedni przypięty blob przez cofnięcie wyłącznie tych czterech zmian widoczności. Ponowny audyt bazy uruchamia się na tym commicie.
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
