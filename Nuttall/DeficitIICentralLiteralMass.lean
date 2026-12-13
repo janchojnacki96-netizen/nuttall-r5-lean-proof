@@ -44,7 +44,7 @@ theorem c29_tangent_cap
 
     _ ≤ (J:ℝ)+1 := by
       rw [Complex.norm_real,Complex.norm_I]
-      exact add_le_add_right hd 1
+      exact add_le_add_left hd 1
 
 /-- Extend the zero-coordinate C13 density
 identity to the actual nonvertical tangent. -/
@@ -175,7 +175,7 @@ theorem c29_amplitude_cap
       _ ≤
         ‖w^(7/4:ℂ)‖*(129/(d*‖w‖)) +
           ‖w^(7/4:ℂ)‖ :=
-        add_le_add_right hErr _
+        add_le_add_left hErr _
 
       _ ≤
         ‖w^(7/4:ℂ)‖*5 +
@@ -239,7 +239,7 @@ theorem c29_amplitude_cap
     calc
       _ ≤ (6*H^(7/4:ℝ))*6 :=
         mul_le_mul hPref hTail6
-          (norm_nonneg _) (mul_nonneg (by norm_num) (Real.rpow_nonneg hH.le _))
+          (norm_nonneg _) (mul_nonneg (by norm_num) (Real.rpow_nonneg ((norm_nonneg w).trans hW) _))
       _ = _ := by ring
 
   simpa only [

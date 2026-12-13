@@ -17,28 +17,18 @@ jobs:
           - lane: AH0
             module: Nuttall.DeficitIISignedCentralBracket
             declarations: Nuttall.DeficitII.a32_physical_central_bracket
-          - lane: BH0
-            module: Nuttall.DeficitIIFirstModeReflectedObliqueFlux
-            declarations: Nuttall.DeficitII.firstMode_reflected_positiveOblique_sorted_flux_zero
-          - lane: DI0
-            module: Nuttall.DeficitIICentralDensityMeasurable
-            declarations: Nuttall.DeficitII.c30_central_density_measurable
-          - lane: ED0
-            module: Nuttall.DeficitIIPrefactorUniformBudget
-            declarations: Nuttall.DeficitII.d24_prefactor_uniform_budget
-          - lane: AG0
-            module: Nuttall.DeficitIISignedHorizontalLower
-            declarations: Nuttall.DeficitII.a31_signed_horizontal_multiplier Nuttall.DeficitII.a31_horizontal_phase_lower
-          - lane: BG0
-            module: Nuttall.DeficitIIFirstModeReflectedObliqueActual
-            declarations: Nuttall.DeficitII.firstModeStoppedH_lower_positiveOblique_analyticAt
           - lane: DH0
             module: Nuttall.DeficitIICentralLiteralMass
             declarations: Nuttall.DeficitII.c29_tangent_cap Nuttall.DeficitII.c29_density_norm Nuttall.DeficitII.c29_amplitude_cap Nuttall.DeficitII.c29_central_literal_mass
-          - lane: EC0
-            module: Nuttall.DeficitIIGPrimeUniform
-            declarations: Nuttall.DeficitII.d23_physical_gPrime_uniform
-
+          - lane: DI0
+            module: Nuttall.DeficitIICentralDensityMeasurable
+            declarations: Nuttall.DeficitII.c30_central_density_measurable
+          - lane: AI0
+            module: Nuttall.DeficitIISignedCentralZero
+            declarations: Nuttall.DeficitII.a33_unique_horizontal_zero Nuttall.DeficitII.a33_actual_central_zero
+          - lane: BI0
+            module: Nuttall.DeficitIIFirstModeReflectedUpperObliquePoint
+            declarations: Nuttall.DeficitII.firstMode_reflected_upperOblique_samePoint
     steps:
       - uses: actions/checkout@v4
         with:

@@ -182,13 +182,14 @@ theorem c30_central_density_measurable
 
     have hRoot :=
       c23_right_root
-        (w := γ y) (χ := χ)
+        (a := S.a) (w := γ y) (χ := χ)
         S.b_pos
         (by rwa [him])
         (by rw [him]; exact hside y hy)
         (by rw [him]; exact hright y hy)
 
     unfold G c18LiteralG
+    dsimp only
     rw [hRoot]
 
     simp only [p,orientedG,localG,one_mul]
@@ -252,7 +253,8 @@ theorem c30_central_density_measurable
       by ring,
       Complex.exp_add]
 
-    ring
+    dsimp only
+    ring_nf
 
   -- The tangent is Borel measurable.
   -- No differentiability at switches needed.
@@ -274,10 +276,10 @@ theorem c30_central_density_measurable
         q d e G ell (γ y) / tempoContourDen)
     (volume.restrict U)
 
-  exact
-    (hτ.aestronglyMeasurable.mul
-      (hWeight.aestronglyMeasurable hU)).div
-        aestronglyMeasurable_const
+  simpa only [div_eq_mul_inv] using
+    ((hτ.aestronglyMeasurable.mul
+      (hWeight.aestronglyMeasurable hU)).mul
+        (aestronglyMeasurable_const (b := tempoContourDen⁻¹)))
 
 end
 end Nuttall.DeficitII

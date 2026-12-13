@@ -233,6 +233,8 @@ private theorem a32_reference_bracket
     horizontal_strictMono a32_reference_data hY
       hℓ E.1.1 (hℓg.trans_le hgy)
 
+  change boundaryRePhase 0 2 1 1 2 1 0 ℓ y <
+    boundaryRePhase 0 2 1 1 2 1 0 (g y) y at hNeg
   rw [E.2] at hNeg
 
   exact ⟨hNeg,hRight y hY⟩
@@ -298,8 +300,7 @@ theorem a32_physical_central_bracket
           vectorPhase (P,s) ℓ < 0 ∧
           0 < vectorPhase (P,s) X := by
 
-    apply (isCompact_Icc : IsCompact J).
-      eventually_forall_of_forall_eventually
+    apply (isCompact_Icc : IsCompact J).eventually_forall_of_forall_eventually
 
     intro s hs
 
