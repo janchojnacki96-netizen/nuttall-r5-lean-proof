@@ -84,17 +84,23 @@ theorem d17_prefactor_germ
 
   have hHs :
       AnalyticAt ℂ d17Hs tempoJointBase := by
-    unfold d17Hs
-    apply AnalyticAt.comp _ hsq
-    rw [hsq0]
-    exact tempoJointH_analytic
+    have H :
+        AnalyticAt ℂ tempoJointH
+          (c18Square tempoJointBase) := by
+      rw [hsq0]
+      exact tempoJointH_analytic
+    simpa only [d17Hs, Function.comp_def]
+      using H.comp hsq
 
   have hHt :
       AnalyticAt ℂ d17Ht tempoJointBase := by
-    unfold d17Ht
-    apply AnalyticAt.comp _ hsq
-    rw [hsq0]
-    exact jointDt_analytic _ _ tempoJointH_analytic
+    have H :
+        AnalyticAt ℂ (jointDt tempoJointH)
+          (c18Square tempoJointBase) := by
+      rw [hsq0]
+      exact jointDt_analytic _ _ tempoJointH_analytic
+    simpa only [d17Ht, Function.comp_def]
+      using H.comp hsq
 
   have hW :
       AnalyticAt ℂ c18JointW tempoJointBase := by
@@ -199,14 +205,16 @@ theorem d17_prefactor_germ
   have hG0 :
       d17G B tempoJointBase =
         1/(4*(B : ℂ)^2) := by
-    norm_num [d17G,hHs0,tempoJointBase] <;>
+    rw [d17G, hHs0]
+    norm_num [tempoJointBase] <;>
       field_simp [hBc] <;> ring
 
   have hQ0 :
       d17Q B tempoJointBase =
         -I/(2*(B : ℂ)) := by
-    norm_num [d17Q,hHs0,tempoJointBase] <;>
-      field_simp [hBc,Complex.I_ne_zero] <;>
+    rw [d17Q, hHs0]
+    norm_num [tempoJointBase] <;>
+      field_simp [hBc, Complex.I_ne_zero] <;>
       ring_nf <;> simp [Complex.I_sq] <;> ring
 
   -- Pull the common complex germ back to the

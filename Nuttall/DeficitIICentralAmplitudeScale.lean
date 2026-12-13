@@ -31,20 +31,19 @@ theorem eventually_tempo_amplitude_ratio_small
       Tendsto
         (fun q : ℕ => Real.log (q : ℝ)^5/(q : ℝ))
         atTop (𝓝 0) :=
-    (Real.isLittleO_pow_log_id_atTop (n := 5))
-      .tendsto_div_nhds_zero.comp
+    (Real.isLittleO_pow_log_id_atTop (n := 5)).tendsto_div_nhds_zero.comp
         tendsto_natCast_atTop_atTop
 
   have hscaled :
       Tendsto
         (fun q : ℕ =>
-          16*(2+|C|) *
+          16*(2+ |C|) *
             (Real.log (q : ℝ)^5/(q : ℝ)))
         atTop (𝓝 0) := by
     simpa only [mul_zero] using
       (show Tendsto
-        (fun _ : ℕ => (16*(2+|C|) : ℝ))
-        atTop (𝓝 (16*(2+|C|))) from
+        (fun _ : ℕ => (16*(2+ |C|) : ℝ))
+        atTop (𝓝 (16*(2+ |C|))) from
           tendsto_const_nhds).mul h5
 
   filter_upwards [
@@ -88,10 +87,10 @@ theorem eventually_tempo_amplitude_ratio_small
     pow_le_pow_left₀ hw.le hWup 4
 
   have hnum :
-      |2*L+C| ≤ (2+|C|)*L := by
+      |2*L+C| ≤ (2+ |C|)*L := by
     calc
-      _ ≤ |2*L|+|C| := abs_add_le _ _
-      _ = 2*L+|C| := by
+      _ ≤ |2*L|+ |C| := abs_add_le _ _
+      _ = 2*L+ |C| := by
         rw [abs_of_nonneg
           (mul_nonneg (by norm_num) hL0)]
       _ ≤ _ := by
@@ -100,8 +99,8 @@ theorem eventually_tempo_amplitude_ratio_small
             (sub_nonneg.mpr hL)]
 
   have hprod :
-      |2*L+C|*W^4 ≤
-        ((2+|C|)*L)*(2*L)^4 :=
+      |2*L+C| * W^4 ≤
+        ((2+ |C|)*L)*(2*L)^4 :=
     mul_le_mul hnum hW4
       (pow_nonneg hw.le 4)
       (by positivity)
@@ -118,9 +117,9 @@ theorem eventually_tempo_amplitude_ratio_small
     abs_mul,abs_of_nonneg (pow_nonneg hw.le 4)]
 
   calc
-    _ ≤ ((2+|C|)*L)*(2*L)^4/(q : ℝ) :=
+    _ ≤ ((2+ |C|)*L)*(2*L)^4/(q : ℝ) :=
       div_le_div_of_nonneg_right hprod hqR.le
-    _ = 16*(2+|C|)*(L^5/(q : ℝ)) := by ring
+    _ = 16*(2+ |C|)*(L^5/(q : ℝ)) := by ring
     _ < η := hsmall
 
 /-- Direct receipt for D18.

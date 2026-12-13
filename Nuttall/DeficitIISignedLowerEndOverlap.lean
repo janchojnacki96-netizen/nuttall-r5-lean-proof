@@ -138,8 +138,7 @@ theorem a24_lower_end_receipt
       DifferentiableOn ℝ G.X
         (interior (Icc 0 t)) :=
     fun z hz =>
-      (HD z (interior_subset hz)).1.
-        differentiableAt.differentiableWithinAt
+      (HD z (interior_subset hz)).1.differentiableAt.differentiableWithinAt
 
   -- Use the same proved mean-value inequality
   -- on -G.X for the lower bound.
@@ -148,8 +147,7 @@ theorem a24_lower_end_receipt
       (mx/V)*t ≤ G.X t-a := by
 
     have J :=
-      (convex_Icc (0:ℝ) t).
-        image_sub_le_mul_sub_of_deriv_le
+      (convex_Icc (0:ℝ) t).image_sub_le_mul_sub_of_deriv_le
           hcont.neg hdiff.neg
           (C:= -(mx/V))
           (fun z hz => by
@@ -175,8 +173,7 @@ theorem a24_lower_end_receipt
       G.X t-a ≤ (V/my)*t := by
 
     have J :=
-      (convex_Icc (0:ℝ) t).
-        image_sub_le_mul_sub_of_deriv_le
+      (convex_Icc (0:ℝ) t).image_sub_le_mul_sub_of_deriv_le
           hcont hdiff
           (C:=V/my)
           (fun z hz => by
@@ -365,12 +362,10 @@ theorem a24_lower_overlap
     constructor
     · exact hℓ.trans_lt
         ((add_lt_add_left
-          (mul_lt_mul_of_pos_left ht.1 hm) a).
-            trans_le E.1)
+          (mul_lt_mul_of_pos_left ht.1 hm) a).trans_le E.1)
     · exact E.2.1.trans_lt
         ((add_lt_add_left
-          (mul_lt_mul_of_pos_left ht.2 hL) a).
-            trans_le hX)
+          (mul_lt_mul_of_pos_left ht.2 hL) a).trans_le hX)
 
   have hy :
       -b+t ∈ Ioo

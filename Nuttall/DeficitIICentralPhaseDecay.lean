@@ -217,8 +217,8 @@ theorem c23_cart_distance
         ‖I*((y-z : ℝ) : ℂ)‖ :=
       norm_add_le _ _
     _ = _ := by
-      simp [norm_mul,Complex.norm_real,
-        Real.norm_eq_abs]
+      simp only [norm_mul, Complex.norm_I,
+        one_mul, Complex.norm_real, Real.norm_eq_abs]
 
 /-- The clipped contour remains on the correct
 side of the graph; its horizontal displacement
@@ -290,17 +290,15 @@ theorem c23_middle_geometry
     · rw [hxe]
       linarith only [hχ,hmove]
 
-    · apply (le_div_iff₀ hm).mp
-      have hh :
-          b-|y| ≤ (D*e^3)/m :=
-        (le_div_iff₀ hm).mpr
-          (by
-            calc
-              (b-|y|)*m =
-                m*(b-|y|) := by ring
-              _ ≤ _ := hdep)
-      simpa only [mul_div_assoc,mul_comm,
-        div_mul_eq_mul_div] using hh
+    · calc
+        b - |y| ≤ (D * e^3) / m :=
+          (le_div_iff₀ hm).mpr
+            (by
+              calc
+                (b - |y|) * m =
+                  m * (b - |y|) := by ring
+                _ ≤ _ := hdep)
+        _ = (D / m) * e^3 := by ring
 
 /-- One of the two endpoints is close whenever
 the maximum selects the correction vertical. -/
@@ -396,15 +394,21 @@ theorem c23_clipped_root_cap
 
     rcases hnear with h | h
 
-    · exact
+    · have hN : 0 ≤ D * (1 + 1/m) * e^3 :=
+        (norm_nonneg (w - cartPoint a b)).trans h
+
+      exact
         (mul_le_mul h hB
-          (norm_nonneg _) hL).trans H
+          (norm_nonneg _) hN).trans H
 
     · rw [mul_comm]
 
+      have hN : 0 ≤ D * (1 + 1/m) * e^3 :=
+        (norm_nonneg (w - cartPoint a (-b))).trans h
+
       exact
         (mul_le_mul h hA
-          (norm_nonneg _) hL).trans H
+          (norm_nonneg _) hN).trans H
 
   apply (sq_le_sq₀
     (norm_nonneg _) (by positivity)).mp
@@ -438,8 +442,7 @@ theorem c23_horizontal_upper
 
     rw [interior_Icc] at hx
 
-    exact (hd x hx).
-      differentiableAt.differentiableWithinAt
+    exact (hd x hx).differentiableAt.differentiableWithinAt
 
   have hder :
       ∀ x ∈ interior (Icc l r),
@@ -453,13 +456,13 @@ theorem c23_horizontal_upper
     exact hcap x hx
 
   have H :=
-    (convex_Icc l r).
-      image_sub_le_mul_sub_of_deriv_le
+    Convex.image_sub_le_mul_sub_of_deriv_le
+      (convex_Icc l r)
       hc hdiff hder
-      l ⟨le_rfl,hlr⟩
-      r ⟨hlr,le_rfl⟩ hlr
+      l ⟨le_rfl, hlr⟩
+      r ⟨hlr, le_rfl⟩ hlr
 
-  rwa [hzero,sub_zero] at H
+  rwa [hzero, sub_zero] at H
 
 /-- Central contour estimate.
 
@@ -600,15 +603,16 @@ theorem c23_central_decay
               (norm_nonneg _) hL
           _ = _ := by ring
 
-      have H := hFTC (M*L) hbound
-
-      change X y = χ y+e^6 at hshift
-
-      rw [hshift] at H
+      change X y = χ y + e^6 at hshift
 
       calc
-        _ ≤ M*L*((χ y+e^6)-χ y) := H
-        _ = (M*L*e^2)*e^4 := by ring
+        P (X y) y ≤ M * L * (X y - χ y) :=
+          hFTC (M * L) hbound
+
+        _ = (M * L * e^2) * e^4 := by
+          rw [hshift]
+          ring
+
         _ ≤ _ :=
           mul_le_mul_of_nonneg_right
             hsmallShift (by positivity)

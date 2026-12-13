@@ -375,7 +375,8 @@ theorem firstModeStoppedH_positive_axis_analyticAt
 
   have hPnear :=
     firstModeUpperCircleValue_eventually_eq_upperRightAtOldExit
-      (d:=d) (χ:=χ) G.Q D C
+      (d:=d) (χ:=χ)
+      (φ:=fun z => phaseWithRoot a u h R lam ε z (curvedRoot a b χ z)) G.Q D C
       hqR hdhi hInner hDisk hρR hρS hSmall
       hOld hModel hPos hTrueNeg hBranch hDomN
 

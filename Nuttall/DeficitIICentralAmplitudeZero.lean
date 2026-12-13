@@ -146,10 +146,17 @@ theorem d18_action_endpoint_signs
       (show 0 ≤ (4/3 : ℝ)*B^3*e0^3
         by positivity)
 
+  have hLp :
+      B*l*(a l+(2/3)*B^2*l^3) ≤ -(2/3)*B^3*e0^4 := by
+    calc
+      _ ≤ B*l*(-(4/3)*B^2*e0^3) := hLprod
+      _ = -((4/3 : ℝ)*B^3*e0^3*l) := by ring
+      _ ≤ -((4/3 : ℝ)*B^3*e0^3*(e0/2)) := neg_le_neg hLscale
+      _ = _ := by ring
   constructor
   · change B^3*e0^4/3 ≤ (S l).re
-    nlinarith only
-      [(abs_le.mp hLL).1,hLprod,hLscale]
+    have H := (abs_le.mp hLL).1
+    nlinarith only [H,hLp,show 0 ≤ B^3*e0^4 by positivity]
   · nlinarith only [(abs_le.mp hRL).2,hRprod]
 
 /-- Exactly the log amplitude from D15e.
@@ -256,8 +263,8 @@ theorem d18_center_of_actions
       ContinuousOn (fun e => Real.log ‖P e‖)
         (Icc l e0) := by
     intro e he
-    exact (Real.continuousAt_log
-      (norm_ne_zero_iff.mpr (hPne e he))).comp_continuousWithinAt ((hP e he).norm)
+    change ContinuousWithinAt (Real.log ∘ (fun x => ‖P x‖)) (Icc l e0) e
+    exact (Real.continuousAt_log (norm_ne_zero_iff.mpr (hPne e he))).comp_continuousWithinAt ((hP e he).norm)
 
   have hAmp :
       ContinuousOn (d18Amplitude q S P)
