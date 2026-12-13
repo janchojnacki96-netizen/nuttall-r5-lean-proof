@@ -26,6 +26,12 @@ jobs:
           - lane: EH8
             module: Nuttall.DeficitIICentralZeroMotion
             declarations: Nuttall.DeficitII.d48_zero_motion
+          - lane: BB5
+            module: Nuttall.DeficitIIFirstModeArtificialBandAssembly
+            declarations: Nuttall.DeficitII.firstMode_artificial_band_before_completion
+          - lane: CC53
+            module: Nuttall.DeficitIILiteralMixedKernel
+            declarations: Nuttall.DeficitII.c53_literal_mixed_kernel
     steps:
       - uses: actions/checkout@v4
         with:

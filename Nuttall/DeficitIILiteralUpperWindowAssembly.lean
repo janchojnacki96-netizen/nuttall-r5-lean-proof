@@ -754,9 +754,9 @@ theorem a63_transition_clearance_mono
 
   refine ⟨hlo,hhi.trans_le ?_⟩
 
-  exact add_le_add_left
+  exact add_le_add_right
     (mul_le_mul_of_nonneg_left
-      hV (sq_nonneg e)) _
+      hV (sq_nonneg e)) b
 
 end
 end Nuttall.DeficitII

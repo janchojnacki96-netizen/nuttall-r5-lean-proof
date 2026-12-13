@@ -86,8 +86,7 @@ theorem d48_zero_motion
         (fun t => DE t lam₂)
         hxy
         (fun t ht =>
-          (hE t (hmem t ht) lam₂ hl₂).1
-            .continuousAt.continuousWithinAt)
+          ((hE t (hmem t ht) lam₂ hl₂).1).continuousAt.continuousWithinAt)
         (fun t ht =>
           (hE t
             (hmem t ⟨ht.1.le,ht.2.le⟩)
@@ -104,8 +103,7 @@ theorem d48_zero_motion
       (fun t => DL e₁ t)
       hlam
       (fun t ht =>
-        (hL e₁ he₁ t ht).1
-          .continuousAt.continuousWithinAt)
+        ((hL e₁ he₁ t ht).1).continuousAt.continuousWithinAt)
       (fun t ht =>
         (hL e₁ he₁ t
           ⟨ht.1.le,ht.2.le⟩).1)
@@ -120,8 +118,7 @@ theorem d48_zero_motion
   rw [hzero₁,sub_zero] at hvProd
 
   have hvPos : 0 < DL e₁ v :=
-    (show 0 < B*q*e₁ by positivity
-      ).trans_le (hL e₁ he₁ v hvMem).2.2
+    (mul_pos (mul_pos hB hq) (hlpos.trans_le he₁.1)).trans_le (hL e₁ he₁ v hvMem).2.2
 
   have hAbove : 0 < H e₁ lam₂ := by
     rw [← hvProd]
@@ -145,7 +142,7 @@ theorem d48_zero_motion
         ((hE u huMem lam₂ hl₂).2.2).trans_lt
           (by
             have huPos := hlpos.trans_le huMem.1
-            positivity)
+            simpa only [neg_mul] using neg_neg_of_pos (mul_pos (mul_pos hB hq) huPos))
 
       rw [hzero₂,sub_zero] at huEq
 
@@ -231,7 +228,7 @@ theorem d48_zero_motion
         K*q*e₀^2+N :=
 
     ((hL e₁ he₁ v hvMem).2.1).trans
-      (add_le_add_right
+      (add_le_add_left
         (mul_le_mul_of_nonneg_left heSq
           (mul_nonneg hK hq.le)) N)
 

@@ -249,7 +249,7 @@ theorem d47_physical_signed_slopes
   have hErrE :=
     h40.2.1.trans
       (mul_le_mul_of_nonneg_right
-        (show Keps ≤ K from min_le_max_left _ _)
+        (show Keps ≤ K from le_max_left _ _)
         (sq_nonneg e))
 
   have hErrL :=
