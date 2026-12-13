@@ -155,8 +155,9 @@ theorem firstMode_upper_left_circle_ordinary_banks
       ∀ᶠ y : ℝ in 𝓝 w.im,
         ‖cartPoint (X y) y-
           (G.E true).chart.tip‖=(G.E true).ρ :=
-    (Ioo_mem_nhds hwY.1 hwY.2).mono
-      (fun y hy => hSphere y hy)
+    have hI : ∀ᶠ y : ℝ in 𝓝 w.im, y ∈ Ioo lo hi :=
+      Ioo_mem_nhds hwY.1 hwY.2
+    exact hI.mono (fun y hy => hSphere y hy)
 
   -- B60 is independent of the physical half.
   -- No fixed Airy sector is substituted.

@@ -341,8 +341,12 @@ theorem firstMode_upper_right_circle_band_flux
     simpa only [hCart, Pi.mul_def, Pi.sub_def] using
       (hVel y hy).mul ((hNW y hy).sub (hNE y hy))
 
-  have hIW := (hVel.mul hNW).intervalIntegrable_of_Icc hαβ.le
-  have hIE := (hVel.mul hNE).intervalIntegrable_of_Icc hαβ.le
+  have hIW : IntervalIntegrable
+      (fun y : ℝ => ((X₁ mid y:ℂ)+I) * FW (P y)) volume α β :=
+    (hVel.mul hNW).intervalIntegrable_of_Icc hαβ.le
+  have hIE : IntervalIntegrable
+      (fun y : ℝ => ((X₁ mid y:ℂ)+I) * FE (P y)) volume α β :=
+    (hVel.mul hNE).intervalIntegrable_of_Icc hαβ.le
 
   -- Existing Part I signed native substitution.
 
@@ -353,8 +357,8 @@ theorem firstMode_upper_right_circle_band_flux
       hCircle src Hminus Hplus Δ Hin Hout pole k
       hα hαβ hβ (X mid) (X₁ mid) inv
       (Or.inl hMono) hJet hVC hInv hC hJump
-      (by simpa only [Pi.mul_apply,hCart] using hIW)
-      (by simpa only [Pi.mul_apply,hCart] using hIE)
+      (by simpa only [Pi.mul_apply,hCart, FW] using hIW)
+      (by simpa only [Pi.mul_apply,hCart, FE] using hIE)
 
   have hStart : inv α∈uIcc s₀ s₁ := by
     rw [hS₀,hS₁,uIcc_of_le hInvOrd.le]

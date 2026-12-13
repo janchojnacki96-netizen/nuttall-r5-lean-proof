@@ -396,9 +396,7 @@ theorem d64_physical_beta_quarter_limit
 
     dsimp only [F,J,x]
 
-    rw [tempoJointH_literal]
-
-    simp [c18Params]
+    simp [c18Params, tempoJointH_literal]
 
   have H := hBall (mem_ball.mp hx)
 
