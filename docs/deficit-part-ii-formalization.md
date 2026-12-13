@@ -562,4 +562,8 @@ Lean, niezależny import, `#check`, `#print` i `#print axioms` (tylko trzy stand
 
 [A60](../../actions/runs/49119213923/job/151096411043), `DeficitIIPhysicalMultiplierGuards.eventually_a60_physical_multiplier_guards`, daje wspólne osłony mnożnika przy istniejącym promieniu i tym samym punkcie stacjonarnym. [C49](../../actions/runs/49119213923/job/151096411233), `DeficitIISameWindowUpperNormalizer.c49_upper_from_reference_zero` i `eventually_c49_same_window_upper`, daje górną osłonę znormalizowanej masy z jawnego wspólnego zera i transportu amplitudy. Na `549418e`: Lean, niezależny import i kontrola aksjomatów (tylko standardowe). Osłony nie zastępują złożenia rzeczywistych mas i błędów; świadectwo (22) nadal otwarte.
 
+### 15:50 CET — zweryfikowane B50, D44 i D45
+
+[B50](../../actions/runs/49120787539/job/151101382948) `DeficitIIFirstModeUpperShortVerticalCommonBanks.firstMode_upper_short_vertical_common_banks` na `2a2ffa7` daje wspólną granicę rzeczywistego wiersza na górnej pionowej krawędzi. [D44](../../actions/runs/49122311399/job/151106178228) `DeficitIISaddleSignedAmplitudeSlopes.d44_exact_signed_H_slopes` i [D45](../../actions/runs/49122311399/job/151106178294) `DeficitIIAmplitudeDominanceScale.eventually_d45_amplitude_dominance` na `1d98d4d` dają znaki pochodnych przy jawnej lokalnej identyfikacji i jednostajne progi. Wszystkie przeszły Lean, osobny import i kontrolę tylko standardowych aksjomatów. Nie zamyka to dolnej krawędzi, pełnej reprezentacji ani świadectwa (22).
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
