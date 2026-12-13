@@ -14,15 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AA68
-            module: Nuttall.DeficitIILiteralGaugeFredholmInput
-            declarations: Nuttall.DeficitII.a68_gauged_moment_matrix Nuttall.DeficitII.a68_literal_c52_input
-          - lane: CC58
-            module: Nuttall.DeficitIIFirstModeCircleForcing
-            declarations: Nuttall.DeficitII.c58_circle_length_sum Nuttall.DeficitII.c58_native_circle_forcing
           - lane: DD55
             module: Nuttall.DeficitIIFiveLiteralPhases
             declarations: Nuttall.DeficitII.d55_five_literal_phases
+          - lane: BB58
+            module: Nuttall.DeficitIIFirstModeNativeRayFlux
+            declarations: Nuttall.DeficitII.firstMode_native_ray_band_flux
     steps:
       - uses: actions/checkout@v4
         with:
