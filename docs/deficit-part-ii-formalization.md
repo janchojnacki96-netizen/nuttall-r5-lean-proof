@@ -461,4 +461,7 @@ Audyt 7057ee9 i c90c67b (Lean, niezależny import i wyłącznie aksjomaty standa
 - **A48b · INTEGRATED** `DeficitIISignedWindowSafeSlab`: `eventually_a48_same_window_safe_slab`; przeniesienie marginesu punktu odniesienia na całe małe okno; bez dowodu istnienia punktu. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49094903726/job/151019559461).
 - **B44 · INTEGRATED** `DeficitIIFirstModeOldKOuterCancellation`: `firstModeOuterModelInv_eq_nonsing_inv`, `firstMode_K_outer_model_ordinary_banks`, `firstMode_K_outer_raw_common_banks`, `firstMode_stopped_exterior_K_common_banks_of_labels`; kompensacja na regularnym K poza dyskami pod lokalnymi warunkami banków i etykiet; nie pełna reprezentacja H. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49094903726/job/151019559713).
 
+Audyt 74960c8 (Lean, niezależny import i wyłącznie aksjomaty standardowe):
+- **C41a · INTEGRATED** `DeficitIIUpperRingQuadratic`: `c41_quadratic_of_jets`, `c41_upper_quadratic_decay`; kwadratowy zanik fazy na literalnym górnym pierścieniu pod jawnymi przesłankami lokalnymi. Bez całki masy ani dolnego pierścienia. [CI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49096400079/job/151024301166).
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
