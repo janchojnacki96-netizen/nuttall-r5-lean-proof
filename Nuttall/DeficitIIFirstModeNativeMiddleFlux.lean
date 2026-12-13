@@ -409,7 +409,7 @@ theorem firstMode_native_middle_band_flux
     have ho : d8StoppedContourOrientation circle
         (fun x => d8StoppedLipParent_direction) src.fst = 1 := hOrient
     simp only [ho,hτOne,one_mul,
-      zero_lt_one,ite_true,Hplus,Hminus,A])
+      zero_lt_one,ite_true,Hplus,Hminus,A,true_and])
 
   -- B55 -> B34:
   -- identify the ACTUAL neighboring extendFrom

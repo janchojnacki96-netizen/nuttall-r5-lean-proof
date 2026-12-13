@@ -8,39 +8,58 @@ noncomputable section
 /-- Preserve the actual D36 zero, its original
 literal action and prefactor, and its physical
 reference receipt on the common family A/P. -/
+def D52LiteralZeroAt
+    (B E q e₀ lam ec : ℝ)
+    (X : TempoParam → TempoJointSpace)
+    (A P : TempoParam → ℂ) : Prop :=
+
+  ∃ A₀ P₀ : ℝ → ℂ,
+
+    d18Amplitude q A₀ P₀ ec = 0 ∧
+
+    A (ec,lam) = A₀ ec ∧
+    P (ec,lam) = P₀ ec ∧
+
+    tempoLogAmplitude q ec
+      (A (ec,lam))
+      (Complex.log (P (ec,lam))) = 0 ∧
+
+    |ec-e₀| ≤ 2*B^2*e₀^3 ∧
+
+    -- Exact endpoint identity required by D49.
+    A (ec,lam) =
+      (c18JointPhi (X (ec,lam))-
+        ((B*ec:ℝ):ℂ)*
+          c18JointW (X (ec,lam)))+
+        c18Period lam ∧
+
+    P (ec,lam) = d17P B (X (ec,lam)) ∧
+
+    P (ec,lam) ≠ 0 ∧
+
+    -- Original physical reference receipt.
+    ∀ (S : TempoA16Saddle ec lam)
+      (z : ℂ),
+
+      (7/16:ℝ)*‖z‖ ≤
+        ‖((B*ec:ℝ):ℂ)‖ →
+
+      z*tempoSaddleH
+        S.a S.b S.u S.h S.R
+        ec (z^2) =
+          ((B*ec:ℝ):ℂ) →
+
+      D36ReferenceReceipt
+        B E X (A (ec,lam)) S z
+
 def D52LiteralZero
     (B E q e₀ l lam : ℝ)
     (X : TempoParam → TempoJointSpace)
     (A P : TempoParam → ℂ) : Prop :=
 
   ∃ ec ∈ Ioo l e₀,
-
-    ∃ A₀ P₀ : ℝ → ℂ,
-
-      d18Amplitude q A₀ P₀ ec = 0 ∧
-
-      A (ec,lam) = A₀ ec ∧
-      P (ec,lam) = P₀ ec ∧
-
-      tempoLogAmplitude q ec
-        (A (ec,lam))
-        (Complex.log (P (ec,lam))) = 0 ∧
-
-      |ec-e₀| ≤ 2*B^2*e₀^3 ∧
-
-      ∀ (S : TempoA16Saddle ec lam)
-        (z : ℂ),
-
-        (7/16:ℝ)*‖z‖ ≤
-          ‖((B*ec:ℝ):ℂ)‖ →
-
-        z*tempoSaddleH
-          S.a S.b S.u S.h S.R
-          ec (z^2) =
-            ((B*ec:ℝ):ℂ) →
-
-        D36ReferenceReceipt
-          B E X (A (ec,lam)) S z
+    D52LiteralZeroAt
+      B E q e₀ lam ec X A P
 
 theorem d52_two_literal_zeros
     (B E q e₀ l : ℝ)
@@ -109,20 +128,40 @@ theorem d52_two_literal_zeros
     obtain ⟨A₀,P₀,_,_,hReg,
       ec,hec,hzero,hDist,hReceipt⟩ :=
       h36 lam hnear
-        (fun e => χ (e,lam))
+        (χ (e₀,lam))
 
     have heMem : ec ∈ Icc l e₀ :=
       Ioo_subset_Icc_self hec
 
-    obtain ⟨hA₀,hP₀,_,_⟩ :=
+    obtain ⟨hA₀,hP₀,hPne,_⟩ :=
       hReg ec heMem
 
     obtain ⟨hA,hP,hH⟩ :=
       hTransfer ec heMem lam hl
         A₀ P₀ hA₀ hP₀ hzero
 
-    refine ⟨ec,hec,A₀,P₀,
-      hzero,hA,hP,hH,hDist,?_⟩
+    have hAreg :
+        A (ec,lam) =
+          (c18JointPhi (X (ec,lam))-
+            ((B*ec:ℝ):ℂ)*
+              c18JointW (X (ec,lam)))+
+            c18Period lam := by
+
+      rw [hA,hA₀]
+      ring
+
+    have hPreg :
+        P (ec,lam) = d17P B (X (ec,lam)) :=
+      hP.trans hP₀
+
+    have hPne' : P (ec,lam) ≠ 0 := by
+      rw [hP]
+      exact hPne
+
+    refine ⟨ec,hec,?_⟩
+
+    refine ⟨A₀,P₀,hzero,hA,hP,hH,hDist,
+      hAreg,hPreg,hPne',?_⟩
 
     intro S z hsize hstat
 

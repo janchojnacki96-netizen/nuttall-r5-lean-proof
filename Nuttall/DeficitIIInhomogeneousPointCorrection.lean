@@ -8,7 +8,7 @@ namespace Nuttall.DeficitII
 
 open Complex Set MeasureTheory Filter
 open Nuttall.DeficitI
-open scoped BigOperators InnerProductSpace
+open scoped BigOperators InnerProductSpace Matrix.Norms.Operator
 open scoped ComplexConjugate Topology ENNReal
 
 noncomputable section
@@ -268,7 +268,7 @@ theorem c56_actual_point_correction
     (σ : ι → ℂ)
 
     (H : ℂ → D8Row)
-    (H∞ : D8Row)
+    (Hinf : D8Row)
 
     (g g₀ : D8TraceRows ι (Fin 2))
 
@@ -282,7 +282,7 @@ theorem c56_actual_point_correction
     -- with its original normalization.
     (hRep : ∀ k : Fin 2,
 
-      (H w).ofLp k-H∞.ofLp k =
+      (H w).ofLp k-Hinf.ofLp k =
 
         ∑ i, (A i).apply (σ i)
           ((d8TraceRowCoordinate g k).ofLp i)
@@ -290,7 +290,7 @@ theorem c56_actual_point_correction
 
     ∀ k : Fin 2,
 
-      ‖(H w).ofLp k-H∞.ofLp k‖ ≤
+      ‖(H w).ofLp k-Hinf.ofLp k‖ ≤
 
         2*‖c56ContourTest A σ w hw‖*
           ‖g₀‖ := by
@@ -314,7 +314,7 @@ theorem c56_actual_point_correction
       (Finset.mem_univ k)
 
   have hExact :
-      (H w).ofLp k-H∞.ofLp k =
+      (H w).ofLp k-Hinf.ofLp k =
         inner ℂ T f := by
 
     rw [hRep k,PiLp.inner_apply]

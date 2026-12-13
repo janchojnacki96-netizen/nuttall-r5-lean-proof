@@ -461,7 +461,7 @@ theorem eventually_a66_same_pair_norm
           by positivity)).mp hηe
 
     calc
-      _ ≤ |Q|*s :=
+      _ ≤ |Q| * s :=
         mul_le_mul_of_nonneg_right
           (le_abs_self Q) hs.le
 
