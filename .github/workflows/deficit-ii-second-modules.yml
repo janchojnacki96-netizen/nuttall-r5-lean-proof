@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB58
-            module: Nuttall.DeficitIIFirstModeNativeRayFlux
-            declarations: Nuttall.DeficitII.firstMode_native_ray_band_flux
-          - lane: CC61
-            module: Nuttall.DeficitIIFirstModeFullForcing
-            declarations: Nuttall.DeficitII.c61_assemble_forcing Nuttall.DeficitII.c61_full_forcing_budget
-          - lane: DD59
-            module: Nuttall.DeficitIISameRankEvenTuning
-            declarations: Nuttall.DeficitII.d59_same_rank_even_tuning
+          - lane: CC62
+            module: Nuttall.DeficitIIFirstModeRayTestBudget
+            declarations: Nuttall.DeficitII.c62_native_ray_test_budget
     steps:
       - uses: actions/checkout@v4
         with:
