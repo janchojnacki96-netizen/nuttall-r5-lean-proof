@@ -158,7 +158,7 @@ theorem c17_hessian_positive
 
   have hraw :=
     congrArg (fun w : ℂ =>
-      (w*conj ζ).im) hEq
+      (w*(starRingEnd ℂ) ζ).im) hEq
 
   have hre :
       κ.re*(2*e*(ζ.re^2+ζ.im^2)) =

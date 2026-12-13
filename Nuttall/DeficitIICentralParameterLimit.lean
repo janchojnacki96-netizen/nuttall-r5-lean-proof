@@ -40,7 +40,11 @@ theorem a18_b_le_R {e lam : ℝ}
   have hR : 0 < S.R := by
     linarith [S.R_box.1]
   have H : S.R^2 = S.b^2+S.a^2 := by
-    nlinarith only [S.u_eq,S.a_eq,S.b_eq]
+    have hsum : S.R = S.u+S.h := by linarith only [S.u_eq]
+    calc
+      S.R^2 = (S.u+S.h)^2 := congrArg (fun x : ℝ => x^2) hsum
+      _ = 4*S.u*S.h+(S.u-S.h)^2 := by ring
+      _ = S.b^2+S.a^2 := by rw [← S.b_eq, ← S.a_eq]
   apply (sq_le_sq₀ S.b_pos.le hR.le).mp
   nlinarith only [H,sq_nonneg S.a]
 
@@ -148,7 +152,11 @@ theorem a18_saddle_dist_le
 
   have hsq :
       S.R^2 = S.b^2+S.a^2 := by
-    nlinarith only [S.u_eq,S.a_eq,S.b_eq]
+    have hsum : S.R = S.u+S.h := by linarith only [S.u_eq]
+    calc
+      S.R^2 = (S.u+S.h)^2 := congrArg (fun x : ℝ => x^2) hsum
+      _ = 4*S.u*S.h+(S.u-S.h)^2 := by ring
+      _ = S.b^2+S.a^2 := by rw [← S.b_eq, ← S.a_eq]
 
   have hRb : S.R-S.b ≤ |S.a| := by
     apply (sq_le_sq₀
@@ -168,9 +176,11 @@ theorem a18_saddle_dist_le
 
   have hlam :
       lam-1 = -S.a/S.R+e*S.h := by
-    rw [a18_lambda_eq S he]
-    field_simp [hR.ne']
-    <;> nlinarith only [S.u_eq,S.a_eq]
+    calc
+      lam-1 = S.h*(2/S.R+e)-1 :=
+        congrArg (fun x : ℝ => x-1) (a18_lambda_eq S he)
+      _ = _ := by
+        field_simp [hR.ne'] <;> nlinarith only [S.u_eq,S.a_eq]
 
   have hlamdiff :
       |lam-1| ≤ (C+3)*e := by

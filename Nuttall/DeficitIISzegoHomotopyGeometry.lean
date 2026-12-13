@@ -120,8 +120,7 @@ theorem tempoCurvedRoot_real_left
 
     exact (Complex.continuous_re.continuousAt.comp
       (ha.continuousAt.comp
-        Complex.continuous_ofReal.continuousAt))
-      .continuousWithinAt
+        Complex.continuous_ofReal.continuousAt)).continuousWithinAt
 
   have hf0 : f x0 < 0 :=
     (actual_curvedRoot_real_left_frame_sign
@@ -277,8 +276,7 @@ theorem tempoSzegoHomotopy_clearance
 
   obtain ⟨η,hη,hthick⟩ :=
     (isCompact_Icc :
-      IsCompact (Icc (0 : ℝ) 1))
-      .exists_thickening_subset_open
+      IsCompact (Icc (0 : ℝ) 1)).exists_thickening_subset_open
         hopen (fun r hr => hp_pos r hr)
 
   let δ := η/2
