@@ -14,6 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: AQ0
+            module: Nuttall.DeficitIISignedUniformCommonCutData
+            declarations: Nuttall.DeficitII.a41_uniform_common_cut_data
+          - lane: BQ0
+            module: Nuttall.DeficitIIFirstModePositiveAxisBandAssembly
+            declarations: Nuttall.DeficitII.firstMode_positiveAxis_band_before_completion
           - lane: EK0
             module: Nuttall.DeficitIISaddlePhysicalRadialEstimates
             declarations: Nuttall.DeficitII.d31_joint_multiplier_lipschitz Nuttall.DeficitII.d31_physical_radial_estimates

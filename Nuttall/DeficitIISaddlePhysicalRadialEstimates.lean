@@ -159,7 +159,7 @@ theorem d31_physical_radial_estimates
 
   -- Both points are on the same physical chart.
   obtain ⟨hband,hcenter,_⟩ :=
-    hAll S (0:ℂ) (by simp)
+    hAll S (0:ℂ) (by simp <;> positivity)
 
   obtain ⟨_,_,hx⟩ := hAll S z hz
 
@@ -202,7 +202,7 @@ theorem d31_physical_radial_estimates
     (d25_physical_joint_ball
       (B:=B) (C:=L) (r:=2*T*e) (z:=(0:ℂ))
       S hB.le he.le he1 hL hband
-      (by simp) hsize).1
+      (by simp <;> positivity) hsize).1
 
   change (P,(0:ℂ)) ∈
     ball tempoJointBase (2*T*e) at hsmall
