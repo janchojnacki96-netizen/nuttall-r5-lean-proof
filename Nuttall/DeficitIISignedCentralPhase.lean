@@ -400,7 +400,7 @@ theorem c24_literal_re_calibration
 
   have hBoth : (1-p)*(1-m) = w/(u:ℂ) := by
     apply (eq_div_iff hu0).2
-    linear_combination hprod-hsum-hAC
+    linear_combination hprod-hsum
 
   have hNeg : p*(-m) = ((h/u:ℝ):ℂ) := by
     rw [Complex.ofReal_div]

@@ -264,7 +264,9 @@ theorem d18_center_of_actions
         (Icc l e0) := by
     intro e he
     change ContinuousWithinAt (Real.log ∘ (fun x => ‖P x‖)) (Icc l e0) e
-    exact (Real.continuousAt_log (norm_ne_zero_iff.mpr (hPne e he))).comp_continuousWithinAt ((hP e he).norm)
+    have hne : ‖P e‖ ≠ 0 := norm_ne_zero_iff.mpr (hPne e he)
+    have hlog : ContinuousAt Real.log ‖P e‖ := Real.continuousAt_log hne
+    exact hlog.comp_continuousWithinAt ((hP e he).norm)
 
   have hAmp :
       ContinuousOn (d18Amplitude q S P)
