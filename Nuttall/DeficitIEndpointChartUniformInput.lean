@@ -306,7 +306,7 @@ theorem endpointPhaseMultiplier_uniformDisk
       (mul_le_mul_of_nonneg_left hi he)
 
 /-- Cauchy's estimate uniformly on an inner half disk, for any order. -/
-private theorem endpointCauchyEstimate
+theorem endpointCauchyEstimate
     {F : ℂ → ℂ} {r B : ℝ} (hr : 0 < r)
     (hF : AnalyticOnNhd ℂ F (ball 0 r))
     (hB : ∀ z ∈ ball (0:ℂ) r, ‖F z‖ ≤ B)
@@ -424,7 +424,7 @@ private theorem endpointChartQ_uniform
       norm_mul, hn]
     convert mul_le_mul_of_nonneg_left hj (by norm_num : (0:ℝ) ≤ 3/2) using 1; ring
 
-private theorem endpointRoot_disk
+theorem endpointRoot_disk
     {c B₀ : ℂ} {b bmax r : ℝ} (hb : 0 < b) (hbM : b ≤ bmax)
     (hr : r ≤ b) (hc : ‖c‖ = 2*b) (hB : B₀^2 = c) :
     AnalyticOnNhd ℂ (rootFactor c B₀) (ball 0 r) ∧
@@ -458,7 +458,7 @@ private theorem endpointRoot_disk
     have hsum : ‖c+z‖ ≤ 3*bmax := (norm_add_le _ _).trans (by linarith)
     nlinarith only [hsq, hsum, sq_nonneg (‖rootFactor c B₀ z‖-1)]
 
-private theorem endpointChartL_disk
+theorem endpointChartL_disk
     {H : ℂ → ℂ} {κ : ℂ} {r K c : ℝ}
     (hr : 0 < r) (hK : 0 ≤ K) (hc : 0 < c)
     (hH : AnalyticOnNhd ℂ H (ball 0 r))

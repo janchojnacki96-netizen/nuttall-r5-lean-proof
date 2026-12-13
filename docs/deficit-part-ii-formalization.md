@@ -187,4 +187,16 @@ W A wybierz 0 < 4t₀ < η/2 i q = ⌊r − r/(L(r)+1−η/2)⌋. Wykaż p ≤ r
 | II.C18d (CU3) | `DeficitIISaddlePhysicalPhaseReceipt`: `c18_actual_lift_receipt`, `c18_literal_point` | INTEGRATED; rzeczywisty zakrzywiony pierwiastek i lokalna karta przy osłonie sektora, dla górnego obszaru. | [Kompilacja i osobny audyt standardowych aksjomatów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49056032111/job/150896202260) na `403d74696dfc4a7106a2cc4dee7a2c8b11841334`. |
 | II.C19b (CV1) | `DeficitIISaddleTransitionDensity`: `c19_action_period_exp`, `c19_density_vertical_norm` | INTEGRATED; normalizacja i norma gęstości na pionowym odcinku przy jawnych lokalnych warunkach fazy. | [Kompilacja i osobny audyt standardowych aksjomatów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49056032111/job/150896202230) na `403d74696dfc4a7106a2cc4dee7a2c8b11841334`. Wciąż potrzeba osłony całki i globalnej reszty. |
 
+### 13 grudnia, 03:50 CET — pięć audytów celowanych
+
+Wszystkie poniższe moduły skompilowano z osobnym importem, `#check`, `#print` i audytem wyłącznie standardowych aksjomatów na `0a5dff4d0fc26b6a723c7c7d65704bcfb3f3875a`.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| AW0 | `DeficitIISignedEndpointUniformInverse`: `a20_uniform_signed_endpoint_inverse` | INTEGRATED. Wspólny promień dla dwóch rzeczywistych kart końcowych; trzy istniejące lematy Deficytu I udostępniono bez zmiany ich treści. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49057276523/job/150900302548) |
+| AY0 | `DeficitIISignedUpperEndOverlap`: `a23_upper_end_receipt`, `a23_upper_overlap` | INTEGRATED. Górny krótki koniec zgadza się w otwartym nakładaniu przy jawnych hipotezach selektora centralnego. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49057276523/job/150900302647) |
+| BV1 | `DeficitIIFirstModeAiryObliqueGerm`: `firstMode_upperOblique_samePoint`, `firstModeStoppedH_upperOblique_common_germ` | INTEGRATED. Analityczny germ wspólny dla obu ścisłych stron górnego promienia Airy’ego; suma strumieni nadal otwarta. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49057276523/job/150900302680) |
+| CV2 | `DeficitIISaddleTransitionMass`: `c19_remoteBand_measurable`, `c19_bounded_piece_integral`, `c19_transition_remote_mass` | INTEGRATED. Całkowe ograniczenie masy poza oknami na ograniczonym pasie przejściowym, przy jawnych założeniach profilu i amplitudy; nie całe skrzydła. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49057276523/job/150900302621) |
+| DQ2 | `DeficitIISaddlePrefactorGerm`: `tempoPrefactor_normalization`, `tempoPrefactor_szegoRatio_base`, `tempoPrefactor_regular_germ` | INTEGRATED. Normalizacja, bazowa wartość Szegő i analityczny prefaktor z jawnych przesłanek trzech czynników; literalna identyfikacja (19) jeszcze osobno. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49057276523/job/150900302641) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
