@@ -270,7 +270,7 @@ theorem c59_native_lip_forcing
   have hF (i) :
       (F.ofLp i : ℝ → D8Row) =ᵐ[volume]
         (S i).indicator (fun _ => Hinf) :=
-    indicatorConstLp_coeFn
+    indicatorConstLp_coeFn (hs := hS i) (hμs := hFin i)
 
   -- Existing row-multiplier estimate.
   have hgNorm :

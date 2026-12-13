@@ -243,11 +243,10 @@ theorem eventually_d56_five_physical_pairs
 
     field_simp [hqR.ne']
 
+  have hval0 : (((0 : Fin 5).val : ℕ) : ℝ) = 0 := by norm_num
+  have hval4 : (((4 : Fin 5).val : ℕ) : ℝ) = 4 := by norm_num
   have h04 : lam 0 < lam 4 := by
-
-    change
-      lstart+0/(q:ℝ) <
-        lstart+4/(q:ℝ)
+    simp only [lam, hval0, hval4]
 
     exact add_lt_add_left
       (div_lt_div_of_pos_right
@@ -260,12 +259,7 @@ theorem eventually_d56_five_physical_pairs
       exact_mod_cast
         (show j.val ≤ 4 by omega)
 
-    change
-      lstart+0/(q:ℝ) ≤
-        lstart+(j.val:ℝ)/(q:ℝ) ∧
-
-      lstart+(j.val:ℝ)/(q:ℝ) ≤
-        lstart+4/(q:ℝ)
+    simp only [mem_Icc, lam, hval0, hval4]
 
     exact ⟨
       add_le_add_left
@@ -341,7 +335,7 @@ theorem eventually_d56_five_physical_pairs
     d52_two_literal_zeros
       B E (q:ℝ) e₀ l X A P χ
       hlam hnear₁.le hnear₂.le
-      (H36q hq) hTransfer
+      (fun μ hμ χ₀ => H36q hq μ hμ (fun _ => χ₀)) hTransfer
 
   -- D53: their actual quantitative motion.
   obtain ⟨u,hu,v,hv,hLitU,hLitV,

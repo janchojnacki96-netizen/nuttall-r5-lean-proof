@@ -276,11 +276,12 @@ theorem firstMode_native_ray_band_flux
   have hVC :
       ContinuousOn
         (fun s => (A.tangent s).im) (Ioo l r) := by
-    refine continuousOn_const.congr ?_
+    refine (continuousOn_const : ContinuousOn
+      (fun _ : ℝ => (G.E tip).o.im) (Ioo l r)).congr ?_
     intro s hs
     rw [hTan s (hSupp hs)]
 
-  have h01 : s₀≤s₁ :=
+  have h01 : s₀ ≤ s₁ :=
     (min_le_left _ _).trans (le_max_left _ _)
 
   have hTrim (s : ℝ) (hs : s∈uIcc s₀ s₁) :
