@@ -558,4 +558,5 @@ theorem firstMode_two_sheet_core_coefficient_signed
       rw [mul_assoc,←Complex.exp_add,
         neg_add_cancel,Complex.exp_zero,mul_one]
 
+end
 end Nuttall.DeficitII

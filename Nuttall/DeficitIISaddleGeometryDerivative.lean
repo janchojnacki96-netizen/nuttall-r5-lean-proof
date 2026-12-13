@@ -501,5 +501,15 @@ theorem d19_physical_a_derivative :
 
   exact ⟨A,hA,hA0,hbase,r,hr,hball⟩
 
+theorem d19_reciprocal_germ_public :
+    ∃ k : (ℝ × ℝ) → ℝ,
+      AnalyticAt ℝ k (0,1) ∧
+      k (0,1) = 1 ∧
+      ∀ᶠ p in 𝓝 ((0,1) : ℝ × ℝ),
+        k p = 1+p.1*
+          (Real.log (2/k p-p.2/(k p+p.1))+
+            1-tempoSaddleC) :=
+  d19_reciprocal_germ
+
 end
 end Nuttall.DeficitII

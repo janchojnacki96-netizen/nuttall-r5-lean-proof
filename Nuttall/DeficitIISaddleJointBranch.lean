@@ -8,7 +8,7 @@ import Mathlib.Tactic
 
 namespace Nuttall.DeficitII
 
-open Filter
+open Filter Metric
 open scoped Topology
 
 noncomputable section
@@ -18,7 +18,7 @@ abbrev TempoParamSpace := TempoParam × ℂ
 
 /-- Joint analytic small branch, not merely
 analyticity in z at frozen physical parameters. -/
-theorem tempoSaddle_joint_branch
+theorem tempoSaddle_joint_branch_unique
     (H : TempoParamSpace → ℂ)
     (w : TempoParam → ℂ)
     (p0 : TempoParam)
@@ -29,8 +29,11 @@ theorem tempoSaddle_joint_branch
     ∃ z : TempoParam → ℂ,
       AnalyticAt ℝ z p0 ∧
       z p0 = 0 ∧
-      ∀ᶠ p in 𝓝 p0,
-        z p * H (p, z p ^ 2) = w p := by
+      ∃ r > 0,
+        ∀ᶠ p in 𝓝 p0,
+          z p * H (p,z p^2) = w p ∧
+          ∀ v ∈ Metric.ball (0:ℂ) r,
+            v * H (p,v^2) = w p → v = z p := by
 
   let x0 : TempoParamSpace := (p0, 0)
 
@@ -159,11 +162,17 @@ theorem tempoSaddle_joint_branch
   have hTlim : Tendsto T (𝓝 p0) (𝓝 x0) := by
     simpa only [hT0] using hT.continuousAt.tendsto
 
-  refine ⟨z, hz, hz0, ?_⟩
+  obtain ⟨r,hr,hball⟩ :=
+    Metric.isOpen_iff.mp U.open_source x0 hsrc
 
-  filter_upwards [hTlim.eventually hright] with p hp
+  refine ⟨z,hz,hz0,r,hr,?_⟩
 
-  change F (G p) = (p, w p) at hp
+  filter_upwards [
+    hTlim.eventually hright,
+    Metric.ball_mem_nhds p0 hr]
+    with p hp hpNear
+
+  change F (G p) = (p,w p) at hp
 
   have hp1 : (G p).1 = p :=
     congrArg Prod.fst hp
@@ -171,12 +180,62 @@ theorem tempoSaddle_joint_branch
   have hp2 := congrArg Prod.snd hp
 
   change
-    (G p).2 * H ((G p).1, (G p).2 ^ 2) =
+    (G p).2 * H ((G p).1,(G p).2^2) =
       w p at hp2
 
   rw [hp1] at hp2
-  exact hp2
+
+  refine ⟨hp2,?_⟩
+
+  intro v hv hstation
+
+  have hmem : (p,v) ∈ U.source := by
+
+    apply hball
+
+    change (p,v) ∈ Metric.ball (p0,(0:ℂ)) r
+
+    rw [Metric.mem_ball,Prod.dist_eq]
+
+    exact max_lt
+      (Metric.mem_ball.mp hpNear)
+      (Metric.mem_ball.mp hv)
+
+  have hF : F (p,v) = T p := by
+    simp [F,T,hstation]
+
+  have hLeft := U.left_inv hmem
+
+  change U.symm (F (p,v)) = (p,v) at hLeft
+
+  rw [hF] at hLeft
+
+  have J := congrArg Prod.snd hLeft
+
+  change z p = v at J
+
+  exact J.symm
+
+theorem tempoSaddle_joint_branch
+    (H : TempoParamSpace → ℂ)
+    (w : TempoParam → ℂ)
+    (p0 : TempoParam)
+    (hH : AnalyticAt ℝ H (p0,0))
+    (hH0 : H (p0,0) = 1)
+    (hw : AnalyticAt ℝ w p0)
+    (hw0 : w p0 = 0) :
+    ∃ z : TempoParam → ℂ,
+      AnalyticAt ℝ z p0 ∧
+      z p0 = 0 ∧
+      ∀ᶠ p in 𝓝 p0,
+        z p * H (p,z p^2) = w p := by
+
+  obtain ⟨z,hz,hz0,r,hr,h⟩ :=
+    tempoSaddle_joint_branch_unique
+      H w p0 hH hH0 hw hw0
+
+  exact ⟨z,hz,hz0,h.mono
+    (fun _ hp => hp.1)⟩
 
 end
-
 end Nuttall.DeficitII

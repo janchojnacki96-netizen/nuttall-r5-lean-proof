@@ -224,7 +224,7 @@ theorem c39_upper_band_lift
   have hpt : w = cartPoint xstar y :=
     correctionPoint_eq_vertical_outside
       S.b_pos.le hlo hhi
-      (by rwa [abs_of_pos hyPos])
+      (by rw [abs_of_pos hyPos]; exact hy.1)
 
   have hright : S.a < xstar := by
     linarith only [hgap,pow_pos he 6]

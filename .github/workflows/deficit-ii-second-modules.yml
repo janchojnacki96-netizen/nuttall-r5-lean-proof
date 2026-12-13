@@ -17,21 +17,21 @@ jobs:
           - lane: AV0
             module: Nuttall.DeficitIIActualSaddleRoom
             declarations: Nuttall.DeficitII.a46_actual_stationary_shift Nuttall.DeficitII.a46_same_saddle_room_of_action Nuttall.DeficitII.a46_action_upper_of_log_amplitude
-          - lane: BU0
-            module: Nuttall.DeficitIIFirstModeOldKLiteralBanks
-            declarations: Nuttall.DeficitII.firstModeY₂_regular_K_ordinary_banks Nuttall.DeficitII.firstMode_oldK_sorted_literal_banks
           - lane: BV0
             module: Nuttall.DeficitIIFirstModeSignedKCoreGauge
             declarations: Nuttall.DeficitII.signed_K_complementary_logs Nuttall.DeficitII.signed_K_two_sheet_exp_gauge Nuttall.DeficitII.firstMode_two_sheet_core_coefficient_signed
-          - lane: DQ0
-            module: Nuttall.DeficitIIIntermediateLiteralMass
-            declarations: Nuttall.DeficitII.c38_intermediate_literal_mass Nuttall.DeficitII.c38_exp_cubic
+          - lane: BW0
+            module: Nuttall.DeficitIIFirstModeSignedKBankGauges
+            declarations: Nuttall.DeficitII.signed_K_tendsto_exp_gauge_of_root Nuttall.DeficitII.firstMode_K_opened_row_ordinary_core_jump
           - lane: DR0
             module: Nuttall.DeficitIINearRingGeometry
             declarations: Nuttall.DeficitII.c39_upper_transition_partition Nuttall.DeficitII.c39_ring_gap_scale Nuttall.DeficitII.c39_ring_segment_in_strip Nuttall.DeficitII.c39_upper_band_lift
-          - lane: EN0
-            module: Nuttall.DeficitIICentralPhysicalSigns
-            declarations: Nuttall.DeficitII.d34_physical_endpoint_signs
+          - lane: EO0
+            module: Nuttall.DeficitIIPhysicalAnalyticGeometry
+            declarations: Nuttall.DeficitII.d35_physical_parameter_germ
+          - lane: EP0
+            module: Nuttall.DeficitIIPhysicalAnalyticBranch
+            declarations: Nuttall.DeficitII.d35_physical_analytic_branch
     steps:
       - uses: actions/checkout@v4
         with:

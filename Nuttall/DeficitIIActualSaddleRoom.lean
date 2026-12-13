@@ -134,7 +134,7 @@ theorem a46_same_saddle_room_of_action
   have ha :
       -(B^2*e^3) ≤ S.a := by
 
-    apply (mul_le_mul_left₀
+    apply (mul_le_mul_iff_right₀
       (mul_pos hB he)).mp
 
     nlinarith only [
@@ -193,7 +193,7 @@ theorem a46_action_upper_of_log_amplitude
 
   unfold tempoLogAmplitude at hAmp
 
-  apply (mul_le_mul_left₀ hq).mp
+  apply (mul_le_mul_iff_right₀ hq).mp
 
   linarith only [
     hAmp,hPref,hScale,hLog]
