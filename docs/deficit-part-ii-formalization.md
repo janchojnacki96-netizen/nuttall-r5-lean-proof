@@ -647,4 +647,14 @@ Lean, niezależny import i kontrola aksjomatów na `c0f8edf`; tylko `propext`, `
 
 Oba audyty obejmują Lean, osobny import, kontrolę typów i tylko `propext`, `Classical.choice`, `Quot.sound`. Pełne osłony norm tej samej pary i połączenie wybranych zer z oszacowaniem ruchu pozostają osobnymi krokami.
 
+### Zweryfikowane kroki B56, C56, D52b, D53 i A66b
+
+Lean, osobny import, kontrola typów i aksjomatów na `0ea47fd`; tylko `propext`, `Classical.choice`, `Quot.sound`.
+
+- **VERIFIED BB56** `DeficitIIFirstModeNativeMiddleFlux`: `native_height_child_strictMono`, `firstMode_native_middle_band_flux`. Podpisana całka rzeczywistej środkowej szyny z właściwym skokiem; nie cała reprezentacja. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49144725072/job/151177595170).
+- **VERIFIED CC56** `DeficitIIInhomogeneousPointCorrection`: `c56_inhomogeneous_jump_bound`, `c56_test_memLp`, `c56_apply_eq_inner`, `c56_actual_point_correction`. Oszacowanie poprawki z niejednorodnego równania i przedstawienia Cauchy’ego dla dostarczonych danych; nie dowód fizycznego przedstawienia ani osłony wymuszenia. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49144725072/job/151177595458).
+- **VERIFIED DD52B** `DeficitIILiteralZeroPair`: `d52_two_literal_zeros`. Dostarcza parę zer z literalnych przekrojów D36 i transferu D51, z dokładną fazą i niezerowym prefaktorem; nie jest to niezerowość mianownika. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49144725072/job/151177595410).
+- **VERIFIED DD53** `DeficitIILiteralPairMotion`: `d53_motion_of_literal_pair`. Kontroluje ruch tej samej pary zer z podanych osłon pochodnych; nie wybiera jeszcze rzędu dającego zmianę znaku. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49144725072/job/151177595538).
+- **VERIFIED AA66B** `DeficitIISamePairFredholmNorm`: `a66_lower_constant_pos`, `eventually_a66_same_pair_norm`. Łączy osłony norm i mierzalności dla tej samej pary rzeczywistych gęstości przy dotychczasowych jawnych danych; nie identyfikuje jądra. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49144725072/job/151177595428).
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
