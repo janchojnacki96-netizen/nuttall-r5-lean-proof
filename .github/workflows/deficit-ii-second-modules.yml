@@ -14,18 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AA16
+          - lane: AA19
             module: Nuttall.DeficitIILiteralUpperWindowAssembly
-            declarations: Nuttall.DeficitII.eventually_a61_literal_upper_window
+            declarations: Nuttall.DeficitII.eventually_a61_literal_upper_window_with_band Nuttall.DeficitII.eventually_a61_literal_upper_window Nuttall.DeficitII.a63_transition_clearance_mono
           - lane: AA17
             module: Nuttall.DeficitIISamePairUpperWindows
             declarations: Nuttall.DeficitII.eventually_a62_same_pair_windows
           - lane: EH7
             module: Nuttall.DeficitIISaddlePhysicalSignedSlopes
             declarations: Nuttall.DeficitII.d47_physical_signed_slopes
-          - lane: CC52
-            module: Nuttall.DeficitIILiteralDeterminantBudget
-            declarations: Nuttall.DeficitII.eventually_c52_norm_gate Nuttall.DeficitII.c52_literal_c9_receipt
+          - lane: EH8
+            module: Nuttall.DeficitIICentralZeroMotion
+            declarations: Nuttall.DeficitII.d48_zero_motion
     steps:
       - uses: actions/checkout@v4
         with:

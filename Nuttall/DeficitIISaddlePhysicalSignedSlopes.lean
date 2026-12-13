@@ -196,7 +196,7 @@ theorem d47_physical_signed_slopes
     rwa [dist_zero_right,Complex.norm_real,
       Real.norm_eq_abs,abs_of_pos he] at J
 
-  have heλ : e < ρlam :=
+  have helam : e < ρlam :=
     heρ.trans_le (min_le_left _ _)
 
   have hGe : G*e < rH := by
@@ -243,7 +243,7 @@ theorem d47_physical_signed_slopes
 
   -- D43: lambda action derivative.
   have h43 :=
-    H43 e lam r he he1 heλ hpDist hLocalL
+    H43 e lam r he he1 helam hpDist hLocalL
 
   -- Enlarge the two action budgets to one K.
   have hErrE :=

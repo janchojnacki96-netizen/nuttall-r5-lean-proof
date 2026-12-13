@@ -25,7 +25,7 @@ def A62UpperWindowData
   let B := 2*Real.log 2
   let D := 3*B^2
 
-  let C₊ :=
+  let Cplus :=
     ‖c12Normalizer‖*
       (36*(D+5)^(7/4:ℝ))
 
@@ -64,7 +64,7 @@ def A62UpperWindowData
 
   c8AbsMass volume ν W ≤
 
-    C₊*Nstar*
+    Cplus*Nstar*
       Real.sqrt
         (Real.pi/((q:ℝ)/(16*7)))
 
