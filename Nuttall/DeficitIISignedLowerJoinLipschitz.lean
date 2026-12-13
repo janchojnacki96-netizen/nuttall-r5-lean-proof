@@ -24,7 +24,7 @@ theorem a26_central_slope_bound
     abs_of_pos (hm.trans_le hRe)]
 
   exact div_le_div₀
-    (abs_nonneg _)
+    ((norm_nonneg D).trans hD)
     ((Complex.abs_im_le_norm D).trans hD)
     hm hRe
 
@@ -136,7 +136,7 @@ theorem a26_lower_join_lipschitz
       · linarith only [hz.1]
       · calc
           z+b ≤ j+b :=
-            add_le_add_right hz.2 b
+            by simpa only [add_comm] using add_le_add_right hz.2 b
           _ = d := hjd
           _ ≤ η := hd.2.le
           _ ≤ _ := hηG
@@ -172,13 +172,12 @@ theorem a26_lower_join_lipschitz
     rw [hfL y hy.2,hfL x hx.2]
 
     have J :=
-      (convex_Icc (-b) j).
-        norm_image_sub_le_of_norm_hasDerivWithin_le
-          (fun z hz =>
-            (hLeftD z hz).1.hasDerivWithinAt)
-          (fun z hz =>
-            (hLeftD z hz).2)
-          hx hy
+      (convex_Icc (-b) j).norm_image_sub_le_of_norm_hasDerivWithin_le
+        (fun z hz =>
+          (hLeftD z hz).1.hasDerivWithinAt)
+        (fun z hz =>
+          (hLeftD z hz).2)
+        hx hy
 
     simpa only [Real.norm_eq_abs] using J
 
@@ -192,15 +191,14 @@ theorem a26_lower_join_lipschitz
     rw [hfR y hy.1,hfR x hx.1]
 
     have J :=
-      (convex_Icc j Y).
-        norm_image_sub_le_of_norm_hasDerivWithin_le
-          (fun z hz =>
-            (hCentral z hz).1.hasDerivWithinAt)
-          (fun z hz => by
-            rw [Real.norm_eq_abs]
-            exact (hCentral z hz).2.trans
-              (le_max_right _ _))
-          hx hy
+      (convex_Icc j Y).norm_image_sub_le_of_norm_hasDerivWithin_le
+        (fun z hz =>
+          (hCentral z hz).1.hasDerivWithinAt)
+        (fun z hz => by
+          rw [Real.norm_eq_abs]
+          exact (hCentral z hz).2.trans
+            (le_max_right _ _))
+        hx hy
 
     simpa only [Real.norm_eq_abs] using J
 

@@ -63,10 +63,13 @@ private theorem d19_reciprocal_germ :
 
   have hlog :
       AnalyticAt ℝ
-        (fun x => Real.log (U x)) x0 :=
-    (analyticAt_log
-      (show 0 < U x0 by rw [hU0]; norm_num))
-      .comp hU
+        (fun x => Real.log (U x)) x0 := by
+    have huPos : 0 < U x0 := by
+      rw [hU0]
+      norm_num
+    have hLogU : AnalyticAt ℝ Real.log (U x0) :=
+      analyticAt_log huPos
+    exact hLogU.comp hU
 
   have hFa : AnalyticAt ℝ F x0 :=
     analyticAt_fst.prod
@@ -334,11 +337,16 @@ theorem d19_physical_a_derivative :
   have hEval :
       ContinuousAt
         (fun p : D19Param =>
-          fderiv ℝ A p (1,0)) p0 :=
+          fderiv ℝ A p (1,0)) p0 := by
 
-    (ContinuousLinearMap.apply ℝ ℝ
-      ((1,0) : D19Param)).continuous.continuousAt
-        .comp hA.fderiv.continuousAt
+    have hev :
+        ContinuousAt
+          (fun D : D19Param →L[ℝ] ℝ => D (1,0))
+          (fderiv ℝ A p0) :=
+      (ContinuousLinearMap.apply ℝ ℝ
+        ((1,0) : D19Param)).continuous.continuousAt
+
+    exact hev.comp hA.fderiv.continuousAt
 
   have hmargin :
       ∀ᶠ p in 𝓝 p0,
@@ -383,9 +391,14 @@ theorem d19_physical_a_derivative :
       (hasDerivAt_id' p.1).prodMk
         (hasDerivAt_const p.1 p.2)
 
-    have hslice :=
+    have hAdp :
+        HasFDerivAt A (fderiv ℝ A p) p :=
       ha.differentiableAt.hasFDerivAt
-        .comp_hasDerivAt p.1 hpath
+
+    have hslice :
+        HasDerivAt (fun e : ℝ => A (e,p.2))
+          (fderiv ℝ A p (1,0)) p.1 :=
+      hAdp.comp_hasDerivAt p.1 hpath
 
     refine ⟨hslice,hm.le,?_⟩
 

@@ -3,6 +3,7 @@ import Nuttall.DeficitIPhysicalCanonicalInverseReflectionCommonBall
 import Nuttall.DeficitIAnalyticConjReflection
 import Nuttall.DeficitIAiryLowerReflection
 import Nuttall.DeficitIPhysicalUpperExitHAnalyticBridge
+import Nuttall.DeficitIActualModelHorizontalAfterStopHeight
 
 namespace Nuttall.DeficitII
 
