@@ -281,10 +281,10 @@ theorem c45_upper_vertical_rate_cap
     c32_exterior_multiplier_cap (w := w)
       S.u_lower S.h_pos.le hR he.le
       (by
-        change -(1/16:ℝ) ≤ xstar
+        simp only [w, cartPoint_re]
         linarith only [hx])
       (by
-        change 1 ≤ |y|
+        simp only [w, cartPoint_im]
         exact hb1.trans
           (hy.1.le.trans (le_abs_self y)))
 

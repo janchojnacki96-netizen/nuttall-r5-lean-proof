@@ -14,6 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: AA11a
+            module: Nuttall.DeficitIIFiveRankIndexReceipt
+            declarations: Nuttall.DeficitII.eventually_a56_five_rank_indices
+          - lane: AA11b
+            module: Nuttall.DeficitIIReferenceToCentral
+            declarations: Nuttall.DeficitII.eventually_a56_reference_to_central
+          - lane: BB0
+            module: Nuttall.DeficitIIFirstModeOldKBandAssembly
+            declarations: Nuttall.DeficitII.firstMode_oldK_band_before_completion
+          - lane: ES0
+            module: Nuttall.DeficitIISaddleRealEpsDerivative
+            declarations: Nuttall.DeficitII.d40_real_eps_derivative
           - lane: EA0
             module: Nuttall.DeficitIIGaussianAbsoluteLower
             declarations: Nuttall.DeficitII.c45_literal_amplitude_lower Nuttall.DeficitII.c45_small_window_width Nuttall.DeficitII.c45_upper_vertical_rate_cap Nuttall.DeficitII.c45_upper_absolute_lower
