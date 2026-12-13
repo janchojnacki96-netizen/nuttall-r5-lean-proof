@@ -14,21 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB56
-            module: Nuttall.DeficitIIFirstModeNativeMiddleFlux
-            declarations: Nuttall.DeficitII.native_height_child_strictMono Nuttall.DeficitII.firstMode_native_middle_band_flux
-          - lane: CC56
-            module: Nuttall.DeficitIIInhomogeneousPointCorrection
-            declarations: Nuttall.DeficitII.c56_inhomogeneous_jump_bound Nuttall.DeficitII.c56_test_memLp Nuttall.DeficitII.c56_apply_eq_inner Nuttall.DeficitII.c56_actual_point_correction
-          - lane: DD52B
-            module: Nuttall.DeficitIILiteralZeroPair
-            declarations: Nuttall.DeficitII.d52_two_literal_zeros
-          - lane: DD53
-            module: Nuttall.DeficitIILiteralPairMotion
-            declarations: Nuttall.DeficitII.d53_motion_of_literal_pair
-          - lane: AA66B
-            module: Nuttall.DeficitIISamePairFredholmNorm
-            declarations: Nuttall.DeficitII.a66_lower_constant_pos Nuttall.DeficitII.eventually_a66_same_pair_norm
+          - lane: CC57
+            module: Nuttall.DeficitIIFirstModeVerticalForcing
+            declarations: Nuttall.DeficitII.c57_native_vertical_forcing
     steps:
       - uses: actions/checkout@v4
         with:
