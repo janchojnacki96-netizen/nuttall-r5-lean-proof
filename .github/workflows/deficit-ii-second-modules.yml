@@ -23,6 +23,12 @@ jobs:
           - lane: DD56
             module: Nuttall.DeficitIIFivePhysicalPairReceipts
             declarations: Nuttall.DeficitII.eventually_d56_five_physical_pairs
+          - lane: CC60
+            module: Nuttall.DeficitIIFirstModeLensLengthBudget
+            declarations: Nuttall.DeficitII.c60_native_lip_length_budget
+          - lane: DD57
+            module: Nuttall.DeficitIIFivePhaseMargin
+            declarations: Nuttall.DeficitII.d57_phase_radius_bounds Nuttall.DeficitII.eventually_d57_phase_margin Nuttall.DeficitII.d57_retain_cover_witness
     steps:
       - uses: actions/checkout@v4
         with:

@@ -279,6 +279,7 @@ theorem firstMode_native_ray_band_flux
     refine (continuousOn_const : ContinuousOn
       (fun _ : ℝ => (G.E tip).o.im) (Ioo l r)).congr ?_
     intro s hs
+    change (A.tangent s).im = (G.E tip).o.im
     rw [hTan s (hSupp hs)]
 
   have h01 : s₀ ≤ s₁ :=
@@ -385,7 +386,7 @@ theorem firstMode_native_ray_band_flux
         (X mid (P y).im)
     simp only [P,cartPoint_im,cartPoint_re]
     exact ⟨hy,(hOC y hy).monotone
-      (by change i.val≤i.val+1; omega),le_rfl⟩
+      (by change i.val ≤ i.val+1; omega),le_rfl⟩
 
   have hMapE : MapsTo P (Icc α β)
       (physicalClosedHorizontalStripFace
@@ -397,7 +398,7 @@ theorem firstMode_native_ray_band_flux
         (X i.succ.succ (P y).im)
     simp only [P,cartPoint_im,cartPoint_re,hIndex]
     exact ⟨hy,le_rfl,(hOC y hy).monotone
-      (by change i.val+1≤i.val+2; omega)⟩
+      (by change i.val+1 ≤ i.val+2; omega)⟩
 
   have hComplete (f : Fin (n+1))
       (hMap : MapsTo P (Icc α β)
@@ -483,8 +484,9 @@ theorem firstMode_native_ray_band_flux
       (fun y : ℝ => ((X₁ mid y:ℂ)+I)*
         (FW ((X mid y:ℂ)+(y:ℂ)*I)-
          FE ((X mid y:ℂ)+(y:ℂ)*I))) (Icc α β) := by
-    simpa only [Pi.mul_apply,Pi.sub_apply,hCart]
-      using hVel.mul (hNW.sub hNE)
+    intro y hy
+    simpa only [hCart] using
+      (hVel y hy).mul ((hNW y hy).sub (hNE y hy))
 
   have hIW := (hVel.mul hNW).intervalIntegrable_of_Icc
     hαβ.le

@@ -248,9 +248,9 @@ theorem eventually_d56_five_physical_pairs
   have h04 : lam 0 < lam 4 := by
     simp only [lam, hval0, hval4]
 
-    exact add_lt_add_left
-      (div_lt_div_of_pos_right
-        (by norm_num) hqR) _
+    have hd0 : (0:ℝ)/(q:ℝ) < (4:ℝ)/(q:ℝ) :=
+      div_lt_div_of_pos_right (by norm_num) hqR
+    linarith only [hd0]
 
   have hMember (j : Fin 5) :
       lam j ∈ Icc (lam 0) (lam 4) := by
@@ -261,14 +261,9 @@ theorem eventually_d56_five_physical_pairs
 
     simp only [mem_Icc, lam, hval0, hval4]
 
-    exact ⟨
-      add_le_add_left
-        (div_le_div_of_nonneg_right
-          (Nat.cast_nonneg _) hqR.le) _,
-
-      add_le_add_left
-        (div_le_div_of_nonneg_right
-          hj hqR.le) _⟩
+    have ha := div_le_div_of_nonneg_right (show (0:ℝ) ≤ (j.val:ℝ) by positivity) hqR.le
+    have hb := div_le_div_of_nonneg_right hj hqR.le
+    constructor <;> linarith only [ha,hb]
 
   -- D51 on the full five-rank rectangle.
   obtain ⟨_,hFullSlopes,_⟩ :=

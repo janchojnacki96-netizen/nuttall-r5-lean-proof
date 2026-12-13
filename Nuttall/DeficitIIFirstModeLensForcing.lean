@@ -20,6 +20,8 @@ open scoped BigOperators ENNReal
 
 noncomputable section
 
+set_option maxRecDepth 8192
+
 /-- Only the original finite lip cells:
 four frame collars and all continuation cells.
 Circle and infinite-ray fibres are empty. -/
