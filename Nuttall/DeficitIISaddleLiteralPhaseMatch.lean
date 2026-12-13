@@ -119,7 +119,7 @@ theorem c18_lifted_phase_literal
       <;> ring
 
     rw [he]
-    ring
+    simp only [c18Factor, rootFactor] <;> ring
 
   unfold tempoSaddleLiftedPhase
 
@@ -329,9 +329,7 @@ theorem c18_common_physical_disk :
     rw [mem_ball,dist_zero_right,norm_pow]
 
     exact
-      (pow_lt_pow_left₀
-        (norm_nonneg z) hn
-        (by norm_num)).trans_le hr2
+      (pow_lt_pow_left₀ hn (norm_nonneg z) (by norm_num)).trans_le hr2
 
   let rate : ℂ → ℂ :=
     fun z => 2*I*z^2*H (z^2)
@@ -347,9 +345,9 @@ theorem c18_common_physical_disk :
           (fun v : ℂ => v^2) z :=
       analyticAt_id.pow 2
 
-    exact
-      (analyticAt_const.mul hz2).mul
-        ((hH (z^2) (hsq hz)).comp hz2)
+    have hh : AnalyticAt ℂ (fun v : ℂ => H (v^2)) z := by
+      exact AnalyticAt.comp (f := H) (g := fun v : ℂ => v^2) (hH (z^2) (hsq hz)) hz2
+    exact (analyticAt_const.mul hz2).mul hh
 
   -- D12a supplies only a parameter-dependent
   -- germ. We do NOT identify its radius with r.
@@ -403,8 +401,7 @@ theorem c18_common_physical_disk :
     intro t ht
 
     exact
-      (hH t (ball_subset_ball hr2 ht)).
-        continuousAt.continuousWithinAt
+      (hH t (ball_subset_ball hr2 ht)).continuousAt.continuousWithinAt
 
   have hD' :
       ∀ z ∈ ball (0 : ℂ) r,
@@ -471,6 +468,7 @@ open Nuttall.DeficitI
 open Nuttall.DeficitI.PhysicalPhaseAdapter
 open Nuttall.DeficitI.LowerEndpointGraph
 open Nuttall.DeficitI.VerticalRoot
+open Nuttall.DeficitI.CurvedRoot
 
 noncomputable section
 
@@ -673,6 +671,7 @@ theorem c18_upper_G_sum
         1+(e : ℂ)*
           ((Real.log u : ℂ)+1-
             (9/4-2*(Real.log 2 : ℂ))) := by
+    push_cast
     exact_mod_cast hsolve
 
   unfold localG physicalMellinPotential

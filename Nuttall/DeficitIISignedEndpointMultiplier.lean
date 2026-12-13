@@ -408,7 +408,7 @@ theorem a19_signed_endpoint_input
 
     have J :=
       a19_phaseM_re_vertical_lower_linear
-        (w:=A)
+        (R := S.R) (y := S.b) (w := A)
         S.u_lower hu S.h_pos.le hh
         (by linarith [S.R_box.1])
         he he1 S.a_eq hbudget

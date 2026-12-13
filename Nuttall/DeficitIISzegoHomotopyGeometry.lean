@@ -360,8 +360,7 @@ theorem tempoSzegoHomotopy_clearance
 
   have hrc :
       ContinuousOn (fun x : ℝ × ℝ => (x.1 : ℂ)) K :=
-    (Complex.continuous_ofReal.comp continuous_fst)
-      .continuousOn
+    (Complex.continuous_ofReal.comp continuous_fst).continuousOn
 
   have hDen :
       ContinuousOn

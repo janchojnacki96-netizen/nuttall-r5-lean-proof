@@ -302,8 +302,7 @@ theorem firstMode_fixed_lensRow_analyticAt
       AnalyticAt ℂ
         (fun z => Y₁ z/E z) w := by
 
-    simpa only [div_eq_mul_inv, Pi.mul_apply, Pi.inv_apply] using
-      hY₁.mul (hE.inv hE₀)
+    exact hY₁.div hE hE₀
 
   have hU₂ :
       AnalyticAt ℂ
@@ -355,8 +354,8 @@ theorem firstMode_fixed_lensRow_analyticAt
             exact hβ
 
         | true =>
-            simpa only [physicalSLensCoefficient, Pi.neg_apply] using
-              (hβ.neg : AnalyticAt ℂ (fun z => -((firstModePrefactor d z)⁻¹ * Complex.exp (-(q * φ z)))) w)
+            change AnalyticAt ℂ (-(fun z => (firstModePrefactor d z)⁻¹ * Complex.exp (-(q * φ z)))) w
+            exact hβ.neg
 
   fin_cases j
 
