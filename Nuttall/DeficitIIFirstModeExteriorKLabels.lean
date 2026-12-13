@@ -204,9 +204,10 @@ theorem firstMode_exterior_K_outer_labels
       have hA : ContinuousAt θ (‖F k‖^2) :=
         lensTurnAngleAtSq_continuousAt_pos
           ρ G.Q.c₁ G.Q.C₁
-          (by rw [hNorm]; positivity)
+          (by rw [hNorm]; exact pow_pos ht.1 _)
 
-      exact hA.comp (hFc.norm.pow 2)
+      have hN : ContinuousAt (fun z : ℂ => ‖F z‖ ^ 2) k := hFc.norm.pow 2
+      exact ContinuousAt.comp (f := fun z : ℂ => ‖F z‖ ^ 2) hA hN
 
     have hp := b47_profile_width
       (Q:=G.Q) hρ hSmall ht.1

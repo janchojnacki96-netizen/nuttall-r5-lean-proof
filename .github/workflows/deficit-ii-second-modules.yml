@@ -14,12 +14,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AA8
-            module: Nuttall.DeficitIISameWindowNormalizedMass
-            declarations: Nuttall.DeficitII.a54_literal_zero_of_d18 Nuttall.DeficitII.a54CentralNormalizer Nuttall.DeficitII.a54_c44_normalizer_eq Nuttall.DeficitII.a54_normalized_from_lower Nuttall.DeficitII.eventually_a54_same_window_normalized_mass
           - lane: BA4
             module: Nuttall.DeficitIIFirstModeExteriorKLabels
-            declarations: Nuttall.DeficitII.b47_profile_width Nuttall.DeficitII.firstMode_exterior_K_outer_labels
+            declarations: Nuttall.DeficitII.firstMode_exterior_K_outer_labels
+          - lane: AA9
+            module: Nuttall.DeficitIICentralPhysicalIVT
+            declarations: Nuttall.DeficitII.d36_uniform_physical_ivt_with_receipt Nuttall.DeficitII.d36_uniform_physical_ivt
+          - lane: AA10
+            module: Nuttall.DeficitIIReferenceZeroReceipt
+            declarations: Nuttall.DeficitII.eventually_a55_reference_zero_receipt
+          - lane: EA0
+            module: Nuttall.DeficitIIGaussianAbsoluteLower
+            declarations: Nuttall.DeficitII.c45_literal_amplitude_lower Nuttall.DeficitII.c45_small_window_width Nuttall.DeficitII.c45_upper_vertical_rate_cap Nuttall.DeficitII.c45_upper_absolute_lower
+          - lane: EA1
+            module: Nuttall.DeficitIIGaussianAbsoluteUpper
+            declarations: Nuttall.DeficitII.c45_upper_absolute_upper
     steps:
       - uses: actions/checkout@v4
         with:
