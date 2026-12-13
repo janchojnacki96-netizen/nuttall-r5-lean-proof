@@ -48,7 +48,8 @@ theorem c41_quadratic_of_jets
     have H :=
       ((hasDerivAt_id' x).sub_const s).const_mul μ
 
-    simpa [Q] using (hg x hx).add H
+    change HasDerivAt (g + fun y : ℝ => μ * (y - s)) (j x + μ) x
+    simpa only [mul_one] using (hg x hx).add H
 
   have hP (x : ℝ) (hx : x ∈ U) :
       HasDerivAt P (Q x) x := by
@@ -66,10 +67,10 @@ theorem c41_quadratic_of_jets
     exact (hf x hx).add H
 
   have hQc : ContinuousOn Q U :=
-    fun x hx => (hQ x hx).continuousWithinAt
+    fun x hx => (hQ x hx).continuousAt.continuousWithinAt
 
   have hPc : ContinuousOn P U :=
-    fun x hx => (hP x hx).continuousWithinAt
+    fun x hx => (hP x hx).continuousAt.continuousWithinAt
 
   have hQanti : AntitoneOn Q U := by
 
@@ -398,8 +399,8 @@ theorem c41_upper_quadratic_decay
 
     unfold g
     rw [H₁,H₂]
-
-    simp [Complex.mul_re]
+    change (((2*Real.log 2*e:ℝ):ℂ)*I).re = 0
+    simp only [Complex.mul_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, sub_zero, zero_mul]
 
   -- Along a fixed vertical, the real part
   -- of the linear second-mode term is constant.

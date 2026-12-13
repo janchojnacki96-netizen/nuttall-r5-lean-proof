@@ -14,21 +14,30 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AX0
-            module: Nuttall.DeficitIIPhysicalAmplitudeSafeSlab
-            declarations: Nuttall.DeficitII.a47_same_pair_safe_slab
-          - lane: AZ0
-            module: Nuttall.DeficitIISignedWindowSafeSlab
-            declarations: Nuttall.DeficitII.eventually_a48_same_window_safe_slab
-          - lane: BX0
-            module: Nuttall.DeficitIIFirstModeOldKOuterCancellation
-            declarations: Nuttall.DeficitII.firstModeOuterModelInv_eq_nonsing_inv Nuttall.DeficitII.firstMode_K_outer_model_ordinary_banks Nuttall.DeficitII.firstMode_K_outer_raw_common_banks Nuttall.DeficitII.firstMode_stopped_exterior_K_common_banks_of_labels
+          - lane: BA1
+            module: Nuttall.DeficitIIFirstModeOldKAiryCancellation
+            declarations: Nuttall.DeficitII.firstMode_upper_inside_K_parametrix_banks Nuttall.DeficitII.firstMode_lower_K_reflected_parametrix_banks Nuttall.DeficitII.firstMode_K_Airy_raw_common_banks
+          - lane: BA2
+            module: Nuttall.DeficitIIFirstModeOldKInsideTransfer
+            declarations: Nuttall.DeficitII.firstMode_stopped_inside_K_common_banks_of_labels
+          - lane: AA1
+            module: Nuttall.DeficitIISameStationaryShift
+            declarations: Nuttall.DeficitII.a49_uniform_actual_stationary_shift
+          - lane: AA2
+            module: Nuttall.DeficitIISameWindowSaddleRooms
+            declarations: Nuttall.DeficitII.eventually_a49_same_window_rooms
+          - lane: AA3
+            module: Nuttall.DeficitIISameWindowCentralDecay
+            declarations: Nuttall.DeficitII.eventually_a50_same_window_central_decay
           - lane: EO0
             module: Nuttall.DeficitIIPhysicalAnalyticGeometry
             declarations: Nuttall.DeficitII.d35_physical_parameter_germ
           - lane: DS1
             module: Nuttall.DeficitIIUpperRingQuadratic
             declarations: Nuttall.DeficitII.c41_quadratic_of_jets Nuttall.DeficitII.c41_upper_quadratic_decay
+          - lane: ER0
+            module: Nuttall.DeficitIISaddleStationaryDerivative
+            declarations: Nuttall.DeficitII.d37_reduced_action_analytic Nuttall.DeficitII.d37_stationary_horizontal_derivative Nuttall.DeficitII.d37_physical_phase_path
           - lane: DS2
             module: Nuttall.DeficitIIUpperRingMass
             declarations: Nuttall.DeficitII.c41_upper_ring_mass
@@ -38,12 +47,6 @@ jobs:
           - lane: EP0
             module: Nuttall.DeficitIIPhysicalAnalyticBranch
             declarations: Nuttall.DeficitII.d35_physical_analytic_branch
-          - lane: EN1
-            module: Nuttall.DeficitIISaddleGeometryDerivative
-            declarations: Nuttall.DeficitII.d19_reciprocal_germ_public
-          - lane: EN2
-            module: Nuttall.DeficitIISaddleJointBranch
-            declarations: Nuttall.DeficitII.tempoSaddle_joint_branch_unique
     steps:
       - uses: actions/checkout@v4
         with:
