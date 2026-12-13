@@ -205,4 +205,15 @@ Wszystkie poniższe moduły skompilowano z osobnym importem, `#check`, `#print` 
 |---|---|---|
 | II.B19c (BW0) | `DeficitIIFirstModeObliqueFlux`: `firstMode_upperOblique_sorted_common_banks`, `b19c_trimmed_band_flux_without_edge`, `b19c_same_band_horizontal_slice_cancel` | INTEGRATED. W obrębie regularnego przyciętego pasa wspólny germ daje równe ślady dwóch ścisłych stron, zerowy wkład górnego ukośnego promienia i anulowanie sztucznego przekroju poziomego. Hipotezy pozostałych ścian i całkowalności są jawne; nie jest to reprezentacja całego konturu. [Kompilacja, osobny import, #check, #print i standardowe aksjomaty](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49058567040/job/150904480808) na `9067c86d9395fbd7b77819f9d551ac7b91685552`. |
 
+### 13 grudnia, 04:20 CET — złącze, środkowy pas i skala strojenia
+
+Dokładna rewizja audytu: `446d4c9061750328ae45b1901cb1d6099eafc8cf`. Cztery moduły przeszły kompilację i osobny import, `#check`, `#print` i `#print axioms` (tylko standardowe aksjomaty).
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A25 (AA1) | `DeficitIISignedLowerJoinContinuity`: `a25_lower_join_continuous` | INTEGRATED. Ciągłość w dolnym złączu przy jawnej zgodności na otwartym nakładaniu. Nadal potrzebne rzeczywiste dane zgodności A24. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49059875620/job/150908673720) |
+| II.B21 (BY0) | `DeficitIIFirstModePositiveAxisGerm`: `firstModeUpperCircleValue_eventually_eq_upperRightAtOldExit`, `firstModeStoppedH_positive_axis_analyticAt` | INTEGRATED. Analityczność literalnego wiersza w regularnym punkcie dodatniej osi modelowej górnego dysku, przy jawnych lokalnych danych. Nie obejmuje dolnego dysku ani całego konturu. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49059875620/job/150908673926) |
+| II.C23 (CZ0) | `DeficitIICentralPhaseDecay`: `c23_central_decay` i osłony geometrii oraz poziomej pochodnej | INTEGRATED. Oszacowanie zaniku w środkowym pasie z przesunięciem rzędu ε⁶, przy jawnych przesłankach pochodnej i kalibracji. Podpięcie literalnej fazy C24/C25 i globalna kontrola reszty pozostają otwarte. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49059875620/job/150908673923) |
+| II.D19a (DX0) | `DeficitIICentralAmplitudeScale`: `eventually_tempo_amplitude_ratio_small`, `eventually_tempo_amplitude_scale` | INTEGRATED. Dla fizycznego ε₀ iloraz (2 log q+C)/(q ε₀⁴) dąży do zera; nie dostarcza jeszcze punktu dostrojenia amplitudy D18. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49059875620/job/150908673924) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
