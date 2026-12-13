@@ -328,4 +328,16 @@ Audyt na `cfc26522513dca6b5a0d704e7922170a8ee61683`: kompilacja, niezależny imp
 | II.B30 (BJ0) | `DeficitIIFirstModeReflectedUpperObliqueGerm`: `firstModeStoppedH_lower_negativeOblique_common_germ` | INTEGRATED. Wspólny lokalny germ ostatniego ukośnego brzegu przy jawnych danych kart. Nie daje globalnej reprezentacji Cauchy'ego. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49073699099/job/150952805649) |
 | II.C31 (DJ0) | `DeficitIIMiddleNormalizedBudget`: `eventually_c31_window_scale`, `c31_normalizer_inverse_cap`, `c31_normalized_middle_budget` | INTEGRATED. Zanik po normalizacji siodłowej pod jawną osłoną masy i osłonami skali, nie obejmuje skrzydeł. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49073699099/job/150952805685) |
 
+### 13 grudnia, 07:20 CET — prefaktor, ostatni strumień i środkowa masa
+
+Audyt na `fd0eba486312f32b8b24f78372e78d77b5601e02`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.D25 (EE0) | `DeficitIIPhysicalJointNeighborhood`: `d25_physical_joint_ball`, `eventually_d25_physical_joint_ball` | INTEGRATED. Jedna ilościowa kula dla rzeczywistej karty i jej kwadratowego podniesienia przy dokładnej osłonie gałęzi D9. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49074857364/job/150956395631) |
+| II.D26 (EF0) | `DeficitIIPhysicalPrefactorBudget`: `d26_joint_prefactor_budget`, `eventually_d26_physical_prefactor_budget` | INTEGRATED. Niezerowość fizycznego prefaktora P i osłona log |P|, przy rzeczywistej rodzinie gałęzi i osłonach wejściowych. Nie jest to niezerowość mianownika. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49074857364/job/150956395609) |
+| II.B31 (BK0) | `DeficitIIFirstModeFinalObliqueFlux`: `firstMode_reflected_negativeOblique_sorted_flux_zero` | INTEGRATED. Znosi strumień ostatniej ukośnej krawędzi dolnego dysku, po dostarczeniu lokalnych danych kart i geometrii. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49074857364/job/150956395642) |
+| II.C30 (DI0) | `DeficitIICentralDensityMeasurable`: `c30_central_density_measurable` | INTEGRATED. Mierzalność literalnej gęstości na środku dla jawnego Lipschitza i dodatniej dziedziny Dirichleta. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49074857364/job/150956395653) |
+| II.C32a (DK0) | `DeficitIICentralMassReceipt`: `c32_central_mass_receipt` | INTEGRATED. Łączy fizyczny zanik i osłonę znormalizowanej masy środka przy jawnych danych konturu i amplitudy; nie dotyczy skrzydeł. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49074857364/job/150956395686) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
