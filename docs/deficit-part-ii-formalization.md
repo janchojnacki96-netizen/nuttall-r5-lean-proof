@@ -619,4 +619,7 @@ A64 uogólnia kwadratowy zanik na cały parametryzowany pas rzeczywistego siodł
 **VERIFIED D49** `Nuttall/DeficitIITunedPhaseDifference.lean`, `d49_tuned_phase_difference`; Lean, niezależny import i kontrola aksjomatów (tylko `propext`, `Classical.choice`, `Quot.sound`) na `d9e72f0`, [audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49135051787/job/151146762231). Kontrola literalnej różnicy faz względem 2π−2B, przy jawnych fizycznych danych obu wybranych zer i wspólnego prostokąta. Nie dowodzi istnienia tych danych, pokrywy dla rzeczywistych zer ani (22).
 
 
+**VERIFIED B55** `Nuttall/DeficitIIFirstModeNativeMiddleBand.lean`, `firstMode_native_middle_band_banks`, `native_row_regular_band_faces_from_receipts`; Lean, niezależny import i kontrola aksjomatów (tylko `propext`, `Classical.choice`, `Quot.sound`) na `e9c2ee7`, [audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49136690123/job/151151964476). Rzeczywiste dwa brzegi i podpisany skok środkowej szyny z fragmentami splice poza wysokością zero, oraz domknięcie regularnej komórki przy jawnych pozostałych danych. Nadal brakuje ważonego strumienia natywnego i pełnej reprezentacji.
+
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
