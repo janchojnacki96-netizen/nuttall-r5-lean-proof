@@ -284,4 +284,15 @@ Audyt na `1915d9b8e92ee6610e5c00c4f68a806a95b11ceb`: kompilacja, niezależny imp
 | II.B25 (BE0) | `DeficitIIFirstModeObliqueParametrixPacket`: `firstMode_fixed_sector_parametrix_analytic_unit`, `firstMode_lowerOblique_parametrix_packet` | INTEGRATED. Jednostka analityczna ustalonego sektora i pakiet lokalnego parametryksu na dolnym ukośnym brzegu górnego dysku. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49068607817/job/150936683608) |
 | II.C28 (DG0) | `DeficitIIFiveRankCentralDecay`: `c28_decay_from_guards`, `eventually_c28_five_rank_decay` | INTEGRATED. Jedna osłona zaniku na środkowym konturze dla pięciu rang i ich poprzedników przy jawnych fizycznych danych geometrii i siodeł. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49068607817/job/150936683363) |
 
+### 13 grudnia, 06:20 CET — nachylenie poziomicy, odbicie i krzywizna
+
+Audyt na `fbbc807b77b31f198b287c95dfcac0fa95d71491`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A30 (AF0) | `DeficitIISignedCentralSlope`: `a30_central_slope_from_zero_sheet` | INTEGRATED. Pochodna i osłona nachylenia środkowej zerowej poziomicy z lokalnych danych analitycznych i dolnej osłony pochodnej poziomej. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49069942872/job/150940918071) |
+| II.B26 (BF0) | `DeficitIIFirstModeReflectedObliqueDispatch`: `firstMode_reflected_oblique_dispatch_packet` | INTEGRATED. Transport rzeczywistego lokalnego wyboru gałęzi na dolnym dysku; nadal wymaga wspólnych danych kart. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49069942872/job/150940917709) |
+| II.D22 (EB0) | `DeficitIISaddleCurvatureUniform`: `d22_physical_curvature_uniform` | INTEGRATED. Dwustronna osłona normy znormalizowanej krzywizny oraz dodatniej części rzeczywistej fizycznego Hessianu przy jawnych osłonach mnożnika i skali. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49069942872/job/150940917930) |
+| II.D19b (DY0) | `DeficitIISaddleGeometryDerivative`: `d19_physical_a_derivative` | INTEGRATED. Pochodna rzeczywistego parametru a z analitycznej odwrotności, przy jawnych przesłankach. Osobny import audytuje deklarację publiczną wraz z prywatną zależnością. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49069942872/job/150940917848) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
