@@ -14,15 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AA12
-            module: Nuttall.DeficitIILiteralUpperWindowMeasurable
-            declarations: Nuttall.DeficitII.a57_actual_upper_window_subset Nuttall.DeficitII.a57_literal_upper_window_measurable
-          - lane: BB1
-            module: Nuttall.DeficitIIFirstModeShortVerticalBanks
-            declarations: Nuttall.DeficitII.firstMode_vertical_Y₂_ordinary_banks Nuttall.DeficitII.firstMode_vertical_none_row_banks Nuttall.DeficitII.firstMode_short_vertical_sorted_anchor
-          - lane: AA14
-            module: Nuttall.DeficitIIReferenceToCentral
-            declarations: Nuttall.DeficitII.eventually_a56_reference_to_central_with_disk Nuttall.DeficitII.eventually_a56_reference_to_central
+          - lane: BB2
+            module: Nuttall.DeficitIIFirstModeUpperShortVerticalCommonBanks
+            declarations: Nuttall.DeficitII.firstMode_upper_short_vertical_common_banks
+          - lane: EH3
+            module: Nuttall.DeficitIISaddleRealLambdaDerivative
+            declarations: Nuttall.DeficitII.d43_real_lambda_derivative
     steps:
       - uses: actions/checkout@v4
         with:
