@@ -15,6 +15,7 @@ open Nuttall.DeficitI.PhysicalPhaseAdapter
 open Nuttall.DeficitI.LowerEndpointGraph
 open Nuttall.DeficitI.RightStripPhase
 open Nuttall.DeficitI.CurvedRoot
+open Nuttall.DeficitI.PhaseGraphSlope
 
 noncomputable section
 

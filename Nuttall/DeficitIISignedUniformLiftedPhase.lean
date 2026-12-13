@@ -20,10 +20,6 @@ noncomputable section
 
 set_option autoImplicit false
 
-open private liftedTip_data
-  liftedSheet_clearance liftedG_analyticAt_of_slit
-  from Nuttall.DeficitIUniformLiftedPhase
-
 /-- Uniform signed lifted phase on the actual
     endpoint chart.
 
@@ -177,7 +173,7 @@ theorem a35_uniform_signed_lifted_phase
       rw [hAi]
       exact hb1
 
-    simpa only [show (1 / 2 : ℝ) * (1 / 4) = 1 / 8 by norm_num] using
+    have Hclear :=
       (liftedSheet_clearance
         (umin:=1/2) (U:=2)
         (bmin:=1) (r:=τ)
@@ -190,6 +186,7 @@ theorem a35_uniform_signed_lifted_phase
         (by norm_num)
         (hτsmall.trans (by norm_num))
         hBudget hs hv hRb)
+    exact ⟨Hclear.1, by linarith only [Hclear.2.1], Hclear.2.2⟩
 
   have hΦA :
       AnalyticOnNhd ℂ Φ (ball 0 τ) := by

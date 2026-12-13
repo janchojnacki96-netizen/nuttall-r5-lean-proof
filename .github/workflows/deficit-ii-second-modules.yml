@@ -17,21 +17,24 @@ jobs:
           - lane: AK0
             module: Nuttall.DeficitIISignedUniformLiftedPhase
             declarations: Nuttall.DeficitII.a35_uniform_signed_lifted_phase
-          - lane: DL0
-            module: Nuttall.DeficitIIExteriorMultiplierCap
-            declarations: Nuttall.DeficitII.c32_exterior_denom_lower Nuttall.DeficitII.c32_exterior_multiplier_cap Nuttall.DeficitII.c32_physical_shifted_multiplier_cap
           - lane: AL0
             module: Nuttall.DeficitIISignedEndpointLiteralPhase
             declarations: Nuttall.DeficitII.a36_literal_endpoint_ray
           - lane: BL0
             module: Nuttall.DeficitIIFirstModeGrowingSquareDecay
             declarations: Nuttall.DeficitII.firstModeStoppedH_decay_cocompact Nuttall.DeficitII.firstModeStoppedH_outer_square_flux_tendsto_zero
-          - lane: DM0
-            module: Nuttall.DeficitIIExteriorRootNorm
-            declarations: Nuttall.DeficitII.c33_shifted_root_norm Nuttall.DeficitII.c33_physical_shifted_root_norm
-          - lane: EG0
-            module: Nuttall.DeficitIICentralEndpointMargin
-            declarations: Nuttall.DeficitII.eventually_d27_right_endpoint_margin
+          - lane: CY0
+            module: Nuttall.DeficitIIExteriorLiteralDerivative
+            declarations: Nuttall.DeficitII.c22_denom_ne Nuttall.DeficitII.c22_multiplier_analytic Nuttall.DeficitII.c22_wing_open Nuttall.DeficitII.c22_wing_preconnected Nuttall.DeficitII.c22_ray_mem Nuttall.DeficitII.c22_literal_analytic Nuttall.DeficitII.c22_ray_value Nuttall.DeficitII.c22_literal_wing_rate Nuttall.DeficitII.c22_horizontal_rate
+          - lane: AM0
+            module: Nuttall.DeficitIISignedInwardSpeed
+            declarations: Nuttall.DeficitII.a37_actual_signed_inward_speed
+          - lane: BM0
+            module: Nuttall.DeficitIIGenericFixedSquareLimit
+            declarations: Nuttall.DeficitII.native_row_hRep_of_fixed_square_formulas
+          - lane: EH0
+            module: Nuttall.DeficitIICentralGeometrySlope
+            declarations: Nuttall.DeficitII.d28_physical_geometry_slope
     steps:
       - uses: actions/checkout@v4
         with:

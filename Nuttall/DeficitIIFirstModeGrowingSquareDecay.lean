@@ -21,6 +21,15 @@ noncomputable section
 
 set_option autoImplicit false
 
+private theorem firstMode_cocompact_eventually_norm_ge (r : ℝ) :
+    ∀ᶠ z : ℂ in cocompact ℂ, r ≤ ‖z‖ := by
+  have h : (closedBall (0 : ℂ) r)ᶜ ∈ cocompact ℂ :=
+    (isCompact_closedBall (0 : ℂ) r).compl_mem_cocompact
+  filter_upwards [h] with z hz
+  have h' : z ∉ closedBall (0 : ℂ) r := hz
+  rw [Metric.mem_closedBall, dist_zero_right] at h'
+  exact (lt_of_not_ge h').le
+
 set_option maxHeartbeats 2600000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Uniform far-field decay of the SAME literal
@@ -106,7 +115,7 @@ theorem firstModeStoppedH_decay_cocompact
         (G.E tip).ρ ≤ ‖z-(G.E tip).chart.tip‖ := by
 
     filter_upwards [
-      actual_cocompact_eventually_norm_ge
+      firstMode_cocompact_eventually_norm_ge
         ((G.E tip).ρ+‖(G.E tip).chart.tip‖)]
       with z hz
 
@@ -125,7 +134,7 @@ theorem firstModeStoppedH_decay_cocompact
 
     filter_upwards [
       hD false,hD true,
-      actual_cocompact_eventually_norm_ge
+      firstMode_cocompact_eventually_norm_ge
         (Kmax+Λ*ε^8+1)]
       with z hzL hzU hzK
 
@@ -261,9 +270,11 @@ theorem firstModeStoppedH_decay_cocompact
   rw [hzN]
 
   fin_cases j
-  · rw [h0]
+  · change ‖(firstModeLipRawRow q p a b u h R lam d ε χ c ell none z).ofLp 0‖ ≤ _
+    rw [h0]
     exact hProd _ _ h00 h10
-  · rw [h1]
+  · change ‖(firstModeLipRawRow q p a b u h R lam d ε χ c ell none z).ofLp 1‖ ≤ _
+    rw [h1]
     exact hProd _ _ h01 h11
 
 set_option maxHeartbeats 1800000 in

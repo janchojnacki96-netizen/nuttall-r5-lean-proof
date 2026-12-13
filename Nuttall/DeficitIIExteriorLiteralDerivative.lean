@@ -48,7 +48,7 @@ theorem c22_denom_ne
         phaseDenom, Complex.add_im,
         Complex.ofReal_im, Complex.mul_im,
         Complex.ofReal_re, mul_zero,
-        add_zero, zero_add, Complex.zero_im]
+        zero_mul, add_zero, zero_add, Complex.zero_im]
         using H'
 
     exact (mul_ne_zero hs him) he
@@ -451,7 +451,8 @@ theorem c22_ray_value
     exact exteriorPhysicalPhase_eq_oriented_sub_period
       hu hb ht.le hσ
 
-  unfold c22LiteralPhi c14Phase
+  change 2 * localG u h R lam e w (rootSheet a u w (curvedRoot a b χ w)) -
+    physicalMellinPotential e w - calibratedMellinLevel a u h R lam e = _
   rw [hRoot]
 
   change
@@ -556,20 +557,18 @@ theorem c22_literal_wing_rate
     have hWd :
         HasDerivAt W ((σ : ℂ)*I) (t : ℂ) := by
 
-      convert
-        ((((hasDerivAt_id' (t : ℂ)).
-          const_add (b : ℂ)).
-          const_mul (σ : ℂ)).
-          mul_const I).
-          const_add (a : ℂ)
-        using 1 <;> simp [W] <;> ring
+      have H₁ := (hasDerivAt_id' (t : ℂ)).const_add (b : ℂ)
+      have H₂ := H₁.const_mul (σ : ℂ)
+      have H₃ := H₂.mul_const I
+      have H₄ := H₃.const_add (a : ℂ)
+      simpa only [W,mul_one,one_mul] using H₄
 
     have hdΦ :
         HasDerivAt Φ (deriv Φ (ray t)) (ray t) :=
       (hΦ (ray t) htU).differentiableAt.hasDerivAt
 
     have hdΦ' :=
-      (hdΦ.comp_of_eq (t : ℂ)
+      (hdΦ.comp_of_eq
         hWd (hW t).symm).comp_ofReal
 
     have hdB :=
@@ -577,7 +576,7 @@ theorem c22_literal_wing_rate
         hu hb ht hσ hR ha hb₂ hs hl
 
     have hdB' :=
-      (hdB.comp_of_eq (t : ℂ)
+      (hdB.comp_of_eq
         hWd (hW t).symm).comp_ofReal
 
     have he :
@@ -667,10 +666,9 @@ theorem c22_literal_wing_rate
     have H := hTend.eventually hn
 
     have hp :
-        ∀ᶠ t in 𝓝[≠] (1 : ℝ), 0 < t :=
-      (Ioi_mem_nhds
-        (by norm_num : (0 : ℝ) < 1)).
-          filter_mono nhdsWithin_le_nhds
+        ∀ᶠ t in 𝓝[≠] (1 : ℝ), 0 < t := by
+      exact Filter.Eventually.filter_mono nhdsWithin_le_nhds
+        (Ioi_mem_nhds (by norm_num : (0 : ℝ) < 1))
 
     have hfalse :
         ∀ᶠ t in 𝓝[≠] (1 : ℝ), False := by
