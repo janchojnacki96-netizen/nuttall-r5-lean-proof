@@ -1,5 +1,6 @@
 import Nuttall.DeficitIISaddleGeometryDerivative
 import Nuttall.DeficitIISaddleCommonPhase
+import Nuttall.DeficitIISaddleJointBranch
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
 

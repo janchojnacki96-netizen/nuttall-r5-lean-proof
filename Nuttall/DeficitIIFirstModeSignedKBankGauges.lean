@@ -10,6 +10,7 @@ open Complex Set Filter MeasureTheory
 open Nuttall.DeficitI
 open Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.HomogeneousRow
+open Nuttall.DeficitI.CurvedCauchyDeformation
 open Nuttall.DeficitI.CurvedRoot
 open Nuttall.DeficitI.CurvedQuarterRoot
 open Nuttall.DeficitI.BranchCompatibility

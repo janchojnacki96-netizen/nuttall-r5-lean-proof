@@ -14,18 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: AV0
-            module: Nuttall.DeficitIIActualSaddleRoom
-            declarations: Nuttall.DeficitII.a46_actual_stationary_shift Nuttall.DeficitII.a46_same_saddle_room_of_action Nuttall.DeficitII.a46_action_upper_of_log_amplitude
-          - lane: BV0
-            module: Nuttall.DeficitIIFirstModeSignedKCoreGauge
-            declarations: Nuttall.DeficitII.signed_K_complementary_logs Nuttall.DeficitII.signed_K_two_sheet_exp_gauge Nuttall.DeficitII.firstMode_two_sheet_core_coefficient_signed
+          - lane: AW0
+            module: Nuttall.DeficitIIPhysicalLogAmplitudeBudget
+            declarations: Nuttall.DeficitII.eventually_a47_physical_log_cost
+          - lane: AX0
+            module: Nuttall.DeficitIIPhysicalAmplitudeSafeSlab
+            declarations: Nuttall.DeficitII.a47_same_pair_safe_slab
           - lane: BW0
             module: Nuttall.DeficitIIFirstModeSignedKBankGauges
             declarations: Nuttall.DeficitII.signed_K_tendsto_exp_gauge_of_root Nuttall.DeficitII.firstMode_K_opened_row_ordinary_core_jump
-          - lane: DR0
-            module: Nuttall.DeficitIINearRingGeometry
-            declarations: Nuttall.DeficitII.c39_upper_transition_partition Nuttall.DeficitII.c39_ring_gap_scale Nuttall.DeficitII.c39_ring_segment_in_strip Nuttall.DeficitII.c39_upper_band_lift
+          - lane: DS0
+            module: Nuttall.DeficitIINearRingHessian
+            declarations: Nuttall.DeficitII.c40_literal_second_at_lift Nuttall.DeficitII.c40_joint_H_caps Nuttall.DeficitII.c40_physical_hessian_positive
           - lane: EO0
             module: Nuttall.DeficitIIPhysicalAnalyticGeometry
             declarations: Nuttall.DeficitII.d35_physical_parameter_germ
