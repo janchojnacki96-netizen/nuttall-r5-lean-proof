@@ -317,4 +317,15 @@ Audyt na `c5158d4cbc9edb42374daf30c5208e4ac51ea157`: kompilacja, niezależny imp
 | II.B29 (BI0) | `DeficitIIFirstModeReflectedUpperObliquePoint`: `firstMode_reflected_upperOblique_samePoint` | INTEGRATED. Równość literalnego wiersza w tym samym punkcie po odbiciu ostatniego ukośnego brzegu dolnego dysku, przy jawnych lokalnych danych fazy. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49072399858/job/150948748581) |
 | II.C29 (DH0) | `DeficitIICentralLiteralMass`: `c29_tangent_cap`, `c29_density_norm`, `c29_amplitude_cap`, `c29_central_literal_mass` | INTEGRATED. Oszacowanie masy środkowego konturu z zachowaniem normalizacji przy jawnych przesłankach; nie obejmuje skrzydeł. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49072399858/job/150948748520) |
 
+### 13 grudnia, 07:05 CET — znaki przy krańcach, ostatni germ i normalizacja środka
+
+Audyt na `cfc26522513dca6b5a0d704e7922170a8ee61683`: kompilacja, niezależny import, `#check`, `#print` i standardowe aksjomaty.
+
+| Etap | Moduł i deklaracje | Stan / ograniczenia |
+|---|---|---|
+| II.A32 (AH0) | `DeficitIISignedCentralBracket`: `a32_physical_central_bracket` | INTEGRATED. Ścisłe znaki na poziomych krańcach rzeczywistego środkowego prostokąta dla parametrów bliskich referencyjnym. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49073699099/job/150952805507) |
+| II.A34 (AJ0) | `DeficitIISignedEndpointCompatibility`: `a34_physical_endpoint_compatibility` | INTEGRATED. Wspólne zgodne stałe dla podpisanych kart przy jawnych osłonach końcowych; pozostaje dostarczyć te osłony. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49073699099/job/150952805659) |
+| II.B30 (BJ0) | `DeficitIIFirstModeReflectedUpperObliqueGerm`: `firstModeStoppedH_lower_negativeOblique_common_germ` | INTEGRATED. Wspólny lokalny germ ostatniego ukośnego brzegu przy jawnych danych kart. Nie daje globalnej reprezentacji Cauchy'ego. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49073699099/job/150952805649) |
+| II.C31 (DJ0) | `DeficitIIMiddleNormalizedBudget`: `eventually_c31_window_scale`, `c31_normalizer_inverse_cap`, `c31_normalized_middle_budget` | INTEGRATED. Zanik po normalizacji siodłowej pod jawną osłoną masy i osłonami skali, nie obejmuje skrzydeł. [Audyt](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/actions/runs/49073699099/job/150952805685) |
+
 Powyższe moduły przeniesiono bez modyfikacji z dokładnych sprawdzonych rewizji. Pełne świadectwo (22), II.(1) i dowód końcowy są nadal otwarte.
