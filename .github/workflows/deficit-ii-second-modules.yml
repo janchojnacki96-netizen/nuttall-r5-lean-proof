@@ -17,6 +17,9 @@ jobs:
           - lane: BB112
             module: Nuttall.DeficitIIFirstModeOutsideDisksAmbient
             declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_outside_both_disks
+          - lane: BB113
+            module: Nuttall.DeficitIIFirstModeExteriorKOrdinaryBanks
+            declarations: Nuttall.DeficitII.firstMode_stopped_exterior_K_ordinary_banks
     steps:
       - uses: actions/checkout@v4
         with:
