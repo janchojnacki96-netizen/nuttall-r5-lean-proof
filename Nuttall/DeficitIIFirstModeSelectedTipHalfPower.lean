@@ -4,7 +4,7 @@ import Mathlib.Analysis.Analytic.Polynomial
 namespace Nuttall.DeficitII
 open Nuttall.DeficitI
 open Complex Metric Set MeasureTheory TruncatedDeformation LensCommonCollar CurvedRoot
-open RightStripBoundary RightStripGlobalGraph RightStripGlobalGraphEnds
+open RightStripBoundary RightStripGlobalGraph RightStripGlobalGraphEnds HomogeneousRow
 open PhysicalCutClearance SzegoLocalTubeBound
 noncomputable section
 
