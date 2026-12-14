@@ -489,7 +489,7 @@ theorem c86_monic_upper_right_circle_banks
 
     filter_upwards [hLabel] with z hz
 
-    simp only [Su,hz]
+    simp only [Su,hz,d]
 
   -- Reuse the complete literal B61 producer.
   have hBanks :=

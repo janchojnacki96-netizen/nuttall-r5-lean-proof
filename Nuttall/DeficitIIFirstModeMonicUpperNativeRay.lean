@@ -90,7 +90,7 @@ theorem c87_calibrated_vertical_coefficient
 
     have H :=
       physicalMellinOuterExponential_upper_level
-        (χ:=χ) hu hh hRank w
+        (a := a) (b := b) (R := R) (ε := e) (χ := χ) hu hh hRank w
 
     simpa only [Ep,E,T,k,ellU,
       physicalMellinOuterExponential,
@@ -182,7 +182,7 @@ theorem c87_monic_upper_native_ray_banks
 
     (hρ : e^8∈Ioc 0 stop.Q.ρmax)
 
-    (hSmall : 2*stop.Q.c₁≤stop.Q.C₁)
+    (hSmall : 2 * stop.Q.c₁ ≤ stop.Q.C₁)
 
     (hPad :
       stop.Q.V*(stop.Q.c₁*e^8)≤
@@ -312,7 +312,7 @@ theorem c87_monic_upper_native_ray_banks
 
     rw [hwCart]
 
-    simp [exteriorPhaseRayPoint,cartPoint]
+    simp [exteriorPhaseRayPoint,cartPoint,mul_comm]
 
   have hHeight : S.b<w.im := by
     rw [hwCart,cartPoint_im]
@@ -457,11 +457,9 @@ theorem c87_monic_upper_native_ray_banks
         (fun z => l i*((P i).eval z/E z))
         f (𝓝 (l i*((P i).eval w/E w)))
 
-      exact (tendsto_const_nhds.mul
-        (((P i).continuous.continuousAt.tendsto
-          ).mono_left hf).div
-          (hE.continuousAt.tendsto.mono_left hf)
-          hE₀)
+      exact tendsto_const_nhds.mul
+        ((((P i).continuous.continuousAt.tendsto).mono_left hf).div
+          (hE.continuousAt.tendsto.mono_left hf) hE₀)
 
     · change Tendsto
         (fun z => l i*(Y₂ i z*E z))
@@ -675,11 +673,8 @@ theorem c87_monic_upper_native_ray_banks
       ((stop.E true).analyticSource
         (Sum.inr none)).tangent s=I
 
-    rw [(stop.E true).analyticSource_tangent
-      (Sum.inr none) hsSupp,
-      stop.hOut true]
-
-    rfl
+    exact ((stop.E true).analyticSource_tangent
+      (Sum.inr none) hsSupp).trans (stop.hOut true)
 
   exact ⟨hsA,hPoint,hTangent,
     Hp,Hm,hHp,hHm,hJump⟩

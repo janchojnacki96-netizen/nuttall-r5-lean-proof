@@ -118,7 +118,7 @@ theorem firstMode_upper_vertical_node_atlas_cap
     rw [hw₀,cartPoint_im]
 
   have hGap : Y i.castSucc<Y i.succ :=
-    hY (by change i.val<i.val+1; omega)
+    hY (Fin.castSucc_lt_succ i)
 
   have hZero : Tendsto (fun δ : ℝ => δ)
       (𝓝[>] (0:ℝ)) (𝓝 0) :=
