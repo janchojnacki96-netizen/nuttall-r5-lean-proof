@@ -1,6 +1,28 @@
-# Liniowa granica liczby całkowań dla jądra Sry
+# Jądro Sry i granica liczby całkowań
 
-**Oba dowody są wersjami roboczymi do niezależnego audytu.**
+**Projekt dowodu do niezależnego audytu.** Dla jądra Sry połączenie dolnej granicy z etapu 35 z górną granicą z etapu 42 daje proponowany wynik
+
+$$
+\lim_{r\to\infty}\frac{m_{\rm Sra}(r)}r=2.
+$$
+
+Oba argumenty są niezależne od hipotezy Riemanna i czekają na weryfikację. Nie zostały sformalizowane w Lean. Wniosek asymptotyczny pozostawia otwartą kwestię, czy $m_{\rm Sra}(r)\le 2r$ dla każdego r.
+
+## Górna granica 2 dla deformacji potęgowych
+
+[Dowód po polsku (PDF, 9 stron)](Sra_gorna_granica_etap42.pdf) · [Źródło (Markdown)](Sra_gorna_granica_etap42.md) · [Źródło, kod i wyniki (ZIP)](Sra_gorna_granica_etap42.zip)
+
+Etap 42 dotyczy $\limsup_{r\to\infty}m_\alpha(r)/r\le 2$ dla każdego ustalonego $0<\alpha<1$. W obszarze przejściowym argument wykorzystuje iloraz dwustronnych transformat Laplace’a, faktoryzację Laxa dla wag i oszacowanie najmniejszej wartości osobliwej. Nota uwzględnia poprawioną wagę $b^{-1/2}$ w zapisie przesuniętych składników theta.
+
+### Kontrole etapu 42
+
+Z tego katalogu lub po rozpakowaniu archiwum uruchom skrypt w Pythonie 3 z pakietem SymPy.
+
+~~~sh
+python3 sra_round42/check42.py
+~~~
+
+[Skrypt](sra_round42/check42.py) sprawdza na skończonych przykładach normalizację, rachunek z biegunem, wzory Tody i wagę przesunięcia. [Zapis wyników](sra_round42/check42.log) pozwala porównać przebieg testu. Oszacowania asymptotyczne wymagają osobnego sprawdzenia.
 
 ## Dolna granica dla jądra Sry
 
@@ -8,12 +30,12 @@
 
 Dla $S(t)=\Phi(\sqrt{t})$ proponowany dowód wykorzystuje rozdzielenie częstotliwości $m^2$ w szeregu theta oraz krzywiznę brzegu obszaru analityczności. Pozwala wybrać duży minor główny macierzy pochodnych w zerze. Indeksy mogą mieć luki. Po rozszerzeniu eliminacji na takie minory otrzymujemy
 
-$
+$$
 m_{\rm Sra}(r)\ge 2r-O\left(\frac{r}{\log\log r}\right),
 \qquad \liminf_{r\to\infty}\frac{m_{\rm Sra}(r)}r\ge 2.
-$
+$$
 
-Argument nie zakłada RH. Do ustalenia granicy równej 2 potrzebna jest jeszcze odpowiednia granica górna. Dowód czeka na niezależną weryfikację i nie był formalizowany w Lean.
+Dla innych potęg niż $\alpha=1/2$ ten argument nie daje analogicznej dolnej granicy.
 
 ### Kontrole etapu 35
 
@@ -31,7 +53,7 @@ Pierwsze dwa skrypty sprawdzają dokładne tożsamości na małych przykładach.
 
 [Dowód analityczny po polsku](Sra_rownanie_Laxa_i_faktoryzacja.md) · [Noty, kod i certyfikaty (ZIP)](Sra_granica_liniowa_i_R100.zip)
 
-Dowód daje $m_\alpha(r)\le C_\alpha r$ dla każdej ustalonej deformacji potęgowej $0<\alpha<1$. Jądro Sry odpowiada $\alpha=1/2$. Istnienie i wartość granicy $m_\alpha(r)/r$ pozostają otwarte.
+Dowód daje $m_\alpha(r)\le C_\alpha r$ dla każdej ustalonej deformacji potęgowej $0<\alpha<1$. Jądro Sry odpowiada $\alpha=1/2$. Etap 42 powyżej proponuje ostrzejsze oszacowanie asymptotyczne.
 
 Archiwum zawiera wcześniejsze noty, na których opiera się dowód, oraz kontrole wybranych tożsamości algebraicznych. Certyfikaty dla rzędu 100 na poziomie 180 obejmują $[0,0{,}8945]\cup[1{,}500625,\infty)$. Świadek na poziomie 179 daje $m_{1/2}(100)\ge180$. Rozstrzygnięcie równości wymaga jeszcze pokrycia środkowej luki.
 
