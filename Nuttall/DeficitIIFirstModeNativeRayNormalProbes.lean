@@ -166,7 +166,7 @@ theorem firstMode_native_ray_band_normal_probes
       then z.re<X mid z.im else X mid z.im<z.re}] (A.point s)) at hW
     calc
       Filter.map _ _ ≤ (𝓝[{z : ℂ | z.re<X mid z.im}] (A.point s)) := by
-        simpa only [hOne, zero_lt_one, if_true] using hW
+        simpa only [Filter.Tendsto, hOne, zero_lt_one, if_true] using hW
       _ = (𝓝[{z : ℂ | z.re<X mid z.im}] w) :=
         congrArg (fun z : ℂ => 𝓝[{v : ℂ | v.re<X mid v.im}] z) hPt
   have hE' : Tendsto (openedLipPhysicalNormal (A.point s) (A.tangent s) (-orient))
@@ -176,7 +176,7 @@ theorem firstMode_native_ray_band_normal_probes
     have hn : ¬ (0:ℝ)< -1 := by norm_num
     calc
       Filter.map _ _ ≤ (𝓝[{z : ℂ | X mid z.im<z.re}] (A.point s)) := by
-        simpa only [hNeg, if_neg hn] using hE
+        simpa only [Filter.Tendsto, hNeg, if_neg hn] using hE
       _ = (𝓝[{z : ℂ | X mid z.im<z.re}] w) :=
         congrArg (fun z : ℂ => 𝓝[{v : ℂ | X mid v.im<v.re}] z) hPt
   exact ⟨hs,hsA,hPt,hSign,Hp,Hm,hJump,fun k =>

@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD89
-            module: Nuttall.DeficitIISaddleRealWindowAction
-            declarations: Nuttall.DeficitII.d89_literal_action_on_c13_window
+          - lane: BB89
+            module: Nuttall.DeficitIIFirstModeNativeRayNormalProbes
+            declarations: Nuttall.DeficitII.firstMode_native_ray_band_normal_probes
     steps:
       - uses: actions/checkout@v4
         with:
