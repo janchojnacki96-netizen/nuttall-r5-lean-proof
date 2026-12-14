@@ -209,7 +209,7 @@ set_option backward.isDefEq.respectTransparency false in
 
     Both parameter conventions are retained.
     The native jump is NOT cancelled. -/
-theorem firstMode_native_ray_band_banks
+theorem firstMode_native_ray_band_row_banks
     (G : D10ActualStoppedContour)
     {q p : ℕ}
     {a b u h R lam d ε Xr L η B K : ℝ}
@@ -238,7 +238,7 @@ theorem firstMode_native_ray_band_banks
     (hOrder :
       d8ActualStoppedLensSeam G.E G.Q false≤
       d8ActualStoppedLensSeam G.E G.Q true)
-    (c : Fin p → ℂ) (k : Fin 2)
+    (c : Fin p → ℂ)
     (HS : SzegoLocalTubeData
       a b Xr L η B K χ (deriv χ)
       (firstModeLog d) U
@@ -283,9 +283,7 @@ theorem firstMode_native_ray_band_banks
     let ell :=
       upperVerticalGConstant a u h R lam ε
 
-    let H := fun z => (firstModeStoppedH
-      G q p a b u h R lam d ε (ε^8)
-      χ c ell z).ofLp k
+    let H := firstModeStoppedH G q p a b u h R lam d ε (ε^8) χ c ell
 
     let mid := i.castSucc.succ
 
@@ -310,15 +308,12 @@ theorem firstMode_native_ray_band_banks
 
       ∃ Hp Hm : D8Row,
 
-        Tendsto H
-          (𝓝[{z : ℂ | z.re<X mid z.im}] w)
-          (𝓝 (Hp.ofLp k)) ∧
-
-        Tendsto H
-          (𝓝[{z : ℂ | X mid z.im<z.re}] w)
-          (𝓝 (Hm.ofLp k)) ∧
-
-        Hp=d8RowMul Hm (1+Δ) := by
+        Hp=d8RowMul Hm (1+Δ) ∧
+        ∀ k : Fin 2,
+          Tendsto (fun z => (H z).ofLp k)
+            (𝓝[{z : ℂ | z.re<X mid z.im}] w) (𝓝 (Hp.ofLp k)) ∧
+          Tendsto (fun z => (H z).ofLp k)
+            (𝓝[{z : ℂ | X mid z.im<z.re}] w) (𝓝 (Hm.ofLp k)) := by
 
   classical
   intro A orient ell H mid y hy w s Δ
@@ -512,7 +507,7 @@ theorem firstMode_native_ray_band_banks
     (firstModeOuterModelInv_analyticAt_signed
       HS hCut j₁ j₂).continuousAt
 
-  have hLim {l : Filter ℂ} {v : Row2}
+  have hLim (k : Fin 2) {l : Filter ℂ} {v : Row2}
       (hl : l≤𝓝 w)
       (hv : Tendsto S l (𝓝 v)) :
       Tendsto (fun z => (Raw z).ofLp k) l
@@ -596,8 +591,8 @@ theorem firstMode_native_ray_band_banks
     exact hc.continuousAt.tendsto.eventually
       (Ioi_mem_nhds (hDisk e))
 
-  have hLiteral :
-      (fun z => (Raw z).ofLp k) =ᶠ[𝓝 w] H := by
+  have hLiteral (k : Fin 2) :
+      (fun z => (Raw z).ofLp k) =ᶠ[𝓝 w] (fun z => (H z).ofLp k) := by
 
     filter_upwards [
       hDiskN false,hDiskN true,hTag]
@@ -665,16 +660,130 @@ theorem firstMode_native_ray_band_banks
     change a<z.re
     simpa only [hz] using hSide
 
-  have hW :=
-    (hLim nhdsWithin_le_nhds hSp).mono_left hWest
+  refine ⟨hs,hsA,hPoint,hSigned,Hp,Hm,hJump,?_⟩
+  intro k
+  have hW := (hLim k nhdsWithin_le_nhds hSp).mono_left hWest
+  have hE := (hLim k nhdsWithin_le_nhds hSm).mono_left hEast
+  exact ⟨hW.congr' ((hLiteral k).filter_mono nhdsWithin_le_nhds),
+    hE.congr' ((hLiteral k).filter_mono nhdsWithin_le_nhds)⟩
 
-  have hE :=
-    (hLim nhdsWithin_le_nhds hSm).mono_left hEast
+/-- Scalar form retained for the existing ray flux API. -/
+theorem firstMode_native_ray_band_banks
+    (G : D10ActualStoppedContour)
+    {q p : ℕ}
+    {a b u h R lam d ε Xr L η B K : ℝ}
+    {χ : ℝ → ℝ} {U W : Set ℂ}
+    {Lc F₁ F₂ : Bool → ℂ → ℂ}
+    {dlo dhi : Bool → ℝ}
+    (D : ∀ e,
+      PhysicalEndpointInverseCertificate
+        (G.E e).chart.tip (Lc e)
+        G.Q.R G.Q.S (dlo e) (dhi e) G.Q.K)
+    (C : ∀ e,
+      Chart G.Q (G.E e).chart.tip
+        (G.F e) (F₁ e) (F₂ e)
+        (D e).Z (D e).Z₁ (sideSign e))
+    (hZ : ∀ e, (G.E e).chart.Z=(D e).Z)
+    (hTip : ∀ e,
+      (G.E e).chart.tip=
+        cartPoint a (if e then b else -b))
+    (hRad : ∀ e, (G.E e).ρ=ε^8)
+    (hOut : ∀ e, (G.E e).o=if e then I else -I)
+    (hρ : ε^8∈Ioc 0 G.Q.ρmax)
+    (hSmall : 2*G.Q.c₁≤G.Q.C₁)
+    (hPad :
+      G.Q.V*(G.Q.c₁*ε^8)≤d8AxisFixedWidth G.Q)
+    (hWidth : G.Q.c₁*ε^8≤(G.Q.t₁-G.Q.t₀)/2)
+    (hOrder :
+      d8ActualStoppedLensSeam G.E G.Q false≤
+      d8ActualStoppedLensSeam G.E G.Q true)
+    (c : Fin p → ℂ) (k : Fin 2)
+    (HS : SzegoLocalTubeData
+      a b Xr L η B K χ (deriv χ)
+      (firstModeLog d) U
+      (firstModeLogDomain d) W)
+    (hu : 0<u) (hh : 0<h) (hd : 0<d)
+    (ha : a=u-h) (hb₂ : b^2=4*u*h)
+    (hDegree : (q:ℝ)*lam=(p:ℝ))
+    (hR : 2/R=1+ε*(Real.log u+1-
+      (9/4-2*Real.log 2)))
+    (hI : Integrable
+      (firstModeSourceDensity q p a b d ε χ c))
+    (tip : Bool)
+    (src : D8StoppedArcIndex G.E G.N G.R)
+    (hParent :
+      src.1=Sum.inl (tip,Sum.inr none))
+    (circle : Bool → ℝ)
+    {n : ℕ}
+    (X : Fin (n+2) → ℝ → ℝ)
+    (label : Fin n →
+      D8AugmentedHeightParent G.E G.N G.R)
+    (i : Fin n)
+    (hLabel : label i=Sum.inl src)
+    {lo hi α β : ℝ}
+    (hα : lo<α) (hβ : β<hi)
+    (hRow : ∀ y∈Ioo lo hi,
+      cartPoint (X i.castSucc.succ y) y∈
+        d8AugmentedHeightParentCarrier
+          G.E G.N G.R D G.Q.C₁ b χ (label i))
+    (Y : Set ℝ)
+    (hAvoid : Disjoint (Ioo lo hi) Y)
+    (hAttachY : ((G.E tip).outRay 0).im∈Y) :
 
-  exact ⟨hs,hsA,hPoint,hSigned,Hp,Hm,
-    hW.congr' (hLiteral.filter_mono nhdsWithin_le_nhds),
-    hE.congr' (hLiteral.filter_mono nhdsWithin_le_nhds),
-    hJump⟩
+    let A :=
+      CauchyPhysicalNativeCells.physicalSource
+        (d8StoppedArcParents G.E G.N G.R) src
+
+    let orient :=
+      d8StoppedContourOrientation circle
+        (fun _ => d8StoppedLipParent_direction)
+        src.1
+
+    let ell :=
+      upperVerticalGConstant a u h R lam ε
+
+    let H := fun z => (firstModeStoppedH
+      G q p a b u h R lam d ε (ε^8)
+      χ c ell z).ofLp k
+
+    let mid := i.castSucc.succ
+
+    ∀ y∈Icc α β,
+
+      let w := cartPoint (X mid y) y
+
+      let s := if tip then y-b-ε^8
+        else -b-ε^8-y
+
+      let Δ := firstModeVerticalDelta
+        (q:ℝ) a b u h R lam d ε
+        (sideSign tip) χ (ε^8+s)
+
+      0<s ∧
+
+      s∈A.support ∧
+
+      A.point s=w ∧
+
+      orient*(A.tangent s).im=1 ∧
+
+      ∃ Hp Hm : D8Row,
+
+        Tendsto H
+          (𝓝[{z : ℂ | z.re<X mid z.im}] w)
+          (𝓝 (Hp.ofLp k)) ∧
+
+        Tendsto H
+          (𝓝[{z : ℂ | X mid z.im<z.re}] w)
+          (𝓝 (Hm.ofLp k)) ∧
+
+        Hp=d8RowMul Hm (1+Δ) := by
+  intro A orient ell H mid y hy w s Δ
+  obtain ⟨hs,hsA,hPt,hSign,Hp,Hm,hJump,hBank⟩ :=
+    firstMode_native_ray_band_row_banks G D C hZ hTip hRad hOut hρ hSmall
+      hPad hWidth hOrder c HS hu hh hd ha hb₂ hDegree hR hI tip src hParent
+      circle X label i hLabel hα hβ hRow Y hAvoid hAttachY y hy
+  exact ⟨hs,hsA,hPt,hSign,Hp,Hm,(hBank k).1,(hBank k).2,hJump⟩
 
 end
 end Nuttall.DeficitII
