@@ -30,10 +30,10 @@ private theorem b72_row_coordinate_bound
     (S : Fin 2 → ℂ) (N : Mat) (k : Fin 2) :
     ‖(S ᵥ* N) k‖ ≤ (‖S 0‖+‖S 1‖)*‖N‖ := by
 
-  have he := physicalTip_row_mul_norm_le S N
-
-  rw [Matrix.linfty_opNorm_replicateRow
-    (ι:=Fin 1)] at he
+  have hrow : ‖Matrix.replicateRow (Fin 1) (S ᵥ* N)‖ =
+      ∑ j : Fin 2, ‖(S ᵥ* N) j‖ :=
+    Matrix.linfty_opNorm_replicateRow (ι := Fin 1) (S ᵥ* N)
+  have he := hrow.symm.trans_le (physicalTip_row_mul_norm_le S N)
 
   exact (Finset.single_le_sum
     (fun j _ => norm_nonneg ((S ᵥ* N) j))
@@ -91,12 +91,12 @@ theorem firstMode_upper_vertical_node_H_and_flux
     (hI : Integrable
       (firstModeSourceDensity q p a b d ε χ c))
     {ι : Type*} {l : Filter ι}
-    {rad α β : ι → ℝ} {span : ℝ}
+    {rad α β : ι → ℝ} {arcSpan : ℝ}
     (pole : ℂ)
     (hPole : (G.E true).outRay 0≠pole)
     (hRadius : Tendsto rad l (𝓝 0))
     (hPositive : ∀ᶠ i in l, 0<rad i)
-    (hSpan : ∀ᶠ i in l, |β i-α i|≤span)
+    (hSpan : ∀ᶠ i in l, abs (β i - α i) ≤ arcSpan)
     (hOff : ∀ᶠ i in l, ∀ θ∈uIoc (α i) (β i),
       circleMap ((G.E true).outRay 0) (rad i) θ
         ∉range (physicalMomentPoint a b χ)) :

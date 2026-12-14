@@ -250,7 +250,7 @@ theorem c86_monic_upper_right_circle_banks
         (stop.E false).chart.tip‖)
 
     (hUC : stop.Q.U<stop.Q.C₁)
-    (hClip : stop.Q.C₁*e^8≤stop.Q.S)
+    (hClip : stop.Q.C₁ * e^8 ≤ stop.Q.S)
 
     (src : D8StoppedArcIndex
       stop.E stop.N stop.R)
