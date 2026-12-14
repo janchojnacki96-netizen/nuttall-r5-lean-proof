@@ -116,7 +116,7 @@ theorem firstMode_lower_circle_local_dispatch
       ∀ᶠ z in 𝓝 w,
         ‖G.F false z‖<G.Q.C₁*ε^8 :=
     hFC.norm.tendsto.eventually
-      (Ioi_mem_nhds hModel)
+      (Iio_mem_nhds hModel)
 
   have hNorm : Continuous
       (fun z : ℂ =>

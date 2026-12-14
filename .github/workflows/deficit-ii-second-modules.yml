@@ -20,15 +20,21 @@ jobs:
           - lane: BB63
             module: Nuttall.DeficitIIFirstModeUpperLeftCircleBanks
             declarations: Nuttall.DeficitII.firstMode_upper_left_circle_ordinary_banks
-          - lane: DD64
-            module: Nuttall.DeficitIIPhysicalBetaQuarterLimit
-            declarations: Nuttall.DeficitII.d64_exterior_quarter_ratio Nuttall.DeficitII.d64_physical_beta_quarter_limit
           - lane: BB64
             module: Nuttall.DeficitIIFirstModeLowerCircleLocalDispatch
             declarations: Nuttall.DeficitII.firstMode_lower_circle_local_dispatch
           - lane: CC70
             module: Nuttall.DeficitIIFirstModeUpperShortTestBudget
             declarations: Nuttall.DeficitII.c70_test_budget_of_length Nuttall.DeficitII.c70_native_upper_short_test_budget
+          - lane: DD64
+            module: Nuttall.DeficitIIPhysicalBetaQuarterLimit
+            declarations: Nuttall.DeficitII.d64_exterior_quarter_ratio Nuttall.DeficitII.d64_physical_beta_quarter_limit
+          - lane: CC71
+            module: Nuttall.DeficitIIFirstModeLowerShortGeometry
+            declarations: Nuttall.DeficitII.c71_uniform_lower_tip_room Nuttall.DeficitII.c71_native_lower_short_geometry
+          - lane: DD65
+            module: Nuttall.DeficitIIPhysicalBetaDerivativeLimit
+            declarations: Nuttall.DeficitII.d65_exterior_derivative_scaled Nuttall.DeficitII.d65_physical_beta_derivative_limit
     steps:
       - uses: actions/checkout@v4
         with:

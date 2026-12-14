@@ -396,7 +396,11 @@ theorem d64_physical_beta_quarter_limit
 
     dsimp only [F,J,x]
 
-    simp [c18Params, tempoJointH_literal]
+    have hHs : tempoJointH (c18Params S.a S.b S.u S.h S.R i.e, ζ^2) =
+        tempoSaddleH S.a S.b S.u S.h S.R i.e (ζ^2) :=
+      tempoJointH_literal S.a S.b S.u S.h S.R i.e (ζ^2)
+    rw [hHs]
+    simp [c18Params]
 
   have H := hBall (mem_ball.mp hx)
 

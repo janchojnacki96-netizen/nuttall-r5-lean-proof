@@ -117,7 +117,7 @@ theorem c70_test_budget_of_length
           (∑ i, (volume : Measure ℝ).real
             (A i).support)) := by
 
-      rw [Finset.mul_sum]
+      simp only [Finset.mul_sum]
 
     _ ≤ _ := by
 

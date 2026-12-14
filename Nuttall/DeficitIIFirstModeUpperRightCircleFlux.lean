@@ -378,8 +378,8 @@ theorem firstMode_upper_right_circle_band_flux
       Hminus s =
       (if 0<orient*τ then Hout (A.point s) else Hin (A.point s))
     rcases hCircle true with he|he
-    · simp [Hplus,Hminus,reverse,hOrient,he,hτOne]
-    · simp [Hplus,Hminus,reverse,hOrient,he,hτOne])
+    · norm_num [Hplus,Hminus,reverse,hOrient,he,hτOne]
+    · norm_num [Hplus,Hminus,reverse,hOrient,he,hτOne])
 
   -- B34 identifies the two actual extendFrom
   -- values with the distinct B61 banks.

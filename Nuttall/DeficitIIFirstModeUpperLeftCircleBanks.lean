@@ -154,7 +154,7 @@ theorem firstMode_upper_left_circle_ordinary_banks
   have hNear :
       ∀ᶠ y : ℝ in 𝓝 w.im,
         ‖cartPoint (X y) y-
-          (G.E true).chart.tip‖=(G.E true).ρ :=
+          (G.E true).chart.tip‖=(G.E true).ρ := by
     have hI : ∀ᶠ y : ℝ in 𝓝 w.im, y ∈ Ioo lo hi :=
       Ioo_mem_nhds hwY.1 hwY.2
     exact hI.mono (fun y hy => hSphere y hy)
