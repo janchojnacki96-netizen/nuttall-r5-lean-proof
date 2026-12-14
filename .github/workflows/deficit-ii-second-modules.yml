@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD105
-            module: Nuttall.DeficitIISameRankEvenTuningAmplitude
-            declarations: Nuttall.DeficitII.d105_same_rank_even_tuning_with_amplitude
+          - lane: BB95
+            module: Nuttall.DeficitIIFirstModeIntegerGaugeAnalytic
+            declarations: Nuttall.DeficitII.firstMode_exp_localG_analyticAt_integer Nuttall.DeficitII.firstMode_physical_outer_exp_analyticAt_integer
     steps:
       - uses: actions/checkout@v4
         with:
