@@ -20,9 +20,9 @@ jobs:
           - lane: CC84
             module: Nuttall.DeficitIIFirstModeMonicMatrixInfinity
             declarations: Nuttall.DeficitII.c84_actual_cd_matrix_tendsto_one
-          - lane: DD73
-            module: Nuttall.DeficitIISaddleMassDiagonalError
-            declarations: Nuttall.DeficitII.d73_curvature_remainder Nuttall.DeficitII.d73_physical_mass_diagonal_error
+          - lane: CC85
+            module: Nuttall.DeficitIIFirstModeStoppedMatrixInfinity
+            declarations: Nuttall.DeficitII.c85_stopped_far_none Nuttall.DeficitII.c85_stopped_matrix_eq_outer Nuttall.DeficitII.c85_stopped_cd_matrix_tendsto_one
     steps:
       - uses: actions/checkout@v4
         with:

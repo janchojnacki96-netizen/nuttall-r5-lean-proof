@@ -204,7 +204,7 @@ private theorem c84_cd_polynomial_limits
   refine ⟨?_,?_⟩
 
   · simpa only [c81CDPolynomial,
-      if_pos rfl] using hUp
+      if_pos rfl, if_true] using hUp
 
   · have H :=
       (tendsto_const_nhds
@@ -374,8 +374,8 @@ theorem c84_actual_cd_matrix_tendsto_one
     unfold A B
 
     rw [← Complex.exp_add,
-      show (q:ℂ)*ell/2-
-        (q:ℂ)*(ell/2) = 0 by ring,
+      show (q:ℂ)*ell/2+
+        -(q:ℂ)*(ell/2) = 0 by ring,
       Complex.exp_zero]
 
   have hAeq :
@@ -519,7 +519,7 @@ theorem c84_actual_cd_matrix_tendsto_one
           (fun w => A*(P 0 w/T w))
           F (𝓝 1) := by
 
-      simpa only [one_div,
+      simpa only [Pi.div_apply, one_div,
         mul_inv_cancel₀ hA] using H
 
     refine H'.congr' ?_
@@ -544,7 +544,7 @@ theorem c84_actual_cd_matrix_tendsto_one
           (fun w => B*(P 1 w/T w))
           F (𝓝 0) := by
 
-      simpa only [zero_div,mul_zero] using H
+      simpa only [Pi.div_apply,zero_div,mul_zero] using H
 
     refine H'.congr' ?_
 

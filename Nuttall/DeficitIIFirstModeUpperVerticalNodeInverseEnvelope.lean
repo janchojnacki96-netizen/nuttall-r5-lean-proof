@@ -1,5 +1,6 @@
 import Nuttall.DeficitIIFirstModeUpperShortVerticalCommonBanks
 import Nuttall.DeficitIActualOutgoingVerticalChartRadiusSq
+import Nuttall.DeficitIIFirstModeExteriorAnalytic
 import Mathlib.Analysis.Matrix.Normed
 
 namespace Nuttall.DeficitII
@@ -102,8 +103,8 @@ theorem firstMode_upper_vertical_node_inverse_envelope
 
   have hNorm : ‖w₀-cartPoint a b‖=ε^8 := by
     rw [hw₀,←hCart,add_sub_cancel_left]
-    simp [norm_mul,Complex.norm_real,Real.norm_eq_abs,
-      abs_of_pos hρ]
+    rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real,
+      Real.norm_eq_abs, abs_of_pos hρ]
 
   have hwR : w₀∈ball (cartPoint a b) G.Q.R := by
     rw [mem_ball,dist_eq_norm,hNorm]
@@ -132,8 +133,7 @@ theorem firstMode_upper_vertical_node_inverse_envelope
     have hc : DifferentiableOn ℂ chart
         (ball (cartPoint a b) G.Q.R) :=
       fun z hz =>
-        ((C.forward z (ball_subset_closedBall hz)).1
-          .differentiableAt).differentiableWithinAt
+        ((C.forward z (ball_subset_closedBall hz)).1.differentiableAt).differentiableWithinAt
     exact hc.analyticOnNhd isOpen_ball w₀ hwR
 
   have hIm : w₀.im≠0 := by
