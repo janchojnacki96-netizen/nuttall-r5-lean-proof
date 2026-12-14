@@ -64,7 +64,7 @@ theorem d97_literal_window_mass_conj
     · simp [w, c13Vertical, cartPoint, Complex.add_re, Complex.mul_re]
     · simp [w, c13Vertical, cartPoint, Complex.add_im, Complex.mul_im]
       <;> ring
-  have hw := d95_literal_C13_weight_conj q p hq he hu hb
+  have hw := d95_literal_C13_weight_conj q p (h:=h) (R:=R) hq he hu hb
     (show w.im ≠ 0 by linarith only [hy,hb])
     (hre.symm ▸ hx) hp hχ ha hb'
   have hj : conj (Complex.I / tempoContourDen) = Complex.I / tempoContourDen :=
@@ -73,7 +73,12 @@ theorem d97_literal_window_mass_conj
   change Complex.I * c13RHWeight q e φ (c13Vertical (cartPoint x (-y)) s) /
     tempoContourDen = conj (Complex.I * c13RHWeight q e φ w / tempoContourDen)
   rw [hv, show c13RHWeight q e φ (conj w) = conj (c13RHWeight q e φ w) from hw]
-  rw [mul_div_right_comm, mul_div_right_comm, map_mul, hj]
+  let V := c13RHWeight q e φ w
+  change Complex.I * conj V / tempoContourDen = conj (Complex.I * V / tempoContourDen)
+  calc
+    _ = (Complex.I / tempoContourDen) * conj V := by ring
+    _ = conj ((Complex.I / tempoContourDen) * V) := by rw [map_mul, hj]
+    _ = _ := by congr 1 <;> ring
 
 end
 
