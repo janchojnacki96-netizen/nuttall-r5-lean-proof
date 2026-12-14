@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD95
-            module: Nuttall.DeficitIISaddleGaussianPhysicalReflection
-            declarations: Nuttall.DeficitII.d95_literal_G_conj Nuttall.DeficitII.d95_literal_C13_weight_conj
+          - lane: DD96
+            module: Nuttall.DeficitIISaddleGaussianUpperPhysicalAmplitude
+            declarations: Nuttall.DeficitII.d96_amplitude_on_literal_upper_window
     steps:
       - uses: actions/checkout@v4
         with:
