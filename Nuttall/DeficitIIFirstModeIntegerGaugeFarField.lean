@@ -65,7 +65,7 @@ theorem firstMode_physical_outer_exp_eventually_analytic
       · rw [h₁,hL]
       by_cases h₂ : w.im = b
       · rw [h₂,hR]
-      exact (hχ _ ⟨lt_of_le_of_ne hcut.1.1 h₁.symm,lt_of_le_of_ne hcut.1.2 h₂⟩).le
+      exact (hχ _ ⟨lt_of_le_of_ne hcut.1.1 (fun e => h₁ e.symm),lt_of_le_of_ne hcut.1.2 h₂⟩).le
     exact hw ⟨hcut.1,by rw [hcut.2]; exact ha,hcut.2.le⟩
   have hNear : ∀ᶠ w in cocompact ℂ, ‖v w‖ < 1 := by
     have hBall : ball (0:ℂ) 1 ∈ 𝓝 (0:ℂ) := ball_mem_nhds _ zero_lt_one

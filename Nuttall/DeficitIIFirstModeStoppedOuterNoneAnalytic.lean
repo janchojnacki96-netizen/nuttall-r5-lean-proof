@@ -115,8 +115,10 @@ theorem firstModeStoppedH_outer_none_analyticAt
   have hS (i : Fin 2) : AnalyticAt ℂ
       (fun z => firstModeLensRow none q p a b u h R lam d ε χ c ell z i) w := by
     fin_cases i
-    · simpa [firstModeLensRow, firstModeNormalizedRow, physicalSLensCoefficient, E, Y₁, Y₂]
-        using hY₁.div hE hE₀
+    · have hDiv : AnalyticAt ℂ (fun z => Y₁ z/E z) w :=
+        (hY₁.div hE hE₀).congr (Filter.Eventually.of_forall fun _ => rfl)
+      simpa [firstModeLensRow, firstModeNormalizedRow, physicalSLensCoefficient, E, Y₁, Y₂]
+        using hDiv
     · exact hY₂.mul hE
   have hRaw : AnalyticAt ℂ (fun z => (firstModeLipRawRow q p a b u h R lam d ε χ c ell none z).ofLp j) w := by
     simp only [firstModeLipRawRow,WithLp.ofLp_toLp,Matrix.vecMul_apply_eq_sum,Fin.sum_univ_two]
