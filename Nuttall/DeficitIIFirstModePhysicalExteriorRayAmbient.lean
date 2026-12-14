@@ -70,10 +70,10 @@ theorem firstMode_stopped_H_ambient_on_physical_outRay
   have hy : b < v.im ∨ v.im < -b := by
     cases tip
     · right
-      simp only [LensHorizontalOverlap.sideSign] at hIm
+      norm_num [LensHorizontalOverlap.sideSign] at hIm
       linarith only [hIm, hr.1, hs]
     · left
-      simp only [LensHorizontalOverlap.sideSign] at hIm
+      norm_num [LensHorizontalOverlap.sideSign] at hIm
       linarith only [hIm, hr.1, hs]
   have hv : cartPoint a v.im = v := by
     apply Complex.ext
