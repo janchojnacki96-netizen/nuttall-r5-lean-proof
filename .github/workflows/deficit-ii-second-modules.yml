@@ -14,15 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC86
-            module: Nuttall.DeficitIIFirstModeMonicUpperRightCircle
-            declarations: Nuttall.DeficitII.c86_lens_calibrated_eq_parity_upper Nuttall.DeficitII.c86_stopped_calibrated_eq_parity_upper Nuttall.DeficitII.c86_monic_upper_right_circle_banks
           - lane: BB73
             module: Nuttall.DeficitIIFirstModeUpperVerticalNodeAtlasCap
             declarations: Nuttall.DeficitII.firstMode_upper_vertical_node_atlas_cap
-          - lane: CC87
-            module: Nuttall.DeficitIIFirstModeMonicUpperNativeRay
-            declarations: Nuttall.DeficitII.c87_calibrated_vertical_coefficient Nuttall.DeficitII.c87_monic_upper_native_ray_banks
+          - lane: BB74
+            module: Nuttall.DeficitIIFirstModeLowerVerticalNodeInverseEnvelope
+            declarations: Nuttall.DeficitII.firstMode_lower_vertical_node_inverse_envelope
+          - lane: CC88
+            module: Nuttall.DeficitIIFirstModeMonicOldKBanks
+            declarations: Nuttall.DeficitII.c88_calibrated_two_sheet_core Nuttall.DeficitII.c88_opened_K_calibrated_banks Nuttall.DeficitII.c88_monic_exterior_K_common_banks
+          - lane: AA70
+            module: Nuttall.DeficitIIPhysicalD9WindowBudget
+            declarations: Nuttall.DeficitII.firstMode_d9_budget_on_window
     steps:
       - uses: actions/checkout@v4
         with:
