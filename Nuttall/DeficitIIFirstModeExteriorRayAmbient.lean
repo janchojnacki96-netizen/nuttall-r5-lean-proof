@@ -80,8 +80,8 @@ theorem firstMode_stopped_H_ambient_at_regular_exterior_ray
       exact (him.eventually (Iio_mem_nhds hB)).mono (fun _ hz hh => (not_le_of_gt hz) hh.1.le)
   obtain ⟨side,t,ht,hside⟩ : ∃ (side : Bool) (t : ℝ), 0<t ∧ y=(if side then b+t else -b-t) := by
     rcases hy with h|h
-    · exact ⟨true,y-b,by linarith only [h],by simp; ring⟩
-    · exact ⟨false,-b-y,by linarith only [h],by simp; ring⟩
+    · exact ⟨true,y-b,by linarith only [h],by simp <;> ring⟩
+    · exact ⟨false,-b-y,by linarith only [h],by simp <;> ring⟩
   have hBanks := firstMode_vertical_Y₂_ordinary_banks
     (q:=q) (t:=t) coef side hb hd ht hχ hEnds hg
   have hW : w=cartPoint a (if side then b+t else -b-t) := by dsimp [w]; rw [hside]
