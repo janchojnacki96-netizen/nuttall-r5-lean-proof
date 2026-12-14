@@ -151,7 +151,7 @@ theorem d65_physical_beta_derivative_limit
       (d60WindowFilter t₀ center)
       (𝓝 ((1/(4*B^2):ℝ):ℂ)) := by
 
-  have hBc : (B:ℂ) ≠ 0 :=
+  have hBc : ((B : ℝ) : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr c10_B_pos.ne'
 
   -- The regular D17 multiplier at the base.
@@ -207,7 +207,7 @@ theorem d65_physical_beta_derivative_limit
     continuous_snd.continuousAt
 
   have hDen0 :
-      2*(B:ℂ)^2*
+      2*((B : ℝ) : ℂ)^2*
         (2*tempoJointBase.1 1+
           tempoJointBase.2^2) ≠ 0 := by
 

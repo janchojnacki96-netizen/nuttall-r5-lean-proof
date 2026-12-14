@@ -153,7 +153,7 @@ theorem firstMode_lower_circle_local_dispatch
   · -- The literal lower inner evaluator.
 
     simp only [firstModeStoppedH,
-      hRad false,if_pos hIn,if_false,
+      hRad false,if_pos hIn, Bool.false_ne_true, if_false,
       Hin,S,PL,PU,φ]
 
   · -- Outside both actual disks.
