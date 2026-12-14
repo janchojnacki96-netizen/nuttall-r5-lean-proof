@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB93
-            module: Nuttall.DeficitIIFirstModeFixedSquareWallLimit
-            declarations: Nuttall.DeficitII.firstMode_fixed_square_wall_limit
+          - lane: DD92
+            module: Nuttall.DeficitIISaddleGaussianRemainderFromAction
+            declarations: Nuttall.DeficitII.d92_c13_remainder_exact Nuttall.DeficitII.eventually_d92_literal_c13_remainder
     steps:
       - uses: actions/checkout@v4
         with:
