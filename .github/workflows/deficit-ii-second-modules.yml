@@ -24,6 +24,9 @@ jobs:
           - lane: BB137
             module: Nuttall.DeficitIIFirstModePhysicalUpperAiryAnalytic
             declarations: Nuttall.DeficitII.firstMode_upper_P_analytic_and_unit_off_original_and_internal
+          - lane: BB134
+            module: Nuttall.DeficitIIFirstModeFixedSectorAnalytic
+            declarations: Nuttall.DeficitII.firstMode_fixed_sector_parametrix_analyticAt Nuttall.DeficitII.firstModeOuterUnit_value_analyticAt Nuttall.DeficitII.firstModeHalfWeightUnit_entries_analyticAt
     steps:
       - uses: actions/checkout@v4
         with:

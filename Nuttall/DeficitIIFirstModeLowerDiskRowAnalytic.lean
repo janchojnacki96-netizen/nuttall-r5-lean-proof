@@ -60,7 +60,7 @@ theorem firstMode_stopped_H_lower_entry_analyticAt_of_reflected_firstMode_P
     ((continuous_id.sub continuous_const).norm.continuousAt.tendsto).eventually (Ioi_mem_nhds hOther)
   apply hRow.congr
   filter_upwards [hReg,hDiskN,hOtherN] with z hzR hzIn hzOut
-  simp only [firstModeStoppedH,hzIn,if_true,if_false,WithLp.ofLp_toLp,hzR,S,P,PU,φ]
+  simp only [firstModeStoppedH,hzIn,if_true,Bool.false_eq_true,if_false,WithLp.ofLp_toLp,hzR,S,P,PU,φ]
 
 end
 end Nuttall.DeficitII

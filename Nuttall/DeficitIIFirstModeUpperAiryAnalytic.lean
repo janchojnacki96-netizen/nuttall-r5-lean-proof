@@ -68,7 +68,9 @@ theorem firstMode_upperCircleValue_analyticAt_regular
     change P0 z = d7ShiftExit (decide (W z))
       (d7PhysicalParametrix (firstModeOuterUnit a b d χ z) (firstModeHalfWeightUnit d z)
         (d7CircleTableSector (chart z).arg) (ζ z) (chart z).arg) (c z)
-    simp only [P0,hzW,hs,base,hArgZ,sector]
+    change d7CircleTableSector (chart z).arg = sector at hs
+    change W z ↔ W w at hzW
+    simp only [P0,hzW,base,hArgZ,hs]
   have hBase : (∀ i j : Fin 2, AnalyticAt ℂ (fun z => base z i j) w) ∧ IsUnit (base w) :=
     firstMode_fixed_sector_parametrix_analyticAt sector hChart HS hoff hd hDom hζSlit
   have hPref : AnalyticAt ℂ (firstModePrefactor d) w := by
