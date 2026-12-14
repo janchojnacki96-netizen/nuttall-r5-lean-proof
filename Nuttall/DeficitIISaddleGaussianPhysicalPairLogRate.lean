@@ -102,7 +102,7 @@ theorem eventually_d104_literal_pair_log_rate
   have hρ1 : ρ ≤ 1 := by
     have hScaleEq : c13Scale (q:ℝ) = ((q:ℝ)^(1/5:ℝ))⁻¹ := by
       unfold c13Scale
-      rw [show (-1/5:ℝ) = -(1/5:ℝ) by ring, Real.rpow_neg hqR.le]
+      rw [Real.rpow_neg hqR.le]
     change T*(Real.log (q:ℝ)^3/(q:ℝ)^(1/5:ℝ)) < 1 at hSmall
     unfold ρ ℓ
     rw [div_eq_mul_inv, ← mul_assoc] at hSmall
