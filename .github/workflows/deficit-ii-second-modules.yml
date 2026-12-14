@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB112
-            module: Nuttall.DeficitIIFirstModeOutsideDisksAmbient
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_outside_both_disks
-          - lane: BB113
-            module: Nuttall.DeficitIIFirstModeExteriorKOrdinaryBanks
-            declarations: Nuttall.DeficitII.firstMode_stopped_exterior_K_ordinary_banks
+          - lane: BB114
+            module: Nuttall.DeficitIIFirstModeRealOuterNoneAnalytic
+            declarations: Nuttall.DeficitII.firstMode_outer_exponential_analyticAt_real_off_cut Nuttall.DeficitII.firstMode_stopped_H_outer_none_analyticAt_real
     steps:
       - uses: actions/checkout@v4
         with:
