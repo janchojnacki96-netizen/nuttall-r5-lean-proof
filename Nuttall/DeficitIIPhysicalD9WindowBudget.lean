@@ -42,7 +42,11 @@ theorem firstMode_d9_budget_on_window
     exact hL.trans (mul_le_mul_of_nonneg_left hMon (by positivity))
   · rw [h12]
     convert hV using 1 <;> ring
-  · apply (mul_le_mul_right₀ (pow_pos he N)).mp
+  · by_contra! hBad
+    apply (not_lt_of_ge (show (2 * Real.sqrt 2 * C8 i *
+      d9JumpConstant (Ap i) (Am i) (BL i) (BV i)) * i.e^N ≤
+        ((i.q:ℝ)*i.e^32)*i.e^N from ?_))
+      (mul_lt_mul_of_pos_right hBad (pow_pos he N))
     calc
       _ ≤ K := hp
       _ ≤ (i.q:ℝ)*i.e^(32+N) := hbig

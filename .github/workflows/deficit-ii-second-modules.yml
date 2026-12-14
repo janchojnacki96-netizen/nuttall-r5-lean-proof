@@ -14,18 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB73
-            module: Nuttall.DeficitIIFirstModeUpperVerticalNodeAtlasCap
-            declarations: Nuttall.DeficitII.firstMode_upper_vertical_node_atlas_cap
-          - lane: BB74
-            module: Nuttall.DeficitIIFirstModeLowerVerticalNodeInverseEnvelope
-            declarations: Nuttall.DeficitII.firstMode_lower_vertical_node_inverse_envelope
-          - lane: CC88
-            module: Nuttall.DeficitIIFirstModeMonicOldKBanks
-            declarations: Nuttall.DeficitII.c88_calibrated_two_sheet_core Nuttall.DeficitII.c88_opened_K_calibrated_banks Nuttall.DeficitII.c88_monic_exterior_K_common_banks
           - lane: AA70
             module: Nuttall.DeficitIIPhysicalD9WindowBudget
             declarations: Nuttall.DeficitII.firstMode_d9_budget_on_window
+          - lane: BB75
+            module: Nuttall.DeficitIIFirstModeLowerCircleVerticalNodeEnvelope
+            declarations: Nuttall.DeficitII.firstMode_lower_circle_vertical_node_envelope
+          - lane: DD75R
+            module: Nuttall.DeficitIISaddleWindowRootPositive
+            declarations: Nuttall.DeficitII.d75_window_root_positive Nuttall.DeficitII.d75_vertical_local_coordinate
     steps:
       - uses: actions/checkout@v4
         with:
