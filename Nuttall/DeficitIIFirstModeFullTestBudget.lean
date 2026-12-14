@@ -80,9 +80,8 @@ theorem c75_family_weight_le
   rw [hExact]
 
   exact div_le_div_of_nonneg_right
-    (by simpa using
-      pow_le_pow_left₀ he.le he₁
-        (c75ShiftedPower f))
+    (by
+      simpa only [one_pow] using (pow_le_pow_left₀ he.le he₁ (c75ShiftedPower f)))
     (pow_nonneg he.le 3)
 
 /-- Exact two-bank norm identity.
