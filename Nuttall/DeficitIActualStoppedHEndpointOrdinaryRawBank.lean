@@ -23,14 +23,10 @@ theorem lensTurnAngleAtSq_continuousAt_pos (ρ c₁ C₁ : ℝ) {t : ℝ} (ht : 
   exact continuousAt_const.sub
     (((continuousAt_const.sub hC).mul continuousAt_const).add (hC.mul hArc))
 
-/-- An admitted, strictly exterior non-seam endpoint point has an
-ordinary fixed raw-bank germ once the two true angular boundaries
-have been excluded. This uses the exact actual selector. -/
-theorem actual_stopped_H_endpoint_eventually_fixed_raw_bank
+/-- At a strict admitted endpoint the geometric branch is locally fixed away from the actual angular boundaries. -/
+theorem d8ActualStoppedOuterLensLabel_eventually_fixed_endpoint
     (E : Bool → CauchyLensEndpointAssemblyData) (Q : Scales) (F : Bool → ℂ → ℂ)
-    (tip : Bool) (q p : ℕ) (a b u h R lam d ε ρ : ℝ) (χ : ℝ → ℝ)
-    (coef : Fin p → ℂ) (ell : ℂ) {w : ℂ}
-    (hD : ∀ t : Bool, (E t).ρ < ‖w-(E t).chart.tip‖)
+    (tip : Bool) (ρ : ℝ) (χ : ℝ → ℝ) {w : ℂ}
     (hOrder : d8ActualStoppedLensSeam E Q false ≤ d8ActualStoppedLensSeam E Q true)
     (hHeight : if tip then d8ActualStoppedLensSeam E Q true < w.im
       else w.im < d8ActualStoppedLensSeam E Q false)
@@ -38,11 +34,9 @@ theorem actual_stopped_H_endpoint_eventually_fixed_raw_bank
     (hF : ContinuousAt (F tip) w) (hSlit : F tip w ∈ Complex.slitPlane)
     (hPlus : (F tip w).arg ≠ lensTurnAngleAtSq ρ Q.c₁ Q.C₁ (‖F tip w‖^2))
     (hMinus : (F tip w).arg ≠ -lensTurnAngleAtSq ρ Q.c₁ Q.C₁ (‖F tip w‖^2)) :
-    let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ coef ell
-    let raw := d8ActualMellinLipRawRow q p a b u h R lam d ε χ coef ell
     let lab := endpointTwoLipAngularRegion tip (lensTurnAngleAtSq ρ Q.c₁ Q.C₁) (F tip w)
-    ∀ᶠ z in 𝓝 w, H z = raw lab z := by
-  intro H raw lab
+    ∀ᶠ z : ℂ in 𝓝 w, d8ActualStoppedOuterLensLabel E Q ρ F χ z = lab := by
+  intro lab
   classical
   let T := lensTurnAngleAtSq ρ Q.c₁ Q.C₁
   have hG : ∀ᶠ z : ℂ in 𝓝 w, d8ActualStoppedEndpointChartRegion E Q F tip z := by
@@ -56,8 +50,6 @@ theorem actual_stopped_H_endpoint_eventually_fixed_raw_bank
     cases tip
     · exact Complex.continuous_im.continuousAt.tendsto.eventually (Iio_mem_nhds hHeight)
     · exact Complex.continuous_im.continuousAt.tendsto.eventually (Ioi_mem_nhds hHeight)
-  have hD' (t : Bool) : ∀ᶠ z : ℂ in 𝓝 w, (E t).ρ < ‖z-(E t).chart.tip‖ :=
-    ((continuous_id.sub continuous_const).norm.continuousAt.tendsto).eventually (Ioi_mem_nhds (hD t))
   let A : ℂ → ℝ := fun z => (F tip z).arg
   let B : ℂ → ℝ := fun z => T (‖F tip z‖^2)
   have hA : ContinuousAt A w := (Complex.continuousAt_arg hSlit).comp hF
@@ -79,25 +71,50 @@ theorem actual_stopped_H_endpoint_eventually_fixed_raw_bank
         fun z hz => iff_of_true (sub_neg.mp hz) hh
     · exact ((hR.sub hL).tendsto.eventually (Iio_mem_nhds (sub_neg.mpr hh))).mono
         fun z hz => iff_of_false (not_lt_of_gt (sub_neg.mp hz)) (not_lt_of_gt hh)
-  filter_upwards [hG,hDir,hD' false,hD' true,cmp hB hA hPlus.symm,cmp hA hNB hMinus]
-    with z hZ hzY h₀ h₁ hUp hDown
-  have hOut : ∀ t : Bool, (E t).ρ ≤ ‖z-(E t).chart.tip‖ := by
-    intro t
-    cases t
-    · exact h₀.le
-    · exact h₁.le
-  have hEq := d8ActualStoppedH_outer E Q F q p a b u h R lam d ε ρ χ coef ell hOut
-  change H z = raw (d8ActualStoppedOuterLensLabel E Q ρ F χ z) z at hEq
-  rw [hEq, d8ActualStoppedOuterLensLabel_endpoint E Q F ρ χ tip hOrder hzY hZ]
+  filter_upwards [hG,hDir,cmp hB hA hPlus.symm,cmp hA hNB hMinus]
+    with z hZ hzY hUp hDown
+  rw [d8ActualStoppedOuterLensLabel_endpoint E Q F ρ χ tip hOrder hzY hZ]
   change (B z < A z ↔ B w < A w) at hUp
   change (A z < Bneg z ↔ A w < Bneg w) at hDown
   have hLab : endpointTwoLipAngularRegion tip T (F tip z) = lab := by
     change (if B z < A z then some tip else if A z < Bneg z then some (!tip) else none) =
       (if B w < A w then some tip else if A w < Bneg w then some (!tip) else none)
     simp only [hUp,hDown]
-  exact congrArg (fun tag => raw tag z) hLab
+  exact hLab
 
-end
+/-- An admitted, strictly exterior non-seam endpoint point has an
+ordinary fixed raw-bank germ once the two true angular boundaries
+have been excluded. This uses the exact actual selector. -/
+theorem actual_stopped_H_endpoint_eventually_fixed_raw_bank
+    (E : Bool → CauchyLensEndpointAssemblyData) (Q : Scales) (F : Bool → ℂ → ℂ)
+    (tip : Bool) (q p : ℕ) (a b u h R lam d ε ρ : ℝ) (χ : ℝ → ℝ)
+    (coef : Fin p → ℂ) (ell : ℂ) {w : ℂ}
+    (hD : ∀ t : Bool, (E t).ρ < ‖w-(E t).chart.tip‖)
+    (hOrder : d8ActualStoppedLensSeam E Q false ≤ d8ActualStoppedLensSeam E Q true)
+    (hHeight : if tip then d8ActualStoppedLensSeam E Q true < w.im
+      else w.im < d8ActualStoppedLensSeam E Q false)
+    (hIn : d8ActualStoppedEndpointChartRegion E Q F tip w)
+    (hF : ContinuousAt (F tip) w) (hSlit : F tip w ∈ Complex.slitPlane)
+    (hPlus : (F tip w).arg ≠ lensTurnAngleAtSq ρ Q.c₁ Q.C₁ (‖F tip w‖^2))
+    (hMinus : (F tip w).arg ≠ -lensTurnAngleAtSq ρ Q.c₁ Q.C₁ (‖F tip w‖^2)) :
+    let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ coef ell
+    let raw := d8ActualMellinLipRawRow q p a b u h R lam d ε χ coef ell
+    let lab := endpointTwoLipAngularRegion tip (lensTurnAngleAtSq ρ Q.c₁ Q.C₁) (F tip w)
+    ∀ᶠ z in 𝓝 w, H z = raw lab z := by
+  intro H raw lab
+  have hTag := d8ActualStoppedOuterLensLabel_eventually_fixed_endpoint
+    E Q F tip ρ χ hOrder hHeight hIn hF hSlit hPlus hMinus
+  have hD' (t : Bool) : ∀ᶠ z : ℂ in 𝓝 w, (E t).ρ < ‖z-(E t).chart.tip‖ :=
+    ((continuous_id.sub continuous_const).norm.continuousAt.tendsto).eventually (Ioi_mem_nhds (hD t))
+  filter_upwards [hTag,hD' false,hD' true] with z hLab h0 h1
+  have hOut (t : Bool) : (E t).ρ ≤ ‖z-(E t).chart.tip‖ := by
+    cases t
+    · exact h0.le
+    · exact h1.le
+  have hEq := d8ActualStoppedH_outer E Q F q p a b u h R lam d ε ρ χ coef ell hOut
+  change H z = raw (d8ActualStoppedOuterLensLabel E Q ρ F χ z) z at hEq
+  rw [hEq,hLab]
+
 end Nuttall.DeficitI
 
 #print axioms Nuttall.DeficitI.lensTurnAngleAtSq_continuousAt_pos
