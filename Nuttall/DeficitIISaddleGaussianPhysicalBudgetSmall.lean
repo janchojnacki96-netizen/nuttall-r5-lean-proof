@@ -30,7 +30,8 @@ theorem d102_physical_absolute_budget_small
   have hE2 : e₀^2 ≤ 4 := by
     have H : e₀^2 ≤ (2:ℝ)^2 :=
       pow_le_pow_left₀ he₀.le (by linarith only [heLo,heHi]) 2
-    simpa using H
+    norm_num at H
+    exact H
   have hTail' := (div_lt_iff₀ (show 0 < e^3*e₀^2 by positivity)).mp
     (Hq hq e heLo)
   have hE3 : e^3 ≤ 1 := by
