@@ -20,7 +20,7 @@ theorem d81_vertical_convex_trace
         b < (cartPoint a b + I*v).im := by
   let K : Set ℂ := {v | v.im=c.im ∧ 0 < v.re}
   have hL (v : ℂ) : (cartPoint a b+I*v).re = a-v.im := by
-    simp [Complex.add_re, Complex.mul_re, cartPoint_re]
+    simp [Complex.add_re, Complex.mul_re, cartPoint_re, sub_eq_add_neg]
   have hU (v : ℂ) : (cartPoint a b+I*v).im = b+v.re := by
     simp [Complex.add_im, Complex.mul_im, cartPoint_im]
   have hR : c.im < 0 := by

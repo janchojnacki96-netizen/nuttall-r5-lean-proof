@@ -89,4 +89,4 @@ theorem firstMode_sorted_face_completion_of_literal_row
     exact extendFrom_eq hCl hA.continuousAt.continuousWithinAt
 
 end
-end Nuttall.DeficitI
+end Nuttall.DeficitII
