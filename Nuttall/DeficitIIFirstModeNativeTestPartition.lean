@@ -250,9 +250,8 @@ theorem c74_sum_native
     _ = ∑ j : (Σ f, C74FamilyIndex stop f), F (c74NativeEquiv stop j) :=
       ((c74NativeEquiv stop).sum_comp F).symm
     _ = _ := by
-      simpa only [c74NativeEquiv] using
-        (Fintype.sum_sigma (fun j : (Σ f, C74FamilyIndex stop f) =>
-          F (c74NativeIndex stop j.1 j.2)))
+      exact Fintype.sum_sigma (fun j : (Σ f, C74FamilyIndex stop f) =>
+        F (c74NativeEquiv stop j))
 
 /-- Local off-contour receipts imply the
     global receipt through the exact partition. -/
