@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC88
-            module: Nuttall.DeficitIIFirstModeMonicOldKBanks
-            declarations: Nuttall.DeficitII.c88_calibrated_two_sheet_core Nuttall.DeficitII.c88_opened_K_calibrated_banks Nuttall.DeficitII.c88_monic_exterior_K_common_banks
-          - lane: DD75R
-            module: Nuttall.DeficitIISaddleWindowRootPositive
-            declarations: Nuttall.DeficitII.d75_window_root_positive Nuttall.DeficitII.d75_vertical_local_coordinate
-          - lane: CC89
-            module: Nuttall.DeficitIIFirstModeMonicUpperInsideKBanks
-            declarations: Nuttall.DeficitII.c89_monic_upper_inside_K_common_banks
+          - lane: BB76
+            module: Nuttall.DeficitIIFirstModeLowerVerticalNodeHEnvelope
+            declarations: Nuttall.DeficitII.firstMode_lower_vertical_node_H_envelope
     steps:
       - uses: actions/checkout@v4
         with:
