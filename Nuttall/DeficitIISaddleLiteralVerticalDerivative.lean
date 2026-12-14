@@ -8,6 +8,7 @@ open Complex Set Metric
 open Nuttall.DeficitI
 open Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.CurvedRoot
+open Nuttall.DeficitI.PhaseGraphSlope
 open scoped Topology
 
 noncomputable section
