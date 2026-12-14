@@ -4,10 +4,12 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 namespace Nuttall.DeficitII
 
 open Complex Set Filter MeasureTheory
-open Nuttall.DeficitI
+open Nuttall.DeficitI TruncatedDeformation LensCommonCollar
 open scoped Topology BigOperators Interval
 
 noncomputable section
+
+set_option autoImplicit false
 
 private theorem sum_wall_primitive_differences :
     ∀ {m : ℕ} (F : Fin (m+1) → ℂ),
