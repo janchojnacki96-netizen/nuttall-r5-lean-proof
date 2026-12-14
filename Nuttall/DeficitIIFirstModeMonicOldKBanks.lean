@@ -235,7 +235,7 @@ theorem c88_opened_K_calibrated_banks
 
     simp only [k,cartPoint_re,cartPoint_im]
 
-    exact ⟨Ioo_subset_Icc_self hy,rfl⟩
+    exact ⟨Ioo_subset_Icc_self hy,True.intro⟩
 
   have hkDom : k∈firstModeLogDomain d :=
     HS.tube_subset (HS.cut_subset hkK)
@@ -594,7 +594,7 @@ theorem c88_monic_exterior_K_common_banks
     have hOpened :=
       c88_opened_K_calibrated_banks
         (q:=q) (p:=n+1) (m:=n+2)
-        (R:=S.R) (lam:=lam) (e:=e)
+        (R:=S.R) (lam:=lam) (e:=e) (V := firstModeLogDomain d)
         c HS hu S.h_pos hd S.a_eq S.b_eq
         hRank hR hDX hDC hD₂ hIc hy
 

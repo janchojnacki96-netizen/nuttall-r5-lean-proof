@@ -90,7 +90,7 @@ theorem d75_window_root_positive
     calc
       _ ≤ |z.im*U.im| :=
         le_abs_self _
-      _ = |z.im|*|U.im| :=
+      _ = |z.im| * |U.im| :=
         abs_mul _ _
       _ ≤ z.re*|U.im| :=
         mul_le_mul_of_nonneg_right
