@@ -14,15 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB64
-            module: Nuttall.DeficitIIFirstModeLowerCircleLocalDispatch
-            declarations: Nuttall.DeficitII.firstMode_lower_circle_local_dispatch
           - lane: BB65
             module: Nuttall.DeficitIIFirstModeLowerRightCircleBanks
             declarations: Nuttall.DeficitII.firstMode_lower_right_circle_ordinary_banks
-          - lane: CC72
-            module: Nuttall.DeficitIIFirstModeLowerParallelTestBudget
-            declarations: Nuttall.DeficitII.c72_native_lower_parallel_test_budget
+          - lane: CC73
+            module: Nuttall.DeficitIIFirstModeSpliceTestBudget
+            declarations: Nuttall.DeficitII.c73_native_splice_test_budget
     steps:
       - uses: actions/checkout@v4
         with:

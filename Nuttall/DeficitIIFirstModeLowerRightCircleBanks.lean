@@ -168,8 +168,11 @@ theorem firstMode_lower_right_circle_ordinary_banks
       ∀ᶠ y : ℝ in 𝓝 w.im,
         ‖cartPoint (X y) y-
           (G.E false).chart.tip‖=(G.E false).ρ :=
-    (Ioo_mem_nhds hwY.1 hwY.2).mono
-      (fun y hy => hSphere y hy)
+    by
+      have hn : ∀ᶠ y : ℝ in 𝓝 w.im, y ∈ Ioo lo hi :=
+        Ioo_mem_nhds hwY.1 hwY.2
+      filter_upwards [hn] with y hy
+      exact hSphere y hy
 
   -- The genuine lower selector is locally fixed.
   -- No reflection of the source row.
@@ -218,10 +221,10 @@ theorem firstMode_lower_right_circle_ordinary_banks
     simp [PL,lowerParametrixReflection,
       d7Reflection,d7ReflectionGauge,d7EntryConj]
 
-  have hPi : ContinuousAt (fun z => (PL z)⁻¹) w :=
-    (physical_matrix_inverse_continuousAt
-      (((Matrix.isUnit_iff_isUnit_det _).1 hUnitL).ne_zero))
-        .tendsto.comp hPL.tendsto
+  have hPi : ContinuousAt (fun z => (PL z)⁻¹) w := by
+    have hInv := physical_matrix_inverse_continuousAt
+      (((Matrix.isUnit_iff_isUnit_det _).1 hUnitL).ne_zero)
+    exact hInv.comp hPL
 
   have hCut : w∉curvedCut b χ := by
     intro he
