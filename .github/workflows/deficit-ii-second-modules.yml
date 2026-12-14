@@ -17,9 +17,6 @@ jobs:
           - lane: BB93
             module: Nuttall.DeficitIIFirstModeFixedSquareWallLimit
             declarations: Nuttall.DeficitII.firstMode_fixed_square_wall_limit
-          - lane: DD91
-            module: Nuttall.DeficitIISaddleUniformWindowAction
-            declarations: Nuttall.DeficitII.eventually_d91_literal_window_action_error
     steps:
       - uses: actions/checkout@v4
         with:

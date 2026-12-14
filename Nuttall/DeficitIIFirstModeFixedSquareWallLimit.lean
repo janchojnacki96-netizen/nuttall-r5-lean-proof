@@ -45,7 +45,7 @@ theorem firstMode_fixed_square_wall_limit
   have hTT : -T ≤ T := by linarith
   have hCart (x : ℝ) : Continuous (cartPoint x) := by
     unfold cartPoint
-    exact continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
+    exact continuous_const.add (continuous_const.mul Complex.continuous_ofReal)
   have hCont (x : ℝ) (hx : x ≠ z.re)
       (h : ∀ t∈Icc (-T) T, ContinuousAt H (cartPoint x t)) :
       ContinuousOn (fun t => W (cartPoint x t)*I) (Icc (-T) T) := by
@@ -90,17 +90,23 @@ theorem firstMode_fixed_square_wall_limit
                by linarith only [(hRange i.succ).2,hd.2]⟩,
              ⟨by linarith only [(hRange i.castSucc).1,hd.2],
                by linarith only [(hRange i.succ).2,hd.1]⟩⟩
+    have hId : Tendsto (fun v : ℝ => v) (𝓝[>] (0:ℝ)) (𝓝 (0:ℝ)) :=
+      nhdsWithin_le_nhds
+    have hConstA : Tendsto (fun _ : ℝ => Y i.castSucc) (𝓝[>] (0:ℝ))
+        (𝓝 (Y i.castSucc)) := tendsto_const_nhds
+    have hConstB : Tendsto (fun _ : ℝ => Y i.succ) (𝓝[>] (0:ℝ))
+        (𝓝 (Y i.succ)) := tendsto_const_nhds
     have ha : Tendsto (fun δ : ℝ => Y i.castSucc+δ) (𝓝[>] (0:ℝ))
         (𝓝[Icc (-T) T] (Y i.castSucc)) :=
       tendsto_nhdsWithin_iff.mpr ⟨by
         simpa only [add_zero] using
-          tendsto_const_nhds.add (tendsto_id.mono_left nhdsWithin_le_nhds),
+          hConstA.add hId,
         hmem.mono fun _ hh => hh.1⟩
     have hb : Tendsto (fun δ : ℝ => Y i.succ-δ) (𝓝[>] (0:ℝ))
         (𝓝[Icc (-T) T] (Y i.succ)) :=
       tendsto_nhdsWithin_iff.mpr ⟨by
         simpa only [sub_zero] using
-          tendsto_const_nhds.sub (tendsto_id.mono_left nhdsWithin_le_nhds),
+          hConstB.sub hId,
         hmem.mono fun _ hh => hh.2⟩
     have hpa : Tendsto P (𝓝[Icc (-T) T] (Y i.castSucc)) (𝓝 (P (Y i.castSucc))) :=
       hPc _ (hRange i.castSucc)
