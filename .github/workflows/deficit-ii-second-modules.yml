@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB98
-            module: Nuttall.DeficitIIFirstModePhysicalSquareWallContinuity
-            declarations: Nuttall.DeficitII.firstModeStoppedH_eventually_continuous_on_square_walls
+          - lane: BB99
+            module: Nuttall.DeficitIIFirstModeHorizontalFluxMajorant
+            declarations: Nuttall.DeficitII.firstMode_horizontal_flux_limit_of_majorant
     steps:
       - uses: actions/checkout@v4
         with:
