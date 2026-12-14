@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB129
-            module: Nuttall.DeficitIIFirstModeSeamAnalytic
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_seam_analyticAt Nuttall.DeficitI.d8ActualStoppedOuterLensLabel_eventually_fixed_seam Nuttall.DeficitI.actual_stopped_H_seam_eventually_fixed_raw_bank
-          - lane: BB130
-            module: Nuttall.DeficitIIFirstModePhysicalSeamSelectors
-            declarations: Nuttall.DeficitII.firstMode_upperSeam_outerLabel_eq_middle Nuttall.DeficitII.firstMode_lowerSeam_outerLabel_eq_middle
+          - lane: BB131
+            module: Nuttall.DeficitIIFirstModePhysicalSeamAnalytic
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_physical_seam_analyticAt
     steps:
       - uses: actions/checkout@v4
         with:
