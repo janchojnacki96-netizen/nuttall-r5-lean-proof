@@ -16,6 +16,7 @@ open Nuttall.DeficitI.LensCommonCollar
 open Nuttall.DeficitI.LensHorizontalOverlap
 open Nuttall.DeficitI.SzegoLocalTubeBound
 open Nuttall.DeficitI.PhysicalCutClearance
+open Nuttall.DeficitI.OuterReflection
 open Nuttall.DeficitI.Airy
 open Nuttall.DeficitI.Airy.Saddle
 

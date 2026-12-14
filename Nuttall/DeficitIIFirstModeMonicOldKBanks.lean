@@ -604,7 +604,7 @@ theorem c88_monic_exterior_K_common_banks
       firstMode_K_outer_raw_common_banks
         (q:=q) (p:=n+2)
         (u:=S.u) (h:=S.h) (R:=S.R)
-        (lam:=lam) (ε:=e)
+        (lam:=lam) (ε:=e) (V := firstModeLogDomain d)
         c ell HS hy hOpened
 
     -- Restore the literal stopped selector.
