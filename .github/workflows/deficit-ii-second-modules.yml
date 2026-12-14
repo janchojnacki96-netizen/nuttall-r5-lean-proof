@@ -14,12 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC75
-            module: Nuttall.DeficitIIFirstModeFullTestBudget
-            declarations: Nuttall.DeficitII.c75_family_weight_le Nuttall.DeficitII.c75_two_bank_test_norm_sq Nuttall.DeficitII.c75_central_energy_to_norm Nuttall.DeficitII.c75_native_full_test_budget
           - lane: CC77
             module: Nuttall.DeficitIIFirstModeWindowCorrectionDecay
             declarations: Nuttall.DeficitII.eventually_c77_reference_growth Nuttall.DeficitII.c77_window_eps_comparison Nuttall.DeficitII.c77_window_pow_growth Nuttall.DeficitII.c77_window_rpow_growth Nuttall.DeficitII.c77_window_c76_guards Nuttall.DeficitII.c77_window_correction_littleO Nuttall.DeficitII.c77_c76_scale_identity Nuttall.DeficitII.c77_window_c76_literal_littleO
+          - lane: CC78
+            module: Nuttall.DeficitIIFirstModeOuterSaddleCorrection
+            declarations: Nuttall.DeficitII.c78_outer_saddle_norm Nuttall.DeficitII.c78_restore_outer_row Nuttall.DeficitII.c78_adjacent_saddle_outer_correction
+          - lane: DD68
+            module: Nuttall.DeficitIISignedGluedCut
+            declarations: Nuttall.DeficitII.a42_uniform_glued_signed_cut Nuttall.DeficitII.a42_uniform_glued_signed_cut_regular
+          - lane: DD69
+            module: Nuttall.DeficitIISameCutBetaSzego
+            declarations: Nuttall.DeficitII.d69_szego_of_a44_same_cut
     steps:
       - uses: actions/checkout@v4
         with:

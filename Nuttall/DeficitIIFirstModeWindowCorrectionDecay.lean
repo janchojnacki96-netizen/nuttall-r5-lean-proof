@@ -251,7 +251,9 @@ theorem c77_window_pow_growth
       _ = _ := by rw [mul_pow]; ring
 
   exact (le_max_right 1 b).trans
-    ((mul_le_mul_left₀ hTwo).mp H)
+    (by
+      by_contra! h
+      exact (not_lt_of_ge H) (mul_lt_mul_of_pos_left h hTwo))
 
 /-- Includes the exact fractional exponent
     required by C76, and every fixed real N. -/
@@ -416,7 +418,7 @@ theorem c77_c76_scale_identity
 
   calc
     _ = e^(12:ℝ)*e^(3/2:ℝ) := by
-      rw [Real.rpow_natCast e 12,H]
+      rw [H, show (12:ℝ) = ((12:ℕ):ℝ) by norm_num, Real.rpow_natCast]
 
     _ = _ := by
       rw [← Real.rpow_add he]

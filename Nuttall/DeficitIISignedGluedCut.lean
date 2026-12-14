@@ -2,6 +2,8 @@ import Nuttall.DeficitIISignedUniformCommonCutData
 import Nuttall.DeficitIISignedSharedSelector
 import Nuttall.DeficitIISignedCentralSlope
 import Nuttall.DeficitIISignedSharedLipschitz
+import Nuttall.DeficitIISignedGluedCutReflection
+import Nuttall.DeficitIISignedGluedCutDerivative
 import Mathlib.Tactic
 
 namespace Nuttall.DeficitII
@@ -17,6 +19,13 @@ noncomputable section
 
 set_option autoImplicit false
 
+abbrev D68CutTail (regular : Bool) (b : ℝ) (f : ℝ → ℝ)
+    (P : Prop) : Prop :=
+  match regular with
+  | false => P
+  | true => P ∧ (∀ y ∈ Icc (-b) b, f (-y) = f y) ∧
+      (∀ y ∈ Ioo (-b) b, HasDerivAt f (deriv f y) y)
+
 /-- Uniform actual glued signed cut.
 
     A41 produces all three physical pieces.
@@ -26,7 +35,7 @@ set_option autoImplicit false
 
     No global graph, zero level or
     Lipschitz hypothesis is imposed. -/
-theorem a42_uniform_glued_signed_cut :
+abbrev A42SignedCutReceipt (regular : Bool) : Prop :=
 
     ∃ T mx my V B τ η θ ℓ X ρ : ℝ,
 
@@ -115,9 +124,12 @@ theorem a42_uniform_glued_signed_cut :
 
       -- Lipschitz bound for exactly the SAME f.
 
-      ∀ x ∈ Icc (-S.b) S.b,
-        ∀ y ∈ Icc (-S.b) S.b,
-          |f y-f x| ≤ Kstar*|y-x| := by
+      D68CutTail regular S.b f
+        (∀ x ∈ Icc (-S.b) S.b, ∀ y ∈ Icc (-S.b) S.b,
+          |f y-f x| ≤ Kstar*|y-x|)
+
+theorem a42_uniform_glued_signed_cut_core (regular : Bool) :
+    A42SignedCutReceipt regular := by
 
   -- A41: all constants and actual producers.
 
@@ -316,7 +328,27 @@ theorem a42_uniform_glued_signed_cut :
     hCollars,hCentralEq,hTipLo,hTipHi,
     hCut,?_⟩
 
-  exact hLip.2.2.2.2
+  cases regular with
+  | false => exact hLip.2.2.2.2
+  | true =>
+    have hTs : T ≤ s/2 := by
+      unfold T physicalInwardRadius
+      exact min_le_left _ _
+    have hPair := d66_same_inward_collars S he he1 hbudget
+      hr hs hT hTs hηG Dlo Dhi Glo Ghi
+    have hEven := d66_glued_cut_even S f χ Glo.X Ghi.X
+      hθ1 hOverlap hPair hCollars hCentralEq hUnique hχ hθ
+    have hDeriv := d67_shared_selector_derivatives
+      Glo Ghi S.b_pos (mul_nonneg S.b_pos.le hθ.le)
+      hOverlap hηb hηG χ χ₁ hCollars hCentralEq
+      (fun y hy => (hCentral y hy).1)
+    exact ⟨hLip.2.2.2.2, hEven, hDeriv.2.2⟩
+
+theorem a42_uniform_glued_signed_cut : A42SignedCutReceipt false :=
+  a42_uniform_glued_signed_cut_core false
+
+theorem a42_uniform_glued_signed_cut_regular : A42SignedCutReceipt true :=
+  a42_uniform_glued_signed_cut_core true
 
 end
 end Nuttall.DeficitII
