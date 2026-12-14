@@ -17,9 +17,9 @@ jobs:
           - lane: BB132
             module: Nuttall.DeficitIIFirstModeUpperDiskRowAnalytic
             declarations: Nuttall.DeficitII.firstMode_stopped_H_upper_entry_analyticAt_of_firstMode_P
-          - lane: BB133
-            module: Nuttall.DeficitIIFirstModeAiryUnitsAnalytic
-            declarations: Nuttall.DeficitII.firstModeOuterUnit_value_analyticAt Nuttall.DeficitII.firstModeHalfWeightUnit_entries_analyticAt
+          - lane: BB134
+            module: Nuttall.DeficitIIFirstModeFixedSectorAnalytic
+            declarations: Nuttall.DeficitII.firstMode_fixed_sector_parametrix_analyticAt Nuttall.DeficitII.firstModeOuterUnit_value_analyticAt Nuttall.DeficitII.firstModeHalfWeightUnit_entries_analyticAt
     steps:
       - uses: actions/checkout@v4
         with:
