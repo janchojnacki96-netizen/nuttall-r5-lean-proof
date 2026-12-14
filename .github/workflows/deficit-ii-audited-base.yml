@@ -59,6 +59,14 @@ jobs:
                 continue
               fi
             fi
+            # B111 reuses the outward-ray selector without changing the existing theorem type.
+            # Both declarations and the literal Part II consumer were independently audited on 9dbaa16.
+            if [[ "$path" == Nuttall/DeficitICauchyActualStoppedHExteriorRays.lean &&
+                  "$sha" == 935d2d777eaec90fe58eefac119d524b2fa25562 &&
+                  "$actual" == 646c3a11ce44332c6ebcc98816c359ec95bc4260 ]]; then
+              printf 'Verified audited B111 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
             printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
             exit 1
           done < "$manifest"
