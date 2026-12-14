@@ -17,6 +17,7 @@ open Nuttall.DeficitI.SzegoInfinity
 open Nuttall.DeficitI.SzegoRegularizedTrace
 open Nuttall.DeficitI.SzegoLocalTubeBound
 open Nuttall.DeficitI.SzegoPhysicalTube
+open Nuttall.DeficitI.PhysicalCutClearance
 
 open scoped Matrix Matrix.Norms.Operator
 
@@ -107,7 +108,7 @@ theorem c78_outer_saddle_norm
     have H := Complex.im_le_norm (w-C)
 
     rw [Complex.sub_im] at H
-    change w.im-(-S.b) ≤ ‖w-C‖ at H
+    rw [show C.im = -S.b from cartPoint_im _ _] at H
 
     calc
       _ ≤ 1 :=
@@ -189,8 +190,8 @@ theorem c78_outer_saddle_norm
     change A.im ∈ Icc (-S.b) S.b ∧
       A.re = χ A.im
 
-    simp only [A,cartPoint_re,cartPoint_im,
-      HS.graph.right_end]
+    dsimp only [A]
+    rw [cartPoint_re,cartPoint_im,HS.graph.right_end]
 
     exact ⟨⟨by linarith only [S.b_pos],le_rfl⟩,rfl⟩
 

@@ -27,7 +27,7 @@ set_option autoImplicit false
 
     Only the parameter neighborhood is
     reduced. No new graph is chosen. -/
-theorem a43_uniform_signed_cut_clearance_depth :
+abbrev A43SignedCutReceipt (regular : Bool) : Prop :=
 
     ∃ δ > 0, ∃ c > 0, ∃ X > 0,
     ∃ J > 0, ∃ ρ > 0,
@@ -55,7 +55,7 @@ theorem a43_uniform_signed_cut_clearance_depth :
           ∀ y ∈ Icc (-S.b) S.b,
             |f y-f x| ≤ J*|y-x|) ∧
 
-        ∀ y ∈ Icc (-S.b) S.b,
+        D68CutTail regular S.b f (∀ y ∈ Icc (-S.b) S.b,
 
           f y ∈ Icc S.a X ∧
 
@@ -63,7 +63,10 @@ theorem a43_uniform_signed_cut_clearance_depth :
             S.a S.b S.u S.h S.R lam e
             (f y) y = 0 ∧
 
-          c*(S.b-|y|) ≤ f y-S.a := by
+          c*(S.b-|y|) ≤ f y-S.a)
+
+theorem a43_uniform_signed_cut_clearance_depth_core (regular : Bool) :
+    A43SignedCutReceipt regular := by
 
   -- A42: actual common glued selector.
 
@@ -71,7 +74,7 @@ theorem a43_uniform_signed_cut_clearance_depth :
     hT,hmx,hmy,hV,hB,
     hτ,hη,hηG,hηr,
     hθ,hθ1,hℓ,hℓX,hρ,hJ,hData⟩ :=
-    a42_uniform_glued_signed_cut
+    a42_uniform_glued_signed_cut_regular
 
   let m := mx/V
   let L := V/my
@@ -141,7 +144,7 @@ theorem a43_uniform_signed_cut_clearance_depth :
     γlo,vlo,wlo,γhi,vhi,whi,
     Glo,Ghi,
     hEndLo,hEndHi,hCollars,hCentralEq,
-    hTipLo,hTipHi,hCut,hLip⟩ :=
+    hTipLo,hTipHi,hCut,hLip,hEven,hDeriv⟩ :=
     hData S he he1 hbudget hNear₀
 
   -- Exactly the A42 selector.
@@ -404,15 +407,22 @@ theorem a43_uniform_signed_cut_clearance_depth :
       linarith only [
         hct,hMid,(abs_le.mp ha).2]
 
-  refine ⟨hδb,f,⟨hTipLo,hTipHi⟩,
-    hCont,hGeometry,hLip,?_⟩
+  have hFinal : ∀ y ∈ Icc (-S.b) S.b,
+      f y ∈ Icc S.a X ∧
+      boundaryRePhase S.a S.b S.u S.h S.R lam e (f y) y = 0 ∧
+      c*(S.b-|y|) ≤ f y-S.a := by
+    intro y hy
+    exact ⟨(hCut y hy).1,(hCut y hy).2,hDepth y hy⟩
+  refine ⟨hδb,f,⟨hTipLo,hTipHi⟩,hCont,hGeometry,hLip,?_⟩
+  cases regular with
+  | false => exact hFinal
+  | true => exact ⟨hFinal,hEven,hDeriv⟩
 
-  intro y hy
+theorem a43_uniform_signed_cut_clearance_depth : A43SignedCutReceipt false :=
+  a43_uniform_signed_cut_clearance_depth_core false
 
-  exact ⟨
-    (hCut y hy).1,
-    (hCut y hy).2,
-    hDepth y hy⟩
+theorem a43_uniform_signed_cut_clearance_depth_regular : A43SignedCutReceipt true :=
+  a43_uniform_signed_cut_clearance_depth_core true
 
 end
 end Nuttall.DeficitII
