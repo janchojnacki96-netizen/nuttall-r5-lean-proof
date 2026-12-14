@@ -2,7 +2,7 @@ import Nuttall.DeficitIIFirstModeFixedSectorAnalytic
 import Nuttall.DeficitIActualUpperExitWedgeLocallyConstant
 
 namespace Nuttall.DeficitII
-open Nuttall.DeficitI Airy Airy.Saddle CurvedRoot LensCommonCollar SzegoLocalTubeBound
+open Nuttall.DeficitI Airy Airy.Saddle CurvedRoot LensCommonCollar SzegoLocalTubeBound TruncatedDeformation LowerEndpointGraph LensPhysicalOrientation
 open Complex Set Filter Metric
 open scoped Matrix Topology
 noncomputable section

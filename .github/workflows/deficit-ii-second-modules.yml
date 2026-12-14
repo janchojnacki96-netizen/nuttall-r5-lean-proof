@@ -19,7 +19,7 @@ jobs:
             declarations: Nuttall.DeficitII.firstMode_stopped_H_lower_entry_analyticAt_of_reflected_firstMode_P
           - lane: BB135
             module: Nuttall.DeficitIIFirstModeUpperAiryAnalytic
-            declarations: Nuttall.DeficitII.firstMode_upperCircleValue_analyticAt_regular
+            declarations: Nuttall.DeficitII.firstMode_upperCircleValue_analyticAt_regular Nuttall.DeficitII.firstMode_fixed_sector_parametrix_analyticAt Nuttall.DeficitII.firstModeOuterUnit_value_analyticAt Nuttall.DeficitII.firstModeHalfWeightUnit_entries_analyticAt
 
     steps:
       - uses: actions/checkout@v4

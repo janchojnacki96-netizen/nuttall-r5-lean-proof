@@ -53,7 +53,7 @@ theorem firstMode_stopped_H_lower_entry_analyticAt_of_reflected_firstMode_P
     simp only [Matrix.vecMul,dotProduct,Fin.sum_univ_two]
     exact ((hS 0).mul (hPinv 0 j)).add ((hS 1).mul (hPinv 1 j))
   have hArg := (Complex.continuousAt_arg hSlit).comp hChart
-  have hReg := endpointCircleLensRegion_eventually_const true hArg hPos hNeg
+  have hReg := endpointCircleLensRegion_eventually_const false hArg hPos hNeg
   have hDiskN : ∀ᶠ z in 𝓝 w, ‖z-(stop.E false).chart.tip‖ < (stop.E false).ρ :=
     ((continuous_id.sub continuous_const).norm.continuousAt.tendsto).eventually (Iio_mem_nhds hIn)
   have hOtherN : ∀ᶠ z in 𝓝 w, (stop.E true).ρ < ‖z-(stop.E true).chart.tip‖ :=
