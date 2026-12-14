@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD93
-            module: Nuttall.DeficitIISaddleGaussianPhysicalInputs
-            declarations: Nuttall.DeficitII.d93_literal_upper_window_integrable Nuttall.DeficitII.d93_c13_real_curvature_positive
+          - lane: BB94
+            module: Nuttall.DeficitIIFirstModeFixedSquareFromContinuousWalls
+            declarations: Nuttall.DeficitII.firstMode_fixed_square_from_continuous_walls
     steps:
       - uses: actions/checkout@v4
         with:
