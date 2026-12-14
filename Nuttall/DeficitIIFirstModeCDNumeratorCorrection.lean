@@ -39,14 +39,9 @@ theorem c80_cd_adapter
       (cdMonic ℓ (n+1)) (cdMonic ℓ n)
       s w v / cdNorm ℓ n := by
 
-  unfold cdGaugeY
-
-  rw [cdColumnDet_gauge,
-    cd_tempo_leftGauge_det,mul_one]
-
-  simp [c80ClearedNumerator,
-    cdColumnDet,cdTempoY,div_eq_mul_inv] <;>
-    ring
+  simp [c80ClearedNumerator, cdGaugeY, cdColumnDet,
+    cdTempoY, cdTempoLeftGauge, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_two, div_eq_mul_inv] <;> ring
 
 /-- Degree-correct polynomial data.
 
@@ -167,7 +162,7 @@ private theorem c80_product_error
     _ ≤ ‖(u-a)*b‖+‖a*(v-b)‖+
           ‖(u-a)*(v-b)‖ :=
       (norm_add_le _ _).trans
-        (add_le_add_right (norm_add_le _ _) _)
+        (add_le_add (norm_add_le ((u-a)*b) (a*(v-b))) (le_refl _))
 
     _ ≤ (δ*X)*(μ*Y)+(μ*X)*(δ*Y)+
           (δ*X)*(δ*Y) := by
@@ -331,7 +326,7 @@ theorem c80_literal_mixed_numerator_budget
         (norm_nonneg _)
 
       exact (norm_sub_le _ _).trans_eq
-        (by rw [norm_mul,norm_mul])
+        (by simp only [norm_mul])
 
     _ ≤ ‖s w*s v‖*(‖A‖*C+‖B‖*C) :=
       mul_le_mul_of_nonneg_left

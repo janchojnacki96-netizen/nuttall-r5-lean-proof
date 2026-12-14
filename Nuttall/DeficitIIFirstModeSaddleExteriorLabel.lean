@@ -96,7 +96,7 @@ theorem c79_upper_chart_positive_real
 
     change ‖(Z p-A-u*p)-(Z 0-A-u*0)‖ ≤ (‖u‖/8)*‖p-0‖ at H
     rw [hZp,C.zero,mul_zero,sub_self,sub_zero,sub_zero] at H
-    exact H
+    simpa only [v,sub_zero] using H
 
   have hLen :
       (7/8:ℝ)*‖u‖*‖p‖ ≤ ‖v‖ := by
@@ -405,7 +405,8 @@ theorem c79_native_upper_saddle_label_none
             mul_le_mul_of_nonneg_right
               hScale (sq_nonneg e)
   
-          _ ≤ (B^2/2)*e^2 := by positivity
+          _ ≤ (B^2/2)*e^2 :=
+            mul_le_mul_of_nonneg_right (by nlinarith [sq_nonneg B]) (sq_nonneg e)
   
           _ ≤ _ := hPhysical
   

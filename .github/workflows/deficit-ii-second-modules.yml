@@ -14,21 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB68
-            module: Nuttall.DeficitIIFirstModeLowerRightCircleFlux
-            declarations: Nuttall.DeficitII.firstMode_lower_right_circle_band_flux
-          - lane: CC78
-            module: Nuttall.DeficitIIFirstModeOuterSaddleCorrection
-            declarations: Nuttall.DeficitII.c78_outer_saddle_norm Nuttall.DeficitII.c78_restore_outer_row Nuttall.DeficitII.c78_adjacent_saddle_outer_correction
           - lane: CC79
             module: Nuttall.DeficitIIFirstModeSaddleExteriorLabel
             declarations: Nuttall.DeficitII.c79_upper_chart_positive_real Nuttall.DeficitII.c79_native_upper_saddle_label_none
           - lane: CC80
             module: Nuttall.DeficitIIFirstModeCDNumeratorCorrection
             declarations: Nuttall.DeficitII.c80_cd_adapter Nuttall.DeficitII.c80_recover_first Nuttall.DeficitII.c80_model_first_bound Nuttall.DeficitII.c80_literal_mixed_numerator_budget
-          - lane: AA44R
-            module: Nuttall.DeficitIIFiveRankPhysicalDomain
-            declarations: Nuttall.DeficitII.eventually_a44_actual_five_rank_domain Nuttall.DeficitII.eventually_a44_actual_five_rank_domain_regular
+          - lane: CC81
+            module: Nuttall.DeficitIIFirstModeMonicCDRows
+            declarations: Nuttall.DeficitII.c81_kernelPolynomial_eq Nuttall.DeficitII.c81_cdPolynomial_eval Nuttall.DeficitII.c81_literal_source_moment Nuttall.DeficitII.c81_actual_cd_source_moments Nuttall.DeficitII.c81_normalized_first_column_eq
     steps:
       - uses: actions/checkout@v4
         with:
