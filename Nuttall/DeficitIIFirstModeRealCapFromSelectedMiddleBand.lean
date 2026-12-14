@@ -49,13 +49,13 @@ theorem firstMode_stopped_H_real_cap_of_selected_middle_band
     stop.E stop.Q DU DL (hCenter true) (hCenter false) hDepth hρb hχ0 hLeft hFrameL hFrameR hw
   have hDom (z : ℂ) (hz : z.im ∈ Icc (-e) e) (hlo : χ z.im-ρ ≤ z.re)
       (hhi : z.re ≤ χ z.im+ρ) : z ∈ firstModeLogDomain d := by
-    have hY := hBand hz
+    have hY : z.im ∈ Ioo (-b+ρ) (b-ρ) := by simpa only [if_pos rfl] using hBand hz
     have hIoo : z.im ∈ Ioo (-b) b := ⟨by linarith only [hY.1,hρ],by linarith only [hY.2,hρ]⟩
     let k := cartPoint (χ z.im) z.im
     have hk : k ∈ curvedCut b χ := by
       change k.im ∈ Icc (-b) b ∧ k.re=χ k.im
       simp only [k,cartPoint_re,cartPoint_im]
-      exact ⟨Ioo_subset_Icc_self hIoo,rfl⟩
+      exact ⟨Ioo_subset_Icc_self hIoo,True.intro⟩
     have hEq : z-k = ((z.re-χ z.im:ℝ):ℂ) := by
       apply Complex.ext <;> simp [k,Complex.sub_re,Complex.sub_im,cartPoint_im,cartPoint_re]
     have hDist : infDist z (curvedCut b χ) ≤ ρ := by
@@ -67,7 +67,8 @@ theorem firstMode_stopped_H_real_cap_of_selected_middle_band
     stop c hu hh hd ha hρ ⟨neg_lt_zero.mpr he,he⟩ haPhys hb₂ hDegree hCal hBand hCenter
     hRadius hMid (fun y hy => (hRail y hy).1) (fun y hy => (hRail y hy).2.1)
     (fun y hy => (hRail y hy).2.2) hχ₁ hχ₁C hχ₂ HS hDom hI w hPole j
-  exact ⟨(Ioo_mem_nhds (neg_lt_zero.mpr he) he).mono hInt,hLim⟩
+  have hEv : ∀ᶠ y : ℝ in 𝓝 0, y ∈ Ioo (-e) e := Ioo_mem_nhds (neg_lt_zero.mpr he) he
+  exact ⟨hEv.mono hInt,hLim⟩
 
 end
 end Nuttall.DeficitII
