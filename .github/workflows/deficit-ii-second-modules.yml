@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB70
-            module: Nuttall.DeficitIIFirstModeUpperCircleVerticalNodeEnvelope
-            declarations: Nuttall.DeficitII.firstMode_upper_circle_vertical_node_envelope
           - lane: CC83
             module: Nuttall.DeficitIIFirstModeWeightedCauchyFarField
             declarations: Nuttall.DeficitII.c83_weighted_source_farField
+          - lane: DD73
+            module: Nuttall.DeficitIISaddleMassDiagonalError
+            declarations: Nuttall.DeficitII.d73_curvature_remainder Nuttall.DeficitII.d73_physical_mass_diagonal_error
     steps:
       - uses: actions/checkout@v4
         with:

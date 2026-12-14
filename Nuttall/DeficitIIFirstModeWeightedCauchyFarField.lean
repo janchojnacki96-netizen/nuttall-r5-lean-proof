@@ -95,8 +95,8 @@ theorem c83_weighted_source_farField
 
     let γ := physicalMomentPoint a b χ
 
-    let g := firstModeSourceDensity
-      q m a b d ε χ c
+    let g := physicalMomentDensity a b χ (deriv χ)
+      (kernelPolynomial c) (firstModeWeight q d ε)
 
     let gp (t : ℝ) := (γ t)^j*g t
 
@@ -233,7 +233,6 @@ theorem c83_weighted_source_farField
       have ht' : t ∈ Ioo (-b) b := ht
 
       simp only [gp,γ,g,F,
-        firstModeSourceDensity,
         physicalMomentPoint,
         physicalMomentDensity,
         physicalMomentTangent,
