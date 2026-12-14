@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB89
-            module: Nuttall.DeficitIIFirstModeNativeRayNormalProbes
-            declarations: Nuttall.DeficitII.firstMode_native_ray_band_normal_probes
+          - lane: BB91
+            module: Nuttall.DeficitIIFirstModeNativeMiddleNormal
+            declarations: Nuttall.DeficitII.firstMode_native_middle_normal_of_banks
     steps:
       - uses: actions/checkout@v4
         with:
