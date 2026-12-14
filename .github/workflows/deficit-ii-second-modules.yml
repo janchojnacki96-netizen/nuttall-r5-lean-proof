@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD97
-            module: Nuttall.DeficitIISaddleGaussianPhysicalWindowReflection
-            declarations: Nuttall.DeficitII.d97_literal_window_mass_conj
+          - lane: DD99
+            module: Nuttall.DeficitIISaddleGaussianExponentialFromTuning
+            declarations: Nuttall.DeficitII.d99_gauss_exponential_from_tuned_log
     steps:
       - uses: actions/checkout@v4
         with:
