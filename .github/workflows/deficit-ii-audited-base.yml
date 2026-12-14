@@ -74,6 +74,13 @@ jobs:
               printf 'Verified audited B125 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
               continue
             fi
+            # B127 extracts the fixed selector for admitted endpoint sectors.
+            if [[ "$path" == Nuttall/DeficitIActualStoppedHEndpointOrdinaryRawBank.lean &&
+                  "$sha" == 6af9d86f2be5db627361890039c9462faf7994bd &&
+                  "$actual" == b0f8e1aea2165dbc48fc9104a30dda2b97ae6a94 ]]; then
+              printf 'Verified audited B127 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
             printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
             exit 1
           done < "$manifest"
