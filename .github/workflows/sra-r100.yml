@@ -23,11 +23,9 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     env:
       SRA_SHARD: ${{ matrix.shard }}
-      SRA_LEVEL: '180'
       SRA_RANK: '100'
-      SRA_DEGREE: '176'
-      SRA_GAUGE: '9'
-      SRA_SQRT_HEIGHT: '0.37'
+      SRA_DEGREE: '142'
+      SRA_GAUGE: '13'
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
@@ -40,57 +38,76 @@ jobs:
           mkdir -p r100-work r100-results
           unzip -q papers/sra-linear-bound/Sra_granica_liniowa_i_R100.zip -d r100-work
           cd r100-work
-          # Updated fast_cover.py from the R100 checkpoint, compressed inline.
-          /usr/bin/python3 - <<'PYTHON'
-          import base64
-          import pathlib
-          import zlib
-          data = zlib.decompress(base64.b64decode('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'))
-          pathlib.Path('sra_round7/fast_cover.py').write_bytes(data)
-          PYTHON
           g++ -O3 -std=c++17 sra_round7/backend.cpp -lgmpxx -lgmp -lmpfi -lmpfr -o sra_round7/backend
-      - name: Certify the assigned part of the gap
+      - name: Certify raw Sra minors through rank 100
+        shell: bash
         run: |
+          set -euo pipefail
           cd r100-work
           /usr/bin/python3 - <<'PYTHON' | tee ../r100-results/coverage.log
-          from collections import deque
+          # On the whole gap we test S itself, before the 180 integrations.
+          # The existing raw tail begins at (119/100)^2. Once joined to
+          # that tail, RR on the half-line passes through tail integration.
+          # exp(y0 + gauge*z) is positive and acts by triangular congruence
+          # on the derivative matrix, preserving all leading minor signs.
           from fractions import Fraction as F
-          import os
-          import sys
-
+          import os, sys
           sys.path.insert(0, "sra_round7")
-          from fast_cover import I, determinant_box
+          import mpmath as mp
+          from fast_cover import I, iv, RANK, DEGREE, raw_power_series, signed_bounds
+          from math import factorial, comb
 
-          def interval(x):
-              return I(x.numerator) / x.denominator
+          def raw_box(center,width):
+              radius=I(6)/25
+              assert center>=I(2)/5 and width<radius/3
+              b=iv.sqrt(center)
+              y=iv.pi*iv.exp(4*b)
+              gauge=I(int(mp.nint(mp.mpf(((2*y-I(9)/2)/b).mid))))
+              series,bound=raw_power_series(center,gauge,2*RANK-2+DEGREE,10,radius)
+              entries=[v*factorial(j) for j,v in enumerate(series)]
+              def remainder(w):
+                  first=DEGREE+1
+                  q=w/radius
+                  tails=[]
+                  for k in range(2*RANK-1):
+                      ratio=q*(first+1+k)/(first+1)
+                      assert ratio<1
+                      tails.append(bound*factorial(k)*radius**(-k)*comb(first+k,k)*q**first/(1-ratio))
+                  return tails
+              yield from signed_bounds(entries,width,remainder)
 
+
+          def interval(q):
+              return I(q.numerator)/q.denominator
+
+          assert __debug__ and RANK == 100 and DEGREE == 142
           shard = int(os.environ["SRA_SHARD"])
-          start, end = F(4253, 4000), F(14161, 10000)
-          stride = (end - start) / 64
-          cells = deque((start + j * stride, start + (j + 1) * stride, 0)
-                        for j in range(4 * shard, 4 * (shard + 1)))
-          pending = []
-          attempts = 0
-          while cells and attempts < 24:
-              left, right, depth = cells.popleft()
-              center, radius = (left + right) / 2, (right - left) / 2
-              attempts += 1
+          assert 0 <= shard < 16
+          start, end = F(4253,4000), F(14161,10000)
+          stride = (end-start)/96
+          assert stride/2 < F(1,500)
+          def certify(left, right, depth=0):
+              center, radius = (left+right)/2, (right-left)/2
               print(f"TEST {left} {right}")
-              divisor, norm = next(determinant_box(interval(center), interval(radius)))
+              divisor, norm = next(raw_box(interval(center), interval(radius)))
+              print("Norm upper (display only)", mp.nstr(mp.mpf(norm.b), 12))
               if divisor == 1 and norm < 1:
-                  print(f"CERTIFIED {left} {right}")
-              elif depth < 4:
-                  cells.appendleft((center, right, depth + 1))
-                  cells.appendleft((left, center, depth + 1))
-              else:
-                  pending.append((left, right, depth))
-          for left, right, _ in [*pending, *cells]:
-              print(f"UNRESOLVED {left} {right}")
-          assert not (pending or cells), "This shard still has unresolved intervals"
+                  print(f"CERTIFIED_RAW {left} {right}")
+                  return [(left, right)]
+              if depth >= 3:
+                  raise ArithmeticError(f"UNRESOLVED {left} {right}")
+              return certify(left, center, depth+1) + certify(center, right, depth+1)
+
+          covered = []
+          for i in range(6*shard, 6*(shard+1)):
+              covered.extend(certify(start+i*stride, start+(i+1)*stride))
+          assert covered[0][0] == start+6*shard*stride
+          assert covered[-1][1] == start+6*(shard+1)*stride
+          assert all(a[1] == b[0] for a,b in zip(covered,covered[1:]))
+          print("COMPLETE_RAW", shard, covered[0][0], covered[-1][1])
           PYTHON
-        shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sra-r100-shard-${{ matrix.shard }}
+          name: sra-r100-raw-shard-${{ matrix.shard }}
           path: r100-results/
