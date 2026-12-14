@@ -14,9 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC85
-            module: Nuttall.DeficitIIFirstModeStoppedMatrixInfinity
-            declarations: Nuttall.DeficitII.c85_stopped_far_none Nuttall.DeficitII.c85_stopped_matrix_eq_outer Nuttall.DeficitII.c85_stopped_cd_matrix_tendsto_one
+          - lane: BB72
+            module: Nuttall.DeficitIIFirstModeUpperVerticalNodeFlux
+            declarations: Nuttall.DeficitII.firstMode_upper_vertical_node_H_and_flux
+          - lane: CC86
+            module: Nuttall.DeficitIIFirstModeMonicUpperRightCircle
+            declarations: Nuttall.DeficitII.c86_lens_calibrated_eq_parity_upper Nuttall.DeficitII.c86_stopped_calibrated_eq_parity_upper Nuttall.DeficitII.c86_monic_upper_right_circle_banks
+          - lane: DD74
+            module: Nuttall.DeficitIISaddleAmplitudeErrorScale
+            declarations: Nuttall.DeficitII.d74_literal_amplitude_linear Nuttall.DeficitII.d74_amplitude_mass_normalized Nuttall.DeficitII.eventually_d74_amplitude_scale_vanish
     steps:
       - uses: actions/checkout@v4
         with:
