@@ -7,7 +7,7 @@ namespace Nuttall.DeficitII
 open Complex Set
 open Nuttall.DeficitI TruncatedDeformation CurvedRoot LowerEndpointGraph
 open Nuttall.DeficitI.PhysicalPhaseAdapter Nuttall.DeficitI.OuterWeight
-open Nuttall.DeficitI.OuterLog Nuttall.DeficitI.RightStripPhase
+open Nuttall.DeficitI.OuterLog Nuttall.DeficitI.RightStripPhase Nuttall.DeficitI.VerticalRoot
 open scoped ComplexConjugate
 
 noncomputable section
@@ -57,7 +57,12 @@ theorem d95_literal_C13_weight_conj
       c13RHWeight q e (c18LiteralPhi a b u h R lam e χ) v =
         (firstModeWeight q d e v * dirichletTail d v) * c13Gauge q p ell₀ (G v) := by
     unfold c13RHWeight c18LiteralPhi c14Phase calibratedMellinLevel
-    unfold firstModeWeight c13Gauge
+    have hIntrinsic : firstModeWeight q d e v = firstModePrefactor d v *
+        Complex.exp (-(q:ℂ)*physicalMellinPotential e v) := by
+      unfold firstModeWeight
+      congr 2 <;> ring
+    rw [hIntrinsic]
+    unfold c13Gauge
     have hexp : (q:ℂ)*(2*G v - physicalMellinPotential e v -
         ((ell₀:ℂ)-(lam:ℂ)*(Real.pi:ℂ)*I)) =
         -(q:ℂ)*physicalMellinPotential e v +
