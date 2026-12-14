@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB100
-            module: Nuttall.DeficitIIFirstModeNonrealPhysicalCaps
-            declarations: Nuttall.DeficitII.firstMode_horizontal_section_integrable_majorant Nuttall.DeficitII.firstMode_nonreal_physical_caps_and_intervalIntegrability
+          - lane: BB101
+            module: Nuttall.DeficitIIFirstModeJoinedTipSource
+            declarations: Nuttall.DeficitII.firstModeY2_closedZero_bounded_at_tip
     steps:
       - uses: actions/checkout@v4
         with:
