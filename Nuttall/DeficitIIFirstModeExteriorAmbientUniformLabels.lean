@@ -20,7 +20,7 @@ theorem firstMode_stopped_H_exterior_ambient_nonreal_off_source
     {U V W : Set ℂ}
     (C : ∀ t : Bool, Chart stop.Q (stop.E t).chart.tip (stop.F t) (F₁ t) (F₂ t)
       (stop.E t).chart.Z (Z₁ t) (LensHorizontalOverlap.sideSign t))
-    (hρ : 0<ρ) (hSmall : 2*stop.Q.c₁≤stop.Q.C₁) (hu : 0<u) (hd : 0<d)
+    (hρ : 0<ρ) (hSmall : 2*stop.Q.c₁ ≤ stop.Q.C₁) (hu : 0<u) (hd : 0<d)
     (hM : max 1 (max (stop.Q.V*(2*stop.Q.C₁)) (stop.Q.c₁/stop.Q.m)) < M)
     (hAxis : ∀ (tip : Bool) t, t∈Icc 0 stop.Q.S → (stop.E tip).chart.Z (-(t:ℂ))∈curvedCut b χ)
     (hDisk : ∀ j, (stop.E j).ρ<‖w-(stop.E j).chart.tip‖)
