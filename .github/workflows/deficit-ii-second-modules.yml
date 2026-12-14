@@ -17,9 +17,9 @@ jobs:
           - lane: BB79
             module: Nuttall.DeficitIIFirstModeLowerVerticalNodeAtlasCapFromBanks
             declarations: Nuttall.DeficitII.firstMode_lower_vertical_node_atlas_cap_from_bank_data
-          - lane: DD79
-            module: Nuttall.DeficitIISaddleLiteralVerticalScaledTaylor
-            declarations: Nuttall.DeficitII.d79_literal_vertical_action_scaled_remainder
+          - lane: DD80
+            module: Nuttall.DeficitIISaddleLiteralVerticalPhysicalRadius
+            declarations: Nuttall.DeficitII.d80_literal_vertical_action_physical_radius
     steps:
       - uses: actions/checkout@v4
         with:

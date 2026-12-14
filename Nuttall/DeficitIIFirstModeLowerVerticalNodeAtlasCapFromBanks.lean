@@ -137,7 +137,7 @@ theorem firstMode_lower_vertical_node_atlas_cap_from_bank_data
           (y δ) (xL δ) (xR δ))
         (𝓝[>] (0:ℝ)) (𝓝 0)) := by
   intro w₀ y xL xR H
-  have hE := firstMode_lower_vertical_node_H_envelope G c CU CL HS
+  have hE := firstMode_lower_vertical_node_H_envelope G (h:=h) (R:=R) (lam:=lam) c CU CL HS
     hq hu hd hTipU hTipL hRad hOutU hOutL hTube hρR hρS hμ hAxis
     hAngle hWidth hLower hUpper hOrder hSeparate hUC hClip hI
   exact firstMode_lower_vertical_node_atlas_cap G χ c Y P hY i iv ic hAdjacent
