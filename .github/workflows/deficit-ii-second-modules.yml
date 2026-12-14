@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB95
-            module: Nuttall.DeficitIIFirstModeIntegerGaugeAnalytic
-            declarations: Nuttall.DeficitII.firstMode_exp_localG_analyticAt_integer Nuttall.DeficitII.firstMode_physical_outer_exp_analyticAt_integer
+          - lane: BB96
+            module: Nuttall.DeficitIIFirstModeIntegerGaugeFarField
+            declarations: Nuttall.DeficitII.firstMode_physical_outer_exp_eventually_analytic
     steps:
       - uses: actions/checkout@v4
         with:
