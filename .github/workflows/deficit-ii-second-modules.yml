@@ -14,18 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB80
-            module: Nuttall.DeficitIIFirstModeSortedFaceCompletion
-            declarations: Nuttall.DeficitII.firstMode_sorted_face_completion_of_literal_row
-          - lane: BB81
-            module: Nuttall.DeficitIIFirstModeSortedNativeFlux
-            declarations: Nuttall.DeficitII.firstMode_sorted_edge_values_of_ordinary_banks Nuttall.DeficitII.firstMode_sorted_artificial_edge_flux_zero Nuttall.DeficitII.firstMode_sorted_native_probe_value_eq_completed_face Nuttall.DeficitII.firstMode_sorted_native_edge_weighted_integrability Nuttall.DeficitII.firstMode_native_trim_AE_banks_from_actual_probes Nuttall.DeficitII.firstMode_sorted_native_edge_flux_from_actual_normal_probes
-          - lane: DD81
-            module: Nuttall.DeficitIISaddleVerticalConvexTrace
-            declarations: Nuttall.DeficitII.d81_vertical_convex_trace
-          - lane: DD82
-            module: Nuttall.DeficitIISaddleVerticalErrorFromEndpoints
-            declarations: Nuttall.DeficitII.d82_literal_vertical_action_of_physical_endpoints
+          - lane: BB82
+            module: Nuttall.DeficitIIFirstModeAugmentedBandFromProbes
+            declarations: Nuttall.DeficitII.firstMode_one_augmented_band_from_native_probes
+          - lane: DD83
+            module: Nuttall.DeficitIISaddlePhysicalMultiplierUniformCap
+            declarations: Nuttall.DeficitII.d83_physical_multiplier_uniform_cap
     steps:
       - uses: actions/checkout@v4
         with:
