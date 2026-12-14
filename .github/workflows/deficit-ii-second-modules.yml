@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB99
-            module: Nuttall.DeficitIIFirstModeHorizontalFluxMajorant
-            declarations: Nuttall.DeficitII.firstMode_horizontal_flux_limit_of_majorant
+          - lane: BB100
+            module: Nuttall.DeficitIIFirstModeNonrealPhysicalCaps
+            declarations: Nuttall.DeficitII.firstMode_horizontal_section_integrable_majorant Nuttall.DeficitII.firstMode_nonreal_physical_caps_and_intervalIntegrability
     steps:
       - uses: actions/checkout@v4
         with:
