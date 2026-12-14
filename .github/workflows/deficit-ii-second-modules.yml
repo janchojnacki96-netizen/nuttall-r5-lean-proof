@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB101
-            module: Nuttall.DeficitIIFirstModeJoinedTipSource
-            declarations: Nuttall.DeficitII.firstModeY2_closedZero_bounded_at_tip
+          - lane: BB102
+            module: Nuttall.DeficitIIWeightedPoleContinuity
+            declarations: Nuttall.DeficitII.continuousAt_cauchy_integral_from_weighted_density
     steps:
       - uses: actions/checkout@v4
         with:
