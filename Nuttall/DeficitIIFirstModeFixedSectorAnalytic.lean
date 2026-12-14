@@ -28,13 +28,14 @@ theorem firstMode_fixed_sector_parametrix_analyticAt
       (firstModeHalfWeightUnit d z) S (ζ z) (ζ z).arg
     (∀ i j : Fin 2, AnalyticAt ℂ (fun z => P z i j) w) ∧ IsUnit (P w) := by
   intro ζ P
+  have hSlit' : ζ w ∈ slitPlane := hSlit
   have hζ : AnalyticAt ℂ ζ w := analyticAt_const.mul hChart
   have hB (i j : Fin 2) :
       AnalyticAt ℂ (fun z => d7B0Inverse (ζ z) (ζ z).arg i j) w :=
-    (physical_Airy_inverse_factors_analyticAt_principal hSlit i j).1.comp hζ
+    (physical_Airy_inverse_factors_analyticAt_principal (w := ζ w) hSlit' i j).1.comp hζ
   have hT (i j : Fin 2) :
       AnalyticAt ℂ (fun z => d7RightInverse (ζ z) (ζ z).arg i j) w :=
-    (physical_Airy_inverse_factors_analyticAt_principal hSlit i j).2.comp hζ
+    (physical_Airy_inverse_factors_analyticAt_principal (w := ζ w) hSlit' i j).2.comp hζ
   have hA (i j : Fin 2) :
       AnalyticAt ℂ (fun z => physicalAiryMatrix (ζ z) S i j) w :=
     (physical_Airy_fixed_sector_matrix_entry_analyticAt S (ζ w) i j).comp hζ
