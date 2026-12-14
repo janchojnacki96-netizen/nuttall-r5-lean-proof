@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB79
-            module: Nuttall.DeficitIIFirstModeLowerVerticalNodeAtlasCapFromBanks
-            declarations: Nuttall.DeficitII.firstMode_lower_vertical_node_atlas_cap_from_bank_data
-          - lane: DD80
-            module: Nuttall.DeficitIISaddleLiteralVerticalPhysicalRadius
-            declarations: Nuttall.DeficitII.d80_literal_vertical_action_physical_radius
+          - lane: BB80
+            module: Nuttall.DeficitIIFirstModeSortedFaceCompletion
+            declarations: Nuttall.DeficitII.firstMode_sorted_face_completion_of_literal_row
+          - lane: DD81
+            module: Nuttall.DeficitIISaddleVerticalConvexTrace
+            declarations: Nuttall.DeficitII.d81_vertical_convex_trace
     steps:
       - uses: actions/checkout@v4
         with:
