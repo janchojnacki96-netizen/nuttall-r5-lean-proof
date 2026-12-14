@@ -46,10 +46,10 @@ theorem firstMode_stopped_H_real_cap_of_selected_middle_band
   have hχ0 := (HS.graph.graph_cont 0 ⟨(neg_lt_zero.mpr hb).le,hb.le⟩).continuousAt
     (Icc_mem_nhds (neg_lt_zero.mpr hb) hb)
   obtain ⟨e,he,hMid,hBand,hRail,hPole⟩ := d8ActualStoppedH_exists_real_middle_flux_band
-    stop.E stop.Q DU DL (hCenter true) (hCenter false) hDepth hρb hχ0 hLeft hFrameL hFrameR hw
+    (b := b) stop.E stop.Q DU DL (hCenter true) (hCenter false) hDepth hρb hχ0 hLeft hFrameL hFrameR hw
   have hDom (z : ℂ) (hz : z.im ∈ Icc (-e) e) (hlo : χ z.im-ρ ≤ z.re)
       (hhi : z.re ≤ χ z.im+ρ) : z ∈ firstModeLogDomain d := by
-    have hY : z.im ∈ Ioo (-b+ρ) (b-ρ) := by simpa only [if_pos rfl] using hBand hz
+    have hY : z.im ∈ Ioo (-b+ρ) (b-ρ) := hBand hz
     have hIoo : z.im ∈ Ioo (-b) b := ⟨by linarith only [hY.1,hρ],by linarith only [hY.2,hρ]⟩
     let k := cartPoint (χ z.im) z.im
     have hk : k ∈ curvedCut b χ := by
