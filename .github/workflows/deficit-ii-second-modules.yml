@@ -14,19 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB136
-            module: Nuttall.DeficitIIFirstModeLowerDiskRowAnalytic
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_lower_entry_analyticAt_of_reflected_firstMode_P
-          - lane: BB135
-            module: Nuttall.DeficitIIFirstModeUpperAiryAnalytic
-            declarations: Nuttall.DeficitII.firstMode_upperCircleValue_analyticAt_regular Nuttall.DeficitII.firstMode_fixed_sector_parametrix_analyticAt Nuttall.DeficitII.firstModeOuterUnit_value_analyticAt Nuttall.DeficitII.firstModeHalfWeightUnit_entries_analyticAt
-
-          - lane: BB138
-            module: Nuttall.DeficitIIFirstModePhysicalUpperDiskRowAnalytic
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_upper_analytic_off_internal Nuttall.DeficitII.firstMode_upper_P_analytic_and_unit_off_original_and_internal
-          - lane: BB134
-            module: Nuttall.DeficitIIFirstModeFixedSectorAnalytic
-            declarations: Nuttall.DeficitII.firstMode_fixed_sector_parametrix_analyticAt Nuttall.DeficitII.firstModeOuterUnit_value_analyticAt Nuttall.DeficitII.firstModeHalfWeightUnit_entries_analyticAt
+          - lane: BB139
+            module: Nuttall.DeficitIIFirstModeBothDisksAnalytic
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_both_disks_analytic_off_internal Nuttall.DeficitI.actual_original_source_off_conj Nuttall.DeficitI.actual_chart_disk_model_admitted
     steps:
       - uses: actions/checkout@v4
         with:
