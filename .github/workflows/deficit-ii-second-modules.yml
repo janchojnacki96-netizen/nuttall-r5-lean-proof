@@ -17,6 +17,9 @@ jobs:
           - lane: BB119
             module: Nuttall.DeficitIIFirstModeOpenedCentralPanelBanks
             declarations: Nuttall.DeficitII.firstMode_opened_central_panel_analytic_and_ordinary_limits
+          - lane: BB120
+            module: Nuttall.DeficitIIFirstModeRealMiddleHorizontalFlux
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_real_middle_horizontal_flux_tendsto
     steps:
       - uses: actions/checkout@v4
         with:

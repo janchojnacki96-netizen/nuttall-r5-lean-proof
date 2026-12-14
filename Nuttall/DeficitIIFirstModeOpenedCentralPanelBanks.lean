@@ -96,7 +96,7 @@ theorem firstMode_opened_central_panel_analytic_and_ordinary_limits
       · have hSub : S ⊆ rightPatch a b χ := by
           intro w hw
           exact ⟨hY (Ioo_subset_Icc_self hw.1),
-            (HS.graph.graph_value w.im (hY (Ioo_subset_Icc_self hw.1))).1,hw.2.1⟩
+            ((HS.graph.graph_value w.im (hY (Ioo_subset_Icc_self hw.1))).1).trans hw.2.1,hw.2.1⟩
         have hFilter : 𝓝[S] z ≤ 𝓝[rightPatch a b χ] (cartPoint (χ z.im) z.im) := by
           rw [←hEq]
           exact nhdsWithin_mono _ hSub
