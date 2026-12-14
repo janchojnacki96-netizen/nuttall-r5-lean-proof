@@ -23,9 +23,12 @@ jobs:
           - lane: CC79
             module: Nuttall.DeficitIIFirstModeSaddleExteriorLabel
             declarations: Nuttall.DeficitII.c79_upper_chart_positive_real Nuttall.DeficitII.c79_native_upper_saddle_label_none
-          - lane: DD68B
-            module: Nuttall.DeficitIISignedCutClearanceDepth
-            declarations: Nuttall.DeficitII.a43_uniform_signed_cut_clearance_depth Nuttall.DeficitII.a43_uniform_signed_cut_clearance_depth_regular
+          - lane: CC80
+            module: Nuttall.DeficitIIFirstModeCDNumeratorCorrection
+            declarations: Nuttall.DeficitII.c80_cd_adapter Nuttall.DeficitII.c80_recover_first Nuttall.DeficitII.c80_model_first_bound Nuttall.DeficitII.c80_literal_mixed_numerator_budget
+          - lane: AA44R
+            module: Nuttall.DeficitIIFiveRankPhysicalDomain
+            declarations: Nuttall.DeficitII.eventually_a44_actual_five_rank_domain Nuttall.DeficitII.eventually_a44_actual_five_rank_domain_regular
     steps:
       - uses: actions/checkout@v4
         with:

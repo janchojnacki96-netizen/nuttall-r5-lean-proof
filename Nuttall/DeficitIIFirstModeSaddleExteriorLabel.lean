@@ -94,8 +94,9 @@ theorem c79_upper_chart_positive_real
 
         hp
 
-    simpa only [g,C.zero,hZp,v,
-      sub_self,mul_zero,sub_zero] using H
+    change ‖(Z p-A-u*p)-(Z 0-A-u*0)‖ ≤ (‖u‖/8)*‖p-0‖ at H
+    rw [hZp,C.zero,mul_zero,sub_self,sub_zero,sub_zero] at H
+    exact H
 
   have hLen :
       (7/8:ℝ)*‖u‖*‖p‖ ≤ ‖v‖ := by
@@ -108,8 +109,9 @@ theorem c79_upper_chart_positive_real
 
   have hv : ‖v‖ ≤ v.re+v.im := by
 
-    simpa only [
-      abs_of_nonneg hx,abs_of_pos hy]
+    have hvRe : 0 ≤ v.re := hx
+    have hvIm : 0 < v.im := hy
+    simpa only [abs_of_nonneg hvRe,abs_of_pos hvIm]
       using Complex.norm_le_abs_re_add_abs_im v
 
   have hSize :
@@ -394,22 +396,22 @@ theorem c79_native_upper_saddle_label_none
     have hRad :
         2*(stop.Q.C₁*e^8) ≤ ‖p‖ := by
 
-      apply
-        (mul_le_mul_left₀ stop.Q.V_pos).mp
-
-      calc
-        _ = (2*stop.Q.V*stop.Q.C₁*e^6)*e^2 :=
-          by ring
-
-        _ ≤ (B^2/4)*e^2 :=
-          mul_le_mul_of_nonneg_right
-            hScale (sq_nonneg e)
-
-        _ ≤ (B^2/2)*e^2 := by positivity
-
-        _ ≤ _ := hPhysical
-
-        _ ≤ _ := hDist
+      have hMul : stop.Q.V*(2*(stop.Q.C₁*e^8)) ≤ stop.Q.V*‖p‖ := by
+        calc
+          _ = (2*stop.Q.V*stop.Q.C₁*e^6)*e^2 :=
+            by ring
+  
+          _ ≤ (B^2/4)*e^2 :=
+            mul_le_mul_of_nonneg_right
+              hScale (sq_nonneg e)
+  
+          _ ≤ (B^2/2)*e^2 := by positivity
+  
+          _ ≤ _ := hPhysical
+  
+          _ ≤ _ := hDist
+      by_contra! hContra
+      exact (not_lt_of_ge hMul) (mul_lt_mul_of_pos_left hContra stop.Q.V_pos)
 
     have hd : 0 < stop.Q.C₁*e^8 :=
 

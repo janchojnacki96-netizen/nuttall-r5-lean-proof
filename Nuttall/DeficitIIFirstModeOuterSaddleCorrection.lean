@@ -111,13 +111,10 @@ theorem c78_outer_saddle_norm
     rw [show C.im = -S.b from cartPoint_im _ _] at H
 
     calc
-      _ ≤ 1 :=
-        by simpa using
-          mul_le_mul
-            (min_le_left (1:ℝ) (B^2/2))
-            hE₂ (sq_nonneg e) zero_le_one
-
-      _ ≤ _ := by linarith only [H,hTop,hbLo]
+      m*e^2 ≤ (1:ℝ)*1 :=
+        mul_le_mul (min_le_left (1:ℝ) (B^2/2))
+          hE₂ (sq_nonneg e) zero_le_one
+      _ ≤ ‖w-C‖ := by linarith only [H,hTop,hbLo]
 
   have hAhi : ‖w-A‖ ≤ 1 :=
     hNear.le.trans (min_le_right _ _)
@@ -226,9 +223,10 @@ theorem c78_outer_saddle_norm
           G/2+7*(max J (2*G/η)*(L+1)/2) := by
 
     exact (HS.szegoExponent_norm_le hTube hOff).trans
-      (add_le_add_left
-        (mul_le_mul_of_nonneg_right
-          hRoot (by positivity)) _)
+      (add_le_add
+        (le_refl (G/2))
+        (mul_le_mul_of_nonneg_right hRoot
+          (by positivity : 0 ≤ max J (2*G/η)*(L+1)/2)))
 
   have hD := norm_exp_and_inverse_le hExp
 
@@ -241,7 +239,7 @@ theorem c78_outer_saddle_norm
       hGamma.1 hGamma.2).1
 
   simpa only [firstModeOuterValueB16,
-    c78OuterConstant,m,mul_div_assoc] using hN
+    c78OuterConstant,szegoFunction,m,w,mul_div_assoc] using hN
 
 /-- Exact recovery of the original lens row.
     The inverse and forward matrices are the

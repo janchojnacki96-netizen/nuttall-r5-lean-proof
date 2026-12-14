@@ -198,7 +198,7 @@ theorem firstMode_lower_right_circle_band_flux
         (uniqueDiffOn_Icc hlr _ (Ioo_subset_Icc_self hAα.1))] at hn
       exact False.elim (not_le_of_gt hPos hn)
 
-  have hInvOrd : inv α<inv β := by
+  have hInvOrd : inv α < inv β := by
     refine lt_of_not_ge ?_
     intro hn
     have he := hMono.monotoneOn
@@ -268,7 +268,7 @@ theorem firstMode_lower_right_circle_band_flux
         (X mid (P y).im)
     simp only [P,cartPoint_im,cartPoint_re]
     exact ⟨hy,(hOC y hy).monotone
-      (by change i.val≤i.val+1; omega),le_rfl⟩
+      (by change i.val ≤ i.val+1; omega),le_rfl⟩
 
   have hMapE : MapsTo P (Icc α β)
       (physicalClosedHorizontalStripFace X α β i.succ) := by
@@ -278,7 +278,7 @@ theorem firstMode_lower_right_circle_band_flux
         (X i.succ.succ (P y).im)
     simp only [P,cartPoint_im,cartPoint_re,hIndex]
     exact ⟨hy,le_rfl,(hOC y hy).monotone
-      (by change i.val+1≤i.val+2; omega)⟩
+      (by change i.val+1 ≤ i.val+2; omega)⟩
 
   have hComplete (f : Fin (n+1))
       (hMap : MapsTo P (Icc α β)
