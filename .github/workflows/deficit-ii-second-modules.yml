@@ -20,9 +20,9 @@ jobs:
           - lane: BB65
             module: Nuttall.DeficitIIFirstModeLowerRightCircleBanks
             declarations: Nuttall.DeficitII.firstMode_lower_right_circle_ordinary_banks
-          - lane: DD65
-            module: Nuttall.DeficitIIPhysicalBetaDerivativeLimit
-            declarations: Nuttall.DeficitII.d65_exterior_derivative_scaled Nuttall.DeficitII.d65_physical_beta_derivative_limit
+          - lane: CC72
+            module: Nuttall.DeficitIIFirstModeLowerParallelTestBudget
+            declarations: Nuttall.DeficitII.c72_native_lower_parallel_test_budget
     steps:
       - uses: actions/checkout@v4
         with:
