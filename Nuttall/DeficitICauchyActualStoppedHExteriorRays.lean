@@ -63,7 +63,7 @@ theorem d8ActualStoppedOutRay_physical_admission
       linarith only [hIm,hP,hN,hb,hs]
 
 set_option maxHeartbeats 1050000 in
-theorem d8ActualStoppedH_eventually_eq_raw_none_outRay
+theorem d8ActualStoppedOuterLensLabel_eventually_none_outRay
     (E : Bool → CauchyLensEndpointAssemblyData) (Q : Scales)
     (F F₁ F₂ Z₁ : Bool → ℂ → ℂ) (tip : Bool) {ρ s : ℝ}
     (C : Chart Q (E tip).chart.tip (F tip) (F₁ tip) (F₂ tip) (E tip).chart.Z (Z₁ tip) (LensHorizontalOverlap.sideSign tip))
@@ -71,15 +71,13 @@ theorem d8ActualStoppedH_eventually_eq_raw_none_outRay
     (hPad : Q.V*(Q.c₁*ρ)≤d8AxisFixedWidth Q) (hWidth : Q.c₁*ρ≤(Q.t₁-Q.t₀)/2)
     (hOrder : d8ActualStoppedLensSeam E Q false≤d8ActualStoppedLensSeam E Q true)
     (ht : 0<ρ+s)
-    (n p : ℕ) (a b u h R lam d ε : ℝ) (χ : ℝ → ℝ) (c : Fin p → ℂ) (ell : ℂ) :
+    (χ : ℝ → ℝ) :
     let v := (E tip).outRay s
     v-(E tip).chart.tip=((LensHorizontalOverlap.sideSign tip*(ρ+s):ℝ):ℂ)*I →
     (if tip then d8ActualStoppedLensSeam E Q true<v.im
       else v.im<d8ActualStoppedLensSeam E Q false) →
-    (∀ j, (E j).ρ<‖v-(E j).chart.tip‖) →
-    d8ActualStoppedH E Q F n p a b u h R lam d ε ρ χ c ell =ᶠ[𝓝 v]
-      d8ActualMellinLipRawRow n p a b u h R lam d ε χ c ell none := by
-  intro v hV hAt hDisk
+    ∀ᶠ z in 𝓝 v, d8ActualStoppedOuterLensLabel E Q ρ F χ z = none := by
+  intro v hV hAt
   have hY : ∀ᶠ z : ℂ in 𝓝 v, if tip then
       d8ActualStoppedLensSeam E Q true<z.im else z.im<d8ActualStoppedLensSeam E Q false := by
     cases tip
@@ -87,8 +85,6 @@ theorem d8ActualStoppedH_eventually_eq_raw_none_outRay
     · exact (Complex.continuous_im.tendsto v).eventually (Ioi_mem_nhds hAt)
   have hNorm (i : Bool) : Continuous fun z : ℂ => ‖z-(E i).chart.tip‖ :=
     (continuous_id.sub continuous_const).norm
-  have hD (i : Bool) : ∀ᶠ z in 𝓝 v, (E i).ρ<‖z-(E i).chart.tip‖ :=
-    (hNorm i).continuousAt.tendsto.eventually (Ioi_mem_nhds (hDisk i))
   have hLabel (z : ℂ) (hy : if tip then d8ActualStoppedLensSeam E Q true<z.im
       else z.im<d8ActualStoppedLensSeam E Q false)
       (hNone : d8ActualStoppedEndpointChartRegion E Q F tip z →
@@ -139,11 +135,37 @@ theorem d8ActualStoppedH_eventually_eq_raw_none_outRay
       exact (not_le_of_gt hz)
         (d8ActualStoppedEndpoint_activeLabel_in_chart_buffer E Q F F₁ F₂ Z₁ tip C
           hρ hSmall hPad hWidth hy hZ hAct).2
-  filter_upwards [hY,hD false,hD true,hShell] with z hy hD₀ hD₁ hReg
-  have hDisk' (i : Bool) : (E i).ρ≤‖z-(E i).chart.tip‖ := by
-    cases i
-    · exact hD₀.le
-    · exact hD₁.le
-  rw [d8ActualStoppedH_outer E Q F n p a b u h R lam d ε ρ χ c ell hDisk',hLabel z hy (hReg hy)]
+  filter_upwards [hY,hShell] with z hy hReg
+  exact hLabel z hy (hReg hy)
+
+set_option maxHeartbeats 1050000 in
+theorem d8ActualStoppedH_eventually_eq_raw_none_outRay
+    (E : Bool → CauchyLensEndpointAssemblyData) (Q : Scales)
+    (F F₁ F₂ Z₁ : Bool → ℂ → ℂ) (tip : Bool) {ρ s : ℝ}
+    (C : Chart Q (E tip).chart.tip (F tip) (F₁ tip) (F₂ tip) (E tip).chart.Z (Z₁ tip) (LensHorizontalOverlap.sideSign tip))
+    (hρ : ρ∈Ioc 0 Q.ρmax) (hSmall : 2*Q.c₁≤Q.C₁)
+    (hPad : Q.V*(Q.c₁*ρ)≤d8AxisFixedWidth Q) (hWidth : Q.c₁*ρ≤(Q.t₁-Q.t₀)/2)
+    (hOrder : d8ActualStoppedLensSeam E Q false≤d8ActualStoppedLensSeam E Q true)
+    (ht : 0<ρ+s)
+    (n p : ℕ) (a b u h R lam d ε : ℝ) (χ : ℝ → ℝ) (c : Fin p → ℂ) (ell : ℂ) :
+    let v := (E tip).outRay s
+    v-(E tip).chart.tip=((LensHorizontalOverlap.sideSign tip*(ρ+s):ℝ):ℂ)*I →
+    (if tip then d8ActualStoppedLensSeam E Q true<v.im
+      else v.im<d8ActualStoppedLensSeam E Q false) →
+    (∀ j, (E j).ρ<‖v-(E j).chart.tip‖) →
+    d8ActualStoppedH E Q F n p a b u h R lam d ε ρ χ c ell =ᶠ[𝓝 v]
+      d8ActualMellinLipRawRow n p a b u h R lam d ε χ c ell none := by
+  intro v hV hAt hDisk
+  have hTag := d8ActualStoppedOuterLensLabel_eventually_none_outRay
+    E Q F F₁ F₂ Z₁ tip (s := s) C hρ hSmall hPad hWidth hOrder ht χ hV hAt
+  have hD (j : Bool) : ∀ᶠ z in 𝓝 v, (E j).ρ<‖z-(E j).chart.tip‖ :=
+    ((continuous_id.sub continuous_const).norm.continuousAt.tendsto).eventually
+      (Ioi_mem_nhds (hDisk j))
+  filter_upwards [hTag,hD false,hD true] with z hz h0 h1
+  have hDz (j : Bool) : (E j).ρ≤‖z-(E j).chart.tip‖ := by
+    cases j
+    · exact h0.le
+    · exact h1.le
+  rw [d8ActualStoppedH_outer E Q F n p a b u h R lam d ε ρ χ c ell hDz,hz]
 
 end Nuttall.DeficitI
