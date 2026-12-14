@@ -17,6 +17,9 @@ jobs:
           - lane: BB127
             module: Nuttall.DeficitIIFirstModeEndpointOrdinaryAnalytic
             declarations: Nuttall.DeficitII.firstMode_stopped_H_analyticAt_endpoint_ordinary Nuttall.DeficitI.d8ActualStoppedOuterLensLabel_eventually_fixed_endpoint Nuttall.DeficitI.actual_stopped_H_endpoint_eventually_fixed_raw_bank
+          - lane: BB128
+            module: Nuttall.DeficitIIFirstModeStrictEndpointAnalytic
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_analyticAt_strict_endpoint
     steps:
       - uses: actions/checkout@v4
         with:
