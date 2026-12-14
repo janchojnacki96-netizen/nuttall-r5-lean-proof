@@ -14,12 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB82
-            module: Nuttall.DeficitIIFirstModeAugmentedBandFromProbes
-            declarations: Nuttall.DeficitII.firstMode_one_augmented_band_from_native_probes
+          - lane: BB83
+            module: Nuttall.DeficitIIFirstModeSquareBandReceipts
+            declarations: Nuttall.DeficitII.firstMode_square_band_receipts_from_native_probes
           - lane: DD83
             module: Nuttall.DeficitIISaddlePhysicalMultiplierUniformCap
             declarations: Nuttall.DeficitII.d83_physical_multiplier_uniform_cap
+          - lane: DD84
+            module: Nuttall.DeficitIISaddleWindowRemainderScale
+            declarations: Nuttall.DeficitII.d84_saddle_window_remainder_scale
     steps:
       - uses: actions/checkout@v4
         with:

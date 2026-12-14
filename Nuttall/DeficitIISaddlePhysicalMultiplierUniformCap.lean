@@ -31,11 +31,16 @@ theorem d83_physical_multiplier_uniform_cap
   have hv' : ‖v‖ < r₀ := by simpa [mem_ball, dist_zero_right] using hv
   have hV : (P,v) ∈ ball tempoJointBase ρ := by
     rw [mem_ball, Prod.dist_eq]
-    exact max_lt hP (by simpa only [dist_zero_right] using hv'.trans_le hr)
+    refine max_lt hP ?_
+    change dist v (0:ℂ) < ρ
+    rw [dist_zero_right]
+    exact hv'.trans_le hr
   have hc : dist (P,v) (P,(0:ℂ)) = ‖v‖ := by
     rw [Prod.dist_eq, dist_self, dist_zero_right, max_eq_right (norm_nonneg _)]
+  have hLiteral (t : ℂ) : tempoJointH (P,t) = H t :=
+    tempoJointH_literal S.a S.b S.u S.h S.R e t
   have hDiff := hLip (P,v) hV (P,0) hPoint
-  rw [hc, tempoJointH_literal, tempoJointH_literal] at hDiff
+  rw [hc, hLiteral, hLiteral] at hDiff
   have hA := norm_add_le (H v-H 0) (H 0)
   rw [sub_add_cancel] at hA
   calc
