@@ -115,6 +115,7 @@ theorem actual_stopped_H_endpoint_eventually_fixed_raw_bank
   change H z = raw (d8ActualStoppedOuterLensLabel E Q ρ F χ z) z at hEq
   rw [hEq,hLab]
 
+end
 end Nuttall.DeficitI
 
 #print axioms Nuttall.DeficitI.lensTurnAngleAtSq_continuousAt_pos

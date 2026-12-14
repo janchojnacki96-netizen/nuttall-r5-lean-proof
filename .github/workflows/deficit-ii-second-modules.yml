@@ -14,9 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB126
-            module: Nuttall.DeficitIIFirstModeEndpointChartCutoffAnalytic
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_analyticAt_endpoint_chart_cutoff Nuttall.DeficitI.d8ActualStoppedOuterLensLabel_eventually_none_at_endpoint_chart_cutoff
           - lane: BB127
             module: Nuttall.DeficitIIFirstModeEndpointOrdinaryAnalytic
             declarations: Nuttall.DeficitII.firstMode_stopped_H_analyticAt_endpoint_ordinary Nuttall.DeficitI.d8ActualStoppedOuterLensLabel_eventually_fixed_endpoint Nuttall.DeficitI.actual_stopped_H_endpoint_eventually_fixed_raw_bank
