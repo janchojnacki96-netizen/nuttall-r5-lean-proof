@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD90
-            module: Nuttall.DeficitIISaddleWindowRadiusGuard
-            declarations: Nuttall.DeficitII.eventually_d90_c13_width_le_saddle_radius
+          - lane: DD91
+            module: Nuttall.DeficitIISaddleUniformWindowAction
+            declarations: Nuttall.DeficitII.eventually_d91_literal_window_action_error
     steps:
       - uses: actions/checkout@v4
         with:
