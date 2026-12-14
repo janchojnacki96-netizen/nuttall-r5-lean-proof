@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB106
-            module: Nuttall.DeficitIIFirstModeRegularHorizontalCompactness
-            declarations: Nuttall.DeficitII.firstMode_uniform_nonreal_horizontal_bound_of_nontip_ambient
+          - lane: BB107
+            module: Nuttall.DeficitIIFirstModeExteriorRayAmbient
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_at_regular_exterior_ray
     steps:
       - uses: actions/checkout@v4
         with:
