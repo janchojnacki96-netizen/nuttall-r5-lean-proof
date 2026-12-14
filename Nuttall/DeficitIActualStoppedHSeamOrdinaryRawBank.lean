@@ -5,19 +5,15 @@ open Complex Set Filter TruncatedDeformation LensHorizontalOverlap
 open scoped Topology
 noncomputable section
 
-/-- Lift the checked actual stopped upper or lower seam identity
-from its height/offset presentation to a whole ordinary
-neighborhood. Exactly the three physical abscissae (two rails, K)
-may need a local excision. No label stability on the raw seam's
-arbitrary representative is used at these three contacts. -/
-theorem actual_stopped_H_seam_eventually_fixed_raw_bank
-    (E : Bool→CauchyLensEndpointAssemblyData) (Q : LensCommonCollar.Scales) (F : Bool→ℂ→ℂ)
-    (q p : ℕ) (a b u h R lam d ε ρ : ℝ) (χ : ℝ→ℝ) (coef : Fin p→ℂ) (ell : ℂ)
+/-- Lift an exact shifted seam identity to a full ordinary neighborhood.
+The evaluator and its fixed-label branches are arbitrary. -/
+theorem d8ActualStoppedSeam_eventually_fixed_branch
+    (E : Bool → CauchyLensEndpointAssemblyData) (Q : LensCommonCollar.Scales)
+    (ρ : ℝ) (χ : ℝ → ℝ) {α : Type*}
+    (H : ℂ → α) (raw : Option Bool → ℂ → α)
     {w : ℂ}
-    (hDisk : ∀ tip : Bool, (E tip).ρ<‖w-(E tip).chart.tip‖) :
+    (hDisk : ∀ tip : Bool, (E tip).ρ < ‖w-(E tip).chart.tip‖) :
     let G := d8ActualStoppedLensMiddleAbscissa E Q ρ χ
-    let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ coef ell
-    let raw := d8ActualMellinLipRawRow q p a b u h R lam d ε χ coef ell
     ContinuousAt (G false) w.im → ContinuousAt (G true) w.im → ContinuousAt χ w.im →
     w.re≠G false w.im → w.re≠χ w.im → w.re≠G true w.im →
     (∀ᶠ y in 𝓝 w.im, ∃ l r : ℝ, l<0 ∧ 0<r ∧
@@ -26,7 +22,7 @@ theorem actual_stopped_H_seam_eventually_fixed_raw_bank
         (∀ tip : Bool, (E tip).ρ≤‖z-(E tip).chart.tip‖) →
         H z=raw (openedGraphLipRegion (G false) (G true) χ z) z) →
     ∀ᶠ z in 𝓝 w, H z=raw (openedGraphLipRegion (G false) (G true) χ w) z := by
-  intro G H raw hL hR hχ h₀ h₁ h₂ hSeam
+  intro G hL hR hχ h₀ h₁ h₂ hSeam
   have hRe : ContinuousAt Complex.re w := Complex.continuous_re.continuousAt
   have hIm : ContinuousAt Complex.im w := Complex.continuous_im.continuousAt
   have hL' : ContinuousAt (fun z => G false z.im) w := hL.tendsto.comp hIm.tendsto
@@ -88,6 +84,52 @@ theorem actual_stopped_H_seam_eventually_fixed_raw_bank
       (shiftedPoint χ z.im e) at huz
   rw [hz] at huz
   rw [huz hd,hLabz]
+
+
+/-- Across a true splice the shifted physical selector determines a single local label away from the three physical abscissae. -/
+theorem d8ActualStoppedOuterLensLabel_eventually_fixed_seam
+    (E : Bool→CauchyLensEndpointAssemblyData) (Q : LensCommonCollar.Scales) (F : Bool→ℂ→ℂ)
+    (ρ : ℝ) (χ : ℝ → ℝ)
+    {w : ℂ}
+    (hDisk : ∀ tip : Bool, (E tip).ρ<‖w-(E tip).chart.tip‖) :
+    let G := d8ActualStoppedLensMiddleAbscissa E Q ρ χ
+    ContinuousAt (G false) w.im → ContinuousAt (G true) w.im → ContinuousAt χ w.im →
+    w.re≠G false w.im → w.re≠χ w.im → w.re≠G true w.im →
+    (∀ᶠ y in 𝓝 w.im, ∃ l r : ℝ, l<0 ∧ 0<r ∧
+      G false y=χ y+l ∧ G true y=χ y+r ∧
+      ∀ e : ℝ, e≠l → e≠0 → e≠r → let z := shiftedPoint χ y e
+        (∀ tip : Bool, (E tip).ρ≤‖z-(E tip).chart.tip‖) →
+        d8ActualStoppedOuterLensLabel E Q ρ F χ z = openedGraphLipRegion (G false) (G true) χ z) →
+    ∀ᶠ z in 𝓝 w, d8ActualStoppedOuterLensLabel E Q ρ F χ z = openedGraphLipRegion (G false) (G true) χ w := by
+  intro G hL hR hχ h₀ h₁ h₂ hSeam
+  exact d8ActualStoppedSeam_eventually_fixed_branch E Q ρ χ
+    (d8ActualStoppedOuterLensLabel E Q ρ F χ) (fun tag _ => tag) hDisk
+    hL hR hχ h₀ h₁ h₂ hSeam
+
+/-- Lift the checked actual stopped upper or lower seam identity
+from its height/offset presentation to a whole ordinary
+neighborhood. Exactly the three physical abscissae (two rails, K)
+may need a local excision. No label stability on the raw seam's
+arbitrary representative is used at these three contacts. -/
+theorem actual_stopped_H_seam_eventually_fixed_raw_bank
+    (E : Bool→CauchyLensEndpointAssemblyData) (Q : LensCommonCollar.Scales) (F : Bool→ℂ→ℂ)
+    (q p : ℕ) (a b u h R lam d ε ρ : ℝ) (χ : ℝ→ℝ) (coef : Fin p→ℂ) (ell : ℂ)
+    {w : ℂ}
+    (hDisk : ∀ tip : Bool, (E tip).ρ<‖w-(E tip).chart.tip‖) :
+    let G := d8ActualStoppedLensMiddleAbscissa E Q ρ χ
+    let H := d8ActualStoppedH E Q F q p a b u h R lam d ε ρ χ coef ell
+    let raw := d8ActualMellinLipRawRow q p a b u h R lam d ε χ coef ell
+    ContinuousAt (G false) w.im → ContinuousAt (G true) w.im → ContinuousAt χ w.im →
+    w.re≠G false w.im → w.re≠χ w.im → w.re≠G true w.im →
+    (∀ᶠ y in 𝓝 w.im, ∃ l r : ℝ, l<0 ∧ 0<r ∧
+      G false y=χ y+l ∧ G true y=χ y+r ∧
+      ∀ e : ℝ, e≠l → e≠0 → e≠r → let z := shiftedPoint χ y e
+        (∀ tip : Bool, (E tip).ρ≤‖z-(E tip).chart.tip‖) →
+        H z=raw (openedGraphLipRegion (G false) (G true) χ z) z) →
+    ∀ᶠ z in 𝓝 w, H z=raw (openedGraphLipRegion (G false) (G true) χ w) z := by
+  intro G H raw hL hR hχ h₀ h₁ h₂ hSeam
+  exact d8ActualStoppedSeam_eventually_fixed_branch E Q ρ χ H raw hDisk
+    hL hR hχ h₀ h₁ h₂ hSeam
 
 end
 end Nuttall.DeficitI
