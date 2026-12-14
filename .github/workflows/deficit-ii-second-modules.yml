@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB105
-            module: Nuttall.DeficitIIFirstModeSelectedTipHalfPower
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_tip_halfPower_of_literal_moments
+          - lane: BB106
+            module: Nuttall.DeficitIIFirstModeRegularHorizontalCompactness
+            declarations: Nuttall.DeficitII.firstMode_uniform_nonreal_horizontal_bound_of_nontip_ambient
     steps:
       - uses: actions/checkout@v4
         with:
