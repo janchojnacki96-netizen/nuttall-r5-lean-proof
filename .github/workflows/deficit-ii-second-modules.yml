@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB122
-            module: Nuttall.DeficitIIFirstModeFixedSquareCalendarRealBand
-            declarations: Nuttall.DeficitII.firstMode_fixed_square_calendar_caps_with_real_band Nuttall.DeficitII.firstMode_stopped_H_real_cap_of_selected_middle_band
-          - lane: BB124
-            module: Nuttall.DeficitIIFirstModeMiddleAnalytic
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_middle_analyticAt
+          - lane: BB125
+            module: Nuttall.DeficitIActualStoppedHEndpointChartCutoffRawNone
+            declarations: Nuttall.DeficitI.d8ActualStoppedOuterLensLabel_eventually_none_at_endpoint_chart_cutoff Nuttall.DeficitI.actual_stopped_H_eventually_raw_none_at_endpoint_chart_cutoff
     steps:
       - uses: actions/checkout@v4
         with:
