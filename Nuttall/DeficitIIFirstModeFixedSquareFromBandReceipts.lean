@@ -48,7 +48,7 @@ theorem firstMode_fixed_square_from_band_receipts
         (∫ t in (-T)..T, W (cartPoint (-T) t)*I))) →
     (-T < z.im ∧ z.im < T) → (-T < z.re ∧ z.re < T) →
     z.im ∉ Set.range Y → z ∉ carrier →
-    (∀ i w, w.im∈Ioo (Y i.castSucc) (Y i.succ) → w∉carrier → AnalyticAt ℂ H w) →
+    (∀ (i : Fin (n+1)) w, w.im∈Ioo (Y i.castSucc) (Y i.succ) → w∉carrier → AnalyticAt ℂ H w) →
     (∀ t∈Icc (-T) T, ContinuousAt H (cartPoint (-T) t) ∧ ContinuousAt H (cartPoint T t)) →
     D8StoppedSquareBandReceipts P H circle kind Hminus Δ z k →
     H z = cauchyArcCauchyScale 1 * outer +

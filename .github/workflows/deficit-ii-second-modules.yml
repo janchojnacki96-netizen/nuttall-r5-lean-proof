@@ -17,12 +17,12 @@ jobs:
           - lane: BB87
             module: Nuttall.DeficitIIFirstModeFixedSquareFromBandReceipts
             declarations: Nuttall.DeficitII.firstMode_fixed_square_from_band_receipts
-          - lane: BB88
-            module: Nuttall.DeficitIIFirstModeNativeRayBanks
-            declarations: Nuttall.DeficitII.firstMode_native_ray_band_row_banks Nuttall.DeficitII.firstMode_native_ray_band_banks
-          - lane: DD86
-            module: Nuttall.DeficitIISaddlePhysicalTaylorBudget
-            declarations: Nuttall.DeficitII.eventually_d86_physical_taylor_budget
+          - lane: BB89
+            module: Nuttall.DeficitIIFirstModeNativeRayNormalProbes
+            declarations: Nuttall.DeficitII.firstMode_native_ray_band_normal_probes
+          - lane: DD87
+            module: Nuttall.DeficitIISaddleLiteralVerticalRate
+            declarations: Nuttall.DeficitII.d87_literal_vertical_phase_rate
     steps:
       - uses: actions/checkout@v4
         with:
