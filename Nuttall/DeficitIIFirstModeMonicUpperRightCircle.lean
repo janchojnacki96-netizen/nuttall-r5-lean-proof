@@ -479,6 +479,7 @@ theorem c86_monic_upper_right_circle_banks
 
     have J :=
       firstMode_fixed_lensRow_analyticAt
+        (h := S.h) (R := S.R) (lam := lam)
         HS hd hu c ellU
         (endpointCircleLensRegion true
           (stop.F true w))
