@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC83
-            module: Nuttall.DeficitIIFirstModeWeightedCauchyFarField
-            declarations: Nuttall.DeficitII.c83_weighted_source_farField
+          - lane: BB71
+            module: Nuttall.DeficitIIFirstModeUpperVerticalNodeInverseEnvelope
+            declarations: Nuttall.DeficitII.firstMode_upper_vertical_node_inverse_envelope
+          - lane: CC84
+            module: Nuttall.DeficitIIFirstModeMonicMatrixInfinity
+            declarations: Nuttall.DeficitII.c84_actual_cd_matrix_tendsto_one
           - lane: DD73
             module: Nuttall.DeficitIISaddleMassDiagonalError
             declarations: Nuttall.DeficitII.d73_curvature_remainder Nuttall.DeficitII.d73_physical_mass_diagonal_error

@@ -194,7 +194,7 @@ theorem d73_physical_mass_diagonal_error
 
     dsimp only [bG]
 
-    rw [show (q:ℂ) = ((q:ℝ):ℂ) by push_cast,
+    rw [show (q:ℂ) = ((q:ℝ):ℂ) by push_cast <;> rfl,
       show (2:ℂ) = ((2:ℝ):ℂ) by norm_num,
       Complex.div_ofReal_re,
       Complex.mul_re]
