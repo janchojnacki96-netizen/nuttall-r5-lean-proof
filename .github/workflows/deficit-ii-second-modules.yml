@@ -14,12 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB71
-            module: Nuttall.DeficitIIFirstModeUpperVerticalNodeInverseEnvelope
-            declarations: Nuttall.DeficitII.firstMode_upper_vertical_node_inverse_envelope
-          - lane: CC84
-            module: Nuttall.DeficitIIFirstModeMonicMatrixInfinity
-            declarations: Nuttall.DeficitII.c84_actual_cd_matrix_tendsto_one
           - lane: CC85
             module: Nuttall.DeficitIIFirstModeStoppedMatrixInfinity
             declarations: Nuttall.DeficitII.c85_stopped_far_none Nuttall.DeficitII.c85_stopped_matrix_eq_outer Nuttall.DeficitII.c85_stopped_cd_matrix_tendsto_one

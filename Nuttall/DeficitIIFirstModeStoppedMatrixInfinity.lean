@@ -224,7 +224,7 @@ theorem c85_stopped_far_none
 
     simp only [k,cartPoint_re,cartPoint_im]
 
-    exact ⟨(hMid w.im hY).1,rfl⟩
+    exact ⟨(hMid w.im hY).1, trivial⟩
 
   have hDiff :
       w-k = ((w.re-χ w.im:ℝ):ℂ) := by
@@ -481,10 +481,9 @@ theorem c85_stopped_cd_matrix_tendsto_one
       H =ᶠ[cocompact ℂ]
         (fun w => U w*N w) := by
 
-    filter_upwards [
+    have hNorm : Tendsto (fun w : ℂ => ‖w‖) (cocompact ℂ) atTop :=
       tendsto_norm_cocompact_atTop
-        .eventually_ge_atTop R
-      ] with w hw
+    filter_upwards [hNorm.eventually_ge_atTop R] with w hw
 
     obtain ⟨hDisk,hLabel⟩ := hFar w hw
 
