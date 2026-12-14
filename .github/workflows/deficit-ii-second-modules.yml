@@ -20,6 +20,9 @@ jobs:
           - lane: BB120
             module: Nuttall.DeficitIIFirstModeRealMiddleHorizontalFlux
             declarations: Nuttall.DeficitII.firstMode_stopped_H_real_middle_horizontal_flux_tendsto
+          - lane: BB121
+            module: Nuttall.DeficitIIFirstModeRealCapFromSelectedMiddleBand
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_real_cap_of_selected_middle_band
     steps:
       - uses: actions/checkout@v4
         with:
