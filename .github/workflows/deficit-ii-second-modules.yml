@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB85
-            module: Nuttall.DeficitIIFirstModeSortedSlabCauchy
-            declarations: Nuttall.DeficitII.firstMode_sorted_slab_boundary_sum Nuttall.DeficitII.firstMode_sorted_trimmed_slab_cauchy Nuttall.DeficitII.firstMode_sorted_slab_frame_walls_eq_literal Nuttall.DeficitII.firstMode_sorted_trimmed_slab_cauchy_on_square
-          - lane: BB86
-            module: Nuttall.DeficitIIFirstModeFixedSquareFromPhysicalAtlas
-            declarations: Nuttall.DeficitII.firstMode_fixed_square_of_physical_height_atlas
+          - lane: BB87
+            module: Nuttall.DeficitIIFirstModeFixedSquareFromBandReceipts
+            declarations: Nuttall.DeficitII.firstMode_fixed_square_from_band_receipts
+          - lane: BB88
+            module: Nuttall.DeficitIIFirstModeNativeRayBanks
+            declarations: Nuttall.DeficitII.firstMode_native_ray_band_row_banks Nuttall.DeficitII.firstMode_native_ray_band_banks
           - lane: DD86
             module: Nuttall.DeficitIISaddlePhysicalTaylorBudget
             declarations: Nuttall.DeficitII.eventually_d86_physical_taylor_budget

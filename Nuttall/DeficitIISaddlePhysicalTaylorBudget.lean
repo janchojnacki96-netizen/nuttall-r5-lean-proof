@@ -31,6 +31,10 @@ theorem eventually_d86_physical_taylor_budget
     have hh := (lt_div_iff₀ hC).mp hq'
     simpa only [mul_comm] using hh
   rw [d84_saddle_window_remainder_scale hB hE]
+  have hScale : (q:ℝ)^(-1/5:ℝ) = c13Scale (q:ℝ) := by
+    unfold c13Scale
+    congr 1 <;> ring
+  rw [hScale]
   change C * (c13Scale (q:ℝ) / e^3) < η*e₀^2
   have hEq : C * (c13Scale (q:ℝ) / e^3) =
       (C*(c13Scale (q:ℝ)/(e^3*e₀^2)))*e₀^2 := by
