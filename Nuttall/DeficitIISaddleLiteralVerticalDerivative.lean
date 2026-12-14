@@ -59,7 +59,7 @@ theorem d76_literal_vertical_action_hasDerivAt
   have hFactor : curvedRoot S.a S.b χ (W t) *
       phaseM S.u S.h S.R e (W t) = v * H t := by
     rw [← hRoot]
-    unfold c18T H tempoSaddleH W
+    unfold c18T H tempoSaddleH W c18Factor cartPoint
     rw [hvs]
     ring
   have hW : HasDerivAt W I t := by

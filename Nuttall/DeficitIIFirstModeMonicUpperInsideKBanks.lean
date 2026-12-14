@@ -97,10 +97,10 @@ theorem c89_monic_upper_inside_K_common_banks
     -- Existing B45 geometric inputs.
     (hρb : e^8<S.b)
     (hdhi : 0<dhi)
-    (hρR : 2*e^8≤stop.Q.R)
-    (hρS : stop.Q.U*(2*e^8)≤stop.Q.S)
+    (hρR : 2*e^8≤ stop.Q.R)
+    (hρS : stop.Q.U*(2*e^8)≤ stop.Q.S)
     (hSmall :
-      stop.Q.K*(2*e^8)≤stop.Q.V⁻¹/8)
+      stop.Q.K*(2*e^8)≤ stop.Q.V⁻¹/8)
 
     (hAxis : ∀ r∈Icc 0 stop.Q.S,
       D.Z (-(r:ℂ))∈curvedCut S.b χ)
@@ -193,8 +193,11 @@ theorem c89_monic_upper_inside_K_common_banks
       (stop.F true) F₁ F₂
       D.Z D.Z₁ 1 := by
 
-    rw [←hCenter,←hZ]
-    exact C
+    have Cfixed : Chart stop.Q (stop.E true).chart.tip
+        (stop.F true) F₁ F₂ D.Z D.Z₁ 1 := by
+      simpa only [hZ] using C
+    exact (congrArg (fun tip => Chart stop.Q tip
+      (stop.F true) F₁ F₂ D.Z D.Z₁ 1) hCenter).mp Cfixed
 
   have hIn :
       ‖k-(stop.E true).chart.tip‖ <

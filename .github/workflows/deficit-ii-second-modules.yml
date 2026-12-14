@@ -14,12 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: BB77
+            module: Nuttall.DeficitIIFirstModeLowerVerticalNodeAtlasCap
+            declarations: Nuttall.DeficitII.firstMode_lower_vertical_node_atlas_endpoints Nuttall.DeficitII.firstMode_horizontal_cap_vanish_of_ae
+          - lane: CC89
+            module: Nuttall.DeficitIIFirstModeMonicUpperInsideKBanks
+            declarations: Nuttall.DeficitII.c89_monic_upper_inside_K_common_banks
           - lane: DD76
             module: Nuttall.DeficitIISaddleLiteralVerticalDerivative
             declarations: Nuttall.DeficitII.d76_literal_vertical_action_hasDerivAt
-          - lane: DD77
-            module: Nuttall.DeficitIIComplexTaylorConvexTrace
-            declarations: Nuttall.DeficitII.d77_taylor_on_convex_trace
     steps:
       - uses: actions/checkout@v4
         with:
