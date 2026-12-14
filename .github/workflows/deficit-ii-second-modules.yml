@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD101
-            module: Nuttall.DeficitIISaddleGaussianPhysicalPairBudget
-            declarations: Nuttall.DeficitII.eventually_d101_literal_pair_mass_budget
+          - lane: DD102
+            module: Nuttall.DeficitIISaddleGaussianPhysicalBudgetSmall
+            declarations: Nuttall.DeficitII.d102_physical_absolute_budget_small
     steps:
       - uses: actions/checkout@v4
         with:
