@@ -40,7 +40,8 @@ theorem d100_literal_action_exp_conj
     linear_combination ((Real.pi:ℂ)*I)*hRank
   rw [hFactor, hFactor, show G (conj w) = conj (G w) from d95_literal_G_conj hu hb hi hχ ha hc,
     c13_gauge_conj, c13_potential_conj e hx, map_mul, ← Complex.exp_conj]
-  simp [E, Complex.conj_natCast]
+  have hE : conj E = E := Complex.conj_ofReal _
+  simp only [map_neg, map_mul, map_add, Complex.conj_natCast, hE]
 
 private theorem d100_cpow_real_conj {v : ℂ} (hv : 0 < v.re) (r : ℝ) :
     (conj v)^((r:ℝ):ℂ) = conj (v^((r:ℝ):ℂ)) := by
