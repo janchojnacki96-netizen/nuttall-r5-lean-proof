@@ -17,6 +17,9 @@ jobs:
           - lane: BB122
             module: Nuttall.DeficitIIFirstModeFixedSquareCalendarRealBand
             declarations: Nuttall.DeficitII.firstMode_fixed_square_calendar_caps_with_real_band Nuttall.DeficitII.firstMode_stopped_H_real_cap_of_selected_middle_band
+          - lane: BB123
+            module: Nuttall.DeficitIIFirstModeMiddleFixedRaw
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_middle_eventually_fixed_raw
     steps:
       - uses: actions/checkout@v4
         with:
