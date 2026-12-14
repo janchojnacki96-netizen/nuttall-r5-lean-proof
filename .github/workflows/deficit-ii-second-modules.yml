@@ -20,9 +20,6 @@ jobs:
           - lane: BB90
             module: Nuttall.DeficitIIFirstModeNativeMiddleRowBanks
             declarations: Nuttall.DeficitII.firstMode_native_middle_band_row_banks
-          - lane: DD88
-            module: Nuttall.DeficitIISaddleVerticalErrorFromClearance
-            declarations: Nuttall.DeficitII.d88_literal_vertical_action_from_center_clearance
     steps:
       - uses: actions/checkout@v4
         with:

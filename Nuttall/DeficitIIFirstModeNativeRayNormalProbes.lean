@@ -164,15 +164,21 @@ theorem firstMode_native_ray_band_normal_probes
       (𝓝[>] (0:ℝ)) (𝓝[{z : ℂ | z.re<X mid z.im}] w) := by
     change Tendsto _ _ (𝓝[{z : ℂ | if 0<orient*(A.tangent s).im
       then z.re<X mid z.im else X mid z.im<z.re}] (A.point s)) at hW
-    rw [← hPt]
-    simpa only [hOne, zero_lt_one, if_true] using hW
+    calc
+      Filter.map _ _ ≤ (𝓝[{z : ℂ | z.re<X mid z.im}] (A.point s)) := by
+        simpa only [hOne, zero_lt_one, if_true] using hW
+      _ = (𝓝[{z : ℂ | z.re<X mid z.im}] w) :=
+        congrArg (fun z : ℂ => 𝓝[{v : ℂ | v.re<X mid v.im}] z) hPt
   have hE' : Tendsto (openedLipPhysicalNormal (A.point s) (A.tangent s) (-orient))
       (𝓝[>] (0:ℝ)) (𝓝[{z : ℂ | X mid z.im<z.re}] w) := by
     change Tendsto _ _ (𝓝[{z : ℂ | if 0<(-orient)*(A.tangent s).im
       then z.re<X mid z.im else X mid z.im<z.re}] (A.point s)) at hE
     have hn : ¬ (0:ℝ)< -1 := by norm_num
-    rw [← hPt]
-    simpa only [hNeg, if_neg hn] using hE
+    calc
+      Filter.map _ _ ≤ (𝓝[{z : ℂ | X mid z.im<z.re}] (A.point s)) := by
+        simpa only [hNeg, if_neg hn] using hE
+      _ = (𝓝[{z : ℂ | X mid z.im<z.re}] w) :=
+        congrArg (fun z : ℂ => 𝓝[{v : ℂ | X mid v.im<v.re}] z) hPt
   exact ⟨hs,hsA,hPt,hSign,Hp,Hm,hJump,fun k =>
     ⟨(hBank k).1.comp hW',(hBank k).2.comp hE'⟩⟩
 

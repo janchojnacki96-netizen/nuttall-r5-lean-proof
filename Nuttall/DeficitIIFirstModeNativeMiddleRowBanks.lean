@@ -128,7 +128,7 @@ theorem firstMode_native_middle_band_row_banks
           (𝓝[{z : ℂ | X mid z.im<z.re}] w) (𝓝 ((Raw tagE w).ofLp k)) := by
   intro ell H Raw rail mid tagW tagE hRegular hRails hDisk hTube y hy w Δ
   have hBank (k : Fin 2) :=
-    firstMode_native_middle_band_banks G D c k HS hd hu hI
+    firstMode_native_middle_band_banks (h := h) (R := R) (lam := lam) G D c k HS hd hu hI
       src right splice hParent N MD hGraph X label i hLabel hα hβ hRow
       hRegular hRails hDisk hTube y hy
   exact ⟨(hBank 0).2.2, fun k => ⟨(hBank k).1,(hBank k).2.1⟩⟩
