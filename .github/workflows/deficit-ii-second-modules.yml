@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB119
-            module: Nuttall.DeficitIIFirstModeOpenedCentralPanelBanks
-            declarations: Nuttall.DeficitII.firstMode_opened_central_panel_analytic_and_ordinary_limits
-          - lane: BB120
-            module: Nuttall.DeficitIIFirstModeRealMiddleHorizontalFlux
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_real_middle_horizontal_flux_tendsto
-          - lane: BB121
-            module: Nuttall.DeficitIIFirstModeRealCapFromSelectedMiddleBand
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_real_cap_of_selected_middle_band
+          - lane: BB122
+            module: Nuttall.DeficitIIFirstModeFixedSquareCalendarRealBand
+            declarations: Nuttall.DeficitII.firstMode_fixed_square_calendar_caps_with_real_band Nuttall.DeficitII.firstMode_stopped_H_real_cap_of_selected_middle_band
     steps:
       - uses: actions/checkout@v4
         with:
