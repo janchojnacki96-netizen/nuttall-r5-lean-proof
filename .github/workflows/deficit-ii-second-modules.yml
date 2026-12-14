@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB96
-            module: Nuttall.DeficitIIFirstModeIntegerGaugeFarField
-            declarations: Nuttall.DeficitII.firstMode_physical_outer_exp_eventually_analytic
-          - lane: BB97
-            module: Nuttall.DeficitIIFirstModeStoppedOuterNoneAnalytic
-            declarations: Nuttall.DeficitII.firstModeStoppedH_outer_none_analyticAt
+          - lane: BB98
+            module: Nuttall.DeficitIIFirstModePhysicalSquareWallContinuity
+            declarations: Nuttall.DeficitII.firstModeStoppedH_eventually_continuous_on_square_walls
     steps:
       - uses: actions/checkout@v4
         with:
