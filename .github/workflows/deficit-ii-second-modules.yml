@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD104
-            module: Nuttall.DeficitIISaddleGaussianPhysicalPairLogRate
-            declarations: Nuttall.DeficitII.eventually_d104_literal_pair_log_rate
+          - lane: DD105
+            module: Nuttall.DeficitIISameRankEvenTuningAmplitude
+            declarations: Nuttall.DeficitII.d105_same_rank_even_tuning_with_amplitude
     steps:
       - uses: actions/checkout@v4
         with:
