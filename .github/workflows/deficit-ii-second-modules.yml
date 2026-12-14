@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB114
-            module: Nuttall.DeficitIIFirstModeRealOuterNoneAnalytic
-            declarations: Nuttall.DeficitII.firstMode_outer_exponential_analyticAt_real_off_cut Nuttall.DeficitII.firstMode_stopped_H_outer_none_analyticAt_real
+          - lane: BB115
+            module: Nuttall.DeficitIIFirstModeRealLensCoefficientAnalytic
+            declarations: Nuttall.DeficitII.firstMode_lens_coefficient_analyticAt_real
     steps:
       - uses: actions/checkout@v4
         with:
