@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB116
-            module: Nuttall.DeficitIIFirstModeRealOpenedExteriorAnalytic
-            declarations: Nuttall.DeficitII.firstMode_lipRawRow_open_analyticAt_real Nuttall.DeficitII.firstMode_stopped_H_open_analyticAt_real
-          - lane: BB117
-            module: Nuttall.DeficitIIFirstModeCentralOpenPaneIdentity
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_eq_central_open_pane_raw
+          - lane: BB118
+            module: Nuttall.DeficitIIFirstModeClosedExteriorPanels
+            declarations: Nuttall.DeficitII.firstMode_none_row_analytic_on_exterior_panels_across_real Nuttall.DeficitII.firstMode_lipRawRow_none_analyticAt_of_exponential Nuttall.DeficitII.firstModeStoppedH_outer_none_analyticAt
     steps:
       - uses: actions/checkout@v4
         with:
