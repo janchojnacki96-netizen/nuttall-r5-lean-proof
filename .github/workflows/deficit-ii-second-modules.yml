@@ -17,6 +17,9 @@ jobs:
           - lane: BB110
             module: Nuttall.DeficitIIFirstModeExteriorAmbientUniformLabels
             declarations: Nuttall.DeficitII.firstMode_stopped_H_exterior_ambient_nonreal_off_source
+          - lane: BB111
+            module: Nuttall.DeficitIIFirstModePhysicalExteriorRayAmbient
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_on_physical_outRay Nuttall.DeficitI.d8ActualStoppedOuterLensLabel_eventually_none_outRay Nuttall.DeficitI.d8ActualStoppedH_eventually_eq_raw_none_outRay
     steps:
       - uses: actions/checkout@v4
         with:
