@@ -8,7 +8,7 @@ open Airy Airy.Saddle LowerEndpointGraph
 open scoped Topology Matrix ComplexConjugate
 noncomputable section
 
-private theorem actual_original_source_off_conj
+theorem actual_original_source_off_conj
     {a b : ℝ} {χ : ℝ→ℝ} (he : χ (-b)=a ∧ χ b=a)
     (hEven : ∀ t∈Icc (-b) b, χ (-t)=χ t) {z : ℂ}
     (hz : z∉range (physicalMomentPoint a b χ)) :
@@ -31,7 +31,7 @@ private theorem actual_original_source_off_conj
     · exact Or.inr (by linarith only [h'])
     · exact Or.inl (by linarith only [h'])
 
-private theorem actual_chart_disk_model_admitted
+theorem actual_chart_disk_model_admitted
     {Q : Scales} {A z : ℂ} {F F₁ F₂ Z Z₁ : ℂ→ℂ} {σ ρ : ℝ}
     (C : Chart Q A F F₁ F₂ Z Z₁ σ) (hρ : 0 < ρ)
     (hR : 2*ρ ≤ Q.R) (hS : Q.U*(2*ρ) ≤ Q.S) (hz : z∈ball A ρ) :

@@ -94,6 +94,12 @@ jobs:
               restored=$(sed -E 's/^theorem (d8AnalyticMatInverse_entry|d8D7PhysicalParametrix_unit)/private theorem \1/' "$path" | git hash-object --stdin)
               if [[ "$restored" == "$sha" ]]; then continue; fi
             fi
+            # B139 exports two already audited geometry declarations; their bodies are unchanged.
+            if [[ "$path" == Nuttall/DeficitIActualStoppedHBothDisksAnalyticOffInternal.lean && "$sha" == 9466a1266421fadc74a215aa4c046cad4497bcae &&
+                  "$actual" == 7cba069c9942f7ce455a9b5345127e9c3ebd7411 ]]; then
+              restored=$(sed -E 's/^theorem (actual_original_source_off_conj|actual_chart_disk_model_admitted)/private theorem \1/' "$path" | git hash-object --stdin)
+              if [[ "$restored" == "$sha" ]]; then continue; fi
+            fi
             printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
             exit 1
           done < "$manifest"
