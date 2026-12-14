@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB107
-            module: Nuttall.DeficitIIFirstModeExteriorRayAmbient
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_at_regular_exterior_ray
+          - lane: BB108
+            module: Nuttall.DeficitIIFirstModeOldKAmbientFromBanks
+            declarations: Nuttall.DeficitII.firstMode_oldK_ambient_bound_of_ordinary_banks Nuttall.DeficitII.firstMode_stopped_H_oldK_ambient_of_same_banks
     steps:
       - uses: actions/checkout@v4
         with:
