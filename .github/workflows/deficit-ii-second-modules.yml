@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB107
-            module: Nuttall.DeficitIIFirstModeExteriorRayAmbient
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_at_regular_exterior_ray
-          - lane: BB109
-            module: Nuttall.DeficitIIFirstModeNonrealCapsFromMoments
-            declarations: Nuttall.DeficitII.firstMode_nonreal_caps_of_selected_geometry_and_moments
+          - lane: BB110
+            module: Nuttall.DeficitIIFirstModeExteriorAmbientUniformLabels
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_exterior_ambient_nonreal_off_source
     steps:
       - uses: actions/checkout@v4
         with:
