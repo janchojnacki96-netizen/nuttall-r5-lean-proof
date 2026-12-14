@@ -24,7 +24,12 @@ inductive C74Family where
   | lowerParallel
   | splice
   | central
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype C74Family where
+  elems := {.circle, .ray, .upperShort, .lowerShort, .upperParallel,
+    .lowerParallel, .splice, .central}
+  complete := by intro x; cases x <;> decide
 
 /-- Exactly the previously used family indices.
 
@@ -241,11 +246,13 @@ theorem c74_sum_native
 
   classical
 
-  rw [← Fintype.sum_sigma]
-
-  symm
-
-  exact (c74NativeEquiv stop).sum_comp F
+  calc
+    _ = ∑ j : (Σ f, C74FamilyIndex stop f), F (c74NativeEquiv stop j) :=
+      ((c74NativeEquiv stop).sum_comp F).symm
+    _ = _ := by
+      simpa only [c74NativeEquiv] using
+        (Fintype.sum_sigma (fun j : (Σ f, C74FamilyIndex stop f) =>
+          F (c74NativeIndex stop j.1 j.2)))
 
 /-- Local off-contour receipts imply the
     global receipt through the exact partition. -/

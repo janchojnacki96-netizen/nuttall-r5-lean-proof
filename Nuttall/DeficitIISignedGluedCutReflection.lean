@@ -308,6 +308,7 @@ theorem d66_same_inward_collars
 
     unfold physicalInwardHeight
 
+    dsimp only
     rw [hMatch,Complex.conj_im,hUpIm]
 
     simp [endpointPoint] <;> ring
