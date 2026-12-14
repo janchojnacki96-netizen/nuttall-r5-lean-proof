@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB132
-            module: Nuttall.DeficitIIFirstModeUpperDiskRowAnalytic
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_upper_entry_analyticAt_of_firstMode_P
+          - lane: BB136
+            module: Nuttall.DeficitIIFirstModeLowerDiskRowAnalytic
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_lower_entry_analyticAt_of_reflected_firstMode_P
           - lane: BB135
             module: Nuttall.DeficitIIFirstModeUpperAiryAnalytic
             declarations: Nuttall.DeficitII.firstMode_upperCircleValue_analyticAt_regular
