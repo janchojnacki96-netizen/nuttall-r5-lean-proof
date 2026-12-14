@@ -81,6 +81,13 @@ jobs:
               printf 'Verified audited B127 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
               continue
             fi
+            # B129 abstracts the seam lifting, preserving the Part I theorem.
+            if [[ "$path" == Nuttall/DeficitIActualStoppedHSeamOrdinaryRawBank.lean &&
+                  "$sha" == b2bb5100cb7e3e6c7810f031729fffd3eac033ef &&
+                  "$actual" == 5f8fb517bbf8804da1dc62bf5aa05500b8ce84f7 ]]; then
+              printf 'Verified audited B129 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
             printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
             exit 1
           done < "$manifest"
