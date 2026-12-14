@@ -192,7 +192,7 @@ theorem firstMode_stopped_H_tip_halfPower_of_literal_Y_bounds
   have hC₀ : 0≤C₀ := by
     have hU : 0≤U := HS.value_nonneg
     have hη : 0<η := HS.radius_pos
-    have hmax : 0≤max B₀ (2*U/η) := (by positivity : 0≤2*U/η).trans (le_max_right _ _)
+    have hmax : 0 ≤ max B₀ (2*U/η) := (by positivity : 0≤2*U/η).trans (le_max_right _ _)
     dsimp [C₀]
     positivity
   have hExp := (HS.szegoExponent_norm_le hTM hwMK).trans

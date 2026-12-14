@@ -38,8 +38,13 @@ theorem continuousAt_cauchy_integral_from_weighted_density
       filter_upwards [hclear] with s hs
       have hh := hdLo z (γ s) hz hs
       change ‖old s*((γ s-z₀)/(γ s-z))‖ ≤ 2*‖old s‖
-      rw [norm_mul,Complex.norm_div,mul_comm (2:ℝ)]
-      exact mul_le_mul_of_nonneg_left ((div_le_iff₀ hh.2).2 hh.1) (norm_nonneg _)
+      have hRatio : ‖(γ s-z₀)/(γ s-z)‖ ≤ 2 := by
+        simpa only [Complex.norm_div] using ((div_le_iff₀ hh.2).2 hh.1)
+      calc
+        ‖old s*((γ s-z₀)/(γ s-z))‖ =
+            ‖old s‖*‖(γ s-z₀)/(γ s-z)‖ := Complex.norm_mul _ _
+        _ ≤ ‖old s‖*2 := mul_le_mul_of_nonneg_left hRatio (norm_nonneg _)
+        _ = 2*‖old s‖ := mul_comm _ _
     · exact hI.norm.const_mul 2
     · filter_upwards [hclear] with s hs
       have hNZ : γ s-z₀≠0 := norm_pos_iff.mp (hd.trans_le hs)
