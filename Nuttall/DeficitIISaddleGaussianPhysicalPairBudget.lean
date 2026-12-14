@@ -39,9 +39,7 @@ theorem eventually_d101_literal_pair_mass_budget
       let φ := c18LiteralPhi S.a S.b S.u S.h S.R lam e χ
       let w := c18W S.a S.b z
       let κ := c40Hessian H z
-      let bG := (q:ℂ)*κ/2
       let W := c13Width (q:ℝ)
-      let amp := Complex.exp ((q:ℂ)*c13Action e φ w)
       let f0 := w^(7/4:ℂ)
       let ρ := η*e₀^2
       (∀ v ∈ ball (0:ℂ) r₀, ‖H v‖ ≤ M) →
@@ -72,7 +70,7 @@ theorem eventually_d101_literal_pair_mass_budget
   filter_upwards [eventually_d94_literal_upper_gaussian_mass t₀ A M η hA hM hη] with q Hq
   intro hq e₀ e lam r₀ S χ α z disk heLo heSmall
     hData hzre hsector hz hV hRight hu hR hS hl hχc hL hRχ hχ
-    H φ w κ bG W amp f0 ρ hBound hRadius hlo hhi hgap hI
+    H φ w κ W f0 ρ hBound hRadius hlo hhi hgap hI
     hκ hρ1 heTiny hb₁ hb₃ hScale hx hxCap hLarge hTop hf hEven
     p Sact PLog hp hAct hLog hPLog U F ν m
   have he₀ : 0 < e₀ := by
@@ -96,13 +94,13 @@ theorem eventually_d101_literal_pair_mass_budget
       c14GaussBudget q e φ w κ (U*c13Scale (q:ℝ)) ρ := hUpper
   have hExp' := d99_gauss_exponential_from_tuned_log q e D L φ w Sact PLog
     hq he hAct hLog hPLog
-  have hExp : ‖amp‖ ≤ Real.exp (D+L)*Real.sqrt (q:ℝ) :=
+  have hExp : ‖Complex.exp ((q:ℂ)*c13Action e φ w)‖ ≤ Real.exp (D+L)*Real.sqrt (q:ℝ) :=
     hExp'.trans (mul_le_of_le_one_right (by positivity)
       (Real.rpow_le_one he.le (heSmall.trans (by norm_num)) (by norm_num)))
   have hBudget := d98_gauss_budget_from_scaled_remainder q e (Real.exp (D+L)) J P U ρ
     φ w κ hq (Real.exp_pos _).le hJ hP hU (mul_nonneg hη.le (sq_nonneg _))
     hρ1 hκ hf hExp
-  have hMass := d97_literal_window_mass_conj q p (h:=S.h) (R:=S.R)
+  have hMass := d97_literal_window_mass_conj q p (a:=S.a) (h:=S.h) (R:=S.R) (x:=w.re) (y:=w.im)
     hq he hu S.b_pos hxPos hp hEven hlo hhi hgap
   have hMass' : c8Mass volume ν (c14Window q (-w.im)) =
       conj (c8Mass volume ν (c14Window q w.im)) := hMass
