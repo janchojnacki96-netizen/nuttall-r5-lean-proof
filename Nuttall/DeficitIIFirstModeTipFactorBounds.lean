@@ -6,7 +6,7 @@ namespace Nuttall.DeficitII
 open Nuttall.DeficitI
 open Complex Set TruncatedDeformation CurvedRoot CurvedQuarterRoot OuterModel
 open SzegoRegularizedTrace SzegoInfinity LowerEndpointGraph Airy Airy.Saddle
-open OuterLog OuterReflection PhysicalPhaseAdapter HomogeneousRow LensCommonCollar
+open OuterLog OuterReflection OuterPhysicalPrefactor PhysicalPhaseAdapter HomogeneousRow LensCommonCollar
 open MeasureTheory
 open scoped ComplexConjugate Matrix Matrix.Norms.Operator
 noncomputable section
