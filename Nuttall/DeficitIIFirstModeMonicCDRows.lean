@@ -305,7 +305,7 @@ theorem c81_actual_cd_source_moments
 
   · rw [hM]
 
-    simp only [c81CDPolynomial,if_pos rfl]
+    change ℓ (X^(n+1) * cdMonic ℓ (n+1)) = cdNorm ℓ (n+1)
 
     rw [mul_comm (X^(n+1))
         (cdMonic ℓ (n+1)),
@@ -401,9 +401,8 @@ theorem c81_normalized_first_column_eq
         ((cdTempoLeftGauge ((q:ℂ)*ell/2)
           *ᵥ cdTempoY ℓ n w) i)
 
-  rw [c81_kernelPolynomial_eq,
-    c81_cdPolynomial_eval,
-    div_eq_mul_inv,hInv]
+  rw [c81_kernelPolynomial_eq,c81_cdPolynomial_eval,← hInv]
+  simp only [div_eq_mul_inv]
 
   simp only [Matrix.mulVec,dotProduct,
     Fin.sum_univ_two]

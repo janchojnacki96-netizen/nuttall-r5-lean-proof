@@ -39,9 +39,13 @@ theorem c80_cd_adapter
       (cdMonic ℓ (n+1)) (cdMonic ℓ n)
       s w v / cdNorm ℓ n := by
 
-  simp [c80ClearedNumerator, cdGaugeY, cdColumnDet,
-    cdTempoY, cdTempoLeftGauge, Matrix.mulVec, dotProduct,
-    Fin.sum_univ_two, div_eq_mul_inv] <;> ring
+  calc
+    _ = (Complex.exp (-a)*Complex.exp a) *
+        (c80ClearedNumerator (cdMonic ℓ (n+1)) (cdMonic ℓ n) s w v / cdNorm ℓ n) := by
+      simp [c80ClearedNumerator, cdGaugeY, cdColumnDet,
+        cdTempoY, cdTempoLeftGauge, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_two, div_eq_mul_inv] <;> ring
+    _ = _ := by rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero, one_mul]
 
 /-- Degree-correct polynomial data.
 

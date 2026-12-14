@@ -14,15 +14,27 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC79
-            module: Nuttall.DeficitIIFirstModeSaddleExteriorLabel
-            declarations: Nuttall.DeficitII.c79_upper_chart_positive_real Nuttall.DeficitII.c79_native_upper_saddle_label_none
+          - lane: BB69
+            module: Nuttall.DeficitIIFirstModeLowerLeftCircleFlux
+            declarations: Nuttall.DeficitII.firstMode_lower_left_circle_band_flux
           - lane: CC80
             module: Nuttall.DeficitIIFirstModeCDNumeratorCorrection
             declarations: Nuttall.DeficitII.c80_cd_adapter Nuttall.DeficitII.c80_recover_first Nuttall.DeficitII.c80_model_first_bound Nuttall.DeficitII.c80_literal_mixed_numerator_budget
           - lane: CC81
             module: Nuttall.DeficitIIFirstModeMonicCDRows
             declarations: Nuttall.DeficitII.c81_kernelPolynomial_eq Nuttall.DeficitII.c81_cdPolynomial_eval Nuttall.DeficitII.c81_literal_source_moment Nuttall.DeficitII.c81_actual_cd_source_moments Nuttall.DeficitII.c81_normalized_first_column_eq
+          - lane: CC82
+            module: Nuttall.DeficitIIFirstModeMonicCauchyNormalization
+            declarations: Nuttall.DeficitII.c82_transform_with_last_moment Nuttall.DeficitII.c82_actual_cd_second_column
+          - lane: DD71
+            module: Nuttall.DeficitIISamePairBetaSzego
+            declarations: Nuttall.DeficitII.d71_c55_of_regular_cut Nuttall.DeficitII.d71_same_pair_c55
+          - lane: DD72
+            module: Nuttall.DeficitIISameSaddleModelNormalization
+            declarations: Nuttall.DeficitII.d72_mass_diagonal_normalization Nuttall.DeficitII.d72_same_saddle_model_eq17
+          - lane: AA56R
+            module: Nuttall.DeficitIIReferenceToCentral
+            declarations: Nuttall.DeficitII.eventually_a56_reference_to_central_with_reference Nuttall.DeficitII.eventually_a56_reference_to_central_with_disk Nuttall.DeficitII.eventually_a56_reference_to_central_with_disk_regular
     steps:
       - uses: actions/checkout@v4
         with:
