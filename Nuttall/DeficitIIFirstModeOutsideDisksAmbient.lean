@@ -64,7 +64,13 @@ theorem firstMode_stopped_H_ambient_outside_both_disks
       exact hK
     · have hTS (t : Bool) : (stop.E t).chart.tip =
           cartPoint a (LensHorizontalOverlap.sideSign t*b) := by
-        cases t <;> simpa [LensHorizontalOverlap.sideSign] using hTip _
+        cases t
+        · have h' := hTip false
+          norm_num [LensHorizontalOverlap.sideSign] at h' ⊢
+          exact h'
+        · have h' := hTip true
+          norm_num [LensHorizontalOverlap.sideSign] at h' ⊢
+          exact h'
       have hA := firstMode_stopped_H_ambient_on_physical_outRay stop F₁ F₂ Z₁
         (h:=h) (R:=R) (lam:=lam) (ε:=ε) c tip (C tip) hTS hRadius (hOut tip)
         hr hs hSmall hPad hWidth hOrder hu hd HS hI ell j
