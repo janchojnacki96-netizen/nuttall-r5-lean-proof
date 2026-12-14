@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: DD99
-            module: Nuttall.DeficitIISaddleGaussianExponentialFromTuning
-            declarations: Nuttall.DeficitII.d99_gauss_exponential_from_tuned_log
+          - lane: DD100
+            module: Nuttall.DeficitIISaddleGaussianExactModelReflection
+            declarations: Nuttall.DeficitII.d100_literal_action_exp_conj Nuttall.DeficitII.d100_gauss_model_conj
     steps:
       - uses: actions/checkout@v4
         with:
