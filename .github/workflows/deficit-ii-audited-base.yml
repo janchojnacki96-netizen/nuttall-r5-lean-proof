@@ -88,6 +88,12 @@ jobs:
               printf 'Verified audited B129 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
               continue
             fi
+            # B132 exports the existing inverse and Airy unit facts; the bodies are unchanged.
+            if [[ "$path" == Nuttall/DeficitICauchyActualStoppedHUpperCapAnalytic.lean && "$sha" == 0a00cb5230c7ea908ca0e1bf7255f3f1ca6f1b14 &&
+                  "$actual" == 23b28a130993397c909622673e1f08a42194e0cb ]]; then
+              restored=$(sed -E 's/^theorem (d8AnalyticMatInverse_entry|d8D7PhysicalParametrix_unit)/private theorem \1/' "$path" | git hash-object --stdin)
+              if [[ "$restored" == "$sha" ]]; then continue; fi
+            fi
             printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
             exit 1
           done < "$manifest"
