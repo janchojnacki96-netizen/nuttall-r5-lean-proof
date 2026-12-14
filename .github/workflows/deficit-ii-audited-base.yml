@@ -67,6 +67,13 @@ jobs:
               printf 'Verified audited B111 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
               continue
             fi
+            # B125 retains the Part I theorem and extracts the weight-independent chart selector.
+            if [[ "$path" == Nuttall/DeficitIActualStoppedHEndpointChartCutoffRawNone.lean &&
+                  "$sha" == e617f056c15553918f9dc2eb2ff112cf92d32cba &&
+                  "$actual" == fcab95cadb787b2464849f5f1803d7d3cf000f98 ]]; then
+              printf 'Verified audited B125 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
             printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
             exit 1
           done < "$manifest"
