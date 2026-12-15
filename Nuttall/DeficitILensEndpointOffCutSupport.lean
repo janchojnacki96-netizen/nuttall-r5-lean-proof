@@ -87,7 +87,7 @@ theorem actual_chart_support_avoids_cut_of_radius
   have hAxisEq : L (γ (G.index y)-A)=L (z-A) :=
     congrArg (fun w : ℂ => L (w-A)) hzEq
   have hlEq : l= -(G.index y:ℂ) :=
-    (D.right l hlDisk).2.symm.trans (hAxisEq.symm.trans (hChart y hyG))
+    (D.right l hlDiskS).2.symm.trans (hAxisEq.symm.trans (hChart y hyG))
   have hIndex : 0≤G.index y := (G.index_mem y hyG).1
   have hlRe : l.re= -G.index y := by
     simpa only [Complex.neg_re,Complex.ofReal_re] using congrArg Complex.re hlEq
