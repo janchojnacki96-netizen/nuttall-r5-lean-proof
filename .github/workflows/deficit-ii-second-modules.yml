@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C114 centered native representation
-            module: Nuttall.DeficitIIFirstModeCenteredSquareExhaustion
-            declarations: Nuttall.DeficitII.c114_native_centered_rep_of_raw_squares
+          - lane: B215 common signed axis to endpoint input
+            module: Nuttall.DeficitIIFirstModeEndpointCutInputsOfAxis
+            declarations: Nuttall.DeficitII.firstMode_old_cut_splice_anchor_of_axis Nuttall.DeficitII.firstMode_endpoint_model_disjoint_old_cut_of_axis
     steps:
       - uses: actions/checkout@v4
         with:
