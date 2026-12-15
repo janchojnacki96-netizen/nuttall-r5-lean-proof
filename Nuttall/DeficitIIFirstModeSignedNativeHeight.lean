@@ -76,6 +76,7 @@ theorem firstMode_off_refined_native_iff_off_parent
     let A := CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents E M R)
     z ∉ ((⋃ j, (A j).closedSource) ∪ K) ∪ (L ∪ U) ↔
       z ∉ ((⋃ j, (d8StoppedContourSource E M j).closedSource) ∪ K) ∪ (L ∪ U) := by
+  dsimp only
   rw [CauchyPhysicalNativeCells.physicalSources_carrier (d8StoppedArcParents E M R)]
 
 end
