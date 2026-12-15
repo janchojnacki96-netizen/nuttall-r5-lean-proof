@@ -1,5 +1,17 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etap 67. Górna granica deficytu i przybliżanie jądra
+
+[Suplement, 20 stron PDF](deficit-67/Sra_etap67.pdf) · [Tekst na GitHubie](deficit-67/Sra_etap67.md) · [Kod i wyniki](deficit-67/README.md)
+
+Przy założeniach analitycznych z etapów 35 i 65 porównanie kolejnych przybliżeń wymiernych daje proponowaną granicę $m_{\rm Sra}(r)\ge 2r-Cr/\log r$. Dla liczby zaoszczędzonych całkowań, łącznie z etapem 66, otrzymujemy dla dostatecznie dużych rzędów
+
+$$
+0{,}44\,\frac{r}{\log r\,\log\log r}\le 2r-m_{\rm Sra}(r)\le C\frac{r}{\log r}.
+$$
+
+Czynnik $\log\log r$ w lewej granicy pozostaje otwarty. Paragrafy 15–17 dają osobne oszacowanie błędu przy odtwarzaniu jądra z całek. Testy obejmują dokładną algebrę i obliczenia przedziałowe dla pełnego jądra. Projekt wymaga niezależnej recenzji.
+
 ## Etap 66. Audyt i wzmocnienie oszacowania deficytu
 
 [Suplement, 11 stron PDF](audit-66/Sra_etap66.pdf) · [Tekst na GitHubie](audit-66/Sra_etap66.md) · [Kod i wyniki](audit-66/README.md)
