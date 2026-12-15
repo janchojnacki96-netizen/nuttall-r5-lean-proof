@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB141
-            module: Nuttall.DeficitIIFirstModeAnalyticOffNative
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_analytic_off_native_original_internal
+          - lane: BB142
+            module: Nuttall.DeficitIIFirstModeIndexedNativeLipIncidence
+            declarations: Nuttall.DeficitI.actual_stopped_middle_point_mem_native_lip_of_indexed Nuttall.DeficitI.actual_stopped_endpoint_angle_mem_native_lip_of_indexed
     steps:
       - uses: actions/checkout@v4
         with:
