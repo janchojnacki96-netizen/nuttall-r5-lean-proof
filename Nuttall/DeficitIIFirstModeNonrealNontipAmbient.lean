@@ -87,9 +87,7 @@ theorem firstMode_stopped_H_nonreal_nontip_ambient
         hCenters hRadius hCircle hDom
     have CU : Chart stop.Q (cartPoint a b) (stop.F true) (F₁ true) (F₂ true)
         (D true).Z (D true).Z₁ 1 := by
-      have HC := C true
-      rw [hCenters true] at HC
-      simpa only [if_true,LensHorizontalOverlap.sideSign] using HC
+      simpa only [hCenters,if_true,LensHorizontalOverlap.sideSign] using C true
     exact firstMode_stopped_H_ambient_at_regular_physical_disk stop hq stop.Q CU c lower j
       hs hsρ hρb hM₁ hρR hρS HS hEven hCircle hRef hu hd hIm' hA hB hLog
       hχ hEnds hRight hDX hDC hD₂ hI hOther
