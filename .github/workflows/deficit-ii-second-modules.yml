@@ -14,17 +14,27 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB191
-            module: Nuttall.DeficitIIFirstModeUpperMultiplierAngleGap
-            declarations: Nuttall.DeficitII.firstMode_upper_multiplier_re_le_linear Nuttall.DeficitII.firstMode_upper_multiplier_angle_gap
-          - lane: BB193
-            module: Nuttall.DeficitIIFirstModePhysicalObliqueAnchors
-            declarations: Nuttall.DeficitII.firstMode_signed_oblique_anchors_of_saddle
+          - lane: BB194
+            module: Nuttall.DeficitIIFirstModeSignedEndpointInverse
+            declarations: Nuttall.DeficitII.firstMode_exists_signed_endpoint_inverse Nuttall.DeficitII.firstMode_endpoint_inverse_eventually_unique
 
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Validate audit targets before restoring Lean caches
+        env:
+          LEAN_MODULE: ${{ matrix.module }}
+          LEAN_DECLS: ${{ matrix.declarations }}
+        run: |
+          set -euo pipefail
+          [[ "$LEAN_MODULE" =~ ^Nuttall\.[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)*$ ]]
+          test -f "${LEAN_MODULE//./\/}.lean"
+          test -n "$LEAN_DECLS"
+          read -r -a decls <<< "$LEAN_DECLS"
+          for decl in "${decls[@]}"; do
+            [[ "$decl" =~ ^Nuttall\.[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+$ ]]
+          done
       - run: |
           set -euo pipefail
           curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
