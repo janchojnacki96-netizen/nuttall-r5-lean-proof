@@ -1,0 +1,20 @@
+Profile and derivatives PASS
+Constants and saddle rays PASS
+Transport and endpoint identities PASS
+Holomorphic endpoint obstruction PASS
+Signed variation and Schur examples PASS
+3700 angle 1.2465 real 0.359926 strip 1.35666 loss -0.0461716
+3750 angle 1.26346 real 0.365302 strip 1.38284 loss -0.0649993
+3800 angle 1.28022 real 0.369989 strip 1.40979 loss -0.00386389
+3850 angle 1.29694 real 0.373919 strip 1.43763 loss -0.0237413
+3900 angle 1.31348 real 0.376976 strip 1.46644 loss -0.0467913
+3950 angle 1.32984 real 0.379017 strip 1.41534 loss -0.0726789
+4000 angle 1.3461 real 0.380052 strip 1.43935 loss -0.0979521
+4050 angle 1.36208 real 0.379882 strip 1.46984 loss -0.026348
+4100 angle 1.37797 real 0.378324 strip 1.44449 loss -0.0547673
+4150 angle 1.39354 real 0.374439 strip 1.49572 loss -0.0876284
+4200 angle 1.409 real 0.368831 strip 1.51206 loss -0.00501957
+4234 angle 1.41928 real 0.36392 strip 1.55948 loss -0.0561129
+chart PASS
+log gain <= 0.222465
+gain PASS

@@ -1,5 +1,7 @@
 # nuttall-r5-lean-proof
 
+[Sra kernel · upper bound below 2r for large orders · draft for review](papers/sra-linear-bound/upper-bound/README.md) · [Polski PDF, 50 stron](papers/sra-linear-bound/upper-bound/Sra_dowod.pdf) · [Source (PL)](papers/sra-linear-bound/upper-bound/Sra_dowod.md) · [Proof and checks (ZIP)](papers/sra-linear-bound/upper-bound/Sra_dowod.zip)
+
 [Sra kernel · proposed limit of 2 · draft for review](papers/sra-linear-bound/README.md) · [Polski PDF](papers/sra-linear-bound/Sra_gorna_granica_etap42.pdf) · [Source (PL)](papers/sra-linear-bound/Sra_gorna_granica_etap42.md) · [Code and checks (ZIP)](papers/sra-linear-bound/Sra_gorna_granica_etap42.zip)
 
 [Sra kernel · asymptotic lower bound from the theta series · draft for review](papers/sra-linear-bound/README.md#dolna-granica-dla-jądra-sry) · [Polski PDF](papers/sra-linear-bound/Sra_theta_modul.pdf) · [Source (PL)](papers/sra-linear-bound/Sra_theta_modul.md) · [Notes and code (ZIP)](papers/sra-linear-bound/Sra_theta_modul.zip)

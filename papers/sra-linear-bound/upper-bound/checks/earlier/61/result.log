@@ -1,0 +1,24 @@
+Profile and derivatives PASS
+Radius, gain, endpoints and finite cutoff PASS
+Saddle and horizontal ray PASS
+63 exact tests of shifts and normalized recurrences PASS
+4230 qnorm 0.247995 angle 1.33368 real 0.540722 strip 1.56898 loss -0.0147287
+4240 qnorm 0.247899 angle 1.33657 real 0.543221 strip 1.569 loss -0.116131
+4250 qnorm 0.247728 angle 1.33945 real 0.545741 strip 1.569 loss -0.1005
+4260 qnorm 0.247482 angle 1.34232 real 0.548282 strip 1.56899 loss -0.0844642
+4270 qnorm 0.247159 angle 1.34516 real 0.550791 strip 1.569 loss -0.0680156
+4280 qnorm 0.246757 angle 1.348 real 0.553326 strip 1.569 loss -0.0511373
+4290 qnorm 0.246277 angle 1.35082 real 0.555885 strip 1.569 loss -0.0335895
+4300 qnorm 0.245718 angle 1.35362 real 0.558471 strip 1.56899 loss -0.0149224
+4310 qnorm 0.245078 angle 1.35644 real 0.561085 strip 1.56899 loss -0.108764
+4320 qnorm 0.244361 angle 1.35928 real 0.563729 strip 1.569 loss -0.0910195
+4330 qnorm 0.243562 angle 1.36209 real 0.566405 strip 1.56899 loss -0.0727674
+4340 qnorm 0.242679 angle 1.36489 real 0.569115 strip 1.56898 loss -0.0539885
+4350 qnorm 0.241738 angle 1.36768 real 0.571862 strip 1.56899 loss -0.0346613
+4360 qnorm 0.240711 angle 1.37045 real 0.574646 strip 1.569 loss -0.0147645
+4370 qnorm 0.239595 angle 1.3732 real 0.577471 strip 1.56899 loss -0.0863429
+4380 qnorm 0.238391 angle 1.37594 real 0.580338 strip 1.56898 loss -0.0434384
+4388 qnorm 0.237426 angle 1.37811 real 0.582665 strip 1.569 loss -0.00815413
+chart PASS
+cost <= 0.995591
+gain PASS

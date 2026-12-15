@@ -1,0 +1,6 @@
+Arb bits: 96
+radius, certified > .002, minima displayed as floats: 0.027317741740794342 0.012047211485331789 0.004353461555654057
+initial contour passed, boxes, max depth: 2079 17
+endpoint part 0 passed, boxes, max depth: 82007 26
+endpoint part 1 passed, boxes, max depth: 14788 18
+Symbolic identities passed.
