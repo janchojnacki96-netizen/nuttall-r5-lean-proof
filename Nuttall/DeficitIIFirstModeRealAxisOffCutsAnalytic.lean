@@ -55,11 +55,13 @@ theorem firstMode_stopped_H_analyticAt_real_off_middle_cuts
   let G := d8ActualStoppedLensMiddleAbscissa stop.E stop.Q ρ χ
   have hEq (bank : Bool) : ∀ᶠ y : ℝ in 𝓝 0,
       G bank y = χ y+LensHorizontalOverlap.sideSign bank*ρ :=
-    (Icc_mem_nhds (neg_lt_zero.mpr he) he).mono fun y hy =>
+    have hMem : ∀ᶠ y : ℝ in 𝓝 0, y ∈ Icc (-e) e := Icc_mem_nhds (neg_lt_zero.mpr he) he
+    exact hMem.mono fun y hy =>
       (d8ActualStoppedH_centralHeight_data stop.E stop.Q ρ χ (hBand hy)).2 bank
   have hG (bank : Bool) : ContinuousAt (G bank) w.im := by
     rw [hw]
-    exact (hχ0.add continuousAt_const).congr (hEq bank).symm
+    have hEq' : G bank =ᶠ[𝓝 (0:ℝ)] (fun y => χ y+LensHorizontalOverlap.sideSign bank*ρ) := hEq bank
+    exact (hχ0.add continuousAt_const).congr hEq'.symm
   have hRailL : G false w.im = χ 0-ρ := by
     rw [hw]
     simpa [LensHorizontalOverlap.sideSign,sub_eq_add_neg] using
@@ -72,7 +74,7 @@ theorem firstMode_stopped_H_analyticAt_real_off_middle_cuts
   have hk : k ∈ curvedCut b χ := by
     change k.im ∈ Icc (-b) b ∧ k.re=χ k.im
     simp only [k,cartPoint_re,cartPoint_im]
-    exact ⟨⟨(neg_nonpos.mpr hb.le),hb.le⟩,rfl⟩
+    exact ⟨⟨(neg_nonpos.mpr hb.le),hb.le⟩,True.intro⟩
   have hK : w.re ≠ χ w.im := by
     rw [hw]
     intro h
@@ -91,11 +93,15 @@ theorem firstMode_stopped_H_analyticAt_real_off_middle_cuts
       χ 0-ρ ≤ w.re ∧ w.re ≤ χ 0+ρ := by
     unfold openedGraphLipRegion at htag
     rw [hRailL,hRailR,hw] at htag
-    split_ifs at htag <;> try contradiction <;> constructor <;> linarith
+    have h : ¬ (w.re < χ 0-ρ ∨ χ 0+ρ < w.re) := by
+      intro hOut
+      exact htag (if_pos hOut)
+    exact ⟨le_of_not_gt (fun h' => h (Or.inl h')),le_of_not_gt (fun h' => h (Or.inr h'))⟩
   apply firstMode_stopped_H_middle_analyticAt stop hu hh hd (fun _ => by linarith only [hCross,hρ])
     ha hb₂ hDegree HS c ell hI hOff hDisk hMid j (hG false) (hG true)
     (by simpa only [hw] using hχ0)
-    (by rw [hRailL]; exact hLo) hK (by rw [hRailR]; exact hHi)
+    (by change w.re ≠ G false w.im; rw [hRailL]; exact hLo) hK
+    (by change w.re ≠ G true w.im; rw [hRailR]; exact hHi)
   · intro hn
     obtain ⟨hlo,hhi⟩ := hSpan hn
     have hEq' : w-k = ((w.re-χ 0:ℝ):ℂ) := by
