@@ -102,7 +102,9 @@ theorem firstMode_fixed_square_caps_of_signed_atlas
     simpa [hZ,sideSign] using C false
   have hCenter : ∀ tip : Bool, (stop.E tip).chart.tip.im = if tip then b else -b := by
     intro tip
-    cases tip <;> simpa [sideSign] using hTip tip
+    cases tip
+    · simpa [sideSign] using hTip false
+    · simpa [sideSign] using hTip true
   have hMS : ε^8 < M*ε^8 := by
     have hm : 1 < M := (le_max_left _ _).trans_lt hM
     simpa only [one_mul] using mul_lt_mul_of_pos_right hm hρ.1
