@@ -89,7 +89,7 @@ theorem firstMode_stopped_H_analytic_off_same_signed_charts
     AnalyticAt ℂ (fun z => (firstModeStoppedH stop q p a b u h R lam d ε ρ χ c ell z).ofLp j) w := by
   intro yL yU g hOrder hDisp hRail hAng hCont
   have hU : (stop.E true).chart.tip = cartPoint a b := by simpa only [if_true] using hTip true
-  have hL : (stop.E false).chart.tip = cartPoint a (-b) := by simpa only [if_false] using hTip false
+  have hL : (stop.E false).chart.tip = cartPoint a (-b) := by simpa using hTip false
   obtain ⟨DU, CU, hUZ, hUZ₁, hUA⟩ :=
     firstMode_recenter_signed_inverse_chart stop.Q (ρ:=ρ) hU (D true) (C true)
   obtain ⟨DL, CL, hLZ, _, hLA⟩ :=
@@ -99,7 +99,7 @@ theorem firstMode_stopped_H_analytic_off_same_signed_charts
     intro tip
     simpa only [hZ] using C tip
   exact firstMode_stopped_H_analytic_off_refined_signed_atlas stop F₁ F₂ hq c
-    DU DL (by simpa only [sideSign] using CU) (by simpa only [sideSign] using CL)
+    DU DL (by simpa [sideSign] using CU) (by simpa [sideSign] using CL)
     (by simpa only [hU] using hF true) (by simpa only [hL] using hF false)
     hTip hRadius hρ hb hu hM hdhiU hdhiL hCU hCL hρR hρS hSmall hμ
     (by simpa only [hUZ₁] using hAxis) hOutSmall hCut
