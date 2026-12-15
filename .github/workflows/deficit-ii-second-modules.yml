@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB155
-            module: Nuttall.DeficitIIFirstModeRegularDiskActualInverseCaps
-            declarations: Nuttall.DeficitII.firstMode_regular_disk_inverse_caps Nuttall.DeficitII.firstMode_regular_disk_actual_inverse_caps
+          - lane: BB156
+            module: Nuttall.DeficitIIFirstModeRegularCurvedSourceCap
+            declarations: Nuttall.DeficitII.firstModeY₂_local_cap_at_strict_curved_source
     steps:
       - uses: actions/checkout@v4
         with:
