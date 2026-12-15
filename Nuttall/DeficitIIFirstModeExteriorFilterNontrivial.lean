@@ -1,4 +1,5 @@
 import Nuttall.DeficitIIFirstModeRawCDPhysicalInfinity
+import Mathlib.Topology.Compactness.Compact
 import Mathlib.Tactic
 
 namespace Nuttall.DeficitII
@@ -16,7 +17,7 @@ theorem c110_physical_exterior_filter_neBot (a b : ℝ) (χ : ℝ → ℝ) :
   intro hbot
   have hd : Disjoint (cocompact ℂ) (𝓟 ((range (physicalMomentPoint a b χ))ᶜ)) :=
     disjoint_iff_inf_le.mpr hbot.le
-  obtain ⟨K,hK,hComp⟩ := Filter.disjoint_cocompact_left.mp hd
+  obtain ⟨K,hK,hComp⟩ := (Filter.disjoint_cocompact_left _).mp hd
   have hSub : (range (physicalMomentPoint a b χ))ᶜ ⊆ K :=
     Filter.mem_principal.mp hK
   obtain ⟨T,hT⟩ := (hComp.image Complex.continuous_re).bddAbove
