@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB142
-            module: Nuttall.DeficitIIFirstModeIndexedNativeLipIncidence
-            declarations: Nuttall.DeficitI.actual_stopped_middle_point_mem_native_lip_of_indexed Nuttall.DeficitI.actual_stopped_endpoint_angle_mem_native_lip_of_indexed
-          - lane: BB143
-            module: Nuttall.DeficitIIFirstModeInternalAiryHorizontalFibres
-            declarations: Nuttall.DeficitI.actual_internalAiry_horizontal_fibre_finite
-          - lane: BB144
-            module: Nuttall.DeficitIIFirstModeAugmentedHorizontalFibres
-            declarations: Nuttall.DeficitI.actual_internalAiry_horizontal_fibre_finite Nuttall.DeficitI.actual_stopped_native_source_and_interfaces_finite_horizontal_fibre
+          - lane: BB145
+            module: Nuttall.DeficitIIFirstModeParentHorizontalFibres
+            declarations: Nuttall.DeficitI.D10ActualNativeGeometry.parent_source_and_interfaces_finite_horizontal_fibre
     steps:
       - uses: actions/checkout@v4
         with:
