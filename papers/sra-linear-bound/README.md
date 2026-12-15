@@ -1,5 +1,20 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etap 69. Stała graniczna deficytu Sry
+
+[Suplement, 21 stron PDF](deficit-69/Sra_etap69.pdf) · [Tekst na GitHubie](deficit-69/Sra_etap69.md) · [Kod i wyniki](deficit-69/README.md)
+
+**Projekt dowodu warunkowego.** Przy oszacowaniach H+ z §3, opartych na części III etapu 65, oraz pełnej dolnej granicy z etapu 66 uzyskujemy
+
+$$
+\lim_{r\to\infty}
+\frac{(2r-m_{\rm Sra}(r))\log r\,\log\log r}{r}=\sqrt2\,\pi-4=0{,}442882938158\ldots
+$$
+
+Wzór (19) na rozkład energii szeregu theta pozwala ograniczyć zakres jednoczesnych znaków. W §18 wykorzystujemy oszacowanie dla mniejszego rzędu, aby obie granice miały tę samą stałą. Nie zakładamy RH. Oszacowania analityczne wymagają niezależnej recenzji. Próg dla konkretnych rzędów pozostaje nieznany.
+
+**Uzupełnienie do §6 etapu 68.** Do znaku na brzegu potrzeba jednego dodatkowego poziomu indukcji. Poprawkę podano w §§6–7 etapu 69. Dalsze wpisy opisują stan z chwili sporządzenia poszczególnych suplementów.
+
 ## Etap 68. Rząd deficytu Sry
 
 [Suplement, 20 stron PDF](deficit-68/Sra_etap68.pdf) · [Tekst na GitHubie](deficit-68/Sra_etap68.md) · [Kod i wyniki](deficit-68/README.md)
