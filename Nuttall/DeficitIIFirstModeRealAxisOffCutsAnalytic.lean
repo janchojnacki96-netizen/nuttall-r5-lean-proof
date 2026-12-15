@@ -54,7 +54,7 @@ theorem firstMode_stopped_H_analyticAt_real_off_middle_cuts
       linarith only [h1,hwidth]
   let G := d8ActualStoppedLensMiddleAbscissa stop.E stop.Q ρ χ
   have hEq (bank : Bool) : ∀ᶠ y : ℝ in 𝓝 0,
-      G bank y = χ y+LensHorizontalOverlap.sideSign bank*ρ :=
+      G bank y = χ y+LensHorizontalOverlap.sideSign bank*ρ := by
     have hMem : ∀ᶠ y : ℝ in 𝓝 0, y ∈ Icc (-e) e := Icc_mem_nhds (neg_lt_zero.mpr he) he
     exact hMem.mono fun y hy =>
       (d8ActualStoppedH_centralHeight_data stop.E stop.Q ρ χ (hBand hy)).2 bank
