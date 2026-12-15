@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B209
-            module: Nuttall.DeficitIIFirstModeNativeParallelChildStationaryEndpoints
-            declarations: Nuttall.DeficitII.firstMode_native_parallel_child_stationary_endpoint
+          - lane: B210
+            module: Nuttall.DeficitIIFirstModeLiteralChildStationaryHeights
+            declarations: Nuttall.DeficitII.firstMode_stopped_parallel_stationary_heights_of_literal Nuttall.DeficitII.firstMode_stopped_middle_stationary_heights_of_regular_graph
 
     steps:
       - uses: actions/checkout@v4
