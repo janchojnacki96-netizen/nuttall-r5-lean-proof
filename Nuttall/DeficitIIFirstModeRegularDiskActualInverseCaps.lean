@@ -1,4 +1,4 @@
-import Nuttall.DeficitIIFirstModeRegularDiskScalarCaps
+import Nuttall.DeficitIIFirstModeNonrealScalarEnvelope
 import Nuttall.DeficitIIFirstModeRegularDiskInverseCaps
 
 namespace Nuttall.DeficitII
@@ -25,7 +25,7 @@ theorem firstMode_regular_disk_actual_inverse_caps
     (hCircle : ‖w₀-cartPoint a (if !lower then b else -b)‖=s)
     (hRef : ‖(if lower then conj w₀ else w₀)-cartPoint a b‖=s)
     (hu : 0 < u) (hd : 0 < d) (hIm : w₀.im ≠ 0)
-    (hA : w₀ ≠ cartPoint a b) (hB : w₀ ≠ cartPoint a (-b)) (hClear : 128 < d*w₀.re) :
+    (hA : w₀ ≠ cartPoint a b) (hB : w₀ ≠ cartPoint a (-b)) :
     let φ := fun z => phaseWithRoot a u h R lam ε z (curvedRoot a b χ z)
     let Pu := firstModeUpperCircleValue q ρ a b d χ chart φ
     let P := fun w => if lower then lowerParametrixReflection Pu w else Pu w
@@ -34,8 +34,8 @@ theorem firstMode_regular_disk_actual_inverse_caps
   intro φ Pu P
   have hb : 0 < b := (hs.trans_le hsρ).trans hρb
   obtain ⟨Am,Ap,R₀,Φ,hCaps⟩ :=
-    firstMode_regular_disk_scalar_caps (h:=h) (R:=R) (lam:=lam) (ε:=ε) (χ:=χ)
-      q 0 w₀ hu hb hd hIm hA hB hClear
+    firstMode_regular_disk_nonreal_scalar_caps (h:=h) (R:=R) (lam:=lam) (ε:=ε) (χ:=χ)
+      q 0 w₀ hu hb hIm hA hB
   apply firstMode_regular_disk_inverse_caps (R₀:=R₀) (Φ:=Φ)
     hq Q DC lower hs hsρ hρb hM hρR hρS HS hEven hCircle hRef
   filter_upwards [hCaps] with w hw

@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB161
-            module: Nuttall.DeficitIIFirstModeNonrealScalarEnvelope
-            declarations: Nuttall.DeficitII.firstMode_gauge_and_phase_caps_on_nonreal_compact Nuttall.DeficitII.firstMode_regular_disk_nonreal_scalar_caps
+          - lane: BB162
+            module: Nuttall.DeficitIIFirstModeActualRegularDiskAmbient
+            declarations: Nuttall.DeficitII.firstMode_regular_disk_actual_inverse_caps Nuttall.DeficitII.firstMode_lensRow_local_cap_of_source Nuttall.DeficitII.firstMode_stopped_H_ambient_at_regular_physical_disk
     steps:
       - uses: actions/checkout@v4
         with:
