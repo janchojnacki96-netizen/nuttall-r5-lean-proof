@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB190
-            module: Nuttall.DeficitIIFirstModeUpperObliqueSeed
-            declarations: Nuttall.DeficitII.firstMode_upper_oblique_seed_zero_of_angle_gap
+          - lane: BB191
+            module: Nuttall.DeficitIIFirstModeUpperMultiplierAngleGap
+            declarations: Nuttall.DeficitII.firstMode_upper_multiplier_re_le_linear Nuttall.DeficitII.firstMode_upper_multiplier_angle_gap
     steps:
       - uses: actions/checkout@v4
         with:
