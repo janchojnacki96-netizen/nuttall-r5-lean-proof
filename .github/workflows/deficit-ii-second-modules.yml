@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB148
-            module: Nuttall.DeficitIIFirstModeExteriorKAllBanks
-            declarations: Nuttall.DeficitII.firstMode_stopped_exterior_K_all_banks
-          - lane: BB149
-            module: Nuttall.DeficitIIFirstModeNonrealStrictExteriorAmbient
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_nonreal_strict_exterior_ambient
+          - lane: BB150
+            module: Nuttall.DeficitIIFirstModeAmbientCircleBanks
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_circle_of_fixed_bank_caps
     steps:
       - uses: actions/checkout@v4
         with:
