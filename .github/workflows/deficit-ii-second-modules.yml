@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC91
-            module: Nuttall.DeficitIIFirstModeCDKernelDiskError
-            declarations: Nuttall.DeficitII.c91_cd_kernel_error_of_two_disks
+          - lane: CC92
+            module: Nuttall.DeficitIIFirstModePhysicalCDKernelDiskError
+            declarations: Nuttall.DeficitII.c92_actual_cd_kernel_error_from_stopped_disks
 
     steps:
       - uses: actions/checkout@v4
