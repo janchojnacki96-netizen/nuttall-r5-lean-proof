@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB185
-            module: Nuttall.DeficitIIFirstModeNativeRepresentationLimitPole
-            declarations: Nuttall.DeficitII.firstMode_native_representation_at_limit_pole
-          - lane: BB186
-            module: Nuttall.DeficitIIFirstModeNativeRepresentationMarkedHeight
-            declarations: Nuttall.DeficitII.firstMode_native_representation_at_marked_height
+          - lane: BB187
+            module: Nuttall.DeficitIIFirstModeNativeRepresentationClosedCarrier
+            declarations: Nuttall.DeficitII.firstMode_augmented_height_carrier_isClosed Nuttall.DeficitII.firstMode_native_representation_off_actual_augmented_carrier
     steps:
       - uses: actions/checkout@v4
         with:
