@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB163
-            module: Nuttall.DeficitIIFirstModeRegularDiskGeometryReceipt
-            declarations: Nuttall.DeficitII.firstMode_regular_disk_geometry_receipt
+          - lane: BB165
+            module: Nuttall.DeficitIIFirstModeNonrealNontipAmbient
+            declarations: Nuttall.DeficitII.firstMode_regular_disk_geometry_receipt Nuttall.DeficitII.firstMode_stopped_H_nonreal_nontip_ambient
     steps:
       - uses: actions/checkout@v4
         with:
