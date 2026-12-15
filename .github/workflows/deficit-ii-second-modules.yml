@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB145
-            module: Nuttall.DeficitIIFirstModeParentHorizontalFibres
-            declarations: Nuttall.DeficitI.D10ActualNativeGeometry.parent_source_and_interfaces_finite_horizontal_fibre
+          - lane: BB146
+            module: Nuttall.DeficitIIFirstModeCanonicalHeightAnchor
+            declarations: Nuttall.DeficitI.D10ActualNativeGeometry.oblique_height_nonconstant_anchor
     steps:
       - uses: actions/checkout@v4
         with:
