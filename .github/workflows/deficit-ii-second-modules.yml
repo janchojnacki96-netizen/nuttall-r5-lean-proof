@@ -17,6 +17,9 @@ jobs:
           - lane: BB148
             module: Nuttall.DeficitIIFirstModeExteriorKAllBanks
             declarations: Nuttall.DeficitII.firstMode_stopped_exterior_K_all_banks
+          - lane: BB149
+            module: Nuttall.DeficitIIFirstModeNonrealStrictExteriorAmbient
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_nonreal_strict_exterior_ambient
     steps:
       - uses: actions/checkout@v4
         with:
