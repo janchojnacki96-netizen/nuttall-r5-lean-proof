@@ -4,7 +4,7 @@ import Mathlib.Tactic
 namespace Nuttall.DeficitII
 open Nuttall.DeficitI Complex Set Metric CurvedRoot LensCommonCollar TruncatedDeformation
 noncomputable section
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 4500000
 
 /-- The selected inverse maps the interval from zero to S through a
 signed vertical distance of at least my*S. No horizontal sign restriction. -/
@@ -34,8 +34,8 @@ theorem firstMode_signed_axis_height_drop
   simpa only [sub_zero,f,Complex.ofReal_zero,neg_zero,C.zero, mul_sub] using hDiff
 
 /-- A small signed height margin rules out missed graph points in the
-open disk without assuming uniqueness of the circle intersection. -/
-theorem firstMode_inside_cut_eq_negative_axis_of_height_margin
+closed disk without assuming uniqueness of the circle intersection. -/
+theorem firstMode_closed_cut_eq_negative_axis_of_height_margin
     (Q : Scales) (tip : Bool) {a b ρ : ℝ} {χ : ℝ→ℝ}
     {L F F₁ F₂ : ℂ→ℂ} {dlo dhi : ℝ}
     (D : PhysicalEndpointInverseCertificate (cartPoint a (if tip then b else -b))
@@ -45,8 +45,8 @@ theorem firstMode_inside_cut_eq_negative_axis_of_height_margin
     (hdhi : 0<dhi) (hC : 2*dhi≤Q.C₁) (hCut : Q.C₁*ρ≤Q.S)
     (hK : ∀ t∈Icc 0 Q.S, D.Z (-(t:ℂ))∈curvedCut b χ) :
     let A := cartPoint a (if tip then b else -b)
-    curvedCut b χ ∩ ball A ρ =
-      d8InternalAiryUnitAxis D (-1) Q.C₁ ρ ∩ ball A ρ := by
+    curvedCut b χ ∩ closedBall A ρ =
+      d8InternalAiryUnitAxis D (-1) Q.C₁ ρ ∩ closedBall A ρ := by
   intro A
   ext z
   have hSPos : 0<Q.S := Q.t₀_pos.trans (Q.t₀_lt_t₁.trans Q.t₁_lt_S)
@@ -54,8 +54,8 @@ theorem firstMode_inside_cut_eq_negative_axis_of_height_margin
   constructor
   · rintro ⟨hz,hbZ⟩
     refine ⟨?_,hbZ⟩
-    have hzR : ‖z-A‖<ρ := by simpa only [mem_ball,dist_eq_norm] using hbZ
-    have hzC : z∈closedBall A ρ := ball_subset_closedBall hbZ
+    have hzR : ‖z-A‖≤ρ := by simpa only [mem_closedBall,dist_eq_norm] using hbZ
+    have hzC : z∈closedBall A ρ := hbZ
     by_cases hzA : z=A
     · subst z
       refine ⟨⟨0,⟨le_rfl,(mul_pos hCPos hρ).le⟩,?_⟩,hzC⟩
@@ -66,11 +66,9 @@ theorem firstMode_inside_cut_eq_negative_axis_of_height_margin
       intro he
       apply hzA
       apply Complex.ext
-      · change z.re = a
-        have hK0 := (hK 0 ⟨le_rfl,hSPos.le⟩).2
+      · have hK0 := (hK 0 ⟨le_rfl,hSPos.le⟩).2
         rw [Complex.ofReal_zero,neg_zero,D.zero] at hK0
-        have hAχ : a = χ A.im := by simpa only [A,cartPoint_re] using hK0
-        exact hz.2.trans ((congrArg χ he).trans hAχ.symm)
+        exact hz.2.trans ((congrArg χ he).trans hK0.symm)
       · exact he
     have hDom : z.im ∈ Icc (-b) b := hz.1
     have hDepth : (-σ)*A.im < (-σ)*z.im := by
@@ -81,17 +79,17 @@ theorem firstMode_inside_cut_eq_negative_axis_of_height_margin
       · have hb' : z.im ≠ b := by simpa [A,cartPoint_im] using him
         have hlt : z.im < b := lt_of_le_of_ne hDom.2 hb'
         simpa [σ,A,cartPoint_im,neg_lt_neg_iff] using hlt
-    have hNorm : |z.im-A.im| < ρ :=
+    have hNorm : |z.im-A.im| ≤ ρ :=
       (by simpa only [Complex.sub_im] using Complex.abs_im_le_norm (z-A) :
-        |z.im-A.im| ≤ ‖z-A‖).trans_lt hzR
+        |z.im-A.im| ≤ ‖z-A‖).trans hzR
     have hDrop := firstMode_signed_axis_height_drop C
     have hBefore : (-σ)*z.im < (-σ)*(D.Z (-(Q.S:ℂ))).im := by
       change Q.my*Q.S ≤ (-σ)*((D.Z (-(Q.S:ℂ))).im-A.im) at hDrop
       cases tip
       · simp only [σ,Bool.false_eq_true,ite_false,neg_neg,one_mul] at hDrop ⊢
-        linarith only [(abs_lt.mp hNorm).2,hDrop,hMargin]
+        linarith only [(abs_le.mp hNorm).2,hDrop,hMargin]
       · simp only [σ,ite_true,neg_one_mul] at hDrop ⊢
-        linarith only [(abs_lt.mp hNorm).1,hDrop,hMargin]
+        linarith only [(abs_le.mp hNorm).1,hDrop,hMargin]
     obtain ⟨t,ht,htZ,_⟩ := C.actual_cut_lifts_between_endpoint_heights hSPos le_rfl hK hz hDepth hBefore
     have hM : (-(t:ℂ))∈closedBall (0:ℂ) Q.S := by
       rw [mem_closedBall,dist_zero_right,norm_neg,Complex.norm_of_nonneg ht.1.le]
@@ -99,7 +97,7 @@ theorem firstMode_inside_cut_eq_negative_axis_of_height_margin
     have hd := (D.distortion 0 (mem_closedBall_self hSPos.le) (-(t:ℂ)) hM).1
     rw [sub_zero,D.zero,htZ,norm_neg,Complex.norm_of_nonneg ht.1.le] at hd
     have hDen : 0<(10/9:ℝ)*dhi := by positivity
-    have htB := (div_le_iff₀ hDen).mp (hd.trans hzR.le)
+    have htB := (div_le_iff₀ hDen).mp (hd.trans hzR)
     have hGrow : (10/9:ℝ)*dhi≤Q.C₁ := by linarith only [hdhi,hC]
     have htCap : t≤Q.C₁*ρ := by
       have hMul := mul_le_mul_of_nonneg_right hGrow hρ.le
@@ -115,6 +113,67 @@ theorem firstMode_inside_cut_eq_negative_axis_of_height_margin
     rw [←he]
     exact hK t ⟨ht.1,ht.2.trans hCut⟩
 
+
+/-- The signed height margin gives the original open-disk carrier. -/
+theorem firstMode_inside_cut_eq_negative_axis_of_height_margin
+    (Q : Scales) (tip : Bool) {a b ρ : ℝ} {χ : ℝ→ℝ}
+    {L F F₁ F₂ : ℂ→ℂ} {dlo dhi : ℝ}
+    (D : PhysicalEndpointInverseCertificate (cartPoint a (if tip then b else -b))
+      L Q.R Q.S dlo dhi Q.K)
+    (C : Chart Q (cartPoint a (if tip then b else -b)) F F₁ F₂ D.Z D.Z₁ (if tip then 1 else -1))
+    (hρ : 0<ρ) (hMargin : ρ < Q.my*Q.S)
+    (hdhi : 0<dhi) (hC : 2*dhi≤Q.C₁) (hCut : Q.C₁*ρ≤Q.S)
+    (hK : ∀ t∈Icc 0 Q.S, D.Z (-(t:ℂ))∈curvedCut b χ) :
+    let A := cartPoint a (if tip then b else -b)
+    curvedCut b χ ∩ ball A ρ =
+      d8InternalAiryUnitAxis D (-1) Q.C₁ ρ ∩ ball A ρ := by
+  intro A
+  have hc := firstMode_closed_cut_eq_negative_axis_of_height_margin Q tip D C hρ hMargin hdhi hC hCut hK
+  ext z
+  constructor
+  · intro hz
+    have hc' : z ∈ curvedCut b χ ∩ closedBall A ρ := ⟨hz.1,ball_subset_closedBall hz.2⟩
+    rw [hc] at hc'
+    exact ⟨hc'.1,hz.2⟩
+  · intro hz
+    have hc' : z ∈ d8InternalAiryUnitAxis D (-1) Q.C₁ ρ ∩ closedBall A ρ :=
+      ⟨hz.1,ball_subset_closedBall hz.2⟩
+    rw [← hc] at hc'
+    exact ⟨hc'.1,hz.2⟩
+
+/-- The circle meet is a consequence of the same height margin. -/
+theorem firstMode_cut_circle_single_contact_of_height_margin
+    (Q : Scales) (tip : Bool) {a b ρ : ℝ} {χ : ℝ→ℝ}
+    {L F F₁ F₂ : ℂ→ℂ} {dlo dhi : ℝ}
+    (D : PhysicalEndpointInverseCertificate (cartPoint a (if tip then b else -b))
+      L Q.R Q.S dlo dhi Q.K)
+    (C : Chart Q (cartPoint a (if tip then b else -b)) F F₁ F₂ D.Z D.Z₁ (if tip then 1 else -1))
+    (hρ : 0<ρ) (hMargin : ρ < Q.my*Q.S)
+    (hdhi : 0<dhi) (hC : 2*dhi≤Q.C₁) (hCut : Q.C₁*ρ≤Q.S)
+    (hK : ∀ t∈Icc 0 Q.S, D.Z (-(t:ℂ))∈curvedCut b χ) :
+    let A := cartPoint a (if tip then b else -b)
+    ∃ v : ℂ, curvedCut b χ ∩ {z : ℂ | ‖z-A‖=ρ} = {v} := by
+  intro A
+  obtain ⟨t,_,ht⟩ := d8InternalAiryUnitAxis_circle_singleton D (-1) (by simp) hρ hdhi hC hCut
+  have hc := firstMode_closed_cut_eq_negative_axis_of_height_margin Q tip D C hρ hMargin hdhi hC hCut hK
+  refine ⟨D.Z ((-1:ℂ)*(t:ℂ)),?_⟩
+  rw [← ht]
+  ext z
+  constructor
+  · intro hz
+    have hd : z ∈ closedBall A ρ := by
+      rw [mem_closedBall,dist_eq_norm]
+      exact (show ‖z-A‖=ρ from hz.2).le
+    have h' : z ∈ curvedCut b χ ∩ closedBall A ρ := ⟨hz.1,hd⟩
+    rw [hc] at h'
+    exact ⟨h'.1,hz.2⟩
+  · intro hz
+    have hd : z ∈ closedBall A ρ := by
+      rw [mem_closedBall,dist_eq_norm]
+      exact (show ‖z-A‖=ρ from hz.2).le
+    have h' : z ∈ d8InternalAiryUnitAxis D (-1) Q.C₁ ρ ∩ closedBall A ρ := ⟨hz.1,hd⟩
+    rw [← hc] at h'
+    exact ⟨h'.1,hz.2⟩
 
 end
 end Nuttall.DeficitII
