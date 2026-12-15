@@ -2,7 +2,7 @@ import Nuttall.DeficitIActualEndpointAngularEqualityNativeLip
 
 namespace Nuttall.DeficitI
 open Complex Set Metric LensCommonCollar LensEndpointAngles LensPhysicalOrientation
-  LensHorizontalOverlap LensActualEndpointSupport
+  LensHorizontalOverlap LensActualEndpointSupport TruncatedDeformation
 noncomputable section
 
 /-- A point on the literal middle rail lies on one of the very same
@@ -31,8 +31,8 @@ theorem actual_stopped_middle_point_mem_native_lip_of_indexed
   have hp : cartPoint (d8ActualStoppedLensMiddleAbscissa E Q ρ χ bank y) y =
       graphPoint (d8LipMiddleAbscissa rL u₀ gL c gU) y := by
     apply Complex.ext
-    · simp [graphPoint,cartPoint_re, hRail]
-    · simp [graphPoint,cartPoint_im]
+    · simp [graphPoint,cartPoint_re, Complex.add_re, Complex.mul_re, hRail]
+    · simp [graphPoint,cartPoint_im, Complex.add_im, Complex.mul_im]
   exact Or.inr (mem_iUnion_of_mem (.inr i) (hp.symm ▸ hi))
 
 /-- The angular incidence used in the stopped row can be read from
