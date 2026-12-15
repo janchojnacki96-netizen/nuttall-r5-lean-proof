@@ -55,7 +55,7 @@ theorem c112_canonical_raw_cd_subtracted_square_flux
         max (stop.Q.c₁/stop.Q.m) 1*e^8)
     (hU : Tendsto (fun w : ℂ => (fun i j => (c81NormalizedCDRow q n S χ ℓ i w).ofLp j :
       Matrix (Fin 2) (Fin 2) ℂ))
-      (cocompact ℂ ⊓ 𝓟 ((range (physicalMomentPoint S.a S.b χ))ᶜ)) (𝓝 1))
+      (cocompact ℂ ⊓ 𝓟 ((range (physicalMomentPoint S.a S.b χ))ᶜ)) (𝓝 (1 : Matrix (Fin 2) (Fin 2) ℂ)))
     (pole : ℂ) (i j : Fin 2) :
     let lam := ((n+1:ℕ):ℝ)/(q:ℝ)
     let ell := calibratedMellinLevel S.a S.u S.h S.R lam e
