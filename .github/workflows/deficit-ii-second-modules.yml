@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB195
-            module: Nuttall.DeficitIIFirstModeSignedChartReflection
-            declarations: Nuttall.DeficitII.firstMode_chartL_reflect_of_chartQ Nuttall.DeficitII.firstMode_signed_inverse_reflect_of_forward_charts
-          - lane: BB196
-            module: Nuttall.DeficitIIFirstModeSignedRadialReflection
-            declarations: Nuttall.DeficitII.firstMode_phaseM_reflect Nuttall.DeficitII.firstMode_chartQ_reflect_of_radial_segment
+          - lane: BB197
+            module: Nuttall.DeficitIIFirstModeEndpointRootReflection
+            declarations: Nuttall.DeficitII.firstMode_one_add_endpoint_ratio_re_pos Nuttall.DeficitII.firstMode_rootFactor_reflect Nuttall.DeficitII.firstMode_signed_centers_reflect
 
     steps:
       - uses: actions/checkout@v4
