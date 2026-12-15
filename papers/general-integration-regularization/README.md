@@ -1,0 +1,421 @@
+# Ogólna teoria regularizacji znaków wyznaczników Hankela przez całkowanie
+
+**Plan badawczy G00–G11 · 16 grudnia 2026 r.**  
+**Status:** program badań, nie ogłoszenie dowodu.  
+**Zasada przewodnia:** twierdzenia dowodzimy na najwyższym uzasadnionym poziomie ogólności, a funkcję theta i jej deformacje potęgowe traktujemy jako zastosowania, nie jako ograniczenie teorii.
+
+## 0. Cel i związek z dotychczasowym projektem
+
+Nie budujemy trzech niezależnych teorii Nuttalla, Sry i parametru alfa. Budujemy jedną teorię funkcji, których jądra addytywne po kolejnych całkowaniach uzyskują określone znaki minorów. Chcemy wyjaśnić:
+
+1. kiedy regularizacja w ogóle jest możliwa;
+2. ile całkowań potrzeba dla każdego rzędu;
+3. jakie są możliwe prawa wzrostu tej liczby;
+4. jakie cechy funkcji decydują o współczynniku wiodącym oraz poprawkach;
+5. jak otrzymać ścisłe i obliczalne granice, również dla małych rzędów;
+6. jak deformacja argumentu zmienia odpowiedzi;
+7. kiedy wcześniejsze wyniki dla theta rzeczywiście wynikają z ogólnej teorii.
+
+Punkty odniesienia:
+
+- R5: [końcowe złożenie Lean](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean) i [tożsamość kongruencji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/ThetaNormalizationMatrixCongruence.lean).
+- Sra i wcześniejsze deformacje: [PR #240](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/240).
+- Etap 72 Sry: [źródło projektu dowodu](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f5eb15c6de66b70d23bab79ad8348f6fedf7d246/papers/sra-linear-bound/deficit-72/Sra_etap72.md).
+
+Wyniki asymptotyczne i oszacowania dla rosnących rzędów przejmujemy wyłącznie po sprawdzeniu ich hipotez. Etap 72 pozostaje projektem warunkowym względem wcześniejszych lematów, nie formalnie zamkniętym twierdzeniem. Przed importem dalszych etapów ogólnej teorii alfa należy sporządzić indeks ich dokładnych twierdzeń, dowodów i zależności; niniejszy plan nie deklaruje ponownego audytu tych materiałów.
+
+## G00. Definicje, kwantyfikatory i przestrzeń badanych funkcji
+
+Niech $f:[0,\infty)\to(0,\infty)$ będzie ciągła, gładka na $(0,\infty)$ i spełnia warunki całkowalności wszystkich potrzebnych momentów. Jako podstawową klasę roboczą można przyjąć
+
+$$
+\int_0^\infty (1+t)^k f(t)\,dt<\infty\qquad(k=0,1,\ldots).
+$$
+
+Warunki analityczności, zbieżności szeregów pochodnych lub istnienia przedłużeń zespolonych dodajemy tylko tam, gdzie rzeczywiście są niezbędne. Przypadki funkcji nieujemnych z zerami lub ograniczonym nośnikiem rozpatrujemy w osobnym rozszerzeniu.
+
+Niech
+
+$$
+If(t)=\int_t^\infty f(v)\,dv,\qquad
+f_m=I^m f,\qquad f_0=f,\qquad
+\epsilon_j=(-1)^{j(j-1)/2}.
+$$
+
+Definiujemy własność $SR_r(f_m)$ przez nierówności
+
+$$
+\epsilon_j\det[f_m(x_i+y_k)]_{i,k=1}^j\geq0
+$$
+
+dla każdego $1\leq j\leq r$ i wszystkich ściśle rosnących ciągów $0\leq x_1<\cdots<x_j$, $0\leq y_1<\cdots<y_j$.
+
+Centralny obiekt:
+
+$$
+m_f(r)=\inf\{m\in\mathbb N_0:SR_r(f_m)\},\qquad \inf\varnothing=+\infty .
+$$
+
+Odróżniamy wersję nieścisłą (dopuszcza wyznaczniki zerowe) od wersji ścisłej. W szczególności nie utożsamiamy naprzemiennej regularności znaków z dodatnią określonością macierzy Hankela.
+
+**Lemat podstawowy do formalizacji.** $m_f(r)$ jest niemalejące względem $r$. Ponadto $SR_r(f_m)$ implikuje $SR_r(f_{m+1})$. Druga własność wynika z kompozycji
+
+$$
+f_{m+1}(x+y)=\int_0^\infty {\bf1}_{v\ge x} f_m(v+y)\,dv
+$$
+
+i ciągłej tożsamości Cauchy'ego–Bineta: dla uporządkowanych węzłów minory jądra schodkowego są nieujemne (po odjęciu kolejnych wierszy ich wartości to 0 albo 1). Warunki zamiany całek należy zapisać jawnie. Dla $a,b>0$ dokładnie $m_{a f(b\,\cdot)}(r)=m_f(r)$, ponieważ $I^m[a f(b\,\cdot)](t)=ab^{-m}f_m(bt)$. Przesunięcie argumentu daje tylko nierówność $m_{f(\cdot+c)}(r)\le m_f(r)$ dla $c\ge0$. Nie zakładamy niezmienniczości względem mnożenia przez $e^{ct}$ po całkowaniu.
+
+**Kryterium ukończenia G00:** zamrożone definicje, udowodniona monotoniczność, poprawne traktowanie $+\infty$, zera brzegowego, pochodnych jednostronnych i wersji ścisłej.
+
+## G01. Modele dokładne i kontrprzykłady
+
+Przed formułowaniem praw uniwersalnych tworzymy zestaw testów rozstrzygających.
+
+| Model | Wynik / zadanie | Znaczenie |
+|---|---|---|
+| $Ae^{-at}$, $A,a>0$ | $m_f(r)=0$ w wersji nieścisłej; minory wyższych rzędów są zerowe | Degeneracja rzędu jeden |
+| $e^{-at^2+bt+c}$, $a>0$ | $m_f(r)=0$ dla wszystkich $r$ | Jądro gaussowskie, ścisły znak |
+| $Ae^{ct}e^{-a e^{bt}}$, $a,b,A>0$ | $m_f(r)=0$ dla wszystkich $r$ | Model dominującej części theta |
+| $e^{-t}+e^{-2t}$ | $m_f(r)=+\infty$ dla $r\ge2$ | Rzeczywista przeszkoda regularizacji |
+| $e^{-t^p}$, $p>0$ | Wyznaczyć klasy zależne od $p$ | Różne skale zanikania |
+| $e^{ct}P(e^{bt})e^{-a e^{bt}}$ | Zbadać wpływ wielomianu $P$ | Różnica względem czystego modelu |
+| Skończone i nieskończone sumy takich składników | Zbadać wpływ wag, ogona i symetrii | Modele interpolujące między prostym jądrem i theta |
+
+Dla modeli gaussowskiego i podwójnie wykładniczego redukcja do $e^{uv}$ z jedną odwróconą osią daje klasyczną ścisłą regularność znaków jądra wykładniczego; dodatnie czynniki rozdzielne nie zmieniają znaków minorów na poziomie $m=0$. Dołączyć niezależny dowód tej własności lub wskazać precyzyjne twierdzenie literaturowe.
+
+Dla mieszaniny dwóch wykładniczych mamy
+
+$$
+f_m(t)=e^{-t}+2^{-m}e^{-2t},\qquad
+f_m f_m''-(f_m')^2=2^{-m}e^{-3t}>0.
+$$
+
+Wymagany znak rzędu drugiego jest przeciwny. Zlanie węzłów daje więc kontrprzykład dla każdego skończonego $m$.
+
+Wynik ten obala hipotezę o uniwersalnym ograniczeniu $m_f(r)\le2r$ dla dowolnej funkcji. Z kolei model $2\pi^2 e^{9t}e^{-\pi e^{4t}}$ ma $m_f(r)=0$ i jest asymptotycznie równoważny pełnej theta. Sama asymptotyka wartości funkcji w nieskończoności nie może zatem wyznaczać współczynnika wzrostu $m_f(r)$, jeśli zgłoszone prawo dla theta zostanie potwierdzone.
+
+**Kryterium ukończenia G01:** ścisłe dowody modeli kontrolnych, lista hipotez obalonych przez kontrprzykłady i test regresji stosowany w każdym następnym etapie.
+
+## G02. Ogólna kompaktyfikacja przez kongruencję
+
+Dla $t>0$ definiujemy
+
+$$
+H_r[f](t)=[f^{(i+j)}(t)]_{i,j=0}^{r-1},\qquad W_r[f](t)=\det H_r[f](t).
+$$
+
+Oddzielić konieczność znaków po zlaniu węzłów od warunków wystarczających dla wszystkich rozdzielonych węzłów. Ścisłe lokalne kryterium należy oprzeć na dokładnie sformułowanym twierdzeniu o regularności znaków lub układach Czebyszewa, łącznie z przypadkami brzegowymi; nie zakładać odwrotnej implikacji dla samych nieścisłych znaków.
+
+**Konstrukcja niezależna od theta.** Przy $\ell=\log f$, $\ell''(t)<0$, $h=(-\ell''(t))^{-1/2}$ wprowadzamy lokalne jądro
+
+$$
+K_t(u,v)=\frac{f(t+h(u+v))}{f(t)}
+\exp\left(-h\ell'(t)(u+v)+\frac{u^2+v^2}{2}\right).
+$$
+
+Macierz współczynników mieszanych $A_r(t)=[\partial_u^i\partial_v^jK_t(0,0)/(i!j!)]$ ma dokładną postać $f(t)^{-1}T H_r T^{\mathsf T}$ z dolnotrójkątną macierzą $T$ o przekątnej $h^i/i!$. Stąd
+
+$$
+\det A_r(t)=
+\frac{h^{r(r-1)}}{f(t)^r\prod_{i=0}^{r-1}(i!)^2}\,W_r[f](t).
+$$
+
+Jeżeli dla ustalonego $r$ i $3\le k\le2r-2$ zachodzi
+
+$$
+\frac{\ell^{(k)}(t)}{(-\ell''(t))^{k/2}}\longrightarrow0,
+$$
+
+to mieszane współczynniki potrzebnych rzędów jądra dążą do współczynników $e^{-uv}$, a więc
+
+$$
+A_r(t)\longrightarrow
+\operatorname{diag}\left(1,-1,\frac1{2!},\ldots,\frac{(-1)^{r-1}}{(r-1)!}\right).
+$$
+
+Jest to argument o skończonych jetach, a nie automatycznie o jednostajnej zbieżności jądra w zespolonym otoczeniu. Daje asymptotyczny znak dla ustalonego rzędu, nie dla wszystkich rzędów jednocześnie.
+
+Cele ilościowe:
+
+- wyprowadzić jawną macierz błędów ze znormalizowanych pochodnych logarytmu, najlepiej w normie po dalszej skalującej kongruencji do przekątnej o modułach 1;
+- uzyskać zależność progu ogona od $r,m$ oraz parametrów funkcji;
+- rozdzielić granicę $t\to\infty$ przy ustalonym $r,m$ od jednoczesnych granic $r,m\to\infty$;
+- znaleźć analogiczne modele dla dodatniej lub zanikającej krzywizny oraz zdegenerowanych granic;
+- przejść od półosi do skończonego parametru, np. $x=(1+t)^{-1}$ lub naturalnej skali danej funkcji. W theta odzyskać $x=1/\sqrt{\pi e^{4t}}$ i granicę R5.
+
+**Kryterium ukończenia G02:** ogólna tożsamość znakowa, twierdzenie graniczne, jawny certyfikat perturbacyjny oraz udokumentowany obszar jego jednostajności. Porównać zakres z klasyczną asymptotyką wyznaczników Hankela (m.in. pracami Granaty); nie przypisywać sobie znanych wyników.
+
+## G03. Uniwersalna reprezentacja momentowa i mechanizm całkowania
+
+To jest pierwszy właściwy kierunek dowodowy po G00–G02. Dla $m\ge1$ mamy dokładnie
+
+$$
+f_m(t)=\frac1{(m-1)!}\int_0^\infty u^{m-1}f(t+u)\,du.
+$$
+
+Dla $m\ge2r-1$ definiujemy rozkład prawdopodobieństwa
+
+$$
+d\mu_{m,t}(u)=\frac{u^{m-1}f(t+u)}{(m-1)!\,f_m(t)}\,du,\qquad u>0.
+$$
+
+Wtedy, dla $0\le i,j<r$,
+
+$$
+\frac{f_{m-i-j}(t)}{f_m(t)}=
+(m-1)_{\underline{i+j}}\int u^{-(i+j)}\,d\mu_{m,t}(u),
+$$
+
+gdzie $(m-1)_{\underline{k}}=(m-1)(m-2)\cdots(m-k)$. Znaki $(-1)^{i+j}$ z różniczkowania można usunąć kongruencją diagonalną.
+
+**Pierwsze dokładne kryterium dla rzędu 2.** Dla $m\ge3$ i $Z=1/u$ warunek $f_m f_m''-(f_m')^2<0$ jest równoważny
+
+$$
+(m-2)\operatorname{Var}_{\mu_{m,t}}(Z)
+< (\mathbb E_{\mu_{m,t}}Z)^2.
+$$
+
+Dowód: porównać $(m-1)(m-2)\mathbb E Z^2$ z $(m-1)^2(\mathbb E Z)^2$. Dla znaku nieścisłego zamienić $<$ na $\le$.
+
+To pokazuje, że już drugi rząd zależy od koncentracji masy całkowej, a nie od samego tempa zanikania funkcji. Nie wolno jednak przenosić tej pojedynczej nierówności na wszystkie rzędy.
+
+Cele:
+
+- wyprowadzić analogiczne warunki wyższych rzędów za pomocą wielomianów ortogonalnych, iloczynów opadających i momentów;
+- zbudować właściwą reprezentację Andréiefa tam, gdzie istnieje, kontrolując dokładnie znaki i czynniki silniowe;
+- wyprowadzić rekurencje Desnanota–Jacobiego/Tody dla rzeczywistych macierzy wraz z poprawnymi indeksami $m,r$;
+- skonstruować faktoryzację Laxa lub trójdiagonalną jako narzędzie, nie jako założenie o dodatniości;
+- osobno rozpatrzyć poziomy $m<2r-1$, w których wchodzą pochodne jądra, oraz przejście przez $m=2r-2$;
+- oddzielić tożsamości algebraiczne od nierówności analitycznych wymagających kontroli masy, ogona i brzegów.
+
+**Kryterium ukończenia G03:** tożsamości sprawdzone symbolicznie dla małych rzędów, dowody ogólne oraz co najmniej jedno użyteczne, niekołowe kryterium znaków zależne od właściwości funkcji.
+
+## G04. Istnienie skończonej regularizacji
+
+Główne pytanie: dla jakich warunków na $f$ zachodzi
+
+$$
+\forall r\in\mathbb N\;\exists m<\infty:\ SR_r(f_m)?
+$$
+
+Nie postulować, że sama dodatniość, gładkość, szybki zanik czy ogon log-wklęsły wystarczają.
+
+Program:
+
+1. ustalić warunki konieczne wynikające z rzędu 2, pochodnych logarytmicznych, momentów i transformacji;
+2. znaleźć warunki wystarczające dla ustalonego rzędu $r$, wykorzystując reprezentację z G03;
+3. wykazać jednostajność względem całej półosi $t\ge0$, z osobnym dowodem blisko $t=0$;
+4. określić stabilność tych warunków pod małymi perturbacjami, zmianami wag i deformacją argumentu;
+5. jeśli kryterium nie działa, znaleźć kontrprzykład albo wyraźnie wskazać brakujący lemat.
+
+Testować zarówno funkcje log-wklęsłe, jak i log-wypukłe, jednomodalne i wielomodalne, mieszaniny oraz modele analityczne. Nie wymuszać całkowitej klasyfikacji, jeżeli naturalne są tylko rodziny warunków wystarczających.
+
+**Kryterium ukończenia G04:** co najmniej jedna nietrywialna szeroka klasa o udowodnionej skończonej regularizacji, konkretna klasa nieregularyzowalna oraz jasna mapa zakresów pozostałych otwartych.
+
+## G05. Klasyfikacja prawa wzrostu $m_f(r)$
+
+Dla każdej klasy zbadać
+
+$$
+\underline C_f=\liminf_{r\to\infty}\frac{m_f(r)}r,\qquad
+\overline C_f=\limsup_{r\to\infty}\frac{m_f(r)}r.
+$$
+
+Najpierw szukać ograniczeń, dopiero potem równości i istnienia granicy.
+
+| Typ | Cel klasyfikacyjny |
+|---|---|
+| Naturalna stabilność | $m_f(r)=0$ lub ograniczone |
+| Wzrost subliniowy | $m_f(r)\to\infty$, $m_f(r)/r\to0$ |
+| Wzrost liniowy | $m_f(r)/r\to C_f\in(0,\infty)$ |
+| Wzrost ponadliniowy | $m_f(r)<\infty$ dla każdego $r$, lecz $m_f(r)/r\to\infty$ |
+| Brak granicy | $\underline C_f<\overline C_f$ |
+| Nieregularyzowalność | $m_f(r)=\infty$ dla pewnego rzędu |
+
+To lista możliwości, nie teza, że wszystkie są realizowane w każdej klasie. Każdy postulowany reżim musi dostać przykład albo dowód niemożliwości.
+
+Główny kandydat na metodę: przy $m\asymp r$ analizować miary z G03 metodą siodła, uzyskać graniczny model operatora/trójdiagonalnej macierzy oraz osłony jednostajne względem $t$ i rzędów do $r$. Górną granicę udowadniać przez ochronę znaków, dolną przez konstrukcję świadka naruszenia.
+
+**Cel specjalny:** zidentyfikować hipotezy $H(f)$, pod którymi można wykazać $C_f=2$, i sprawdzić, czy nie obejmują kontrprzykładów z G01. Liczby 2 nie traktować jako założenia.
+
+**Kryterium ukończenia G05:** dla przynajmniej jednej nietrywialnej klasy uzyskać zgodne ograniczenia dolne i górne, z rozdzieleniem wyników warunkowych od bezwarunkowych.
+
+## G06. Klasa theta-podobna, deformacje ogólne i dowolne alfa
+
+Klasa docelowa do pierwszego zastosowania:
+
+$$
+F(u)=e^{cu}\sum_{j\ge1}P_j(e^{bu})e^{-a_j e^{bu}},
+\qquad f_{F,\alpha}(t)=F(t^\alpha),\quad \alpha>0.
+$$
+
+Punktem wyjścia są $b>0$, rzeczywiste $c$, dodatnie $a_j$ oraz rzeczywiste wielomiany $P_j$. W przypadku nieskończonych szeregów wymagamy jawnych warunków zbieżności; dodatniość $F$ na półosi, całkowalność i ewentualne przedłużenie zespolone są osobnymi hipotezami. Nie wszystkie wybory parametrów są dopuszczalne.
+
+Theta jest szczególnym przypadkiem:
+
+$$
+b=4,\quad c=1,\quad a_j=\pi j^2,\quad P_j(Y)=a_jY(2a_jY-3).
+$$
+
+Badać kolejno:
+
+- jeden składnik i zmiana wielomianu;
+- dwa składniki o swobodnych parametrach i wagach;
+- skończone sumy;
+- nieskończony ogon z jawnie kontrolowaną zbieżnością;
+- symetrie i zanikanie nieparzystych pochodnych;
+- całą theta jako przypadek końcowy.
+
+Deformacja $t^\alpha$ nie jest warunkiem definicyjnym teorii, tylko rodziną testową. Równolegle dopuścić inne rosnące deformacje $t\mapsto\varphi(t)$, ale dopiero po ustaleniu warunków na ich pochodne, zachowanie przy zerze i w nieskończoności.
+
+Dokładna zmiana zmiennej dla $m\ge1$:
+
+$$
+I^m[f_{F,\alpha}](t)=\frac1{\alpha(m-1)!}
+\int_{t^\alpha}^{\infty}
+(v^{1/\alpha}-t)^{m-1}v^{1/\alpha-1}F(v)\,dv.
+$$
+
+W szczególności dla $t=0$:
+
+$$
+I^m[f_{F,\alpha}](0)=
+\frac1{\alpha\Gamma(m)}
+\int_0^\infty v^{m/\alpha-1}F(v)\,dv.
+$$
+
+To naturalny pomost między momentami Mellina, zmianą geometrii oraz regularizacją. Nie zastępuje jednak oszacowań jednostajnych dla $t>0$.
+
+Plan parametrów:
+
+| Reżim | Obowiązkowy test |
+|---|---|
+| $0<\alpha<1/2$ | Brzeg, rozciąganie ogona, możliwy duży koszt przy małym $\alpha$ |
+| $\alpha=1/2$ | Sra: odzyskać wcześniejsze twierdzenia |
+| $1/2<\alpha<1$ | Przejście między reżimami |
+| $\alpha=1$ | Nuttall: zgodność z R5 i wcześniejszymi ograniczeniami |
+| $\alpha>1$ | Spłaszczanie w zerze, zmiana krzywizny, odrębne osłony |
+| $\alpha\to0^+,\ \alpha\to\infty$ | Granice osobliwe i zależność progów |
+| $\alpha=\alpha(r)$ | Reżim podwójnego skalowania |
+
+Nie wolno wnioskować z twierdzenia dla każdego ustalonego $\alpha$, że progi są jednostajne na całym $(0,\infty)$. Najpierw jednostajność na zwartych przedziałach parametrów, potem reżimy osobliwe.
+
+**Kryterium ukończenia G06:** wykazać, a nie założyć, które podklasy spełniają hipotezy G04–G05; odtworzyć wyniki theta przez podstawienie; oddzielić stałe zależne od funkcji od stałych uniwersalnych.
+
+## G07. Dokładna teoria deficytu i wyrazy niższego rzędu
+
+Jeżeli G05 daje $C_f\in(0,\infty)$, definiujemy
+
+$$
+\Delta_f(r)=C_f r-m_f(r).
+$$
+
+Deficyt może mieć dowolny znak. Dla $C_f=2$ odzyskujemy dotychczasową definicję. Nie narzucać z góry tej samej skali poprawki dla wszystkich funkcji.
+
+Badamy w kolejności:
+
+1. znak deficytu oraz jego rząd wielkości;
+2. dolne i górne oszacowanie w tej samej skali;
+3. istnienie i wartość stałej wiodącej;
+4. równanie modelowe dla kolejnych wyrazów;
+5. jawne oszacowania reszt dla rzeczywistego minimum, a nie wyłącznie dla modelu ciągłego;
+6. możliwe zmiany skali przy przejściu między klasami funkcji i reżimami parametrów.
+
+**Test zgodności Sry.** W projekcie etapu 72 przy wcześniejszych przesłankach otrzymano, dla $L=\log\log r$, $y_0=\pi/(2\sqrt2)$,
+
+$$
+\frac{(2r-m_{\rm Sra}(r))\log r}{4r}
+=z(L-\log y_0)+O\left(\frac{(\log r)^{-1/40}}{L}\right),
+$$
+
+gdzie $z$ spełnia
+
+$$
+Xz=\sqrt{y_0^2+z^2}-1-z\operatorname{arsinh}(z/y_0).
+$$
+
+Wiodący współczynnik to $\sqrt2\pi-4$. Zadanie polega na audycie obydwu stron dowodu i zidentyfikowaniu, które parametry geometrii konturu i transformaty należy zastąpić przy zmianie $F$ lub $\alpha$. Nie przenosimy stałej Sry na inne funkcje bez dowodu.
+
+**Kryterium ukończenia G07:** wspólne równanie lub klasa równań wyznaczających deficyt, niezależna kontrola górnej i dolnej strony, osobna reszta analityczna. Zbieżność szeregu modelowego nie oznacza zbieżności szeregu rzeczywistego minimum.
+
+## G08. Mapa parametrów i dokładne minima
+
+Budujemy mapę $(F,\alpha,r)\mapsto m_{F,\alpha}(r)$, ale dopiero po ustaleniu warunków ogólnych. Dla każdej funkcji i rzędu chcemy uzyskać ścisłe, obliczalne granice
+
+$$
+L(F,\alpha,r)\le m_{F,\alpha}(r)\le U(F,\alpha,r).
+$$
+
+Dokładne minimum znamy wtedy, gdy przedział zawiera dokładnie jedną liczbę całkowitą. Sama asymptotyka z błędem względnym dążącym do zera nie wystarcza do ustalenia zaokrąglenia.
+
+Metoda certyfikacji:
+
+- świadek ujemnego podpisanego minoru na niższym poziomie;
+- dowód ochrony wszystkich potrzebnych znaków na wyższym poziomie;
+- osobne traktowanie otoczenia zera, części zwartej i ogona;
+- kompaktyfikacja i kongruencja do macierzy o kontrolowanej inercji;
+- arytmetyka przedziałowa z dowodem osłony całego przedziału, nie jedynie próbkowanie;
+- algorytm raportujący niepowodzenie certyfikacji zamiast zgadywać znak.
+
+**Kryterium ukończenia G08:** reprodukowalny format certyfikatów i co najmniej jeden nowy dokładny przykład spoza theta, wraz z testem R5.
+
+## G09. Biblioteka formalna i audyt
+
+Rozdzielamy moduły matematyczne:
+
+| Moduł | Zawartość |
+|---|---|
+| Algebra | Minory, kongruencja, inercja, Schur, Cauchy–Binet, Toda |
+| Analysis | Całkowania, momenty, gładkość, kryteria zlania węzłów |
+| Compactification | Normalizacja jetów, granice i jawne reszty |
+| Models | Dokładne przykłady i kontrprzykłady |
+| Asymptotics | Siodła, osłony jednostajne, granice rzędu i deficyt |
+| PowerDeformation | Parametry $\alpha$, Mellin, reżimy osobliwe |
+| ThetaApplication | Weryfikacja hipotez dla pełnej theta |
+| Certificates | Sprawdzalne obliczenia przedziałowe i ich most do twierdzeń |
+
+Nazwy modułów są propozycją organizacyjną, nie deklaracją istniejących plików Lean.
+
+Formalizację zaczynamy od stabilnych lematów G00–G03 i modeli G01, nie czekając na wszystkie wyniki asymptotyczne. Nie kopiujemy do Lean przesłanki równoważnej docelowemu twierdzeniu jako pozornego dowodu.
+
+Każde twierdzenie otrzymuje identyfikator, listę dokładnych założeń, źródło, zależności, testy i jeden status: definicja/tożsamość; dowód analityczny do audytu; twierdzenie warunkowe; certyfikat obliczeniowy; formalnie zweryfikowane; otwarte; obalone.
+
+**Warunek akceptacji:** osobne sprawdzenie importu, standardowy audyt aksjomatów, brak niedowiedzionych przesłanek ukrytych w strukturach lub nazwach. Przy wyniku warunkowym zachować listę otwartych przesłanek.
+
+## G10. Publikacja i relacja z RH
+
+Publikację organizujemy według twierdzeń ogólnych, nie chronologii prób:
+
+1. definicje i dokładne przykłady;
+2. ogólna kompaktyfikacja oraz teoria momentów;
+3. kryteria istnienia i klasyfikacja wzrostu;
+4. teoria deformacji i deficytu;
+5. zastosowania: theta, Nuttall, Sra;
+6. przykłady poza theta, certyfikaty i formalizacja;
+7. ograniczenia metody i problemy otwarte.
+
+Zbadać literaturę o totalnej dodatniości, regularności znaków, jądrach Hankela, układach Czebyszewa, wielomianach ortogonalnych, układzie Toda, asymptotyce Wrońskianów i metodach certyfikacji. W szczególności oddzielić znane twierdzenia od nowych zastosowań, nowych osłon jednostajnych i nowych wyników asymptotycznych.
+
+Tor dotyczący $D(n,r)$ i RH pozostaje odrębny. Można wykorzystać wspólną algebrę kongruencji, ale nie utożsamiać wyznaczników współczynników funkcji xi z wyznacznikami pochodnych całkowanej theta. Żaden wynik o $m_f(r)$ nie zostanie uznany za dowód RH bez osobnej, ścisłej implikacji. Podstawowy program ma być bezwarunkowy względem RH; ewentualne wyniki warunkowe oznaczać wyraźnie.
+
+## G11. Kolejność wykonania i następne zadania
+
+| Priorytet | Zadanie | Bramka wyjścia |
+|---|---|---|
+| 1 | G00–G01: definicje, modele, monotoniczność | Dowody i zestaw testów |
+| 2 | G02: ogólna kongruencja i osłona perturbacji | Jawna norma, próg ogona |
+| 3 | G03: momenty i koncentracja dla rosnącego rzędu | Dokładna reprezentacja, nietrywialne kryterium |
+| 4 | G04: istnienie dla klas funkcji | Warunki wystarczające na całej półosi |
+| 5 | G05–G06: asymptotyka i klasyfikacja | Dolna i górna granica dla wspólnej klasy |
+| 6 | G07: deficyt | Dopasowane oszacowania z kontrolą reszty |
+| 7 | G08: dokładne minima | Certyfikaty dla rzeczywistych funkcji |
+| Równolegle | G09–G10: Lean i literatura | Audyt każdego stabilnego twierdzenia |
+
+**Pierwsze zadanie wykonawcze (G00.1–G03.1):** sformalizować monotoniczność względem całkowania; zweryfikować dokładne modele $m=0$ i $m=\infty$; wyprowadzić normową wersję ogólnej kongruencji, a następnie zbadać kryterium koncentracji z G03 dla rzędu 2 w rodzinie jednoskładnikowej i dwuskładnikowej. Nie rozpoczynać od ponownego rozwiązywania szczególnego przypadku theta.
+
+**Drugi krok:** zwiększać rząd kryterium koncentracji, szukając właściwego modelu granicznego macierzy. Najpierw udowodnić kryterium dla szerokiej klasy, następnie zweryfikować wszystkie jego hipotezy dla theta i $\Phi(t^\alpha)$.
+
+**Reguła dalszych etapów:** każdy etap ma zawierać nowe twierdzenie, ścisły kontrprzykład, dokładne oszacowanie albo precyzyjnie zidentyfikowaną i zredukowaną przeszkodę. Testy numeryczne są wsparciem, nie zamiennikiem dowodu. W przypadku niepowodzenia należy zapisać jego przyczynę, zamiast przesuwać nieudowodnione założenie do następnego etapu.
+
+**Ostateczny cel:** nie tylko ustalić liczbę całkowań dla funkcji theta, ale wyjaśnić matematycznie, które własności funkcji wymuszają określony reżim regularizacji, skąd bierze się stała wiodąca i jak kontrolować odchylenia od niej.
