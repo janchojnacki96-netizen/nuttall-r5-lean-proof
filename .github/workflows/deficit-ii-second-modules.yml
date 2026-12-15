@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B205
-            module: Nuttall.DeficitIIFirstModeGrowingSquaresFromFiniteHeights
-            declarations: Nuttall.DeficitII.firstMode_stopped_growing_squares_from_finite_heights
+          - lane: B206
+            module: Nuttall.DeficitIIFirstModeNativeMiddleNonstationary
+            declarations: Nuttall.DeficitII.firstMode_native_height_derivative_lower Nuttall.DeficitII.firstMode_native_middle_graph_height_derivative_pos
 
     steps:
       - uses: actions/checkout@v4
