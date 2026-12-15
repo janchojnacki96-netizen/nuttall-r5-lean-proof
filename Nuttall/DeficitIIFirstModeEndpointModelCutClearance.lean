@@ -2,7 +2,7 @@ import Nuttall.DeficitILensEndpointOffCutSupport
 import Nuttall.DeficitILensActualEndpointSupport
 
 namespace Nuttall.DeficitII
-open Complex Set Metric Nuttall.DeficitI.CurvedRoot
+open Complex Set Metric Nuttall.DeficitI Nuttall.DeficitI.CurvedRoot
 open Nuttall.DeficitI.PhysicalPhaseAdapter Nuttall.DeficitI.PhaseGraphSlope
 open Nuttall.DeficitI.RightStripBoundary Nuttall.DeficitI.EndpointPositivity
 open Nuttall.DeficitI.AnalyticEndpointChart

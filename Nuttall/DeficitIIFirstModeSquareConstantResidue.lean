@@ -68,7 +68,7 @@ theorem c113_square_flux_subtract_const (h : ℂ → ℂ) (v z : ℂ) (T : ℝ)
     (fun y _ => hasDerivAt_const y (-T)) (fun y _ => hasDerivAt_const y T)
     continuousOn_const continuousOn_const
   simp only [graphHorizontal,graphUpward,Complex.ofReal_zero,zero_add] at hres
-  simp only [cartPoint,mul_comm Complex.I] at hb ht hr hl ⊢
+  simp only [cartPoint,mul_comm Complex.I] at hb ht hr hl hres
   unfold c113SquareFlux
   simp only [cartPoint,mul_comm Complex.I]
   rw [hb,ht,hr,hl]
