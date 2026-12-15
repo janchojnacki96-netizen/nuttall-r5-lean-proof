@@ -2,7 +2,7 @@ name: Lean Deficit II second independent modules
 on:
   push:
     branches: [work/deficit-ii-second-modules-ci]
-    paths: ['Nuttall/DeficitII*.lean', '.github/workflows/deficit-ii-second-modules.yml']
+    paths: ['Nuttall/DeficitII*.lean', 'Nuttall/DeficitILensEndpointOffCutSupport.lean', '.github/workflows/deficit-ii-second-modules.yml']
 permissions:
   contents: read
 jobs:
