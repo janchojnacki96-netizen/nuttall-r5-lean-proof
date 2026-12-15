@@ -53,7 +53,7 @@ theorem firstMode_stopped_H_analytic_off_native_original_internal
     (hCentral :
       ((stop.E false).chart.Z (-(stop.Q.t₀:ℂ))).im+4*d8AxisFixedWidth stop.Q <
         -((d8ConjugateChartFn (stop.E true).chart.Z) (-(stop.Q.t₀:ℂ))).im-4*d8AxisFixedWidth stop.Q)
-    (hh : 0 < h) (hd : 0 < d) (ha : 0 < a) (haPhys : a = u-h)
+    (hh : 0 < h) (hd : 0 < d) (haPhys : a = u-h)
     (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ))
     (HS : SzegoLocalTubeData a b Xr L η B Gcap χ (deriv χ) (firstModeLog d)
       (physicalCutTube (curvedCut b χ) (M*ρ)) (firstModeLogDomain d) W)
@@ -124,7 +124,7 @@ theorem firstMode_stopped_H_analytic_off_native_original_internal
     · simp [graphPoint,cartPoint_im]
   have hSeam (t : Bool) (ht : w.im = d8ActualStoppedLensSeam stop.E stop.Q t) :
       AnalyticAt ℂ (fun z => (firstModeStoppedH stop q p a b u h R lam d ε ρ χ c ell z).ofLp j) w :=
-    firstMode_stopped_H_physical_seam_analyticAt stop F₁ F₂ Z₁ t hu hh hd ha haPhys hb₂ hDegree HS c ell hInt
+    firstMode_stopped_H_physical_seam_analyticAt stop F₁ F₂ Z₁ t hu hh hd (fun hz => False.elim (hIm hz)) haPhys hb₂ hDegree HS c ell hInt
       hSrc hDisk ht (C true) (C false) hAxisMid hρmax hC₁ hTiny hOffset hCentral hOrder j
       hL hU hContχ (hg false) hχ (hg true) hDomMid hPos
   by_cases hl : w.im = yL
@@ -132,7 +132,7 @@ theorem firstMode_stopped_H_analytic_off_native_original_internal
   by_cases hu' : w.im = yU
   · exact hSeam true hu'
   have hStrict : w.im ∈ Ioo yL yU := ⟨lt_of_le_of_ne hMid.1 (Ne.symm hl),lt_of_le_of_ne hMid.2 hu'⟩
-  exact firstMode_stopped_H_middle_analyticAt stop hu hh hd ha haPhys hb₂ hDegree HS c ell hInt
+  exact firstMode_stopped_H_middle_analyticAt stop hu hh hd (fun hz => False.elim (hIm hz)) haPhys hb₂ hDegree HS c ell hInt
     hSrc hDisk hStrict j hL hU hContχ (hg false) hχ (hg true) hDomMid hPos
 
 end

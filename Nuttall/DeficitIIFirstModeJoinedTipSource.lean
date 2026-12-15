@@ -140,23 +140,26 @@ private theorem firstModeY2_bounded_near_joined_tip
     exact mul_le_mul_of_nonneg_left hB (by positivity)
   · exact hTail.trans (mul_le_mul_of_nonneg_left hMass (by positivity))
 
-/-- A fixed radius and bound for the actual first-mode Cauchy component at either genuine joined endpoint. No bound of the transformed Airy row is assumed. -/
-theorem firstModeY2_closedZero_bounded_at_tip
-    {C E X d : ℝ} (hE : 0 ≤ E) (hX : RightAnchor C E X)
-    {p : PhaseParameterVector} (hp : p ∈ saddleParamDomain C E)
-    (P : Polynomial ℂ) (q : ℕ) (η₀ : ℝ) (hd : 0 < d)
-    (ε : Bool) :
-    let a := p 0
-    let b := p 1
-    let χ := closedZeroCoordinate a b (p 2) (p 3) (p 4) (p 5) (p 6) X
+/-- Literal joined-source bound for an arbitrary signed physical
+graph. The tangent input concerns only the actual geometry and is not
+a bound for any of the transformed rows. -/
+theorem firstModeY2_bounded_at_actual_signed_tip
+    {a b d : ℝ} {χ : ℝ → ℝ}
+    (P : Polynomial ℂ) (q : ℕ) (η₀ : ℝ) (hd : 0 < d) (ε : Bool)
+    (hb : 0 < b) (hχ : ContinuousOn χ (Icc (-b) b))
+    (hends : χ (-b)=a ∧ χ b=a)
+    (hder : ∀ y ∈ Ioo (-b) b, HasDerivAt χ (deriv χ y) y)
+    {M : ℝ} (hM : 1 ≤ M)
+    (hcap : ∀ y ∈ Icc (-b) b, ‖((deriv χ y : ℝ) : ℂ)+I‖ ≤ M)
+    (hInt : ∀ u v : ℝ, -b ≤ u → u ≤ v → v ≤ b →
+      IntervalIntegrable (fun y => ((deriv χ y : ℝ) : ℂ)+I) volume u v) :
     let o := cartPoint a (if ε then b else -b)
     let γ := physicalMomentPoint a b χ
     let g := physicalMomentDensity a b χ (deriv χ) P (firstModeWeight q d η₀)
     let k : ℂ := (2 * (Real.pi : ℂ) * I)⁻¹
     Integrable g → ∃ R > 0, ∃ A : ℝ, ∀ w ∈ ball o R, w ∉ range γ →
       ‖k * (∫ y, g y / (γ y-w))‖ ≤ A := by
-  intro a b χ o γ g k hg
-  obtain ⟨hb,hχ,hends,hder,M,hM,hcap,hInt⟩ := physicalY2_closedZero_tangent_bounds hE hX hp
+  intro o γ g k hg
   let r := b/2
   have hr : 0<r := div_pos hb (by norm_num)
   have hm : r<b := by dsimp [r]; linarith only [hb]
@@ -231,6 +234,26 @@ theorem firstModeY2_closedZero_bounded_at_tip
       rw [hRay y (Or.inr hy.1)]
       exact hBall y ⟨by linarith [hy.1],hy.2⟩
 
+
+
+/-- A fixed radius and bound for the actual first-mode Cauchy component at either genuine joined endpoint. No bound of the transformed Airy row is assumed. -/
+theorem firstModeY2_closedZero_bounded_at_tip
+    {C E X d : ℝ} (hE : 0 ≤ E) (hX : RightAnchor C E X)
+    {p : PhaseParameterVector} (hp : p ∈ saddleParamDomain C E)
+    (P : Polynomial ℂ) (q : ℕ) (η₀ : ℝ) (hd : 0 < d)
+    (ε : Bool) :
+    let a := p 0
+    let b := p 1
+    let χ := closedZeroCoordinate a b (p 2) (p 3) (p 4) (p 5) (p 6) X
+    let o := cartPoint a (if ε then b else -b)
+    let γ := physicalMomentPoint a b χ
+    let g := physicalMomentDensity a b χ (deriv χ) P (firstModeWeight q d η₀)
+    let k : ℂ := (2 * (Real.pi : ℂ) * I)⁻¹
+    Integrable g → ∃ R > 0, ∃ A : ℝ, ∀ w ∈ ball o R, w ∉ range γ →
+      ‖k * (∫ y, g y / (γ y-w))‖ ≤ A := by
+  intro a b χ o γ g k hg
+  obtain ⟨hb,hχ,hends,hder,M,hM,hcap,hInt⟩ := physicalY2_closedZero_tangent_bounds hE hX hp
+  exact firstModeY2_bounded_at_actual_signed_tip P q η₀ hd ε hb hχ hends hder hM hcap hInt hg
 
 end
 end Nuttall.DeficitII

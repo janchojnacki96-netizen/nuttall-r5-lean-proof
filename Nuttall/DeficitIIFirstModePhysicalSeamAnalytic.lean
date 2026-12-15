@@ -12,7 +12,7 @@ theorem firstMode_stopped_H_physical_seam_analyticAt
     (stop : D10ActualStoppedContour) (F₁ F₂ Z₁ : Bool → ℂ → ℂ) (tip : Bool)
     {q p : ℕ} {a b u h R lam d ε ρ Xr L η B Gcap : ℝ} {χ : ℝ → ℝ} {w : ℂ}
     {U V W : Set ℂ}
-    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (ha : 0 < a) (haPhys : a = u-h)
+    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (hCross : w.im = 0 → 0 < χ 0) (haPhys : a = u-h)
     (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ))
     (HS : SzegoLocalTubeData a b Xr L η B Gcap χ (deriv χ) (firstModeLog d) U V W)
     (c : Fin p → ℂ) (ell : ℂ) (hI : Integrable (firstModeSourceDensity q p a b d ε χ c))
@@ -41,7 +41,7 @@ theorem firstMode_stopped_H_physical_seam_analyticAt
     (tag ≠ none → w.im = 0 → 0 < w.re) →
     AnalyticAt ℂ (fun z => (firstModeStoppedH stop q p a b u h R lam d ε ρ χ c ell z).ofLp j) w := by
   intro G tag hL hR hχ h₀ h₁ h₂ hDomain hPositive
-  apply firstMode_stopped_H_seam_analyticAt stop hu hh hd ha haPhys hb₂ hDegree HS c ell hI hoff hDisk j
+  apply firstMode_stopped_H_seam_analyticAt stop hu hh hd hCross haPhys hb₂ hDegree HS c ell hI hoff hDisk j
     hL hR hχ h₀ h₁ h₂ ?_ hDomain hPositive
   rw [hAt]
   have hPhysical : ∀ᶠ y in 𝓝 (d8ActualStoppedLensSeam stop.E stop.Q tip),

@@ -15,7 +15,7 @@ one from the exact first-mode jump, including at the real level. -/
 theorem firstMode_opened_central_panel_analytic_and_ordinary_limits
     {q p : ℕ} {a b u h R lam d ε Xr L η B G ρ α β : ℝ} {χ χ₂ : ℝ → ℝ}
     {U W : Set ℂ}
-    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (ha : 0 < a) (haPhys : a = u-h)
+    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (hCross : 0 < χ 0-ρ) (haPhys : a = u-h)
     (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ))
     (hR : 2/R = 1+ε*(Real.log u+1-(9/4-2*Real.log 2)))
     (hρ : 0 < ρ) (hY : Icc α β ⊆ Ioo (-b) b)
@@ -58,8 +58,8 @@ theorem firstMode_opened_central_panel_analytic_and_ordinary_limits
     have hzDom := hDom z hz.1 hLo hHi
     by_cases h0 : z.im = 0
     · exact firstMode_lipRawRow_open_analyticAt_real (R:=R) (lam:=lam) (ε:=ε)
-        hu hh hd ha haPhys hb₂ hDegree HS c ell hI h0 hOff
-        (ha.trans_le ((hLeft z.im hz.1).trans hLo)) hzDom (!right) j
+        hu hh hd (by linarith only [hCross,hρ]) haPhys hb₂ hDegree HS c ell hI h0 hOff
+        (hCross.trans_le (by simpa only [h0] using hLo)) hzDom (!right) j
     · exact firstModeLipRawRow_analyticAt_signed (h:=h) (R:=R) (lam:=lam) (ε:=ε)
         HS hd hu c ell (some (!right)) hI hOff h0 (Or.inr hzDom) j
   have hSZ : S ⊆ Z := fun _ hz => ⟨Ioo_subset_Icc_self hz.1,Ioo_subset_Icc_self hz.2⟩

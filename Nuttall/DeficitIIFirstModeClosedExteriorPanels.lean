@@ -15,7 +15,7 @@ selector at an interface of the stopped contour. -/
 theorem firstMode_none_row_analytic_on_exterior_panels_across_real
     {q p : ℕ} {a b u h R lam d ε Xr L η B G ρ α β : ℝ} {χ : ℝ → ℝ}
     {U V W : Set ℂ}
-    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (ha : 0 < a) (haPhys : a = u-h)
+    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (hCross : 0 < χ 0) (haPhys : a = u-h)
     (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ)) (hρ : 0 < ρ)
     (hY : Icc α β ⊆ Ioo (-b) b)
     (HS : SzegoLocalTubeData a b Xr L η B G χ (deriv χ) (firstModeLog d) U V W)
@@ -39,7 +39,7 @@ theorem firstMode_none_row_analytic_on_exterior_panels_across_real
       · exact (not_le_of_gt (hY hz.1).2) h
   by_cases hIm : z.im = 0
   · have hE := firstMode_outer_exponential_analyticAt_real_off_cut (R:=R) (ε:=ε)
-      hu hh ha haPhys hb₂ hDegree HS.graph.height_pos HS.graph.graph_cont hEnds
+      hu hh hCross haPhys hb₂ hDegree HS.graph.height_pos HS.graph.graph_cont hEnds
       (fun y hy => (HS.graph.graph_value y hy).1) hIm hCut ell
     exact firstMode_lipRawRow_none_analyticAt_of_exponential HS c ell hI hOff hE j
   · exact firstModeLipRawRow_analyticAt_signed (h:=h) (R:=R) (lam:=lam) (ε:=ε)
