@@ -36,7 +36,9 @@ theorem c98_actual_stationary_vertical_with_slack
   have hIm2 := pow_le_pow_left₀ (abs_nonneg z.im) him 2
   rw [sq_abs] at hIm2
   change _ ≤ (cartPoint S.a S.b+I*z^2).im-S.b
-  rw [Complex.add_im,cartPoint_im,Complex.I_mul_im,pow_two,Complex.mul_re]
+  have hzRe : (z^2).re = z.re*z.re-z.im*z.im :=
+    (congrArg Complex.re (pow_two z)).trans (Complex.mul_re z z)
+  rw [Complex.add_im,cartPoint_im,Complex.I_mul_im,hzRe]
   nlinarith only [hRe2,hIm2]
 
 /-- A radius of order e^3 fits the actual upper cone. The auxiliary
