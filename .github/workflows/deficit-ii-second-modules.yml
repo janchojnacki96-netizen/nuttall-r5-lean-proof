@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C109
-            module: Nuttall.DeficitIIFirstModeRawCDPhysicalInfinity
-            declarations: Nuttall.DeficitII.c109_raw_cd_physical_infinity
+          - lane: C110
+            module: Nuttall.DeficitIIFirstModeExteriorFilterNontrivial
+            declarations: Nuttall.DeficitII.c110_physical_exterior_filter_neBot
 
     steps:
       - uses: actions/checkout@v4
