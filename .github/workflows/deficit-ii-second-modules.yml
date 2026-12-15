@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C100
-            module: Nuttall.DeficitIIFirstModeUpperDiskPhysicalClearance
-            declarations: Nuttall.DeficitII.c100_upper_actual_disk_exterior Nuttall.DeficitII.c100_upper_actual_disk_gap_of_height
+          - lane: C101
+            module: Nuttall.DeficitIIFirstModeNativeRayClearance
+            declarations: Nuttall.DeficitII.c101_native_ray_closed_source_gap
 
     steps:
       - uses: actions/checkout@v4
