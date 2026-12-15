@@ -1,5 +1,20 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etap 73. Pierwsza poprawka poza szeregiem etapu 72
+
+[Suplement, 26 stron PDF](deficit-73/Sra_etap73.pdf) · [Tekst na GitHubie](deficit-73/Sra_etap73.md) · [Kod i wyniki](deficit-73/README.md)
+
+**Projekt dowodu warunkowego.** Niech $R=\log r$, $L_r=\log R$, $X_r=L_r-\log(\pi/(2\sqrt{2}))$. Przy założeniach z §1 suplementu i dla pełnej funkcji $z$ z etapu 72 otrzymujemy
+
+$$
+2r-m_{\rm Sra}(r)=\frac{4r}{R}z(X_r)+(\sqrt{2}\,\pi-4)\frac{r}{R^2}
++O\left(\frac{r}{R^2 L_r}\right).
+$$
+
+Dla dostatecznie dużych rzędów pełny model etapu 72 zaniża oszczędność o około $0{,}442883\,r/R^2$. W skali $D_r=(2r-m_{\rm Sra}(r))R L_r/r$ nowy wyraz jest proporcjonalny do $L_r/R$. Współczynnik przy samym $1/R$ pozostaje otwarty.
+
+W §§11–19 zmieniamy jednocześnie stopień i poziom całkowania oraz wykorzystujemy zamknięty okrąg w zmiennej Laplace’a. W §§23–24 wyprowadzamy regułę obcinania szeregu. Wynik wymaga niezależnego audytu analitycznego. Brakuje jawnego progu dla $r$ i formalizacji w Lean. Nie zakładamy RH.
+
 ## Etap 72. Rozwinięcie deficytu Sry do dowolnego rzędu w potęgach 1/log log r
 
 [Suplement, 25 stron PDF](deficit-72/Sra_etap72.pdf) · [Tekst na GitHubie](deficit-72/Sra_etap72.md) · [Współczynniki](deficit-72/coefficients72.csv) · [Kod i wyniki](deficit-72/README.md)
