@@ -40,9 +40,12 @@ theorem c108_raw_limits_from_stopped_matrix
   intro i
   let R (X : Matrix (Fin 2) (Fin 2) ℂ) : D8Row :=
     WithLp.toLp 2 (fun j => (l i)⁻¹*X i j)
-  have hc : Continuous R :=
-    PiLp.continuous_toLp.comp (continuous_pi (fun j =>
-      continuous_const.mul ((continuous_apply j).comp (continuous_apply i))))
+  have hPi : Continuous (fun (X : Matrix (Fin 2) (Fin 2) ℂ) (j : Fin 2) =>
+      (l i)⁻¹*X i j) :=
+    continuous_pi (fun j => continuous_const.mul
+      ((continuous_apply j).comp (continuous_apply i)))
+  have hLp : Continuous (WithLp.toLp 2 : (Fin 2 → ℂ) → D8Row) := PiLp.continuous_toLp
+  have hc : Continuous R := Continuous.comp hLp hPi
   have hEq : (fun w => R (c85StoppedCDMatrix stop q n S χ ℓ w)) = raw i := by
     funext w
     apply WithLp.ofLp_injective
