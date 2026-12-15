@@ -1,5 +1,21 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etap 71. Drugi wyraz deficytu Sry
+
+[Suplement, 22 strony PDF](deficit-71/Sra_etap71.pdf) · [Tekst na GitHubie](deficit-71/Sra_etap71.md) · [Kod i wyniki](deficit-71/README.md)
+
+**Projekt dowodu warunkowego.** Przy wynikach wcześniejszych prac wymienionych w §1 suplementu otrzymujemy dla $L_r=\log\log r$
+
+$$
+\frac{(2r-m_{\rm Sra}(r))\log r\,L_r}{r}
+=C_0+\frac{C_1}{L_r}+o(1/L_r),
+\quad C_0=\sqrt{2}\,\pi-4,\quad C_1=C_0\log\frac{\pi}{2\sqrt{2}}.
+$$
+
+Poprawka ma dodatni współczynnik $C_1=0{,}046506745388\ldots$. To precyzuje wielkość i znak błędu pozostawione otwarte w etapie 70. Dolna granica wykorzystuje zmianę miejsca przejścia między odcinkami konturu. Dla górnej obniżamy poziom początkowy wielomianów i uśredniamy transformatę reszty po częstotliwościach.
+
+Wniosek dotyczy dostatecznie dużych rzędów. Próg liczbowy pozostaje otwarty. Projekt wymaga niezależnej recenzji, w tym weryfikacji wcześniejszych założeń analitycznych i obliczeniowych. Nie zakłada RH i nie został sformalizowany w Lean.
+
 ## Etap 70. Audyt i tempo zbieżności
 
 [Suplement, 22 strony PDF](audit-70/Sra_etap70.pdf) · [Tekst na GitHubie](audit-70/Sra_etap70.md) · [Kod i certyfikaty](audit-70/README.md)

@@ -1,0 +1,9 @@
+Triangle (n,h0,s), cells, extra-level uses: 1650 699831 7095
+Shifted identities, adjacent quadratures: 19 39
+Inverted remainder with odd and even derivative orders: 76
+Window identities to degree 20, Gaussian, phase, contact and slope OK
+K0 = [-0.06511907862844172572277784516 +/- 2.79e-30]
+C0 = [0.4428829381583662470158809901 +/- 3.94e-29]
+C1 = [0.04650674538880927847782920981 +/- 3.25e-30]
+Two-sided parameter margins for gaps 10^(-1) through 10^(-5) OK
+Finite checks do not certify the asymptotic inputs.
