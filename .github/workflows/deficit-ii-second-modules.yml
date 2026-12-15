@@ -17,6 +17,9 @@ jobs:
           - lane: BB183
             module: Nuttall.DeficitIIFirstModeSignedAtlasTrimmedCapsIntegrable
             declarations: Nuttall.DeficitII.firstMode_fixed_square_trimmed_caps_integrable
+          - lane: BB184
+            module: Nuttall.DeficitIIFirstModeGrowingBandsJumpBounds
+            declarations: Nuttall.DeficitII.firstMode_native_hRep_of_growing_bands_and_jump_bounds
     steps:
       - uses: actions/checkout@v4
         with:

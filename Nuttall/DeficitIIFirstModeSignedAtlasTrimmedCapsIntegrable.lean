@@ -1,5 +1,5 @@
 import Nuttall.DeficitIIFirstModeSignedAtlasSquareCaps
-import Nuttall.DeficitIActualStoppedHFixedSquarePhysicalCapIntegrability
+import Mathlib.Order.Filter.Finite
 
 namespace Nuttall.DeficitII
 open Nuttall.DeficitI TruncatedDeformation LensCommonCollar CurvedRoot CurvedQuarterRoot LensHorizontalOverlap
@@ -9,7 +9,34 @@ open LensPhysicalOrientation
 open scoped Topology Interval
 noncomputable section
 
-set_option maxHeartbeats 4500000 in
+private theorem firstMode_eventually_trimmed_caps_of_mark_integrability
+    (W : ℂ → ℂ) (T : ℝ) {n : ℕ} (Y : Fin (n+2) → ℝ)
+    (hI : ∀ i : Fin (n+2), ∀ᶠ t : ℝ in 𝓝 (Y i),
+      IntervalIntegrable (fun x : ℝ => W (cartPoint x t)) volume (-T) T) :
+    ∀ᶠ δ : ℝ in 𝓝[>] (0:ℝ), ∀ i : Fin (n+1),
+      ∀ t∈({Y i.castSucc+δ,Y i.succ-δ} : Set ℝ),
+        IntervalIntegrable (fun x : ℝ => W (cartPoint x t)) volume (-T) T := by
+  apply Filter.eventually_all.2
+  intro i
+  have hL : Tendsto (fun δ : ℝ => Y i.castSucc+δ) (𝓝 (0 : ℝ)) (𝓝 (Y i.castSucc)) := by
+    simpa only [add_zero] using (tendsto_const_nhds.add
+      (tendsto_id : Tendsto (fun δ : ℝ => δ) (𝓝 0) (𝓝 0)) :
+      Tendsto (fun δ : ℝ => Y i.castSucc+δ) (𝓝 0) (𝓝 (Y i.castSucc+0)))
+  have hR : Tendsto (fun δ : ℝ => Y i.succ-δ) (𝓝 (0 : ℝ)) (𝓝 (Y i.succ)) := by
+    simpa only [sub_zero] using (tendsto_const_nhds.sub
+      (tendsto_id : Tendsto (fun δ : ℝ => δ) (𝓝 0) (𝓝 0)) :
+      Tendsto (fun δ : ℝ => Y i.succ-δ) (𝓝 0) (𝓝 (Y i.succ-0)))
+  filter_upwards [(hL.mono_left nhdsWithin_le_nhds).eventually (hI i.castSucc),
+    (hR.mono_left nhdsWithin_le_nhds).eventually (hI i.succ)] with δ hA hB
+  intro t ht
+  rcases Set.mem_insert_iff.mp ht with he|he
+  · rw [he]
+    exact hA
+  · rw [Set.mem_singleton_iff.mp he]
+    exact hB
+
+
+set_option maxHeartbeats 6000000 in
 /-- The trimmed horizontal sides in every band are absolutely
 integrable for the literal first-mode row, including when a mark is zero. -/
 theorem firstMode_fixed_square_trimmed_caps_integrable
@@ -107,8 +134,7 @@ theorem firstMode_fixed_square_trimmed_caps_integrable
   have hMS : ε^8 < M*ε^8 := by
     have hm : 1 < M := (le_max_left _ _).trans_lt hM
     simpa only [one_mul] using mul_lt_mul_of_pos_right hm hρ.1
-  apply actual_stopped_H_fixed_square_caps_eventually_intervalIntegrable stop.E stop.Q stop.F
-    q p a b u h R lam d ε (ε^8) χ c ell w j T Y
+  apply firstMode_eventually_trimmed_caps_of_mark_integrability (fun z => (H z).ofLp j/(z-w)) T Y
   intro i
   by_cases hi : Y i = 0
   · have hPole : w.im ≠ 0 := fun h0 => hw i (hi.trans h0.symm)
