@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C110
-            module: Nuttall.DeficitIIFirstModeExteriorFilterNontrivial
-            declarations: Nuttall.DeficitII.c110_physical_exterior_filter_neBot
+          - lane: B205
+            module: Nuttall.DeficitIIFirstModeGrowingSquaresFromFiniteHeights
+            declarations: Nuttall.DeficitII.firstMode_stopped_growing_squares_from_finite_heights
 
     steps:
       - uses: actions/checkout@v4
