@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB188
-            module: Nuttall.DeficitIIFirstModeNegativeAxisHeightMargin
-            declarations: Nuttall.DeficitII.firstMode_signed_axis_height_drop Nuttall.DeficitII.firstMode_closed_cut_eq_negative_axis_of_height_margin Nuttall.DeficitII.firstMode_inside_cut_eq_negative_axis_of_height_margin Nuttall.DeficitII.firstMode_cut_circle_single_contact_of_height_margin
+          - lane: BB189
+            module: Nuttall.DeficitIIFirstModeSignedCutGeometry
+            declarations: Nuttall.DeficitII.firstMode_height_margin_of_tiny_radius Nuttall.DeficitII.firstMode_signed_cut_geometry_of_tiny_radius
     steps:
       - uses: actions/checkout@v4
         with:
