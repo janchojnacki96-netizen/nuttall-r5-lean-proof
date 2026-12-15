@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB169
-            module: Nuttall.DeficitIIFirstModeSignedSelectedTipHalfPower
-            declarations: Nuttall.DeficitII.firstMode_closed_tangent_from_signed_szego Nuttall.DeficitII.firstMode_stopped_H_signed_tip_halfPower_of_literal_moments
+          - lane: BB170
+            module: Nuttall.DeficitIIFirstModeSignedNonrealCapsFromMoments
+            declarations: Nuttall.DeficitII.firstMode_nonreal_caps_of_signed_geometry_and_moments
     steps:
       - uses: actions/checkout@v4
         with:
