@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB180
-            module: Nuttall.DeficitIIFirstModeFixedSquareSignedCarrier
-            declarations: Nuttall.DeficitII.firstMode_fixed_square_of_signed_carrier
+          - lane: BB181
+            module: Nuttall.DeficitIIFirstModeGrowingSignedSquareBands
+            declarations: Nuttall.DeficitII.firstMode_native_hRep_of_growing_signed_square_bands
     steps:
       - uses: actions/checkout@v4
         with:
