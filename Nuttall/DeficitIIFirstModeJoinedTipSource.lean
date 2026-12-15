@@ -6,7 +6,7 @@ import Mathlib.Analysis.Analytic.Polynomial
 import Nuttall.DeficitICauchyCommonTipChart
 import Nuttall.DeficitIPhysicalY2TipChartInputs
 
-/-! The joined-source Cauchy estimate of Part I applies to the actual zeta-free numerator, analytic on the positive-real-part tip balls. -/
+/-! The joined-source Cauchy estimate of Part I applies to the actual zeta-free numerator, analytic on the nonreal tip balls. -/
 namespace Nuttall.DeficitII
 
 open Complex Metric Set MeasureTheory
@@ -17,7 +17,7 @@ noncomputable section
 private theorem firstModeY2_bounded_near_joined_tip
     {a b s r d : ℝ} {χ χ' : ℝ → ℝ} (P : Polynomial ℂ) (q : ℕ) (η₀ : ℝ)
     (ε : Bool) (hs : 0 < s) (hsb : s < b) (hr : 0 < r)
-    (hd : 0 < d) (hMellin : 0 < a-r)
+    (hd : 0 < d) (hNonreal : r < b)
     (hχ : ContinuousOn χ (Icc (-b) b)) (hends : χ (-b) = a ∧ χ b = a)
     (hg : Integrable (physicalMomentDensity a b χ χ' P (firstModeWeight q d η₀)))
     {M₁ M₂ : ℝ}
@@ -75,13 +75,19 @@ private theorem firstModeY2_bounded_near_joined_tip
       simp [Y,γ,physicalMomentPoint,ho]
   have hFa : AnalyticOnNhd ℂ F (closedBall o r) := by
     intro z hz
-    have hz' : |z.re-a| ≤ r := by
-      have hh := Complex.abs_re_le_norm (z-o)
-      rw [Complex.sub_re,show o.re=a from cartPoint_re a c] at hh
+    have hz' : |z.im-c| ≤ r := by
+      have hh := Complex.abs_im_le_norm (z-o)
+      rw [Complex.sub_im,show o.im=c from cartPoint_im a c] at hh
       exact hh.trans (by simpa only [mem_closedBall,dist_eq_norm] using hz)
-    have hPos : 0<z.re := by linarith only [(abs_le.mp hz').1,hMellin]
+    have hNZ : z.im ≠ 0 := by
+      intro h0
+      rw [h0,zero_sub,abs_neg] at hz'
+      have hc : |c|=b := by
+        cases ε <;> simp [c,abs_of_pos (hs.trans hsb)]
+      rw [hc] at hz'
+      exact (not_le_of_gt hNonreal) hz'
     exact ((AnalyticOnNhd.eval_polynomial (𝕜 := ℂ) P) z (mem_univ z)).mul ((firstModeWeight_analyticOnNhd_slitPlane hd q η₀) z
-      (Complex.mem_slitPlane_iff.mpr (Or.inl hPos)))
+      (Complex.mem_slitPlane_iff.mpr (Or.inr hNZ)))
   have hFc : ContinuousOn F (closedBall o r) :=
     fun z hz => (hFa z hz).continuousAt.continuousWithinAt
   have hDc : ContinuousOn (deriv F) (closedBall o r) :=
@@ -138,7 +144,7 @@ private theorem firstModeY2_bounded_near_joined_tip
 theorem firstModeY2_closedZero_bounded_at_tip
     {C E X d : ℝ} (hE : 0 ≤ E) (hX : RightAnchor C E X)
     {p : PhaseParameterVector} (hp : p ∈ saddleParamDomain C E)
-    (P : Polynomial ℂ) (q : ℕ) (η₀ : ℝ) (hd : 0 < d) (ha : 0 < p 0)
+    (P : Polynomial ℂ) (q : ℕ) (η₀ : ℝ) (hd : 0 < d)
     (ε : Bool) :
     let a := p 0
     let b := p 1
@@ -151,9 +157,9 @@ theorem firstModeY2_closedZero_bounded_at_tip
       ‖k * (∫ y, g y / (γ y-w))‖ ≤ A := by
   intro a b χ o γ g k hg
   obtain ⟨hb,hχ,hends,hder,M,hM,hcap,hInt⟩ := physicalY2_closedZero_tangent_bounds hE hX hp
-  let r := a/2
-  have hr : 0<r := div_pos ha (by norm_num)
-  have hm : 0<a-r := by dsimp [r]; linarith only [show 0<a from ha]
+  let r := b/2
+  have hr : 0<r := div_pos hb (by norm_num)
+  have hm : r<b := by dsimp [r]; linarith only [hb]
   obtain ⟨s,hs,hsb,hBall⟩ := physicalY2_small_closed_height_interval hb hr hχ hends ε
   have hCore (y : ℝ) (hy : y ∈ Icc (-b) b) : cartPoint (χ y) y = γ y := by
     rcases lt_or_eq_of_le hy.1 with hL | he

@@ -1,5 +1,5 @@
 import Nuttall.DeficitIIFirstModeStoppedRow
-import Nuttall.DeficitIIFirstModeRegularDiskScalarCaps
+import Nuttall.DeficitIIFirstModeNonrealScalarEnvelope
 import Nuttall.DeficitIPhysicalYUSTipRow
 
 namespace Nuttall.DeficitII
@@ -52,7 +52,7 @@ theorem firstMode_lensRow_local_cap_of_source
     (c : Fin p → ℂ) (ell w₀ : ℂ)
     (hu : 0 < u) (hb : 0 < b) (hd : 0 < d)
     (hIm : w₀.im ≠ 0) (hA : w₀ ≠ cartPoint a b) (hB : w₀ ≠ cartPoint a (-b))
-    (hClear : 128 < d*w₀.re) (hLog : w₀ ∈ firstModeLogDomain d)
+    (hLog : w₀ ∈ firstModeLogDomain d)
     (hY : ∃ J : ℝ, ∀ᶠ w in 𝓝 w₀, w ∉ range (physicalMomentPoint a b χ) →
       ‖firstModeY₂ q p a b d ε χ c w‖ ≤ J) :
     ∃ B : ℝ, ∀ᶠ w in 𝓝 w₀, w ∉ range (physicalMomentPoint a b χ) →
@@ -61,8 +61,8 @@ theorem firstMode_lensRow_local_cap_of_source
         ‖S 0‖+‖S 1‖ ≤ B := by
   obtain ⟨J,hJ⟩ := hY
   obtain ⟨Am,Ap,R₀, Φ,hCaps⟩ :=
-    firstMode_regular_disk_scalar_caps (h:=h) (R:=R) (lam:=lam) (ε:=ε) (χ:=χ)
-      q ell w₀ hu hb hd hIm hA hB hClear
+    firstMode_regular_disk_nonreal_scalar_caps (h:=h) (R:=R) (lam:=lam) (ε:=ε) (χ:=χ)
+      q ell w₀ hu hb hIm hA hB
   let Y₁ := fun w => (kernelPolynomial c).eval w
   let P := ‖Y₁ w₀‖+1
   have hPoly : ContinuousAt (fun w => ‖Y₁ w‖) w₀ :=

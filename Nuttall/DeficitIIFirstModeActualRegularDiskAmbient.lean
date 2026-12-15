@@ -29,7 +29,7 @@ theorem firstMode_stopped_H_ambient_at_regular_physical_disk
     (hRef : ‖(if lower then conj w₀ else w₀)-cartPoint a b‖=s)
     (hu : 0 < u) (hd : 0 < d) (hIm : w₀.im ≠ 0)
     (hA : w₀ ≠ cartPoint a b) (hB : w₀ ≠ cartPoint a (-b))
-    (hClear : 128 < d*w₀.re) (hLog : w₀ ∈ firstModeLogDomain d)
+    (hLog : w₀ ∈ firstModeLogDomain d)
     (hχ : ContinuousOn χ (Icc (-b) b))
     (hEnds : χ (-b)=a ∧ χ b=a)
     (hRight : ∀ t ∈ Ioo (-b) b, a < χ t)
@@ -42,9 +42,9 @@ theorem firstMode_stopped_H_ambient_at_regular_physical_disk
       ‖(firstModeStoppedH stop q p a b u h R lam d ε ρ χ c ell w).ofLp j‖ ≤ B₀ := by
   have hb : 0 < b := (hs.trans_le hsρ).trans hρb
   have hY := firstModeY₂_local_cap_off_tips (q:=q) (ε:=ε) c hb hd hχ hEnds hRight hDX hDC hD₂ hI hA hB (show w₀ ∈ slitPlane from hLog.1)
-  have hS := firstMode_lensRow_local_cap_of_source (u:=u) (h:=h) (R:=R) (lam:=lam) q p c ell w₀ hu hb hd hIm hA hB hClear hLog hY
+  have hS := firstMode_lensRow_local_cap_of_source (u:=u) (h:=h) (R:=R) (lam:=lam) q p c ell w₀ hu hb hd hIm hA hB hLog hY
   have hP := firstMode_regular_disk_actual_inverse_caps (u:=u) (h:=h) (R:=R) (lam:=lam) (ε:=ε)
-    hq Q DC lower hs hsρ hρb hM hρR hρS HS hEven hCircle hRef hu hd hIm hA hB hClear
+    hq Q DC lower hs hsρ hρb hM hρR hρS HS hEven hCircle hRef hu hd hIm hA hB
   apply firstMode_stopped_H_ambient_circle_of_row_and_inverse_caps
     stop q p a b u h R lam d ε ρ χ c ell (!lower) w₀ j hOther
   · exact hS
