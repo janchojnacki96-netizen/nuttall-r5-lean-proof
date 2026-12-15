@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB168
-            module: Nuttall.DeficitIIFirstModeJoinedTipSource
-            declarations: Nuttall.DeficitII.firstModeY2_bounded_at_actual_signed_tip Nuttall.DeficitII.firstModeY2_closedZero_bounded_at_tip
+          - lane: BB169
+            module: Nuttall.DeficitIIFirstModeSignedSelectedTipHalfPower
+            declarations: Nuttall.DeficitII.firstMode_closed_tangent_from_signed_szego Nuttall.DeficitII.firstMode_stopped_H_signed_tip_halfPower_of_literal_moments
     steps:
       - uses: actions/checkout@v4
         with:
