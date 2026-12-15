@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB199
-            module: Nuttall.DeficitIIFirstModeFiniteHeightOfCertifiedAtlas
-            declarations: Nuttall.DeficitII.firstMode_stopped_native_finite_height_of_certified_atlas
+          - lane: BB200
+            module: Nuttall.DeficitIIFirstModeFiniteHeightOfCertifiedTurns
+            declarations: Nuttall.DeficitII.firstMode_stopped_native_finite_height_of_certified_turns
 
     steps:
       - uses: actions/checkout@v4
