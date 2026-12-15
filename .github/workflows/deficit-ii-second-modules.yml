@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB194
-            module: Nuttall.DeficitIIFirstModeSignedEndpointInverse
-            declarations: Nuttall.DeficitII.firstMode_exists_signed_endpoint_inverse Nuttall.DeficitII.firstMode_endpoint_inverse_eventually_unique
+          - lane: BB195
+            module: Nuttall.DeficitIIFirstModeSignedChartReflection
+            declarations: Nuttall.DeficitII.firstMode_chartL_reflect_of_chartQ Nuttall.DeficitII.firstMode_signed_inverse_reflect_of_forward_charts
 
     steps:
       - uses: actions/checkout@v4
