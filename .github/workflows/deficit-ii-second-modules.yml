@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC96
-            module: Nuttall.DeficitIIFirstModeRawCDInfinityCalibration
-            declarations: Nuttall.DeficitII.c96_raw_infty_calibration_from_stopped_limit
+          - lane: CC97
+            module: Nuttall.DeficitIIFirstModeUpperDiskExteriorLabel
+            declarations: Nuttall.DeficitII.c97_upper_physical_coordinate_surjective Nuttall.DeficitII.c97_native_upper_label_none_on_margin_disk
 
     steps:
       - uses: actions/checkout@v4
