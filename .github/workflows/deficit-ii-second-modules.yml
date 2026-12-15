@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB189
-            module: Nuttall.DeficitIIFirstModeSignedCutGeometry
-            declarations: Nuttall.DeficitII.firstMode_height_margin_of_tiny_radius Nuttall.DeficitII.firstMode_signed_cut_geometry_of_tiny_radius
+          - lane: BB190
+            module: Nuttall.DeficitIIFirstModeUpperObliqueSeed
+            declarations: Nuttall.DeficitII.firstMode_upper_oblique_seed_zero_of_angle_gap
     steps:
       - uses: actions/checkout@v4
         with:
