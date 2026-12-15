@@ -1,10 +1,13 @@
 import Nuttall.DeficitICauchyActualMiddlePhysicalDisplacement
+import Nuttall.DeficitICauchyActualIndexedLipModelCarrier
+import Nuttall.DeficitIIFirstModeNativeMiddleLabelCarriers
 import Nuttall.DeficitICauchyActualStoppedIndexedInternalContacts
 import Nuttall.DeficitIIFirstModeSignedNativeOldCutContacts
 
 namespace Nuttall.DeficitII
 open Complex Set Nuttall.DeficitI TruncatedDeformation CurvedRoot
 open LensCommonCollar LensHorizontalOverlap LensEndpointAngles LensPhysicalOrientation
+open LensGlobalBlend LensActualEndpointSupport
 noncomputable section
 
 set_option maxHeartbeats 3200000 in
