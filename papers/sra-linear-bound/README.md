@@ -1,5 +1,21 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etap 70. Audyt i tempo zbieżności
+
+[Suplement, 22 strony PDF](audit-70/Sra_etap70.pdf) · [Tekst na GitHubie](audit-70/Sra_etap70.md) · [Kod i certyfikaty](audit-70/README.md)
+
+**Projekt dowodu warunkowego.** Przy wynikach wcześniejszych prac wskazanych w §1 otrzymujemy dla jądra Sry
+
+$$
+\frac{(2r-m_{\rm Sra}(r))\log r\,\log\log r}{r}=
+\sqrt2\,\pi-4+
+O\left(\frac{\log\log\log r}{\log\log r}\right).
+$$
+
+W §§2–13 sprawdzamy obie przesłanki etapu 69 i wyprowadzamy mocniejsze oszacowania. W §§14–19 wykorzystujemy pojedynczy składnik theta na zwężającym się paśmie częstotliwości. Nowy certyfikat dla trzech nierówności kątowych z części III etapu 65 wykorzystuje 91 współczynników wymiernych.
+
+Wynik określa górną granicę błędu. Jego dokładny rząd i próg liczbowy pozostają otwarte. To audyt wewnętrzny. Argumenty analityczne i zgodność certyfikatów z ich przesłankami wymagają niezależnej recenzji.
+
 ## Etap 69. Stała graniczna deficytu Sry
 
 [Suplement, 21 stron PDF](deficit-69/Sra_etap69.pdf) · [Tekst na GitHubie](deficit-69/Sra_etap69.md) · [Kod i wyniki](deficit-69/README.md)
