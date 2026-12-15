@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB200
-            module: Nuttall.DeficitIIFirstModeFiniteHeightOfCertifiedTurns
-            declarations: Nuttall.DeficitII.firstMode_stopped_native_finite_height_of_certified_turns
+          - lane: CC90
+            module: Nuttall.DeficitIIFirstModeNormalizedCDColumnError
+            declarations: Nuttall.DeficitII.c90_actual_normalized_cd_column_error
 
     steps:
       - uses: actions/checkout@v4
