@@ -1,5 +1,13 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etap 74. Drugi wyraz z równania Tody i próg znaków
+
+[Suplement, 12 stron PDF](deficit-74/Sra_etap74.pdf) · [Tekst na GitHubie](deficit-74/Sra_etap74.md) · [Kod i wyniki](deficit-74/README.md)
+
+**Wynik częściowy.** Przy przesłankach etapu 73 wyznaczamy poprawkę do logarytmu normy oraz do śladu macierzy mnożenia. Dają one $N=(1-3\log 2)/2$ i $g=1/2+\log 2$. Z tych wielkości definiujemy w §6 próg porównawczy.
+
+W normalizacji $D_r$ współczynnik przy $1/\log r$ dla tego progu wynosi **1,36565198348689…**. Dla rzeczywistego minimum pozostaje hipotezą. Paragrafy 9–10 wskazują konkretną stratę przy szacowaniu przez maksimum modułu, także po doborze osobnego okręgu dla każdego stopnia. W §11 podajemy dwa testy znaków potrzebne do potwierdzenia kandydata.
+
 ## Etap 73. Pierwsza poprawka poza szeregiem etapu 72
 
 [Suplement, 26 stron PDF](deficit-73/Sra_etap73.pdf) · [Tekst na GitHubie](deficit-73/Sra_etap73.md) · [Kod i wyniki](deficit-73/README.md)

@@ -1,0 +1,15 @@
+Saddle and initial data OK
+All three Toda identities and endpoint values OK
+Norm, trace and second trace integrals OK
+Circle exponent, shift and adaptive obstruction OK
+N [-0.539720770839917964125848 +/- 1.83e-25]
+g [1.19314718055994530941723 +/- 2.13e-24]
+C_scale [0.382404898984696713287069 +/- 1.15e-25]
+H_star [0.122905885562774603692378 +/- 1.43e-26]
+C_comparison [1.36565198348689354282609 +/- 3.23e-24]
+m = 64 phase-only sum / m [-0.53431557582578 +/- 1.38e-16] absolute error [0.0054051950 +/- 1.42e-11]
+m = 256 phase-only sum / m [-0.53840085654533 +/- 4.22e-15] absolute error [0.0013199143 +/- 5.42e-12]
+m = 1024 phase-only sum / m [-0.53939271304168 +/- 1.83e-15] absolute error [0.00032805780 +/- 1.77e-12]
+m = 4096 phase-only sum / m [-0.53963887580898 +/- 3.46e-15] absolute error [8.1895031e-5 +/- 6.57e-14]
+m = 16384 phase-only sum / m [-0.53970030453603 +/- 4.03e-15] absolute error [2.0466304e-5 +/- 1.17e-13]
+All checks passed. Identification of the sign threshold remains open.
