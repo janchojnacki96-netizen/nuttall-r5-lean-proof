@@ -2,7 +2,7 @@ import Nuttall.DeficitIIFirstModeUpperDiskPhysicalMargin
 import Mathlib.Tactic
 
 namespace Nuttall.DeficitII
-open Complex Set Metric Nuttall.DeficitI Nuttall.DeficitI.TruncatedDeformation
+open Complex Set Metric Nuttall.DeficitI Nuttall.DeficitI.TruncatedDeformation LensCommonCollar
 noncomputable section
 
 /-- On the exact upper saddle disk, the existing cone-label selector
