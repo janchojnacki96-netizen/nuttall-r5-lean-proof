@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC98
-            module: Nuttall.DeficitIIFirstModeUpperDiskPhysicalMargin
-            declarations: Nuttall.DeficitII.c98_actual_stationary_vertical_with_slack Nuttall.DeficitII.c98_upper_actual_disk_scalar_margin
+          - lane: CC99
+            module: Nuttall.DeficitIIFirstModeLowerDiskExteriorLabel
+            declarations: Nuttall.DeficitII.c99_endpoint_angular_none_reflect Nuttall.DeficitII.c99_stopped_lower_label_none_from_upper
 
     steps:
       - uses: actions/checkout@v4
