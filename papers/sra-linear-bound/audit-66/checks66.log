@@ -1,0 +1,8 @@
+Identities and all 100 limiting block bounds PASS, maximum = 40841/44100
+Uniform scalar inequalities PASS, 4*d = [0.44288293815836624702 +/- 4.12e-21]
+Small-angle margins gamma-epsilon-lambda = [0.00030000000 +/- 3e-16] and 1-epsilon-3*lambda = [0.66960000 +/- 3e-13]
+switch bits=20 c=1105/10000 strip = [1.42210129 +/- 1.91e-9] A*gap = [0.11040 +/- 1.26e-6] net = [-0.03627 +/- 5.09e-6]
+switch bits=5000 c=1105/10000 strip = [1.42210125 +/- 2.49e-9] A*gap = [0.110400000 +/- 1e-14] net = [0.000153702287 +/- 2.99e-13]
+obstruction bits=1024 c=1105/10000 strip = [0.000312165783 +/- 3.90e-13] A*gap = [0.110400000 +/- 1e-14] net = [0.00233668520 +/- 1.20e-13]
+obstruction bits=1024 c=1110/10000 strip = [-0.000394940998 +/- 2.09e-13] A*gap = [0.110900000 +/- 1e-14] net = [0.00283668520 +/- 1.20e-13]
+Finite point checks PASS (negative controls included).

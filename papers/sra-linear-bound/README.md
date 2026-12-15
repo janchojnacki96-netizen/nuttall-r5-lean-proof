@@ -1,14 +1,20 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etap 66. Audyt i wzmocnienie oszacowania deficytu
+
+[Suplement, 11 stron PDF](audit-66/Sra_etap66.pdf) · [Tekst na GitHubie](audit-66/Sra_etap66.md) · [Kod i wyniki](audit-66/README.md)
+
+Przy poprawności lematów etapu 65 zmiana konturu pozwala zwiększyć współczynnik z $1/16$ do $0{,}44$ dla dostatecznie dużych rzędów. Paragrafy 8–9 suplementu podają odrębne ograniczenie dla metody przy ustalonych warunkach na dysk i propagację błędu. Dokładna asymptotyka deficytu i próg liczbowy pozostają otwarte. Jest to audyt wewnętrzny i projekt do recenzji.
+
 ## Oszacowanie poniżej 2r dla dużych rzędów
 
 [Pełny projekt dowodu po polsku, PDF, 50 stron](upper-bound/Sra_dowod.pdf) · [Czytaj na GitHubie](upper-bound/Sra_dowod.md) · [Kod i instrukcja](upper-bound/README.md) · [Cały pakiet ZIP](upper-bound/Sra_dowod.zip)
 
 Dla samego jądra Sry argument oparty na równaniu Tody i metodzie siodła prowadzi do proponowanej nierówności
 
-$
+$$
 m_{\rm Sra}(r)\le 2r-\left\lfloor\frac{r}{16\log r\,\log\log r}\right\rfloor
-$
+$$
 
 dla wszystkich dostatecznie dużych całkowitych $r$. Łączy ona oszacowania na całej półosi, łącznie z $t=0$. Tekst obejmuje potrzebne lematy z etapów 50–52, 61 i 64–65. Nie korzysta z poniższych argumentów dla dolnej granicy ani dla deformacji potęgowych. Próg początkowy jest nieznany. Programy przedziałowe i kontrole algebraiczne przeszły pomyślnie. Część analityczna wymaga recenzji. Brak formalizacji w Lean.
 
