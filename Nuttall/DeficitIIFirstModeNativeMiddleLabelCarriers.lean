@@ -5,6 +5,7 @@ import Mathlib.Tactic
 namespace Nuttall.DeficitII
 open Complex Set Nuttall.DeficitI Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.LensCommonCollar Nuttall.DeficitI.LensHorizontalOverlap
+open Nuttall.DeficitI.LensEndpointAngles Nuttall.DeficitI.LensPhysicalOrientation
 open scoped ComplexConjugate
 noncomputable section
 
@@ -48,7 +49,7 @@ theorem c107_middle_carriers_from_stopped_labels
       -((d8ConjugateChartFn (stop.E true).chart.Z z).im+d8AxisFixedWidth stop.Q) =
         c73SpliceHi stop true := by
     rw [him]
-    simp only [c73SpliceHi,if_true]
+    simp only [c73SpliceHi,ite_true]
     dsimp [z]
     ring
   constructor
@@ -58,9 +59,9 @@ theorem c107_middle_carriers_from_stopped_labels
     simpa only [c64CentralLo,← hU₀,z] using (hLabel right).centralMiddle
   · intro right tip
     cases tip
-    · simpa only [c73SpliceLo,c73SpliceHi,Bool.false_eq_true,if_false,c64CentralLo]
+    · simpa only [c73SpliceLo,c73SpliceHi,Bool.false_eq_true,ite_false,c64CentralLo]
         using (hLabel right).lowerMiddle
-    · simpa only [c73SpliceLo,if_true,← hU₀,← hU₁,z] using (hLabel right).upperMiddle
+    · simpa only [c73SpliceLo,ite_true,← hU₀,← hU₁,z] using (hLabel right).upperMiddle
 
 end
 end Nuttall.DeficitII
