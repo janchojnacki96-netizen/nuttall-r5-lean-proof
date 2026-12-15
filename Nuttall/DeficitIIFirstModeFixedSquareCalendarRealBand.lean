@@ -23,7 +23,7 @@ theorem firstMode_fixed_square_calendar_caps_with_real_band
     (hCenter : ∀ tip, (stop.E tip).chart.tip.im = if tip then b else -b)
     (hRadius : ∀ tip, (stop.E tip).ρ = ρ)
     (hDepth : stop.Q.V*stop.Q.S ≤ b) (hρb : ρ < b) (hρ : 0 < ρ) (hS : ρ < S)
-    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (ha : 0 < a)
+    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (hCross : 0 < χ 0-ρ)
     (haPhys : a = u-h) (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ))
     (hCal : 2/R = 1+ε*(Real.log u+1-(9/4-2*Real.log 2)))
     (hLeft : a < χ 0-ρ) (hFrameL : -T < χ 0-ρ) (hFrameR : χ 0+ρ < T)
@@ -51,7 +51,7 @@ theorem firstMode_fixed_square_calendar_caps_with_real_band
     · have hPole : w.im ≠ 0 := fun he => hw i (h0.trans he.symm)
       rw [h0]
       exact (firstMode_stopped_H_real_cap_of_selected_middle_band stop c DU DL hCenter hRadius
-        hDepth hρb hρ hS hu hh hd ha haPhys hb₂ hDegree hCal hLeft hFrameL hFrameR
+        hDepth hρb hρ hS hu hh hd hCross haPhys hb₂ hDegree hCal hLeft hFrameL hFrameR
         hχ₁ hχ₁C hχ₂ HS hI w hPole j).2
     · have hFlux (y : ℝ) : flux y =
           ∫ x in (-T)..T, (H (cartPoint x y)).ofLp j/(cartPoint x y-w) := by

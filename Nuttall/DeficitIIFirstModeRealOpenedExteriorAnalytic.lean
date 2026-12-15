@@ -14,7 +14,7 @@ This is the actual row, not a row with an independent sheet choice. -/
 theorem firstMode_lipRawRow_open_analyticAt_real
     {q p : ℕ} {a b u h R lam d ε Xr L η B G : ℝ} {χ : ℝ → ℝ} {w : ℂ}
     {U V W : Set ℂ}
-    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (ha : 0 < a) (haPhys : a = u-h)
+    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (hCross : 0 < χ 0) (haPhys : a = u-h)
     (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ))
     (HS : SzegoLocalTubeData a b Xr L η B G χ (deriv χ) (firstModeLog d) U V W)
     (c : Fin p → ℂ) (ell : ℂ) (hI : Integrable (firstModeSourceDensity q p a b d ε χ c))
@@ -33,7 +33,7 @@ theorem firstMode_lipRawRow_open_analyticAt_real
     rw [physicalMomentPoint_range_eq hEnds]
     exact Or.inl hz
   have hE : AnalyticAt ℂ E w :=
-    firstMode_outer_exponential_analyticAt_real_off_cut hu hh ha haPhys hb₂ hDegree
+    firstMode_outer_exponential_analyticAt_real_off_cut hu hh hCross haPhys hb₂ hDegree
       HS.graph.height_pos HS.graph.graph_cont hEnds
       (fun y hy => (HS.graph.graph_value y hy).1) hIm hCut ell
   have hE₀ : E w ≠ 0 := Complex.exp_ne_zero _
@@ -62,7 +62,7 @@ theorem firstMode_stopped_H_open_analyticAt_real
     (stop : D10ActualStoppedContour)
     {q p : ℕ} {a b u h R lam d ε ρ Xr L η B G : ℝ} {χ : ℝ → ℝ} {w : ℂ}
     {U V W : Set ℂ}
-    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (ha : 0 < a) (haPhys : a = u-h)
+    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (hCross : 0 < χ 0) (haPhys : a = u-h)
     (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ))
     (HS : SzegoLocalTubeData a b Xr L η B G χ (deriv χ) (firstModeLog d) U V W)
     (c : Fin p → ℂ) (ell : ℂ) (hI : Integrable (firstModeSourceDensity q p a b d ε χ c))
@@ -74,7 +74,7 @@ theorem firstMode_stopped_H_open_analyticAt_real
     (j : Fin 2) :
     AnalyticAt ℂ (fun z => (firstModeStoppedH stop q p a b u h R lam d ε ρ χ c ell z).ofLp j) w := by
   have hA := firstMode_lipRawRow_open_analyticAt_real (h:=h) (R:=R) (lam:=lam) (ε:=ε)
-    hu hh hd ha haPhys hb₂ hDegree HS c ell hI hIm hoff hPos hDom side j
+    hu hh hd hCross haPhys hb₂ hDegree HS c ell hI hIm hoff hPos hDom side j
   apply hA.congr
   have hD (t : Bool) : ∀ᶠ z : ℂ in 𝓝 w, (stop.E t).ρ < ‖z-(stop.E t).chart.tip‖ :=
     ((continuous_id.sub continuous_const).norm.continuousAt.tendsto).eventually

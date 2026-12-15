@@ -14,7 +14,7 @@ theorem firstMode_stopped_H_seam_analyticAt
     (stop : D10ActualStoppedContour)
     {q p : ℕ} {a b u h R lam d ε ρ Xr L η B Gcap : ℝ} {χ : ℝ → ℝ} {w : ℂ}
     {U V W : Set ℂ}
-    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (ha : 0 < a) (haPhys : a = u-h)
+    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (hCross : w.im = 0 → 0 < χ 0) (haPhys : a = u-h)
     (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ))
     (HS : SzegoLocalTubeData a b Xr L η B Gcap χ (deriv χ) (firstModeLog d) U V W)
     (c : Fin p → ℂ) (ell : ℂ) (hI : Integrable (firstModeSourceDensity q p a b d ε χ c))
@@ -59,7 +59,7 @@ theorem firstMode_stopped_H_seam_analyticAt
           rw [physicalMomentPoint_range_eq hEnds]
           exact Or.inl h
         have hE := firstMode_outer_exponential_analyticAt_real_off_cut
-          (h:=h) (R:=R) (lam:=lam) (ε:=ε) hu hh ha haPhys hb₂ hDegree
+          (h:=h) (R:=R) (lam:=lam) (ε:=ε) hu hh (hCross hIm) haPhys hb₂ hDegree
           HS.graph.height_pos HS.graph.graph_cont hEnds
           (fun y hy => (HS.graph.graph_value y hy).1) hIm hCut ell
         exact firstMode_lipRawRow_none_analyticAt_of_exponential HS c ell hI hoff hE j
@@ -67,7 +67,7 @@ theorem firstMode_stopped_H_seam_analyticAt
         | none => exact (hNone hTag).elim
         | some side =>
           exact firstMode_lipRawRow_open_analyticAt_real (h:=h) (R:=R) (lam:=lam) (ε:=ε)
-            hu hh hd ha haPhys hb₂ hDegree HS c ell hI hIm hoff
+            hu hh hd (hCross hIm) haPhys hb₂ hDegree HS c ell hI hIm hoff
             (hPositive hNone hIm) (hDomain hNone) side j
     · have hD : tag = none ∨ w ∈ firstModeLogDomain d := by
         by_cases hn : tag = none

@@ -61,7 +61,7 @@ theorem firstMode_stopped_H_real_middle_horizontal_flux_tendsto
     {q p : ℕ} (c : Fin p → ℂ)
     {a b u h R lam d ε Xr ρ L η B Gcap α β frameL frameR : ℝ} {χ χ₂ : ℝ→ℝ}
     {U W : Set ℂ}
-    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (ha : 0 < a) (hρ : 0 < ρ)
+    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (hCross : 0 < χ 0-ρ) (hρ : 0 < ρ)
     (h0 : (0:ℝ) ∈ Ioo α β)
     (haPhys : a = u-h) (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ))
     (hCal : 2/R = 1+ε*(Real.log u+1-(9/4-2*Real.log 2)))
@@ -127,11 +127,11 @@ theorem firstMode_stopped_H_real_middle_horizontal_flux_tendsto
       hρ (hDisk z hz.1) hz (hMiddle (Ioo_subset_Icc_self hz.1))
     exact congrArg (fun z : D8Row => z.ofLp j) h1.symm
   obtain ⟨hAl,hBl⟩ := firstMode_opened_central_panel_analytic_and_ordinary_limits
-    (q:=q) hu hh hd ha haPhys hb₂ hDegree hCal hρ hY' hLeft HS hχ₁ hχ₁C hχ₂ c hI hDom false j
+    (q:=q) hu hh hd hCross haPhys hb₂ hDegree hCal hρ hY' hLeft HS hχ₁ hχ₁C hχ₂ c hI hDom false j
   obtain ⟨hAr,hBr⟩ := firstMode_opened_central_panel_analytic_and_ordinary_limits
-    (q:=q) hu hh hd ha haPhys hb₂ hDegree hCal hρ hY' hLeft HS hχ₁ hχ₁C hχ₂ c hI hDom true j
+    (q:=q) hu hh hd hCross haPhys hb₂ hDegree hCal hρ hY' hLeft HS hχ₁ hχ₁C hχ₂ c hI hDom true j
   have hExt := (firstMode_none_row_analytic_on_exterior_panels_across_real
-    (h:=h) (R:=R) (lam:=lam) (ε:=ε) hu hh hd ha haPhys hb₂ hDegree hρ hY' HS c ell hI j).continuousOn
+    (h:=h) (R:=R) (lam:=lam) (ε:=ε) hu hh hd (by linarith only [hCross,hρ]) haPhys hb₂ hDegree hρ hY' HS c ell hI j).continuousOn
   have hEL : ContinuousOn (raw none) {z : ℂ | z.im∈Icc α β ∧ z.re∈Icc (gL z.im) (lL z.im)} :=
     hExt.mono (fun _ hz => ⟨hz.1,Or.inl hz.2.2⟩)
   have hER : ContinuousOn (raw none) {z : ℂ | z.im∈Icc α β ∧ z.re∈Icc (lR z.im) (gR z.im)} :=

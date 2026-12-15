@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB166
-            module: Nuttall.DeficitIIFirstModeRealCrossingRoot
-            declarations: Nuttall.DeficitII.firstMode_curvedRoot_real_left_of_actual_crossing Nuttall.DeficitII.firstMode_real_left_sheet_guards
+          - lane: BB167A
+            module: Nuttall.DeficitIIFirstModeAnalyticOffNative
+            declarations: Nuttall.DeficitII.firstMode_outer_exponential_analyticAt_real_off_cut Nuttall.DeficitII.firstMode_stopped_H_analytic_off_native_original_internal
+          - lane: BB167B
+            module: Nuttall.DeficitIIFirstModeFixedSquareCalendarRealBand
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_real_middle_horizontal_flux_tendsto Nuttall.DeficitII.firstMode_fixed_square_calendar_caps_with_real_band
     steps:
       - uses: actions/checkout@v4
         with:

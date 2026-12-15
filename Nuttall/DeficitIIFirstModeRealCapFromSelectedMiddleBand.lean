@@ -23,7 +23,7 @@ theorem firstMode_stopped_H_real_cap_of_selected_middle_band
     (hCenter : ∀ tip, (stop.E tip).chart.tip.im = if tip then b else -b)
     (hRadius : ∀ tip, (stop.E tip).ρ = ρ)
     (hDepth : stop.Q.V*stop.Q.S ≤ b) (hρb : ρ < b) (hρ : 0 < ρ) (hS : ρ < S)
-    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (ha : 0 < a)
+    (hu : 0 < u) (hh : 0 < h) (hd : 0 < d) (hCross : 0 < χ 0-ρ)
     (haPhys : a = u-h) (hb₂ : b^2 = 4*u*h) (hDegree : (q:ℝ)*lam = (p:ℝ))
     (hCal : 2/R = 1+ε*(Real.log u+1-(9/4-2*Real.log 2)))
     (hLeft : a < χ 0-ρ) (hFrameL : frameL < χ 0-ρ) (hFrameR : χ 0+ρ < frameR)
@@ -64,7 +64,7 @@ theorem firstMode_stopped_H_real_cap_of_selected_middle_band
       exact hh.trans (abs_le.mpr ⟨by linarith only [hlo],by linarith only [hhi]⟩)
     exact HS.tube_subset (show z ∈ physicalCutTube (curvedCut b χ) S from hDist.trans_lt hS)
   obtain ⟨hInt,hLim⟩ := firstMode_stopped_H_real_middle_horizontal_flux_tendsto
-    stop c hu hh hd ha hρ ⟨neg_lt_zero.mpr he,he⟩ haPhys hb₂ hDegree hCal hBand hCenter
+    stop c hu hh hd hCross hρ ⟨neg_lt_zero.mpr he,he⟩ haPhys hb₂ hDegree hCal hBand hCenter
     hRadius hMid (fun y hy => (hRail y hy).1) (fun y hy => (hRail y hy).2.1)
     (fun y hy => (hRail y hy).2.2) hχ₁ hχ₁C hχ₂ HS hDom hI w hPole j
   have hEv : ∀ᶠ y : ℝ in 𝓝 0, y ∈ Ioo (-e) e := Ioo_mem_nhds (neg_lt_zero.mpr he) he
