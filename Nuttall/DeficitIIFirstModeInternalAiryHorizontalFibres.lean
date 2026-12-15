@@ -16,7 +16,7 @@ theorem actual_internalAiry_horizontal_fibre_finite
     (D : PhysicalEndpointInverseCertificate E.chart.tip L Q.R Q.S dlo dhi Q.K)
     (C : Chart Q E.chart.tip F F₁ F₂ D.Z D.Z₁ σ)
     (hZ : E.chart.Z = D.Z) (hRadius : E.chart.R = Q.S)
-    (hCut : Q.C₁*E.ρ < Q.S)
+    (hSmall : 2*Q.c₁ ≤ Q.C₁) (hCut : Q.C₁*E.ρ < Q.S)
     (hSeed : ∀ k : Bool, ∃ t : ℝ, t ∈ Ioo (-E.chart.R) E.chart.R ∧
       (E.chart.velocity k t).im ≠ 0)
     (y : ℝ) :
@@ -27,6 +27,7 @@ theorem actual_internalAiry_horizontal_fibre_finite
     apply (hF.image (fun t : ℝ => (D.Z (u*(t:ℂ))).re)).subset
     intro x hx
     obtain ⟨⟨t,ht,he⟩,_⟩ := hx
+    change D.Z (u*(t:ℂ)) = cartPoint x y at he
     refine ⟨t,⟨ht,?_⟩,?_⟩
     · change (D.Z (u*(t:ℂ))).im ∈ ({y}:Set ℝ)
       rw [he,cartPoint_im]
@@ -43,7 +44,7 @@ theorem actual_internalAiry_horizontal_fibre_finite
     apply hAxis
     have h := actual_oblique_chart_compact_finite_height_pullback_of_anchor E.chart k hJ ht hn (finite_singleton y)
     simpa only [CauchyLensEndpointChart.point,hZ] using h
-  have hn : 0 ≤ Q.C₁*E.ρ := mul_nonneg Q.C₁_pos.le E.ρ_pos.le
+  have hn : 0 ≤ Q.C₁*E.ρ := mul_nonneg (by linarith only [Q.c₁_pos,hSmall]) E.ρ_pos.le
   have hM := actual_internalAiry_real_axes_signed_height_order C hn hCut.le
   have hP : ({x : ℝ | cartPoint x y ∈ d8InternalAiryUnitAxis D 1 Q.C₁ E.ρ}).Finite := by
     apply hAxis
