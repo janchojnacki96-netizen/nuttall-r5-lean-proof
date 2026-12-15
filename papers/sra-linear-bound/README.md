@@ -1,5 +1,22 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etap 72. Rozwinięcie deficytu Sry do dowolnego rzędu w potęgach 1/log log r
+
+[Suplement, 25 stron PDF](deficit-72/Sra_etap72.pdf) · [Tekst na GitHubie](deficit-72/Sra_etap72.md) · [Współczynniki](deficit-72/coefficients72.csv) · [Kod i wyniki](deficit-72/README.md)
+
+**Projekt dowodu warunkowego.** Niech $L_r=\log\log r$, $y_0=\pi/(2\sqrt{2})$, $X_r=L_r-\log y_0$. Przy wynikach wcześniejszych prac wymienionych w §1 suplementu otrzymujemy
+
+$$
+\frac{(2r-m_{\rm Sra}(r))\log r}{4r}
+=z(X_r)+O\left(\frac{1}{(\log r)^{1/40}L_r}\right),
+$$
+
+gdzie $z(X)$ jest jedynym dodatnim rozwiązaniem $Xz=\sqrt{y_0^2+z^2}-1-z\operatorname{arsinh}(z/y_0)$ dla $X>0$.
+
+Samo przesunięcie w mianowniku odtwarza dwa pierwsze wyrazy. Trzeci współczynnik w skali etapu 71 wynosi $C_2=-0{,}017190469218145\ldots$. Tę samą poprawkę dają ruch punktu krytycznego konturu i uśrednianie po kwadracie częstotliwości. W §§22–23 wyprowadzamy ogólny wzór na współczynniki oraz promień zbieżności funkcji modelowej.
+
+Wynik dla rzeczywistego minimum zachowuje osobną resztę. Próg liczbowy pozostaje otwarty. Projekt nie zakłada RH i wymaga niezależnej recenzji, w tym audytu przesłanek analitycznych i obliczeniowych. Brak formalizacji w Lean.
+
 ## Etap 71. Drugi wyraz deficytu Sry
 
 [Suplement, 22 strony PDF](deficit-71/Sra_etap71.pdf) · [Tekst na GitHubie](deficit-71/Sra_etap71.md) · [Kod i wyniki](deficit-71/README.md)
