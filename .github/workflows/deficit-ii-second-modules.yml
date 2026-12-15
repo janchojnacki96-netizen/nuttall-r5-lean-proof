@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B211
-            module: Nuttall.DeficitIIFirstModeSignedInternalAxisCalendar
-            declarations: Nuttall.DeficitII.firstMode_retained_axis_calendar_of_signed_atlas
+          - lane: B212
+            module: Nuttall.DeficitIIFirstModeSignedNativeOldCutContacts
+            declarations: Nuttall.DeficitII.firstMode_native_old_cut_contacts_of_circle_singletons
 
     steps:
       - uses: actions/checkout@v4
