@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B213
-            module: Nuttall.DeficitIIFirstModeSignedBanksOldCutClearance
-            declarations: Nuttall.DeficitII.firstMode_stopped_banks_disjoint_old_cut_of_signed_splices
+          - lane: C111
+            module: Nuttall.DeficitIIFirstModeGrowingSquareDecay
+            declarations: Nuttall.DeficitII.firstMode_outer_square_flux_bound Nuttall.DeficitII.firstMode_outer_square_flux_tendsto_zero_of_small Nuttall.DeficitII.firstModeStoppedH_outer_square_flux_tendsto_zero
 
     steps:
       - uses: actions/checkout@v4
