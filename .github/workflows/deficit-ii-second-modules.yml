@@ -20,6 +20,9 @@ jobs:
           - lane: BB143
             module: Nuttall.DeficitIIFirstModeInternalAiryHorizontalFibres
             declarations: Nuttall.DeficitI.actual_internalAiry_horizontal_fibre_finite
+          - lane: BB144
+            module: Nuttall.DeficitIIFirstModeAugmentedHorizontalFibres
+            declarations: Nuttall.DeficitI.actual_internalAiry_horizontal_fibre_finite Nuttall.DeficitI.actual_stopped_native_source_and_interfaces_finite_horizontal_fibre
     steps:
       - uses: actions/checkout@v4
         with:
