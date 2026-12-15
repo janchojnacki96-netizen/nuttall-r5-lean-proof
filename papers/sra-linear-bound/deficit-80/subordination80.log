@@ -1,0 +1,5 @@
+k=3 m=1 |integral|/majorant = 0.406778311233
+k=7 m=3 |integral|/majorant = 0.171293369088
+k=13 m=5 |integral|/majorant = 0.171902798072
+k=30 m=9 |integral|/majorant = 0.00703544288584
+Four numerical comparisons agreed within 1e-30 of the Laplace scale.

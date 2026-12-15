@@ -1,0 +1,10 @@
+Exact Cauchy residues and gamma integrals: 36 pairs
+General alpha saddle, norm N_alpha and both trace integrals OK
+Rotated gamma, linear fluctuation and Cauchy cancellation OK
+Blaschke modulus, endpoint expansion and contact value OK
+a=1e8 scaled contact margin [0.04148084013946795 +/- 2.01e-18]
+a=1e16 scaled contact margin [0.04414836433841405 +/- 2.06e-19]
+a=1e32 scaled contact margin [0.04550410012021884 +/- 4.04e-18]
+a=1e48 scaled contact margin [0.04595936231024813 +/- 3.27e-19]
+Arb endpoint samples at t=0: 640 positive margins
+All checks passed. Uniform estimates require analytic arguments.

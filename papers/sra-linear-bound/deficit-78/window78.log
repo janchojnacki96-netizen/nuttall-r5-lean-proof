@@ -1,0 +1,7 @@
+Exact Laguerre, Jacobi, moments of roots and Laplace identities: 68
+Exact complex majorant samples: 1360
+k=3 M=1  |rotated/base|=0.676234645627  log(Z_b)=8.47467104322
+k=8 M=2  |rotated/base|=0.356447008524  log(Z_b)=26.5936277124
+k=14 M=4  |rotated/base|=0.398319218519  log(Z_b)=47.3348640121
+k=21 M=5  |rotated/base|=0.228973869175  log(Z_b)=79.1313205245
+Numerical contour and Gaussian identities agreed within 1e-30.

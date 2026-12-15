@@ -1,5 +1,24 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etapy 75–80. Próg znaków i trzy grupy poprawek
+
+**Projekt dowodu warunkowego.** Dla jądra Sry przechodzimy od kandydata z etapu 74 do dwustronnych oszacowań na rzeczywiste minimum $m(r)$. Przy przesłankach §1 etapu 75, w oznaczeniach $R=\log r$, $L=\log R$, $y_0=\pi/\sqrt8$, $d=y_0-1$ i $D_r=(2r-m(r))RL/r$, uzyskujemy
+
+$$D_r=4Lz(L-\log y_0)+\frac{4dL+\mathcal C(L)}R+\frac{4dL^2+C_{77}L+\mathcal D(L)}{R^2}+O(R^{-5/2}).$$
+
+[Etap 79, §§1 i 15](deficit-79/Sra_etap79.pdf) podaje wzory na pełne funkcje. [Etap 80](deficit-80/Sra_etap80.pdf) wzmacnia oszacowanie błędu. Poniższa tabela prowadzi przez argument od przeszkody opisanej w etapie 74. Historyczne podsumowania dalej na stronie zachowują stan wiedzy z danego etapu.
+
+| Etap | Wynik | Materiały |
+|---|---|---|
+| 75 | Dolna i górna granica prowadzą do tej samej stałej 1,36565198348689… | [PDF](deficit-75/Sra_etap75.pdf) · [Kod i założenia](deficit-75/README.md) |
+| 76 | Pełna funkcja $\mathcal C(L)$ z dalszą poprawką 0,04832270799733… / L | [PDF](deficit-76/Sra_etap76.pdf) · [Kod](deficit-76/README.md) |
+| 77 | Dwa wyrazy rosnące po pomnożeniu reszty przez $R^2$, w tym $C_{77}=2{,}02047281434742\ldots$ | [PDF](deficit-77/Sra_etap77.pdf) · [Kod](deficit-77/README.md) |
+| 78 | Stały wyraz 1,63998959864539… i zamknięty wzór na trzecią poprawkę normy | [PDF](deficit-78/Sra_etap78.pdf) · [Kod](deficit-78/README.md) |
+| 79 | Pełna funkcja $\mathcal D(L)$ z dalszą poprawką −1,11661102615901… / L | [PDF](deficit-79/Sra_etap79.pdf) · [Kod](deficit-79/README.md) |
+| 80 | Dwa sprzężone czynniki i błąd $O(R^{-5/2})$ w $D_r$ | [PDF](deficit-80/Sra_etap80.pdf) · [Kod](deficit-80/README.md) |
+
+Wynik pozostawia dla liczby całkowań błąd skali $r/(R^{7/2}L)$. Ta skala nadal rośnie. Nie wyznaczyliśmy dokładnego minimum dla poszczególnych dużych rzędów ani jawnego progu stosowalności. Prace nie zakładają RH i nie dowodzą jej. Wymagają niezależnego audytu analitycznego wraz z zależnościami. Kontrole rachunkowe w Pythonie obejmują wybrane kroki. Brakuje formalizacji w Lean.
+
 ## Etap 74. Drugi wyraz z równania Tody i próg znaków
 
 [Suplement, 12 stron PDF](deficit-74/Sra_etap74.pdf) · [Tekst na GitHubie](deficit-74/Sra_etap74.md) · [Kod i wyniki](deficit-74/README.md)
