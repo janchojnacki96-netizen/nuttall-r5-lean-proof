@@ -333,6 +333,7 @@ theorem firstMode_outer_square_flux_bound
     have hT₂ : 0<T/2 :=
       div_pos hTp (by norm_num)
 
+    change ‖H z/(z-pole)‖ ≤ 2*B/T
     rw [norm_div]
     calc
       _ ≤ ‖H z‖/(T/2) := div_le_div_of_nonneg_left (norm_nonneg _) hT₂ hDen
@@ -424,21 +425,21 @@ theorem firstMode_outer_square_flux_bound
   have hTneg : |-T|=T :=
     (abs_neg T).trans hTpos
 
-  let B := ∫ x in (-T)..T, k (cartPoint x (-T))
+  let Bottom := ∫ x in (-T)..T, k (cartPoint x (-T))
   let R₁ := ∫ y in (-T)..T, k (cartPoint T y)*I
   let U₁ := ∫ x in (-T)..T, k (cartPoint x T)
   let L₁ := ∫ y in (-T)..T, k (cartPoint (-T) y)*I
 
-  have h1 : ‖B‖≤4*B := hHori _ hTneg
+  have h1 : ‖Bottom‖≤4*B := hHori _ hTneg
   have h2 : ‖R₁‖≤4*B := hVert _ hTpos
   have h3 : ‖U₁‖≤4*B := hHori _ hTpos
   have h4 : ‖L₁‖≤4*B := hVert _ hTneg
 
-  change ‖(B+R₁)-(U₁+L₁)‖≤16*B
+  change ‖(Bottom+R₁)-(U₁+L₁)‖≤16*B
 
   calc
-    _ ≤ ‖B‖+‖R₁‖+(‖U₁‖+‖L₁‖) :=
-      (norm_sub_le (B+R₁) (U₁+L₁)).trans
+    _ ≤ ‖Bottom‖+‖R₁‖+(‖U₁‖+‖L₁‖) :=
+      (norm_sub_le (Bottom+R₁) (U₁+L₁)).trans
         (add_le_add
           (norm_add_le _ _) (norm_add_le _ _))
     _ ≤ (4*B)+(4*B)+((4*B)+(4*B)) :=
