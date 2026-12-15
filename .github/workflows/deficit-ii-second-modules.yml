@@ -17,6 +17,9 @@ jobs:
           - lane: BB191
             module: Nuttall.DeficitIIFirstModeUpperMultiplierAngleGap
             declarations: Nuttall.DeficitII.firstMode_upper_multiplier_re_le_linear Nuttall.DeficitII.firstMode_upper_multiplier_angle_gap
+          - lane: BB192
+            module: Nuttall.DeficitIIFirstModeSignedObliqueAnchors
+            declarations: Nuttall.DeficitII.firstMode_signed_oblique_anchors_of_angle_gap
     steps:
       - uses: actions/checkout@v4
         with:

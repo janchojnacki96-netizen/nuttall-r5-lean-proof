@@ -2,7 +2,7 @@ import Nuttall.DeficitIISignedEndpointMultiplier
 import Mathlib.Tactic
 
 namespace Nuttall.DeficitII
-open Nuttall.DeficitI Complex Set MeasureTheory PhaseGraphSlope EndpointMultiplier
+open Nuttall.DeficitI Complex Set MeasureTheory PhaseGraphSlope EndpointMultiplier EndpointPositivity
 open scoped Interval
 noncomputable section
 
