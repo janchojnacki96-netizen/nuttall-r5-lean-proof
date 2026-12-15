@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB177
-            module: Nuttall.DeficitIIFirstModeRealAxisOffCutsAnalytic
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_analyticAt_real_off_middle_cuts
-          - lane: BB178
-            module: Nuttall.DeficitIIFirstModeSameChartsSquareCaps
-            declarations: Nuttall.DeficitII.firstMode_fixed_square_caps_of_same_signed_charts
+          - lane: BB179
+            module: Nuttall.DeficitIIFirstModeRefinedAugmentedCarrier
+            declarations: Nuttall.DeficitII.firstMode_refined_bad_eq_augmented_height_carrier
     steps:
       - uses: actions/checkout@v4
         with:
