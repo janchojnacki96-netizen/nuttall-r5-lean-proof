@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC95
-            module: Nuttall.DeficitIIFirstModeRawCDDiskCorrection
-            declarations: Nuttall.DeficitII.c95_left_calibration_cancels_row_norm Nuttall.DeficitII.c95_stopped_cd_entries_from_raw_row_bounds
+          - lane: CC96
+            module: Nuttall.DeficitIIFirstModeRawCDInfinityCalibration
+            declarations: Nuttall.DeficitII.c96_raw_infty_calibration_from_stopped_limit
 
     steps:
       - uses: actions/checkout@v4
