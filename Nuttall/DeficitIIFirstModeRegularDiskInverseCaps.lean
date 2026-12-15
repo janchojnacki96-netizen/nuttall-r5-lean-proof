@@ -6,7 +6,7 @@ import Nuttall.DeficitIActualRegularCircleAmbientAiryCaps
 namespace Nuttall.DeficitII
 open Nuttall.DeficitI Complex Set Metric Filter TruncatedDeformation CurvedRoot CurvedQuarterRoot
 open LensCommonCollar PhysicalCutClearance LowerEndpointGraph SzegoLocalTubeBound
-open Airy Airy.Saddle OuterReflection SzegoPhysicalTube
+open Airy Airy.Saddle OuterReflection SzegoPhysicalTube SzegoInfinity OuterModel
 open scoped ComplexConjugate Topology Matrix Matrix.Norms.Operator
 noncomputable section
 
@@ -66,8 +66,9 @@ theorem firstMode_regular_disk_inverse_caps
     refine ⟨hn.trans ?_,hf,hfi⟩
     have hexp : G/2+‖curvedRoot a b χ v‖*(max B (2*G/η)*(L+1)/2) ≤ E := by
       change _ ≤ G/2+R₀*c₀
-      apply add_le_add_left
-      exact mul_le_mul (hRoot v hv) (le_max_right _ _) (norm_nonneg _) (le_max_left _ _)
+      have hm : ‖curvedRoot a b χ v‖*(max B (2*G/η)*(L+1)/2) ≤ R₀*c₀ :=
+        mul_le_mul (hRoot v hv) (le_max_right _ _) (norm_nonneg _) (le_max_left _ _)
+      linarith only [hm]
     have hQL : 0 ≤ quarterLensBound 1 (4*b) (s/2) := by unfold quarterLensBound; positivity
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp) (by positivity)) hQL
