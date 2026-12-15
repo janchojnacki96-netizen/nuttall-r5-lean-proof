@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB150
-            module: Nuttall.DeficitIIFirstModeAmbientCircleBanks
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_circle_of_fixed_bank_caps
-          - lane: BB151
-            module: Nuttall.DeficitIIFirstModeSelectedAiryInverseBound
-            declarations: Nuttall.DeficitII.firstMode_selected_D7_inverse_norm_of_factors
+          - lane: BB152
+            module: Nuttall.DeficitIIFirstModeAiryValueCaps
+            declarations: Nuttall.DeficitII.firstModeHalfWeight_both_norm_le Nuttall.DeficitII.firstMode_D7_value_caps_off_cut_in_tube Nuttall.DeficitII.firstMode_D7_exit_inverse_norm_le
     steps:
       - uses: actions/checkout@v4
         with:
