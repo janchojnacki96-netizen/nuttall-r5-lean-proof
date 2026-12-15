@@ -55,7 +55,7 @@ theorem firstMode_stopped_H_ambient_circle_of_fixed_bank_caps
     cases tip
     · simpa only [firstModeStoppedH,hIn,if_pos,WithLp.ofLp_toLp,P,PU,φ,S,if_false,Bool.false_eq_true] using hh
     · have hNon : ¬ ‖z-(stop.E false).chart.tip‖ < (stop.E false).ρ := not_lt_of_ge hzOther
-      simpa only [firstModeStoppedH,hNon,if_neg,hIn,if_pos,WithLp.ofLp_toLp,P,PU,φ,S,if_true] using hh
+      simpa only [firstModeStoppedH,hNon,if_neg,hIn,if_pos,WithLp.ofLp_toLp,P,PU,φ,S,if_false,if_true] using hh
   · have hh (t : Bool) : (stop.E t).ρ ≤ ‖z-(stop.E t).chart.tip‖ := by
       cases tip <;> cases t
       · exact not_lt.mp hIn
