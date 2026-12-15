@@ -44,7 +44,8 @@ theorem firstMode_upper_multiplier_re_le_linear
     unfold D phaseDenom
     fun_prop
   have hIc : ContinuousOn (fun s => (D s)⁻¹) (Icc 0 1) := hDc.inv₀ hDn
-  have hI := hIc.intervalIntegrable_of_Icc (show (0:ℝ) ≤ 1 by norm_num)
+  have hI : IntervalIntegrable (fun s => (D s)⁻¹) volume (0:ℝ) 1 :=
+    hIc.intervalIntegrable_of_Icc (by norm_num)
   let J := ∫ s in (0:ℝ)..1, (D s)⁻¹
   have hj : J.re ≤ 4 := by
     have hre : J.re = ∫ s in (0:ℝ)..1, ((D s)⁻¹).re := by
@@ -62,7 +63,8 @@ theorem firstMode_upper_multiplier_re_le_linear
           linarith only [hGap s hs]
         exact ((le_abs_self _).trans (Complex.abs_re_le_norm _)).trans hInv
       _ = 4 := by simp
-  have hb2 : 1 ≤ b^2 := by nlinarith only [hb]
+  have hb2 : 1 ≤ b^2 := by
+    simpa using pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) hb 2
   have hDen : 1 ≤ a^2+b^2 := by linarith only [hb2,sq_nonneg a]
   have hRat : A⁻¹.re ≤ |a| := by
     have hNs : Complex.normSq A = a^2+b^2 := by
