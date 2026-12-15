@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB172
-            module: Nuttall.DeficitIIFirstModeAnalyticOffRefinedSignedAtlas
-            declarations: Nuttall.DeficitII.firstMode_stopped_native_finite_height_of_signed_anchors Nuttall.DeficitII.firstMode_off_refined_native_iff_off_parent Nuttall.DeficitII.firstMode_stopped_H_analytic_off_refined_signed_atlas
+          - lane: BB173
+            module: Nuttall.DeficitIIFirstModeSignedAtlasOpenGuards
+            declarations: Nuttall.DeficitII.firstMode_eventually_signed_chart_anchors Nuttall.DeficitII.firstMode_eventually_positive_real_panel
     steps:
       - uses: actions/checkout@v4
         with:
