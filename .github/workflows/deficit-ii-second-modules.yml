@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB140
-            module: Nuttall.DeficitIIFirstModeOuterActiveLogDomain
-            declarations: Nuttall.DeficitII.firstMode_stopped_outer_activeLabel_mem_logDomain Nuttall.DeficitII.firstMode_stopped_outer_closedMiddle_active Nuttall.DeficitII.firstMode_stopped_outer_strictEndpoint_active
+          - lane: BB141
+            module: Nuttall.DeficitIIFirstModeAnalyticOffNative
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_analytic_off_native_original_internal
     steps:
       - uses: actions/checkout@v4
         with:
