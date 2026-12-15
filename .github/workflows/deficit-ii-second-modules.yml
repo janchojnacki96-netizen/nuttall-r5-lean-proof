@@ -15,8 +15,11 @@ jobs:
       matrix:
         include:
           - lane: BB191
-            module: DeficitIIFirstModeUpperMultiplierAngleGap
-            declarations: firstMode_upper_multiplier_re_le_linear firstMode_upper_multiplier_angle_gap
+            module: Nuttall.DeficitIIFirstModeUpperMultiplierAngleGap
+            declarations: Nuttall.DeficitII.firstMode_upper_multiplier_re_le_linear Nuttall.DeficitII.firstMode_upper_multiplier_angle_gap
+          - lane: BB193
+            module: Nuttall.DeficitIIFirstModePhysicalObliqueAnchors
+            declarations: Nuttall.DeficitII.firstMode_signed_oblique_anchors_of_saddle
 
     steps:
       - uses: actions/checkout@v4
