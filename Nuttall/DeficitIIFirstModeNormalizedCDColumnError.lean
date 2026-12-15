@@ -6,9 +6,11 @@ namespace Nuttall.DeficitII
 open Complex Nuttall.DeficitI Nuttall.DeficitI.TruncatedDeformation
 open Nuttall.DeficitI.CurvedRoot Nuttall.DeficitI.HomogeneousRow Nuttall.DeficitI.SzegoLocalTubeBound
 open Nuttall.DeficitI.OuterModel Nuttall.DeficitI.SzegoInfinity
+open Nuttall.DeficitI.CurvedQuarterRoot Nuttall.DeficitI.SzegoRegularizedTrace
 open scoped Matrix BigOperators
 noncomputable section
 
+set_option maxHeartbeats 3200000 in
 /-- Compare the normalized CD column to the actual Szegő outer
 matrix using the same stopped matrix and exterior label. The upper
 and lower nodes can use this independently; no separate CD normalization constant is divided out
