@@ -23,7 +23,7 @@ theorem firstMode_nonreal_caps_of_selected_geometry_and_moments
     {C₀ E₀ X : ℝ} (hE : 0≤E₀) (hX : RightAnchor C₀ E₀ X)
     {v : PhaseParameterVector} (hv : v∈saddleParamDomain C₀ E₀)
     {n p : ℕ} (hn : 0<n) (hp : 0<p) (c : Fin p→ℂ)
-    {d ε : ℝ} (hd : 0<d) (ha : 0<v 0) (ell : ℂ)
+    {d ε : ℝ} (hd : 0<d) (ell : ℂ)
     (hρ : 0<ε^8) (hρb : ε^8≤v 1)
     (hSizes : ∀ j, (G.E j).ρ=ε^8)
     (hBox : 0<G.Q.R) {Xr Ls η U S B₀ : ℝ} (hS : 0<S) (hL : 0≤Ls)
@@ -79,7 +79,7 @@ theorem firstMode_nonreal_caps_of_selected_geometry_and_moments
     exact ⟨B,hB,e,he,fun x hx h1 h2 => hBnd x ⟨hx,h1,h2⟩⟩
   · intro tip
     obtain ⟨e,he,B,hB,h⟩ :=
-      firstMode_stopped_H_tip_halfPower_of_literal_moments G hE hX hv hn hp c hd ha ell tip
+      firstMode_stopped_H_tip_halfPower_of_literal_moments G hE hX hv hn hp c hd ell tip
         hρ hρb hTip hSizes Ch hBox hS hL hu hEven HS hMom
     refine ⟨e,he,B,hB,?_⟩
     rw [hTip]

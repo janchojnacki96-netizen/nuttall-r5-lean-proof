@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB163
-            module: Nuttall.DeficitIIFirstModeRegularDiskGeometryReceipt
-            declarations: Nuttall.DeficitII.firstMode_regular_disk_geometry_receipt
+          - lane: BB164
+            module: Nuttall.DeficitIIFirstModeNonrealCapsFromMoments
+            declarations: Nuttall.DeficitII.firstModeY2_closedZero_bounded_at_tip Nuttall.DeficitII.firstMode_stopped_H_tip_halfPower_of_literal_moments Nuttall.DeficitII.firstMode_nonreal_caps_of_selected_geometry_and_moments
     steps:
       - uses: actions/checkout@v4
         with:

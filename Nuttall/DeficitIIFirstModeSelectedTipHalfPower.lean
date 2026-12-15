@@ -17,7 +17,7 @@ theorem firstMode_stopped_H_tip_halfPower_of_literal_moments
     {C E X : ℝ} (hE : 0≤E) (hX : RightAnchor C E X)
     {v : PhaseParameterVector} (hv : v∈saddleParamDomain C E)
     {q p : ℕ} (hq : 0<q) (hp : 0<p) (coef : Fin p→ℂ)
-    {d ε ρ : ℝ} (hd : 0<d) (ha : 0<v 0) (ell : ℂ) (tip : Bool)
+    {d ε ρ : ℝ} (hd : 0<d) (ell : ℂ) (tip : Bool)
     (hρ : 0<ρ) (hρb : ρ≤v 1)
     (hTips : ∀ j, (G.E j).chart.tip=cartPoint (v 0) (if j then v 1 else -(v 1)))
     (hSizes : ∀ j, (G.E j).ρ=ρ)
@@ -45,7 +45,7 @@ theorem firstMode_stopped_H_tip_halfPower_of_literal_moments
     simpa only [pow_zero,one_mul] using (hMom 0 hp).1
   obtain ⟨hb,_,hends,_,_,_,_,_⟩ := physicalY2_closedZero_tangent_bounds hE hX hv
   obtain ⟨r,hr,M,hM⟩ := firstModeY2_closedZero_bounded_at_tip hE hX hv
-    (kernelPolynomial coef) q ε hd ha tip hInt
+    (kernelPolynomial coef) q ε hd tip hInt
   have hPoly : ContinuousOn (fun z : ℂ => (kernelPolynomial coef).eval z) (closedBall A r) :=
     fun z hz => ((AnalyticOnNhd.eval_polynomial (𝕜 := ℂ) (kernelPolynomial coef))
       z (mem_univ z)).continuousAt.continuousWithinAt
