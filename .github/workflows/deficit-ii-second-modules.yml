@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB157
-            module: Nuttall.DeficitIIFirstModeRegularLensRowCap
-            declarations: Nuttall.DeficitII.firstMode_lensRow_eq_YUSRow Nuttall.DeficitII.firstMode_lensRow_local_cap_of_source
+          - lane: BB158
+            module: Nuttall.DeficitIIFirstModeSourceCapOffTips
+            declarations: Nuttall.DeficitII.firstModeY₂_local_cap_off_tips
     steps:
       - uses: actions/checkout@v4
         with:
