@@ -1,0 +1,4 @@
+Exact jet and spin checks: 38 ; premature truncations detected: 11
+Exact left-edge pole checks: 14
+Exact signed Toda and telescoping checks: 33
+Symbolic theta shift and b^(-1/2): OK

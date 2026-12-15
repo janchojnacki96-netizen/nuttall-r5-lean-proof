@@ -1,0 +1,4 @@
+Exact contact, leading critical point and curvature: OK
+Six rotated gamma integrals vs. factorial sums: relative errors < 1e-36
+Two real endpoint identities: absolute errors < 1e-45
+These finite tests are not bounds on the sign threshold.

@@ -1,0 +1,14 @@
+Hemisphere: mass 1, first moment 1/2, even moments 2..64 vanish
+Frozen blocks: determinant and trace of resolvent agree in 60 cases
+Change of scale through R^-2, both growing coefficients OK
+Coefficient at L^2/R^2 [0.4428829381583662470158809901 +/- 3.94e-29]
+Coefficient at L/R^2 [2.020472814347428436650535762 +/- 3.58e-28]
+A=1e4 pure-model L coefficient after subtraction [2.075524620149 +/- 3.87e-13]
+A=1e8 pure-model L coefficient after subtraction [2.048397130545 +/- 2.46e-13]
+A=1e16 pure-model L coefficient after subtraction [2.034974596179 +/- 2.65e-13]
+A=1e32 pure-model L coefficient after subtraction [2.027862355447 +/- 4.79e-13]
+A=1e64 pure-model L coefficient after subtraction [2.024202705716 +/- 9.28e-14]
+A=1e128 pure-model L coefficient after subtraction [2.022346597909 +/- 4.52e-13]
+A=1e256 pure-model L coefficient after subtraction [2.021411922830 +/- 8.95e-14]
+A=1e512 pure-model L coefficient after subtraction [2.020942923670 +/- 1.20e-13]
+8 finite comparison tests passed. No claim on the pure R^-2 coefficient of the true minimum.

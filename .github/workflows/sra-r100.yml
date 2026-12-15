@@ -1,0 +1,113 @@
+name: Sra R100 certificate
+on:
+  push:
+    branches: [papers/sra-linear-bound]
+    paths: [.github/workflows/sra-r100.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sra-r100-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      SRA_SHARD: ${{ matrix.shard }}
+      SRA_RANK: '100'
+      SRA_DEGREE: '142'
+      SRA_GAUGE: '13'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install interval arithmetic
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev libmpfi-dev libmpfr-dev python3-mpmath python3-numpy
+      - name: Compile the certificate
+        run: |
+          mkdir -p r100-work r100-results
+          unzip -q papers/sra-linear-bound/Sra_granica_liniowa_i_R100.zip -d r100-work
+          cd r100-work
+          g++ -O3 -std=c++17 sra_round7/backend.cpp -lgmpxx -lgmp -lmpfi -lmpfr -o sra_round7/backend
+      - name: Certify raw Sra minors through rank 100
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd r100-work
+          /usr/bin/python3 - <<'PYTHON' | tee ../r100-results/coverage.log
+          # On the whole gap we test S itself, before the 180 integrations.
+          # The existing raw tail begins at (119/100)^2. Once joined to
+          # that tail, RR on the half-line passes through tail integration.
+          # exp(y0 + gauge*z) is positive and acts by triangular congruence
+          # on the derivative matrix, preserving all leading minor signs.
+          from fractions import Fraction as F
+          import os, sys
+          sys.path.insert(0, "sra_round7")
+          import mpmath as mp
+          from fast_cover import I, iv, RANK, DEGREE, raw_power_series, signed_bounds
+          from math import factorial, comb
+
+          def raw_box(center,width):
+              radius=I(6)/25
+              assert center>=I(2)/5 and width<radius/3
+              b=iv.sqrt(center)
+              y=iv.pi*iv.exp(4*b)
+              gauge=I(int(mp.nint(mp.mpf(((2*y-I(9)/2)/b).mid))))
+              series,bound=raw_power_series(center,gauge,2*RANK-2+DEGREE,10,radius)
+              entries=[v*factorial(j) for j,v in enumerate(series)]
+              def remainder(w):
+                  first=DEGREE+1
+                  q=w/radius
+                  tails=[]
+                  for k in range(2*RANK-1):
+                      ratio=q*(first+1+k)/(first+1)
+                      assert ratio<1
+                      tails.append(bound*factorial(k)*radius**(-k)*comb(first+k,k)*q**first/(1-ratio))
+                  return tails
+              yield from signed_bounds(entries,width,remainder)
+
+
+          def interval(q):
+              return I(q.numerator)/q.denominator
+
+          assert __debug__ and RANK == 100 and DEGREE == 142
+          shard = int(os.environ["SRA_SHARD"])
+          assert 0 <= shard < 16
+          start, end = F(4253,4000), F(14161,10000)
+          stride = (end-start)/96
+          assert stride/2 < F(1,500)
+          def certify(left, right, depth=0):
+              center, radius = (left+right)/2, (right-left)/2
+              print(f"TEST {left} {right}")
+              divisor, norm = next(raw_box(interval(center), interval(radius)))
+              print("Norm upper (display only)", mp.nstr(mp.mpf(norm.b), 12))
+              if divisor == 1 and norm < 1:
+                  print(f"CERTIFIED_RAW {left} {right}")
+                  return [(left, right)]
+              if depth >= 3:
+                  raise ArithmeticError(f"UNRESOLVED {left} {right}")
+              return certify(left, center, depth+1) + certify(center, right, depth+1)
+
+          covered = []
+          for i in range(6*shard, 6*(shard+1)):
+              covered.extend(certify(start+i*stride, start+(i+1)*stride))
+          assert covered[0][0] == start+6*shard*stride
+          assert covered[-1][1] == start+6*(shard+1)*stride
+          assert all(a[1] == b[0] for a,b in zip(covered,covered[1:]))
+          print("COMPLETE_RAW", shard, covered[0][0], covered[-1][1])
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sra-r100-raw-shard-${{ matrix.shard }}
+          path: r100-results/

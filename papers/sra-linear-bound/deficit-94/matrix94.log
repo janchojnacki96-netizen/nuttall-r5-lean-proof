@@ -1,0 +1,6 @@
+Test wymierny modelu liniowego, dokładna arytmetyka fractions.Fraction
+A=  160000   przypadki=252   wyznaczniki=1234   trafienia na sąsiednim poziomie=54   maksymalne j w drugim teście=10
+A=  810000   przypadki=252   wyznaczniki=1208   trafienia na sąsiednim poziomie=48   maksymalne j w drugim teście=10
+A= 4000000   przypadki=252   wyznaczniki=1208   trafienia na sąsiednim poziomie=48   maksymalne j w drugim teście=10
+A=100000000   przypadki=252   wyznaczniki=1208   trafienia na sąsiednim poziomie=48   maksymalne j w drugim teście=10
+OK. Przypadki: 1008   sprawdzenia tożsamości wyznaczników: 4858

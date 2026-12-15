@@ -1,0 +1,15 @@
+Indices n <= 5, j <= 5, Arb precision 360 bits
+Leading and available first derivative columns OK
+Overlap with series81.py at H3 OK
+Overlap with series81.py at H4 OK
+Overlap with series81.py at H5 OK
+Overlap with physical83.py at (2, 2) OK
+Overlap with physical83.py at (2, 3) OK
+Overlap with physical83.py at (3, 2) OK
+Overlap with physical83.py at (3, 3) OK
+c[0,0] = [0.44288293815836624701588099006069369861 +/- 4.63e-39]
+c[1,1] = [1.3656519834868935428260932282731655029 +/- 2.07e-38]
+c[2,2] = [1.6399895986453946935602024860580162250 +/- 1.08e-38]
+c[3,3] = [-2.4359761862343724638964985745723208564 +/- 2.05e-38]
+c[4,4] = [-9.5875080889132089168325944399381207162 +/- 1.11e-38]
+c[5,5] = [3.8667560544688438246947121008221106328 +/- 4.91e-38]

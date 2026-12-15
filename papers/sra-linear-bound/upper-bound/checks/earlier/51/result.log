@@ -1,0 +1,20 @@
+Profile and derivatives PASS
+Constants and saddle rays PASS
+3000 angle 0.935863 real 0.253919 strip 1.04485 qtail 0.278223
+3050 angle 0.952187 real 0.263962 strip 1.07152 qtail 0.287226
+3100 angle 0.968511 real 0.274419 strip 1.10091 qtail 0.296015
+3150 angle 0.984827 real 0.285318 strip 1.13165 qtail 0.304376
+3200 angle 1.00113 real 0.296693 strip 1.16395 qtail 0.312219
+3250 angle 1.01741 real 0.308582 strip 1.19796 qtail 0.319453
+3300 angle 1.03365 real 0.321024 strip 1.23389 qtail 0.325988
+3350 angle 1.04992 real 0.333179 strip 1.27194 qtail 0.331795
+3400 angle 1.06617 real 0.345354 strip 1.31242 qtail 0.336765
+3450 angle 1.08235 real 0.357678 strip 1.35548 qtail 0.340783
+3500 angle 1.09847 real 0.370085 strip 1.40165 qtail 0.345097
+3550 angle 1.1145 real 0.382718 strip 1.45099 qtail 0.348403
+3600 angle 1.13058 real 0.395415 strip 1.45143 qtail 0.350564
+3650 angle 1.14654 real 0.408101 strip 1.50437 qtail 0.35144
+3694 angle 1.16049 real 0.419255 strip 1.55449 qtail 0.351421
+chart PASS
+log gain <= 0.0876782
+gain PASS

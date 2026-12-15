@@ -1,0 +1,17 @@
+Gamma / Cauchy mixed term, Stirling and contact cancellation OK
+Local lower correction and conversion to G(v) OK
+Upper norm, trace, shifted window and log term give the same G(v)
+Expansion of the second family through C76/L OK
+G'(0) [-0.0141471442596189070453541867861 +/- 1.49e-32]
+C75 [1.36565198348689354282609322827 +/- 3.17e-30]
+C76 [0.0483227079973373346926112360085 +/- 1.66e-32]
+A=1e4 rho [0.912011 +/- 1.61e-7] extracted C76 [0.06553485975859 +/- 2.99e-15]
+A=1e8 rho [0.831764 +/- 2.29e-7] extracted C76 [0.04093227231063 +/- 1.23e-15]
+A=1e16 rho [0.691831 +/- 2.92e-8] extracted C76 [0.04457315026668 +/- 2.40e-15]
+A=1e32 rho [0.478630 +/- 9.24e-8] extracted C76 [0.04643670532261 +/- 1.85e-16]
+A=1e64 rho [0.229087 +/- 2.35e-7] extracted C76 [0.04737689680618 +/- 3.75e-15]
+A=1e128 rho [0.0524807 +/- 4.61e-8] extracted C76 [0.04784909951931 +/- 4.73e-15]
+A=1e256 rho [0.00275423 +/- 1.30e-9] extracted C76 [0.04808572798976 +/- 8.82e-16]
+A=1e512 rho [7.58578e-6 +/- 4.25e-12] extracted C76 [0.04820417404570 +/- 4.87e-15]
+8 model checks of both residuals and the full change of scale passed.
+No determinant signs or thresholds for finite r were tested.

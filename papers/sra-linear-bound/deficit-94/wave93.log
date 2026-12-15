@@ -1,0 +1,7 @@
+D=1.0 : 65 paired sums and derivatives, 64 sign gaps, 17 slope bounds OK
+D=0.5 : 65 paired sums and derivatives, 64 sign gaps, 17 slope bounds OK
+D=0.25 : 65 paired sums and derivatives, 64 sign gaps, 17 slope bounds OK
+D=0.125 : 65 paired sums and derivatives, 64 sign gaps, 17 slope bounds OK
+D=0.0625 : 65 paired sums and derivatives, 64 sign gaps, 17 slope bounds OK
+D=0.03125 : 65 paired sums and derivatives, 64 sign gaps, 17 slope bounds OK
+Maximum allowed absolute discrepancy between finite sums: 1e-60

@@ -1,0 +1,10 @@
+Gamma rotation, Cauchy prefactor, factorial, norm endpoint OK
+Exact contact and matched lower/upper families OK
+J = [-0.07385201198371941776187 +/- 3.11e-24]
+C_next = [0.04832270799733733469261 +/- 1.24e-24]
+A=1e5 J(A) [-0.07086211706553 +/- 4.99e-15] A*lower residual [-0.0005756020983 +/- 5.00e-14]
+A=1e10 J(A) [-0.07233589461582 +/- 1.56e-15] A*lower residual [-0.0003056365830 +/- 2.11e-14]
+A=1e20 J(A) [-0.07308866243030 +/- 4.36e-15] A*lower residual [-0.0001575218506 +/- 9.48e-15]
+A=1e40 J(A) [-0.07346901545866 +/- 6.32e-16] A*lower residual [-7.996889870e-5 +/- 3.01e-15]
+A=1e80 J(A) [-0.07366018347276 +/- 3.87e-15] A*lower residual [-4.029054764e-5 +/- 1.67e-16]
+Model checks only. The determinant estimates are analytic.

@@ -1,0 +1,10 @@
+Saddle and all third-order Toda initial polynomials: exact
+Weighted g2 integral after parts; T2 and T3 continuum traces: exact
+Gamma rotation (p=0 at cubic order), contact, minimum shift: exact
+Conversion through constant order in R^2 D_r: exact
+Terms per row: 360   tail at most [3.3633e-45 +/- 3.73e-50]
+N3 [0.07815367769684460406899274746137329672 +/- 2.39e-39]
+g2 [0.06986007229069400497273871677104916812 +/- 1.53e-39]
+H2 [0.06781947052632878232631739307809922774 +/- 3.65e-39]
+C0 [0.5548780702241341763391241968084285812 +/- 2.91e-38]
+C0+16H2 [1.639989598645394693560202486058016225 +/- 1.08e-38]

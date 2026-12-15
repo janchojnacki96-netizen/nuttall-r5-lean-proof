@@ -1,0 +1,7 @@
+Saddle amplitude, discrete sum, correction to Lambda: exact
+Coefficients of L: 9/4 in log P0, 11/4 in log Pi
+C*(1/2) = 3 log(pi) - 5 log(2)/4
+m=128, m times limiting-model error = -2.366056528833
+m=512, m times limiting-model error = -2.333542827522
+m=2048, m times limiting-model error = -2.325563477831
+m=8192, m times limiting-model error = -2.323577764392

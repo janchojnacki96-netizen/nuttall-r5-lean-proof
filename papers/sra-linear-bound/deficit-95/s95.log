@@ -1,0 +1,4 @@
+a0 approximately 10, normalized changes of rho and -T: 0.9402199613893 1.046489300649
+a0 approximately 40, normalized changes of rho and -T: 0.9856456172692 1.037162148546
+a0 approximately 120, normalized changes of rho and -T: 0.9951704283869 1.030309790166
+Six numerical contact checks passed for the model determinant.

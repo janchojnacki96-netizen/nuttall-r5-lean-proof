@@ -1,0 +1,3 @@
+Inverse contour map, logarithmic quotient and phase identity: exact
+M=256: 257 coefficients, 128 circle samples, 11 value/error/derivative checks
+M=512: 513 coefficients, 128 circle samples, 11 value/error/derivative checks

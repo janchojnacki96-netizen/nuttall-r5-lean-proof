@@ -1,0 +1,6 @@
+q=32 coefficients exact, kernel grid OK, tail=0.049408003
+q=32 arc lengths and convolution majorant OK (8448 samples)
+q=32 geometric sums and shifted-arc count OK (6 progressions)
+q=64 coefficients exact, kernel grid OK, tail=0.024925197
+q=64 arc lengths and convolution majorant OK (8448 samples)
+q=64 geometric sums and shifted-arc count OK (6 progressions)

@@ -1,0 +1,7 @@
+SymPy 1.14.0
+n=6 h=2 mixed=False rational_steps=6 shift_pairs=8 layers=2 minors=19 nonzero=13 OK
+n=9 h=3 mixed=True rational_steps=9 shift_pairs=18 layers=4 minors=69 nonzero=41 OK
+n=12 h=4 mixed=False rational_steps=12 shift_pairs=32 layers=6 minors=251 nonzero=131 OK
+n=12 h=4 mixed=True rational_steps=12 shift_pairs=32 layers=6 minors=251 nonzero=131 OK
+n=15 h=5 mixed=False rational_steps=15 shift_pairs=50 layers=9 minors=923 nonzero=428 OK
+Exact algebra checks passed. No verification of analytic estimates.

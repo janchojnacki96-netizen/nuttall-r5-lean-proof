@@ -1,0 +1,7 @@
+Z1 and Z2 from the inverse map: exact
+lambda=2YS/P, lambda1=J0=2Y/P, G=S/(PY)
+D=YS/P-2(YS)^2/P^3, Im(Z2[x^2])=lambda^2/2
+F=S, c=0, G*=S/(2Y^2), d=p/S
+Prefactor before endpoint density: 2 F^(3/2)/(e lambda^(5/2) sqrt(G*))
+Endpoint density at fixed X: F/Y
+Full prefactor at p=0: 2/(e sqrt(pi))

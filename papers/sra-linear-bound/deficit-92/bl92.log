@@ -1,0 +1,4 @@
+Limiting traces: T1, T3, T5 and all even through 128 exact
+A=10^6 scale=linear n=30 angular moments, rounding and sector bound OK
+A=10^12 scale=linear n=58 angular moments, rounding and sector bound OK
+A=10^24 scale=linear n=114 angular moments, rounding and sector bound OK

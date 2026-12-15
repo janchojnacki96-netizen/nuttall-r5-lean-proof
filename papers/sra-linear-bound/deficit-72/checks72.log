@@ -1,0 +1,17 @@
+Saddle, parabolic contact and radius contraction identities OK
+Nonlinear window, normalizer, Gaussian and tilted moment identities OK
+Both unsimplified exponents agree with the model to 1e-60 at 30 points
+Exact inverse substitution through order 33 in t, symbolic Q OK
+Convergence radius in t = [2.220738826789246413411354204 +/- 3.20e-28]
+Shift alone, coefficient C2 = [0.004883632175250179963756163617 +/- 3.47e-31]
+C0 = [0.4428829381583662470158809901 +/- 3.94e-29]
+C1 = [0.04650674538880927847782920981 +/- 3.25e-30]
+C2 = [-0.01719046921814508265458271343 +/- 2.83e-30]
+C3 = [-0.006441119663095189986798481290 +/- 3.02e-31]
+C4 = [0.0008121026955789140685143045550 +/- 4.49e-32]
+X = 1 model root in [0.1056955546811 +/- 1.94e-14] tail bound [1.29201e-14 +/- 1.95e-20]
+X = 2 model root in [0.0546873575616957879 +/- 3.75e-21] tail bound [3.15786e-25 +/- 1.91e-31]
+X = 4 model root in [0.0275944941221814556 +/- 1.04e-20] tail bound [8.83668e-36 +/- 1.15e-42]
+X = 8 model root in [0.0138293303417464242 +/- 2.44e-20] tail bound [2.54729e-46 +/- 2.53e-53]
+X = 16 model root in [0.00691869914121738183 +/- 1.33e-21] tail bound [7.39596e-57 +/- 9.2e-65]
+Coefficient table matched. Finite tests are not a proof of (1).

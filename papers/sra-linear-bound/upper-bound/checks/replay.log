@@ -1,0 +1,103 @@
+Stage 50
+Profile and derivatives PASS
+Constants PASS
+log gain <= 0.0429454 PASS
+0 0.00100074 1.55109e-09 0.00149154 1e-05 2.56738e-07
+100 0.109065 0.00169426 0.15132 1e-05 2.60374e-07
+200 0.234235 0.0144651 0.31163 1e-05 2.74266e-07
+300 0.375291 0.0502369 0.495678 1.00006e-05 3.06197e-07
+400 0.524557 0.114112 0.724585 1.00442e-05 3.70812e-07
+500 0.670429 0.196608 1.03911 1.08215e-05 4.95315e-07
+600 0.808067 0.275613 1.53231 1.78299e-05 7.32269e-07
+601 0.809339 0.276514 1.53873 1.80404e-05 7.35509e-07
+chart PASS
+Stage 51
+Profile and derivatives PASS
+Constants and saddle rays PASS
+3000 angle 0.935863 real 0.253919 strip 1.04485 qtail 0.278223
+3050 angle 0.952187 real 0.263962 strip 1.07152 qtail 0.287226
+3100 angle 0.968511 real 0.274419 strip 1.10091 qtail 0.296015
+3150 angle 0.984827 real 0.285318 strip 1.13165 qtail 0.304376
+3200 angle 1.00113 real 0.296693 strip 1.16395 qtail 0.312219
+3250 angle 1.01741 real 0.308582 strip 1.19796 qtail 0.319453
+3300 angle 1.03365 real 0.321024 strip 1.23389 qtail 0.325988
+3350 angle 1.04992 real 0.333179 strip 1.27194 qtail 0.331795
+3400 angle 1.06617 real 0.345354 strip 1.31242 qtail 0.336765
+3450 angle 1.08235 real 0.357678 strip 1.35548 qtail 0.340783
+3500 angle 1.09847 real 0.370085 strip 1.40165 qtail 0.345097
+3550 angle 1.1145 real 0.382718 strip 1.45099 qtail 0.348403
+3600 angle 1.13058 real 0.395415 strip 1.45143 qtail 0.350564
+3650 angle 1.14654 real 0.408101 strip 1.50437 qtail 0.35144
+3694 angle 1.16049 real 0.419255 strip 1.55449 qtail 0.351421
+chart PASS
+log gain <= 0.0876782
+gain PASS
+Stage 52
+Profile and derivatives PASS
+Constants and saddle rays PASS
+Transport and endpoint identities PASS
+Holomorphic endpoint obstruction PASS
+Signed variation and Schur examples PASS
+3700 angle 1.2465 real 0.359926 strip 1.35666 loss -0.0461716
+3750 angle 1.26346 real 0.365302 strip 1.38284 loss -0.0649993
+3800 angle 1.28022 real 0.369989 strip 1.40979 loss -0.00386389
+3850 angle 1.29694 real 0.373919 strip 1.43763 loss -0.0237413
+3900 angle 1.31348 real 0.376976 strip 1.46644 loss -0.0467913
+3950 angle 1.32984 real 0.379017 strip 1.41534 loss -0.0726789
+4000 angle 1.3461 real 0.380052 strip 1.43935 loss -0.0979521
+4050 angle 1.36208 real 0.379882 strip 1.46984 loss -0.026348
+4100 angle 1.37797 real 0.378324 strip 1.44449 loss -0.0547673
+4150 angle 1.39354 real 0.374439 strip 1.49572 loss -0.0876284
+4200 angle 1.409 real 0.368831 strip 1.51206 loss -0.00501957
+4234 angle 1.41928 real 0.36392 strip 1.55948 loss -0.0561129
+chart PASS
+log gain <= 0.222465
+gain PASS
+Stage 61, analytic strip
+Profile and derivatives PASS
+Radius, gain, endpoints and finite cutoff PASS
+Saddle and horizontal ray PASS
+63 exact tests of shifts and normalized recurrences PASS
+4230 qnorm 0.247995 angle 1.33368 real 0.540722 strip 1.56898 loss -0.0147287
+4240 qnorm 0.247899 angle 1.33657 real 0.543221 strip 1.569 loss -0.116131
+4250 qnorm 0.247728 angle 1.33945 real 0.545741 strip 1.569 loss -0.1005
+4260 qnorm 0.247482 angle 1.34232 real 0.548282 strip 1.56899 loss -0.0844642
+4270 qnorm 0.247159 angle 1.34516 real 0.550791 strip 1.569 loss -0.0680156
+4280 qnorm 0.246757 angle 1.348 real 0.553326 strip 1.569 loss -0.0511373
+4290 qnorm 0.246277 angle 1.35082 real 0.555885 strip 1.569 loss -0.0335895
+4300 qnorm 0.245718 angle 1.35362 real 0.558471 strip 1.56899 loss -0.0149224
+4310 qnorm 0.245078 angle 1.35644 real 0.561085 strip 1.56899 loss -0.108764
+4320 qnorm 0.244361 angle 1.35928 real 0.563729 strip 1.569 loss -0.0910195
+4330 qnorm 0.243562 angle 1.36209 real 0.566405 strip 1.56899 loss -0.0727674
+4340 qnorm 0.242679 angle 1.36489 real 0.569115 strip 1.56898 loss -0.0539885
+4350 qnorm 0.241738 angle 1.36768 real 0.571862 strip 1.56899 loss -0.0346613
+4360 qnorm 0.240711 angle 1.37045 real 0.574646 strip 1.569 loss -0.0147645
+4370 qnorm 0.239595 angle 1.3732 real 0.577471 strip 1.56899 loss -0.0863429
+4380 qnorm 0.238391 angle 1.37594 real 0.580338 strip 1.56898 loss -0.0434384
+4388 qnorm 0.237426 angle 1.37811 real 0.582665 strip 1.569 loss -0.00815413
+chart PASS
+cost <= 0.995591
+gain PASS
+Stage 64
+constants.py
+K(pi/2) > [0.225253191751242758978381133 +/- 1.84e-28] min of phase bounds (rounded) 0.010134038069376884
+All interval inequalities passed.
+algebra.py
+All symbolic identities passed.
+endpoint.py
+A=1000  tests=18285  min A*(P-|Im sqrt(Q)|)=[0.05897997069161721367568339992173999611482069515107531482 +/- 7.29e-57]  min A^2*(log(sin)-loss)=[8.7998736610489196999269269359225302337857662028370e-7 +/- 8.13e-57]
+A=10000  tests=18285  min A*(P-|Im sqrt(Q)|)=[0.05882201574975442172589360733160297979034831196203179 +/- 8.09e-54]  min A^2*(log(sin)-loss)=[9.413322882542546685268065939879545327513870765e-7 +/- 5.12e-53]
+A=1000000  tests=18285  min A*(P-|Im sqrt(Q)|)=[0.05880463862010499406803122731685906368258181532 +/- 9.13e-48]  min A^2*(log(sin)-loss)=[9.4806961264880940515546020897469426779664e-7 +/- 6.57e-48]
+Arb bits: 96
+radius, certified > .002, minima displayed as floats: 0.027317741740794342 0.012047211485331789 0.004353461555654057
+initial contour passed, boxes, max depth: 2079 17
+endpoint part 0 passed, boxes, max depth: 82007 26
+endpoint part 1 passed, boxes, max depth: 14788 18
+Symbolic identities passed.
+Arb bits: 180
+radius, certified > .002, minima displayed as floats: 0.027317741740794342 0.012047211485331789 0.004353461555654057
+initial contour passed, boxes, max depth: 2079 17
+endpoint part 0 passed, boxes, max depth: 82007 26
+endpoint part 1 passed, boxes, max depth: 14788 18
+Symbolic identities passed.
+All checks finished successfully.

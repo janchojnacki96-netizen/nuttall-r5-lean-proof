@@ -1,0 +1,16 @@
+Exact edges (degree, level, diagonal): 57 48 9
+Signed jets and inverse-circle coefficients through order 30 OK
+Rounding control on model paths (pairs, edges): 65988 171076
+Circle, separation of exponents, scaling and radius correction OK
+Predicted limit for the saving = [0.4428829381583662470158809901 +/- 3.94e-29]
+log r=1e3 model correction [0.5002255113422964 +/- 1.72e-17]
+log r=1e6 model correction [0.4703171438513891 +/- 1.78e-17]
+log r=1e12 model correction [0.4566634660400121 +/- 4.99e-17]
+log r=1e24 model correction [0.4497884494697211 +/- 4.22e-17]
+log r=1e48 model correction [0.4463393345851256 +/- 4.43e-17]
+log r=1e96 model correction [0.4446120252699065 +/- 1.71e-17]
+Absolute coefficient / local limit at j=8 [0.96906071911519 +/- 1.35e-15]
+Absolute coefficient / local limit at j=16 [0.98402565427435 +/- 3.57e-15]
+Absolute coefficient / local limit at j=32 [0.99189624006907 +/- 3.28e-15]
+Absolute coefficient / local limit at j=64 [0.99592100748414 +/- 1.65e-15]
+All checks passed; the analytic input remains conditional.

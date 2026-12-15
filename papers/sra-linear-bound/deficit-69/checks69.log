@@ -1,0 +1,8 @@
+Central correction, theta derivatives, cusp, frequency, density and contour OK
+Extra level: 13566 checks, 2754 would leave the smaller triangle
+Triangle: 495 pairs (n,h), 278502 cells OK
+Two level changes for 62 exact Hankel pairs and 5 degenerate cases OK
+Reversed polynomial, Gaussian quadrature, identity (11) up to order 18 OK
+Inverse Volterra convolution to order 35 OK
+4d = [0.4428829381583662470158809901 +/- 3.94e-29]
+Checks passed. They do not prove the uniform analytic inputs.

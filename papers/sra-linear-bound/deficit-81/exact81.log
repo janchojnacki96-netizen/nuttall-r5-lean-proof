@@ -1,0 +1,10 @@
+Toda equations and initial data: order 1
+Toda equations and initial data: order 2
+Toda equations and initial data: order 3
+Toda equations and initial data: order 4
+N4 primitive and endpoints: exact 0.1619778255045446371056299418
+T13 primitive and endpoints: exact -0.1853205404344109572298484175
+T22 primitive and endpoints: exact 0.3765580775488569860489409597
+T31 primitive and endpoints: exact -0.1768400963549897455157310228
+H3 exact: -109*sqrt(2)*pi*log(2)/256 - 1 - 5*pi**2*log(2)/96 - 7*log(2)**3/8 - sqrt(2)*pi*log(2)**2/32 - pi**2/288 + sqrt(2)*pi*log(2)**3/32 + sqrt(2)*pi**3/768 + 3*sqrt(2)*pi**3*log(2)/512 + 11*log(2)**2/16 + 83*sqrt(2)*pi/512 + 5*log(2)/2
+H3 approximate: 0.00493321598606859507831773005879165677657542974

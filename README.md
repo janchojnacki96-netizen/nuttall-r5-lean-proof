@@ -1,5 +1,13 @@
 # nuttall-r5-lean-proof
 
+[Sra kernel · upper bound below 2r for large orders · draft for review](papers/sra-linear-bound/upper-bound/README.md) · [Polski PDF, 50 stron](papers/sra-linear-bound/upper-bound/Sra_dowod.pdf) · [Source (PL)](papers/sra-linear-bound/upper-bound/Sra_dowod.md) · [Proof and checks (ZIP)](papers/sra-linear-bound/upper-bound/Sra_dowod.zip)
+
+[Sra kernel · proposed limit of 2 · draft for review](papers/sra-linear-bound/README.md) · [Polski PDF](papers/sra-linear-bound/Sra_gorna_granica_etap42.pdf) · [Source (PL)](papers/sra-linear-bound/Sra_gorna_granica_etap42.md) · [Code and checks (ZIP)](papers/sra-linear-bound/Sra_gorna_granica_etap42.zip)
+
+[Sra kernel · asymptotic lower bound from the theta series · draft for review](papers/sra-linear-bound/README.md#dolna-granica-dla-jądra-sry) · [Polski PDF](papers/sra-linear-bound/Sra_theta_modul.pdf) · [Source (PL)](papers/sra-linear-bound/Sra_theta_modul.md) · [Notes and code (ZIP)](papers/sra-linear-bound/Sra_theta_modul.zip)
+
+[Sra kernel · linear integration bound for power deformations · draft for review](papers/sra-linear-bound/README.md) · [Dowód po polsku](papers/sra-linear-bound/Sra_rownanie_Laxa_i_faktoryzacja.md) · [Code and certificates (ZIP)](papers/sra-linear-bound/Sra_granica_liniowa_i_R100.zip)
+
 [Theta kernel subsets · counterexamples to the one-integration bound for arbitrary pairs · draft for review](papers/theta-subsets/README.md#kontrprzykłady) · [Polski PDF](papers/theta-subsets/Nuttall_kontrprzyklad.pdf) · [Code and certificates (ZIP)](papers/theta-subsets/Nuttall_kontrprzyklad_kod.zip)
 
 [Theta kernel subsets · orders 39 and 133 · draft for review](papers/theta-subsets/README.md) · [Polski PDF](papers/theta-subsets/Nuttall_indeksy.pdf) · [Code and certificates (ZIP)](papers/theta-subsets/Nuttall_dowolne_indeksy.zip)

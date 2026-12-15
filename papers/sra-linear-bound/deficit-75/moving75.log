@@ -1,0 +1,5 @@
+Rational polynomial model, t = 0, 1/3, 7/4
+Moving W, Y, chi and exact Pade residual: 225 cases
+Truncation orders s = 1, 2, 3, 5, 8, 12
+Resolvent tail and moving Wtilde residual: 1350 cases
+All identities verified after clearing denominators in Q[z].
