@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C106
-            module: Nuttall.DeficitIIFirstModeUpperPhysicalNativeHalfGap
-            declarations: Nuttall.DeficitII.c106_upper_physical_native_half_gap
+          - lane: C107
+            module: Nuttall.DeficitIIFirstModeNativeMiddleLabelCarriers
+            declarations: Nuttall.DeficitII.c107_middle_carriers_from_stopped_labels
 
     steps:
       - uses: actions/checkout@v4
