@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B210
-            module: Nuttall.DeficitIIFirstModeLiteralChildStationaryHeights
-            declarations: Nuttall.DeficitII.firstMode_stopped_parallel_stationary_heights_of_literal Nuttall.DeficitII.firstMode_stopped_middle_stationary_heights_of_regular_graph
+          - lane: B211
+            module: Nuttall.DeficitIIFirstModeSignedInternalAxisCalendar
+            declarations: Nuttall.DeficitII.firstMode_retained_axis_calendar_of_signed_atlas
 
     steps:
       - uses: actions/checkout@v4
