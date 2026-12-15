@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B204
-            module: Nuttall.DeficitIIFirstModeFiniteHeightOfLabelledCover
-            declarations: Nuttall.DeficitII.firstMode_stopped_native_finite_height_of_labelled_cover
+          - lane: C109
+            module: Nuttall.DeficitIIFirstModeRawCDPhysicalInfinity
+            declarations: Nuttall.DeficitII.c109_raw_cd_physical_infinity
 
     steps:
       - uses: actions/checkout@v4
