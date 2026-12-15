@@ -17,6 +17,9 @@ jobs:
           - lane: BB150
             module: Nuttall.DeficitIIFirstModeAmbientCircleBanks
             declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_circle_of_fixed_bank_caps
+          - lane: BB151
+            module: Nuttall.DeficitIIFirstModeSelectedAiryInverseBound
+            declarations: Nuttall.DeficitII.firstMode_selected_D7_inverse_norm_of_factors
     steps:
       - uses: actions/checkout@v4
         with:
