@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB146
-            module: Nuttall.DeficitIIFirstModeCanonicalHeightAnchor
-            declarations: Nuttall.DeficitI.D10ActualNativeGeometry.oblique_height_nonconstant_anchor
-          - lane: BB147
-            module: Nuttall.DeficitIIFirstModeExteriorKSeamLabels
-            declarations: Nuttall.DeficitII.firstMode_exterior_K_seam_outer_labels
+          - lane: BB148
+            module: Nuttall.DeficitIIFirstModeExteriorKAllBanks
+            declarations: Nuttall.DeficitII.firstMode_stopped_exterior_K_all_banks
     steps:
       - uses: actions/checkout@v4
         with:
