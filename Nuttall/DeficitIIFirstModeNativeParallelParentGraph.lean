@@ -55,7 +55,7 @@ theorem firstMode_stopped_native_parallel_parent_graph
         (ht : t ∈ Icc (2*d) stop) (hst : s < t) (h : (H s).im=(H t).im) : False := by
       have hI := d8PhysicalParallelLens_signedHeight_increment
         C j hm.le hmLt hStop hs ht hst.le
-      change q.my*(t-s) ≤ ω*((H t).im-(H s).im) at hI
+      change q.my*(t-s) ≤ -ω*((H t).im-(H s).im) at hI
       rw [h,sub_self,mul_zero] at hI
       exact (not_le_of_gt (mul_pos q.my_pos (sub_pos.mpr hst))) hI
     rcases lt_trichotomy x y with h|h|h
