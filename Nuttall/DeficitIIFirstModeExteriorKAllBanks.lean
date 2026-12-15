@@ -86,7 +86,7 @@ theorem firstMode_stopped_exterior_K_all_banks
   · exact atSeam false hL (by rw [hL]; exact ⟨le_rfl,hSeam.le⟩)
   by_cases hU : y = d8ActualStoppedLensSeam stop.E stop.Q true
   · exact atSeam true hU (by rw [hU]; exact ⟨hSeam.le,le_rfl⟩)
-  exact firstMode_stopped_exterior_K_ordinary_banks stop D C hZ hTip hAxis c hu hh hd ha hb₂
+  exact firstMode_stopped_exterior_K_ordinary_banks (V:=firstModeLogDomain d) stop D C hZ hTip hAxis c hu hh hd ha hb₂
     hDegree hR HS hDX hDC hD₂ hI hρ.1 hWidth hSeam.le hy hL hU hDisk (fun hy' => hMid (Ioo_subset_Icc_self hy'))
 
 end
