@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB165
-            module: Nuttall.DeficitIIFirstModeNonrealNontipAmbient
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_nonreal_nontip_ambient
+          - lane: BB166
+            module: Nuttall.DeficitIIFirstModeRealCrossingRoot
+            declarations: Nuttall.DeficitII.firstMode_curvedRoot_real_left_of_actual_crossing Nuttall.DeficitII.firstMode_real_left_sheet_guards
     steps:
       - uses: actions/checkout@v4
         with:
