@@ -3,7 +3,7 @@ import Nuttall.DeficitIIFirstModeNativeParallelChildStationaryEndpoints
 namespace Nuttall.DeficitII
 open Complex Set Nuttall.DeficitI
 open Nuttall.DeficitI.LensCommonCollar Nuttall.DeficitI.LensEndpointAngles
-open Nuttall.DeficitI.LensPhysicalOrientation
+open Nuttall.DeficitI.LensPhysicalOrientation Nuttall.DeficitI.LensHorizontalOverlap
 noncomputable section
 
 set_option maxHeartbeats 1500000 in
