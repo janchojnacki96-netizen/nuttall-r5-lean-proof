@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: CC93
-            module: Nuttall.DeficitIIFirstModeNativeTestDiskBudget
-            declarations: Nuttall.DeficitII.c93_native_point_test_norm_on_half_gap Nuttall.DeficitII.c93_native_contour_test_norm_on_half_gap
+          - lane: CC94
+            module: Nuttall.DeficitIIFirstModeStoppedCDDiskCorrection
+            declarations: Nuttall.DeficitII.c94_off_native_closed_source_on_half_gap Nuttall.DeficitII.c94_stopped_cd_entries_on_half_gap
 
     steps:
       - uses: actions/checkout@v4
