@@ -74,12 +74,15 @@ theorem firstMode_lensRow_local_cap_of_source
   have hLA : ∀ᶠ w in 𝓝 w₀, ‖firstModeLog d w‖ < C :=
     hLogA.continuousAt.norm.eventually (Iio_mem_nhds (by dsimp only [C]; linarith))
   have hDom : ∀ᶠ w in 𝓝 w₀, w ∈ firstModeLogDomain d := by
-    have := hLogA
     obtain ⟨hS,hR,hG⟩ := hLog
     obtain ⟨hRat,hGam⟩ := firstMode_factors_analyticAt hd hS
-    exact (Complex.isOpen_slitPlane.mem_nhds hS).and
-      ((hRat.continuousAt.tendsto.eventually (Complex.isOpen_slitPlane.mem_nhds hR)).and
-      (hGam.continuousAt.tendsto.eventually (Complex.isOpen_slitPlane.mem_nhds hG)))
+    have eS : ∀ᶠ w in 𝓝 w₀, w ∈ slitPlane := Complex.isOpen_slitPlane.mem_nhds hS
+    have eR : ∀ᶠ w in 𝓝 w₀, ratFactor d w ∈ slitPlane :=
+      hRat.continuousAt.tendsto.eventually (Complex.isOpen_slitPlane.mem_nhds hR)
+    have eG : ∀ᶠ w in 𝓝 w₀, gammaFactor d w ∈ slitPlane :=
+      hGam.continuousAt.tendsto.eventually (Complex.isOpen_slitPlane.mem_nhds hG)
+    filter_upwards [eS,eR,eG] with w hw hr hg
+    exact ⟨hw,hr,hg⟩
   let D := Real.exp C * Real.exp ((q:ℝ)*Φ)
   refine ⟨P*Am+J*Ap*(D+1),?_⟩
   filter_upwards [hJ,hYP,hCaps,hLA,hDom] with w hwJ hwP hwC hwL hwD
