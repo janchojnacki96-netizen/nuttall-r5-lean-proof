@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - id: BB175
+          - lane: BB175
             module: Nuttall.DeficitIIFirstModeAnalyticOffSameSignedCharts
             declarations: Nuttall.DeficitII.firstMode_recenter_signed_inverse_chart Nuttall.DeficitII.firstMode_stopped_H_analytic_off_same_signed_charts
     steps:
