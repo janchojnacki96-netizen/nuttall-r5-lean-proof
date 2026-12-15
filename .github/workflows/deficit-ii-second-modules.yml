@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C104
-            module: Nuttall.DeficitIIFirstModeUpperNativeRadialDiskGap
-            declarations: Nuttall.DeficitII.c104_upper_native_short_and_parallel_closed_gap
+          - lane: C105
+            module: Nuttall.DeficitIIFirstModeLowerNativeRadialDiskGap
+            declarations: Nuttall.DeficitII.c105_lower_native_short_and_parallel_closed_gap
 
     steps:
       - uses: actions/checkout@v4
