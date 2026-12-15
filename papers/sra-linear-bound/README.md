@@ -1,5 +1,33 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etapy 89–100. Kiedy można zaokrąglić wynik?
+
+**Projekt dowodu warunkowego dla jądra Sry.** Najkrótsza lektura to [etap 100, strona 1 i §§8–11](deficit-100/Sra_etap100.pdf). Badamy najmniejszą liczbę całkowań $m(r)$ potrzebną do zachowania wymaganych znaków wszystkich minorów do rzędu $r$ dla $S(s)=\Phi(\sqrt s)$. Definicja i wcześniejsze przesłanki są w [etapie 81 §1](deficit-81/Sra_etap81.pdf).
+
+**Najważniejsze wnioski przy przyjętych założeniach**
+
+- Samo zaokrąglenie funkcji z etapu 83 zawyża $m(r)$ o wielkość rosnącą do nieskończoności. W [etapie 95 §13](deficit-95/Sra_etap95.pdf) po podzieleniu tej różnicy przez $\log r/\log\log r$ otrzymujemy na zbiorze gęstości 1 granicę $3/4$. Pełny zbiór punktów skupienia to $[3/4,5/4]$.
+- Po uwzględnieniu fazy i parzystości [etap 99](deficit-99/Sra_etap99.pdf) daje wzór $m(r)=2(r-1)-\lfloor g_{j_0}(r)\rfloor$ poza zbiorem o liczności do $R$ ograniczonej przez $O(R^{2/3}(\log R)^C)$ dla pewnej stałej $C$. Obie gałęzie definiuje [etap 98 A1](deficit-98/Sra_etap98.pdf). Wyłączenia dotyczą gwarancji tego wzoru. Nie ustalamy, na ilu wyłączonych rzędach jego wynik faktycznie jest błędny.
+- Dla **każdego dostatecznie dużego rzędu** [etap 100](deficit-100/Sra_etap100.pdf) zawęża odpowiedź do trzech kolejnych liczb. Ponadto $0\le m(r+1)-m(r)\le4$. W granicy połowa kroków ma wielkość 0 i połowa ma wielkość 4. Krok o 3 występuje rzadziej, lecz jego liczba rośnie do nieskończoności. Dokładniejsze częstości podaje §10.
+
+### Jak czytać dowód
+
+| Etap | Gdzie sprawdzić dany krok |
+|---|---|
+| [89](deficit-89/Sra_etap89.pdf) | Poprawka $11L/4$ do logarytmu normy i jej stała |
+| [90](deficit-90/Sra_etap90.pdf) i [91](deficit-91/Sra_etap91.pdf) | Wykluczenie zwykłego zaokrąglania i zysk z oscylacji |
+| [92](deficit-92/Sra_etap92.pdf) | Odrębny argument potęgowy rozwijający etap 88. Dalsza droga go nie wymaga |
+| [93](deficit-93/Sra_etap93.pdf) | Dwa wyrazy rozwinięcia zmiany macierzy, w tym pierwszy składnik przy zanikającej sumie Gaussa |
+| [94](deficit-94/Sra_etap94.pdf) i [95](deficit-95/Sra_etap95.pdf) | Wybór złego znaku w zerze, kontrola całej półosi i wzór z błędem ograniczonym |
+| [96](deficit-96/Sra_etap96.pdf) | Prostsze zaokrąglanie dla zbioru gęstości 1 i rozkład reszty |
+| [97](deficit-97/Sra_etap97.pdf) | Dwie funkcje jednej zmiennej, kryterium z marginesem i przypadek nierozstrzygnięty |
+| [98](deficit-98/Sra_etap98.pdf) i [99](deficit-99/Sra_etap99.pdf) | Dokładniejsze progi, krzywizna i liczba wyjątków |
+| [100](deficit-100/Sra_etap100.pdf) | Trzy możliwości, zachowanie parami i górna granica każdego dużego przyrostu |
+
+**Granice weryfikacji.** To propozycja do niezależnego audytu analitycznego. Najpierw należy sprawdzić przeniesienie z danych pomocniczych do punktu zatrzymania, osłonę reszty w częściach B–D etapu 93, jej jednostajność w etapie 95 i przeniesienie znaków w etapie 97. Dopiero potem można oceniać dalsze wnioski. Brak efektywnego progu stosowalności dla konkretnego $r$. Nie ma tu formalizacji w Lean ani dowodu RH.
+
+Każdy z dwunastu katalogów zawiera PDF, TeX, Markdown, instrukcję odtworzenia obliczeń, skrypty, logi i sumy SHA-256. Łącznie 17 skryptów testuje tożsamości i wybrane przypadki modelowe. Nie weryfikują one ogólnych oszacowań reszty.
+
 ## Etapy 81–88. Czy istnieje wzór do dowolnego rzędu?
 
 **Wynik warunkowy dla jądra Sry.** Przy przesłankach z §1 etapów 81 i 82 otrzymujemy jeden analityczny model, z którego można wyznaczyć każdą kolejną grupę współczynników. Warto zacząć od [pierwszych sześciu stron etapu 83](deficit-83/Sra_etap83.pdf). Dla $S(s)=\Phi(\sqrt s)$, minimalnej liczby całkowań $m(r)$, $R=\log r$ i $L=\log R$ przy każdym ustalonym $N\ge0$ proponowane twierdzenie ma postać

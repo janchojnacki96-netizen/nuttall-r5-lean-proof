@@ -1,0 +1,7 @@
+D=0.10   model zero 0.122774627658   two Gaussian pairs and derivative OK
+D=0.05   model zero 0.0727571335335   two Gaussian pairs and derivative OK
+D=0.025   model zero 0.041976973427   two Gaussian pairs and derivative OK
+D=0.0125   model zero 0.0237668217505   two Gaussian pairs and derivative OK
+L=32   1372 blocks   2068 hits   640 exact collinearity checks
+L=96   1372 blocks   5268 hits   3504 exact collinearity checks
+L=257   1372 blocks   12660 hits   10896 exact collinearity checks

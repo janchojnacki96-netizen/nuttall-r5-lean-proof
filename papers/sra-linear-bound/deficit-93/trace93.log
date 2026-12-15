@@ -1,0 +1,11 @@
+Ratio expansion through 1/m and symbol factorization: exact
+z=0.1, C1=0.08829191684649
+m=64, m times limiting-model error = -0.003010756301648
+m=256, m times limiting-model error = -0.003010105461879
+m=1024, m times limiting-model error = -0.003009942965128
+m=4096, m times limiting-model error = -0.003009902354229
+z=(0.1 + 0.1j), C1=(0.08779057582764 + 0.08908083370062j)
+m=64, m times limiting-model error = (-0.0005413988166561 - 0.006014416023967j)
+m=256, m times limiting-model error = (-0.0005427011806455 - 0.006013034727706j)
+m=1024, m times limiting-model error = (-0.0005430258750076 - 0.006012689513169j)
+m=4096, m times limiting-model error = (-0.0005431069927488 - 0.006012603216499j)
