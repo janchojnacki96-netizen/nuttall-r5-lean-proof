@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB176
-            module: Nuttall.DeficitIIFirstModeSignedAtlasSquareCaps
-            declarations: Nuttall.DeficitII.firstMode_fixed_square_caps_of_signed_atlas
+          - lane: BB177
+            module: Nuttall.DeficitIIFirstModeRealAxisOffCutsAnalytic
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_analyticAt_real_off_middle_cuts
     steps:
       - uses: actions/checkout@v4
         with:
