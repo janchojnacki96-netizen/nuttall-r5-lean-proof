@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B201
-            module: Nuttall.DeficitIIFirstModeNativeParallelParentGraph
-            declarations: Nuttall.DeficitII.firstMode_image_graph_of_height_injective Nuttall.DeficitII.firstMode_stopped_native_parallel_parent_graph
+          - lane: C108
+            module: Nuttall.DeficitIIFirstModeRawCDLimits
+            declarations: Nuttall.DeficitII.c108_raw_limits_from_stopped_matrix
 
     steps:
       - uses: actions/checkout@v4
