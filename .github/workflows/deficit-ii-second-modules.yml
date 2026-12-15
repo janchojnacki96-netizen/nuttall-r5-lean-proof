@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB174
-            module: Nuttall.DeficitIIFirstModeSignedNonrealAtlasFlux
-            declarations: Nuttall.DeficitII.firstMode_nonreal_flux_of_physical_signed_atlas
+          - id: BB175
+            module: Nuttall.DeficitIIFirstModeAnalyticOffSameSignedCharts
+            declarations: Nuttall.DeficitII.firstMode_recenter_signed_inverse_chart Nuttall.DeficitII.firstMode_stopped_H_analytic_off_same_signed_charts
     steps:
       - uses: actions/checkout@v4
         with:
