@@ -17,6 +17,9 @@ jobs:
           - lane: BB153
             module: Nuttall.DeficitIIFirstModeRegularDiskInverseCaps
             declarations: Nuttall.DeficitII.firstMode_regular_disk_inverse_caps
+          - lane: BB154
+            module: Nuttall.DeficitIIFirstModeRegularDiskScalarCaps
+            declarations: Nuttall.DeficitII.firstMode_regular_disk_scalar_caps
     steps:
       - uses: actions/checkout@v4
         with:
