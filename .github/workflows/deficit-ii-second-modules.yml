@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C108
-            module: Nuttall.DeficitIIFirstModeRawCDLimits
-            declarations: Nuttall.DeficitII.c108_raw_limits_from_stopped_matrix
+          - lane: B202
+            module: Nuttall.DeficitIIFirstModeNativeMiddleParentGraphs
+            declarations: Nuttall.DeficitII.firstMode_stopped_native_middle_parent_graphs
 
     steps:
       - uses: actions/checkout@v4
