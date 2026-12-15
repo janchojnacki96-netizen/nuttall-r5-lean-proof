@@ -18,7 +18,7 @@ theorem firstMode_chartL_reflect_of_chartQ
     exact (not_lt_of_ge hpos.le) (Complex.arg_eq_pi_iff.mp h).1
   unfold chartL chartScale
   rw [hQ, Complex.log_conj _ hn]
-  simp only [map_mul, map_pow, map_div, map_sub, map_ofNat, Complex.exp_conj]
+  simp only [map_mul, map_pow, ← Complex.exp_conj, map_div₀, map_sub, map_ofNat]
 
 /-- Reflection of the two centered inverse germs follows by uniqueness;
 it does not require the upper and lower collars to use the same radius. -/
@@ -37,6 +37,7 @@ theorem firstMode_signed_inverse_reflect_of_forward_charts
   have hInv : ∀ᶠ z in 𝓝 (0:ℂ), Lm (W z) = z := by
     filter_upwards [(hZp.comp hc).eventually hReflect,hc.eventually hRight] with z h₁ h₂
     change Lm (conj (Zp (conj z))) = z
+    simp only [Function.comp_apply] at h₁
     rw [h₁,h₂,Complex.conj_conj]
   exact (firstMode_endpoint_inverse_eventually_unique hW hLeft hInv).symm
 

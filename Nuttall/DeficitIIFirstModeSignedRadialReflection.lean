@@ -11,7 +11,7 @@ under reflection. No artificial replacement of the negative branch. -/
 theorem firstMode_phaseM_reflect (u h R e : ℝ) (w : ℂ) :
     phaseM u h R e (conj w) = conj (phaseM u h R e w) := by
   simp only [phaseM, map_add, map_mul, map_inv₀, Complex.conj_ofReal,
-    ← RCLike.intervalIntegral_conj]
+    ← intervalIntegral.intervalIntegral_conj]
   have h (t : ℝ) : phaseDenom u h (conj w) t = conj (phaseDenom u h w t) := by
     simp only [phaseDenom, map_add, map_mul, Complex.conj_ofReal]
   simp only [h, map_inv₀]
@@ -30,9 +30,11 @@ theorem firstMode_chartQ_reflect_of_radial_segment
     intro t ht
     have ht' : t ∈ Icc (0:ℝ) 1 := by
       simpa only [uIcc_of_le zero_le_one] using ht
+    dsimp only
     rw [hH t ht']
     simp only [map_mul, map_pow, Complex.conj_ofReal]
-  simp only [chartQ, radialJ, hh, RCLike.intervalIntegral_conj, map_mul, map_div, map_ofNat]
+  rw [chartQ,chartQ,radialJ,radialJ,hh,intervalIntegral.intervalIntegral_conj]
+  simp only [map_mul,map_div₀,map_ofNat]
 
 end
 end Nuttall.DeficitII
