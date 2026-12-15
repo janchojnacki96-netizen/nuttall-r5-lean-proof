@@ -1,5 +1,17 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etap 68. Rząd deficytu Sry
+
+[Suplement, 20 stron PDF](deficit-68/Sra_etap68.pdf) · [Tekst na GitHubie](deficit-68/Sra_etap68.md) · [Kod i wyniki](deficit-68/README.md)
+
+**Projekt dowodu warunkowego.** Nowa górna granica deficytu opiera się na założeniu H w §3, wyprowadzanym z części III etapu 65. W połączeniu z wcześniejszą dolną granicą z etapu 65 i jej wzmocnieniem z etapu 66 daje dla dostatecznie dużych rzędów
+
+$$
+0{,}44\le\frac{(2r-m_{\rm Sra}(r))\log r\,\log\log r}{r}\le C .
+$$
+
+Przy tych wynikach czynnik $\log\log r$ jest konieczny. Argument wykorzystuje przybliżenia wymierne i transformację theta. Nie wymaga wyniku o dużych minorach z etapu 35. Dokładna stała, istnienie granicy i próg liczbowy pozostają otwarte. Część analityczna wymaga niezależnej recenzji.
+
 ## Etap 67. Górna granica deficytu i przybliżanie jądra
 
 [Suplement, 20 stron PDF](deficit-67/Sra_etap67.pdf) · [Tekst na GitHubie](deficit-67/Sra_etap67.md) · [Kod i wyniki](deficit-67/README.md)
@@ -10,7 +22,7 @@ $$
 0{,}44\,\frac{r}{\log r\,\log\log r}\le 2r-m_{\rm Sra}(r)\le C\frac{r}{\log r}.
 $$
 
-Czynnik $\log\log r$ w lewej granicy pozostaje otwarty. Paragrafy 15–17 dają osobne oszacowanie błędu przy odtwarzaniu jądra z całek. Testy obejmują dokładną algebrę i obliczenia przedziałowe dla pełnego jądra. Projekt wymaga niezależnej recenzji.
+Na etapie 67 konieczność czynnika $\log\log r$ w lewej granicy pozostawała otwarta. Paragrafy 15–17 dają osobne oszacowanie błędu przy odtwarzaniu jądra z całek. Testy obejmują dokładną algebrę i obliczenia przedziałowe dla pełnego jądra. Projekt wymaga niezależnej recenzji.
 
 ## Etap 66. Audyt i wzmocnienie oszacowania deficytu
 

@@ -1,0 +1,9 @@
+n=4 h=1 mixed=False shift_pairs=16 rows=20 volterra_pairs=14 OK
+n=4 h=1 mixed=True shift_pairs=16 rows=20 volterra_pairs=14 OK
+n=6 h=2 mixed=False shift_pairs=48 rows=42 volterra_pairs=20 OK
+n=6 h=2 mixed=True shift_pairs=48 rows=42 volterra_pairs=20 OK
+n=8 h=3 mixed=False shift_pairs=96 rows=72 volterra_pairs=26 OK
+n=8 h=3 mixed=True shift_pairs=96 rows=72 volterra_pairs=26 OK
+n=10 h=4 mixed=False shift_pairs=160 rows=110 volterra_pairs=32 OK
+n=10 h=4 mixed=True shift_pairs=160 rows=110 volterra_pairs=32 OK
+All checks used exact rational arithmetic on polynomial models.
