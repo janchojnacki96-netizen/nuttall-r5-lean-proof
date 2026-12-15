@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C111
-            module: Nuttall.DeficitIIFirstModeGrowingSquareDecay
-            declarations: Nuttall.DeficitII.firstMode_outer_square_flux_bound Nuttall.DeficitII.firstMode_outer_square_flux_tendsto_zero_of_small Nuttall.DeficitII.firstModeStoppedH_outer_square_flux_tendsto_zero
+          - lane: C112
+            module: Nuttall.DeficitIIFirstModeRawCDSubtractedSquareFlux
+            declarations: Nuttall.DeficitII.c112_raw_subtracted_square_flux_of_limit Nuttall.DeficitII.c112_canonical_raw_cd_subtracted_square_flux
 
     steps:
       - uses: actions/checkout@v4
