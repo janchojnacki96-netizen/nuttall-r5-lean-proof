@@ -29,7 +29,7 @@ theorem firstMode_stopped_native_finite_height_of_certified_turns
     (D : ∀ tip, PhysicalEndpointInverseCertificate (a tip) (F tip)
       Q.R Q.S (dlo tip) (dhi tip) Q.K)
     (C : ∀ tip, Chart Q (a tip) (fun z => F tip (z-a tip)) (F₁ tip) (F₂ tip)
-      (D tip).Z (D tip).Z₁ (sideSign tip))
+      (D tip).Z (D tip).Z₁ (if tip then 1 else -1))
     (hSame : ∀ tip, (E tip).chart.Z = (D tip).Z)
     (hU : (D true).Z = U.Z) (hL : (D false).Z = L.Z)
     (side : Bool → Bool → Bool)
