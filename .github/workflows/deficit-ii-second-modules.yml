@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C102
-            module: Nuttall.DeficitIIFirstModeNativeMiddlePairClearance
-            declarations: Nuttall.DeficitII.c102_native_graph_closed_source_pair_gap Nuttall.DeficitII.c102_central_and_splice_height_bounds
+          - lane: C103
+            module: Nuttall.DeficitIIFirstModeUpperNativeDiskGap
+            declarations: Nuttall.DeficitII.c103_upper_native_all_support_gap
 
     steps:
       - uses: actions/checkout@v4
