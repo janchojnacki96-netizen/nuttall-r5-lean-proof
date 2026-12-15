@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B207
-            module: Nuttall.DeficitIIFirstModeNativeParallelNonstationary
-            declarations: Nuttall.DeficitII.firstMode_parallel_actualStop_signed_height_derivative
+          - lane: B208
+            module: Nuttall.DeficitIIFirstModeNativeChildStationaryEndpoints
+            declarations: Nuttall.DeficitII.firstMode_native_child_interior_coord Nuttall.DeficitII.firstMode_native_middle_child_stationary_endpoint
 
     steps:
       - uses: actions/checkout@v4
