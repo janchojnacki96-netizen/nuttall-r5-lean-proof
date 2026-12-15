@@ -28,7 +28,7 @@ theorem firstMode_regular_disk_geometry_receipt
   let C := if !lower then A else B
   let D := if !lower then B else A
   have hb : 0 < b := (hs.trans_le hsρ).trans hρb
-  have hC : ‖w₀-C‖=s := hCircle
+  have hC : ‖w₀-C‖=s := by cases lower <;> exact hCircle
   have hCA : (conj : ℂ → ℂ) B = A := by
     apply Complex.ext
     · simp [A,B,cartPoint_re]
@@ -43,11 +43,11 @@ theorem firstMode_regular_disk_geometry_receipt
     have hu : A ∈ curvedCut b χ := by
       change A.im ∈ Icc (-b) b ∧ A.re = χ A.im
       simp only [A,cartPoint_re,cartPoint_im,hEnds.2]
-      exact ⟨⟨by linarith,le_rfl⟩,rfl⟩
+      exact ⟨⟨by linarith,le_rfl⟩,trivial⟩
     have hl : B ∈ curvedCut b χ := by
       change B.im ∈ Icc (-b) b ∧ B.re = χ B.im
       simp only [B,cartPoint_re,cartPoint_im,hEnds.1]
-      exact ⟨⟨le_rfl,by linarith⟩,rfl⟩
+      exact ⟨⟨le_rfl,by linarith⟩,trivial⟩
     cases lower <;> assumption
   have hLog : w₀ ∈ firstModeLogDomain d := by
     apply hDomain
