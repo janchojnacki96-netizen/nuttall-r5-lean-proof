@@ -4,12 +4,14 @@ import Nuttall.DeficitIPhysicalTipHRowNorm
 namespace Nuttall.DeficitII
 open Complex Set Filter Nuttall.DeficitI TruncatedDeformation HomogeneousRow
 open LowerEndpointGraph CurvedRoot OuterReflection LensCommonCollar Airy Airy.Saddle
-open scoped Topology Matrix Matrix.Norms.Operator
+open scoped Topology Matrix Matrix.Norms.Operator BigOperators
 noncomputable section
 
 private theorem component_le_row_norm (X : Fin 2 → ℂ) (j : Fin 2) :
     ‖X j‖ ≤ ‖Matrix.replicateRow (Fin 1) X‖ := by
-  rw [Matrix.linfty_opNorm_replicateRow,Fin.sum_univ_two]
+  have hrow : ‖Matrix.replicateRow (Fin 1) X‖ = ∑ i, ‖X i‖ :=
+    Matrix.linfty_opNorm_replicateRow (ι := Fin 1) X
+  rw [hrow,Fin.sum_univ_two]
   fin_cases j
   · exact le_add_of_nonneg_right (norm_nonneg _)
   · exact le_add_of_nonneg_left (norm_nonneg _)

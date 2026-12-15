@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB157
-            module: Nuttall.DeficitIIFirstModeRegularLensRowCap
-            declarations: Nuttall.DeficitII.firstMode_lensRow_eq_YUSRow Nuttall.DeficitII.firstMode_lensRow_local_cap_of_source
-          - lane: BB159
-            module: Nuttall.DeficitIIFirstModeAmbientRowProduct
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_ambient_circle_of_row_and_inverse_caps
+          - lane: BB160
+            module: Nuttall.DeficitIIFirstModeActualRegularDiskAmbient
+            declarations: Nuttall.DeficitII.firstMode_lensRow_eq_YUSRow Nuttall.DeficitII.firstMode_lensRow_local_cap_of_source Nuttall.DeficitII.firstMode_stopped_H_ambient_circle_of_row_and_inverse_caps Nuttall.DeficitII.firstMode_stopped_H_ambient_at_regular_physical_disk
     steps:
       - uses: actions/checkout@v4
         with:

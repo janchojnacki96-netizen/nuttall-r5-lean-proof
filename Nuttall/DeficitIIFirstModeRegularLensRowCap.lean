@@ -4,7 +4,7 @@ import Nuttall.DeficitIPhysicalYUSTipRow
 
 namespace Nuttall.DeficitII
 open Complex Set Filter Nuttall.DeficitI TruncatedDeformation HomogeneousRow
-open PhysicalPhaseAdapter CurvedRoot LowerEndpointGraph
+open PhysicalPhaseAdapter CurvedRoot LowerEndpointGraph OuterLog OuterWeight
 open scoped Topology Matrix
 noncomputable section
 
