@@ -17,6 +17,9 @@ jobs:
           - lane: BB185
             module: Nuttall.DeficitIIFirstModeNativeRepresentationLimitPole
             declarations: Nuttall.DeficitII.firstMode_native_representation_at_limit_pole
+          - lane: BB186
+            module: Nuttall.DeficitIIFirstModeNativeRepresentationMarkedHeight
+            declarations: Nuttall.DeficitII.firstMode_native_representation_at_marked_height
     steps:
       - uses: actions/checkout@v4
         with:

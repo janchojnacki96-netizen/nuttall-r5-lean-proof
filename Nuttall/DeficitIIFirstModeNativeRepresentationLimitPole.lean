@@ -42,8 +42,9 @@ theorem firstMode_native_representation_at_limit_pole
   have hc : ContinuousAt J z := by
     rw [← he]
     exact (cauchyFiniteContour_hasDerivAt A σ f hz).continuousAt
+  have heq : (fun w => (H w).ofLp k) =ᶠ[l] J := hEq
   exact tendsto_nhds_unique (hH.tendsto.mono_left hl)
-    ((hc.tendsto.mono_left hl).congr' hEq.symm)
+    ((hc.tendsto.mono_left hl).congr' heq.symm)
 
 end
 end Nuttall.DeficitII
