@@ -47,7 +47,7 @@ theorem c91_cd_kernel_error_of_two_disks
     (fun i k => (hcen i k).2.2.trans (le_max_left _ _)) he hgap
   intro i j
   have hdet (a b : Fin 2 → ℂ) : (c11Columns a b).det = cdColumnDet a b := by
-    simp [c11Columns,cdColumnDet,Matrix.det_fin_two,Matrix.of_apply]
+    simp [c11Columns,cdColumnDet,Matrix.det_fin_two,Matrix.of_apply,mul_comm]
   by_cases hij : i = j
   · subst j
     simpa [c11JetMatrix,cdColumnKernel,hdet,du,dv,J,η] using hJet i i
