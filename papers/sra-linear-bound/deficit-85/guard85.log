@@ -1,0 +1,10 @@
+Stationarity, quadratic part and vanishing second trace: OK
+ell=16 c3=  2.67 a/B= 0.06250 sampled gap= 19390.72 min difference= -31.8764
+ell=16 c3= -3.00 a/B=-0.07031 sampled gap= 19390.72 min difference= -31.8439
+ell=16 c3=  0.00 a/B=-0.00000 sampled gap= 19390.72 min difference= -32.0000
+ell=20 c3=  2.67 a/B= 0.05000 sampled gap= 15064.61 min difference= -31.9202
+ell=20 c3= -3.00 a/B=-0.05625 sampled gap= 15064.61 min difference= -31.8992
+ell=20 c3=  0.00 a/B=-0.00000 sampled gap= 15064.61 min difference= -32.0000
+ell=24 c3=  2.67 a/B= 0.04167 sampled gap= 10002.38 min difference= -31.9444
+ell=24 c3= -3.00 a/B=-0.04687 sampled gap= 10002.38 min difference= -31.9300
+ell=24 c3=  0.00 a/B=-0.00000 sampled gap= 10002.38 min difference= -32.0000

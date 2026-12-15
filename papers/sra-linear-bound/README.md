@@ -1,5 +1,26 @@
 # Jądro Sry i granica liczby całkowań
 
+## Etapy 81–88. Czy istnieje wzór do dowolnego rzędu?
+
+**Wynik warunkowy dla jądra Sry.** Przy przesłankach z §1 etapów 81 i 82 otrzymujemy jeden analityczny model, z którego można wyznaczyć każdą kolejną grupę współczynników. Warto zacząć od [pierwszych sześciu stron etapu 83](deficit-83/Sra_etap83.pdf). Dla $S(s)=\Phi(\sqrt s)$, minimalnej liczby całkowań $m(r)$, $R=\log r$ i $L=\log R$ przy każdym ustalonym $N\ge0$ proponowane twierdzenie ma postać
+
+$$D_r=\frac{(2r-m(r))RL}{r}=\sum_{n=0}^N \left(\frac LR\right)^n f_n(1/L)+O_N((L/R)^{N+1}).$$
+
+W §§1–3 etapu 83 do tego wniosku wystarczą etapy 81 i 82. Wszystkie $f_n$ są analityczne w zerze, jednoznaczne i mają wspólną wartość $f_n(0)=\pi\sqrt2-4$. Model jest zbieżny w dwóch zmiennych w otoczeniu zera. Związek z rzeczywistym minimum jest asymptotyczny. Argument wymaga niezależnego audytu analitycznego wraz z wejściami z etapów 65–80 w wersji 6274071. Nie zakłada RH, nie stanowi dowodu RH i nie został sformalizowany w Lean.
+
+| Etap | Co sprawdzić | Materiały |
+|---|---|---|
+| 81 | Analityczność modelu Tody, oszacowanie od dołu i dokładna nierówność w miejscu kontaktu w §10 | [PDF](deficit-81/Sra_etap81.pdf) · [Testy](deficit-81/README.md) |
+| 82 | Górna granica każdego ustalonego rzędu, koncentracja wagi i wspólne minimum w §§7–10 | [PDF](deficit-82/Sra_etap82.pdf) · [Testy](deficit-82/README.md) |
+| 83 | Dwa równania dla wszystkich grup, jednoznaczność i tabela 28 współczynników | [PDF](deficit-83/Sra_etap83.pdf) · [Testy](deficit-83/README.md) |
+| 84 | Odwrócenie zmiennych, dokładne $H_3$ i [algorytm dla dowolnej pary indeksów](deficit-84/all84.py) | [PDF](deficit-84/Sra_etap84.pdf) · [Instrukcja](deficit-84/README.md) |
+| 85 | Silniejsza osłona przez zmianę środka rozwinięcia Taylora | [PDF](deficit-85/Sra_etap85.pdf) · [Testy](deficit-85/README.md) |
+| 86 | Granice dokładności bez zaokrąglania, części ułamkowe i przyrosty | [PDF](deficit-86/Sra_etap86.pdf) · [Testy](deficit-86/README.md) |
+| 87 | Waga z odwrotnej transformaty Laplace’a i osłona błędu modelu dla $D_r$ przez $O(\exp(-cR^{2/3}))$ z pewnym $c>0$ | [PDF](deficit-87/Sra_etap87.pdf) · [Testy](deficit-87/README.md) |
+| 88 | Siatka kątów i proponowane wzmocnienie do $O(\exp(-c_*R^{3/4}))$ w §12 | [PDF](deficit-88/Sra_etap88.pdf) · [Testy](deficit-88/README.md) |
+
+**Czy można z tego odczytać dokładną liczbę całkowań?** Nadal nie. Osłona po pomnożeniu przez $r/(RL)$ rośnie. Niezależnie od przesłanek o znakach etap 86 dowodzi, że dla modelu tej klasy błąd przed zaokrągleniem nie może dążyć do zera. Na krótkich odcinkach opisanych w §1 jego maksymalna wartość musi sięgać co najmniej $1/2-o(1)$. Pozostaje otwarte, czy właściwa reguła zaokrąglania lub dalsza poprawka wystarczy do odzyskania minimum.
+
 ## Etapy 75–80. Próg znaków i trzy grupy poprawek
 
 **Projekt dowodu warunkowego.** Dla jądra Sry przechodzimy od kandydata z etapu 74 do dwustronnych oszacowań na rzeczywiste minimum $m(r)$. Przy przesłankach §1 etapu 75, w oznaczeniach $R=\log r$, $L=\log R$, $y_0=\pi/\sqrt8$, $d=y_0-1$ i $D_r=(2r-m(r))RL/r$, uzyskujemy

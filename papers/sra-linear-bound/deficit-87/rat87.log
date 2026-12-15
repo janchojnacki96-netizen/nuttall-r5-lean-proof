@@ -1,0 +1,6 @@
+Denominator, substitution and rotated phase identities: OK
+Exact inverse transform: -7*Y**3*exp(-Y)/24 + Y**2 - 3*Y**2*exp(-Y) - 8*Y - 12*Y*exp(-Y) + 20 - 20*exp(-Y)
+q = (1.0 + 0.0j) scaled difference = 1.0875e-47
+q = (2.0 + 3.0j) scaled difference = 8.574e-46
+q = (1.0 - 5.0j) scaled difference = 0.0
+q = (1.0 + 10.0j) scaled difference = 1.5393e-45
