@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB182
-            module: Nuttall.DeficitIIFirstModeNativeCauchyIntegrable
-            declarations: Nuttall.DeficitII.firstMode_native_cauchy_integrable_off_augmented_carrier
+          - lane: BB183
+            module: Nuttall.DeficitIIFirstModeSignedAtlasTrimmedCapsIntegrable
+            declarations: Nuttall.DeficitII.firstMode_fixed_square_trimmed_caps_integrable
     steps:
       - uses: actions/checkout@v4
         with:
