@@ -46,7 +46,10 @@ theorem D10ActualNativeGeometry.oblique_height_nonconstant_anchor
     DP.h_pos.le DP.R_pos hε hS hS hR hCenterU U L
     ((J.frame true).Z_eq.trans hU.symm) ((J.frame false).Z_eq.trans hL.symm)
   intro tip k
-  simpa only [(E tip).side] using hs tip k
+  have h : ∃ t : ℝ, t ∈ Ioo (-(E tip).chart.R) (E tip).chart.R ∧
+      ((E tip).chart.velocity k t).im ≠ 0 := by
+    simpa only [(E tip).side] using hs tip k
+  simpa only [E,D10ActualNativeGeometry.contour] using h
 
 end
 end Nuttall.DeficitI
