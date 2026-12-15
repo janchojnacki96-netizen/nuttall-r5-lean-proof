@@ -34,6 +34,10 @@ W A wybierz 0 < 4t₀ < η/2 i q = ⌊r − r/(L(r)+1−η/2)⌋. Wykaż p ≤ r
 2. **Reszta i znak (C/D, niezależnie od punktu 1):** połączyć lokalne oszacowanie D104 z dokładnym transportem C14 i pełną resztą C11/Fredholma. Dostarczyć konkretne osłony jądra i dopełnienia na tym samym oknie zamiast rozbudowywać kolejny abstrakcyjny interfejs. Sprawdzić, że cała reszta jest mniejsza od obu marginesów znaku dla jednego p.
 3. **Złożenie (A):** po uzyskaniu (22) wykorzystać sprawdzone warunkowe lematy (1), (2) i obie granice. Nie odzyskiwać ponownie już sprawdzonych redukcji.
 
+**Punkty wejścia w Lean.** Dla mianownika użyć `firstMode_d9_budget_eps8` → `d9_native_literal_vanish_of_budget` → `firstMode_false_of_d9_and_exterior`. To ostatnie twierdzenie wymaga tego samego wiersza `H` i tego samego zbioru `Sasm` w obu twierdzeniach. Nie podstawiać pełnej wagi Mellina ani promieni logarytmicznych z I.D10. Zgodność obu kart brać z `d66_signed_forward_reflection` i `physicalEndpointInverse_height_reflection_eventually` dla certyfikatów A41, bez powtarzania ich konstrukcji.
+
+Dla reszty trzymać jawne `hA : A.det ≠ 0` lokalnie przy `c52_literal_c9_receipt`, żeby C/D nie czekało na B. C52 redukuje cały iloraz do dwóch punktów, lecz nie identyfikuje dokładnej macierzy dwóch punktów z modelem: potrzebna jest osłona wszystkich czterech elementów (zwłaszcza mieszanego) dla C11. Użyć sprawdzonej algebry C10 i warunkowych trafień tej samej fazy rzędu D58/D59, a nie odtwarzać ich dowodów.
+
 ## Weryfikacja i dziennik
 
 - Buduj celowo `lake build Nuttall.NazwaModulu`, zachowując cache. W osobnym pliku importuj moduł i wykonaj `#check`, `#print` oraz `#print axioms` dla przekazywanych twierdzeń. Sprawdź także pola struktur wejściowych. Pracuj nad niezależnym zadaniem podczas CI.
