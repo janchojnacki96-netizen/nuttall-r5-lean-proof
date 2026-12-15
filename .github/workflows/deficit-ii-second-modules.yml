@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: BB197
-            module: Nuttall.DeficitIIFirstModeEndpointRootReflection
-            declarations: Nuttall.DeficitII.firstMode_one_add_endpoint_ratio_re_pos Nuttall.DeficitII.firstMode_rootFactor_reflect Nuttall.DeficitII.firstMode_signed_centers_reflect
+          - lane: BB198
+            module: Nuttall.DeficitIIFirstModeObliqueAnchorsOfCertifiedAtlas
+            declarations: Nuttall.DeficitII.firstMode_signed_oblique_anchors_of_certified_atlas
 
     steps:
       - uses: actions/checkout@v4
