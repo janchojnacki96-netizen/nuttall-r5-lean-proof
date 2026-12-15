@@ -28,6 +28,12 @@ Przed podziałem pracy sprawdź istniejące sesje, moduły, PR-y i Mathlib. Uzgo
 
 W A wybierz 0 < 4t₀ < η/2 i q = ⌊r − r/(L(r)+1−η/2)⌋. Wykaż p ≤ r i wchłonięcie błędu zaokrąglenia dla każdego dostatecznie dużego r. W D uzasadnij przejście od przeciwnych znaków Q do ujemnego podpisanego wyznacznika i dalej do naruszenia RR. Nie zakładaj znaku mianownika. Testy z §12 nie certyfikują znaku pełnej macierzy.
 
+## Najkrótsza ścieżka do świadectwa (22)
+
+1. **Mianownik (A/B):** zbudować dane rzeczywistego konturu dokładnie dla tego wiersza i tych okien, a następnie użyć istniejącego argumentu zerowania Cauchy’ego i tożsamości macierzy momentów. Samo twierdzenie o reprezentacji konturowej nie wystarcza: potrzebna jest niezerowość na całym oknie strojenia dla p i p−1. B191/B193 łączą już sprawdzoną geometrię odbicia z fizycznymi parametrami; nie są dowodem niezerowości.
+2. **Reszta i znak (C/D, niezależnie od punktu 1):** połączyć lokalne oszacowanie D104 z dokładnym transportem C14 i pełną resztą C11/Fredholma. Dostarczyć konkretne osłony jądra i dopełnienia na tym samym oknie zamiast rozbudowywać kolejny abstrakcyjny interfejs. Sprawdzić, że cała reszta jest mniejsza od obu marginesów znaku dla jednego p.
+3. **Złożenie (A):** po uzyskaniu (22) wykorzystać sprawdzone warunkowe lematy (1), (2) i obie granice. Nie odzyskiwać ponownie już sprawdzonych redukcji.
+
 ## Weryfikacja i dziennik
 
 - Buduj celowo `lake build Nuttall.NazwaModulu`, zachowując cache. W osobnym pliku importuj moduł i wykonaj `#check`, `#print` oraz `#print axioms` dla przekazywanych twierdzeń. Sprawdź także pola struktur wejściowych. Pracuj nad niezależnym zadaniem podczas CI.
