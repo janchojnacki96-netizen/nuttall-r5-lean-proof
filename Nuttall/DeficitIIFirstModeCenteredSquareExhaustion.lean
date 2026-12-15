@@ -57,9 +57,9 @@ theorem c114_native_centered_rep_of_raw_squares
     ring
   have hRep :=
     native_row_hRep_of_fixed_square_formulas E M R Hc circle kind Hminus Δ z k
-      hInt (by simpa only [he,c113SquareFlux] using hLim)
+      hInt (by simp only [he]; exact hLim)
       (by simpa only [he,c113SquareFlux] using hFin)
-  rw [he] at hRep
+  change h z-v = _ at hRep
   linear_combination hRep
 
 end
