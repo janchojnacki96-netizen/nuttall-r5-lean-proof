@@ -14,10 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C112
-            module: Nuttall.DeficitIIFirstModeRawCDSubtractedSquareFlux
-            declarations: Nuttall.DeficitII.c112_raw_subtracted_square_flux_of_limit Nuttall.DeficitII.c112_canonical_raw_cd_subtracted_square_flux
-
+          - lane: B214 actual endpoint model clearance
+            module: Nuttall.DeficitIIFirstModeEndpointModelCutClearance
+            declarations: Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut Nuttall.DeficitII.firstMode_endpoint_model_disjoint_old_cut_of_inward_collar
     steps:
       - uses: actions/checkout@v4
         with:
