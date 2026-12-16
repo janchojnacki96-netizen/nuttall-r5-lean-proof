@@ -294,6 +294,7 @@ theorem firstMode_outer_square_edge_bounds
       (∀ᵐ y ∂volume, y∈Ι (-T) T → ‖k (cartPoint T y)*I‖≤2*B/T) ∧
       (∀ᵐ x ∂volume, x∈Ι (-T) T → ‖k (cartPoint x T)‖≤2*B/T) ∧
       (∀ᵐ y ∂volume, y∈Ι (-T) T → ‖k (cartPoint (-T) y)*I‖≤2*B/T) := by
+  intro k
   rw [←Metric.cobounded_eq_cocompact] at hFar
 
   obtain ⟨r₀,_,hFar⟩ :=
