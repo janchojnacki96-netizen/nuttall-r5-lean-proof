@@ -32,7 +32,7 @@ theorem firstMode_stopped_vertical_walls_continuous
   have hK : ∀ z ∈ curvedCut b χ, ‖z‖ ≤ Kmax := fun z hz => (HK.pointwise z hz).2.2
   have hn := firstMode_stopped_far_continuous_off_source (h:=h) (R:=R) (lam:=lam) (ρ:=ρ)
     stop HS hu hd c ell hI hK hMid j
-  have hr := firstMode_stopped_far_analytic_real_off_source (ρ:=ρ) stop
+  have hr := firstMode_stopped_far_analytic_real_off_source (R:=R) (ρ:=ρ) stop
     HS hu hh hCross haPhys hb₂ hDegree c ell hI hK hMid j
   have hall : ∀ᶠ z : ℂ in cocompact ℂ, z ∉ range (physicalMomentPoint a b χ) →
       ContinuousAt H z := by
