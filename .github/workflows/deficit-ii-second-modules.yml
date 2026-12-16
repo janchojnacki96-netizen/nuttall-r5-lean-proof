@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B235R explicit real orientation sign
-            module: Nuttall.DeficitIIFirstModeNativeCircleD9Jump
-            declarations: Nuttall.DeficitII.firstMode_circle_d9_traces_and_commonS_jump
+          - lane: B236 reverse sorted face filters to circle sides
+            module: Nuttall.DeficitIIFirstModeCircleRadialBanksFromSorted
+            declarations: Nuttall.DeficitII.firstMode_circle_radial_banks_of_sorted
     steps:
       - uses: actions/checkout@v4
         with:
