@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B254 native upper circle traces almost everywhere
-            module: Nuttall.DeficitIIFirstModeUpperCircleActualNativeTraceAE
-            declarations: Nuttall.DeficitII.firstMode_upper_circle_literal_trace_from_actual_germs_ae
-          - lane: B255 native lower circle traces almost everywhere
-            module: Nuttall.DeficitIIFirstModeLowerCircleActualNativeTraceAE
-            declarations: Nuttall.DeficitII.firstMode_lower_circle_literal_trace_from_actual_germs_ae
+          - lane: C137 native bank square integrability from sampled probes
+            module: Nuttall.DeficitIIFirstModeD9NativeBankLp
+            declarations: Nuttall.DeficitII.firstMode_native_bank_memLp_of_bounded_probes
     steps:
       - uses: actions/checkout@v4
         with:
