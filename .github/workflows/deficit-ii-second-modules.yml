@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C153 uniform local bound on actual stopped ray probe rows
-            module: Nuttall.DeficitIIFirstModeD9PhysicalRayLocalBound
-            declarations: Nuttall.DeficitII.firstMode_stopped_ray_probe_locally_bounded
+          - lane: C154 shared local far majorant with measurable bank entry
+            module: Nuttall.DeficitIIFirstModeD9NativeRayBankLp
+            declarations: Nuttall.DeficitII.firstMode_native_ray_majorant_of_local_bound_and_far_decay Nuttall.DeficitII.firstMode_native_ray_bank_memLp_of_local_bound_and_far_decay Nuttall.DeficitII.firstMode_native_ray_measurable_bank_memLp_of_local_bound_and_far_decay
     steps:
       - uses: actions/checkout@v4
         with:
