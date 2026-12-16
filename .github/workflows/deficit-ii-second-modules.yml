@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C116 literal square edge integrability
-            module: Nuttall.DeficitIIFirstModeOuterSquareIntegrability
-            declarations: Nuttall.DeficitII.firstMode_outer_square_edge_bounds Nuttall.DeficitII.firstMode_outer_square_flux_bound Nuttall.DeficitII.firstMode_outer_square_intervalIntegrable
+          - lane: C117 measurable physical square sides
+            module: Nuttall.DeficitIIFirstModeOuterSquareMeasurable
+            declarations: Nuttall.DeficitII.firstMode_outer_square_measurable_of_far_continuity
     steps:
       - uses: actions/checkout@v4
         with:
