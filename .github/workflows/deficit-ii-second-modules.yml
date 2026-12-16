@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C165 L2 banks from full physical circle probe control
-            module: Nuttall.DeficitIIFirstModeD9NativeCircleBankLp
-            declarations: Nuttall.DeficitII.firstMode_native_circle_H_banks_memLp
+          - lane: B267 actual circle samples eventually nonreal
+            module: Nuttall.DeficitIIFirstModeD9CircleProbeNonreal
+            declarations: Nuttall.DeficitII.firstMode_native_circle_probes_eventually_nonreal
     steps:
       - uses: actions/checkout@v4
         with:
