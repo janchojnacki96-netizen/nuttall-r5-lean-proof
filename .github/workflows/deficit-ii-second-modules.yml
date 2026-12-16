@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C142 exact vertical ray bank L2 assembly
-            module: Nuttall.DeficitIIFirstModeD9NativeRayBankLp
-            declarations: Nuttall.DeficitII.firstMode_native_ray_bank_memLp_of_local_bound_and_far_decay
+          - lane: C143 literal stopped row Hilbert norm decay
+            module: Nuttall.DeficitIIFirstModeStoppedRowNormDecay
+            declarations: Nuttall.DeficitII.firstModeStoppedH_row_norm_decay_cocompact
     steps:
       - uses: actions/checkout@v4
         with:
