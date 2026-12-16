@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B269 nonreal analyticity off the actual augmented stop
-            module: Nuttall.DeficitIIFirstModeAnalyticNonrealActualAugmented
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_analytic_off_actual_augmented_nonreal
+          - lane: C167 circle L2 from actual signed atlas
+            module: Nuttall.DeficitIIFirstModeD9CircleBankLpSignedAtlas
+            declarations: Nuttall.DeficitII.firstMode_native_circle_H_banks_memLp_of_signed_atlas
     steps:
       - uses: actions/checkout@v4
         with:
