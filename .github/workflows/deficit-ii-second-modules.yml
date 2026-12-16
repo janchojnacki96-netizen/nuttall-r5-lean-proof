@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C158 compact physical ambient envelope for eventual probe bounds
-            module: Nuttall.DeficitIIFirstModeD9CompactAmbientSampleEnvelope
-            declarations: Nuttall.DeficitII.firstMode_compact_ambient_envelopes_uniform_on_probes
-          - lane: B264 local off source envelope from both actual ambient sides
-            module: Nuttall.DeficitIIFirstModeD9TwoSideLocalEnvelope
-            declarations: Nuttall.DeficitII.firstMode_local_norm_envelope_of_two_whole_side_limits
+          - lane: B265 exact first mode Y2 ambient envelope at every non-tip source case
+            module: Nuttall.DeficitIIFirstModeD9Y2NontipEnvelope
+            declarations: Nuttall.DeficitII.firstModeY₂_local_envelope_off_source_at_nontip
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,7 +32,7 @@ jobs:
           test -n "$LEAN_DECLS"
           read -r -a decls <<< "$LEAN_DECLS"
           for decl in "${decls[@]}"; do
-            [[ "$decl" =~ ^Nuttall\.[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+$ ]]
+            [[ "$decl" =~ ^Nuttall\.[A-Za-z0-9_]+(\.[A-Za-z0-9_₂]+)+$ ]]
           done
       - run: |
           set -euo pipefail
