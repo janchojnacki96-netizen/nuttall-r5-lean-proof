@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B215 common signed axis to endpoint input
-            module: Nuttall.DeficitIIFirstModeEndpointCutInputsOfAxis
-            declarations: Nuttall.DeficitII.firstMode_old_cut_splice_anchor_of_axis Nuttall.DeficitII.firstMode_endpoint_model_disjoint_old_cut_of_axis
+          - lane: C115 centered representation from original band receipts
+            module: Nuttall.DeficitIIFirstModeGrowingSignedSquareBands
+            declarations: Nuttall.DeficitII.firstMode_finite_squares_of_growing_signed_square_bands Nuttall.DeficitII.firstMode_native_hRep_of_growing_signed_square_bands Nuttall.DeficitII.firstMode_centered_hRep_of_growing_signed_square_bands
     steps:
       - uses: actions/checkout@v4
         with:
