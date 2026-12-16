@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C126 canonical row from weighted source
-            module: Nuttall.DeficitIIFirstModeRawCDNativeWeightedSource
-            declarations: Nuttall.DeficitII.c126_canonical_raw_centered_rep_of_weighted_source
+          - lane: C127 canonical representation with analytic atlas
+            module: Nuttall.DeficitIIFirstModeRawCDSignedGeometry
+            declarations: Nuttall.DeficitII.c127_canonical_raw_centered_rep_of_signed_geometry
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +50,8 @@ jobs:
           key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
-            deficit-ii-leaf-v1-Linux-X64-C125 canonical row from native jump bounds-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-e09038be79040a8f2016ba96f39b6f3abeb4c918
+            deficit-ii-leaf-v1-Linux-X64-C126 canonical row from weighted source-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-c2929765e1b21b27c320682690e2ab4a5ff48b55
+            deficit-ii-leaf-v1-Linux-X64-B226 whole nonreal atlas without row-degree match-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-baf4fc8e64aaa50f9649c57cca769056a4bba2a0
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-Z-${{ hashFiles('lean-toolchain','lakefile.toml') }}-4e254478f3667324bfcff19775f86379f821089d
       - name: Download exact compiled Mathlib
         run: |
