@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C128 homogeneous row outer square conditions
-            module: Nuttall.DeficitIIFirstModeHomogeneousOuterSquare
-            declarations: Nuttall.DeficitII.firstMode_homogeneous_outer_square_conditions
+          - lane: C129 native homogeneous representation
+            module: Nuttall.DeficitIIFirstModeHomogeneousNativeBands
+            declarations: Nuttall.DeficitII.firstMode_homogeneous_hRep_of_native_bands
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +51,7 @@ jobs:
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
             deficit-ii-leaf-v1-Linux-X64-C127 canonical representation with analytic atlas-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-f79d777c7c533f7be179c200d0f6cedad023c8fa
+            deficit-ii-leaf-v1-Linux-X64-C128 homogeneous row outer square conditions-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-fbf8763eeb60ed93b3a3a3fa7c850d33cc80b25e
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-Z-${{ hashFiles('lean-toolchain','lakefile.toml') }}-4e254478f3667324bfcff19775f86379f821089d
       - name: Download exact compiled Mathlib
         run: |
