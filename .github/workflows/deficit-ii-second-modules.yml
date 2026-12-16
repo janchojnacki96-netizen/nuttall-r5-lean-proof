@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B229R typed positive normal limit
-            module: Nuttall.DeficitIIFirstModeAugmentedNormalProbes
-            declarations: Nuttall.DeficitII.firstMode_normal_probes_miss_larger_carrier
+          - lane: B230 indexed compact exceptions
+            module: Nuttall.DeficitIIFirstModeAugmentedCompactExceptions
+            declarations: Nuttall.DeficitII.firstModeAugmentedExceptions_isClosed Nuttall.DeficitII.firstMode_augmented_carrier_subset_native_union_exceptions
     steps:
       - uses: actions/checkout@v4
         with:
