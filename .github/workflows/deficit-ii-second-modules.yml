@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C139 measurable exact probes and L2 majorant of both banks
-            module: Nuttall.DeficitIIFirstModeD9NativeBankMajorant
-            declarations: Nuttall.DeficitII.firstMode_native_bank_memLp_of_good_probes_and_majorant Nuttall.DeficitII.firstMode_stopped_probe_measurable
+          - lane: C140 literal native probe far reciprocal bound
+            module: Nuttall.DeficitIIFirstModeD9NativeProbeFarBound
+            declarations: Nuttall.DeficitII.firstMode_native_probe_far_bound_of_cocompact_decay Nuttall.DeficitII.firstMode_stopped_probe_tendsto
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +52,7 @@ jobs:
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
             deficit-ii-leaf-v1-Linux-X64-B253 actual local graph and physical guards almost everywhere-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-881eb93c0903f8dfd367f4c2904e25401b966c74
             deficit-ii-leaf-v1-Linux-X64-C137 native bank square integrability from sampled probes-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-f422f3e89524ec24852e08fd35744ebe4265b678
+            deficit-ii-leaf-v1-Linux-X64-C139 measurable exact probes and L2 majorant of both banks-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-41305b4436716e8cf3ee51a86a5d23d6757da7e5
             deficit-ii-leaf-v1-Linux-X64-B245 ordinary selected circle lens row and reflected Airy germ-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-17c09ba2f6585fc239b6b66f342e2255f056b5cb
             deficit-ii-leaf-v1-Linux-X64-B243 analytic first-mode Airy germ on exact circle-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-d42f18da3bdef7e0485a23086c8739cf72ed3d76
             deficit-ii-leaf-v1-Linux-X64-B240R lower left actual signed circle banks-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-2f1be77bcfc89ecb8163d2ecedc752ebd0a10935
