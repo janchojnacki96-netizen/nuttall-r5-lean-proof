@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B215 common signed axis to endpoint input
-            module: Nuttall.DeficitIIFirstModeEndpointCutInputsOfAxis
-            declarations: Nuttall.DeficitII.firstMode_old_cut_splice_anchor_of_axis Nuttall.DeficitII.firstMode_endpoint_model_disjoint_old_cut_of_axis
+          - lane: C116 literal square edge integrability
+            module: Nuttall.DeficitIIFirstModeOuterSquareIntegrability
+            declarations: Nuttall.DeficitII.firstMode_outer_square_edge_bounds Nuttall.DeficitII.firstMode_outer_square_flux_bound Nuttall.DeficitII.firstMode_outer_square_intervalIntegrable
     steps:
       - uses: actions/checkout@v4
         with:
