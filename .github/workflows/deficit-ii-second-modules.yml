@@ -17,6 +17,9 @@ jobs:
           - lane: C148 exact vertical jump measurability
             module: Nuttall.DeficitIIFirstModeD9NativeRayJumpMeasurable
             declarations: Nuttall.DeficitII.firstMode_native_ray_jump_aestronglyMeasurable
+          - lane: B258 raw vertical half-plane limits independent of degree
+            module: Nuttall.DeficitIIFirstModeVerticalRawLimits
+            declarations: Nuttall.DeficitII.firstMode_vertical_none_row_limits_independent_degree
     steps:
       - uses: actions/checkout@v4
         with:
