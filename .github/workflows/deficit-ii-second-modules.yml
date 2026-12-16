@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B219 endpoint transverse radius on the common band
-            module: Nuttall.DeficitIIFirstModeEndpointModelBandClearance
-            declarations: Nuttall.DeficitII.firstMode_endpoint_transverse_radius_pos Nuttall.DeficitII.firstMode_endpoint_model_disjoint_at_band_stop
+          - lane: C120 canonical raw row meets the outer conditions
+            module: Nuttall.DeficitIIFirstModeRawCDOuterSquareConditions
+            declarations: Nuttall.DeficitII.c120_canonical_raw_outer_square_conditions
     steps:
       - uses: actions/checkout@v4
         with:

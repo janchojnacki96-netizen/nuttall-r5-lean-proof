@@ -51,7 +51,7 @@ theorem c120_canonical_raw_outer_square_conditions
   have hl := (c109_raw_cd_physical_infinity stop q n S χ ℓ HS
     (fun z hz => (HK.pointwise z hz).2.2) hMid hU).1 i
   have hc := ((PiLp.continuous_apply (p := 2) (β := fun _ : Fin 2 => ℂ) j).continuousAt.tendsto).comp hl
-  have hfar := firstMode_stopped_far_continuous_off_source (ρ:=e^8) stop HS hu hd
+  have hfar := firstMode_stopped_far_continuous_off_source (h:=S.h) (R:=S.R) (lam:=lam) (ρ:=e^8) stop HS hu hd
     (c81CDCoeff ℓ n i) ell hI (fun z hz => (HK.pointwise z hz).2.2) hMid j
   exact firstMode_outer_square_conditions_of_exterior_limit
     (fun z => (raw z).ofLp j) (V.ofLp j) pole HK hEnds hfar hc
