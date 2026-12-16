@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C152 actual exterior Hilbert banks on compact ray panel
-            module: Nuttall.DeficitIIFirstModeD9CompactOuterRayBanks
-            declarations: Nuttall.DeficitII.firstMode_vertical_outer_banks_compact_of_actual_data
-          - lane: B260 norm cutoff on exact ray gives compact panel
-            module: Nuttall.DeficitIIFirstModeD9RayCompactCutoff
-            declarations: Nuttall.DeficitII.firstMode_native_ray_mem_compact_panel_of_norm_lt
+          - lane: B261 actual probe tends to exact same side
+            module: Nuttall.DeficitIIFirstModeD9NativeRayProbeSideLimit
+            declarations: Nuttall.DeficitII.firstMode_native_ray_probe_tendsto_actual_side
     steps:
       - uses: actions/checkout@v4
         with:
