@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C157 ray L2 signed jump from physical normalized row decay
-            module: Nuttall.DeficitIIFirstModeD9PhysicalRayL2FromNormalization
-            declarations: Nuttall.DeficitII.firstMode_native_ray_L2_banks_of_normalized_row_decay
+          - lane: C158 compact physical ambient envelope for eventual probe bounds
+            module: Nuttall.DeficitIIFirstModeD9CompactAmbientSampleEnvelope
+            declarations: Nuttall.DeficitII.firstMode_compact_ambient_envelopes_uniform_on_probes
+          - lane: B264 local off source envelope from both actual ambient sides
+            module: Nuttall.DeficitIIFirstModeD9TwoSideLocalEnvelope
+            declarations: Nuttall.DeficitII.firstMode_local_norm_envelope_of_two_whole_side_limits
     steps:
       - uses: actions/checkout@v4
         with:
