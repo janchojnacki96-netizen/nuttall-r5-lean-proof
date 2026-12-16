@@ -321,6 +321,8 @@ Nie wolno wnioskować z twierdzenia dla każdego ustalonego $\alpha$, że progi 
 
 **Wyniki do audytu przy ustalonym $k=\alpha>1$.** [XXV §1](ALFA_XXV.md) określa podklasę z co najmniej dwoma składnikami, kontrolą zbieżności, dodatnimi współczynnikami wiodącymi dwóch pierwszych wielomianów, dodatniością sumy i analitycznością w zerze. [XXVI](ALFA_XXVI.md) traktuje osobno jeden składnik przy całkowitym $k\ge2$. Warunek przy zerze rozróżnia pełną theta i jej parę przy $k=3/2,5/2,\ldots$. Dla całkowitego $k\ge2$ obie należą do klasy XXV.
 
+**Dolna granica dla skończonych sum.** [XXVII](ALFA_XXVII.md) i [XXVIII](ALFA_XXVIII.md) dają metodę przez zmiany znaku, niezależną od oszacowania górnego. [XXIX](ALFA_XXIX.md) rozszerza ją na każdy ustalony $k>0$ z wyjątkiem 1 i skończoną liczbę niezerowych składników o różnych parametrach zaniku, przy dodatniości sumy. Wynik wynosi $m_f(r)\ge r-O_f(r/\log\log r)$. Wykorzystuje analityczność na wnętrzu półosi. Dla niecałkowitych potęg używa dodatkowo zmiany wartości po obejściu zera. Nie przenosimy tej metody na nieskończony szereg theta.
+
 **Kryterium ukończenia G06:** wykazać, a nie założyć, które podklasy spełniają hipotezy G04–G05; odtworzyć wyniki theta przez podstawienie; oddzielić stałe zależne od funkcji od stałych uniwersalnych.
 
 <a name="g07"></a>
@@ -346,17 +348,17 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md) i [XXVI](ALFA_XXVI.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki.
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XXIX](ALFA_XXIX.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
-| Jeden składnik i całkowite $k\ge2$ | $m_f(r)\le (2-\eta_f)r$ z pewnym $\eta_f>0$. Wartość granicy $m_f(r)/r$ pozostaje otwarta. |
+| Jeden składnik i całkowite $k\ge2$ | $1\le\liminf m_f(r)/r\le\limsup m_f(r)/r\le 2-\eta_f$ z pewnym $\eta_f>0$ przez (27.1) i (26.1). Istnienie granicy pozostaje otwarte. |
 | Co najmniej dwa składniki z XXV | $C_f=2$, deficyt ma główny wyraz $(2+\pi(k-1))r/(k\log r)$. Równanie (25.6) z (25.1) daje dokładność $O_F(1)$. |
 | Zmiana drugiego parametru zaniku przy ustalonych $k,a_1$ | Różnica minimów rzędu $r/\log^2 r$ z jawnym współczynnikiem w XXV §5. |
 | Zmiana różnicy stopni albo efektywnej amplitudy przy ustalonych $k,a_1,a_2$ | Wzór (25.3) rozróżnia skale $\log^2 r$ i $\log r$. |
 | Zmiana dalszych składników przy zgodnych danych (25.4) | Różnica co do modułu najwyżej 2 od pewnego rzędu. Sama zgodność granicznych amplitud jest za słaba, zob. (25.8). |
 
-W szczególności (26.1) dotyczy pojedynczej wagi. Nie przenosimy stałej oszczędności procentowej na pełną theta. [Stan i następny krok](STATUS.md#kolejnosc) obejmują dolną granicę dla jednego składnika i niezależną kontrolę dowodów.
+W szczególności (26.1) dotyczy pojedynczej wagi. Nie przenosimy stałej oszczędności procentowej na pełną theta. [Stan i następny krok](STATUS.md#kolejnosc) obejmują próbę obniżenia górnego współczynnika do 1 oraz niezależną kontrolę dowodów.
 
 **Test zgodności Sry.** W projekcie etapu 72 przy wcześniejszych przesłankach otrzymano, dla $L=\log\log r$, $y_0=\pi/(2\sqrt2)$,
 
@@ -386,6 +388,8 @@ L(F,\alpha,r)\le m_{F,\alpha}(r)\le U(F,\alpha,r).
 $$
 
 Dokładne minimum znamy wtedy, gdy przedział zawiera dokładnie jedną liczbę całkowitą. Sama asymptotyka z błędem względnym dążącym do zera nie wystarcza do ustalenia zaokrąglenia.
+
+**Przykład spoza theta.** Dla $f(t)=\exp(-\exp(t^2))$ mamy $m_f(100)\ge35$. [XXVII §5](ALFA_XXVII.md) podaje przejście od 100 zmian znaku do ujemnego podpisanego minoru na poziomie 34. [Osobny weryfikator](verify_alfa_xxvii_r100.py) sprawdza 101 ścisłych nierówności w arytmetyce całkowitej. Dokładne minimum pozostaje otwarte.
 
 Metoda certyfikacji:
 
