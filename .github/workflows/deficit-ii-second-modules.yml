@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C130 terminal nonzero reduction on augmented carrier
-            module: Nuttall.DeficitIIFirstModeAugmentedHomogeneousTerminal
-            declarations: Nuttall.DeficitII.FirstModeRankInput.det_ne_zero_of_augmented_vanish
+          - lane: B229R typed positive normal limit
+            module: Nuttall.DeficitIIFirstModeAugmentedNormalProbes
+            declarations: Nuttall.DeficitII.firstMode_normal_probes_miss_larger_carrier
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,6 +50,7 @@ jobs:
           key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
+            deficit-ii-leaf-v1-Linux-X64-C130 terminal nonzero reduction on augmented carrier-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-26040517b82e81aa521cae1c73968c219ebba758
             deficit-ii-leaf-v1-Linux-X64-B227 exact clipped old cut on stopped charts-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-f5293aee5993182c2c33069aba2be285bdbd4c0e
             deficit-ii-leaf-v1-Linux-X64-B226 whole nonreal atlas without row-degree match-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-baf4fc8e64aaa50f9649c57cca769056a4bba2a0
             deficit-ii-leaf-v1-Linux-X64-B228 real exterior outside augmented stopped carrier-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-e4ed7048ced94167a986646351016d9463e97aae

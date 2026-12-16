@@ -37,7 +37,9 @@ theorem firstMode_normal_probes_miss_larger_carrier
       (((Complex.continuous_ofReal.comp (continuous_const.mul continuous_id)).mul
         continuous_const).mul continuous_const)
   have hT : Tendsto P (𝓝[>] (0:ℝ)) (𝓝 (A.point s)) := by
-    simpa only [hP0] using hP.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+    rw [← hP0]
+    have ht : Tendsto P (𝓝 (0 : ℝ)) (𝓝 (P 0)) := hP.continuousAt.tendsto
+    exact ht.mono_left nhdsWithin_le_nhds
   filter_upwards [hN τ hτ,hT.eventually (hJ.isOpen_compl.mem_nhds hz)] with h hn hj
   intro hMem
   rcases hSub hMem with hm|hm
