@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B248 physical upper circle common row and Airy factors
-            module: Nuttall.DeficitIIFirstModeUpperCircleActualCommonGerms
-            declarations: Nuttall.DeficitII.firstMode_upper_circle_commonRow_and_parametrix_from_actual_guards
+          - lane: B249 physical lower circle factors with actual signed chart reflection
+            module: Nuttall.DeficitIIFirstModeLowerCircleActualCommonGerms
+            declarations: Nuttall.DeficitII.firstMode_lower_circle_commonRow_and_parametrix_from_actual_guards
     steps:
       - uses: actions/checkout@v4
         with:
