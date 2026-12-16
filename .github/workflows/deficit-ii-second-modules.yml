@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B272 common literal trace and jump for both actual tips
-            module: Nuttall.DeficitIIFirstModeCircleActualTracePair
-            declarations: Nuttall.DeficitII.firstMode_circle_literal_traces_from_actual_germs_ae
+          - lane: C168 literal paired circle banks and signed jump L2 interface
+            module: Nuttall.DeficitIIFirstModeCircleActualBankJumpL2
+            declarations: Nuttall.DeficitII.firstMode_circle_literal_banks_and_jump_of_L2_criterion
     steps:
       - uses: actions/checkout@v4
         with:
