@@ -134,7 +134,7 @@ theorem firstMode_upper_circle_literal_trace_from_actual_germs_ae
     ⟨HS.graph.left_end,HS.graph.right_end⟩ true arc child hCenter hρb hCut
     (levels:=(∅ : Set ℝ)) Set.finite_empty
   filter_upwards [hReg] with s hReg
-  rcases hReg with ⟨hs,hPt,hSrc,hBadL,hBadU,_,hIm,hLo,hHi,_,hTrans,X,lo,hi,hy,hX,hAt,hRow⟩
+  rcases hReg with ⟨hs,hPt,hSrc,hBadL,hBadU,_,hIm,hLo,hHi,_,hTrans,lo,hi,X,hy,hX,hAt,hRow⟩
   have hBad : A.point s ∉ d8InternalAirySectorInterfaces D G.Q.C₁ (ε^8) := by
     have hh := hBadU
     change A.point s ∉ d8InternalAirySectorInterfaces DUp G.Q.C₁ (G.E true).ρ at hh
@@ -143,7 +143,7 @@ theorem firstMode_upper_circle_literal_trace_from_actual_germs_ae
       d8InternalAirySectorInterfaces D G.Q.C₁ (ε^8) from
         transport_sector_set hTip.symm D] at hh
     exact hh
-  exact firstMode_upper_circle_literal_trace_from_actual_germs
+  exact firstMode_upper_circle_literal_trace_from_actual_germs (h:=h) (R:=R) (lam:=lam)
     G c HS D C hTip hInverse hChart hq hd hu hdhi hC hM hI hρ₂R hρ₂S hSmall hAxis
     hρ hRad hρR hWidth hLower hUpper hOrder hSeparate hUC hClip
     arc child X hRow hy hX hAt hTrans hLo hHi hSrc hIm hBad circle kind hc s hs hPt

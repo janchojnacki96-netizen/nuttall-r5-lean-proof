@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C137 native bank square integrability from sampled probes
-            module: Nuttall.DeficitIIFirstModeD9NativeBankLp
-            declarations: Nuttall.DeficitII.firstMode_native_bank_memLp_of_bounded_probes
+          - lane: B254 native upper circle traces almost everywhere
+            module: Nuttall.DeficitIIFirstModeUpperCircleActualNativeTraceAE
+            declarations: Nuttall.DeficitII.firstMode_upper_circle_literal_trace_from_actual_germs_ae
+          - lane: B255 native lower circle traces almost everywhere
+            module: Nuttall.DeficitIIFirstModeLowerCircleActualNativeTraceAE
+            declarations: Nuttall.DeficitII.firstMode_lower_circle_literal_trace_from_actual_germs_ae
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +54,7 @@ jobs:
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
             deficit-ii-leaf-v1-Linux-X64-B253 actual local graph and physical guards almost everywhere-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-881eb93c0903f8dfd367f4c2904e25401b966c74
+            deficit-ii-leaf-v1-Linux-X64-C137 native bank square integrability from sampled probes-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-f422f3e89524ec24852e08fd35744ebe4265b678
             deficit-ii-leaf-v1-Linux-X64-B245 ordinary selected circle lens row and reflected Airy germ-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-17c09ba2f6585fc239b6b66f342e2255f056b5cb
             deficit-ii-leaf-v1-Linux-X64-B243 analytic first-mode Airy germ on exact circle-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-d42f18da3bdef7e0485a23086c8739cf72ed3d76
             deficit-ii-leaf-v1-Linux-X64-B240R lower left actual signed circle banks-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-2f1be77bcfc89ecb8163d2ecedc752ebd0a10935
