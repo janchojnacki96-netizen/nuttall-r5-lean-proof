@@ -64,7 +64,8 @@ theorem firstMode_outer_square_measurable_of_far_continuity
       linarith only [h,hT]
     have hc := hC _ hn (by simpa only [cartPoint_re] using hx)
       (by simpa only [cartPoint_im] using htn)
-    exact hc.comp (by unfold cartPoint; fun_prop)
+    have hpath : ContinuousAt (fun u : ℝ => cartPoint u t) x := by unfold cartPoint; fun_prop
+    exact hc.comp hpath
   have hVert (x : ℝ) (h : |x|=T) : Measurable (fun y => k (cartPoint x y)*I) := by
     apply outer_edge_measurable_off_point _ 0
     intro y hy
