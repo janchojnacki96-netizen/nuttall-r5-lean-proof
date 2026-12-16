@@ -1,10 +1,12 @@
 import Nuttall.DeficitIIFirstModeExteriorAnalytic
 import Nuttall.DeficitIIFirstModeD9NativeRayMajorant
+import Nuttall.DeficitIIFirstModeUpperRightCircleBanks
 
 namespace Nuttall.DeficitII
 open Complex Set Filter MeasureTheory Nuttall.DeficitI TruncatedDeformation CurvedRoot
 open LensCommonCollar PhysicalCutClearance SzegoLocalTubeBound LowerEndpointGraph
-open Airy Airy.Saddle PhysicalVerticalJumpBound
+open Airy Airy.Saddle PhysicalVerticalJumpBound LensEndpointAngles LensHorizontalOverlap
+open LensPhysicalOrientation SzegoRegularizedTrace SzegoInfinity CurvedQuarterRoot OuterModel JumpAlgebra
 open scoped Topology Matrix Matrix.Norms.Operator
 noncomputable section
 set_option autoImplicit false
