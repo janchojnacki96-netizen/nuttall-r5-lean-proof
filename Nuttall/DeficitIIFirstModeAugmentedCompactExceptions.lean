@@ -1,7 +1,7 @@
 import Nuttall.DeficitID10ActualAugmentedCarrierSubset
 
 namespace Nuttall.DeficitII
-open Complex Set Nuttall.DeficitI
+open Complex Set Nuttall.DeficitI CurvedRoot CurvedGraphComplement
 noncomputable section
 
 /-- Exceptional sets on the same physical stop, with different
@@ -50,6 +50,36 @@ theorem firstMode_augmented_carrier_subset_native_union_exceptions
       (h : z∈d8InternalAiryUnitAxis (D tip)
         (actualInternalAiryDirection (actualAuxAiryDirection v)) C₁ (E tip).ρ) :
       z∈d8InternalAirySectorInterfaces (D tip) C₁ (E tip).ρ 
+
+end
+end Nuttall.DeficitII
+    cases v with
+    | none => exact Or.inl (Or.inl h)
+    | some bank =>
+      have ho : z∈d8InternalAiryOblique (D tip) bank C₁ (E tip).ρ := by
+        rw [d8InternalAiryOblique_eq_unitAxis]
+        exact h
+      cases bank
+      · exact Or.inr (Or.inl ho)
+      · exact Or.inr (Or.inr ho)
+  rcases p with i|p
+  · apply Or.inl
+    rw [hCarrier]
+    exact mem_iUnion_of_mem i hp
+  · apply Or.inr
+    rcases p with _|p
+    · exact Or.inl (Or.inl hp)
+    · rcases p with tip|⟨tip,v⟩
+      · apply Or.inr
+        cases tip
+        · exact Or.inl hp
+        · exact Or.inr hp
+      · have htip := hSector tip v hp
+        apply Or.inl
+        apply Or.inr
+        cases tip
+        · exact Or.inl htip
+        · exact Or.inr htip
 
 end
 end Nuttall.DeficitII
