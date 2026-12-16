@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C118 actual outer terms from one exterior limit
-            module: Nuttall.DeficitIIFirstModeOuterSquareOfExteriorLimit
-            declarations: Nuttall.DeficitII.firstMode_outer_square_conditions_of_exterior_limit
+          - lane: B218 bound actual endpoint model transverse width
+            module: Nuttall.DeficitIIFirstModeEndpointModelTransverseBudget
+            declarations: Nuttall.DeficitII.firstMode_endpoint_model_transverse_budget Nuttall.DeficitII.firstMode_endpoint_model_disjoint_of_transverse_budget
     steps:
       - uses: actions/checkout@v4
         with:
