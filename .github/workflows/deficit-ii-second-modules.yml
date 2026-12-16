@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B216 endpoint clearance using the full height range
-            module: Nuttall.DeficitIIFirstModeEndpointClearanceByHeight
-            declarations: Nuttall.DeficitII.firstMode_endpoint_slit_image_avoids_cut_before_axis_end
+          - lane: C117 measurable physical square sides
+            module: Nuttall.DeficitIIFirstModeOuterSquareMeasurable
+            declarations: Nuttall.DeficitII.firstMode_outer_square_measurable_of_far_continuity
+          - lane: C118 actual outer terms from one exterior limit
+            module: Nuttall.DeficitIIFirstModeOuterSquareOfExteriorLimit
+            declarations: Nuttall.DeficitII.firstMode_outer_square_conditions_of_exterior_limit
     steps:
       - uses: actions/checkout@v4
         with:
