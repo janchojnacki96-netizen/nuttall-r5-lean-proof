@@ -57,7 +57,7 @@ theorem firstMode_native_ray_bank_memLp_of_local_bound_and_far_decay
         (subset_closure ⟨s,hs,rfl⟩)
     have hPos : 0 < ‖A.point s-w‖ := zero_lt_one.trans_le hGap
     have hSize : ‖A.point s-w‖ ≤ L+‖w‖ :=
-      (norm_sub_le _ _).trans (add_le_add_right hn.le _)
+      (norm_sub_le _ _).trans (add_le_add_left hn.le _)
     have hMg : M ≤ g s := by
       have hh := mul_le_mul_of_nonneg_left hSize hM
       have hNon : 0 ≤ M*(L+‖w‖) := by positivity
