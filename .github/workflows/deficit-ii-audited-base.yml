@@ -100,6 +100,13 @@ jobs:
               restored=$(sed -E 's/^theorem (actual_original_source_off_conj|actual_chart_disk_model_admitted)/private theorem \1/' "$path" | git hash-object --stdin)
               if [[ "$restored" == "$sha" ]]; then continue; fi
             fi
+            # Independently audited radius generalization and legacy wrapper, 49740082220.
+            if [[ "$path" == Nuttall/DeficitILensEndpointOffCutSupport.lean &&
+                  "$sha" == 9342be6f1a4e34d0b120f48116d651341a6120db &&
+                  "$actual" == 10a67c3fffa9c7ccee2b2ce6a888c5c85e24cb84 ]]; then
+              printf 'Verified audited off-cut radius extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
             printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
             exit 1
           done < "$manifest"
@@ -134,6 +141,13 @@ jobs:
           import Nuttall.DeficitIComplexWindowActualStoppedAssembly
           import Nuttall.DeficitIComplexWindowActualStoppedAssemblySecondOrder
           import Nuttall.DeficitIIFivePhaseConstants
+          import Nuttall.DeficitILensEndpointOffCutSupport
+          #check Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius
+          #print Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius
+          #print axioms Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius
+          #check Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut
+          #print Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut
+          #print axioms Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut
           #check Nuttall.DeficitI.eventually_deficit_lower_of_actual_stopped_geometry
           #print axioms Nuttall.DeficitI.eventually_deficit_lower_of_actual_stopped_geometry
           #check Nuttall.DeficitI.eventually_deficit_second_order_of_actual_stopped_geometry
@@ -150,7 +164,7 @@ jobs:
           log = Path("deficit-ii-axioms.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name, liter in [("Nuttall.DeficitI.eventually_deficit_lower_of_actual_stopped_geometry", True), ("Nuttall.DeficitI.eventually_deficit_second_order_of_actual_stopped_geometry", True),
-                              ("Nuttall.DeficitI.complexWindowNonzeroSecondOrder1400_of_actual_stopped_geometry", False), ("Nuttall.DeficitII.fivePhase_gap_and_order", False)]:
+                              ("Nuttall.DeficitI.complexWindowNonzeroSecondOrder1400_of_actual_stopped_geometry", False), ("Nuttall.DeficitII.fivePhase_gap_and_order", False), ("Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius", False), ("Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut", False)]:
               hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
               empty = log.count(f"'{name}' does not depend on any axioms")
               assert len(hits) + empty == 1, (name, hits, empty)
