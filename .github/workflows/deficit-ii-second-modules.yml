@@ -16,7 +16,7 @@ jobs:
         include:
           - lane: B267 actual circle samples eventually nonreal
             module: Nuttall.DeficitIIFirstModeD9CircleProbeNonreal
-            declarations: Nuttall.DeficitII.firstMode_native_circle_probes_eventually_nonreal
+            declarations: Nuttall.DeficitII.firstMode_native_circle_probes_eventually_nonreal Nuttall.DeficitII.firstMode_native_circle_support_isCompact
     steps:
       - uses: actions/checkout@v4
         with:
