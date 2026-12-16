@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B237R explicit upper-right height filter
-            module: Nuttall.DeficitIIFirstModeUpperRightCircleNativeTrace
-            declarations: Nuttall.DeficitII.firstMode_upper_right_circle_literal_native_trace
-          - lane: B238R explicit upper-left height filter
-            module: Nuttall.DeficitIIFirstModeUpperLeftCircleNativeTrace
-            declarations: Nuttall.DeficitII.firstMode_upper_left_circle_literal_native_trace
+          - lane: B239 lower right actual signed circle banks
+            module: Nuttall.DeficitIIFirstModeLowerRightCircleNativeTrace
+            declarations: Nuttall.DeficitII.firstMode_lower_right_circle_literal_native_trace
+          - lane: B240 lower left actual signed circle banks
+            module: Nuttall.DeficitIIFirstModeLowerLeftCircleNativeTrace
+            declarations: Nuttall.DeficitII.firstMode_lower_left_circle_literal_native_trace
     steps:
       - uses: actions/checkout@v4
         with:
