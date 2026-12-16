@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B234R exact dependent circle child
-            module: Nuttall.DeficitIIFirstModeNativeCircleD9Probes
-            declarations: Nuttall.DeficitII.firstMode_circle_d9_probes_of_whole_side_limits
+          - lane: C135 actual endpoint interiors carry all native measure
+            module: Nuttall.DeficitIIFirstModeEndpointFrameAE
+            declarations: Nuttall.DeficitII.firstMode_native_frame_arc_ae_interior
     steps:
       - uses: actions/checkout@v4
         with:
