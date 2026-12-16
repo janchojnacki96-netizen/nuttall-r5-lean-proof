@@ -4,7 +4,7 @@ import Nuttall.DeficitIIFirstModeNativeCauchyIntegrable
 namespace Nuttall.DeficitII
 open Complex Set Filter MeasureTheory Metric Nuttall.DeficitI TruncatedDeformation LensCommonCollar CurvedRoot
 open PhysicalCutClearance SzegoLocalTubeBound
-open scoped Topology BigOperators Interval Matrix
+open scoped Topology BigOperators Interval Matrix Matrix.Norms.Operator
 noncomputable section
 
 set_option maxHeartbeats 4500000 in
