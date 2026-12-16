@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C120 canonical raw row meets the outer conditions
-            module: Nuttall.DeficitIIFirstModeRawCDOuterSquareConditions
-            declarations: Nuttall.DeficitII.c120_canonical_raw_outer_square_conditions
+          - lane: B220 stopped banks clear the old cut
+            module: Nuttall.DeficitIIFirstModeStoppedBanksBandClearance
+            declarations: Nuttall.DeficitII.firstMode_stopped_banks_disjoint_old_cut_of_band_stops
     steps:
       - uses: actions/checkout@v4
         with:
