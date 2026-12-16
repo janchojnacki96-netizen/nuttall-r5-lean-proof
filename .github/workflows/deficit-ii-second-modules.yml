@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B236R exact cartPoint namespace
-            module: Nuttall.DeficitIIFirstModeCircleRadialBanksFromSorted
-            declarations: Nuttall.DeficitII.firstMode_circle_radial_banks_of_sorted
+          - lane: C136 native endpoint regular parameters exclude finite physical nodes
+            module: Nuttall.DeficitIIFirstModeEndpointFrameRegularAE
+            declarations: Nuttall.DeficitII.firstMode_native_frame_arc_ae_regular_of_finite_contacts
     steps:
       - uses: actions/checkout@v4
         with:
