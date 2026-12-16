@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C169 literal circle L2 and signed jump from physical atlas
-            module: Nuttall.DeficitIIFirstModeCircleActualBankJumpSignedAtlas
-            declarations: Nuttall.DeficitII.firstMode_circle_literal_banks_L2_and_jump_from_signed_atlas
+          - lane: C170 actual native geometry circle banks L2 and signed jump
+            module: Nuttall.DeficitIIFirstModeActualNativeCircleBankJumpL2
+            declarations: Nuttall.DeficitII.firstMode_actual_native_geometry_circle_banks_L2_and_jump
     steps:
       - uses: actions/checkout@v4
         with:
