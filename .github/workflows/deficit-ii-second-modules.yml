@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B262 actual outer Hilbert banks continuous on whole open ray
-            module: Nuttall.DeficitIIFirstModeD9ContinuousOuterRayBanks
-            declarations: Nuttall.DeficitII.firstMode_vertical_outer_banks_continuous_on_native_ray
+          - lane: C155 actual continuous entire ray bank in L2 from stopped decay
+            module: Nuttall.DeficitIIFirstModeD9PhysicalRayBankLp
+            declarations: Nuttall.DeficitII.firstMode_stopped_ray_measurable_bank_memLp_of_decay
     steps:
       - uses: actions/checkout@v4
         with:
