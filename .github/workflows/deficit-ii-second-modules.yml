@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B225 nonreal physical seam without phase degree
-            module: Nuttall.DeficitIIFirstModePhysicalSeamNonrealAnalytic
-            declarations: Nuttall.DeficitII.firstMode_stopped_H_seam_analyticAt_nonreal Nuttall.DeficitII.firstMode_stopped_H_physical_seam_analyticAt_nonreal
+          - lane: B226 whole nonreal atlas without row-degree match
+            module: Nuttall.DeficitIIFirstModeAnalyticNonrealSignedAtlas
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_analytic_off_native_original_internal_nonreal Nuttall.DeficitII.firstMode_stopped_H_analytic_off_refined_signed_atlas_nonreal Nuttall.DeficitII.firstMode_stopped_H_analytic_off_same_signed_charts_nonreal
     steps:
       - uses: actions/checkout@v4
         with:
