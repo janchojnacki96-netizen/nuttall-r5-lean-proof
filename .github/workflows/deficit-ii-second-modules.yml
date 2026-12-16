@@ -55,12 +55,9 @@ jobs:
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
             deficit-ii-leaf-v1-Linux-X64-B253 actual local graph and physical guards almost everywhere-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-881eb93c0903f8dfd367f4c2904e25401b966c74
             deficit-ii-leaf-v1-Linux-X64-B245 ordinary selected circle lens row and reflected Airy germ-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-17c09ba2f6585fc239b6b66f342e2255f056b5cb
-            deficit-ii-leaf-v1-Linux-X64-B244 physical continuous Airy value on native upper circle-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-cebe45838c24887a93c653bcbd01b1a128c7baf5
             deficit-ii-leaf-v1-Linux-X64-B243 analytic first-mode Airy germ on exact circle-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-d42f18da3bdef7e0485a23086c8739cf72ed3d76
             deficit-ii-leaf-v1-Linux-X64-B240R lower left actual signed circle banks-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-2f1be77bcfc89ecb8163d2ecedc752ebd0a10935
             deficit-ii-leaf-v1-Linux-X64-B237R explicit upper-right height filter-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-06fd96bd0d5e7ac54b3af960617a5bb5b22b3ca6
-            deficit-ii-leaf-v1-Linux-X64-B229R typed positive normal limit-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-11b475f6306691c582227c156aa12229a589143e
-            deficit-ii-leaf-v1-Linux-X64-B230S indexed compact exceptions-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-b609839d3d7a76154879ee58f77b6b28dd1762f0
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-Z-${{ hashFiles('lean-toolchain','lakefile.toml') }}-4e254478f3667324bfcff19775f86379f821089d
       - name: Download exact compiled Mathlib
         run: |
