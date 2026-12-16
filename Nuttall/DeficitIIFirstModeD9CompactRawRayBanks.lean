@@ -19,7 +19,7 @@ theorem firstMode_vertical_raw_banks_compact_of_actual_data
     (hI : Integrable (firstModeSourceDensity q p a b d ε χ c)) :
     let z := fun s : ℝ => cartPoint a (if tip then b+(ρ+s) else -b-(ρ+s))
     let S := firstModeLensRow none q p a b u h R lam d ε χ c ell
-    ∃ Bp Bm : ℝ → Row2, ∃ M : ℝ, 0≤M ∧
+    ∃ Bp Bm : ℝ → (Fin 2 → ℂ), ∃ M : ℝ, 0≤M ∧
       ∀ s∈Icc 0 T,
         Tendsto S (𝓝[{w : ℂ | w.re<a}] (z s)) (𝓝 (Bp s)) ∧
         Tendsto S (𝓝[{w : ℂ | a<w.re}] (z s)) (𝓝 (Bm s)) ∧
@@ -28,14 +28,14 @@ theorem firstMode_vertical_raw_banks_compact_of_actual_data
   intro z S
   let Ls : Set ℂ := {w | w.re<a}
   let Rs : Set ℂ := {w | a<w.re}
-  have hLim : ∀ s∈Icc (0:ℝ) T, ∃ Bp Bm : Row2,
+  have hLim : ∀ s∈Icc (0:ℝ) T, ∃ Bp Bm : (Fin 2 → ℂ),
       Tendsto S (𝓝[Ls] (z s)) (𝓝 Bp) ∧ Tendsto S (𝓝[Rs] (z s)) (𝓝 Bm) := by
     intro s hs
     exact firstMode_vertical_none_row_limits_independent_degree
       (ell:=ell) c tip HS hu hd (add_pos_of_pos_of_nonneg hρ hs.1) hI
   choose Bp Bm hB using hLim
-  let B₁ : ℝ → Row2 := fun s => if hs : s∈Icc 0 T then Bp s hs else 0
-  let B₂ : ℝ → Row2 := fun s => if hs : s∈Icc 0 T then Bm s hs else 0
+  let B₁ : ℝ → (Fin 2 → ℂ) := fun s => if hs : s∈Icc 0 T then Bp s hs else 0
+  let B₂ : ℝ → (Fin 2 → ℂ) := fun s => if hs : s∈Icc 0 T then Bm s hs else 0
   have hZ : Continuous z := by
     dsimp [z]
     cases tip <;> simp only [Bool.false_eq_true,if_false,if_true] <;> unfold cartPoint <;> fun_prop
@@ -54,7 +54,7 @@ theorem firstMode_vertical_raw_banks_compact_of_actual_data
       linarith
     have hW : Tendsto w (𝓝[>] (0:ℝ)) (𝓝[Ls] (z s)) :=
       tendsto_nhdsWithin_iff.mpr ⟨ht,hm⟩
-    exact (show (Filter.map w (𝓝[>] (0:ℝ))).NeBot from inferInstance).of_le hW
+    exact (show (Filter.map w (𝓝[>] (0:ℝ))).NeBot from inferInstance).mono hW
   have hR (s : ℝ) : (𝓝[Rs] (z s)).NeBot := by
     let y := if tip then b+(ρ+s) else -b-(ρ+s)
     let w := fun v : ℝ => cartPoint (a+v) y
@@ -70,7 +70,7 @@ theorem firstMode_vertical_raw_banks_compact_of_actual_data
       linarith
     have hW : Tendsto w (𝓝[>] (0:ℝ)) (𝓝[Rs] (z s)) :=
       tendsto_nhdsWithin_iff.mpr ⟨ht,hm⟩
-    exact (show (Filter.map w (𝓝[>] (0:ℝ))).NeBot from inferInstance).of_le hW
+    exact (show (Filter.map w (𝓝[>] (0:ℝ))).NeBot from inferInstance).mono hW
   have h₁ (s) (hs : s∈Icc 0 T) : Tendsto S (𝓝[Ls] (z s)) (𝓝 (B₁ s)) := by
     simpa only [B₁,dif_pos hs] using (hB s hs).1
   have h₂ (s) (hs : s∈Icc 0 T) : Tendsto S (𝓝[Rs] (z s)) (𝓝 (B₂ s)) := by
