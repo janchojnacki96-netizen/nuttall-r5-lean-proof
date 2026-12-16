@@ -89,7 +89,7 @@ theorem firstMode_stopped_ray_measurable_bank_memLp_of_decay
         simpa only [Bank,B,if_pos h,Function.comp_def] using (hBanks s hs).1.comp hPL
       · have hPR : Tendsto (fun n => P n s) atTop (𝓝[{w : ℂ | a<w.re}] k) := by
           simpa only [if_neg h] using hP
-        simpa only [Bank,B,if_neg h,Function.comp_def] using (hBanks s hs).2.1.comp hPR
+        simpa only [Bank,B,if_neg h,Function.comp_def] using (hBanks s hs).2.comp hPR
     have hRay : (stop.E tip).outRay s = k := by
       unfold CauchyLensEndpointAssemblyData.outRay cauchyCircleOutRay
       rw [ht,hRho tip,hO]
