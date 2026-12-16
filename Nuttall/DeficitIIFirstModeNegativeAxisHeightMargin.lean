@@ -8,10 +8,10 @@ set_option maxHeartbeats 4500000
 
 /-- The selected inverse maps the interval from zero to S through a
 signed vertical distance of at least my*S. No horizontal sign restriction. -/
-theorem firstMode_signed_axis_height_drop
+theorem firstMode_signed_axis_remaining_height
     {Q : Scales} {A : ℂ} {F F₁ F₂ Z Z₁ : ℂ → ℂ} {σ : ℝ}
-    (C : Chart Q A F F₁ F₂ Z Z₁ σ) :
-    Q.my*Q.S ≤ (-σ)*((Z (-(Q.S:ℂ))).im-A.im) := by
+    (C : Chart Q A F F₁ F₂ Z Z₁ σ) {t : ℝ} (ht : t∈Icc 0 Q.S) :
+    Q.my*(Q.S-t) ≤ (-σ)*((Z (-(Q.S:ℂ))).im-(Z (-(t:ℂ))).im) := by
   let f : ℝ → ℝ := fun t => (-σ)*(Z (-(t:ℂ))).im
   have hS : 0 < Q.S := Q.t₀_pos.trans (Q.t₀_lt_t₁.trans Q.t₁_lt_S)
   have hB (t : ℝ) (ht : t∈Icc 0 Q.S) : (-(t:ℂ)) ∈ closedBall (0:ℂ) Q.S := by
@@ -30,8 +30,17 @@ theorem firstMode_signed_axis_height_drop
   have hDiff := (convex_Icc (0:ℝ) Q.S).mul_sub_le_image_sub_of_le_deriv
     (fun x hx => (hF x hx).continuousAt.continuousWithinAt)
     (fun x hx => (hF x (interior_subset hx)).differentiableAt.differentiableWithinAt)
-    hDer 0 ⟨le_rfl,hS.le⟩ Q.S ⟨hS.le,le_rfl⟩ hS.le
-  simpa only [sub_zero,f,Complex.ofReal_zero,neg_zero,C.zero, mul_sub] using hDiff
+    hDer t ht Q.S ⟨hS.le,le_rfl⟩ ht.2
+  simpa only [f,mul_sub] using hDiff
+
+/-- The full height drop is the special case starting at zero. -/
+theorem firstMode_signed_axis_height_drop
+    {Q : Scales} {A : ℂ} {F F₁ F₂ Z Z₁ : ℂ → ℂ} {σ : ℝ}
+    (C : Chart Q A F F₁ F₂ Z Z₁ σ) :
+    Q.my*Q.S ≤ (-σ)*((Z (-(Q.S:ℂ))).im-A.im) := by
+  have hs : 0 < Q.S := Q.t₀_pos.trans (Q.t₀_lt_t₁.trans Q.t₁_lt_S)
+  simpa only [sub_zero,Complex.ofReal_zero,neg_zero,C.zero] using
+    firstMode_signed_axis_remaining_height C (t:=0) ⟨le_rfl,hs.le⟩
 
 /-- A small signed height margin rules out missed graph points in the
 closed disk without assuming uniqueness of the circle intersection. -/
