@@ -22,7 +22,7 @@ theorem firstMode_stopped_banks_disjoint_old_cut_of_band_stops
     (htipL : (stop.E false).chart.tip = cartPoint a (-b))
     (hAxis : ∀ tip t, t ∈ Icc 0 stop.Q.S → (stop.E tip).chart.Z (-(t:ℂ)) ∈ curvedCut b χ)
     (hsmall : 2*stop.Q.c₁ ≤ stop.Q.C₁)
-    (hBand : ∀ tip right, (if tip then stopU right else stopL right) ∈
+    (hBand : ∀ tip right : Bool, (if tip then stopU right else stopL right) ∈
       Icc stop.Q.lower stop.Q.upper) :
     let q := stop.Q
     let E := stop.E
@@ -53,7 +53,7 @@ theorem firstMode_stopped_banks_disjoint_old_cut_of_band_stops
         (if tip then stopU right else stopL right) j) (curvedCut b χ) := by
     intro tip bank j
     let A := (E tip).collar j
-    have hexit : A.start ≤ q.C₁*ρ := by simpa only [hStop tip j] using A.regular.ordered
+    have hexit : A.start ≤ q.C₁*ρ := A.regular.ordered.trans (le_of_eq (hStop tip j))
     cases tip
     · have C : Chart stop.Q (cartPoint a (-b)) FL FL₁ FL₂ (stop.E false).chart.Z ZL₁ (-1) := by
         simpa only [htipL] using CL
