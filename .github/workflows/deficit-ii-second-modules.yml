@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C156 complete ray L2 banks and exact signed jump under decay
-            module: Nuttall.DeficitIIFirstModeD9PhysicalRayL2Jump
-            declarations: Nuttall.DeficitII.firstMode_native_ray_L2_banks_with_actual_signed_jump
+          - lane: C157 ray L2 signed jump from physical normalized row decay
+            module: Nuttall.DeficitIIFirstModeD9PhysicalRayL2FromNormalization
+            declarations: Nuttall.DeficitII.firstMode_native_ray_L2_banks_of_normalized_row_decay
     steps:
       - uses: actions/checkout@v4
         with:
