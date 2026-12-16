@@ -13,7 +13,9 @@ private theorem model_point_re_nonpos {r α : ℝ} (upper : Bool)
     Real.cos_nonpos_of_pi_div_two_le_of_le
       (by linarith only [hα,Real.pi_pos]) (by linarith only [ha,Real.pi_pos])
   have he : (lensPoint r upper α).re = r*Real.cos (Real.pi-α) := by
-    cases upper <;> simp [lensPoint,lensAngle,Complex.mul_re,Complex.add_re,Real.cos_neg]
+    simp only [lensPoint,Complex.mul_re,Complex.add_re,Complex.ofReal_re,Complex.ofReal_im,
+      Complex.I_re,Complex.I_im,mul_zero,zero_mul,sub_zero,add_zero]
+    cases upper <;> simp [lensAngle,Real.cos_neg]
   rw [he]
   exact mul_nonpos_of_nonneg_of_nonpos hr hc
 
@@ -63,12 +65,13 @@ theorem firstMode_endpoint_model_disjoint_of_transverse_budget
     (hWidth : Q.V*(2*(Q.C₁*ρ)) < Q.my*(Q.S-rEnd)) :
     Disjoint (Z '' modelSupport ρ Q.c₁ Q.C₁ rExit rEnd upper) (curvedCut b χ) := by
   let P := modelSupport ρ Q.c₁ Q.C₁ rExit rEnd upper
-  have hP := (modelSupport_connected_disk_guards upper hρ Q.c₁_pos Q.C₁_pos hsmall
+  have hCp : 0 < Q.C₁ := by linarith only [Q.c₁_pos,hsmall]
+  have hP := (modelSupport_connected_disk_guards upper hρ Q.c₁_pos hCp hsmall
     hExit₀ hExit hEnd hDisk).1
   apply firstMode_endpoint_slit_image_avoids_cut_before_axis_end Q tip C hK P hP
   intro l hl
-  obtain ⟨hre,hI⟩ := firstMode_endpoint_model_transverse_budget upper hρ Q.c₁_pos Q.C₁_pos hsmall hExit₀ l hl
-  have hRad := (modelSupport_slit_radius upper hρ Q.c₁_pos Q.C₁_pos hsmall hExit₀ hExit hEnd l hl).2.2
+  obtain ⟨hre,hI⟩ := firstMode_endpoint_model_transverse_budget upper hρ Q.c₁_pos hCp hsmall hExit₀ l hl
+  have hRad := (modelSupport_slit_radius upper hρ Q.c₁_pos hCp hsmall hExit₀ hExit hEnd l hl).2.2
   have hre' : -rEnd ≤ l.re := by
     have hh := (Complex.abs_re_le_norm l).trans hRad
     rw [abs_of_nonpos hre] at hh
