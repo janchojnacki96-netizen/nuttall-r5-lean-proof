@@ -13,11 +13,12 @@ theorem firstMode_circle_d9_probes_of_whole_side_limits
     {E : Bool → CauchyLensEndpointAssemblyData} {N : D10NativeParentFamily}
     {R : D8StoppedArcRefinement N} {V : Type*} [TopologicalSpace V]
     (circle : Bool → ℝ) (kind : Bool → D8StoppedLipParent → D8StoppedContinuationDirection)
-    (tip : Bool) (cell : Fin 24) (s : ℝ) (H : ℂ → V) (Hin Hout : V)
+    (tip : Bool) (cell : Fin 24)
+    (child : Fin (d8StoppedArcParents E N R (Sum.inl (tip,.inl cell))).count) (s : ℝ) (H : ℂ → V) (Hin Hout : V)
     (hCircle : circle tip = 1 ∨ circle tip = -1)
     (hi : Tendsto H (𝓝[{z | ‖z-(E tip).chart.tip‖<(E tip).ρ}] ((E tip).point (.inl cell) s)) (𝓝 Hin))
     (ho : Tendsto H (𝓝[{z | (E tip).ρ<‖z-(E tip).chart.tip‖}] ((E tip).point (.inl cell) s)) (𝓝 Hout)) :
-    let i : D8StoppedArcIndex E N R := ⟨Sum.inl (tip,.inl cell),0⟩
+    let i : D8StoppedArcIndex E N R := ⟨Sum.inl (tip,.inl cell),child⟩
     ∀ τ : ℝ, τ=1 ∨ τ= -1 →
       Tendsto (fun h => H (d10StoppedProbe circle kind τ h i s))
         (𝓝[>] (0:ℝ)) (𝓝 (if circle tip*τ=1 then Hin else Hout)) := by
