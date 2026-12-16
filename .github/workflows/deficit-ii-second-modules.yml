@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C166 circle L2 on nonreal complement of exact augmented carrier
-            module: Nuttall.DeficitIIFirstModeD9CircleBankLpAugmented
-            declarations: Nuttall.DeficitII.firstMode_native_circle_H_banks_memLp_off_augmented
+          - lane: B268 Borel measurable actual augmented carrier
+            module: Nuttall.DeficitIIFirstModeRefinedAugmentedCarrierMeasurable
+            declarations: Nuttall.DeficitII.firstMode_refined_augmented_carrier_measurable
     steps:
       - uses: actions/checkout@v4
         with:
