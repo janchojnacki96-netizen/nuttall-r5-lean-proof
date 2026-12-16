@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B249 physical lower circle factors with actual signed chart reflection
-            module: Nuttall.DeficitIIFirstModeLowerCircleActualCommonGerms
-            declarations: Nuttall.DeficitII.firstMode_lower_circle_commonRow_and_parametrix_from_actual_guards
+          - lane: B250 literal native upper circle trace from actual physical germs
+            module: Nuttall.DeficitIIFirstModeUpperCircleActualNativeTrace
+            declarations: Nuttall.DeficitII.firstMode_upper_circle_literal_trace_from_actual_germs
     steps:
       - uses: actions/checkout@v4
         with:
