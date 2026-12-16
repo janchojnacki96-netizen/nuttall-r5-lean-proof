@@ -62,10 +62,10 @@ theorem firstMode_fixed_lens_rows_local_caps_of_physical_Y2
   have hSc := hzG false
   have hE : ‖E z‖ ≤ max Ap 0 := by
     apply le_trans _ (le_max_left Ap 0)
-    simpa only [E,physicalMellinOuterExponential,if_false,Bool.false_eq_true] using hSc.2.1
+    simpa only [E,physicalMellinOuterExponential,Complex.ofReal_natCast,rootSheet,if_false,Bool.false_eq_true] using hSc.2.1
   have hEi : ‖(E z)⁻¹‖ ≤ max Am 0 := by
     apply le_trans _ (le_max_left Am 0)
-    simpa only [E,physicalMellinOuterExponential,if_false,Bool.false_eq_true,Complex.exp_neg] using hSc.1
+    simpa only [E,physicalMellinOuterExponential,Complex.ofReal_natCast,rootSheet,if_false,Bool.false_eq_true,Complex.exp_neg] using hSc.1
   have hφ : ‖φ z‖ ≤ max Φ 0 := by
     apply le_trans _ (le_max_left Φ 0)
     simpa only [φ,if_false,Bool.false_eq_true] using hSc.2.2.2
@@ -92,7 +92,7 @@ theorem firstMode_fixed_lens_rows_local_caps_of_physical_Y2
   change ‖P z/E z+Y z*E z*physicalSLensCoefficient tag q (f z) (φ z)‖+‖Y z*E z‖ ≤ B
   calc
     _  ≤  (‖P z/E z‖+‖Y z*E z*physicalSLensCoefficient tag q (f z) (φ z)‖)+‖Y z*E z‖ :=
-      add_le_add_right (norm_add_le _ _) _
+      add_le_add (norm_add_le _ _) le_rfl
     _  ≤  B := by
       rw [norm_mul]
       exact add_le_add (add_le_add h₀ (mul_le_mul hT hW (norm_nonneg _) (by dsimp [T]; positivity))) hT
