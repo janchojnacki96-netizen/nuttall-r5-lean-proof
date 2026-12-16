@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C154 shared local far majorant with measurable bank entry
-            module: Nuttall.DeficitIIFirstModeD9NativeRayBankLp
-            declarations: Nuttall.DeficitII.firstMode_native_ray_majorant_of_local_bound_and_far_decay Nuttall.DeficitII.firstMode_native_ray_bank_memLp_of_local_bound_and_far_decay Nuttall.DeficitII.firstMode_native_ray_measurable_bank_memLp_of_local_bound_and_far_decay
+          - lane: B262 actual outer Hilbert banks continuous on whole open ray
+            module: Nuttall.DeficitIIFirstModeD9ContinuousOuterRayBanks
+            declarations: Nuttall.DeficitII.firstMode_vertical_outer_banks_continuous_on_native_ray
     steps:
       - uses: actions/checkout@v4
         with:
