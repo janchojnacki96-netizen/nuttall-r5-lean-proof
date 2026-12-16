@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B253 actual local graph and physical guards almost everywhere
-            module: Nuttall.DeficitIIFirstModeCircleActualRegularGraphAE
-            declarations: Nuttall.DeficitII.firstMode_native_circle_ae_local_graph_and_physical_guards
+          - lane: B254 native upper circle traces almost everywhere
+            module: Nuttall.DeficitIIFirstModeUpperCircleActualNativeTraceAE
+            declarations: Nuttall.DeficitII.firstMode_upper_circle_literal_trace_from_actual_germs_ae
+          - lane: B255 native lower circle traces almost everywhere
+            module: Nuttall.DeficitIIFirstModeLowerCircleActualNativeTraceAE
+            declarations: Nuttall.DeficitII.firstMode_lower_circle_literal_trace_from_actual_germs_ae
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,6 +53,7 @@ jobs:
           key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
+            deficit-ii-leaf-v1-Linux-X64-B253 actual local graph and physical guards almost everywhere-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-881eb93c0903f8dfd367f4c2904e25401b966c74
             deficit-ii-leaf-v1-Linux-X64-B245 ordinary selected circle lens row and reflected Airy germ-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-17c09ba2f6585fc239b6b66f342e2255f056b5cb
             deficit-ii-leaf-v1-Linux-X64-B244 physical continuous Airy value on native upper circle-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-cebe45838c24887a93c653bcbd01b1a128c7baf5
             deficit-ii-leaf-v1-Linux-X64-B243 analytic first-mode Airy germ on exact circle-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-d42f18da3bdef7e0485a23086c8739cf72ed3d76
