@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B228 real exterior outside augmented stopped carrier
-            module: Nuttall.DeficitIIFirstModeAugmentedRealExterior
-            declarations: Nuttall.DeficitII.firstMode_eventually_real_off_augmented_stopped_carrier
+          - lane: B229 native normal probes off the augmented carrier
+            module: Nuttall.DeficitIIFirstModeAugmentedNormalProbes
+            declarations: Nuttall.DeficitII.firstMode_normal_probes_miss_larger_carrier
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +52,7 @@ jobs:
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
             deficit-ii-leaf-v1-Linux-X64-B227 exact clipped old cut on stopped charts-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-f5293aee5993182c2c33069aba2be285bdbd4c0e
             deficit-ii-leaf-v1-Linux-X64-B226 whole nonreal atlas without row-degree match-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-baf4fc8e64aaa50f9649c57cca769056a4bba2a0
+            deficit-ii-leaf-v1-Linux-X64-B228 real exterior outside augmented stopped carrier-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-e4ed7048ced94167a986646351016d9463e97aae
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-Z-${{ hashFiles('lean-toolchain','lakefile.toml') }}-4e254478f3667324bfcff19775f86379f821089d
       - name: Download exact compiled Mathlib
         run: |
