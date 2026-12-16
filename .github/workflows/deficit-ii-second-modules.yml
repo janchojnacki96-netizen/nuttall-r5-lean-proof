@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B256 exact signed physical ray probes
-            module: Nuttall.DeficitIIFirstModeD9NativeRayExactProbe
-            declarations: Nuttall.DeficitII.firstMode_native_ray_probe_cartPoint Nuttall.DeficitII.firstMode_native_ray_probe_off_original_source_and_real
+          - lane: B257 exact point banks on both native rays
+            module: Nuttall.DeficitIIFirstModeD9NativeRayPointBanks
+            declarations: Nuttall.DeficitII.firstMode_native_ray_literal_point_banks
     steps:
       - uses: actions/checkout@v4
         with:
