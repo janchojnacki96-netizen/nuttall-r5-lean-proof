@@ -3,8 +3,8 @@ import Nuttall.DeficitIIFirstModeCircleRadialBanksFromSorted
 import Nuttall.DeficitIIFirstModeNativeCircleD9Probes
 
 namespace Nuttall.DeficitII
-open Complex Set Filter Metric Nuttall.DeficitI TruncatedDeformation LowerEndpointGraph CurvedRoot OuterReflection LensCommonCollar LensHorizontalOverlap SzegoLocalTubeBound Airy Airy.Saddle
-open scoped Topology Matrix BigOperators
+open Complex Set Filter Metric MeasureTheory Nuttall.DeficitI TruncatedDeformation LowerEndpointGraph CurvedRoot OuterReflection LensCommonCollar LensHorizontalOverlap SzegoLocalTubeBound Airy Airy.Saddle
+open scoped Topology Matrix BigOperators ComplexConjugate
 noncomputable section
 
 set_option maxHeartbeats 4500000 in

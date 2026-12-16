@@ -14,10 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B239 lower right actual signed circle banks
+          - lane: B239R lower right actual signed circle banks
             module: Nuttall.DeficitIIFirstModeLowerRightCircleNativeTrace
             declarations: Nuttall.DeficitII.firstMode_lower_right_circle_literal_native_trace
-          - lane: B240 lower left actual signed circle banks
+          - lane: B240R lower left actual signed circle banks
             module: Nuttall.DeficitIIFirstModeLowerLeftCircleNativeTrace
             declarations: Nuttall.DeficitII.firstMode_lower_left_circle_literal_native_trace
     steps:
@@ -53,6 +53,7 @@ jobs:
           key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
+            deficit-ii-leaf-v1-Linux-X64-B237R explicit upper-right height filter-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-06fd96bd0d5e7ac54b3af960617a5bb5b22b3ca6
             deficit-ii-leaf-v1-Linux-X64-B229R typed positive normal limit-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-11b475f6306691c582227c156aa12229a589143e
             deficit-ii-leaf-v1-Linux-X64-B230S indexed compact exceptions-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-b609839d3d7a76154879ee58f77b6b28dd1762f0
             deficit-ii-leaf-v1-Linux-X64-B231 finite sector contacts for two scales-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-bf5795f9ea2556e2a6e5eee748698609a84f7338
