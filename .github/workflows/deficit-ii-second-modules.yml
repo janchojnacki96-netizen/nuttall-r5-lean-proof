@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C144 actual oriented circle jump measurability
-            module: Nuttall.DeficitIIFirstModeD9NativeCircleJumpMeasurable
-            declarations: Nuttall.DeficitII.firstMode_native_circle_jump_aestronglyMeasurable
+          - lane: C145 actual circle exceptional set avoided almost everywhere
+            module: Nuttall.DeficitIIFirstModeD9NativeCircleJumpPhysicalAE
+            declarations: Nuttall.DeficitII.firstMode_native_circle_jump_aestronglyMeasurable_of_physical_germs
     steps:
       - uses: actions/checkout@v4
         with:
