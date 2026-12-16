@@ -54,14 +54,16 @@ theorem firstModeY₂_local_envelope_off_source_at_nontip
         firstMode_vertical_Y₂_ordinary_banks (t:=y-b) c true hb hd (sub_pos.mpr hy) hχ hEnds hI
       have he : b+(y-b)=y := by ring
       exact firstMode_local_norm_envelope_of_two_whole_side_limits
-        (by simpa only [if_true,he] using hL)
-        (by simpa only [if_true,he] using hR) hCover
+        (H:=Y) (L:={z : ℂ | z.re<a}) (R:={z : ℂ | a<z.re})
+        (by simpa only [Y,if_true,he] using hL)
+        (by simpa only [Y,if_true,he] using hR) hCover
     · obtain ⟨L,R,hL,hR,_⟩ :=
         firstMode_vertical_Y₂_ordinary_banks (t:= -b-y) c false hb hd (sub_pos.mpr hy) hχ hEnds hI
       have he : -b-(-b-y)=y := by ring
       exact firstMode_local_norm_envelope_of_two_whole_side_limits
-        (by simpa only [Bool.false_eq_true,if_false,he] using hL)
-        (by simpa only [Bool.false_eq_true,if_false,he] using hR) hCover
+        (H:=Y) (L:={z : ℂ | z.re<a}) (R:={z : ℂ | a<z.re})
+        (by simpa only [Y,Bool.false_eq_true,if_false,he] using hL)
+        (by simpa only [Y,Bool.false_eq_true,if_false,he] using hR) hCover
   by_cases hw : w∈src
   · rw [show src=range (physicalMomentPoint a b χ) from rfl,physicalMomentPoint_range_eq hEnds] at hw
     rcases hw with hk|hr

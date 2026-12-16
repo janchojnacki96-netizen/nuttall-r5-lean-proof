@@ -17,6 +17,9 @@ jobs:
           - lane: B265 exact first mode Y2 ambient envelope at every non-tip source case
             module: Nuttall.DeficitIIFirstModeD9Y2NontipEnvelope
             declarations: Nuttall.DeficitII.firstModeY₂_local_envelope_off_source_at_nontip
+          - lane: C159 exact small endpoint circle slit and nontip geometry
+            module: Nuttall.DeficitIIFirstModeD9SmallCircleSlitGuards
+            declarations: Nuttall.DeficitII.firstMode_small_endpoint_sphere_slit_and_nontip
     steps:
       - uses: actions/checkout@v4
         with:
