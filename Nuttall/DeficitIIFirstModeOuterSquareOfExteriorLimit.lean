@@ -37,7 +37,7 @@ theorem firstMode_outer_square_conditions_of_exterior_limit
     filter_upwards [he 1 zero_lt_one] with z hz hs
     calc
       ‖H z‖ ≤ ‖H z-v‖+‖v‖ := by simpa only [sub_add_cancel] using norm_add_le (H z-v) v
-      _ ≤ 1+‖v‖ := add_le_add_right (hz hs) _
+      _ ≤ 1+‖v‖ := add_le_add (hz hs) le_rfl
   constructor
   · exact firstMode_outer_square_flux_tendsto_zero_of_small (fun z => H z-v) pole HK hEnds he
   · apply firstMode_outer_square_intervalIntegrable H pole (1+‖v‖) HK hEnds hB

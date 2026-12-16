@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B217 signed endpoint transverse width
-            module: Nuttall.DeficitIIFirstModeEndpointHeightMarginFromTransverseWidth
-            declarations: Nuttall.DeficitII.firstMode_signed_axis_remaining_height Nuttall.DeficitII.firstMode_signed_axis_height_drop Nuttall.DeficitII.firstMode_endpoint_before_axis_of_transverse_width
+          - lane: C118 actual outer terms from one exterior limit
+            module: Nuttall.DeficitIIFirstModeOuterSquareOfExteriorLimit
+            declarations: Nuttall.DeficitII.firstMode_outer_square_conditions_of_exterior_limit
     steps:
       - uses: actions/checkout@v4
         with:
