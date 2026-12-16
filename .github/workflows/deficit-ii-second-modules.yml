@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C164 uniform full stopped row on actual circle probes
-            module: Nuttall.DeficitIIFirstModeD9NativeCircleHUniformBound
-            declarations: Nuttall.DeficitII.firstMode_native_circle_H_probes_uniform
+          - lane: C165 L2 banks from full physical circle probe control
+            module: Nuttall.DeficitIIFirstModeD9NativeCircleBankLp
+            declarations: Nuttall.DeficitII.firstMode_native_circle_H_banks_memLp
     steps:
       - uses: actions/checkout@v4
         with:
