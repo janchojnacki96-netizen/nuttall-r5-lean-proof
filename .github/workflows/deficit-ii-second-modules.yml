@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B232 actual carrier normal probes
+          - lane: B232R actual contour type scope
             module: Nuttall.DeficitIIFirstModeAugmentedPhysicalProbes
             declarations: Nuttall.DeficitII.firstMode_actual_augmented_normal_probes
-          - lane: C131 same jump bound for representation and D9
-            module: Nuttall.DeficitIIFirstModeHomogeneousJumpBudget
-            declarations: Nuttall.DeficitII.firstMode_homogeneous_jump_bound_of_d9_budget
     steps:
       - uses: actions/checkout@v4
         with:

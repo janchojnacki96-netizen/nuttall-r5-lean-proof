@@ -2,6 +2,7 @@ import Nuttall.DeficitIIFirstModeIndexedSectorContacts
 import Nuttall.DeficitIIFirstModeAugmentedCompactExceptions
 import Nuttall.DeficitIIFirstModeAugmentedNormalProbes
 import Nuttall.DeficitID10ActualStoppedExteriorTail
+import Nuttall.DeficitID10ActualStoppedPointNonzero
 
 namespace Nuttall.DeficitII
 open Complex Set Filter MeasureTheory Nuttall.DeficitI CurvedRoot
