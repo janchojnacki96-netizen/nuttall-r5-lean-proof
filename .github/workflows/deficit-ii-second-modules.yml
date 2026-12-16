@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B227 exact clipped old cut on stopped charts
-            module: Nuttall.DeficitIIFirstModeStoppedInsideCutAxes
-            declarations: Nuttall.DeficitII.firstMode_stopped_inside_cut_axis_of_same_chart Nuttall.DeficitII.firstMode_stopped_inside_cut_axes_of_signed_charts
+          - lane: C128 homogeneous row outer square conditions
+            module: Nuttall.DeficitIIFirstModeHomogeneousOuterSquare
+            declarations: Nuttall.DeficitII.firstMode_homogeneous_outer_square_conditions
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +50,7 @@ jobs:
           key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
-            deficit-ii-leaf-v1-Linux-X64-B226 whole nonreal atlas without row-degree match-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-baf4fc8e64aaa50f9649c57cca769056a4bba2a0
+            deficit-ii-leaf-v1-Linux-X64-C127 canonical representation with analytic atlas-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-f79d777c7c533f7be179c200d0f6cedad023c8fa
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-Z-${{ hashFiles('lean-toolchain','lakefile.toml') }}-4e254478f3667324bfcff19775f86379f821089d
       - name: Download exact compiled Mathlib
         run: |
