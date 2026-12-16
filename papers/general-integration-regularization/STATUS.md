@@ -1,15 +1,20 @@
 # Ogólna teoria deficytu · stan badań
 
-**16 grudnia 2026 · po [Alfie XXIX](ALFA_XXIX.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
+**16 grudnia 2026 · po [Alfie XXXV](ALFA_XXXV.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
 
-> **G05–G07 · jedna waga.** Dla $f(t)=e^{ct^k}P(e^{bt^k})\exp(-a e^{bt^k})$ z $a,b>0$, $P>0$ na $[1,\infty)$ i ustalonym całkowitym $k\ge2$ mamy dwa niezależne projekty dowodów. [XXVII](ALFA_XXVII.md) i [XXVIII](ALFA_XXVIII.md) dają $m_f(r)\ge r-O_f(r/\log\log r)$. [XXVI](ALFA_XXVI.md) daje $m_f(r)\le(2-\eta_f)r$ dla pewnego $\eta_f>0$. Wynika z nich liniowy rząd wzrostu. Istnienie granicy ilorazu i jej wartość pozostają otwarte. [Certyfikat dla $e^{-e^{t^2}}$](verify_alfa_xxvii_r100.py) potwierdza osobno $m_f(100)\ge35$.
+> **G05–G07 · granice ilorazu $m_f(r)/r$ do niezależnego audytu.** Dla $f(t)=\exp(-\exp(t^k))$ przy ustalonym $k>0$ występują trzy różne przypadki. Dla $k=1$ nie trzeba całkować. Dla $k=2,3,\ldots$ granica wynosi 1 według [XXXII](ALFA_XXXII.md). Dla każdego niecałkowitego $k$ granica wynosi 2 według [XXXIV](ALFA_XXXIV.md). Nie zamieniamy granic w $k$ i $r$.
 >
-> **Sumy.** [XXIX](ALFA_XXIX.md) przenosi dolną granicę na dodatnie skończone sumy z G06 dla każdego ustalonego $k>0$ poza $k=1$. Dla opisanej w [XXV](ALFA_XXV.md) klasy z co najmniej dwiema wagami, ustalonym $k>1$ i analitycznością przy zerze mamy projekt dowodu $m_f(r)=X(r)+O_F(1)$ oraz $2r-m_f(r)\sim (2+\pi(k-1))r/(k\log r)$. Dodanie drugiego składnika może więc zmienić koszt o rząd $r$. Przy zachowaniu danych z (25.4) dodawanie dalszych składników zmienia go najwyżej o dwa całkowania od pewnego rzędu.
+> **Pełna theta.** [XXXV](ALFA_XXXV.md) daje $m_{\Phi(t^k)}(r)=2r+O_k(r/\log r)$ dla $2k\notin\mathbb Z$. Dla $2k$ całkowitego większego lub równego 3 [XXI](ALFA_XXI.md) i [XXV](ALFA_XXV.md) dają dokładniejszy wynik $m_f(r)=X(r)+O_F(1)$. Przypadki $k=1/2$ i $k=1$ mają osobne wcześniejsze argumenty. Certyfikaty minimów pełnej theta przy $k=3/2$ nadal kończą się na 218.
 >
-> **Pełna theta.** [XXI](ALFA_XXI.md) i [XXII](ALFA_XXII.md) obejmują H1–H3 i błąd testu brzegowego przy $k=3/2,5/2,\ldots$. [XXV](ALFA_XXV.md) obejmuje także całkowite $k\ge2$. Porównanie pary i pełnej theta z (25.4) dotyczy tylko tych całkowitych $k$. Certyfikaty minimów przy $k=3/2$ nadal kończą się na 218.
->
-> **Najbliższy krok** to sprawdzenie, czy dla jednej wagi można zejść do $m=(1+\xi)r+O(1)$ dla każdego ustalonego $0<\xi<1$. W XXVI trzeba wówczas objąć $1<p/q\le2/(1+\xi)$ przy $q=m/2$. Zacząć od granicznego łuku przy $\varepsilon\to0$, a osobno sprawdzić $\varepsilon$ oddzielone od zera. To cel badawczy. Jeśli się powiedzie, (27.1) da granicę 1. [Lista do niezależnego audytu](#audyt) pozostaje otwarta.
->
+> **Następny problem.** Ustalić znak i skalę $2r-m_f(r)$ w (34.1) i (35.1). Pierwszy test to pojedyncza waga przy $k=3/2$ i pełna theta przy $k=3/4$. W obu przypadkach pierwszy niecałkowity wykładnik wynosi $3/2$. Przy całkowitym $k\ge2$ dla pojedynczej wagi trzeba osobno zbadać $r-m_f(r)$ przy zlewaniu końców łuku z XXX. [Lista do niezależnego audytu](#audyt) pozostaje otwarta.
+
+| Przykład | Wynik i status |
+|---|---|
+| Jeden składnik z XXVI, całkowite $k\ge2$ | [XXVII](ALFA_XXVII.md) i [XXXII](ALFA_XXXII.md) dają $r-O_f(r/\log\log r)\le m_f(r)\le\lceil(1+\xi)r\rceil$ dla każdego ustalonego $0<\xi<1$ od pewnego rzędu. |
+| Dodanie drugiego składnika | W przykładzie [XXXII §4](ALFA_XXXII.md) przy $k=2$ i ustalonej dodatniej wadze dodanie drugiego składnika podwaja asymptotyczny koszt. Dla zgodnych danych (25.4) dodawanie dalszych składników zmienia koszt o najwyżej dwa całkowania od pewnego miejsca. |
+| Skończone sumy z XXXIV, niecałkowite $k>0$ | [XXXIII](ALFA_XXXIII.md) i [XXXIV](ALFA_XXXIV.md) dają $m_f(r)=2r+O_f(r/\log r)$ także dla pary theta. Zgodność granic pary i pełnej theta nie implikuje różnicy najwyżej dwóch. |
+| Dwa certyfikaty dla $\exp(-\exp(t^k))$ | Przy $k=2$ mamy [$m_f(100)\ge35$](verify_alfa_xxvii_r100.py). Przy $k=3/2$ mamy [$m_f(101)\ge199$](verify_alfa_xxxiv_r101.py). To osobne dolne granice, niezależne od dowodów asymptotycznych. |
+
 > **Koniec G07** wymaga zgodnych oszacowań z obu stron oraz kontroli błędu dla rzeczywistej liczby całkowań w każdej objętej wynikiem klasie funkcji.
 
 [Lista kroków](#kolejnosc) · [Kiedy kończymy](#koniec) · [Wyniki kontrolne](#zrodla)
@@ -27,10 +32,10 @@
 | [G02](README.md#g02) Kongruencja | Kongruencja i kryterium normowe do audytu. Granica dla ustalonego rzędu. | Wskazać dla każdej klasy, od jakiego miejsca osłona działa przy rosnących $r,m$. |
 | [G03](README.md#g03) Momenty | Do audytu są kryterium wariancyjne rzędu 2, testy wyższych rzędów i rekurencja Tody. | Dokończyć audyt indeksów oraz przejścia od samych momentów do pochodnych przy $m\le 2r-2$. |
 | [G04](README.md#g04) Istnienie | Dowód do audytu przenosi znak z ogona przy warunku na rangę. Są kontrprzykłady bez tego warunku. | Zestawić dla badanych rodzin hipotezy, zakres zastosowania i przypadki wyłączone. |
-| [G05](README.md#g05) Wzrost | Konstrukcje do audytu dają m.in. $m_f(r)=2r-2$ dla klasy szeregów z G05-E1a. Inne przykłady dają wzrost ponadliniowy lub brak granicy ilorazu. | W XXVI–XXVIII mamy dwie granice liniowe dla jednej wagi. Ustalić, czy ich współczynniki można zrównać. |
-| [G06](README.md#g06) Deformacje | Liniowa granica górna z G06.1 do audytu. [XXV §1](ALFA_XXV.md) podaje warunki na sumę, stopnie, zbieżność i analityczność w zerze, [XXVI](ALFA_XXVI.md) obejmuje pojedynczą wagę przy całkowitym $k\ge2$. | [XXIX](ALFA_XXIX.md) daje dolną granicę także dla niecałkowitych potęg skończonych sum. Zbadać drugą stronę, $k=1$ i zmienne parametry. Uniwersalna teza o różnicy do dwóch jest fałszywa. |
-| **[G07](README.md#g07) Deficyt** | [XVIII](ALFA_XVIII.md)–[XXII](ALFA_XXII.md) zawierają projekt dowodu H1–H3 i rozkład błędu dla pełnej theta przy ustalonych połówkach od $3/2$. [XXIII](ALFA_XXIII.md)–[XXVI](ALFA_XXVI.md) dają audyt wewnętrzny i porównanie klas z G06, w tym (25.2)–(25.4). Dla klasy wieloczynnikowej mamy równanie z XV. | Dla jednej wagi [XXVII](ALFA_XXVII.md) daje dolny współczynnik 1. Otwarta luka do górnego $2-\eta_f$. Pozostaje niezależny audyt i porównanie z XV, Nuttallem i Srą. |
-| [G08](README.md#g08) Minima | Certyfikaty dla theta i przykładów spoza niej, w tym (27.8) dla jednej wagi. Dla $\alpha=3/2$ od 219 do 230 mamy tylko dolne granice. | Ujednolicić odtwarzanie certyfikatów i test zgodności z [R5](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean). |
+| [G05](README.md#g05) Wzrost | Konstrukcje do audytu dają m.in. $m_f(r)=2r-2$ dla klasy szeregów z G05-E1a. Inne przykłady dają wzrost ponadliniowy lub brak granicy ilorazu. | Skontrolować niezależnie współczynnik 1 z XXXII i współczynnik 2 z XXXIV–XXXV. |
+| [G06](README.md#g06) Deformacje | Liniowa granica górna z G06.1 do audytu. [XXV §1](ALFA_XXV.md) podaje warunki na sumę, stopnie, zbieżność i analityczność w zerze, [XXXII](ALFA_XXXII.md) obejmuje pojedynczą wagę przy całkowitym $k\ge2$. [XXXIV](ALFA_XXXIV.md) i [XXXV](ALFA_XXXV.md) obejmują pierwszą niecałkowitą potęgę w zerze. | Zbadać $k=1$ z wielomianem i zmienne parametry. Uniwersalna teza o różnicy do dwóch jest fałszywa. |
+| **[G07](README.md#g07) Deficyt** | [XVIII](ALFA_XVIII.md)–[XXII](ALFA_XXII.md) zawierają projekt dowodu H1–H3 i rozkład błędu dla pełnej theta przy ustalonych połówkach od $3/2$. [XXIII](ALFA_XXIII.md)–[XXVI](ALFA_XXVI.md) dają audyt wewnętrzny i porównanie klas z G06, w tym (25.2)–(25.4). Dla klasy wieloczynnikowej mamy równanie z XV. | Dla XXXII i XXXIV–XXXV ustalić znak i główny wyraz poprawki względem otrzymanej granicy. Pozostaje niezależny audyt i porównanie z XV, Nuttallem i Srą. |
+| [G08](README.md#g08) Minima | Certyfikaty dla theta i przykładów spoza niej, w tym (27.8) i (34.6) dla jednej wagi. Dla $\alpha=3/2$ od 219 do 230 mamy tylko dolne granice. | Ujednolicić odtwarzanie certyfikatów i test zgodności z [R5](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean). |
 | [G09](README.md#g09) Audyt i Lean | Są testy algebraiczne i przedziałowe oraz wykazy zależności w notatkach. | Nadać twierdzeniom wspólne identyfikatory, powiązać źródła i testy. Formalizację tej teorii zacząć od G00.1 i G02.1. |
 | [G10](README.md#g10) Publikacja | Wstępne porównania z literaturą. | Dokończyć przegląd i złożyć tekst według twierdzeń, z osobną listą ograniczeń. |
 | [G11](README.md#g11) Kolejność | Plan wyznacza kolejność prac. Ta strona pokazuje aktualny etap. | Po każdym etapie aktualizować wyniki, otwarte pytania i następny krok. |
@@ -57,8 +62,13 @@ Zaznaczenie oznacza wykonanie opisanej czynności. Przygotowanie dowodu warunkow
 - [x] **Jedna waga, dolna granica.** [XXVII](ALFA_XXVII.md) wymusza co najmniej $r$ zmian znaku jednej kombinacji pochodnych. [XXVIII](ALFA_XXVIII.md) kontroluje koszt interpolacji na początku. To daje (27.1) niezależnie od górnej granicy.
 - [x] **Skończone sumy.** [XXIX](ALFA_XXIX.md) oddziela przypadek całkowity od różnicy po obrocie wokół zera. (29.1) obejmuje także $0<k<1$. Nie przenosi się go tym dowodem na nieskończoną sumę theta.
 - [x] **Świadek G08.** [XXVII §5](ALFA_XXVII.md) i [weryfikator](verify_alfa_xxvii_r100.py) wykluczają poziom 34 w rzędzie 100 dla $f(t)=\exp(-\exp(t^2))$.
-- [ ] **Czy współczynnik jednej wagi wynosi 1?** Dla $1<\lambda=p/q<2$ przy $\varepsilon=0$ równania końców XVIII §1 dają $a=2(1-\lambda)$, $b=2\sqrt{\lambda(2-\lambda)}$. Sprawdzić poziomicę, drogę do siodła i osłonę pełnej transformaty przy ujemnym $a$ oddzielonym od zera. (26.2) pokrywa tylko granicę $\lambda\to1$. W drugim reżimie sprawdzić osobno konstrukcję XXI przy $\varepsilon$ oddzielonym od zera.
-- [ ] **Niezależna weryfikacja XVIII–XXIX.** Sprawdzić dowody na rzeczywistych drogach według listy niżej. Osobno zaznaczyć poprawki i ich wpływ na każdy wniosek.
+- [x] **Współczynnik 1.** [XXX](ALFA_XXX.md) daje geometrię przy $1<\lim p/q<2$, [XXXI](ALFA_XXXI.md) kontroluje ucięcie Taylora, [XXXII](ALFA_XXXII.md) przedłużenie wymierne i złożenie z (27.1).
+- [x] **Współczynnik 2 dla skończonych sum.** [XXXIII](ALFA_XXXIII.md) wymusza zły znak przy pierwszej niecałkowitej potędze, nawet gdy znikają wcześniejsze wyznaczniki. [XXXIV](ALFA_XXXIV.md) daje niezależny zakres dodatni (34.2) i dwustronne oszacowanie przy niecałkowitym $k$.
+- [x] **Pełna theta i szeregi.** [XXXV](ALFA_XXXV.md) sprawdza osłony sum oraz znak $\Phi''(0)$. Przesłankę (35.2) dla pełnej theta spełniają dokładnie $k>0$ z $2k\notin\mathbb Z$.
+- [x] **Świadek G08.** [XXXIV §4](ALFA_XXXIV.md) i [weryfikator](verify_alfa_xxxiv_r101.py) wykluczają poziom 198 w rzędzie 101 dla jednej wagi przy $k=3/2$.
+- [ ] **Pasmo przy $p/q=1$.** W XXXIV zastąpić (34.3) przez ograniczone $(1-p/q)\log q$ i sprawdzić, kiedy wkład początku półosi zmienia znak. Ustalić, czy występuje niezerowy wyraz skali $r/\log r$.
+- [ ] **Pasmo przy $p/q=2$.** Dla jednej wagi przy całkowitym $k\ge2$ kontrolować łącznie $b\to0$, $\arg A\to\pi$ i zanik zapasu w (30.8). Ustalić, po której stronie $r$ wypada minimum.
+- [ ] **Niezależna weryfikacja XVIII–XXXV.** Sprawdzić dowody na rzeczywistych drogach według listy niżej. Osobno zaznaczyć poprawki i ich wpływ na każdy wniosek.
 - [ ] **Porównanie klas.** Zestawić parametry, skalę i resztę z Alfą XV, przypadkiem Nuttalla oraz [projektem Sry #240](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/240). Dla Sry sprawdzić obie strony oszacowania z etapu 72 i zależności późniejszych poprawek.
 - [ ] **Dokładniejsze statystyki.** Sprawdzić odrębne argumenty XVII dla częstości $g(r)=h$ i rozkładu wspólnego. Błąd z (22.1) jest za duży do ustalenia współczynnika przy $g(r)=0$.
 
@@ -79,8 +89,12 @@ Zaznaczenia powyżej dotyczą zapisania argumentów. Każdy z poniższych punkt�
 | [XXVII](ALFA_XXVII.md), argument dla słabego znaku, dwa przedziały i porównanie (27.7) przy $n=\lceil A r/\log\log r\rceil$. | Dolny współczynnik 1. Dla (27.8) potrzebny jest tylko lemat XXVII.2, niezależność w §5 i arytmetyka przedziałowa. |
 | [XXVIII](ALFA_XXVIII.md), jednostajność (28.2)–(28.7), odstępy częstotliwości i kolejność wyboru $M,R$. | Osłona interpolacji (27.3) przy całkowitym $k\ge2$. |
 | [XXIX](ALFA_XXIX.md), droga na kolejnej gałęzi, wniesienie pochodnych przed zwinięciem okręgu, (29.4) i znaki pierwszej wagi. | Zakres (29.1) dla skończonych sum. |
+| [XXX](ALFA_XXX.md), gałąź (30.4), pochodna radialna, kąt karty oraz (30.8). [XXXI](ALFA_XXXI.md), dokładne momenty, spadek w (31.4) i błędy (31.8). | Przypadek $\varepsilon\to0$ przy $1<\lim p/q<2$. Szczególnie ważne jest rozdzielenie błędu względnego na krótkich wyjściach od osłony po normalizacji na pozostałej części. |
+| [XXXII](ALFA_XXXII.md), odwrócenie po przedłużeniu (32.4), obrót promienia oraz kolejność wyboru $V,D,B_*$. | Powrót do wszystkich $t$ w (32.2) i granica 1. |
+| [XXXIII](ALFA_XXXIII.md), obie możliwości dla $R_j$, odwrócenie bloku $A$ i rzędy w (33.6). | Dowód dolny przy niezerowej potędze niecałkowitej. Dotyczy też przypadków z zerem poprzedniego wrońskianu. |
+| [XXXIV](ALFA_XXXIV.md), test Tody przy $k<1$, zmiana początku, zanik na obu pionach. [XXXV](ALFA_XXXV.md), zbieżność na pasach i pierwszy wyraz w zerze. | (34.2) potrzebne jest po obu stronach (34.1) i (35.1). Niezależny certyfikat (34.6) używa tylko §4 i ogólnych własności $SR_r$. |
 
-**Odtwarzanie kontroli.** W katalogu tej strony uruchomić polecenia w Pythonie 3 bez opcji optymalizacji. Do pierwszych trzech potrzebne są mpmath i SymPy. Czwarty wymaga tylko mpmath. Ostatnie korzysta wyłącznie z arytmetyki całkowitej.
+**Odtwarzanie kontroli.** W katalogu tej strony uruchomić polecenia w Pythonie 3 bez opcji optymalizacji. Do pierwszych trzech potrzebne są mpmath i SymPy. Czwarty i szósty wymagają mpmath, siódmy SymPy. Piąty używa tylko liczb całkowitych. Ósmy korzysta z mpmath do zaproponowania mnożnika i sprawdza nierówności w arytmetyce całkowitej.
 
 ~~~bash
 python3 check_alfa_xviii.py
@@ -88,11 +102,16 @@ python3 check_alfa_xix_xxii.py
 python3 check_alfa_xxiii_xxvi.py
 python3 check_alfa_xxvii_xxix.py
 python3 verify_alfa_xxvii_r100.py
+python3 check_alfa_xxx_xxxii.py
+python3 check_alfa_xxxiii_xxxv.py
+python3 verify_alfa_xxxiv_r101.py
 ~~~
 
 Drugi skrypt sprawdza m.in. porównawczą krzywą skalarną $\Re C(A)=0$ dla $k=3/2,5/2$, całkę na promieniu, orientacje łączników na przykładzie meromorficznym, cztery skoki Airy'ego, model z dokładnymi momentami przy zerowych parametrach, współczynnik H3, 51 054 kombinacje zaokrągleń i przepływ (22.5) dla $i=1,\ldots,4$. Trzeci sprawdza orientacje i znaki, oszacowanie na przykładzie dwóch bliskich łuków, całkę (24.1), cztery zestawy parametrów dla (24.3) i (25.5), współczynniki (25.8) oraz odejmowanie wielomianu dla $\exp(-\exp(t^2))$ i cztery momenty na ukośnych półprostych dla jawnej transformaty. Są to kontrole rachunkowe. Nie dostarczają progu asymptotycznego ani certyfikatu znaków pełnej theta.
 
-Czwarty skrypt porównuje (27.6) z rekurencją Taylora, sprawdza orientację i skalę (28.5) oraz przejście na drugi brzeg w (29.4). Dla przykładowych sum skończonych przy $r=2000,20000$ wąskie okno $h=0{,}35$ jeszcze nie oddziela pojedynczej częstotliwości. Przy $h=1$ kontrolowana jest już suma modułów pozostałych wkładów. To pokazuje ograniczenie prób wyznaczenia progu z samej asymptotyki. Ostatni skrypt potwierdza 100 ścisłych zmian znaku w 101 punktach dla (27.8). Nie daje górnej granicy w tym rzędzie.
+Czwarty skrypt porównuje (27.6) z rekurencją Taylora, sprawdza orientację i skalę (28.5) oraz przejście na drugi brzeg w (29.4). Dla przykładowych sum skończonych przy $r=2000,20000$ wąskie okno $h=0{,}35$ jeszcze nie oddziela pojedynczej częstotliwości. Przy $h=1$ kontrolowana jest już suma modułów pozostałych wkładów. To pokazuje ograniczenie prób wyznaczenia progu z samej asymptotyki. Piąty skrypt potwierdza 100 ścisłych zmian znaku w 101 punktach dla (27.8). Nie daje górnej granicy w tym rzędzie.
+
+Szósty skrypt porównuje (30.4) z całką Stieltjesa, odtwarza poziomicę, kontroluje (30.8), drogę siodłową i oba przedłużenia. Siódmy sprawdza 27 tożsamości silniowych, 20 przykładów lokalnych z obiema możliwościami dla ostatniego niezerowego minoru oraz m.in. wymierne osłony z XXXV §2. Ósmy potwierdza nieosobliwość bloku rozmiaru 100 przy $m=198$ w (34.6). Testy skończone nie weryfikują jednostajności granic.
 
 <a name="koniec"></a>
 ## Kiedy kończymy
@@ -111,7 +130,7 @@ Czwarty skrypt porównuje (27.6) z rekurencją Taylora, sprawdza orientację i s
 <details>
 <summary><strong>Wyniki kontrolne i źródła do audytu</strong></summary>
 
-W PR #241 są plan, mapa oraz Alfy XVIII–XXIX z testami. Części do XVII włącznie są odrębnymi notatkami projektu.
+W PR #241 są plan, mapa oraz Alfy XVIII–XXXV z testami. Części do XVII włącznie są odrębnymi notatkami projektu.
 
 | Źródło | Co odszukać |
 |---|---|
@@ -128,6 +147,8 @@ W PR #241 są plan, mapa oraz Alfy XVIII–XXIX z testami. Części do XVII wł�
 | [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md) | Uzupełnienia analityczne do XX.2, (19.4) oraz podziału XXI §1. |
 | [XXV](ALFA_XXV.md) i [XXVI](ALFA_XXVI.md) · [Testy](check_alfa_xxiii_xxvi.py) | Dwie podklasy G06. Różne mechanizmy górnej granicy. Dla $k=2$ przykład z jedną i dwiema wagami jest w XXVI §4. |
 | [XXVII](ALFA_XXVII.md), [XXVIII](ALFA_XXVIII.md) i [XXIX](ALFA_XXIX.md) · [Testy](check_alfa_xxvii_xxix.py) | Dolna granica przez interpolację i zmiany znaku. [Świadek rzędu 100](verify_alfa_xxvii_r100.py) dotyczy jednej wagi przy $k=2$. |
+| [XXX](ALFA_XXX.md), [XXXI](ALFA_XXXI.md) i [XXXII](ALFA_XXXII.md) · [Testy](check_alfa_xxx_xxxii.py) | Geometria dla $1<\lambda<2$ i współczynnik 1 dla pojedynczej wagi przy całkowitym $k\ge2$. |
+| [XXXIII](ALFA_XXXIII.md), [XXXIV](ALFA_XXXIV.md) i [XXXV](ALFA_XXXV.md) · [Testy](check_alfa_xxxiii_xxxv.py) | Wyraz niecałkowity przy zerze. Współczynnik 2 dla (34.1), (35.1) i [certyfikat dla $r=101$](verify_alfa_xxxiv_r101.py). |
 
 **Punkt do kontroli.** W tabeli 1–218 jest 6 trójek na 22 maksymalne bloki powtórzeń. Warunkowa granica z XVII, tw. 3a, wynosi około 85%. Nie znamy rzędu, od którego błąd przybliżenia jest mały.
 

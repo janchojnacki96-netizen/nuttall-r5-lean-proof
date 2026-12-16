@@ -255,6 +255,8 @@ Główny kandydat na metodę: przy $m\asymp r$ analizować miary z G03 metodą s
 
 **Cel specjalny:** zidentyfikować hipotezy $H(f)$, pod którymi można wykazać $C_f=2$, i sprawdzić, czy nie obejmują kontrprzykładów z G01. Liczby 2 nie traktować jako założenia.
 
+**Nowe klasy do audytu.** Dla pojedynczej wagi [XXXII](ALFA_XXXII.md) łączy niezależne granice z obu stron przy całkowitym $k\ge2$. [XXXIV](ALFA_XXXIV.md) i [XXXV](ALFA_XXXV.md) łączą dodatniość przed rozmiarem $m/2$ z przeszkodą w zerze dla funkcji mających niecałkowity wyraz w rozwinięciu. [Tabela w G07](#g07) rozdziela zakresy i dokładność wyników.
+
 **Kryterium ukończenia G05:** dla przynajmniej jednej nietrywialnej klasy uzyskać zgodne ograniczenia dolne i górne, z rozdzieleniem wyników warunkowych od bezwarunkowych.
 
 <a name="g06"></a>
@@ -323,6 +325,8 @@ Nie wolno wnioskować z twierdzenia dla każdego ustalonego $\alpha$, że progi 
 
 **Dolna granica dla skończonych sum.** [XXVII](ALFA_XXVII.md) i [XXVIII](ALFA_XXVIII.md) dają metodę przez zmiany znaku, niezależną od oszacowania górnego. [XXIX](ALFA_XXIX.md) rozszerza ją na każdy ustalony $k>0$ z wyjątkiem 1 i skończoną liczbę niezerowych składników o różnych parametrach zaniku, przy dodatniości sumy. Wynik wynosi $m_f(r)\ge r-O_f(r/\log\log r)$. Wykorzystuje analityczność na wnętrzu półosi. Dla niecałkowitych potęg używa dodatkowo zmiany wartości po obejściu zera. Nie przenosimy tej metody na nieskończony szereg theta.
 
+**Potęgi niecałkowite.** [XXXIII](ALFA_XXXIII.md) i [XXXIV](ALFA_XXXIV.md) dają mocniejszy projekt dowodu $m_f(r)=2r+O_f(r/\log r)$ dla skończonych sum przy każdym ustalonym niecałkowitym $k>0$. Kluczowy jest pierwszy wyraz niecałkowity przy zerze. [XXXV](ALFA_XXXV.md) przenosi wynik na szeregi spełniające tamtejsze osłony i (35.2), w szczególności na pełną theta dla $2k\notin\mathbb Z$. Gdy $2k$ jest całkowite, parzystość usuwa tę przesłankę dla pełnej theta.
+
 **Kryterium ukończenia G06:** wykazać, a nie założyć, które podklasy spełniają hipotezy G04–G05; odtworzyć wyniki theta przez podstawienie; oddzielić stałe zależne od funkcji od stałych uniwersalnych.
 
 <a name="g07"></a>
@@ -348,17 +352,20 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XXIX](ALFA_XXIX.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki.
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XXXV](ALFA_XXXV.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
-| Jeden składnik i całkowite $k\ge2$ | $1\le\liminf m_f(r)/r\le\limsup m_f(r)/r\le 2-\eta_f$ z pewnym $\eta_f>0$ przez (27.1) i (26.1). Istnienie granicy pozostaje otwarte. |
+| $f(t)=\exp(-\exp(t^k))$, $k=1$ | $m_f(r)=0$ dla każdego $r$ przez [G01](#g01). |
+| Jeden składnik i całkowite $k\ge2$ | $C_f=1$ przez [XXXII (32.1)](ALFA_XXXII.md), z granicami (32.2). Znak $r-m_f(r)$ pozostaje otwarty. |
+| Dodatnia suma skończenie wielu składników, także jednego, niecałkowite $k>0$ | $C_f=2$, $m_f(r)=2r+O_f(r/\log r)$ przez [XXXIV](ALFA_XXXIV.md). |
+| Pełna theta, $2k\notin\mathbb Z$, $k>0$ | $C_f=2$, $m_f(r)=2r+O_k(r/\log r)$ przez [XXXV](ALFA_XXXV.md). Wiodący wyraz deficytu pozostaje otwarty. |
 | Co najmniej dwa składniki z XXV | $C_f=2$, deficyt ma główny wyraz $(2+\pi(k-1))r/(k\log r)$. Równanie (25.6) z (25.1) daje dokładność $O_F(1)$. |
 | Zmiana drugiego parametru zaniku przy ustalonych $k,a_1$ | Różnica minimów rzędu $r/\log^2 r$ z jawnym współczynnikiem w XXV §5. |
 | Zmiana różnicy stopni albo efektywnej amplitudy przy ustalonych $k,a_1,a_2$ | Wzór (25.3) rozróżnia skale $\log^2 r$ i $\log r$. |
 | Zmiana dalszych składników przy zgodnych danych (25.4) | Różnica co do modułu najwyżej 2 od pewnego rzędu. Sama zgodność granicznych amplitud jest za słaba, zob. (25.8). |
 
-W szczególności (26.1) dotyczy pojedynczej wagi. Nie przenosimy stałej oszczędności procentowej na pełną theta. [Stan i następny krok](STATUS.md#kolejnosc) obejmują próbę obniżenia górnego współczynnika do 1 oraz niezależną kontrolę dowodów.
+Dla $\exp(-\exp(t^2))$ dodanie $b\exp(-4\exp(t^2))$ przy dowolnym **ustalonym** $b>0$ zmienia współczynnik z 1 na 2 według [XXXII (32.7)](ALFA_XXXII.md) i XXV. Dla pary i pełnej theta przy $k=3/2,5/2,\ldots$ obie granice wynoszą 2 przez różne mechanizmy. To daje osłonę różnicy $O_k(r/\log r)$, bez stałej granicy różnicy. [Stan i następny krok](STATUS.md#kolejnosc) obejmują ustalenie znaku i skali poprawek oraz niezależną kontrolę dowodów.
 
 **Test zgodności Sry.** W projekcie etapu 72 przy wcześniejszych przesłankach otrzymano, dla $L=\log\log r$, $y_0=\pi/(2\sqrt2)$,
 
@@ -389,7 +396,9 @@ $$
 
 Dokładne minimum znamy wtedy, gdy przedział zawiera dokładnie jedną liczbę całkowitą. Sama asymptotyka z błędem względnym dążącym do zera nie wystarcza do ustalenia zaokrąglenia.
 
-**Przykład spoza theta.** Dla $f(t)=\exp(-\exp(t^2))$ mamy $m_f(100)\ge35$. [XXVII §5](ALFA_XXVII.md) podaje przejście od 100 zmian znaku do ujemnego podpisanego minoru na poziomie 34. [Osobny weryfikator](verify_alfa_xxvii_r100.py) sprawdza 101 ścisłych nierówności w arytmetyce całkowitej. Dokładne minimum pozostaje otwarte.
+**Przykład z niecałkowitą potęgą.** Dla $f(t)=\exp(-\exp(t^{3/2}))$ mamy $m_f(101)\ge199$. [XXXIV §4](ALFA_XXXIV.md) i [weryfikator](verify_alfa_xxxiv_r101.py) łączą nieosobliwość bloku rozmiaru 100 ze znakiem rozbieżnej pochodnej. To dolna granica dla jednej wagi, niezależna od asymptotyki.
+
+**Przykład z potęgą całkowitą.** Dla $f(t)=\exp(-\exp(t^2))$ mamy $m_f(100)\ge35$. [XXVII §5](ALFA_XXVII.md) podaje przejście od 100 zmian znaku do ujemnego podpisanego minoru na poziomie 34. [Osobny weryfikator](verify_alfa_xxvii_r100.py) sprawdza 101 ścisłych nierówności w arytmetyce całkowitej. Dokładne minimum pozostaje otwarte.
 
 Metoda certyfikacji:
 
