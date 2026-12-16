@@ -32,15 +32,16 @@ theorem firstMode_circle_d9_traces_and_commonS_jump
   intro i x Hin Hout Hp Hm J Δ hi ho
   have h := firstMode_circle_d9_probes_of_whole_side_limits circle kind tip cell child s H Hin Hout
     hCircle hs hi ho
+  have hNeg : (-1:ℝ) ≠ 1 := by norm_num
   refine ⟨?_,?_,?_⟩
   · simpa only [mul_one,Hp] using h 1 (Or.inl rfl)
   · rcases hCircle with hc|hc
-    · simpa [hc,Hm] using h (-1) (Or.inr rfl)
-    · simpa [hc,Hm] using h (-1) (Or.inr rfl)
+    · simpa [hc,Hm,hNeg] using h (-1) (Or.inr rfl)
+    · simpa [hc,Hm,hNeg] using h (-1) (Or.inr rfl)
   · classical
     rcases hCircle with hc|hc
-    · simpa [Hp,Hm,Δ,J,hc,Hin,Hout] using firstModeCircle_commonS_D9_jump M P S true
-    · simpa [Hp,Hm,Δ,J,hc,Hin,Hout] using firstModeCircle_commonS_D9_jump M P S false
+    · simpa [Hp,Hm,Δ,J,hc,Hin,Hout,hNeg] using firstModeCircle_commonS_D9_jump M P S true
+    · simpa [Hp,Hm,Δ,J,hc,Hin,Hout,hNeg] using firstModeCircle_commonS_D9_jump M P S false
 
 end
 end Nuttall.DeficitII
