@@ -35,7 +35,7 @@ theorem firstMode_native_ray_probe_cartPoint
   rw [hTip,hRad,hOut]
   cases tip <;>
     simp [cartPoint] <;>
-    push_cast <;> ring
+    push_cast <;> ring_nf <;> simp [Complex.I_sq] <;> ring
 
 /-- Both genuine positive normal displacements leave the original
 source at any positive arclength point of either vertical ray. They

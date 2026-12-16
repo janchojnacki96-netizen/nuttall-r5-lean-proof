@@ -140,7 +140,9 @@ theorem firstMode_native_ray_literal_point_banks
     have hvy : v=y := le_antisymm hv.2 hv.1
     subst v
     rw [hTy,he,(G.E tip).analyticSource_tangent (.inr none)
-      (show s∈(G.E tip).support (.inr none) from hs),hOut tip]
+      (show s∈(G.E tip).support (.inr none) from hs)]
+    change (G.E tip).o.re = 0 * (G.E tip).o.im
+    rw [hOut tip]
     cases tip <;> simp
   obtain ⟨_,_,_,_,Hp,Hm,hJump,hBank⟩ :=
     firstMode_native_ray_band_normal_probes G D C hZ hTip hRad hOut hρ hSmall hPad hWidth
