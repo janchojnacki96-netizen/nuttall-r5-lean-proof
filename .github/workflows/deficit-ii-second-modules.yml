@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B230R scoped compact exceptions
+          - lane: B230S indexed compact exceptions
             module: Nuttall.DeficitIIFirstModeAugmentedCompactExceptions
             declarations: Nuttall.DeficitII.firstModeAugmentedExceptions_isClosed Nuttall.DeficitII.firstMode_augmented_carrier_subset_native_union_exceptions
     steps:

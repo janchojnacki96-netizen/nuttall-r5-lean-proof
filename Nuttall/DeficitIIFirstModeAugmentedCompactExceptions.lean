@@ -49,10 +49,7 @@ theorem firstMode_augmented_carrier_subset_native_union_exceptions
   have hSector (tip : Bool) (v : Option Bool)
       (h : z∈d8InternalAiryUnitAxis (D tip)
         (actualInternalAiryDirection (actualAuxAiryDirection v)) C₁ (E tip).ρ) :
-      z∈d8InternalAirySectorInterfaces (D tip) C₁ (E tip).ρ 
-
-end
-end Nuttall.DeficitII
+      z∈d8InternalAirySectorInterfaces (D tip) C₁ (E tip).ρ := by
     cases v with
     | none => exact Or.inl (Or.inl h)
     | some bank =>
