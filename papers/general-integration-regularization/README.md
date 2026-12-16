@@ -342,6 +342,8 @@ Badamy w kolejności:
 5. jawne oszacowania reszt dla rzeczywistego minimum, a nie wyłącznie dla modelu ciągłego;
 6. możliwe zmiany skali przy przejściu między klasami funkcji i reżimami parametrów.
 
+**Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Porównanie pozostałych klas jest otwarte.
+
 **Test zgodności Sry.** W projekcie etapu 72 przy wcześniejszych przesłankach otrzymano, dla $L=\log\log r$, $y_0=\pi/(2\sqrt2)$,
 
 $$
