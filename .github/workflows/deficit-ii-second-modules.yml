@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C122 far stopped row through the real level
-            module: Nuttall.DeficitIIFirstModeFarStoppedRowRealAnalytic
-            declarations: Nuttall.DeficitII.firstMode_stopped_far_analytic_real_off_source
+          - lane: C123 continuity on actual vertical walls
+            module: Nuttall.DeficitIIFirstModeOuterSquareVerticalContinuity
+            declarations: Nuttall.DeficitII.firstMode_stopped_vertical_walls_continuous
     steps:
       - uses: actions/checkout@v4
         with:
