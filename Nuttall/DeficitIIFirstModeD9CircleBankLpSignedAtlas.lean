@@ -113,7 +113,8 @@ theorem firstMode_native_circle_H_banks_memLp_of_signed_atlas
   have hC : ∀ t : Bool, 2*(if t then dhiU else dhiL) ≤ stop.Q.C₁ := by
     intro t; cases t
     · simpa only [Bool.false_eq_true,if_false] using hCL
-    · simpa only [if_true] using hCU : ρ≤stop.Q.R := by linarith only [hρ,hρR]
+    · simpa only [if_true] using hCU
+  have hrR : ρ≤stop.Q.R := by linarith only [hρ,hρR]
   have hrS : stop.Q.U*ρ≤stop.Q.S := by
     have hu0 : 0 ≤ stop.Q.U := stop.Q.U_pos.le
     exact (mul_le_mul_of_nonneg_left (show ρ≤2*ρ by linarith only [hρ]) hu0).trans hρS
