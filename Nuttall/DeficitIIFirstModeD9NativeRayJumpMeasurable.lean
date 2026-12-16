@@ -37,7 +37,7 @@ theorem firstMode_native_ray_jump_aestronglyMeasurable
     have hs0 : 0<s := hs
     have hb := HS.graph.height_pos
     have hY : (w s).im = if tip then b+(ε^8+s) else -b-(ε^8+s) := by
-      cases tip <;> simp [w,sideSign,exteriorPhaseRayPoint,Complex.mul_im] <;> ring
+      cases tip <;> simp [w,sideSign,exteriorPhaseRayPoint,Complex.mul_im, ← Complex.ofReal_pow] <;> ring
     have hIm : (w s).im ≠ 0 := by
       rw [hY]
       cases tip <;> simp only [Bool.false_eq_true,if_false,if_true] <;>

@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C149 uniform compact bound for ordinary banks
-            module: Nuttall.DeficitIIFirstModeD9OrdinaryBankCompactBound
-            declarations: Nuttall.DeficitII.firstMode_ordinary_bank_continuousOn_of_whole_side_limits Nuttall.DeficitII.firstMode_ordinary_bank_norm_bound_of_whole_side_limits
+          - lane: C148 exact vertical jump measurability
+            module: Nuttall.DeficitIIFirstModeD9NativeRayJumpMeasurable
+            declarations: Nuttall.DeficitII.firstMode_native_ray_jump_aestronglyMeasurable
     steps:
       - uses: actions/checkout@v4
         with:
