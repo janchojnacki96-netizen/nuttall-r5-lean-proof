@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B246R circle regular points avoid exact source and sectors
-            module: Nuttall.DeficitIIFirstModeCircleActualRegularAE
-            declarations: Nuttall.DeficitII.firstMode_native_circle_ae_off_source_and_internal
+          - lane: B247 signed circle chart and first-mode log guards
+            module: Nuttall.DeficitIIFirstModeCircleActualChartLogGuards
+            declarations: Nuttall.DeficitII.firstMode_circle_chart_and_log_guards
     steps:
       - uses: actions/checkout@v4
         with:
