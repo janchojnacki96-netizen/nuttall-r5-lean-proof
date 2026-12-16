@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C155 actual continuous entire ray bank in L2 from stopped decay
-            module: Nuttall.DeficitIIFirstModeD9PhysicalRayBankLp
-            declarations: Nuttall.DeficitII.firstMode_stopped_ray_measurable_bank_memLp_of_decay
-          - lane: B263 signed jump on independently selected native banks
-            module: Nuttall.DeficitIIFirstModeD9NativeRaySelectedBankJump
-            declarations: Nuttall.DeficitII.firstMode_native_ray_selected_banks_have_actual_jump
+          - lane: C156 complete ray L2 banks and exact signed jump under decay
+            module: Nuttall.DeficitIIFirstModeD9PhysicalRayL2Jump
+            declarations: Nuttall.DeficitII.firstMode_native_ray_L2_banks_with_actual_signed_jump
     steps:
       - uses: actions/checkout@v4
         with:
