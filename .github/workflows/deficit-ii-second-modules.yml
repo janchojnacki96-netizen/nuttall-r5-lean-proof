@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C125 canonical row from native jump bounds
-            module: Nuttall.DeficitIIFirstModeRawCDNativeJumpBounds
-            declarations: Nuttall.DeficitII.c125_canonical_raw_centered_rep_of_jump_bounds
+          - lane: B225 nonreal physical seam without phase degree
+            module: Nuttall.DeficitIIFirstModePhysicalSeamNonrealAnalytic
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_seam_analyticAt_nonreal Nuttall.DeficitII.firstMode_stopped_H_physical_seam_analyticAt_nonreal
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +50,7 @@ jobs:
           key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
-            deficit-ii-leaf-v1-Linux-X64-C124 canonical representation without wall assumptions-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-7bb093de8c0263bd0f0595251983d61a5d1c2db1
+            deficit-ii-leaf-v1-Linux-X64-B224 nonreal middle analytic independent of degree-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-50cbf4141583b2598bcc9e71cfe9e5a653bba34b
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-Z-${{ hashFiles('lean-toolchain','lakefile.toml') }}-4e254478f3667324bfcff19775f86379f821089d
       - name: Download exact compiled Mathlib
         run: |
