@@ -174,7 +174,7 @@ theorem firstModeOuterModelInv_analyticAt_signed
 
 /-- The actual prefactor is holomorphic
     wherever the B2 factors are analytic. -/
-private theorem firstModePrefactor_analyticAt_B18
+theorem firstModePrefactor_analyticAt_B18
     {d : ℝ} {w : ℂ}
     (hd : 0 < d)
     (hw : w ∈ Complex.slitPlane) :
