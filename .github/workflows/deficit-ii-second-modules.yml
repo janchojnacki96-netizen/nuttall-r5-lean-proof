@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B250 literal native upper circle trace from actual physical germs
-            module: Nuttall.DeficitIIFirstModeUpperCircleActualNativeTrace
-            declarations: Nuttall.DeficitII.firstMode_upper_circle_literal_trace_from_actual_germs
+          - lane: B251 literal native lower circle trace from actual physical germs
+            module: Nuttall.DeficitIIFirstModeLowerCircleActualNativeTrace
+            declarations: Nuttall.DeficitII.firstMode_lower_circle_literal_trace_from_actual_germs
     steps:
       - uses: actions/checkout@v4
         with:
