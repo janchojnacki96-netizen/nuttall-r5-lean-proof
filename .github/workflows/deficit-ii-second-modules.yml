@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B234S literal endpoint source normal by support equalities
-            module: Nuttall.DeficitIIFirstModeNativeCircleD9Probes
-            declarations: Nuttall.DeficitII.firstMode_circle_d9_probes_of_whole_side_limits
+          - lane: B235 oriented native circle trace and jump
+            module: Nuttall.DeficitIIFirstModeNativeCircleD9Jump
+            declarations: Nuttall.DeficitII.firstMode_circle_d9_traces_and_commonS_jump
     steps:
       - uses: actions/checkout@v4
         with:
