@@ -28,7 +28,7 @@ theorem firstMode_stopped_inside_cut_axes_of_signed_charts
     (D : ∀ tip : Bool, PhysicalEndpointInverseCertificate
       (E tip).chart.tip (L tip) Q.R Q.S (dlo tip) (dhi tip) Q.K)
     (C : ∀ tip : Bool, Chart Q (E tip).chart.tip
-      (F tip) (F₁ tip) (F₂ tip) (D tip).Z (D tip).Z₁ (sideSign tip))
+      (F tip) (F₁ tip) (F₂ tip) (D tip).Z (D tip).Z₁ (if tip then 1 else -1))
     (hTip : ∀ tip : Bool, (E tip).chart.tip = cartPoint a (if tip then b else -b))
     (hInverse : ∀ tip : Bool, (E tip).chart.Z = (D tip).Z)
     (hρ : ∀ tip : Bool, (E tip).ρ ∈ Ioc 0 Q.ρmax)
@@ -51,9 +51,8 @@ theorem firstMode_stopped_inside_cut_axes_of_signed_charts
     intro t ht
     rw [← hInverse tip]
     exact hAxis tip t ht
-  have hSign : sideSign tip = (if tip then (1:ℝ) else -1) := by cases tip <;> rfl
   exact firstMode_stopped_inside_cut_axis_of_same_chart Q tip (hTip tip) (D tip)
-    (by simpa only [hSign] using C tip) (hρ tip).1 (hMargin tip)
+    (C tip) (hρ tip).1 (hMargin tip)
     (hdhi tip) (hC tip) hRadius hK
 
 end
