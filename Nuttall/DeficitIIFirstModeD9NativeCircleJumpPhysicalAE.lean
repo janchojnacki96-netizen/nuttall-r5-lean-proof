@@ -63,6 +63,7 @@ theorem firstMode_native_circle_jump_aestronglyMeasurable_of_physical_germs
   apply firstMode_native_circle_jump_aestronglyMeasurable G HS tip reverse cell child good hMeas
   · intro w hw hc
     exact hw.2.1 (by
+      change w ∈ range (physicalMomentPoint a b χ)
       rw [physicalMomentPoint_range_eq hEnds]
       exact Or.inl hc)
   · intro w hw
