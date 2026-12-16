@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C135 actual endpoint interiors carry all native measure
-            module: Nuttall.DeficitIIFirstModeEndpointFrameAE
-            declarations: Nuttall.DeficitII.firstMode_native_frame_arc_ae_interior
+          - lane: ZB audit both exact Part I off-cut radius statements
+            module: Nuttall.DeficitILensEndpointOffCutSupport
+            declarations: Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut
     steps:
       - uses: actions/checkout@v4
         with:
