@@ -2,9 +2,10 @@ import Nuttall.DeficitIIFirstModeNativeRayClearance
 import Nuttall.DeficitIPhysicalMomentSourceGeometry
 
 namespace Nuttall.DeficitII
-open Complex Set Filter MeasureTheory Nuttall.DeficitI
+open Complex Set Filter MeasureTheory Nuttall.DeficitI TruncatedDeformation CurvedRoot
 open scoped Topology
 noncomputable section
+set_option autoImplicit false
 
 /-- Literal upper and lower vertical probes have the same horizontal
 displacement. The lower ray reverses both the tangent and orientation.
@@ -27,11 +28,13 @@ theorem firstMode_native_ray_probe_cartPoint
   have ht := (G.E tip).analyticSource_tangent (.inr none) hS
   change A.point s = (G.E tip).outRay s at hp
   change A.tangent s = (G.E tip).o at ht
-  simp only [d10StoppedProbe,he,hp,ht]
+  have ho : d10StoppedOrientation circle kind (c61RayIndex G tip) =
+      (if tip then (1:ℝ) else -1) := by cases tip <;> rfl
+  simp only [d10StoppedProbe,he,hp,ht,ho]
   unfold CauchyLensEndpointAssemblyData.outRay cauchyCircleOutRay
   rw [hTip,hRad,hOut]
   cases tip <;>
-    simp [c61RayIndex,d10StoppedOrientation,d8StoppedContourOrientation,cartPoint,sideSign] <;>
+    simp [cartPoint] <;>
     push_cast <;> ring
 
 /-- Both genuine positive normal displacements leave the original
