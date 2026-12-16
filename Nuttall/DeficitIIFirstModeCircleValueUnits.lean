@@ -8,6 +8,8 @@ open Nuttall.DeficitI.LensCommonCollar
 open scoped ComplexConjugate Matrix
 noncomputable section
 
+set_option maxHeartbeats 2400000
+
 /-- The selected literal Airy matrix is a unit already from the
 nonzero chart coordinate. Neither the quantitative matching bound
 nor any determinant of a moment matrix is needed. -/
@@ -27,15 +29,17 @@ theorem firstMode_upper_circle_value_isUnit_of_chart_ne_zero
     Complex.I 1 (2*ρ) w)
   have hz : ζ ≠ 0 := mul_ne_zero
     (Complex.ofReal_ne_zero.mpr (Real.rpow_pos_of_pos hq _).ne') hl
-  let U : Matˣ := N*Fhalf*(d7B0Unit ζ θ hz)⁻¹*
-    d7CertificateAiryUnit ζ sector*(d7RightUnit ζ θ)⁻¹*Fhalf⁻¹
+  have hAiry : IsUnit (physicalAiryMatrix ζ sector).det := by
+    rw [physicalAiryMatrix_det]
+    exact isUnit_one
+  let A : Matˣ := ⟨physicalAiryMatrix ζ sector, (physicalAiryMatrix ζ sector)⁻¹,
+    Matrix.mul_nonsing_inv _ hAiry, Matrix.nonsing_inv_mul _ hAiry⟩
+  let U : Matˣ := N*Fhalf*(d7B0Unit ζ θ hz)⁻¹*A*(d7RightUnit ζ θ)⁻¹*Fhalf⁻¹
   have hU : (U : Mat) = d7PhysicalParametrix N Fhalf sector ζ θ := rfl
   change IsUnit (d7ShiftExit inside (d7PhysicalParametrix N Fhalf sector ζ θ) v)
-  rw [← hU]
-  cases h : inside
-  · simpa only [d7ShiftExit,h,Bool.false_eq_true,if_false] using U.isUnit
-  · simpa only [d7ShiftExit,h,if_true,Units.val_mul] using
-      (U*d7CertificateShearUnit v).isUnit
+  apply (Matrix.isUnit_iff_isUnit_det _).2
+  rw [d7_exit_shift_det, ← hU]
+  exact (Matrix.isUnit_iff_isUnit_det (U : Mat)).1 U.isUnit
 
 /-- The lower field uses the same unit via the literal reflected matrix,
 without reflecting any moment coefficients. -/
