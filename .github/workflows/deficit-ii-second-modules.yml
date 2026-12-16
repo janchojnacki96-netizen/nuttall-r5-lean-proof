@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B247 signed circle chart and first-mode log guards
-            module: Nuttall.DeficitIIFirstModeCircleActualChartLogGuards
-            declarations: Nuttall.DeficitII.firstMode_circle_chart_and_log_guards
+          - lane: B248 physical upper circle common row and Airy factors
+            module: Nuttall.DeficitIIFirstModeUpperCircleActualCommonGerms
+            declarations: Nuttall.DeficitII.firstMode_upper_circle_commonRow_and_parametrix_from_actual_guards
     steps:
       - uses: actions/checkout@v4
         with:
