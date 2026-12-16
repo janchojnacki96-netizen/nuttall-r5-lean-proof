@@ -352,20 +352,22 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XXXV](ALFA_XXXV.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki.
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XXXVIII](ALFA_XXXVIII.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
 | $f(t)=\exp(-\exp(t^k))$, $k=1$ | $m_f(r)=0$ dla każdego $r$ przez [G01](#g01). |
 | Jeden składnik i całkowite $k\ge2$ | $C_f=1$ przez [XXXII (32.1)](ALFA_XXXII.md), z granicami (32.2). Znak $r-m_f(r)$ pozostaje otwarty. |
 | Dodatnia suma skończenie wielu składników, także jednego, niecałkowite $k>0$ | $C_f=2$, $m_f(r)=2r+O_f(r/\log r)$ przez [XXXIV](ALFA_XXXIV.md). |
-| Pełna theta, $2k\notin\mathbb Z$, $k>0$ | $C_f=2$, $m_f(r)=2r+O_k(r/\log r)$ przez [XXXV](ALFA_XXXV.md). Wiodący wyraz deficytu pozostaje otwarty. |
+| Pełna theta, $2k\notin\mathbb Z$, $k>0$ | $C_f=2$, $m_f(r)=2r+O_k(r/\log r)$ przez [XXXV](ALFA_XXXV.md). Przy $0<k<1/2$ znak deficytu pozostaje otwarty. |
+| Pierwsza niecałkowita potęga w zerze, warunki [XXXVI §1](ALFA_XXXVI.md) | Dla szeregów z $k\ge1/2$ i sum skończonych z $k>1-2/\pi$ projekt [XXXVIII (38.1)](ALFA_XXXVIII.md) daje $m_f(r)-2r\sim(2/k)r/(\log r\,\log\log r)$. Próg (38.7) uwzględnia parzystość rozmiaru. |
+| Dwa pierwsze składniki theta i pełna suma, $k>1/2$, $2k\notin\mathbb Z$ | Różnica minimów pary i pełnej sumy jest asymptotycznie równa $k\log r/\log\log r$ przez (38.9). |
 | Co najmniej dwa składniki z XXV | $C_f=2$, deficyt ma główny wyraz $(2+\pi(k-1))r/(k\log r)$. Równanie (25.6) z (25.1) daje dokładność $O_F(1)$. |
 | Zmiana drugiego parametru zaniku przy ustalonych $k,a_1$ | Różnica minimów rzędu $r/\log^2 r$ z jawnym współczynnikiem w XXV §5. |
 | Zmiana różnicy stopni albo efektywnej amplitudy przy ustalonych $k,a_1,a_2$ | Wzór (25.3) rozróżnia skale $\log^2 r$ i $\log r$. |
 | Zmiana dalszych składników przy zgodnych danych (25.4) | Różnica co do modułu najwyżej 2 od pewnego rzędu. Sama zgodność granicznych amplitud jest za słaba, zob. (25.8). |
 
-Dla $\exp(-\exp(t^2))$ dodanie $b\exp(-4\exp(t^2))$ przy dowolnym **ustalonym** $b>0$ zmienia współczynnik z 1 na 2 według [XXXII (32.7)](ALFA_XXXII.md) i XXV. Dla pary i pełnej theta przy $k=3/2,5/2,\ldots$ obie granice wynoszą 2 przez różne mechanizmy. To daje osłonę różnicy $O_k(r/\log r)$, bez stałej granicy różnicy. [Stan i następny krok](STATUS.md#kolejnosc) obejmują ustalenie znaku i skali poprawek oraz niezależną kontrolę dowodów.
+Dla $\exp(-\exp(t^2))$ dodanie $b\exp(-4\exp(t^2))$ przy dowolnym **ustalonym** $b>0$ zmienia współczynnik z 1 na 2 według [XXXII (32.7)](ALFA_XXXII.md) i XXV. Dla pary i pełnej theta przy $k=3/2,5/2,\ldots$ obie granice wynoszą 2 przez różne mechanizmy. Według [XXXVIII §5](ALFA_XXXVIII.md) i (21.2) para potrzebuje wtedy asymptotycznie o $(2+\pi(k-1))r/(k\log r)$ więcej całkowań niż pełna suma. [Stan i następny krok](STATUS.md#kolejnosc) obejmują ustalenie znaku i skali poprawek oraz niezależną kontrolę dowodów.
 
 **Test zgodności Sry.** W projekcie etapu 72 przy wcześniejszych przesłankach otrzymano, dla $L=\log\log r$, $y_0=\pi/(2\sqrt2)$,
 
@@ -396,7 +398,7 @@ $$
 
 Dokładne minimum znamy wtedy, gdy przedział zawiera dokładnie jedną liczbę całkowitą. Sama asymptotyka z błędem względnym dążącym do zera nie wystarcza do ustalenia zaokrąglenia.
 
-**Przykład z niecałkowitą potęgą.** Dla $f(t)=\exp(-\exp(t^{3/2}))$ mamy $m_f(101)\ge199$. [XXXIV §4](ALFA_XXXIV.md) i [weryfikator](verify_alfa_xxxiv_r101.py) łączą nieosobliwość bloku rozmiaru 100 ze znakiem rozbieżnej pochodnej. To dolna granica dla jednej wagi, niezależna od asymptotyki.
+**Przykład z niecałkowitą potęgą.** Dla $f(t)=\exp(-\exp(t^{3/2}))$ [XXXVIII §6](ALFA_XXXVIII.md#cert) i [weryfikator](verify_alfa_xxxviii.py) dają $m_f(51)\ge103$, $m_f(101)\ge206$, $m_f(109)\ge223$, $m_f(131)\ge268$ i $m_f(151)\ge309$. Przedziałowa kongruencja wyznacza znak w zerze. Poprzedni wynik $m_f(101)\ge199$ z [XXXIV §4](ALFA_XXXIV.md) używa innego argumentu. To dolne granice dla jednej wagi, niezależne od asymptotyki.
 
 **Przykład z potęgą całkowitą.** Dla $f(t)=\exp(-\exp(t^2))$ mamy $m_f(100)\ge35$. [XXVII §5](ALFA_XXVII.md) podaje przejście od 100 zmian znaku do ujemnego podpisanego minoru na poziomie 34. [Osobny weryfikator](verify_alfa_xxvii_r100.py) sprawdza 101 ścisłych nierówności w arytmetyce całkowitej. Dokładne minimum pozostaje otwarte.
 
