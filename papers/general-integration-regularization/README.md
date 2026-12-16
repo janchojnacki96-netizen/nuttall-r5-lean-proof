@@ -1,5 +1,9 @@
 # Ogólna teoria regularizacji znaków wyznaczników Hankela przez całkowanie
 
+> **[Stan badań i otwarte zadania](STATUS.md)** · [Co robimy teraz](STATUS.md#kolejnosc) · [Kiedy kończymy](STATUS.md#koniec)
+>
+> Poniżej jest plan G00–G11. Przy wznowieniu badań zacznij od strony stanu prac. Po każdym etapie aktualizuj tam wyniki, założenia i następny krok.
+
 **Plan badawczy G00–G11 · 16 grudnia 2026 r.**  
 **Status:** program badań, nie ogłoszenie dowodu.  
 **Zasada przewodnia:** twierdzenia dowodzimy na najwyższym uzasadnionym poziomie ogólności, a funkcję theta i jej deformacje potęgowe traktujemy jako zastosowania, nie jako ograniczenie teorii.
@@ -23,6 +27,8 @@ Punkty odniesienia:
 - Etap 72 Sry: [źródło projektu dowodu](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f5eb15c6de66b70d23bab79ad8348f6fedf7d246/papers/sra-linear-bound/deficit-72/Sra_etap72.md).
 
 Wyniki asymptotyczne i oszacowania dla rosnących rzędów przejmujemy wyłącznie po sprawdzeniu ich hipotez. Etap 72 pozostaje projektem warunkowym względem wcześniejszych lematów, nie formalnie zamkniętym twierdzeniem. Przed importem dalszych etapów ogólnej teorii alfa należy sporządzić indeks ich dokładnych twierdzeń, dowodów i zależności; niniejszy plan nie deklaruje ponownego audytu tych materiałów.
+
+<a name="g00"></a>
 
 ## G00. Definicje, kwantyfikatory i przestrzeń badanych funkcji
 
@@ -68,6 +74,8 @@ i ciągłej tożsamości Cauchy'ego–Bineta: dla uporządkowanych węzłów min
 
 **Kryterium ukończenia G00:** zamrożone definicje, udowodniona monotoniczność, poprawne traktowanie $+\infty$, zera brzegowego, pochodnych jednostronnych i wersji ścisłej.
 
+<a name="g01"></a>
+
 ## G01. Modele dokładne i kontrprzykłady
 
 Przed formułowaniem praw uniwersalnych tworzymy zestaw testów rozstrzygających.
@@ -96,6 +104,8 @@ Wymagany znak rzędu drugiego jest przeciwny. Zlanie węzłów daje więc kontrp
 Wynik ten obala hipotezę o uniwersalnym ograniczeniu $m_f(r)\le2r$ dla dowolnej funkcji. Z kolei model $2\pi^2 e^{9t}e^{-\pi e^{4t}}$ ma $m_f(r)=0$ i jest asymptotycznie równoważny pełnej theta. Sama asymptotyka wartości funkcji w nieskończoności nie może zatem wyznaczać współczynnika wzrostu $m_f(r)$, jeśli zgłoszone prawo dla theta zostanie potwierdzone.
 
 **Kryterium ukończenia G01:** ścisłe dowody modeli kontrolnych, lista hipotez obalonych przez kontrprzykłady i test regresji stosowany w każdym następnym etapie.
+
+<a name="g02"></a>
 
 ## G02. Ogólna kompaktyfikacja przez kongruencję
 
@@ -146,6 +156,8 @@ Cele ilościowe:
 
 **Kryterium ukończenia G02:** ogólna tożsamość znakowa, twierdzenie graniczne, jawny certyfikat perturbacyjny oraz udokumentowany obszar jego jednostajności. Porównać zakres z klasyczną asymptotyką wyznaczników Hankela (m.in. pracami Granaty); nie przypisywać sobie znanych wyników.
 
+<a name="g03"></a>
+
 ## G03. Uniwersalna reprezentacja momentowa i mechanizm całkowania
 
 To jest pierwszy właściwy kierunek dowodowy po G00–G02. Dla $m\ge1$ mamy dokładnie
@@ -191,6 +203,8 @@ Cele:
 
 **Kryterium ukończenia G03:** tożsamości sprawdzone symbolicznie dla małych rzędów, dowody ogólne oraz co najmniej jedno użyteczne, niekołowe kryterium znaków zależne od właściwości funkcji.
 
+<a name="g04"></a>
+
 ## G04. Istnienie skończonej regularizacji
 
 Główne pytanie: dla jakich warunków na $f$ zachodzi
@@ -212,6 +226,8 @@ Program:
 Testować zarówno funkcje log-wklęsłe, jak i log-wypukłe, jednomodalne i wielomodalne, mieszaniny oraz modele analityczne. Nie wymuszać całkowitej klasyfikacji, jeżeli naturalne są tylko rodziny warunków wystarczających.
 
 **Kryterium ukończenia G04:** co najmniej jedna nietrywialna szeroka klasa o udowodnionej skończonej regularizacji, konkretna klasa nieregularyzowalna oraz jasna mapa zakresów pozostałych otwartych.
+
+<a name="g05"></a>
 
 ## G05. Klasyfikacja prawa wzrostu $m_f(r)$
 
@@ -240,6 +256,8 @@ Główny kandydat na metodę: przy $m\asymp r$ analizować miary z G03 metodą s
 **Cel specjalny:** zidentyfikować hipotezy $H(f)$, pod którymi można wykazać $C_f=2$, i sprawdzić, czy nie obejmują kontrprzykładów z G01. Liczby 2 nie traktować jako założenia.
 
 **Kryterium ukończenia G05:** dla przynajmniej jednej nietrywialnej klasy uzyskać zgodne ograniczenia dolne i górne, z rozdzieleniem wyników warunkowych od bezwarunkowych.
+
+<a name="g06"></a>
 
 ## G06. Klasa theta-podobna, deformacje ogólne i dowolne alfa
 
@@ -303,6 +321,8 @@ Nie wolno wnioskować z twierdzenia dla każdego ustalonego $\alpha$, że progi 
 
 **Kryterium ukończenia G06:** wykazać, a nie założyć, które podklasy spełniają hipotezy G04–G05; odtworzyć wyniki theta przez podstawienie; oddzielić stałe zależne od funkcji od stałych uniwersalnych.
 
+<a name="g07"></a>
+
 ## G07. Dokładna teoria deficytu i wyrazy niższego rzędu
 
 Jeżeli G05 daje $C_f\in(0,\infty)$, definiujemy
@@ -339,6 +359,8 @@ Wiodący współczynnik to $\sqrt2\pi-4$. Zadanie polega na audycie obydwu stron
 
 **Kryterium ukończenia G07:** wspólne równanie lub klasa równań wyznaczających deficyt, niezależna kontrola górnej i dolnej strony, osobna reszta analityczna. Zbieżność szeregu modelowego nie oznacza zbieżności szeregu rzeczywistego minimum.
 
+<a name="g08"></a>
+
 ## G08. Mapa parametrów i dokładne minima
 
 Budujemy mapę $(F,\alpha,r)\mapsto m_{F,\alpha}(r)$, ale dopiero po ustaleniu warunków ogólnych. Dla każdej funkcji i rzędu chcemy uzyskać ścisłe, obliczalne granice
@@ -359,6 +381,8 @@ Metoda certyfikacji:
 - algorytm raportujący niepowodzenie certyfikacji zamiast zgadywać znak.
 
 **Kryterium ukończenia G08:** reprodukowalny format certyfikatów i co najmniej jeden nowy dokładny przykład spoza theta, wraz z testem R5.
+
+<a name="g09"></a>
 
 ## G09. Biblioteka formalna i audyt
 
@@ -383,6 +407,8 @@ Każde twierdzenie otrzymuje identyfikator, listę dokładnych założeń, źró
 
 **Warunek akceptacji:** osobne sprawdzenie importu, standardowy audyt aksjomatów, brak niedowiedzionych przesłanek ukrytych w strukturach lub nazwach. Przy wyniku warunkowym zachować listę otwartych przesłanek.
 
+<a name="g10"></a>
+
 ## G10. Publikacja i relacja z RH
 
 Publikację organizujemy według twierdzeń ogólnych, nie chronologii prób:
@@ -399,7 +425,11 @@ Zbadać literaturę o totalnej dodatniości, regularności znaków, jądrach Han
 
 Tor dotyczący $D(n,r)$ i RH pozostaje odrębny. Można wykorzystać wspólną algebrę kongruencji, ale nie utożsamiać wyznaczników współczynników funkcji xi z wyznacznikami pochodnych całkowanej theta. Żaden wynik o $m_f(r)$ nie zostanie uznany za dowód RH bez osobnej, ścisłej implikacji. Podstawowy program ma być bezwarunkowy względem RH; ewentualne wyniki warunkowe oznaczać wyraźnie.
 
+<a name="g11"></a>
+
 ## G11. Kolejność wykonania i następne zadania
+
+Poniższa kolejność i pierwsze zadania pochodzą z pierwotnego planu. [Aktualna lista prac](STATUS.md#kolejnosc) uwzględnia późniejsze wyniki.
 
 | Priorytet | Zadanie | Bramka wyjścia |
 |---|---|---|
