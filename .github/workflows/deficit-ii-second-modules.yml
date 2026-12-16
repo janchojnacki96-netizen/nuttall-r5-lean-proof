@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B232T preserve sector union when collecting contacts
-            module: Nuttall.DeficitIIFirstModeAugmentedPhysicalProbes
-            declarations: Nuttall.DeficitII.firstMode_actual_augmented_normal_probes
+          - lane: B233 actual old cut contacts from signed charts
+            module: Nuttall.DeficitIIFirstModeAugmentedProbesFromSignedCharts
+            declarations: Nuttall.DeficitII.firstMode_actual_augmented_probes_of_signed_charts
     steps:
       - uses: actions/checkout@v4
         with:
