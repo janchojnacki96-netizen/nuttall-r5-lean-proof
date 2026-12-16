@@ -114,9 +114,10 @@ theorem firstMode_upper_right_circle_literal_native_trace
     · exact cartPoint_im _ _
   have hw := hSphere w.im hwY
   rw [hCart] at hw
+  have hI : ∀ᶠ y : ℝ in 𝓝 w.im, y∈Ioo lo hi := Ioo_mem_nhds hwY.1 hwY.2
   have hNear : ∀ᶠ y : ℝ in 𝓝 w.im,
       ‖cartPoint (X y) y-(G.E true).chart.tip‖=(G.E true).ρ :=
-    (Ioo_mem_nhds hwY.1 hwY.2).mono hSphere
+    hI.mono (fun y hy => hSphere y hy)
   have hSide := firstMode_circle_radial_banks_of_sorted G.E true X hX hAt H
     (Hin w).ofLp (Hout w).ofLp hw hLo hHi hNear
     (by simpa only [if_pos hRight] using hB.1)
