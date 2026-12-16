@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C121 canonical row centered native representation
-            module: Nuttall.DeficitIIFirstModeRawCDCenteredNativeRep
-            declarations: Nuttall.DeficitII.c121_canonical_raw_centered_native_rep
+          - lane: C122 far stopped row through the real level
+            module: Nuttall.DeficitIIFirstModeFarStoppedRowRealAnalytic
+            declarations: Nuttall.DeficitII.firstMode_stopped_far_analytic_real_off_source
     steps:
       - uses: actions/checkout@v4
         with:
