@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B261 actual probe tends to exact same side
-            module: Nuttall.DeficitIIFirstModeD9NativeRayProbeSideLimit
-            declarations: Nuttall.DeficitII.firstMode_native_ray_probe_tendsto_actual_side
+          - lane: C153 uniform local bound on actual stopped ray probe rows
+            module: Nuttall.DeficitIIFirstModeD9PhysicalRayLocalBound
+            declarations: Nuttall.DeficitII.firstMode_stopped_ray_probe_locally_bounded
     steps:
       - uses: actions/checkout@v4
         with:
