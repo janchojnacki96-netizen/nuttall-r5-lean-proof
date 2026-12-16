@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B246 circle regular points avoid exact source and sectors
+          - lane: B246R circle regular points avoid exact source and sectors
             module: Nuttall.DeficitIIFirstModeCircleActualRegularAE
             declarations: Nuttall.DeficitII.firstMode_native_circle_ae_off_source_and_internal
     steps:

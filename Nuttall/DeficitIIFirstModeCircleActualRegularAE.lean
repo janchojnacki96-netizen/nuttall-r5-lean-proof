@@ -49,7 +49,8 @@ theorem firstMode_native_circle_ae_off_source_and_internal
       {d8CircleRay a b (E tip).ρ tip 0} := by
     simpa only [Sph,hTip] using actual_upward_rays_circle_singleton a tip (E tip).ρ_pos hρb
   have hSrc : (Src ∩ Sph).Finite := by
-    rw [Src,physicalMomentPoint_range_eq hEnds,union_inter_distrib_right,hz,hray]
+    change (range (physicalMomentPoint a b χ) ∩ Sph).Finite
+    rw [physicalMomentPoint_range_eq hEnds,union_inter_distrib_right,hz,hray]
     exact (finite_singleton _).union (finite_singleton _)
   have hCell : A.closedSource⊆Sph :=
     (E tip).nativeCircle_closedSource_subset_sphere cell
