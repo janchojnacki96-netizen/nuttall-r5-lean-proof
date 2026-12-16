@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B241R native circle transversality almost everywhere
-            module: Nuttall.DeficitIIFirstModeNativeCircleTransverseAE
-            declarations: Nuttall.DeficitII.firstMode_native_circle_ae_transverse_of_finite_marks
+          - lane: B242 literal Airy circle units without matching budget
+            module: Nuttall.DeficitIIFirstModeCircleValueUnits
+            declarations: Nuttall.DeficitII.firstMode_upper_circle_value_isUnit_of_chart_ne_zero Nuttall.DeficitII.firstMode_lower_circle_value_isUnit_of_chart_ne_zero
     steps:
       - uses: actions/checkout@v4
         with:
