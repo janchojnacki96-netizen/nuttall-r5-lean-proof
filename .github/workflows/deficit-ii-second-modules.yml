@@ -17,6 +17,9 @@ jobs:
           - lane: C167 circle L2 from actual signed atlas
             module: Nuttall.DeficitIIFirstModeD9CircleBankLpSignedAtlas
             declarations: Nuttall.DeficitII.firstMode_native_circle_H_banks_memLp_of_signed_atlas
+          - lane: B270 augmented clearance for one actual circle cell
+            module: Nuttall.DeficitIIFirstModeCircleAugmentedProbeClearance
+            declarations: Nuttall.DeficitII.firstMode_circle_augmented_normal_probes_of_single_cut
     steps:
       - uses: actions/checkout@v4
         with:
