@@ -37,7 +37,8 @@ theorem firstMode_native_circle_ae_transverse_of_finite_marks
     have hrestrict : (volume.restrict A.support) F = 0 := by
       rw [Measure.restrict_apply hF.measurableSet]
       exact measure_mono_null inter_subset_left hzero
-    simpa only [not_not] using hrestrict
+    rw [show {x : ℝ | ¬ (x ∉ F)} = F by ext x; simp]
+    exact hrestrict
   have hReg := firstMode_native_frame_arc_ae_regular_of_finite_contacts
     (E:=E) (N:=N) (R:=R) tip (.inl cell) k J hJ
   have hSupport : A.support = (E tip).support (.inl cell) :=

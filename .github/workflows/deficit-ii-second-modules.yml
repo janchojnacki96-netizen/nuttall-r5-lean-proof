@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B241 native circle transversality almost everywhere
+          - lane: B241R native circle transversality almost everywhere
             module: Nuttall.DeficitIIFirstModeNativeCircleTransverseAE
             declarations: Nuttall.DeficitII.firstMode_native_circle_ae_transverse_of_finite_marks
     steps:
