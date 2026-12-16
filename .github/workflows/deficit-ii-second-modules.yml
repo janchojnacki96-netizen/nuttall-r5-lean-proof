@@ -17,6 +17,9 @@ jobs:
           - lane: C162 actual three lens row caps at nonreal source contacts
             module: Nuttall.DeficitIIFirstModeD9CircleFixedLensCaps
             declarations: Nuttall.DeficitII.firstMode_fixed_lens_rows_local_caps_of_physical_Y2
+          - lane: B266 exact circle tube log and opposite disk guards
+            module: Nuttall.DeficitIIFirstModeD9CirclePhysicalFactorGuards
+            declarations: Nuttall.DeficitII.firstMode_circle_local_caps_physical_guards
     steps:
       - uses: actions/checkout@v4
         with:
