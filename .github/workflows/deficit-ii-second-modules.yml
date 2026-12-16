@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B234 physical circle signed D9 normal probes
-            module: Nuttall.DeficitIIFirstModeNativeCircleD9Probes
-            declarations: Nuttall.DeficitII.firstMode_circle_d9_probes_of_whole_side_limits
+          - lane: C134 common D9 sequence for both continuous bank limits
+            module: Nuttall.DeficitIIFirstModeD9TraceSequence
+            declarations: Nuttall.DeficitII.firstMode_d9_bank_limits_on_one_sequence
     steps:
       - uses: actions/checkout@v4
         with:
