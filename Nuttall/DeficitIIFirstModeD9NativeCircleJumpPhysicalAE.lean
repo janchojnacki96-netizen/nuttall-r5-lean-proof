@@ -60,7 +60,7 @@ theorem firstMode_native_circle_jump_aestronglyMeasurable_of_physical_germs
       (hO.measurableSet.compl.inter
         (hSL.measurableSet.compl.inter
           (hSU.measurableSet.compl.inter hJ.measurableSet.compl)))
-  apply firstMode_native_circle_jump_aestronglyMeasurable HS tip reverse cell child good hMeas
+  apply firstMode_native_circle_jump_aestronglyMeasurable G HS tip reverse cell child good hMeas
   · intro w hw hc
     exact hw.2.1 (by
       rw [physicalMomentPoint_range_eq hEnds]
