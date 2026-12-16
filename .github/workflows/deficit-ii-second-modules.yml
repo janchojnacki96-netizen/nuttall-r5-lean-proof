@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B268 Borel measurable actual augmented carrier
-            module: Nuttall.DeficitIIFirstModeRefinedAugmentedCarrierMeasurable
-            declarations: Nuttall.DeficitII.firstMode_refined_augmented_carrier_measurable
+          - lane: B269 nonreal analyticity off the actual augmented stop
+            module: Nuttall.DeficitIIFirstModeAnalyticNonrealActualAugmented
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_analytic_off_actual_augmented_nonreal
     steps:
       - uses: actions/checkout@v4
         with:
