@@ -8,6 +8,7 @@ open LensCommonCollar PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube
 open Airy Airy.Saddle LowerEndpointGraph LensPhysicalOrientation LensHorizontalOverlap
 open scoped Topology Matrix ComplexConjugate
 noncomputable section
+set_option autoImplicit false
 
 set_option maxHeartbeats 6500000 in
 /-- The actual L² criterion and the exact signed trace are composed
@@ -92,7 +93,7 @@ theorem firstMode_circle_literal_banks_L2_and_jump_from_signed_atlas
     let g := d8ActualStoppedLensMiddleAbscissa stop.E stop.Q (ε^8) χ
     yL < yU →
     (∀ y ∈ Icc yL yU, y ∈ Icc (-b) b ∧
-      ∀ bank : Bool, |g bank y-χ y| ≤ (max (stop.Q.c₁/stop.Q.m) 1)*ρ) →
+      ∀ bank : Bool, |g bank y-χ y| ≤ (max (stop.Q.c₁/stop.Q.m) 1)*(ε^8)) →
     (∀ y ∈ Icc yL yU, ∀ bank : Bool, cartPoint (g bank y) y ∈ Lip bank) →
     (∀ (w : ℂ) (tip bank : Bool), (if tip then yU < w.im else w.im < yL) →
       (stop.E tip).ρ ≤ ‖w-(stop.E tip).chart.tip‖ →
