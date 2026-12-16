@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B230S indexed compact exceptions
-            module: Nuttall.DeficitIIFirstModeAugmentedCompactExceptions
-            declarations: Nuttall.DeficitII.firstModeAugmentedExceptions_isClosed Nuttall.DeficitII.firstMode_augmented_carrier_subset_native_union_exceptions
+          - lane: B231 finite sector contacts for two scales
+            module: Nuttall.DeficitIIFirstModeIndexedSectorContacts
+            declarations: Nuttall.DeficitII.firstMode_frames_indexed_sector_contacts_finite Nuttall.DeficitII.firstMode_exterior_indexed_sector_contacts_finite Nuttall.DeficitII.firstMode_stopped_indexed_sector_contacts_finite
     steps:
       - uses: actions/checkout@v4
         with:
