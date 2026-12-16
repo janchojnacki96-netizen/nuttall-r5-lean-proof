@@ -89,8 +89,8 @@ theorem firstMode_stopped_H_physical_seam_analyticAt_nonreal
     (tag ≠ none → w ∈ firstModeLogDomain d) →
     AnalyticAt ℂ (fun z => (firstModeStoppedH stop q p a b u h R lam d ε ρ χ c ell z).ofLp j) w := by
   intro G tag hL hR hχ h₀ h₁ h₂ hDomain
-  apply firstMode_stopped_H_seam_analyticAt_nonreal stop hu hd hIm HS c ell hI hoff hDisk j
-    hL hR hχ h₀ h₁ h₂ ?_ hDomain hPositive
+  apply firstMode_stopped_H_seam_analyticAt_nonreal (h:=h) (R:=R) (lam:=lam) stop hu hd hIm HS c ell hI hoff hDisk j
+    hL hR hχ h₀ h₁ h₂ ?_ hDomain
   rw [hAt]
   have hPhysical : ∀ᶠ y in 𝓝 (d8ActualStoppedLensSeam stop.E stop.Q tip),
       ∃ l r : ℝ, l < 0 ∧ 0 < r ∧ G false y = χ y+l ∧ G true y = χ y+r ∧
