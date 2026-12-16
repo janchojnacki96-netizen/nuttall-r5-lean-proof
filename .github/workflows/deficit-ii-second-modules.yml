@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B271 native geometry supplies physical directed probe clearance
-            module: Nuttall.DeficitIIFirstModeActualGeometryCircleClearance
-            declarations: Nuttall.DeficitII.firstMode_actual_native_geometry_probe_clearance Nuttall.DeficitII.firstMode_actual_native_geometry_circle_augmented_clearance
+          - lane: B272 common literal trace and jump for both actual tips
+            module: Nuttall.DeficitIIFirstModeCircleActualTracePair
+            declarations: Nuttall.DeficitII.firstMode_circle_literal_traces_from_actual_germs_ae
     steps:
       - uses: actions/checkout@v4
         with:
