@@ -1,7 +1,7 @@
 import Nuttall.DeficitIActualCircleSortedGraphStrictSides
 
 namespace Nuttall.DeficitII
-open Complex Set Filter Nuttall.DeficitI
+open Complex Set Filter Nuttall.DeficitI TruncatedDeformation LowerEndpointGraph
 open scoped Topology
 noncomputable section
 
