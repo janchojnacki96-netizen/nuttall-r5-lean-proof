@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C132 non-representation data on augmented domain
-            module: Nuttall.DeficitIIFirstModeAugmentedD9Data
-            declarations: Nuttall.DeficitII.FirstModeAugmentedD9Data.jump_bound Nuttall.DeficitII.FirstModeAugmentedD9Data.vanish
+          - lane: B232S fix signed chart scale inference
+            module: Nuttall.DeficitIIFirstModeAugmentedPhysicalProbes
+            declarations: Nuttall.DeficitII.firstMode_actual_augmented_normal_probes
     steps:
       - uses: actions/checkout@v4
         with:

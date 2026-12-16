@@ -37,7 +37,7 @@ theorem firstMode_actual_augmented_normal_probes
     change (⋃ i, (CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents G.E G.N G.R) i).closedSource) = G.Sasm
     rw [CauchyPhysicalNativeCells.physicalSources_carrier (d8StoppedArcParents G.E G.N G.R),
       d8StoppedContour_closedSources_eq G.E G.N G.Lip G.hLip, ← G.hSasm]
-  have hSub := firstMode_augmented_carrier_subset_native_union_exceptions G.E G.N G.R D χ G.Sasm hn.symm
+  have hSub := firstMode_augmented_carrier_subset_native_union_exceptions G.E G.N G.R (C₁:=G.Q.C₁) (b:=b) D χ G.Sasm hn.symm
   have hClosed := firstModeAugmentedExceptions_isClosed G.E D hχ hCut
   have hFin (i : D8StoppedArcIndex G.E G.N G.R) :
       ((d10StoppedSource G.E G.N G.R i).closedSource ∩
