@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B231 finite sector contacts for two scales
-            module: Nuttall.DeficitIIFirstModeIndexedSectorContacts
-            declarations: Nuttall.DeficitII.firstMode_frames_indexed_sector_contacts_finite Nuttall.DeficitII.firstMode_exterior_indexed_sector_contacts_finite Nuttall.DeficitII.firstMode_stopped_indexed_sector_contacts_finite
+          - lane: B232 actual carrier normal probes
+            module: Nuttall.DeficitIIFirstModeAugmentedPhysicalProbes
+            declarations: Nuttall.DeficitII.firstMode_actual_augmented_normal_probes
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +51,8 @@ jobs:
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
             deficit-ii-leaf-v1-Linux-X64-B229R typed positive normal limit-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-11b475f6306691c582227c156aa12229a589143e
+            deficit-ii-leaf-v1-Linux-X64-B230S indexed compact exceptions-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-b609839d3d7a76154879ee58f77b6b28dd1762f0
+            deficit-ii-leaf-v1-Linux-X64-B231 finite sector contacts for two scales-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-bf5795f9ea2556e2a6e5eee748698609a84f7338
             deficit-ii-leaf-v1-Linux-X64-C130 terminal nonzero reduction on augmented carrier-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-26040517b82e81aa521cae1c73968c219ebba758
             deficit-ii-leaf-v1-Linux-X64-B227 exact clipped old cut on stopped charts-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-f5293aee5993182c2c33069aba2be285bdbd4c0e
             deficit-ii-leaf-v1-Linux-X64-B226 whole nonreal atlas without row-degree match-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-baf4fc8e64aaa50f9649c57cca769056a4bba2a0
