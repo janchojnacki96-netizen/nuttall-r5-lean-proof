@@ -17,6 +17,9 @@ jobs:
           - lane: C150 actual degree independent compact raw ray banks
             module: Nuttall.DeficitIIFirstModeD9CompactRawRayBanks
             declarations: Nuttall.DeficitII.firstMode_vertical_raw_banks_compact_of_actual_data
+          - lane: B259 exact stopped row germ on physical rays
+            module: Nuttall.DeficitIIFirstModeD9PhysicalRayRawGerm
+            declarations: Nuttall.DeficitII.firstMode_stopped_H_eventually_raw_none_on_physical_outRay
     steps:
       - uses: actions/checkout@v4
         with:
