@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C123 continuity on actual vertical walls
-            module: Nuttall.DeficitIIFirstModeOuterSquareVerticalContinuity
-            declarations: Nuttall.DeficitII.firstMode_stopped_vertical_walls_continuous
+          - lane: B221 actual native contacts with common band stops
+            module: Nuttall.DeficitIIFirstModeNativeBandOldCutContacts
+            declarations: Nuttall.DeficitII.firstMode_native_old_cut_contacts_of_band_stops
     steps:
       - uses: actions/checkout@v4
         with:
