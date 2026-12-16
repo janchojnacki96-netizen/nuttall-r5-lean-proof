@@ -45,8 +45,12 @@ theorem firstMode_actual_augmented_normal_probes
     have hs := firstMode_stopped_indexed_sector_contacts_finite G.E G.N G.R D
       hFrames hdhi hC hCut hRadius i
     have hv := d8ActualShortOriginalVerticals_native_contacts_finite G.E G.N G.R hFrames hRadius i
-    simp only [firstModeAugmentedExceptions, inter_union_distrib_left]
-    exact ((hK i).union hs).union hv
+    apply (((hK i).union hs).union hv).subset
+    intro z hz
+    rcases hz.2 with (hk | hsec) | hvert
+    · exact Or.inl (Or.inl ⟨hz.1,hk⟩)
+    · exact Or.inl (Or.inr ⟨hz.1,hsec⟩)
+    · exact Or.inr ⟨hz.1,hvert⟩
   exact firstMode_normal_probes_miss_larger_carrier circle kind hSub hClosed hFin hMiss
 
 end

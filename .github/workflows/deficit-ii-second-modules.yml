@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C133 same homogeneous row vanishes with native bands
-            module: Nuttall.DeficitIIFirstModeHomogeneousD9Closure
-            declarations: Nuttall.DeficitII.firstMode_homogeneous_vanish_of_native_bands
+          - lane: B232T preserve sector union when collecting contacts
+            module: Nuttall.DeficitIIFirstModeAugmentedPhysicalProbes
+            declarations: Nuttall.DeficitII.firstMode_actual_augmented_normal_probes
     steps:
       - uses: actions/checkout@v4
         with:
