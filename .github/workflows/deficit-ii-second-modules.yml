@@ -17,6 +17,9 @@ jobs:
           - lane: C160 uniform literal first mode Y2 samples on native circle cells
             module: Nuttall.DeficitIIFirstModeD9NativeCircleY2UniformBound
             declarations: Nuttall.DeficitII.firstMode_native_circle_Y2_probes_uniform
+          - lane: C161 actual stopped circle Hilbert norm from local factor caps
+            module: Nuttall.DeficitIIFirstModeD9CircleHilbertRowEnvelope
+            declarations: Nuttall.DeficitII.firstMode_stopped_circle_norm_envelope_of_local_factor_caps
     steps:
       - uses: actions/checkout@v4
         with:

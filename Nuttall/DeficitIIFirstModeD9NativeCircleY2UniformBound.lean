@@ -52,7 +52,8 @@ theorem firstMode_native_circle_Y2_probes_uniform
   have hb : 0<b := (G.E tip).ρ_pos.trans hρb
   have hCenter : (G.E tip).chart.tip=cartPoint a (if tip then b else -b) := by
     rw [hTip]
-    cases tip <;> simp [d8CircleCenter,cauchyD8CircleCenter,cartPoint]
+    cases tip <;> apply Complex.ext <;>
+      simp [d8CircleCenter,cauchyD8CircleCenter,cartPoint,Complex.mul_re,Complex.mul_im]
   have hLocal (w : ℂ) (hw : w∈Q) :
       ∃ M : ℝ, ∀ᶠ z in 𝓝 w, z∈good → ‖Y z‖≤M := by
     have hq : w∈Metric.sphere (cartPoint a (if tip then b else -b)) (G.E tip).ρ := by
@@ -74,7 +75,8 @@ theorem firstMode_native_circle_Y2_probes_uniform
   have hPar : A.point s ∈ ((G.E tip).analyticSource (.inl cell)).closedSource :=
     (d8StoppedArcParents G.E G.N G.R i.1).source_subset_parent i.2 hs.2.1
   have hpQ : A.point s ∈ Q :=
-    (G.E tip).nativeCircle_closedSource_subset_sphere cell hPar
+    by simpa only [Q,Metric.mem_sphere,dist_eq_norm,Set.mem_setOf_eq] using
+      (G.E tip).nativeCircle_closedSource_subset_sphere cell hPar
   let P := fun n => d10StoppedProbe circle kind τ (κ n) i s
   have hP : Tendsto P atTop (𝓝 (A.point s)) :=
     (firstMode_stopped_probe_tendsto G circle kind i τ s).comp hκ
