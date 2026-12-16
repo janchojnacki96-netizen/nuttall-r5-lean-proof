@@ -33,10 +33,10 @@ theorem firstMode_endpoint_model_disjoint_old_cut_of_axis
       A σ T mx my V Acc)
     (upper : Bool) (hσ : σ=1 ∨ σ= -1) (hAIm : A.im=σ*b)
     (hs : 0<s) (hden : 0<(8/9:ℝ)*dlo)
-    (hDepthG : depth≤my*(T/2)) (hDepthV : rEnd/((8/9:ℝ)*dlo)≤depth)
+    (hDepthG : depth ≤ my*(T/2)) (hDepthV : rEnd/((8/9:ℝ)*dlo) ≤ depth)
     (hT : T/2 ≤ s) (hK : ∀ t∈Icc 0 s, D.Z (-(t:ℂ))∈curvedCut b χ)
-    (hρ : 0<ρ) (hc : 0<c₁) (hC : 0<C₁) (hsmall : 2*c₁≤C₁)
-    (hExit₀ : 0<rExit) (hExit : rExit≤C₁*ρ) (hEnd : 2*(C₁*ρ)≤rEnd)
+    (hρ : 0<ρ) (hc : 0<c₁) (hC : 0<C₁) (hsmall : 2*c₁ ≤ C₁)
+    (hExit₀ : 0<rExit) (hExit : rExit ≤ C₁*ρ) (hEnd : 2*(C₁*ρ) ≤ rEnd)
     (hDisk : rEnd ≤ s) :
     Disjoint (D.Z '' modelSupport ρ c₁ C₁ rExit rEnd upper) (curvedCut b χ) := by
   have hIndex (y : ℝ) (hy : y∈Icc 0 (my*(T/2))) : G.index y∈Icc 0 s :=
