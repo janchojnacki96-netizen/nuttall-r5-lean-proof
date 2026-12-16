@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B218 bound actual endpoint model transverse width
-            module: Nuttall.DeficitIIFirstModeEndpointModelTransverseBudget
-            declarations: Nuttall.DeficitII.firstMode_endpoint_model_transverse_budget Nuttall.DeficitII.firstMode_endpoint_model_disjoint_of_transverse_budget
+          - lane: C119 far continuity of the actual stopped row
+            module: Nuttall.DeficitIIFirstModeFarStoppedRowContinuity
+            declarations: Nuttall.DeficitII.firstMode_stopped_far_continuous_off_source
     steps:
       - uses: actions/checkout@v4
         with:
