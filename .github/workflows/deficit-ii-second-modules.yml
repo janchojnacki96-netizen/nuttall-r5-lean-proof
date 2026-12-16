@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C123 continuity on actual vertical walls
-            module: Nuttall.DeficitIIFirstModeOuterSquareVerticalContinuity
-            declarations: Nuttall.DeficitII.firstMode_stopped_vertical_walls_continuous
+          - lane: B222 singletons on actual stopped circles
+            module: Nuttall.DeficitIIFirstModeStoppedCircleSingletons
+            declarations: Nuttall.DeficitII.firstMode_stopped_circle_singletons_of_signed_axes
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +50,7 @@ jobs:
           key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
-            deficit-ii-leaf-v1-Linux-X64-C121 canonical row centered native representation-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-0803ec643ce2a953b2f7b2042c25d2dd7c113739
+            deficit-ii-leaf-v1-Linux-X64-B221 actual native contacts with common band stops-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-dfefd9a92abb5d6ccc3373b77f916a2baf6d2521
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-Z-${{ hashFiles('lean-toolchain','lakefile.toml') }}-4e254478f3667324bfcff19775f86379f821089d
       - name: Download exact compiled Mathlib
         run: |
