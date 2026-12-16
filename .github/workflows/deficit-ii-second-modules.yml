@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C138 native bank measurable from eventual good probes
-            module: Nuttall.DeficitIIFirstModeD9NativeBankMeasurable
-            declarations: Nuttall.DeficitII.firstMode_native_bank_aestronglyMeasurable_of_good_probes
+          - lane: C139 measurable exact probes and L2 majorant of both banks
+            module: Nuttall.DeficitIIFirstModeD9NativeBankMajorant
+            declarations: Nuttall.DeficitII.firstMode_native_bank_memLp_of_good_probes_and_majorant Nuttall.DeficitII.firstMode_stopped_probe_measurable
     steps:
       - uses: actions/checkout@v4
         with:
