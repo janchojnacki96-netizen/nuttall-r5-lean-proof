@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C142 exact vertical ray bank L2 assembly
-            module: Nuttall.DeficitIIFirstModeD9NativeRayBankLp
-            declarations: Nuttall.DeficitII.firstMode_native_ray_bank_memLp_of_local_bound_and_far_decay
+          - lane: C144 actual oriented circle jump measurability
+            module: Nuttall.DeficitIIFirstModeD9NativeCircleJumpMeasurable
+            declarations: Nuttall.DeficitII.firstMode_native_circle_jump_aestronglyMeasurable
     steps:
       - uses: actions/checkout@v4
         with:
