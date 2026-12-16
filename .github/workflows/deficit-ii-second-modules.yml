@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C129 native homogeneous representation
-            module: Nuttall.DeficitIIFirstModeHomogeneousNativeBands
-            declarations: Nuttall.DeficitII.firstMode_homogeneous_hRep_of_native_bands
+          - lane: B228 real exterior outside augmented stopped carrier
+            module: Nuttall.DeficitIIFirstModeAugmentedRealExterior
+            declarations: Nuttall.DeficitII.firstMode_eventually_real_off_augmented_stopped_carrier
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,8 +50,8 @@ jobs:
           key: deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.lane }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
-            deficit-ii-leaf-v1-Linux-X64-C127 canonical representation with analytic atlas-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-f79d777c7c533f7be179c200d0f6cedad023c8fa
-            deficit-ii-leaf-v1-Linux-X64-C128 homogeneous row outer square conditions-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-fbf8763eeb60ed93b3a3a3fa7c850d33cc80b25e
+            deficit-ii-leaf-v1-Linux-X64-B227 exact clipped old cut on stopped charts-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-f5293aee5993182c2c33069aba2be285bdbd4c0e
+            deficit-ii-leaf-v1-Linux-X64-B226 whole nonreal atlas without row-degree match-2a164aee46b7c8f3dae89bf279c1696ff81eb5fc4ae84b8045d10bbae912149b-baf4fc8e64aaa50f9649c57cca769056a4bba2a0
             deficit-ii-leaf-v1-${{ runner.os }}-${{ runner.arch }}-Z-${{ hashFiles('lean-toolchain','lakefile.toml') }}-4e254478f3667324bfcff19775f86379f821089d
       - name: Download exact compiled Mathlib
         run: |
