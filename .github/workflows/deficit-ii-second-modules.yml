@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C136 native endpoint regular parameters exclude finite physical nodes
-            module: Nuttall.DeficitIIFirstModeEndpointFrameRegularAE
-            declarations: Nuttall.DeficitII.firstMode_native_frame_arc_ae_regular_of_finite_contacts
+          - lane: B237 upper right literal normal limits and circle jump
+            module: Nuttall.DeficitIIFirstModeUpperRightCircleNativeTrace
+            declarations: Nuttall.DeficitII.firstMode_upper_right_circle_literal_native_trace
     steps:
       - uses: actions/checkout@v4
         with:
