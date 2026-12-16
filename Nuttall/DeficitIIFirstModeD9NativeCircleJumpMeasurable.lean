@@ -62,6 +62,12 @@ theorem firstMode_native_circle_jump_aestronglyMeasurable
       exact (hJi.sub continuousAt_const).continuousWithinAt
   have hm : Measurable (good.piecewise Δ (fun _ => 0)) :=
     hΔ.measurable_piecewise continuousOn_const hGood
+  letI : TopologicalSpace.PseudoMetrizableSpace Mat := by
+    change TopologicalSpace.PseudoMetrizableSpace (Fin 2 → Fin 2 → ℂ)
+    infer_instance
+  letI : SecondCountableTopology Mat := by
+    change SecondCountableTopology (Fin 2 → Fin 2 → ℂ)
+    infer_instance
   have hNative := (hm.comp A.point_measurable).aestronglyMeasurable
     (μ:=volume.restrict A.support)
   apply hNative.congr
