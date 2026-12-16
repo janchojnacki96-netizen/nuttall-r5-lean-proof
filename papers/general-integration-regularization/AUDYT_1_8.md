@@ -1,0 +1,111 @@
+# Ogólna teoria deficytu · punkty 1–8 po Alfie XLIII
+
+16 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Nowe kontrole](check_alfa_xxxix_xliii.py)
+
+**Status.** Zebranie projektów dowodów, ich zależności oraz wyników kontroli wewnętrznej. Niezależna recenzja pozostaje otwarta. Podane granice są wnioskami z argumentów wskazanych przy każdej klasie. Przy ustalonym $r$ badamy wszystkie rozmiary do $r$ na całej półosi. Dodatkowe całkowanie zachowuje wymagane znaki. Ścisłe dodatnie podpisane wrońskiany we wnętrzu wystarczają, jeden ściśle ujemny wyklucza dany poziom. Same zera wymagają osobnego argumentu.
+
+## 1. Jak wybrać właściwe równanie
+
+Niech $Ih(t)=\int_t^\infty h(v)\,dv$. Liczba $m_f(r)$ oznacza minimum z [G00](README.md#g00). Gdy $C_f=\lim m_f(r)/r>0$, piszemy $\Delta_f=C_f r-m_f(r)$. Dodatnia wartość oznacza oszczędność względem własnego wyrazu liniowego. Porównanie różnych funkcji samą liczbą $2r-m_f(r)$ pomija zmianę $C_f$.
+
+W klasach [G06](README.md#g06) rozpatrujemy $F(v)=e^{cv}\sum_j P_j(e^{b_0v})\exp(-a_j e^{b_0v})$ oraz $f(t)=F(t^k)$. Ustalamy najpierw funkcję, potem wysyłamy $r$ do nieskończoności. Usuwamy zerowe wagi, łączymy równe parametry i porządkujemy $0<a_1<a_2<\ldots$. Same dodatnie parametry nie gwarantują dodatniości funkcji. Trzeba spełnić założenia cytowanej klasy.
+
+| Przypadek | Koszt lub deficyt | Uzasadnienie i ograniczenie |
+|---|---|---|
+| $k=1$, jedna waga, stały dodatni wielomian | $m_f=0$ | Model [G01](README.md#g01), także po przesunięciu wykładnika $c$ przez czynnik jednomianowy. |
+| $k=1$, jedna waga z czynnikiem $x-\beta$, $x=ae^t$, po przeskalowaniu czasu | $0$, ostatecznie $1$ albo $r/2+O(r/\log r)$ | Klasyfikacja (42.11) i dokładny test (42.9) w podklasie. [XLII](ALFA_XLII.md) oddziela dowód elementarny od użycia XL dla $\beta<0$ niecałkowitego. |
+| $k\ge2$ całkowite, jedna waga | $C_f=1$, $(1-o(1))r/(k\log r)\le\Delta_f\le K_f r/\log\log r$ | [XXVII](ALFA_XXVII.md) i [XXXIX](ALFA_XXXIX.md)–[XL](ALFA_XL.md). Znak w projekcie jest dodatni. Granice mają różne skale. |
+| $k>1$, analityczność w zerze, co najmniej dwie wagi z XXV | $C_f=2$, $\Delta_f\sim(2+\pi(k-1))r/(k\log r)$ | Próg (25.6) z błędem $O_F(1)$ dla minimum. [XXV](ALFA_XXV.md) wymaga m.in. dodatnich dwóch pierwszych współczynników wiodących. |
+| $k>0$ niecałkowite, dowolna suma skończona z XXXIV | $C_f=2$, $\Delta_f<0$ od pewnego rzędu | Wspólny wzór poniżej z [XXXVIII](ALFA_XXXVIII.md) i [XLI](ALFA_XLI.md). |
+| Szereg z pierwszą niecałkowitą potęgą (35.2) | $C_f=2$. Dla $k\ge1/2$ mamy $\Delta_f\sim-(2/k)r/(\log r\,\log\log r)$ | [XXXV](ALFA_XXXV.md) i [XXXVIII](ALFA_XXXVIII.md). Poniżej połowy pozostaje $O_f(r/\log r)$ z nieustalonym znakiem. |
+
+Dla pełnej theta parzystość usuwa wyraz niecałkowity przy $2k\in\mathbb Z$. Dla pary theta pochodna po $v$ w zerze jest dodatnia. W szczególności pełne przypadki $k=1$ i $k=1/2$ wchodzą przez osobne argumenty z §3. Współczynnik $C_f$ może nie istnieć poza objętymi klasami, zob. [G05](README.md#g05).
+
+## 2. Wspólna reguła dla skończonych sum i rola parametrów
+
+Dla sumy z $J$ składnikami z [XXXIV](ALFA_XXXIV.md) i **ustalonego niecałkowitego** $k>0$ oznaczmy $c_*=1+\pi(k-1)/2$. Zestawienie obu rozwiązań progowych daje
+
+$$
+\frac{k\log r}{2r}\bigl(m_f(r)-2r\bigr)
+=(1+o(1))\max\left\{\frac1{\log\log r},-c_*\,\mathbf1_{J\ge2}\right\}.
+\tag{A}
+$$
+
+To zapis asymptotyczny dla każdego ustalonego zestawu parametrów. Nie wynika z niego jednostajność dla $k=k(r)\to1-2/\pi$. Pierwszy wyraz w maksimum wynika z bilansu $s\log(1/s)\sim1/(k\log r)$ skoku pierwszej niecałkowitej potęgi w (38.2)–(38.5). Drugi pochodzi z $s=-c_*e+O(e^2)$ w (41.5), gdzie $s=1-r/q$, $2q=m$, $e\sim1/(k\log r)$. Przejście od $s$ do $m-2r$ używa $2rs/(1-s)$. Gdy $c_*=0$, §3 XLI zachowuje ujemny wyraz w wykładniku drugiej wagi i o progu decyduje skok. Dla $c_*<0$ i $J\ge2$ dominuje siodło, a skok jest mały. Dlatego (A) wymaga osobnego dowodu każdej gałęzi.
+
+**Co można zmienić, pozostawiając ten sam ogon?** Przez ten sam ogon rozumiemy tu iloraz funkcji dążący do 1 w nieskończoności.
+
+- Dla $k=2$ dodanie $b\exp(-4\exp(t^2))$ do $\exp(-\exp(t^2))$ przy ustalonym $b>0$ zmienia $C_f$ z 1 na 2 przez (32.7). Ogon nie wyznacza nawet współczynnika liniowego.
+- Dla $k=1/4$ dodajemy analogiczny składnik z $t^{1/4}$. Oba współczynniki wynoszą 2. Przy jednej wadze nadwyżka ma współczynnik 8 w skali $r/(\log r\,\log\log r)$, przy dwóch ma współczynnik $3\pi-8$ w skali $r/\log r$. Przy dodaniu trzeciej wagi z $a_3>a_2$ zmienia się drugi wyraz z (41.5). Pochodna $b_{k,B}$ po $B$ to $\pi k(k-1)/4$. To wyjaśnia wybór największego $B$ dla $0<k<1-2/\pi$.
+- Przy $k=3/2$ usunięcie ogona pełnej theta po dwóch składnikach odwraca znak poprawki. Dla pełnej sumy znika niecałkowita potęga w zerze, dla pary pozostaje. Równość $C_f=2$ nie rozstrzyga nawet znaku deficytu.
+- W klasie analitycznej XXV drugim krokiem po ustaleniu $k$ i $a_1$ jest $B=\log(a_2/a_1)$. Przy stałych $k,a_1,a_2$ różnica stopni w (25.3) może działać na skali $\log^2 r$, stosunek amplitud na skali $\log r$. Ograniczenie różnicy przez dwa wymaga dodatkowo zgodności z (25.4).
+- Gdy $u$ w XLII zależy od rzędu, dla $u=r^{-\rho+o(1)}$ otrzymujemy $1/(2+\rho)$. Są to minima kolejnych różnych funkcji. Nie daje to pełnego przedziału współczynników dla jednej ustalonej funkcji.
+
+## 3. Porównanie z trzema wcześniejszymi argumentami
+
+**Alfa XV, §§2–3, 7, 13–14.** Dla $g=e^{ct-ae^t}$ i iloczynu $s$ operatorów $A-v_i$, $A=-d/dt$, $0\le v_1\le\ldots\le v_s=V$, $\beta_i=c+v_i>0$, przy dodatniości otrzymanego wielomianu na $[a,\infty)$, wzór XV.1 używa $H(r,\mu)=0$ z (42.2) po zastąpieniu $u$ przez $V>0$. Przy ustalonym $V$ współczynnik przy $r/\log r$ w $m_f-r/2$ to $\tfrac14\log(V/(ea))$. Wielokrotność największego parametru może zmienić zaokrąglenie. Dla jednego czynnika w XLII przy $\beta>0$ i $v=-u<0$ ten sam wzór główny używa modułu parametru, ale ujemny znak może wystąpić tylko dla nieparzystego $j-m$, podczas gdy w XV nieparzysty musi być $j$. Przy $v=0$, $\beta=c>0$ w obu argumentach wystarcza jedno całkowanie. Przy $v<0$ identyczność sąsiednich minimów zależy od bieżącego $m$ przez (42.10).
+
+Po zmianie zmiennej $t=4v$ pierwszy składnik theta jest dodatnią stałą razy $(x-3/2)g$ z $a=\pi$, $c=5/4$, $v_1=1/4$. Jego główny koszt to $r/2$. Alfa XV, §14, podaje m.in. minimum 365 dla $r=1024$ dla tego składnika. Nie jest to wartość dla pełnej sumy.
+
+**Pełna theta przy $k=1$.** [Tempo.tex, §1, wzory (1)–(2)](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/4f68b1455c1f2d4760cdc8c66b77a19b42a832c0/papers/deficit-asymptotics/Tempo.tex) razem z częścią I, §10, proponuje
+
+$$
+\frac{2r}{2r-m_\Phi(r)}=\log r-\log\log r+1-\log\pi+o(1).
+$$
+
+Część I daje wystarczający poziom, II wyklucza zbyt niski. Dla $k\downarrow1$ formalne podstawienie do współczynnika XXV daje 2. Nawet rozwinięcie (25.2) daje przy $k=1$ formalnie $1/L_r-1/L_r^2+O(L_r^{-3})$ z $L_r e^{L_r}=r/\pi$. Po odwróceniu odzyskuje się $L_r+1+O(1/L_r)$. To sprawdzenie spójności współczynników. Dowód XXV zakłada $k>1$ i nie dostarcza jednostajności przy tej granicy. [PR #239](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/239) dotyczy osobnej formalizacji.
+
+**Sra, $S(t)=\Phi(\sqrt t)$.** W [etapie 72, §§1–2, 8–9 i końcowym oszacowaniu](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0b2d7fbec7609c367e77b9ad69b953a3d91742ff/papers/sra-linear-bound/deficit-72/Sra_etap72.md) mamy $n=r-1$, $M=2n$, $\pi A e^{2A}=M$, $\nu=M/A$, $\ell=\log A$, $\delta=A^{-1/40}$, $y_0=\pi/(2\sqrt2)$, $d=y_0-1$. Niech $z_A=z(\log(2A/y_0))$ oraz
+
+$$
+ Xz=\sqrt{y_0^2+z^2}-1-z\operatorname{arsinh}(z/y_0).
+$$
+
+Prawa strona ma pochodną $-\operatorname{arsinh}(z/y_0)$ i wartość $d>0$ w zerze, więc dla $X>0$ istnieje jeden dodatni pierwiastek. Rozwinięcie daje $z=d/X-d^2/(2y_0X^3)+(d^3/(2y_0^2)+d^4/(24y_0^3))/X^5+O(X^{-7})$.
+
+Sprawdzenie złożenia obu stron przy założeniu wcześniejszych lematów etapu 72 wygląda następująco.
+
+1. Poziom wystarczający z (6) daje $\Delta\ge\nu(z_A-20\delta/\ell)-1$.
+2. Przy $h_0=2\lfloor\nu(z_A-20\delta/\ell)/2\rfloor$, $h=\lceil\nu(z_A+10\delta/\ell)\rceil$ i $s=h-h_0$ mamy $s=30\nu\delta/\ell+O(1)$. Naruszenie (7) daje przesunięty rząd $r-k'$ z $0\le k'\le s$ oraz $m(r-k')>M-h-1-k'$. Po powrocie do $r$ przez monotoniczność mamy $\Delta(r)<h+3+k'\le h+3+s$, czyli $\Delta/\nu\le z_A+40\delta/\ell+O(1/\nu)$. Istotne jest $M=2r-2$.
+3. Ponieważ $2A=\log r-\log\log r+O(1)$ i $z'(X)=-z/(X+\operatorname{arsinh}(z/y_0))$, zmiana argumentu na $X_r=\log\log r-\log y_0$ i przeskalowanie dają
+
+$$
+\frac{\Delta(r)\log r}{4r}=z(X_r)+O((\log r)^{-1/40}/\log\log r).
+$$
+
+Współczynnik $\Delta$ w skali $r/(\log r\,\log\log r)$ to $\sqrt2\pi-4=0.4428829\ldots$. Przy $k=1/2$ dla pary theta (38.1) daje w tej samej skali współczynnik **$-4$** dla deficytu. W rezultacie, warunkowo względem obu dowodów,
+
+$$
+m_{\Phi_{12}(\sqrt{\cdot})}(r)-m_S(r)\sim
+\sqrt2\pi\,\frac r{\log r\,\log\log r}.
+\tag{B}
+$$
+
+Ta różnica wynika z zaniku niecałkowitych potęg dla pełnej sumy. Wzór (38.9) nie obowiązuje w tym punkcie. Pojawienie się tego samego $y_0$ w [XLI (41.9)](ALFA_XLI.md) dotyczy osobno ograniczenia metody dla $k<1/2$.
+
+**Czego wymaga import.** W §1 etapu 72 pozostają przesłanki z 65–66, 69–71, a w samym 72 osłony konturowe §§4–8 i sprzeczność z (7) w §§9–20. Sprawdzenie przejścia od (6) i naruszenia (7) do wyniku nie dowodzi tych przesłanek. [Etap 100](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0b2d7fbec7609c367e77b9ad69b953a3d91742ff/papers/sra-linear-bound/deficit-100/Sra_etap100.md) daje warunkowe trzy możliwe liczby całkowite i przyrost co najwyżej 4 z etapów 81, 95, 97. Częstości korzystają jeszcze z 99. Te mocniejsze wnioski mają własne zależności i nie wynikają z samej reszty etapu 72.
+
+## 4. Kontrola wewnętrzna i rozdzielenie zależności
+
+**Wykonano.** Uruchomiono ponownie wszystkie dziesięć wcześniejszych poleceń z [listy kontrolnej](STATUS.md#audyt). Każde zakończyło się poprawnie. W szczególności wróciły dolne granice $m_{f_2}(100)\ge35$ i $m_{f_{3/2}}(51,101,109,131,151)\ge(103,206,223,268,309)$ w zapisie współrzędnym, dla $f_k=\exp(-\exp(t^k))$. To różne funkcje od pełnej theta. Dla 101 wcześniejszy słabszy świadek daje 199. Nie wliczamy ponownego uruchomienia do liczby niezależnych certyfikatów.
+
+| Łańcuch | Co skontrolowano lub uściślono | Co nadal wymaga recenzji |
+|---|---|---|
+| XVIII–XXIV | H1 dla dwóch współrzędnych, kryterium wąskiego okna (21.5), użycie H3 w (22.7). W XLIII liczymy cienkie pasy przez różnicę kwadratów. | Jednostajna lokalizacja dla rzeczywistej macierzy, dobór stałych na obu wyjściach oraz przy znakach zewnętrznych. |
+| XXV–XXIX | Rozdzielono gałąź jednej wagi, analitycznej sumy i potęgi niecałkowitej. Zmiana skali przy jednej wadze nie korzysta z zera drugiego siodła. | Interpolacja na dwóch przedziałach i jednostajny koszt rozwiązania układu XXVIII. |
+| XXX–XXXII oraz XXXIX–XL | Model (30.1) porównano z (39.2) i (39.9) dla trzech stosunków $h/\varepsilon$. Sprawdzono 63 wartości (40.5) z rzeczywistą funkcją $H$. | Złożenie obu skal w (39.4)–(39.8), oba brzegi logarytmu oraz koszt modelu zewnętrznego i operatora Cauchy'ego w XL §3. Weryfikacja jednego końca nie wystarcza do osłony całego konturu. |
+| XXXIII–XXXVIII oraz XLI | Osobno znak skoku i parzystość, kontakt (41.6), pochodna po $B$ i koszt (41.7)–(41.9). Podstawienie $1-X=\tanh v$ usuwa pozorną osobliwość w mianowniku (41.6) przy $X\to1$. | Wymiana kolejności całkowania w XXXVII, kontrola przy ciągach zer i po zmianie dróg w (41.2)–(41.3). Dla szeregów poniżej połowy (41.8) ogranicza wyłącznie określoną metodę. |
+| XV i XLII | 1372 dokładne porównania wyznaczników całkowitych z macierzą Pascala, 132 porównania numeryczne ilorazu wrońskianów z wielomianem momentowym, w tym 21 ujemnych. Trzy wymierne znaki w §6. | Kontrola (42.6) przy ruchomym $u$ i użycie XL dla małych $j-m$ w §7. (42.8)–(42.10) nie wymagają XL. |
+| XVII i XLIII | Pola dla siedmiu wartości $2Y$ przez bezpośredni podział osi $z$, również przy $2Y<1$ i całkowitym $2Y$. Uwzględniono wszystkie możliwe okna w (43.5). | Przy wyjątkowym $B$ z XXV wciąż brak potrzebnej rozbieżności dwuwymiarowej. Dla $\Phi(t^{3/2})$ uzyskane współczynniki $0.922810591,\ 0.544671131,\ 0.250490331$ dotyczą odpowiednio trafień testu brzegowego, początków par i trójek względem $R/\log R$. |
+
+W nowym skrypcie używamy w całym wyznaczniku potęg $A=-d/dt$, również ponad poziomem całkowania. Zamiana wszystkich pochodnych na te potęgi zachowuje wyznacznik przez znaki wierszy i kolumn. Mieszanie konwencji po obu stronach tego poziomu dawało w pierwszym uruchomieniu fałszywe zero dla $m=1,j=2$. Poprawiony test porównuje także ujemne niecałkowite węzły przez kontynuację funkcji gamma. Arytmetyka dokładna dotyczy porównań całkowitych i wymiernych, pozostałe nowe kontrole są diagnostyczne.
+
+**Rozdzielenie skutków potencjalnych luk.** Błąd w rozszerzeniu do zlewających się końców z XXXIX–XL pozostawia wcześniejsze (32.2), lecz wymagałby wycofania (40.1) oraz ponownego uzasadnienia małych różnic w XLII §7. Luka w XLI dla małych potęg pozostawia (34.1). Luka tylko w H3 dotyka pierwszej współrzędnej (43.5), bez wpływu na (43.1)–(43.2). Wspólny problem w XX.2 mógłby dotknąć wielu asymptotyk jednocześnie. Weryfikatory skończonych świadków, (42.8) i dokładny przykład (42.9) mają osobne argumenty.
+
+## 5. Co zamknie pozostałe pytania
+
+1. **Jedna waga, $k=2$.** Dla $m=\lfloor r-(1+\epsilon)r/(2\log r)\rfloor$ znaleźć ujemny podpisany minor albo przedłużyć obszar ścisłych znaków. W (39.1) znika zapas i samo równanie końców o niczym nie rozstrzyga.
+2. **Szereg i $0<k<1/2$.** W punkcie maksymalizującym (41.7) zachować fazę sumy przed szacowaniem modułu, sprawdzić możliwość przekształcenia theta. Nie stosować granicy po liczbie składników do (A).
+3. **Wielomiany.** Po (42.11) przejść do dwóch dowolnych węzłów o różnych znakach, następnie zbadać parę sprzężoną i parametry zbliżające się do $0,-1,\ldots$.
+4. **Częstości.** W wyjątkowym $B$ obliczyć kolejną pochodną wektora faz i sprawdzić niezależność. Dla wyników przy stałym $B$ pozostało określić efektywne stałe.
+5. **Recenzja.** Rozpocząć od XX.2 i XXIII według [pełnej listy zależności](STATUS.md#audyt). Następnie osobno sprawdzić dwa nowe przejścia (39.7) i (41.3).

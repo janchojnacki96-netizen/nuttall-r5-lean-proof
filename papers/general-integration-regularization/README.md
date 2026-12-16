@@ -1,6 +1,6 @@
 # Ogólna teoria regularizacji znaków wyznaczników Hankela przez całkowanie
 
-> **[Stan badań i otwarte zadania](STATUS.md)** · [Co robimy teraz](STATUS.md#kolejnosc) · [Kiedy kończymy](STATUS.md#koniec)
+> **[Stan badań i otwarte zadania](STATUS.md)** · [Co robimy teraz](STATUS.md#kolejnosc) · [Kiedy kończymy](STATUS.md#koniec) · [Punkty 1–8 i porównanie klas](AUDYT_1_8.md)
 >
 > Poniżej jest plan G00–G11. Przy wznowieniu badań zacznij od strony stanu prac. Po każdym etapie aktualizuj tam wyniki, założenia i następny krok.
 
@@ -352,14 +352,15 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XXXVIII](ALFA_XXXVIII.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki.
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XLIII](ALFA_XLIII.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A i warunkowe porównanie B.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
 | $f(t)=\exp(-\exp(t^k))$, $k=1$ | $m_f(r)=0$ dla każdego $r$ przez [G01](#g01). |
-| Jeden składnik i całkowite $k\ge2$ | $C_f=1$ przez [XXXII (32.1)](ALFA_XXXII.md), z granicami (32.2). Znak $r-m_f(r)$ pozostaje otwarty. |
-| Dodatnia suma skończenie wielu składników, także jednego, niecałkowite $k>0$ | $C_f=2$, $m_f(r)=2r+O_f(r/\log r)$ przez [XXXIV](ALFA_XXXIV.md). |
-| Pełna theta, $2k\notin\mathbb Z$, $k>0$ | $C_f=2$, $m_f(r)=2r+O_k(r/\log r)$ przez [XXXV](ALFA_XXXV.md). Przy $0<k<1/2$ znak deficytu pozostaje otwarty. |
+| $k=1$, czynnik liniowy $x-\beta$ przy $x=ae^t$ | [XLII (42.11)](ALFA_XLII.md) daje 0, ostatecznie 1 albo $r/2+O_f(r/\log r)$. Przy $0<\beta<c$ mamy dokładny test (42.9). Wielomiany z (42.8) mają koszt 0. |
+| Jeden składnik i całkowite $k\ge2$ | $C_f=1$ przez [XXXII (32.1)](ALFA_XXXII.md). [XXXIX](ALFA_XXXIX.md) i [XL](ALFA_XL.md) dają z XXVII granice $(1-o(1))r/(k\log r)\le r-m_f(r)\le K_f r/\log\log r$. |
+| Skończona suma z [XXXIV](ALFA_XXXIV.md), niecałkowite $k>0$ | $C_f=2$. [XLI (41.1)](ALFA_XLI.md) daje $m_f(r)-2r\sim(2/k)r/(\log r\,\log\log r)$ dla jednej wagi lub $k\ge 1-2/\pi$. Przy co najmniej dwóch wagach i mniejszym $k$ nadwyżka jest równoważna $(\pi(1-k)-2)r/(k\log r)$. |
+| Pełna theta, $2k\notin\mathbb Z$, $k>0$ | $C_f=2$, $m_f(r)=2r+O_k(r/\log r)$ przez [XXXV](ALFA_XXXV.md). Przy $0<k<1/2$ znak deficytu pozostaje otwarty. [XLI §§5–6](ALFA_XLI.md) oblicza koszt przeprowadzenia drogi w pierwszym pasie. |
 | Pierwsza niecałkowita potęga w zerze, warunki [XXXVI §1](ALFA_XXXVI.md) | Dla szeregów z $k\ge1/2$ i sum skończonych z $k>1-2/\pi$ projekt [XXXVIII (38.1)](ALFA_XXXVIII.md) daje $m_f(r)-2r\sim(2/k)r/(\log r\,\log\log r)$. Próg (38.7) uwzględnia parzystość rozmiaru. |
 | Dwa pierwsze składniki theta i pełna suma, $k>1/2$, $2k\notin\mathbb Z$ | Różnica minimów pary i pełnej sumy jest asymptotycznie równa $k\log r/\log\log r$ przez (38.9). |
 | Co najmniej dwa składniki z XXV | $C_f=2$, deficyt ma główny wyraz $(2+\pi(k-1))r/(k\log r)$. Równanie (25.6) z (25.1) daje dokładność $O_F(1)$. |
@@ -368,6 +369,8 @@ Badamy w kolejności:
 | Zmiana dalszych składników przy zgodnych danych (25.4) | Różnica co do modułu najwyżej 2 od pewnego rzędu. Sama zgodność granicznych amplitud jest za słaba, zob. (25.8). |
 
 Dla $\exp(-\exp(t^2))$ dodanie $b\exp(-4\exp(t^2))$ przy dowolnym **ustalonym** $b>0$ zmienia współczynnik z 1 na 2 według [XXXII (32.7)](ALFA_XXXII.md) i XXV. Dla pary i pełnej theta przy $k=3/2,5/2,\ldots$ obie granice wynoszą 2 przez różne mechanizmy. Według [XXXVIII §5](ALFA_XXXVIII.md) i (21.2) para potrzebuje wtedy asymptotycznie o $(2+\pi(k-1))r/(k\log r)$ więcej całkowań niż pełna suma. [Stan i następny krok](STATUS.md#kolejnosc) obejmują ustalenie znaku i skali poprawek oraz niezależną kontrolę dowodów.
+
+**Dokładniejsze statystyki.** [XLIII](ALFA_XLIII.md) wyprowadza przy H1–H2 częstości trafień testu brzegowego, błędów ustalonej wielkości i okien równych minimów z błędem $O(1/\log^2 N)$ na bloku. Przy H3 dochodzi rozkład wspólny z długością przedziałów ujemnego znaku. Zakres obejmuje klasę XXV z wyłączeniem wyjątkowego $B$ z końca tej notatki.
 
 **Test zgodności Sry.** W projekcie etapu 72 przy wcześniejszych przesłankach otrzymano, dla $L=\log\log r$, $y_0=\pi/(2\sqrt2)$,
 
@@ -382,7 +385,7 @@ $$
 Xz=\sqrt{y_0^2+z^2}-1-z\operatorname{arsinh}(z/y_0).
 $$
 
-Wiodący współczynnik to $\sqrt2\pi-4$. Zadanie polega na audycie obydwu stron dowodu i zidentyfikowaniu, które parametry geometrii konturu i transformaty należy zastąpić przy zmianie $F$ lub $\alpha$. Nie przenosimy stałej Sry na inne funkcje bez dowodu.
+Wiodący współczynnik to $\sqrt2\pi-4$. Zadanie polega na audycie obydwu stron dowodu i zidentyfikowaniu, które parametry geometrii konturu i transformaty należy zastąpić przy zmianie $F$ lub $\alpha$. Nie przenosimy stałej Sry na inne funkcje bez dowodu. [Porównanie §3](AUDYT_1_8.md) sprawdza końcowe składanie obu nierówności, zależności od wcześniejszych etapów i różnicę między parą theta a pełnym jądrem Sry.
 
 **Kryterium ukończenia G07:** wspólne równanie lub klasa równań wyznaczających deficyt, niezależna kontrola górnej i dolnej strony, osobna reszta analityczna. Zbieżność szeregu modelowego nie oznacza zbieżności szeregu rzeczywistego minimum.
 
