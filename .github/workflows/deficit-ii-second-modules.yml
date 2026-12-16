@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B267 actual circle samples eventually nonreal
-            module: Nuttall.DeficitIIFirstModeD9CircleProbeNonreal
-            declarations: Nuttall.DeficitII.firstMode_native_circle_probes_eventually_nonreal Nuttall.DeficitII.firstMode_native_circle_support_isCompact
+          - lane: C166 circle L2 on nonreal complement of exact augmented carrier
+            module: Nuttall.DeficitIIFirstModeD9CircleBankLpAugmented
+            declarations: Nuttall.DeficitII.firstMode_native_circle_H_banks_memLp_off_augmented
     steps:
       - uses: actions/checkout@v4
         with:
