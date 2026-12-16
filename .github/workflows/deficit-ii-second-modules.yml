@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C140 literal native probe far reciprocal bound
-            module: Nuttall.DeficitIIFirstModeD9NativeProbeFarBound
-            declarations: Nuttall.DeficitII.firstMode_native_probe_far_bound_of_cocompact_decay Nuttall.DeficitII.firstMode_stopped_probe_tendsto
+          - lane: C141 exact vertical rays L2 majorant
+            module: Nuttall.DeficitIIFirstModeD9NativeRayMajorant
+            declarations: Nuttall.DeficitII.firstMode_native_ray_reciprocal_majorant
     steps:
       - uses: actions/checkout@v4
         with:
