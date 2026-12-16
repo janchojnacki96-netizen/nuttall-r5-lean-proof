@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B220 stopped banks clear the old cut
-            module: Nuttall.DeficitIIFirstModeStoppedBanksBandClearance
-            declarations: Nuttall.DeficitII.firstMode_stopped_banks_disjoint_old_cut_of_band_stops
+          - lane: C121 canonical row centered native representation
+            module: Nuttall.DeficitIIFirstModeRawCDCenteredNativeRep
+            declarations: Nuttall.DeficitII.c121_canonical_raw_centered_native_rep
     steps:
       - uses: actions/checkout@v4
         with:
