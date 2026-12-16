@@ -282,20 +282,19 @@ set_option maxHeartbeats 1800000 in
 Uniform off-source smallness of the numerator suffices; no rate
 in the exterior radius is needed. The null horizontal intersection
 with the moment contour is not presumed empty. -/
-theorem firstMode_outer_square_flux_bound
+theorem firstMode_outer_square_edge_bounds
     {a b δ Kmax : ℝ} {χ : ℝ → ℝ} (H : ℂ → ℂ) (pole : ℂ) (B : ℝ)
     (HK : PhysicalCutGeometry a δ Kmax (curvedCut b χ))
     (hEnds : χ (-b)=a ∧ χ b=a)
     (hFar : ∀ᶠ z : ℂ in cocompact ℂ,
       z ∉ range (physicalMomentPoint a b χ) → ‖H z‖ ≤ B) :
     let k := fun z : ℂ => H z/(z-pole)
-    let outer := fun T : ℝ =>
-      ((∫ x in (-T)..T, k (cartPoint x (-T)))+
-       (∫ y in (-T)..T, k (cartPoint T y)*I))-
-      ((∫ x in (-T)..T, k (cartPoint x T))+
-       (∫ y in (-T)..T, k (cartPoint (-T) y)*I))
-    ∀ᶠ T : ℝ in atTop, ‖outer T‖ ≤ 16*B := by
-  intro k outer
+    ∀ᶠ T : ℝ in atTop,
+      (∀ᵐ x ∂volume, x∈Ι (-T) T → ‖k (cartPoint x (-T))‖≤2*B/T) ∧
+      (∀ᵐ y ∂volume, y∈Ι (-T) T → ‖k (cartPoint T y)*I‖≤2*B/T) ∧
+      (∀ᵐ x ∂volume, x∈Ι (-T) T → ‖k (cartPoint x T)‖≤2*B/T) ∧
+      (∀ᵐ y ∂volume, y∈Ι (-T) T → ‖k (cartPoint (-T) y)*I‖≤2*B/T) := by
+  intro k
   rw [←Metric.cobounded_eq_cocompact] at hFar
 
   obtain ⟨r₀,_,hFar⟩ :=
@@ -344,8 +343,7 @@ theorem firstMode_outer_square_flux_bound
   -- is a proved null set, not a pointwise guard.
 
   have hHori (t : ℝ) (ht : |t|=T) :
-      ‖∫ x in (-T)..T, k (cartPoint x t)‖
-        ≤ 4*B := by
+      ∀ᵐ x ∂volume, x∈Ι (-T) T → ‖k (cartPoint x t)‖≤2*B/T := by
 
     have hh :
         ∀ᵐ x : ℝ ∂volume,
@@ -367,21 +365,13 @@ theorem firstMode_outer_square_flux_bound
         (by simpa only [
           cartPoint,mul_comm (t:ℂ) I] using hx)
 
-    calc
-      _ ≤ (2*B/T)*|T-(-T)| :=
-        intervalIntegral.norm_integral_le_of_norm_le_const_ae hh
-      _ = _ := by
-        rw [abs_of_nonneg
-          (by linarith only [hTp] :
-            0≤T-(-T))]
-        field_simp [hTp.ne'] <;> ring
+    exact hh
 
   -- Vertical sides clear the bounded cut
   -- and the two original vertical rays.
 
   have hVert (x : ℝ) (hx : |x|=T) :
-      ‖∫ y in (-T)..T, k (cartPoint x y)*I‖
-        ≤ 4*B := by
+      ∀ᵐ y ∂volume, y∈Ι (-T) T → ‖k (cartPoint x y)*I‖≤2*B/T := by
 
     have hh (y : ℝ) (_ : y∈Ι (-T) T) :
         ‖k (cartPoint x y)*I‖≤2*B/T := by
@@ -410,14 +400,7 @@ theorem firstMode_outer_square_flux_bound
       simpa only [norm_mul,Complex.norm_I,mul_one]
         using hWeight _ hn ho
 
-    calc
-      _ ≤ (2*B/T)*|T-(-T)| :=
-        intervalIntegral.norm_integral_le_of_norm_le_const hh
-      _ = _ := by
-        rw [abs_of_nonneg
-          (by linarith only [hTp] :
-            0≤T-(-T))]
-        field_simp [hTp.ne'] <;> ring
+    exact Eventually.of_forall hh
 
   have hTpos : |T|=T :=
     abs_of_nonneg hTp.le
@@ -425,15 +408,42 @@ theorem firstMode_outer_square_flux_bound
   have hTneg : |-T|=T :=
     (abs_neg T).trans hTpos
 
+  exact ⟨hHori _ hTneg,hVert _ hTpos,hHori _ hTpos,hVert _ hTneg⟩
+
+/-- Bound the sum of the same four weighted sides. -/
+theorem firstMode_outer_square_flux_bound
+    {a b δ Kmax : ℝ} {χ : ℝ → ℝ} (H : ℂ → ℂ) (pole : ℂ) (B : ℝ)
+    (HK : PhysicalCutGeometry a δ Kmax (curvedCut b χ))
+    (hEnds : χ (-b)=a ∧ χ b=a)
+    (hFar : ∀ᶠ z : ℂ in cocompact ℂ,
+      z ∉ range (physicalMomentPoint a b χ) → ‖H z‖ ≤ B) :
+    let k := fun z : ℂ => H z/(z-pole)
+    let outer := fun T : ℝ =>
+      ((∫ x in (-T)..T, k (cartPoint x (-T)))+
+       (∫ y in (-T)..T, k (cartPoint T y)*I))-
+      ((∫ x in (-T)..T, k (cartPoint x T))+
+       (∫ y in (-T)..T, k (cartPoint (-T) y)*I))
+    ∀ᶠ T : ℝ in atTop, ‖outer T‖ ≤ 16*B := by
+  intro k outer
+  filter_upwards [firstMode_outer_square_edge_bounds H pole B HK hEnds hFar,
+    eventually_ge_atTop (1:ℝ)] with T hb ht
+  have hp : 0 < T := zero_lt_one.trans_le ht
+  have h (g : ℝ → ℂ) (hg : ∀ᵐ t ∂volume, t∈Ι (-T) T → ‖g t‖≤2*B/T) :
+      ‖∫ t in (-T)..T, g t‖ ≤ 4*B := by
+    calc
+      _ ≤ (2*B/T)*|T-(-T)| := intervalIntegral.norm_integral_le_of_norm_le_const_ae hg
+      _ = _ := by
+        rw [abs_of_nonneg (by linarith only [hp] : 0≤T-(-T))]
+        field_simp [hp.ne'] <;> ring
   let Bottom := ∫ x in (-T)..T, k (cartPoint x (-T))
   let R₁ := ∫ y in (-T)..T, k (cartPoint T y)*I
   let U₁ := ∫ x in (-T)..T, k (cartPoint x T)
   let L₁ := ∫ y in (-T)..T, k (cartPoint (-T) y)*I
 
-  have h1 : ‖Bottom‖≤4*B := hHori _ hTneg
-  have h2 : ‖R₁‖≤4*B := hVert _ hTpos
-  have h3 : ‖U₁‖≤4*B := hHori _ hTpos
-  have h4 : ‖L₁‖≤4*B := hVert _ hTneg
+  have h1 : ‖Bottom‖≤4*B := h _ hb.1
+  have h2 : ‖R₁‖≤4*B := h _ hb.2.1
+  have h3 : ‖U₁‖≤4*B := h _ hb.2.2.1
+  have h4 : ‖L₁‖≤4*B := h _ hb.2.2.2
 
   change ‖(Bottom+R₁)-(U₁+L₁)‖≤16*B
 
