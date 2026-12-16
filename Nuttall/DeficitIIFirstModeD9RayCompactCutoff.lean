@@ -14,9 +14,9 @@ theorem firstMode_native_ray_mem_compact_panel_of_norm_lt
     (hTip : (G.E tip).chart.tip=cartPoint a (if tip then b else -b))
     (hRad : (G.E tip).ρ=ρ)
     (hOut : (G.E tip).o=if tip then I else -I)
-    (hNear : ‖(firstModeNativeSource G (c61RayIndex G tip)).point s‖ < T) :
+    (hNear : ‖(d10StoppedSource G.E G.N G.R (c61RayIndex G tip)).point s‖ < T) :
     s∈Icc 0 T := by
-  let A := firstModeNativeSource G (c61RayIndex G tip)
+  let A := d10StoppedSource G.E G.N G.R (c61RayIndex G tip)
   have he : A = (G.E tip).analyticSource (.inr none) := rfl
   have hS : s∈(G.E tip).support (.inr none) := hs
   have hPt : A.point s = (G.E tip).outRay s := by
