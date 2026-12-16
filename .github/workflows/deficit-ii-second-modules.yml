@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B242R literal Airy circle units without matching budget
-            module: Nuttall.DeficitIIFirstModeCircleValueUnits
-            declarations: Nuttall.DeficitII.firstMode_upper_circle_value_isUnit_of_chart_ne_zero Nuttall.DeficitII.firstMode_lower_circle_value_isUnit_of_chart_ne_zero
+          - lane: B243 analytic first-mode Airy germ on exact circle
+            module: Nuttall.DeficitIIFirstModeUpperAiryOnCircleAnalytic
+            declarations: Nuttall.DeficitII.firstMode_upperCircleValue_analyticAt_regular_circle
     steps:
       - uses: actions/checkout@v4
         with:
