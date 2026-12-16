@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B252 native circle local height graph at every unmarked height
-            module: Nuttall.DeficitIIFirstModeCircleActualLocalHeightGraph
-            declarations: Nuttall.DeficitII.firstMode_native_circle_local_height_graph_at_unmarked
+          - lane: B253 actual local graph and physical guards almost everywhere
+            module: Nuttall.DeficitIIFirstModeCircleActualRegularGraphAE
+            declarations: Nuttall.DeficitII.firstMode_native_circle_ae_local_graph_and_physical_guards
     steps:
       - uses: actions/checkout@v4
         with:
