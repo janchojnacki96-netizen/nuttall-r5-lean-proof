@@ -1,6 +1,6 @@
 # Tor A · archiwum wyników o głównej poprawce
 
-17 grudnia 2026 · [Plan szczegółowy B i C](PLAN_ABC_PO_CXCVIII.md) · [Stan G07](STATUS.md) · [Klasy i wyjątki](ALFA_CCXXIV.md)
+17 grudnia 2026 · [Plan szczegółowy B](PLAN_ABC_PO_CXCVIII.md) · [Stan G07](STATUS.md) · [Klasy i wyjątki](ALFA_CCXXIV.md)
 
 **8 z 8 etapów opracowanych w zakresie planu.** To zamknięcie wewnętrzne. Wnioski asymptotyczne o minimum są warunkowe względem wymienionych w pracach oszacowań skalarnych, macierzowych i konturowych. Nie przeszły niezależnej recenzji.
 
