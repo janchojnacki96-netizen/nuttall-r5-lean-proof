@@ -1,6 +1,6 @@
-# Ogólna teoria deficytu · punkty 1–8 po Alfie XLVI
+# Ogólna teoria deficytu · punkty 1–8 po Alfie XLVII
 
-17 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Kontrole XXXIX–XLIII](check_alfa_xxxix_xliii.py) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py)
+17 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Kontrole XXXIX–XLIII](check_alfa_xxxix_xliii.py) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py) · [Kontrole XLVII](check_alfa_xlvii.py)
 
 **Status.** Zebranie projektów dowodów, ich zależności oraz wyników kontroli wewnętrznej. Niezależna recenzja pozostaje otwarta. Podane granice są wnioskami z argumentów wskazanych przy każdej klasie. Przy ustalonym $r$ badamy wszystkie rozmiary do $r$ na całej półosi. Dodatkowe całkowanie zachowuje wymagane znaki. Ścisłe dodatnie podpisane wrońskiany we wnętrzu wystarczają, jeden ściśle ujemny wyklucza dany poziom. Same zera wymagają osobnego argumentu.
 
@@ -31,7 +31,16 @@ $$
 \tag{A}
 $$
 
-To zapis asymptotyczny dla każdego ustalonego zestawu parametrów. Nie wynika z niego jednostajność dla $k=k(r)\to1-2/\pi$. Pierwszy wyraz w maksimum wynika z bilansu $s\log(1/s)\sim1/(k\log r)$ skoku pierwszej niecałkowitej potęgi w (38.2)–(38.5). Drugi pochodzi z $s=-c_*e+O(e^2)$ w (41.5), gdzie $s=1-r/q$, $2q=m$, $e\sim1/(k\log r)$. Przejście od $s$ do $m-2r$ używa $2rs/(1-s)$. Gdy $c_*=0$, §3 XLI zachowuje ujemny wyraz w wykładniku drugiej wagi i o progu decyduje skok. Dla $c_*<0$ i $J\ge2$ dominuje siodło, a skok jest mały. Dlatego (A) wymaga osobnego dowodu każdej gałęzi.
+To zapis asymptotyczny dla każdego ustalonego zestawu parametrów. Przypadek ruchomego wykładnika wymaga dodatkowego porównania poniżej. Pierwszy wyraz w maksimum wynika z bilansu $s\log(1/s)\sim1/(k\log r)$ skoku pierwszej niecałkowitej potęgi w (38.2)–(38.5). Drugi pochodzi z $s=-c_*e+O(e^2)$ w (41.5), gdzie $s=1-r/q$, $2q=m$, $e\sim1/(k\log r)$. Przejście od $s$ do $m-2r$ używa $2rs/(1-s)$. Gdy $c_*=0$, §3 XLI zachowuje ujemny wyraz w wykładniku drugiej wagi i o progu decyduje skok. Dla $c_*<0$ i $J\ge2$ dominuje siodło, a skok jest mały. Dlatego (A) wymaga osobnego dowodu każdej gałęzi.
+
+**Zmienny wykładnik przy ustalonej sumie.** [XLVII](ALFA_XLVII.md) daje dla $J\ge2$ w stałym otoczeniu $k_c=1-2/\pi$ jednostajność (A) i dokładniejszą zależność $m_{f_k}=\max(X_b,X_J)+O_F(1)$. Oba równania stosujemy przy $p=r$. Dla $k=k_c-2\alpha/(\pi\log\log r)$ dostajemy
+
+$$
+\frac{k\log r\,\log\log r}{2r}\bigl(m_{f_k}(r)-2r\bigr)\ \longrightarrow\ \max(1,\alpha).
+\tag{C}
+$$
+
+Współczynnik zależy tu od tempa zbliżania się do $k_c$. W (47.7) punkt przecięcia progów skalarnych leży poniżej $k_c$ i zbliża się do niego w skali $1/\log\log r$. Dopiero wokół tego ruchomego punktu na skali $\log r/r$ progi są odległe o $O_F(1)$. Nie wynika stąd analogiczna reguła dla pełnej theta ani dla zmiennych parametrów zaniku.
 
 **Co można zmienić, pozostawiając ten sam ogon?** Przez ten sam ogon rozumiemy tu iloraz funkcji dążący do 1 w nieskończoności.
 
@@ -100,6 +109,7 @@ Ta różnica wynika z zaniku niecałkowitych potęg dla pełnej sumy. Wzór (38.
 | XLIV | Przy $k=1/4$ sprawdzono 3901 węzłów i błąd interpolacji, z wymiernymi osłonami na całej półosi. | Ponownie sprawdzić (44.4), drogę przy małych $X$ i zależności od XXXVI. |
 | XLV | W modelu (30.1) przy $H=4,11$ porównano całkę po łuku koła i promieniu z wyrazem granicznym. | Osłona na całej zmiennej drodze w (45.7) i argument macierzowy przy malejącym $b$. |
 | XLVI | Pięć wymiernych przedziałów dla współczynników w (46.8) oraz bezpośrednia kontrola numeryczna pełnej fazy przy dwóch $d$. | Równania końca, normalizacja $D$, współczynnik $-2D_2$ w (46.7) i przejście do częstości. |
+| XLVII | Bezpośrednie porównanie 1440 wyznaczników trzech okien z tożsamością po dopełnieniu Schura oraz kontrola modelu (C). | Wspólne osłony w zmiennym $k$, przejście od pełnej macierzy do (47.5) i pochodna po $k$ w §5. |
 
 W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczniku potęg $A=-d/dt$, również ponad poziomem całkowania. Zamiana wszystkich pochodnych na te potęgi zachowuje wyznacznik przez znaki wierszy i kolumn. Mieszanie konwencji po obu stronach tego poziomu dawało w pierwszym uruchomieniu fałszywe zero dla $m=1,j=2$. Poprawiony test porównuje także ujemne niecałkowite węzły przez kontynuację funkcji gamma. Arytmetyka dokładna dotyczy porównań całkowitych i wymiernych, pozostałe nowe kontrole są diagnostyczne.
 
@@ -113,4 +123,5 @@ W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczn
 2. **Szereg i $0<k<1/2$.** W punkcie maksymalizującym (41.7) zachować fazę sumy przed szacowaniem modułu, sprawdzić możliwość przekształcenia theta. Nie stosować granicy po liczbie składników do (A).
 3. **Wielomiany.** Po (42.11) przejść do dwóch dowolnych węzłów o różnych znakach, następnie zbadać parę sprzężoną i parametry zbliżające się do $0,-1,\ldots$.
 4. **Częstości.** Po [XLVI](ALFA_XLVI.md) pozostały efektywne stałe i przypadek ruchomego odstępu wag.
-5. **Recenzja.** Rozpocząć od XX.2 i XXIII według [pełnej listy zależności](STATUS.md#audyt). Następnie osobno sprawdzić dwa nowe przejścia (39.7) i (41.3).
+5. **Przejście między progami.** Przy ograniczonej różnicy progów z (47.1) ustalić wybór poziomu całkowitego, uwzględniając parzystość skoku i fazę obu siodeł.
+6. **Recenzja.** Rozpocząć od XX.2 i XXIII według [pełnej listy zależności](STATUS.md#audyt). Następnie osobno sprawdzić dwa nowe przejścia (39.7) i (41.3).

@@ -1,8 +1,10 @@
 # Ogólna teoria deficytu · stan badań
 
-**17 grudnia 2026 · po [Alfie XLVI](ALFA_XLVI.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
+**17 grudnia 2026 · po [Alfie XLVII](ALFA_XLVII.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
 
-> **G07 · projekty dowodów do niezależnego audytu.** Dla pełnej theta przy $0<k<1/2$ [XLIV](ALFA_XLIV.md) daje jawną granicę z góry. Dla $k=1/4$ od pewnego rzędu $m_f(r)\le2r+2.140424\,r/\log r$. Sam znak różnicy względem $2r$ pozostaje otwarty.
+> **G07 · projekty dowodów do niezależnego audytu.** Przy $k$ bliskim $1-2/\pi$ dla ustalonej sumy skończonej z co najmniej dwiema wagami [XLVII](ALFA_XLVII.md) daje $m_{f_k}=\max(X_b,X_J)+O_F(1)$. Wykładnik może się zmieniać z rzędem. W (47.7)–(47.8) podano położenie i skalę zbliżenia progów.
+>
+> **Szeregi.** Dla pełnej theta przy $0<k<1/2$ [XLIV](ALFA_XLIV.md) daje jawną granicę z góry. Dla $k=1/4$ od pewnego rzędu $m_f(r)\le2r+2.140424\,r/\log r$. Sam znak różnicy względem $2r$ pozostaje otwarty.
 >
 > **Jedna waga i statystyki.** Przy całkowitym $k\ge2$ w [XLV](ALFA_XLV.md) strata w oszczędności $r/(k\log r)$ maleje jak $1/\log\log r$ w oszacowaniu jednostronnym. [XLVI](ALFA_XLVI.md) usuwa wyjątek w [XLIII](ALFA_XLIII.md) dla analitycznych sum z XXV. Dla każdego ustalonego odstępu wag działają te same wzory przy dotychczasowych założeniach o znakach.
 >
@@ -39,7 +41,7 @@
 | [G04](README.md#g04) Istnienie | Dowód do audytu przenosi znak z ogona przy warunku na rangę. Są kontrprzykłady bez tego warunku. | Zestawić dla badanych rodzin hipotezy, zakres zastosowania i przypadki wyłączone. |
 | [G05](README.md#g05) Wzrost | Konstrukcje do audytu dają m.in. $m_f(r)=2r-2$ dla klasy szeregów z G05-E1a. Inne przykłady dają wzrost ponadliniowy lub brak granicy ilorazu. | Skontrolować niezależnie współczynnik 1 z XXXII i współczynnik 2 z XXXIV–XXXV. |
 | [G06](README.md#g06) Deformacje | Liniowa granica górna z G06.1 do audytu. [XXV §1](ALFA_XXV.md) podaje warunki na sumę, stopnie, zbieżność i analityczność w zerze, [XXXII](ALFA_XXXII.md) obejmuje pojedynczą wagę przy całkowitym $k\ge2$. [XXXIV](ALFA_XXXIV.md) i [XXXV](ALFA_XXXV.md) obejmują pierwszą niecałkowitą potęgę w zerze. | Po [XLII](ALFA_XLII.md) zbadać wielomiany o mieszanych lub zespolonych węzłach oraz zbliżanie do węzłów wyjątkowych. Uniwersalna teza o różnicy do dwóch jest fałszywa. |
-| **[G07](README.md#g07) Deficyt** | [XVIII](ALFA_XVIII.md)–[XXV](ALFA_XXV.md) zawierają projekt H1–H3 i porównania dwóch wag. [XXXIX](ALFA_XXXIX.md)–[XLVI](ALFA_XLVI.md) dodają znak dla jednej wagi przy całkowitym $k\ge2$, małe potęgi, klasę liniową przy $k=1$ i częstości. | Dopasować granice XXVII i XLV. Dla szeregów przy $k<1/2$ ustalić ostrość (44.1). Niezależny audyt pozostaje otwarty. |
+| **[G07](README.md#g07) Deficyt** | [XVIII](ALFA_XVIII.md)–[XXV](ALFA_XXV.md) zawierają projekt H1–H3 i porównania dwóch wag. [XXXIX](ALFA_XXXIX.md)–[XLVII](ALFA_XLVII.md) dodają znak dla jednej wagi przy całkowitym $k\ge2$, małe potęgi, klasę liniową przy $k=1$ i częstości. | Dopasować granice XXVII i XLV. Dla szeregów przy $k<1/2$ ustalić ostrość (44.1). Niezależny audyt pozostaje otwarty. |
 | [G08](README.md#g08) Minima | Certyfikaty dla theta i przykładów spoza niej, w tym (27.8) i [XXXVIII §6](ALFA_XXXVIII.md#cert) dla pojedynczych wag. Dla $\alpha=3/2$ od 219 do 230 mamy tylko dolne granice. | Ujednolicić odtwarzanie certyfikatów i test zgodności z [R5](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean). |
 | [G09](README.md#g09) Audyt i Lean | Są testy algebraiczne i przedziałowe oraz wykazy zależności w notatkach. | Nadać twierdzeniom wspólne identyfikatory, powiązać źródła i testy. Formalizację tej teorii zacząć od G00.1 i G02.1. |
 | [G10](README.md#g10) Publikacja | Wstępne porównania z literaturą. | Dokończyć przegląd i złożyć tekst według twierdzeń, z osobną listą ograniczeń. |
@@ -55,11 +57,11 @@
 | 1 | [XLV](ALFA_XLV.md) wzmacnia (40.1) do (45.1) i wyznacza próg osłony Taylora. | Dopasować oszacowanie z drugiej strony, najpierw dla $k=2$. |
 | 2 | [XLI](ALFA_XLI.md) obejmuje sumy skończone. [XLIV](ALFA_XLIV.md) daje (44.1) dla szeregów poniżej połowy i przedział dla $\mathcal C(1/4)$. | Zbadać fazę theta w miejscu maksymalizującym (41.7), ustalić znak i ostrość. |
 | 3 | [XLII](ALFA_XLII.md) daje (42.11) dla ustalonego wielomianu liniowego, (42.1) dla ruchomego parametru oraz (42.8) dla specjalnej klasy. | Dwa dowolne czynniki, węzły sprzężone i zbliżanie do niedodatnich liczb całkowitych. |
-| 4 | [Wzór A](AUDYT_1_8.md) łączy oba progi nadwyżki dla skończonych sum przy niecałkowitym $k$. | Jednostajność w pobliżu $k_c$, zasięg poza tymi sumami. |
-| 5 | [Porównanie §2](AUDYT_1_8.md) rozdziela wpływ ogona, liczby wag, ich parametrów i analityczności w zerze. | Warunki konieczne dla szerszej klasy i wagi zależne od rzędu. |
+| 4 | [Wzór A](AUDYT_1_8.md) łączy oba progi. [XLVII](ALFA_XLVII.md) obejmuje również $k=k(r)$ w otoczeniu $k_c$ i daje błąd $O_F(1)$ w (47.1). | Przejście od błędu ograniczonego do reguły zaokrąglenia przy zbliżeniu progów. Zasięg poza sumami skończonymi. |
+| 5 | [Porównanie §2](AUDYT_1_8.md) rozdziela wpływ ogona, liczby wag, ich parametrów i analityczności w zerze. [XLVII §5](ALFA_XLVII.md) wyznacza ruchome przecięcie progów. | Warunki konieczne dla szerszej klasy i wagi zależne od rzędu. |
 | 6 | [Porównanie §3](AUDYT_1_8.md) obejmuje XV, Nuttalla i Srę. Sprawdzono składanie obu nierówności etapu 72 oraz zależności etapu 100. | Niezależna kontrola założeń obu wcześniejszych prac, zwłaszcza §§4–20 etapu 72. |
 | 7 | [XLIII](ALFA_XLIII.md) i [XLVI](ALFA_XLVI.md) dają częstości, powtórzenia i rozkład wspólny dla każdego ustalonego $B>0$ w XXV. | Efektywne stałe w błędzie oraz odstęp wag zależny od rzędu. |
-| 8 | [Kontrole wewnętrzne](AUDYT_1_8.md). Uruchomiono ponownie 11 skryptów i dodano [dwunasty](check_alfa_xliv_xlvi.py). | **Niezależna recenzja pozostaje otwarta.** Zacząć od XX.2, XXIII, (39.7) oraz (41.3). |
+| 8 | [Kontrole wewnętrzne](AUDYT_1_8.md). Uruchomiono ponownie 11 skryptów i dodano [dwunasty](check_alfa_xliv_xlvi.py) oraz [trzynasty](check_alfa_xlvii.py). | **Niezależna recenzja pozostaje otwarta.** Zacząć od XX.2, XXIII, (39.7) oraz (41.3). |
 
 ### Historia kroków G07
 
@@ -96,7 +98,8 @@ Zaznaczenie oznacza wykonanie opisanej czynności. Przygotowanie dowodu warunkow
 - [x] **Szeregi poniżej połowy.** [XLIV](ALFA_XLIV.md) dobiera drogę z dowolnym ścisłym zapasem ponad (41.7). Przedział (44.7) dla stałej jest sprawdzony wymiernie.
 - [x] **Węższe pasmo końców.** [XLV](ALFA_XLV.md) daje (45.1). Największy koszt na skali zewnętrznej pochodzi z przecięcia z dodatnią osią.
 - [x] **Wyjątek w statystykach.** [XLVI](ALFA_XLVI.md) sprawdza czwarty współczynnik i rozszerza argument XLIII.
-- [ ] **Niezależna weryfikacja XVIII–XLVI.** Sprawdzić dowody na rzeczywistych drogach według listy niżej. Zaznaczyć poprawki i ich wpływ na każdy wniosek.
+- [x] **Przejście między progami.** [XLVII](ALFA_XLVII.md) wyprowadza (47.5) ze wspólnej macierzy trzech okien i wskazuje zakres jednostajności.
+- [ ] **Niezależna weryfikacja XVIII–XLVII.** Sprawdzić dowody na rzeczywistych drogach według listy niżej. Zaznaczyć poprawki i ich wpływ na każdy wniosek.
 
 <a name="audyt"></a>
 ## Zależności i niezależny audyt G07
@@ -129,8 +132,9 @@ Zaznaczenia powyżej dotyczą zapisania argumentów. Każdy z poniższych punkt�
 | [XLIV](ALFA_XLIV.md), dobór odcięcia, przejście (44.5)–(44.6), odległość nowych dróg od łuku. | Górna granica (44.1). Sam przedział dla $\mathcal C(1/4)$ jest niezależny od tego przejścia. |
 | [XLV](ALFA_XLV.md), arkusz na wyjściu, składanie skal i dokładność $o(h)$ przy końcu. | Poprawka w (45.1) wymaga też osłon operatorowych XL §3. |
 | [XLVI](ALFA_XLVI.md), wyprowadzenie (46.6)–(46.8), płaskie reszty i rozbieżność faz. | Rozszerzenie XLIII na (46.1). Rachunek współczynników nie rozstrzyga H2 ani H3. |
+| [XLVII](ALFA_XLVII.md), trzy okna, jedna macierz odniesienia, mieszane minory i jednostajność po $k$. | (47.1) i (47.2) wymagają też poprzednich osłon XLI i XXXVIII. (47.7)–(47.8) opisują progi skalarne. |
 
-**Odtwarzanie kontroli.** W katalogu tej strony uruchomić polecenia w Pythonie 3 bez opcji optymalizacji. Do pierwszych trzech potrzebne są mpmath i SymPy. Czwarty i szósty wymagają mpmath, siódmy SymPy. Piąty używa tylko liczb całkowitych. Ósmy korzysta z mpmath do zaproponowania mnożnika i sprawdza nierówności w arytmetyce całkowitej. Dziewiąty i dziesiąty wymagają mpmath. Dziesiąty importuje moduł ósmego. Jedenasty korzysta z mpmath i biblioteki standardowej. Dwunasty wymaga mpmath oraz SymPy.
+**Odtwarzanie kontroli.** W katalogu tej strony uruchomić polecenia w Pythonie 3 bez opcji optymalizacji. Do pierwszych trzech potrzebne są mpmath i SymPy. Czwarty i szósty wymagają mpmath, siódmy SymPy. Piąty używa tylko liczb całkowitych. Ósmy korzysta z mpmath do zaproponowania mnożnika i sprawdza nierówności w arytmetyce całkowitej. Dziewiąty i dziesiąty wymagają mpmath. Dziesiąty importuje moduł ósmego. Jedenasty korzysta z mpmath i biblioteki standardowej. Dwunasty wymaga mpmath oraz SymPy, trzynasty mpmath.
 
 ~~~bash
 python3 check_alfa_xviii.py
@@ -145,6 +149,7 @@ python3 check_alfa_xxxvi_xxxviii.py
 python3 verify_alfa_xxxviii.py
 python3 check_alfa_xxxix_xliii.py
 python3 check_alfa_xliv_xlvi.py
+python3 check_alfa_xlvii.py
 ~~~
 
 Drugi skrypt sprawdza m.in. porównawczą krzywą skalarną $\Re C(A)=0$ dla $k=3/2,5/2$, całkę na promieniu, orientacje łączników na przykładzie meromorficznym, cztery skoki Airy'ego, model z dokładnymi momentami przy zerowych parametrach, współczynnik H3, 51 054 kombinacje zaokrągleń i przepływ (22.5) dla $i=1,\ldots,4$. Trzeci sprawdza orientacje i znaki, oszacowanie na przykładzie dwóch bliskich łuków, całkę (24.1), cztery zestawy parametrów dla (24.3) i (25.5), współczynniki (25.8) oraz odejmowanie wielomianu dla $\exp(-\exp(t^2))$ i cztery momenty na ukośnych półprostych dla jawnej transformaty. Są to kontrole rachunkowe. Nie dostarczają progu asymptotycznego ani certyfikatu znaków pełnej theta.
@@ -157,7 +162,9 @@ Dziewiąty sprawdza rachunek luki, orientację skoku na modelu z oboma znakami i
 
 [Jedenasty skrypt](check_alfa_xxxix_xliii.py) sprawdza m.in. skalę końców, przeszkodę dla szeregu, współczynniki Sry, 1372 dokładne porównania całkowite, 132 porównania numeryczne wrońskianów oraz pola z (43.1)–(43.2). [Zakres kontroli i zależności](AUDYT_1_8.md).
 
-[Dwunasty skrypt](check_alfa_xliv_xlvi.py) sprawdza wymiernie $0.267552<\mathcal C(1/4)<0.267553$ oraz pięć ścisłych znaków w (46.8). Numerycznie sprawdza koszty na drogach, zmianę wykładnika w modelu (30.1) oraz rozwinięcie fazy przy $d=1/4,2$. Wszystkie 12 skryptów przeszło. Nie jest to niezależna weryfikacja analizy asymptotycznej.
+[Dwunasty skrypt](check_alfa_xliv_xlvi.py) sprawdza wymiernie $0.267552<\mathcal C(1/4)<0.267553$ oraz pięć ścisłych znaków w (46.8). Numerycznie sprawdza koszty na drogach, zmianę wykładnika w modelu (30.1) oraz rozwinięcie fazy przy $d=1/4,2$.
+
+[Trzynasty skrypt](check_alfa_xlvii.py) porównuje 1440 wyznaczników trzech okien z (47.5) dla jądra modelowego i sprawdza znaki oraz graniczną zmianę skali. Wszystkie 13 skryptów przeszło. Nie jest to niezależna weryfikacja analizy asymptotycznej.
 
 <a name="koniec"></a>
 ## Kiedy kończymy
@@ -176,7 +183,7 @@ Dziewiąty sprawdza rachunek luki, orientację skoku na modelu z oboma znakami i
 <details>
 <summary><strong>Wyniki kontrolne i źródła do audytu</strong></summary>
 
-W PR #241 są plan, mapa oraz Alfy XVIII–XLVI z testami. Części do XVII włącznie są odrębnymi notatkami projektu.
+W PR #241 są plan, mapa oraz Alfy XVIII–XLVII z testami. Części do XVII włącznie są odrębnymi notatkami projektu.
 
 | Źródło | Co odszukać |
 |---|---|
@@ -203,6 +210,7 @@ W PR #241 są plan, mapa oraz Alfy XVIII–XLVI z testami. Części do XVII wł�
 | [XLIV](ALFA_XLIV.md) | Jawne ograniczenie dla szeregów poniżej połowy i rachunek dla $k=1/4$. |
 | [XLV](ALFA_XLV.md) | Wystarczający poziom (45.1), próg metody (45.7). |
 | [XLVI](ALFA_XLVI.md) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py) | Niezależność współczynników faz do czwartego rzędu, także przy (46.1). |
+| [XLVII](ALFA_XLVII.md) · [Testy](check_alfa_xlvii.py) | Jednostajny wzór dla ustalonej sumy skończonej i zmiennego wykładnika w otoczeniu $k_c$. |
 
 **Punkt do kontroli.** W tabeli 1–218 jest 6 trójek na 22 maksymalne bloki powtórzeń. Warunkowa granica z XVII, tw. 3a, odtworzona w XLIII §3, wynosi około 85,15%. Nie znamy rzędu, od którego błąd przybliżenia jest mały.
 

@@ -352,7 +352,7 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XLVI](ALFA_XLVI.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A i warunkowe porównanie B.
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XLVII](ALFA_XLVII.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
@@ -360,6 +360,7 @@ Badamy w kolejności:
 | $k=1$, czynnik liniowy $x-\beta$ przy $x=ae^t$ | [XLII (42.11)](ALFA_XLII.md) daje 0, ostatecznie 1 albo $r/2+O_f(r/\log r)$. Przy $0<\beta<c$ mamy dokładny test (42.9). Wielomiany z (42.8) mają koszt 0. |
 | Jeden składnik i całkowite $k\ge2$ | $C_f=1$ przez [XXXII (32.1)](ALFA_XXXII.md). [XXXIX](ALFA_XXXIX.md) i [XL](ALFA_XL.md) dają z XXVII granice $(1-o(1))r/(k\log r)\le r-m_f(r)\le K_f r/\log\log r$. [XLV](ALFA_XLV.md) daje jawną poprawkę do lewej strony w (45.1). |
 | Skończona suma z [XXXIV](ALFA_XXXIV.md), niecałkowite $k>0$ | $C_f=2$. [XLI (41.1)](ALFA_XLI.md) daje $m_f(r)-2r\sim(2/k)r/(\log r\,\log\log r)$ dla jednej wagi lub $k\ge 1-2/\pi$. Przy co najmniej dwóch wagach i mniejszym $k$ nadwyżka jest równoważna $(\pi(1-k)-2)r/(k\log r)$. |
+| Ustalona suma skończona z co najmniej dwiema wagami, zmienne $k$ blisko $k_c=1-2/\pi$ | [XLVII](ALFA_XLVII.md) daje $m_{f_k}=\max(X_b,X_J)+O_F(1)$. Próg skoku i próg ostatniej wagi przecinają się w punkcie (47.7). |
 | Pełna theta, $2k\notin\mathbb Z$, $k>0$ | $C_f=2$, $m_f(r)=2r+O_k(r/\log r)$ przez [XXXV](ALFA_XXXV.md). Przy $0<k<1/2$ znak deficytu pozostaje otwarty. [XLI §§5–6](ALFA_XLI.md) i [XLIV](ALFA_XLIV.md) dają stałą metody w pierwszym pasie. Dla $k=1/4$ mamy od pewnego rzędu $m_f(r)\le2r+2.140424\,r/\log r$. |
 | Pierwsza niecałkowita potęga w zerze, warunki [XXXVI §1](ALFA_XXXVI.md) | Dla szeregów z $k\ge1/2$ i sum skończonych z $k>1-2/\pi$ projekt [XXXVIII (38.1)](ALFA_XXXVIII.md) daje $m_f(r)-2r\sim(2/k)r/(\log r\,\log\log r)$. Próg (38.7) uwzględnia parzystość rozmiaru. |
 | Dwa pierwsze składniki theta i pełna suma, $k>1/2$, $2k\notin\mathbb Z$ | Różnica minimów pary i pełnej sumy jest asymptotycznie równa $k\log r/\log\log r$ przez (38.9). |
