@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B307R actual lower circle ordinary banks on square
-            module: Nuttall.DeficitIIFirstModeActualSquareLowerCircleOrdinary
-            declarations: Nuttall.DeficitII.firstMode_actual_square_lower_right_circle_ordinary Nuttall.DeficitII.firstMode_actual_square_lower_left_circle_ordinary
+          - lane: B308 regular native calendar excludes all exact Airy interfaces
+            module: Nuttall.DeficitIIFirstModeNativeCircleCalendarGuards
+            declarations: Nuttall.DeficitII.firstMode_native_regular_height_off_cut_and_sector_interfaces
 
     steps:
       - uses: actions/checkout@v4
