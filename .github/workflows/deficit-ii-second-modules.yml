@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B304 ordinary exterior ray banks on actual growing square edges
-            module: Nuttall.DeficitIIFirstModeActualSquareNativeRayOrdinary
-            declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_ordinary
+          - lane: B305 ordinary circle side filters on native circle rows
+            module: Nuttall.DeficitIIFirstModeNativeCircleDiskFaceLimits
+            declarations: Nuttall.DeficitII.firstMode_circle_native_ordinary_limits_of_disk_limits
 
     steps:
       - uses: actions/checkout@v4
