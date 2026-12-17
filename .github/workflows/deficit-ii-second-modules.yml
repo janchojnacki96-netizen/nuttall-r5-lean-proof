@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B303 actual signed saddle growing squares from enlarged calendar
+          - lane: B303R retain physical exclusions in the growing square calendar
             module: Nuttall.DeficitIIFirstModeActualSignedSaddleGrowingSquares
             declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_of_signed_saddle
 
