@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B294 exact native middle signed flux in trimmed square band
-            module: Nuttall.DeficitIIFirstModeActualSquareNativeMiddleFlux
-            declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_flux
-          - lane: B295 finite native fibres on the realized signed saddle
-            module: Nuttall.DeficitIIFirstModeActualSignedNativeHeightFibres
-            declarations: Nuttall.DeficitII.firstMode_actual_native_finite_height_of_signed_saddle
+          - lane: B296 signed actual native stationary heights including oblique collars
+            module: Nuttall.DeficitIIFirstModeActualSignedNativeStationary
+            declarations: Nuttall.DeficitII.firstMode_actual_native_stationary_of_signed_saddle
     steps:
       - uses: actions/checkout@v4
         with:
