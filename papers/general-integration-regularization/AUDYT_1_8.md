@@ -1,4 +1,4 @@
-# Ogólna teoria deficytu · punkty 1–8 po Alfie CIX
+# Ogólna teoria deficytu · punkty 1–8 po Alfie CXIX
 
 17 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Kontrole XXXIX–XLIII](check_alfa_xxxix_xliii.py) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py) · [Kontrole XLVII](check_alfa_xlvii.py) · [Nowe kontrole XLVIII–LXVI](STATUS.md#audyt)
 
@@ -15,6 +15,7 @@ W klasach [G06](README.md#g06) rozpatrujemy $F(v)=e^{cv}\sum_j P_j(e^{b_0v})\exp
 | $k=1$, jedna waga, stały dodatni wielomian | $m_f=0$ | Model [G01](README.md#g01), także po przesunięciu wykładnika $c$ przez czynnik jednomianowy. |
 | $k=1$, jedna waga z czynnikiem $x-\beta$, $x=ae^t$, po przeskalowaniu czasu | $0$, ostatecznie $1$ albo $r/2+O(r/\log r)$ | Klasyfikacja (42.11) i dokładny test (42.9) w podklasie. [XLII](ALFA_XLII.md) oddziela dowód elementarny od użycia XL dla $\beta<0$ niecałkowitego. |
 | $k=1$, ustalony dodatni czynnik wielomianowy przy $x=ae^t$ | Ostatecznie stały koszt lub $\mu+O_F(1)$ przy $\mu\sim r/2$ | [XLIX](ALFA_XLIX.md) dopuszcza zespolone węzły i krotności. Potrzebna jest ścisła dodatniość na $[a,\infty)$. |
+| $k=1$, zmienny wielomian w zwartej rodzinie z CX | $m_f=M_r+O(1)$ z (110.1), niezależnie od tempa zderzeń | [CX](ALFA_CX.md)–[CXII](ALFA_CXII.md). Ustalony stopień i ścisła dodatniość, bez rozdzielenia modułów. |
 | $k\ge2$ całkowite, jedna waga z XL.1 | $\Delta_f\sim r/(k\log r)$, poprawka (63.2) i (66.1) | Po (65.3) projekty [LXXI](ALFA_LXXI.md) i [LXXIV](ALFA_LXXIV.md) dają dla parzystych $k$ trzy poziomy i wybór pary z danych w zerze. Dla nieparzystych od razu najwyżej dwa. [LXXII](ALFA_LXXII.md) i [LXXIII](ALFA_LXXIII.md) podają częstości. |
 | $f(t)=e^{-e^{t^2}}$ | $\Delta_f\sim r/(2\log r)$, drugi wyraz w (58.1) | [LVI](ALFA_LVI.md)–[LIX](ALFA_LIX.md). Projekt dwustronny, szczególne znaczenie ma (57.4). |
 | $k>1$, analityczność w zerze, co najmniej dwie wagi z XXV | $C_f=2$, $\Delta_f\sim(2+\pi(k-1))r/(k\log r)$ | Próg (25.6) z błędem $O_F(1)$ dla minimum. [XXV](ALFA_XXV.md) wymaga m.in. dodatnich dwóch pierwszych współczynników wiodących. |
@@ -30,7 +31,9 @@ W klasach [G06](README.md#g06) rozpatrujemy $F(v)=e^{cv}\sum_j P_j(e^{b_0v})\exp
 | Regularne koszty, jednomiany lub różnice dzielone ograniczonego rzędu | [XCVI](ALFA_XCVI.md) rozszerza (85.1) do (96.2). [XCVIII](ALFA_XCVIII.md) obejmuje też $\tau/\Gamma=1$ dla (97.1). | Przy obciętym maksimum i $C_*>0$ wystarcza $\tau/\Gamma<1$. Równość w przykładzie wymaga argumentu dla okresowych współczynników. |
 | Gęstość graniczna, $s=1/\Gamma<\sigma_k$ i $R_k(s)>0$ | [CVII](ALFA_CVII.md) i [CVIII](ALFA_CVIII.md) dają projekt $E_r\to R_k(s)$ przy dowolnych znakach $\pm1$ w (107.1). | Stała siatka $a_n=n^{1/\Gamma}$, amplituda $d_n e^{-n}$, warunek skończonego zbioru i bloków. |
 | Zmienna siatka i koszt | [CIX](ALFA_CIX.md) dopuszcza też zmienną siatkę i koszt $n\ell(\log n)$ bez granicy ilorazu kosztu przez $n$, przy warunkach (109.1) oraz jednym z dwóch warunków na mnożniki. | W (109.3) wystarcza dodatnia średnia części rzeczywistej po przemnożeniu przez ustaloną fazę zależną od indeksu na każdym bloku. |
+| Dowolne mnożniki w (109.2) z (116.1) | [CXV](ALFA_CXV.md)–[CXVI](ALFA_CXVI.md) dają (116.2), przy (116.3) pełną granicę. | [CXVII](ALFA_CXVII.md) wyklucza (107.5) w wybranym zakresie dla pewnych mnożników oddzielonych od zera. |
 | Zanik poprawki w klasach XCIX, $k_c\le k<1/2$ i $C_*=0$ | [CV](ALFA_CV.md) daje $E_r=\max(M(r),J(r))+O(\log\log r/\log r)$. Przy $k_c$ obowiązuje $\Gamma=\infty$. | [CIV](ALFA_CIV.md) sprawdza kontur. [CVI](ALFA_CVI.md) wyznacza przypadek równości stałych w (106.4). |
+| Obie klasy XCIX przy $k_c\le k<1/2$ i (118.1) | [CXIX](ALFA_CXIX.md) daje (119.1) także na podciągach zerowych przy dodatniej granicy górnej. | [CXVIII](ALFA_CXVIII.md) odcina dalekie grupy przed deformacją. Przy $\Gamma>1$ warunek jest automatyczny. |
 | Warunek (103.2) i $2k\notin\mathbb Z$ | [CIII](ALFA_CIII.md) i [XXXV](ALFA_XXXV.md) dają projekt $m_f(r)=2r+O_f(r/\log r)$. | (103.2) wystarcza do dowodu o potędze w zerze. Do wzoru (103.4) potrzebne są warunki XCIX. |
 
 Dla pełnej theta parzystość usuwa wyraz niecałkowity przy $2k\in\mathbb Z$. Dla pary theta pochodna po $v$ w zerze jest dodatnia. W szczególności pełne przypadki $k=1$ i $k=1/2$ wchodzą przez osobne argumenty z §3. Współczynnik $C_f$ może nie istnieć poza objętymi klasami, zob. [G05](README.md#g05).
@@ -56,7 +59,7 @@ $$
 
 Współczynnik zależy tu od tempa zbliżania się do $k_c$. W (47.7) punkt przecięcia progów skalarnych leży poniżej $k_c$ i zbliża się do niego w skali $1/\log\log r$. Dopiero wokół tego ruchomego punktu na skali $\log r/r$ progi są odległe o $O_F(1)$. Nie wynika stąd analogiczna reguła dla pełnej theta ani dla zmiennych parametrów zaniku.
 
-**Poziom całkowity.** W zakresie (50.1) [L](ALFA_L.md) uwzględnia fazę ostatniej wagi i największy rozmiar $p_*$ o niekorzystnej parzystości skoku. Dla $\Delta\ge C_0e_0$ kładziemy $W=\max(X_J+1-2\tau_0,X_b(p_*))$ według §1. Gdy odległość $W$ od najbliższej liczby całkowitej przekracza $\eta$ z (50.2), minimum wynosi $\lceil W\rceil$. Bliżej liczby całkowitej pozostają najwyżej dwa sąsiednie poziomy. Test (50.4) działa także przy małym $\Delta$, o ile wynik jest poza pasem błędu. Nie ustalono częstości trafień w ten pas.
+**Poziom całkowity.** W zakresie (50.1) [L](ALFA_L.md) uwzględnia fazę ostatniej wagi i największy rozmiar $p_*$ o niekorzystnej parzystości skoku. Dla $\Delta\ge C_0e_0$ kładziemy $W=\max(X_J+1-2\tau_0,X_b(p_*))$ według §1. Gdy odległość $W$ od najbliższej liczby całkowitej przekracza $\eta$ z (50.2), minimum wynosi $\lceil W\rceil$. Bliżej liczby całkowitej pozostają najwyżej dwa sąsiednie poziomy. Test (50.4) działa także przy małym $\Delta$, o ile wynik jest poza pasem błędu. Nie ustalono częstości trafień w ten pas. [CXIII](ALFA_CXIII.md)–[CXIV](ALFA_CXIV.md) dają w samym pasie kryterium (114.1) przez dokładne porównania, bez efektywnego progu.
 
 **Co można zmienić, pozostawiając ten sam ogon?** Przez ten sam ogon rozumiemy tu iloraz funkcji dążący do 1 w nieskończoności.
 
@@ -154,6 +157,10 @@ Ta różnica wynika z zaniku niecałkowitych potęg dla pełnej sumy. Wzór (38.
 | [CII–CIII](check_alfa_cii.py) | Pięć transformacji pochodnych, 80 iloczynów trójkątnych i dwa wybory rozdzielonego maksimum. | (102.4) i koszt (103.3) przy rosnącej liczbie węzłów. |
 | [CIV–CVI](check_alfa_cvi.py) | Dokładne współczynniki, wymierny przedział $D_*$, pięć porównań ciągłych i 81 siodeł przy $k_c$. | (104.1), (104.2), zachowanie skoku przy prawie równych progach i (105.4). |
 | [CVII–CVIII](check_alfa_cvii_cviii.py) | 3272 wzorce Fouriera, 64 przypadki skończonej pamięci, 12 sum Gaussa i 5 modeli dwóch skupień, dodatkowo 12 przykładów pochodnych z CIX. | (107.2), przejście do wspólnego okresu, (108.3) i oszacowanie wyznacznika przy dużej wariacji. |
+| [CX–CXII](check_alfa_cx.py) | 70 kroków na resztach, 28 porównań z wrońskianami przy $m=0$. | (110.7), małe różnice z XL i przenoszenie ostatniego współczynnika w (111.4). |
+| [CXIII–CXIV](check_alfa_cxiii.py) | (114.2) symbolicznie, 180 porównań modelu i 27 przypadków z liczeniem zer pochodnej. | (113.3) do piątej pochodnej, skok na nieograniczonej drodze i ścisłość (114.1). |
+| [CXV–CXVII](check_alfa_cxv.py) | 9 testów (115.1), 9 średnich na modelu kwadratowym i 3 sumy przy zmianie znaku. | Jednostajność (115.2), przejście od wielu rzędów do wspólnego środka i (117.3). |
+| [CXVIII–CXIX](check_alfa_cxix.py) | 768 porównań wymiernych wykładników i 12 próbek skalarnych na dwóch skalach. | Kontrola (118.1), skok obciętej sumy oraz zgodność wyboru XCII i CXVIII. |
 
 W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczniku potęg $A=-d/dt$, również ponad poziomem całkowania. Zamiana wszystkich pochodnych na te potęgi zachowuje wyznacznik przez znaki wierszy i kolumn. Mieszanie konwencji po obu stronach tego poziomu dawało w pierwszym uruchomieniu fałszywe zero dla $m=1,j=2$. Poprawiony test porównuje także ujemne niecałkowite węzły przez kontynuację funkcji gamma. Arytmetyka dokładna dotyczy porównań całkowitych i wymiernych, pozostałe nowe kontrole są diagnostyczne.
 
@@ -167,11 +174,13 @@ W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczn
 
 **Zależności CI–CIX.** [CI](ALFA_CI.md) i [CIV](ALFA_CIV.md) kontrolują wcześniejsze przejścia wewnątrz projektu. Dowód (35.2) w [CIII](ALFA_CIII.md) opiera się na osobnym twierdzeniu [CII](ALFA_CII.md). [CV](ALFA_CV.md) wykorzystuje (99.4), XCII–XCIII i CIV. [CVII](ALFA_CVII.md) i [CVIII](ALFA_CVIII.md) idą od (97.3) inną drogą niż (98.2). Argument z pierwszym momentem w (108.5) wymaga stałej odległości od końca łuku.
 
+**Zależności CX–CXIX.** W (110.2) tylko górne oszacowanie wymaga argumentu dla małych różnic z XL. W (114.1) część o liczbie punktów krytycznych wymaga (113.1), a rozróżnienie zer wymaga (67.1). W (116.2) i (116.4) potrzebne jest przeniesienie sum na znak z CVIII. Przykład CXVII dotyczy samych sum. W (119.1) używamy rozkładu CXVIII i porównania z CV na jednym prostokącie.
+
 ## 5. Co zamknie pozostałe pytania
 
 1. **Jedna waga, całkowite $k\ge2$.** Skontrolować [LXIII](ALFA_LXIII.md)–[LXV](ALFA_LXV.md) i [LXVIII](ALFA_LXVIII.md)–[LXX](ALFA_LXX.md) na dokładnym potencjale. Wyznaczyć rząd początkowy testu LXXIV i rozstrzygać zera w pasie błędu.
-2. **Szereg i $0<k<1/2$.** Po (109.4) zbadać równość $\tau/\Gamma=1$ dla siatek i kosztów poza (109.1) oraz amplitud z dowolnymi znakami i modułami. W klasach XCIX wyznaczyć tempo na podciągach zerowych przy dodatniej granicy górnej.
-3. **Wielomiany.** Po [XLIX](ALFA_XLIX.md) i [LI](ALFA_LI.md) zbadać kilka ruchomych węzłów, zwłaszcza gdy ich odległość lub różnica modułów dąży do zera.
+2. **Szereg i $0<k<1/2$.** Po (116.2) wykluczyć wyjątki przy samym (116.1) lub podać kontrprzykład dla minimum. [CXVII](ALFA_CXVII.md) dotyczy tylko (107.5). W klasach XCIX zbadać tempo przy $\Gamma\le1$ poza (118.1).
+3. **Wielomiany.** Po [CXI](ALFA_CXI.md) sprawdzić jednostajność (110.2) i wyznaczyć szerokość przedziału dla minimum.
 4. **Częstości.** Po [XLVI](ALFA_XLVI.md) pozostały efektywne stałe i przypadek ruchomego odstępu wag. W XL.1 oszacować liczbę rzędów wyłączonych w (72.2). W (87.5) zbadać wpływ przejścia od wagi $1/r$ do liczenia bez wag.
-5. **Przejście między progami.** Po [L](ALFA_L.md) ustalić wybór poziomu w pasie błędu (50.4) i oszacować częstości wyjątków w (50.2).
+5. **Przejście między progami.** Skontrolować pięć pochodnych w [CXIII](ALFA_CXIII.md), ustalić efektywny próg dla (114.1) i oszacować częstości wyjątków w (50.2).
 6. **Recenzja.** Rozpocząć od XX.2 i XXIII według [pełnej listy zależności](STATUS.md#audyt). Następnie osobno sprawdzić dwa nowe przejścia (39.7) i (41.3). Dla grup wag przejść od (79.1) do (82.1) na dokładnym potencjale. W nowej części sprawdzić osobno przesunięcie w XC §3, (93.4), (95.7)–(96.4) i kontur w C §2. Po kontroli wewnętrznej CI oraz CIV zweryfikować osobno (102.4), (105.4), (107.5) oraz (108.5) i (109.7).
