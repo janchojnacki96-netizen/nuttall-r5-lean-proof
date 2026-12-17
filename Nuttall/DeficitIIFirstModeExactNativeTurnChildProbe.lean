@@ -1,11 +1,11 @@
-import Nuttall.DeficitID10ActualNativeGeometry
+import Nuttall.DeficitIIFirstModeSquareCircleLocalProbeReceipt
 import Nuttall.DeficitICauchyActualRadialNativeCellProjections
 import Nuttall.DeficitINativeTurnPhysicalChartData
 import Nuttall.DeficitIActualEndpointProfileMarksAndNativeImage
 import Nuttall.DeficitIOpenedLipGraphNormalSides
 
 namespace Nuttall.DeficitII
-open Complex Set Nuttall.DeficitI LensCommonCollar LensEndpointAngles LensPhysicalOrientation LensHorizontalOverlap
+open Complex Set Nuttall.DeficitI TruncatedDeformation LensCommonCollar LensEndpointAngles LensPhysicalOrientation LensHorizontalOverlap
 noncomputable section
 set_option autoImplicit false
 
@@ -35,13 +35,15 @@ theorem firstMode_native_turn_child_probes_eq_parent
     ((G.R right (.inl (tip,false))).start i)
     (d8LensSubdivisionCurvature dlo dhi G.Q.K ρ G.Q.C₁)
     ((G.R right (.inl (tip,false))).length) at hc
-  have hp : A.point s = T.point x := hc.point hs
-  have ht : A.tangent s = T.tangent x := hc.tangent hs
+  have hp : A.point s = T.point x := by simpa [x,add_comm] using hc.point hs
+  have ht : A.tangent s = T.tangent x := by simpa [x,add_comm] using hc.tangent hs
   have ho : d8StoppedContourOrientation circle
       (fun _ => d8StoppedLipParent_direction) j.1 = o := rfl
   refine ⟨hp,ht,?_⟩
   intro τ t
-  simp only [d10StoppedProbe,d10StoppedOrientation,ho,hp,ht,openedLipPhysicalNormal]
+  change openedLipPhysicalNormal (A.point s) (A.tangent s)
+    (d8StoppedContourOrientation circle (fun _ => d8StoppedLipParent_direction) j.1 * τ) t = _
+  rw [hp,ht,ho]
 
 end
 end Nuttall.DeficitII
