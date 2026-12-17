@@ -17,6 +17,9 @@ jobs:
           - lane: B290 ordinary two banks of the exact native middle sorted row
             module: Nuttall.DeficitIIFirstModeActualNativeMiddleOrdinaryFromSortedRow
             declarations: Nuttall.DeficitII.firstMode_actual_native_middle_ordinary_of_sorted_row
+          - lane: B291 growing square coordinates for literal physical stop
+            module: Nuttall.DeficitIIFirstModeActualNativeGrowingSquaresOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_of_calendar
     steps:
       - uses: actions/checkout@v4
         with:
