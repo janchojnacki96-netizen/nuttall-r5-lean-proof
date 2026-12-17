@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C177 central physical bank L2 on the whole exact native support
-            module: Nuttall.DeficitIIFirstModeCentralRawBankWholeSupport
-            declarations: Nuttall.DeficitII.firstMode_native_central_raw_bank_memLp_whole_support
+          - lane: C178 literal splice banks from signed offset
+            module: Nuttall.DeficitIIFirstModeSpliceRawBankFromSignedOffset
+            declarations: Nuttall.DeficitII.firstMode_native_splice_raw_bank_memLp_of_signed_offset
 
     steps:
       - uses: actions/checkout@v4
