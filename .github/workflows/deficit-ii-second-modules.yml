@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B290 ordinary two banks of the exact native middle sorted row
-            module: Nuttall.DeficitIIFirstModeActualNativeMiddleOrdinaryFromSortedRow
-            declarations: Nuttall.DeficitII.firstMode_actual_native_middle_ordinary_of_sorted_row
           - lane: B291 growing square coordinates for literal physical stop
             module: Nuttall.DeficitIIFirstModeActualNativeGrowingSquaresOfCalendar
             declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_of_calendar
+          - lane: B292 ordinary banks on exact square middle edges
+            module: Nuttall.DeficitIIFirstModeActualSquareNativeMiddleOrdinary
+            declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_ordinary
     steps:
       - uses: actions/checkout@v4
         with:
