@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B324 entire exact trim inverse support in both directions
-            module: Nuttall.DeficitIIFirstModeExactNativeTrimSupport
-            declarations: Nuttall.DeficitII.native_trim_support_of_inverse_height
+          - lane: B321S signed upper circle flux with derived half and explicit phase
+            module: Nuttall.DeficitIIFirstModeSquareUpperCircleFluxOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_flux_of_calendar
+          - lane: B322S signed lower circle flux with derived half and explicit phase
+            module: Nuttall.DeficitIIFirstModeSquareLowerCircleFluxOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_flux_of_calendar
 
     steps:
       - uses: actions/checkout@v4

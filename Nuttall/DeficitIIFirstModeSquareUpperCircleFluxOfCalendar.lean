@@ -1,4 +1,5 @@
 import Nuttall.DeficitIIFirstModeSquareUpperCircleBanksOfCalendar
+import Nuttall.DeficitIIFirstModeActualNativeCircleTrimSide
 import Nuttall.DeficitIIFirstModeUpperLeftCircleFlux
 import Nuttall.DeficitIIFirstModeUpperRightCircleFlux
 
@@ -120,8 +121,6 @@ theorem firstMode_square_upper_circle_flux_of_calendar
       (P.X₁ band) mid y=(A.tangent (inv y)).re/(A.tangent (inv y)).im ∧
       (A.tangent (inv y)).im≠0) →
 
-    ((∀ y∈Icc α β, (W₀ y).re<(G.E true).chart.tip.re) ∨
-      (∀ y∈Icc α β, (G.E true).chart.tip.re<(W₀ y).re)) →
     ContinuousOn (P.X₁ band mid) (Icc α β) →
     (∀ y∈Icc α β, W₀ y≠pole) →
     cauchyArcCauchyScale 1 *
@@ -136,32 +135,35 @@ theorem firstMode_square_upper_circle_flux_of_calendar
         (A.tangent s/(A.point s-pole)) *
         (d8RowMul (Hminus s) (Δ s)).ofLp k := by
   intro X Aall carrier hContact hOld hAux A orient reverse mid W₀ s₀ s₁ ell φ PU S
-    Hin Hout H F Hminus Δ hSupp hMon hJet hVC hInvGeo hSide hX₁ hMiss
+    Hin Hout H F Hminus Δ hSupp hMon hJet hVC hInvGeo hX₁ hMiss
   have hY (y : ℝ) (hy : y∈Icc α β) : y∈Ioo (Y band.castSucc) (Y band.succ) :=
     ⟨hα.trans_le hy.1,hy.2.trans_lt hβ⟩
+  have hRows := actual_stopped_square_label_point_on_own_carrier G.E G.N G.R D
+    G.Q.C₁ b χ Y T P bands bandOf hBand rows ord hLabels hCoords
+  have hRow (t : ℝ) (ht : t∈Ioo (Y band.castSucc) (Y band.succ)) :
+      W₀ t∈(Aall j).closedSource := by
+    have hm := hRows band edge t ht
+    rwa [hLabel] at hm
+  have hReg (y : ℝ) (hy : y∈Icc α β) : y∉marks := by
+    intro he
+    have hMem : y∈Set.range Y := by rw [hCalendar]; exact Or.inr he
+    obtain ⟨i,hi⟩ := hMem
+    have hl := hSort.lt_iff_lt.mp ((hY y hy).1.trans_eq hi.symm)
+    have hr := hSort.lt_iff_lt.mp (hi.trans_lt (hY y hy).2)
+    change band.val < i.val at hl
+    change i.val < band.val+1 at hr
+    omega
+  have hSide := firstMode_actual_native_circle_trim_side G.E G.N G.R j true slot hParent
+    (X mid) hα hαβ.le hβ hRow (marks : Set ℝ) hReg hExt
+    (fun y hy => (hDeriv mid y (hY y hy)).continuousAt.continuousWithinAt)
   have hBanks (y : ℝ) (hy : y∈Icc α β) :=
-    firstMode_square_upper_circle_banks_of_calendar G D C hZ hChart hTip hOut hRad hq hd hρ
+    firstMode_square_upper_circle_banks_of_calendar (h:=h) (R:=R) (lam:=lam) G D C hZ hChart hTip hOut hRad hq hd hρ
       hdhi hC hM HS c hI hu hρR hρS hSmall hClip hAxis hWidth hLower hUpper
       hOrder hSeparate hUC j slot hParent Y T P bands bandOf hBand rows ord hLabels hCoords
       band edge hLabel hSort marks hCalendar h0 hExt y (hY y hy)
       (hDeriv mid y (hY y hy)).continuousAt hContact hOld hAux
   have hLocal (y : ℝ) (hy : y∈Icc α β) : W₀ y∉curvedCut b χ ∧
       ContinuousAt S (W₀ y) ∧ ContinuousAt PU (W₀ y) ∧ IsUnit (PU (W₀ y)) := by
-    have hRows := actual_stopped_square_label_point_on_own_carrier G.E G.N G.R D
-      G.Q.C₁ b χ Y T P bands bandOf hBand rows ord hLabels hCoords
-    have hRow (t : ℝ) (ht : t∈Ioo (Y band.castSucc) (Y band.succ)) :
-        W₀ t∈(Aall j).closedSource := by
-      have hm := hRows band edge t ht
-      rwa [hLabel] at hm
-    have hReg : y∉marks := by
-      intro he
-      have hMem : y∈Set.range Y := by rw [hCalendar]; exact Or.inr he
-      obtain ⟨i,hi⟩ := hMem
-      have hl := hSort.lt_iff_lt.mp ((hY y hy).1.trans_eq hi.symm)
-      have hr := hSort.lt_iff_lt.mp (hi.trans_lt (hY y hy).2)
-      change band.val < i.val at hl
-      change i.val < band.val+1 at hr
-      omega
     refine ⟨?_, ?_⟩
     · intro he
       have ht := hOld (W₀ y) (hRow y (hY y hy)) he
@@ -169,14 +171,14 @@ theorem firstMode_square_upper_circle_flux_of_calendar
       exact hReg ht
     exact firstMode_actual_native_upper_circle_germ_of_calendar (u:=u) (h:=h) (R:=R) (lam:=lam)
       (F:=G.F) G.Q G.E G.N G.R D C hChart hTip hOut hRad hq hd hρ hdhi hC hM HS c hI hu hρR hρS hSmall
-      hClip hAxis j slot hParent (X mid) (hY y hy) marks h0 hReg hContact hOld hAux hRow
+      hClip hAxis j slot hParent (X mid) (hY y hy) marks h0 (hReg y hy) hContact hOld hAux hRow
   rcases hSide with hL|hRgt
-  · apply firstMode_upper_left_circle_band_flux G c k HS j slot hParent (hRad true)
+  · apply firstMode_upper_left_circle_band_flux (q:=q) (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (lam:=lam) (d:=d) (ε:=ε) G c k HS j slot hParent (hRad true)
       circle hCircle X (P.X₁ band) (P.label band) edge hLabel inv
       hα hαβ hβ hlr hDeriv hOrd pole hSupp hMon hJet hVC hInvGeo hL hX₁ hMiss hLocal
     intro y hy
     simpa only [if_neg (not_lt_of_gt (hL y hy))] using hBanks y hy
-  · apply firstMode_upper_right_circle_band_flux G c k HS j slot hParent (hRad true)
+  · apply firstMode_upper_right_circle_band_flux (q:=q) (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (lam:=lam) (d:=d) (ε:=ε) G c k HS j slot hParent (hRad true)
       circle hCircle X (P.X₁ band) (P.label band) edge hLabel inv
       hα hαβ hβ hlr hDeriv hOrd pole hSupp hMon hJet hVC hInvGeo hRgt hX₁ hMiss hLocal
     intro y hy
