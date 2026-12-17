@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C171 actual fixed middle raw bank L2 on regular height trim
-            module: Nuttall.DeficitIIFirstModeMiddleRawBankTrimL2
-            declarations: Nuttall.DeficitII.firstMode_middle_raw_row_memLp_on_regular_height_trim
+          - lane: C172 literal middle banks L2 in native arclength
+            module: Nuttall.DeficitIIFirstModeMiddleRawBankArclengthL2
+            declarations: Nuttall.DeficitII.firstMode_native_middle_raw_bank_memLp_on_arclength_trim
     steps:
       - uses: actions/checkout@v4
         with:
