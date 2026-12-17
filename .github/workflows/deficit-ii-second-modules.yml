@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B321T upper signed circle flux with explicit bank faces
-            module: Nuttall.DeficitIIFirstModeSquareUpperCircleFluxOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_flux_of_calendar
-          - lane: B322T lower signed circle flux with explicit bank faces
-            module: Nuttall.DeficitIIFirstModeSquareLowerCircleFluxOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_flux_of_calendar
-          - lane: B325R supported interior native collar with exact inverse
-            module: Nuttall.DeficitIIFirstModeExactNativeCollaredTrim
-            declarations: Nuttall.DeficitII.native_collared_trim_of_inverse_height
+          - lane: B326 exact circle graph banks into oriented native probes
+            module: Nuttall.DeficitIIFirstModeCircleOrdinaryToNativeProbe
+            declarations: Nuttall.DeficitII.firstMode_circle_native_disk_limits_of_ordinary_limits Nuttall.DeficitII.firstMode_circle_native_probes_of_ordinary_graph_limits
 
     steps:
       - uses: actions/checkout@v4
