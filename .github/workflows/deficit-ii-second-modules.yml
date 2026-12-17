@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B349R actual ordinary endpoint banks from physical profile
-            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryBanksFromProfile
-            declarations: Nuttall.DeficitII.firstMode_endpoint_sorted_ordinary_banks_of_profile
+          - lane: B350 parallel endpoint model tube from transverse width
+            module: Nuttall.DeficitIIFirstModeEndpointNegativeModelTube
+            declarations: Nuttall.DeficitII.firstMode_endpoint_negative_model_logDomain_of_transverse_width
 
     steps:
       - uses: actions/checkout@v4
