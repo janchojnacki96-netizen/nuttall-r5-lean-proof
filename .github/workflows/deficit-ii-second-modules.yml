@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B330 upper exact native trim signed probes and jump at all parameters
-            module: Nuttall.DeficitIIFirstModeSquareUpperCircleTrimProbes
-            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_trim_probes_and_jump
-          - lane: B331 lower exact native trim signed probes and jump at all parameters
-            module: Nuttall.DeficitIIFirstModeSquareLowerCircleTrimProbes
-            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_trim_probes_and_jump
+          - lane: B332 unified exact square circle probe and jump receipt
+            module: Nuttall.DeficitIIFirstModeSquareCircleLocalProbeReceipt
+            declarations: Nuttall.DeficitII.firstMode_square_circle_local_probe_receipt_of_calendar
 
     steps:
       - uses: actions/checkout@v4
