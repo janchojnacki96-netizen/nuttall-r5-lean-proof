@@ -61,8 +61,7 @@ theorem firstMode_actual_native_middle_point_on_selector_rail
   have him : y=z.im := by simpa [graphPoint] using congrArg Complex.im he
   subst y
   refine ⟨by simpa only [hl,hu] using hy,?_⟩
-  rw [←he]
-  simp [graphPoint,cartPoint]
+  exact he.symm.trans (by simp [graphPoint, cartPoint, mul_comm])
 
 end
 end Nuttall.DeficitII
