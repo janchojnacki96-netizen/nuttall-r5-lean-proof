@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B346S literal first-mode inverse raw germ and sorted banks
-            module: Nuttall.DeficitIIFirstModeEndpointInverseRawBanks
-            declarations: Nuttall.DeficitII.firstModeStoppedH_eventually_eq_endpointRaw_of_inverseModel Nuttall.DeficitII.firstMode_actual_stopped_endpoint_sorted_both_ordinary_banks
+          - lane: B348 ordinary endpoint banks without named normal samples
+            module: Nuttall.DeficitIIFirstModeEndpointSortedOrdinaryExists
+            declarations: Nuttall.DeficitII.firstMode_endpoint_sorted_exists_ordinary_bank_of_chart
 
     steps:
       - uses: actions/checkout@v4
