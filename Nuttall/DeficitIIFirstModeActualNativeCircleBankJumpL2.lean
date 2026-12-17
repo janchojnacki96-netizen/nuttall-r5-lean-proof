@@ -6,6 +6,7 @@ open Nuttall.DeficitI
 open Complex Set Filter Metric TruncatedDeformation CurvedRoot MeasureTheory HomogeneousRow
 open LensCommonCollar PhysicalCutClearance SzegoLocalTubeBound SzegoPhysicalTube OuterLog
 open Airy Airy.Saddle LowerEndpointGraph LensPhysicalOrientation LensHorizontalOverlap
+open RightStripBoundary
 open scoped Topology Matrix ComplexConjugate
 noncomputable section
 set_option autoImplicit false
