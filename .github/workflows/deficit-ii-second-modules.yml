@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B314 native ray signed flux with exact square endpoints
-            module: Nuttall.DeficitIIFirstModeActualSquareNativeRayExactTrim
-            declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_flux_with_exact_trim
+          - lane: B315 both halves exhaust regular native circle rows
+            module: Nuttall.DeficitIIFirstModeActualNativeCircleSide
+            declarations: Nuttall.DeficitII.firstMode_actual_native_circle_horizontal_side
 
     steps:
       - uses: actions/checkout@v4
