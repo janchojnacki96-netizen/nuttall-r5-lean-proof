@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B289 exact signed middle traces on the realized stop
-            module: Nuttall.DeficitIIFirstModeActualNativeMiddleNormalFromSortedAtlas
-            declarations: Nuttall.DeficitII.firstMode_actual_native_middle_normal_from_sorted_atlas
+          - lane: B290 ordinary two banks of the exact native middle sorted row
+            module: Nuttall.DeficitIIFirstModeActualNativeMiddleOrdinaryFromSortedRow
+            declarations: Nuttall.DeficitII.firstMode_actual_native_middle_ordinary_of_sorted_row
     steps:
       - uses: actions/checkout@v4
         with:
