@@ -84,8 +84,7 @@ theorem firstMode_actual_native_middle_ordinary_of_sorted_row
   let w := cartPoint (Xedge y) y
   have hw : w∈A.closedSource := by
     have hh := (rows (ord i).1).point (ord i).2 y hy
-    rw [hlabel] at hh
-    exact hh
+    exact (congrArg (fun j => w∈T j) hlabel).mp hh
   have hY (a : ℝ) (ha : a∈levels) : w.im ≠ a := by
     rw [show w.im = y from cartPoint_im _ _]
     intro he
@@ -98,8 +97,7 @@ theorem firstMode_actual_native_middle_ordinary_of_sorted_row
   have hRow (t : ℝ) (ht : t∈Ioo lo hi) :
       cartPoint (Aedge (0 : Fin 1).castSucc.succ t) t∈T (lab 0) := by
     have hh := (rows (ord i).1).point (ord i).2 t ht
-    rw [hlabel] at hh
-    exact hh
+    exact (congrArg (fun j => cartPoint (Xedge t) t∈T j) hlabel).mp hh
   have hwy : w.im = y := cartPoint_im _ _
   rw [hwy] at reg rails
   exact firstMode_native_middle_band_row_banks (h:=h) (R:=R) (lam:=lam)
