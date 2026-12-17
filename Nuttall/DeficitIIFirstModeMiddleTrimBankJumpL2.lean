@@ -194,7 +194,11 @@ theorem firstMode_native_middle_trim_L2_and_signed_traces
   refine ⟨hOrd,(hLp tagW).2,(hLp tagE).2,?_⟩
   intro s hs
   obtain ⟨_,hy,he⟩ := hBack s hs
-  simpa only [he] using hTrace (A.point s).im hy
+  have hh := hTrace (A.point s).im hy
+  dsimp only at hh
+  change inv (A.point s).im = s at he
+  rw [he] at hh
+  exact hh
 
 end
 end Nuttall.DeficitII
