@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B297 exact finite old-cut contacts on realized native cells
-            module: Nuttall.DeficitIIFirstModeActualSignedNativeOldCutContacts
-            declarations: Nuttall.DeficitII.firstMode_actual_native_old_cut_contacts
-          - lane: B298 fixed and enlarged calendar for the exact signed native stop
-            module: Nuttall.DeficitIIFirstModeActualSignedNativeFixedCalendar
-            declarations: Nuttall.DeficitII.firstMode_actual_native_fixed_and_enlarged_calendar
+          - lane: B299 exact old axis and outward vertical clearance on the realized stop
+            module: Nuttall.DeficitIIFirstModeActualNativeAxisCalendarOfVelocity
+            declarations: Nuttall.DeficitII.firstMode_actual_native_axis_calendar_of_velocity
     steps:
       - uses: actions/checkout@v4
         with:
