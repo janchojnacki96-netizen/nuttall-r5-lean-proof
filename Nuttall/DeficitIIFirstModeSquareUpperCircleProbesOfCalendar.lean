@@ -1,0 +1,126 @@
+import Nuttall.DeficitIIFirstModeSquareUpperCircleBanksOfCalendar
+import Nuttall.DeficitIIFirstModeCircleOrdinaryToNativeProbe
+import Nuttall.DeficitIIFirstModeActualNativeUpperCircleBanksOfCalendar
+import Nuttall.DeficitIActualStoppedSquareNativeFragmentsOnSameP
+
+namespace Nuttall.DeficitII
+open Complex Set Filter MeasureTheory Nuttall.DeficitI TruncatedDeformation CurvedRoot LensCommonCollar
+open PhysicalCutClearance SzegoLocalTubeBound LowerEndpointGraph OuterLog Airy Airy.Saddle
+open scoped Topology Matrix BigOperators
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 6500000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Literal oriented probes and exact jump from the same sorted upper circle and same native parameter. -/
+theorem firstMode_square_upper_circle_probes_and_jump_of_calendar
+    {q p : ℕ} {a b u h R lam d ε Xr L η B Bcap M : ℝ} {χ : ℝ→ℝ} {W : Set ℂ}
+    (G : D10ActualStoppedContour)
+    {Lc F₁ F₂ : Bool→ℂ→ℂ} {dl dh : Bool→ℝ}
+    (D : ∀ t, PhysicalEndpointInverseCertificate (G.E t).chart.tip (Lc t) G.Q.R G.Q.S (dl t) (dh t) G.Q.K)
+    (C : ∀ t, Chart G.Q (G.E t).chart.tip (G.F t) (F₁ t) (F₂ t) (D t).Z (D t).Z₁ (if t then 1 else -1))
+    (hZ : ∀ t, (G.E t).chart.Z=(D t).Z)
+    (hChart : ∀ t, G.F t = fun z => Lc t (z-(G.E t).chart.tip))
+    (hTip : ∀ t : Bool, (G.E t).chart.tip=cartPoint a (if t then b else -b))
+    (hOut : ∀ t : Bool, (G.E t).o=if t then I else -I)
+    (hRad : ∀ t, (G.E t).ρ=ε^8)
+    (hq : 0<q) (hd : 0<d) (hρ : 0<ε^8)
+    (hdhi : ∀ t, 0<dh t) (hC : ∀ t, 2*dh t≤G.Q.C₁) (hM : 1<M)
+    (HS : SzegoLocalTubeData a b Xr L η B Bcap χ (deriv χ) (firstModeLog d)
+      (physicalCutTube (curvedCut b χ) (M*ε^8)) (firstModeLogDomain d) W)
+    (c : Fin p → ℂ) (hI : Integrable (firstModeSourceDensity q p a b d ε χ c))
+    (hu : 0<u) (hρR : 2*ε^8≤G.Q.R) (hρS : G.Q.U*(2*ε^8)≤G.Q.S)
+    (hSmall : G.Q.K*(2*ε^8)≤G.Q.V⁻¹/8)
+    (hClip : G.Q.C₁*ε^8 < G.Q.S)
+    (hAxis : ∀ tip t, t∈Icc 0 G.Q.S → (D tip).Z (-(t:ℂ)) ∈ curvedCut b χ)
+    (hWidth : ε^8<d8AxisFixedWidth G.Q)
+    (hLower : (G.E false).chart.tip.im≤((G.E false).chart.Z (-(G.Q.t₀:ℂ))).im)
+    (hUpper : ((G.E true).chart.Z (-(G.Q.t₀:ℂ))).im≤(G.E true).chart.tip.im)
+    (hOrder : d8ActualStoppedLensSeam G.E G.Q false≤d8ActualStoppedLensSeam G.E G.Q true)
+    (hSeparate : 2*ε^8<‖(G.E true).chart.tip-(G.E false).chart.tip‖)
+    (hUC : G.Q.U<G.Q.C₁)
+    (slot : Fin 24) (child : Fin (d8StoppedArcParents G.E G.N G.R (Sum.inl (true,.inl slot))).count)
+    {n : ℕ} (Y : Fin (n+2) → ℝ) (T : ℝ)
+    (P : D8StoppedSquareBandCoordinates G.E G.N G.R Y T
+      (⋃ j, d8AugmentedHeightParentCarrier G.E G.N G.R D G.Q.C₁ b χ j))
+    (bands : Set (ℝ×ℝ)) (bandOf : Fin (n+1) ≃ bands)
+    (hBand : ∀ i, (bandOf i).1 = (Y i.castSucc,Y i.succ))
+    (rows : ∀ e : bands, ∀ j : D8AugmentedHeightParent G.E G.N G.R,
+      D8HeightBandArcRows (d8AugmentedHeightParentCarrier G.E G.N G.R D G.Q.C₁ b χ j) e.1.1 e.1.2)
+    (ord : ∀ i, Fin (P.m i) ≃ Sigma (fun j => Fin (rows (bandOf i) j).count))
+    (hLabels : ∀ i e, P.label i e = (ord i e).1)
+    (hCoords : ∀ i e t, P.X i e.castSucc.succ t = (rows (bandOf i) (ord i e).1).X (ord i e).2 t)
+    (band : Fin (n+1)) (edge : Fin (P.m band))
+    (hSort : StrictMono Y)
+    (marks : Finset ℝ) (hCalendar : Set.range Y = ({-T,T}:Set ℝ) ∪ (marks : Set ℝ))
+    (h0 : (0:ℝ)∈marks)
+    (hExt : (G.E true).chart.tip.im-(G.E true).ρ∈marks ∧
+      (G.E true).chart.tip.im+(G.E true).ρ∈marks)
+    (y : ℝ) (hy : y∈Ioo (Y band.castSucc) (Y band.succ))
+    (hX : ContinuousAt (P.X band edge.castSucc.succ) y)
+    (s : ℝ) (hs : s∈(G.E true).support (.inl slot))
+    (circle : Bool→ℝ) (kind : Bool→D8StoppedLipParent→D8StoppedContinuationDirection)
+    (hCircle : circle true=1 ∨ circle true= -1) (k : Fin 2) :
+    let j : D8StoppedArcIndex G.E G.N G.R := ⟨Sum.inl (true,.inl slot),child⟩
+    let X := P.X band edge.castSucc.succ
+    let A := CauchyPhysicalNativeCells.physicalSource (d8StoppedArcParents G.E G.N G.R)
+    let carrier := d8AugmentedHeightParentCarrier G.E G.N G.R D G.Q.C₁ b χ
+    let w := cartPoint (X y) y
+    P.label band edge = Sum.inl j →
+    (G.E true).point (.inl slot) s=w →
+    (∀ i k, i≠k → ∀ v∈carrier i∩carrier k, v.im∈marks) →
+    (∀ v∈(A j).closedSource, v∈curvedCut b χ → v.im∈marks) →
+    (∀ (k : Option Bool) v, v∈(A j).closedSource →
+      v∈d8InternalAiryUnitAxis (D true) (actualInternalAiryDirection (actualAuxAiryDirection k)) G.Q.C₁ (G.E true).ρ →
+      v.im∈marks) →
+    let φ := fun z => phaseWithRoot a u h R lam ε z (curvedRoot a b χ z)
+    let PU := firstModeUpperCircleValue (q:ℝ) (ε^8) a b d χ (G.F true) φ
+    let ell := upperVerticalGConstant a u h R lam ε
+    let S := fun z => firstModeLensRow (endpointCircleLensRegion true (G.F true z))
+      q p a b u h R lam d ε χ c ell z
+    let Hin := WithLp.toLp 2 (S w ᵥ* (PU w)⁻¹)
+    let Hout := WithLp.toLp 2 (S w ᵥ* firstModeOuterModelInv a b d χ w)
+    let H := fun z => (firstModeStoppedH G q p a b u h R lam d ε (ε^8) χ c ell z).ofLp
+    let rev := decide (circle true=1)
+    let Hp := if rev then Hin else Hout
+    let Hm := if rev then Hout else Hin
+    let Δ := firstModeStoppedCircleJump G q a b u h R lam d ε χ true rev w-1
+    Tendsto (fun v => H (d10StoppedProbe circle kind 1 v j s) k) (𝓝[>] (0:ℝ)) (𝓝 (Hp.ofLp k)) ∧
+    Tendsto (fun v => H (d10StoppedProbe circle kind (-1) v j s) k) (𝓝[>] (0:ℝ)) (𝓝 (Hm.ofLp k)) ∧
+    Hp=d8RowMul Hm (1+Δ) := by
+  intro j X A carrier w hLabel hx hContact hOld hAux φ PU ell S Hin Hout H rev Hp Hm Δ
+  have hh := firstMode_square_upper_circle_banks_of_calendar
+    (h:=h) (R:=R) (lam:=lam) G D C hZ hChart hTip hOut hRad hq hd hρ hdhi hC hM HS c hI hu hρR hρS hSmall
+    hClip hAxis hWidth hLower hUpper hOrder hSeparate hUC j slot rfl
+    Y T P bands bandOf hBand rows ord hLabels hCoords band edge hLabel hSort marks hCalendar h0 hExt
+    y hy hX hContact hOld hAux
+  have hRows := actual_stopped_square_label_point_on_own_carrier G.E G.N G.R D
+    G.Q.C₁ b χ Y T P bands bandOf hBand rows ord hLabels hCoords
+  have hRow (t : ℝ) (ht : t∈Ioo (Y band.castSucc) (Y band.succ)) : cartPoint (X t) t∈(A j).closedSource := by
+    have hm := hRows band edge t ht
+    rwa [hLabel] at hm
+  have hReg : y∉marks := by
+    intro he
+    have hMem : y∈Set.range Y := by rw [hCalendar]; exact Or.inr he
+    obtain ⟨i,hi⟩ := hMem
+    have hl := hSort.lt_iff_lt.mp (hy.1.trans_eq hi.symm)
+    have hr := hSort.lt_iff_lt.mp (hi.trans_lt hy.2)
+    change band.val < i.val at hl
+    change i.val < band.val+1 at hr
+    omega
+  have hLo : y≠(G.E true).chart.tip.im-(G.E true).ρ :=
+    fun he => hReg (he.symm ▸ hExt.1)
+  have hHi : y≠(G.E true).chart.tip.im+(G.E true).ρ :=
+    fun he => hReg (he.symm ▸ hExt.2)
+  have hb := firstMode_circle_native_probes_of_ordinary_graph_limits
+    (fun z => H z k) G.E G.N G.R true slot child circle kind hCircle s hs
+    X hy hX hLo hHi (Hin.ofLp k) (Hout.ofLp k) hRow hx
+    ⟨(tendsto_pi_nhds.mp hh.1) k,(tendsto_pi_nhds.mp hh.2.1) k⟩
+  refine ⟨?_,?_,hh.2.2 rev⟩
+  · have hp := hb 1 (Or.inl rfl)
+    rcases hCircle with hc|hc <;> simpa [Hp,rev,hc] using hp
+  · have hm := hb (-1) (Or.inr rfl)
+    rcases hCircle with hc|hc <;> simpa [Hm,rev,hc] using hm
+
+end
+end Nuttall.DeficitII

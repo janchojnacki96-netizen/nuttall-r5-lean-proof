@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B326 exact circle graph banks into oriented native probes
-            module: Nuttall.DeficitIIFirstModeCircleOrdinaryToNativeProbe
-            declarations: Nuttall.DeficitII.firstMode_circle_native_disk_limits_of_ordinary_limits Nuttall.DeficitII.firstMode_circle_native_probes_of_ordinary_graph_limits
+          - lane: B327 exact upper square-circle signed probes and jump
+            module: Nuttall.DeficitIIFirstModeSquareUpperCircleProbesOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_probes_and_jump_of_calendar
+          - lane: B328 exact lower square-circle signed probes and jump
+            module: Nuttall.DeficitIIFirstModeSquareLowerCircleProbesOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_probes_and_jump_of_calendar
 
     steps:
       - uses: actions/checkout@v4
