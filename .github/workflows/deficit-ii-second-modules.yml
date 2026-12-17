@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B354R exact turn child and parent normal probes
-            module: Nuttall.DeficitIIFirstModeExactNativeTurnChildProbe
-            declarations: Nuttall.DeficitII.firstMode_native_turn_child_probes_eq_parent
+          - lane: B355 actual endpoint parallel angular probe labels
+            module: Nuttall.DeficitIIFirstModeEndpointParallelAngularSamples
+            declarations: Nuttall.DeficitII.firstMode_actual_parallel_angular_sample_labels
 
     steps:
       - uses: actions/checkout@v4
