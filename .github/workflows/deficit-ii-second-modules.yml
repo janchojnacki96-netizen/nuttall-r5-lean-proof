@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B278 actual middle arclength excludes finite height marks almost everywhere
-            module: Nuttall.DeficitIIFirstModeMiddleAERegularHeight
-            declarations: Nuttall.DeficitII.firstMode_native_middle_ae_regular_height
+          - lane: B279 exact physical unified event calendar null on middle arclength
+            module: Nuttall.DeficitIIFirstModeMiddleAEUnifiedEvents
+            declarations: Nuttall.DeficitII.firstMode_native_middle_ae_off_unified_height_events
 
     steps:
       - uses: actions/checkout@v4
