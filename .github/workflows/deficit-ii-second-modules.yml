@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B299 exact old axis and outward vertical clearance on the realized stop
-            module: Nuttall.DeficitIIFirstModeActualNativeAxisCalendarOfVelocity
-            declarations: Nuttall.DeficitII.firstMode_actual_native_axis_calendar_of_velocity
+          - lane: B300 literal signed upper inverse horizontal component
+            module: Nuttall.DeficitIIFirstModeSignedUpperInverseHorizontal
+            declarations: Nuttall.DeficitII.firstMode_upper_inverse_center_horizontal_of_Q Nuttall.DeficitII.firstMode_signed_upper_inverse_center_horizontal
     steps:
       - uses: actions/checkout@v4
         with:
