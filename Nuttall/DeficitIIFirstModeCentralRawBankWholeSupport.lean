@@ -49,13 +49,14 @@ theorem firstMode_native_central_raw_bank_memLp_whole_support
   have hc : CauchyNativeParentArcCell A Rm.parentPoint Rm.parentTangent
       Rm.parentLength (Rm.start child) Rm.curvature Rm.length := Rm.chart child
   have hA : ContinuousOn A.point (Icc 0 Rm.length) :=
-    hc.shortData.toFiniteArcData.continuousOn
+    hc.shortData.toFiniteArcData.continuousOn.congr (fun _ hs => hc.point (hc.support.symm ▸ hs))
   have hMem (s : ℝ) (hs : s∈Icc 0 Rm.length) : A.point s ∈ A.closedSource := by
     exact subset_closure ⟨s,hc.support.symm ▸ hs,rfl⟩
   have h := firstMode_native_central_raw_bank_memLp_of_labels G HS hu hh hd hρ hS hCross
     haPhys hb₂ hDegree c hI right child g stopL stopU hLabel hLower hUpper hOrder hA hMem tag
   change ContinuousOn bank (Icc 0 Rm.length) ∧ MemLp bank 2 (volume.restrict (Icc 0 Rm.length)) at h
-  simpa only [hc.support] using h
+  rw [hc.support]
+  exact h
 
 end
 end Nuttall.DeficitII
