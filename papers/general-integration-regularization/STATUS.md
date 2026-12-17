@@ -1,6 +1,6 @@
 # Ogólna teoria deficytu · stan badań
 
-**17 grudnia 2026 · po [Alfie CXCVIII](ALFA_CXCVIII.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
+**17 grudnia 2026 · po [Alfie CXCVIII](ALFA_CXCVIII.md) · [Plan A–C · 24 kroki](PLAN_ABC_PO_CXCVIII.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
 
 > **CLXXXVI–CXCVIII · stan A–C.** A i B pozostają projektami dowodów zależnymi od analizy macierzowej i konturowej. Wyniki C poniżej mają osobne dowody.
 >
