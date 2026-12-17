@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B321R exact upper circle flux with actual trim bounds
-            module: Nuttall.DeficitIIFirstModeSquareUpperCircleFluxOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_flux_of_calendar
-          - lane: B322R exact lower circle flux with actual trim bounds
-            module: Nuttall.DeficitIIFirstModeSquareLowerCircleFluxOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_flux_of_calendar
-          - lane: B323 constant half of physical circle on a regular trim
-            module: Nuttall.DeficitIIFirstModeActualNativeCircleTrimSide
-            declarations: Nuttall.DeficitII.firstMode_actual_native_circle_trim_side
+          - lane: B324 entire exact trim inverse support in both directions
+            module: Nuttall.DeficitIIFirstModeExactNativeTrimSupport
+            declarations: Nuttall.DeficitII.native_trim_support_of_inverse_height
 
     steps:
       - uses: actions/checkout@v4
