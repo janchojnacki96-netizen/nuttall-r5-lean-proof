@@ -47,12 +47,12 @@ theorem firstMode_native_central_raw_bank_memLp_of_carrier
     rw [hCarrier] at hp
     obtain ⟨y,hy,hw⟩ := hp
     rw [←hw]
-    change (cartPoint (χ y+sideSign right*ρ) y).im ∈ Ioo (-b) b ∧
-      (cartPoint (χ y+sideSign right*ρ) y).re =
-        χ (cartPoint (χ y+sideSign right*ρ) y).im+sideSign right*ρ
-    simpa only [cartPoint_re,cartPoint_im] using
-      (show y∈Ioo (-b) b ∧ χ y+sideSign right*ρ = χ y+sideSign right*ρ from
-        ⟨⟨hLo.trans_le hy.1,hy.2.trans_lt hHi⟩,rfl⟩)
+    have him : (graphPoint (fun y => χ y+sideSign right*ρ) y).im = y := by
+      simp [graphPoint,cartPoint]
+    have hre : (graphPoint (fun y => χ y+sideSign right*ρ) y).re = χ y+sideSign right*ρ := by
+      simp [graphPoint,cartPoint]
+    rw [him,hre]
+    exact ⟨⟨hLo.trans_le hy.1,hy.2.trans_lt hHi⟩,rfl⟩
   have hOffset : |sideSign right*ρ| = ρ := by
     cases right <;> simp [sideSign,abs_of_pos hρ]
   have hoff (s : ℝ) (hs : s∈Icc l r) : A.point s ∉ range (physicalMomentPoint a b χ) := by

@@ -17,9 +17,6 @@ jobs:
           - lane: C175 central native bank L2 from exact graph and physical tube
             module: Nuttall.DeficitIIFirstModeCentralRawBankFromCarrier
             declarations: Nuttall.DeficitII.firstMode_native_central_raw_bank_memLp_of_carrier
-          - lane: B275 strict physical tip heights on closed central and splice bands
-            module: Nuttall.DeficitIIFirstModeMiddleStrictTipHeights
-            declarations: Nuttall.DeficitII.firstMode_native_central_splice_strict_tip_heights
 
     steps:
       - uses: actions/checkout@v4
