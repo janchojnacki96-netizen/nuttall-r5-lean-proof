@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B318R both exact lower circle banks from native calendar germs
-            module: Nuttall.DeficitIIFirstModeActualNativeLowerCircleBanksOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_actual_native_lower_circle_banks_of_calendar
+          - lane: B319 literal sorted square upper circle edge
+            module: Nuttall.DeficitIIFirstModeSquareUpperCircleBanksOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_banks_of_calendar
+          - lane: B320 literal sorted square lower circle edge
+            module: Nuttall.DeficitIIFirstModeSquareLowerCircleBanksOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_banks_of_calendar
 
     steps:
       - uses: actions/checkout@v4
