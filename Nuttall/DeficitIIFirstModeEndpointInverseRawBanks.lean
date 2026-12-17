@@ -11,11 +11,11 @@ set_option autoImplicit false
 set_option maxHeartbeats 3200000
 theorem firstModeStoppedH_eventually_eq_endpointRaw_of_inverseModel
     (G : D10ActualStoppedContour)
-    (G.F₁ G.F₂ : Bool → ℂ→ℂ) (n p : ℕ) (a b u h R lam d ε ρ : ℝ)
+    (F₁ F₂ : Bool → ℂ→ℂ) (n p : ℕ) (a b u h R lam d ε ρ : ℝ)
     (χ : ℝ→ℝ) (c : Fin p→ℂ) (ell : ℂ) (tip : Bool)
     {Lc : ℂ→ℂ} {dlo dhi : ℝ}
     (D : PhysicalEndpointInverseCertificate (G.E tip).chart.tip Lc G.Q.R G.Q.S dlo dhi G.Q.K)
-    (C : Chart G.Q (G.E tip).chart.tip (G.F tip) (G.F₁ tip) (G.F₂ tip) D.Z D.Z₁ (sideSign tip))
+    (C : Chart G.Q (G.E tip).chart.tip (G.F tip) (F₁ tip) (F₂ tip) D.Z D.Z₁ (sideSign tip))
     (hF : ∀ z, G.F tip z=Lc (z-(G.E tip).chart.tip))
     (hOrder : d8ActualStoppedLensSeam G.E G.Q false≤d8ActualStoppedLensSeam G.E G.Q true)
     {l : ℂ} (hl : ‖l‖<G.Q.S)
@@ -60,12 +60,12 @@ on the same sorted graph. No equality to a fixed branch on a whole side is
 assumed: the ordinary side follows from the actual angular probes. -/
 theorem firstMode_actual_stopped_endpoint_sorted_both_ordinary_banks
     (G : D10ActualStoppedContour)
-    (G.F₁ G.F₂ : Bool→ℂ→ℂ)
+    (F₁ F₂ : Bool→ℂ→ℂ)
     (n p : ℕ) (a b u h R lam d ε ρ : ℝ)
     (χ : ℝ→ℝ) (c : Fin p→ℂ) (ell : ℂ) (tip : Bool)
     {L : Bool→ℂ→ℂ} {dlo dhi : Bool→ℝ}
     (D : ∀ tip, PhysicalEndpointInverseCertificate (G.E tip).chart.tip (L tip) G.Q.R G.Q.S (dlo tip) (dhi tip) G.Q.K)
-    (C : Chart G.Q (G.E tip).chart.tip (G.F tip) (G.F₁ tip) (G.F₂ tip) (D tip).Z (D tip).Z₁ (sideSign tip))
+    (C : Chart G.Q (G.E tip).chart.tip (G.F tip) (F₁ tip) (F₂ tip) (D tip).Z (D tip).Z₁ (sideSign tip))
     (hF : ∀ z, G.F tip z=L tip (z-(G.E tip).chart.tip))
     (hOrder : d8ActualStoppedLensSeam G.E G.Q false≤d8ActualStoppedLensSeam G.E G.Q true)
     {l : ℂ} (hl : ‖l‖<G.Q.S)
@@ -97,7 +97,7 @@ theorem firstMode_actual_stopped_endpoint_sorted_both_ordinary_banks
     ∀ k : Bool, ∀ j : Fin 2, Tendsto (fun z => (H z).ofLp j)
       (𝓝[side k] w) (𝓝 ((Raw k w).ofLp j)) := by
   intro w θ carrier side H Raw hFib hAna hZero hN hLabel hRaw k j
-  have hActual := d8ActualStoppedH_eventually_eq_endpointRaw_of_inverseModel G.E G.Q G.F G.F₁ G.F₂
+  have hActual := d8ActualStoppedH_eventually_eq_endpointRaw_of_inverseModel G.E G.Q G.F F₁ F₂
     n p a b u h R lam d ε ρ χ c ell tip (D tip) C hF hOrder hl hBand hOut
   have hLabelS := actual_stopped_endpoint_angular_label_on_strict_sorted_side
     G.E G.Q G.F G.N G.R D G.Q.C₁ b ρ χ tip k X i hY hX hCont hOrd U hU (normal k) (label k)

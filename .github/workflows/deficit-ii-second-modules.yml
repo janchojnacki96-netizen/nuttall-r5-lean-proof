@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B346 actual inverse endpoint raw and both sorted banks
+          - lane: B346R actual inverse endpoint raw and both sorted banks
             module: Nuttall.DeficitIIFirstModeEndpointInverseRawBanks
             declarations: Nuttall.DeficitII.firstModeStoppedH_eventually_eq_endpointRaw_of_inverseModel Nuttall.DeficitII.firstMode_actual_stopped_endpoint_sorted_both_ordinary_banks
 
