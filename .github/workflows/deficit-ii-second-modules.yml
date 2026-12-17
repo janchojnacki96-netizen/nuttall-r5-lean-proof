@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C170 actual native geometry circle banks L2 and signed jump
-            module: Nuttall.DeficitIIFirstModeActualNativeCircleBankJumpL2
-            declarations: Nuttall.DeficitII.firstMode_actual_native_geometry_circle_banks_L2_and_jump
+          - lane: C171 actual fixed middle raw bank L2 on regular height trim
+            module: Nuttall.DeficitIIFirstModeMiddleRawBankTrimL2
+            declarations: Nuttall.DeficitII.firstMode_middle_raw_row_memLp_on_regular_height_trim
     steps:
       - uses: actions/checkout@v4
         with:
