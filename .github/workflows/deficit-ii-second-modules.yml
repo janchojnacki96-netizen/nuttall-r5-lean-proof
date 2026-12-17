@@ -17,9 +17,9 @@ jobs:
           - lane: B291 growing square coordinates for literal physical stop
             module: Nuttall.DeficitIIFirstModeActualNativeGrowingSquaresOfCalendar
             declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_of_calendar
-          - lane: B293 local analytic source exclusions for the native middle square edge
-            module: Nuttall.DeficitIIFirstModeActualSquareNativeMiddleOffSource
-            declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_off_source
+          - lane: B294 exact native middle signed flux in trimmed square band
+            module: Nuttall.DeficitIIFirstModeActualSquareNativeMiddleFlux
+            declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_flux
     steps:
       - uses: actions/checkout@v4
         with:
