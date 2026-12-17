@@ -1,6 +1,6 @@
-# Ogólna teoria deficytu · punkty 1–8 po Alfie LIX
+# Ogólna teoria deficytu · punkty 1–8 po Alfie LXVI
 
-17 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Kontrole XXXIX–XLIII](check_alfa_xxxix_xliii.py) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py) · [Kontrole XLVII](check_alfa_xlvii.py) · [Nowe kontrole XLVIII–LIX](STATUS.md#audyt)
+17 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Kontrole XXXIX–XLIII](check_alfa_xxxix_xliii.py) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py) · [Kontrole XLVII](check_alfa_xlvii.py) · [Nowe kontrole XLVIII–LXVI](STATUS.md#audyt)
 
 **Status.** Zebranie projektów dowodów, ich zależności oraz wyników kontroli wewnętrznej. Niezależna recenzja pozostaje otwarta. Podane granice są wnioskami z argumentów wskazanych przy każdej klasie. Przy ustalonym $r$ badamy wszystkie rozmiary do $r$ na całej półosi. Dodatkowe całkowanie zachowuje wymagane znaki. Ścisłe dodatnie podpisane wrońskiany we wnętrzu wystarczają, jeden ściśle ujemny wyklucza dany poziom. Same zera wymagają osobnego argumentu.
 
@@ -15,12 +15,13 @@ W klasach [G06](README.md#g06) rozpatrujemy $F(v)=e^{cv}\sum_j P_j(e^{b_0v})\exp
 | $k=1$, jedna waga, stały dodatni wielomian | $m_f=0$ | Model [G01](README.md#g01), także po przesunięciu wykładnika $c$ przez czynnik jednomianowy. |
 | $k=1$, jedna waga z czynnikiem $x-\beta$, $x=ae^t$, po przeskalowaniu czasu | $0$, ostatecznie $1$ albo $r/2+O(r/\log r)$ | Klasyfikacja (42.11) i dokładny test (42.9) w podklasie. [XLII](ALFA_XLII.md) oddziela dowód elementarny od użycia XL dla $\beta<0$ niecałkowitego. |
 | $k=1$, ustalony dodatni czynnik wielomianowy przy $x=ae^t$ | Ostatecznie stały koszt lub $\mu+O_F(1)$ przy $\mu\sim r/2$ | [XLIX](ALFA_XLIX.md) dopuszcza zespolone węzły i krotności. Potrzebna jest ścisła dodatniość na $[a,\infty)$. |
-| $k\ge2$ całkowite, jedna waga | $C_f=1$, $(1-o(1))r/(k\log r)\le\Delta_f\le K_f r/\log\log r$ | [XXVII](ALFA_XXVII.md) i [XXXIX](ALFA_XXXIX.md)–[XL](ALFA_XL.md). [XLV](ALFA_XLV.md) daje stratę względną $H_0/(2\log\log r)$ przed zaokrągleniem przy $H_0>7.79415564$. Dla ogólnej klasy skale pozostają różne. |
+| $k\ge2$ całkowite, jedna waga z XL.1 | $\Delta_f\sim r/(k\log r)$, poprawka (63.2) | [LXIII](ALFA_LXIII.md)–[LXV](ALFA_LXV.md) zawierają także projekt progu (65.3) z liczbą kandydatów co najwyżej 4 lub 2. [LXVI](ALFA_LXVI.md) stosuje dodatkowo LIX §4. |
 | $f(t)=e^{-e^{t^2}}$ | $\Delta_f\sim r/(2\log r)$, drugi wyraz w (58.1) | [LVI](ALFA_LVI.md)–[LIX](ALFA_LIX.md). Projekt dwustronny, szczególne znaczenie ma (57.4). |
 | $k>1$, analityczność w zerze, co najmniej dwie wagi z XXV | $C_f=2$, $\Delta_f\sim(2+\pi(k-1))r/(k\log r)$ | Próg (25.6) z błędem $O_F(1)$ dla minimum. [XXV](ALFA_XXV.md) wymaga m.in. dodatnich dwóch pierwszych współczynników wiodących. |
 | $k>0$ niecałkowite, dowolna suma skończona z XXXIV | $C_f=2$, $\Delta_f<0$ od pewnego rzędu | Wspólny wzór poniżej z [XXXVIII](ALFA_XXXVIII.md) i [XLI](ALFA_XLI.md). |
 | Szereg z pierwszą niecałkowitą potęgą (35.2) | $C_f=2$. Dla $k\ge1/2$ mamy $\Delta_f\sim-(2/k)r/(\log r\,\log\log r)$ | [XXXV](ALFA_XXXV.md) i [XXXVIII](ALFA_XXXVIII.md). Poniżej połowy [XLIV](ALFA_XLIV.md) daje $\liminf k\Delta_f\log r/(2r)\ge-\mathcal C(k)$. Dla ogólnego szeregu znak pozostaje otwarty. |
 | Pełna theta, $0<k<1/2$ | $\Delta_f\sim-(2\mathcal C(k)/k)r/\log r$ | Projekt [LII](ALFA_LII.md)–[LIV](ALFA_LIV.md) wymaga rosnącego indeksu. Z (54.6) otrzymujemy większy koszt niż dla każdego stałego obcięcia. |
+| Szereg z (61.1) dla wszystkich dużych indeksów, $0<k<1/2$ | $\limsup E_r=\mathcal C(k)$, $E_r=-k\Delta_f\log r/(2r)$ przy $C_f=2$ | [LXI](ALFA_LXI.md) i [LXII](ALFA_LXII.md) proponują warunek konieczny i wystarczający istnienia tej granicy. Warunkiem jest $u_{j+1}/u_j\to1$ dla $u_j=\log(a_j/a_1)$. |
 
 Dla pełnej theta parzystość usuwa wyraz niecałkowity przy $2k\in\mathbb Z$. Dla pary theta pochodna po $v$ w zerze jest dodatnia. W szczególności pełne przypadki $k=1$ i $k=1/2$ wchodzą przez osobne argumenty z §3. Współczynnik $C_f$ może nie istnieć poza objętymi klasami, zob. [G05](README.md#g05).
 
@@ -50,6 +51,7 @@ Współczynnik zależy tu od tempa zbliżania się do $k_c$. W (47.7) punkt prze
 **Co można zmienić, pozostawiając ten sam ogon?** Przez ten sam ogon rozumiemy tu iloraz funkcji dążący do 1 w nieskończoności.
 
 - Dla $k=2$ dodanie $b\exp(-4\exp(t^2))$ do $\exp(-\exp(t^2))$ przy ustalonym $b>0$ zmienia $C_f$ z 1 na 2 przez (32.7). Ogon nie wyznacza nawet współczynnika liniowego.
+- Dla $a_1=1$, $P_j=1$, $b_0=1$, $c=0$ i $0<k<1/2$ można porównać $a_{j+1}=e^j$ oraz $a_{j+1}=\exp(2^j)$. W obu przykładach iloraz względem pierwszej wagi dąży do 1 i $C_f=2$. Projekty LXI–LXII dają istnienie współczynnika poprawki tylko w pierwszym przykładzie.
 - Dla $k=1/4$ dodajemy analogiczny składnik z $t^{1/4}$. Oba współczynniki wynoszą 2. Przy jednej wadze nadwyżka ma współczynnik 8 w skali $r/(\log r\,\log\log r)$, przy dwóch ma współczynnik $3\pi-8$ w skali $r/\log r$. Przy dodaniu trzeciej wagi z $a_3>a_2$ zmienia się drugi wyraz z (41.5). Pochodna $b_{k,B}$ po $B$ to $\pi k(k-1)/4$. To wyjaśnia wybór największego $B$ dla $0<k<1-2/\pi$.
 - Przy $k=3/2$ usunięcie ogona pełnej theta po dwóch składnikach odwraca znak poprawki. Dla pełnej sumy znika niecałkowita potęga w zerze, dla pary pozostaje. Równość $C_f=2$ nie rozstrzyga nawet znaku deficytu.
 - W klasie analitycznej XXV drugim krokiem po ustaleniu $k$ i $a_1$ jest $B=\log(a_2/a_1)$. Przy stałych $k,a_1,a_2$ różnica stopni w (25.3) może działać na skali $\log^2 r$, stosunek amplitud na skali $\log r$. Ograniczenie różnicy przez dwa wymaga dodatkowo zgodności z (25.4).
@@ -104,7 +106,7 @@ Ta różnica wynika z zaniku niecałkowitych potęg dla pełnej sumy. Wzór (38.
 
 ## 4. Kontrola wewnętrzna i rozdzielenie zależności
 
-**Wykonano.** Uruchomiono ponownie 17 wcześniejszych skryptów oraz trzy nowe wraz z generatorem przedziałów z [listy kontrolnej](STATUS.md#audyt). Wszystkie obliczenia zakończyły się poprawnie. W szczególności wróciły dolne granice $m_{f_2}(100)\ge35$ (obecnie wzmocnione do 89 przez XLVIII) i $m_{f_{3/2}}(51,101,109,131,151)\ge(103,206,223,268,309)$ w zapisie współrzędnym, dla $f_k=\exp(-\exp(t^k))$. To różne funkcje od pełnej theta. Dla 101 wcześniejszy słabszy świadek daje 199. Nie wliczamy ponownego uruchomienia do liczby niezależnych certyfikatów.
+**Wykonano.** Uruchomiono ponownie 20 wcześniejszych skryptów oraz dwa nowe wraz z generatorem przedziałów z [listy kontrolnej](STATUS.md#audyt). Wszystkie obliczenia zakończyły się poprawnie. W szczególności wróciły dolne granice $m_{f_2}(100)\ge35$ (obecnie wzmocnione do 89 przez XLVIII) i $m_{f_{3/2}}(51,101,109,131,151)\ge(103,206,223,268,309)$ w zapisie współrzędnym, dla $f_k=\exp(-\exp(t^k))$. To różne funkcje od pełnej theta. Dla 101 wcześniejszy słabszy świadek daje 199. Nie wliczamy ponownego uruchomienia do liczby niezależnych certyfikatów.
 
 | Łańcuch | Co skontrolowano lub uściślono | Co nadal wymaga recenzji |
 |---|---|---|
@@ -125,17 +127,19 @@ Ta różnica wynika z zaniku niecałkowitych potęg dla pełnej sumy. Wzór (38.
 | [LII–LIV](check_alfa_lii_liv.py) | 105 kontroli pochodnych i siodeł, 81 przekształceń theta, 28 wyznaczników, 6 całek Gaussa i 60 kontroli zaokrąglenia w modelu. | W LIII stosowanie XLIV §2 przy nieostrym kontakcie w środku, drogi po rozdzieleniu składników oraz osłona (54.3). W modelu przy $k=0.38$ odstęp może być mały nawet dla indeksu $10^5$. |
 | [LV](ALFA_LV.md) | Drugi algorytm potwierdza 233. Pięć nowych ujemnych wyznaczników do 552. | Sprawdzić oba programy łącznie, w szczególności zaokrąglenia i skalę formy w §2. |
 | [LVI–LIX](check_alfa_lvi_lviii.py) | 8 porównań całek przy ruchomym końcu, 1000 kosztów na okręgu, 861 znaków pochodnej, cztery pary siodeł w modelu (30.1). | Osobno (56.2), korekta amplitudy na przesuniętym łuku, pochodne (57.4), rozdzielenie kolejnych obrotów, wybór parzystego rozmiaru i (59.4). Kontrole nie obejmują całego potencjału z XXXIX. |
+| [LX–LXII](check_alfa_lx_lxii.py) | 20 dodatnich współczynników wymiernie, 25 porównań (60.1), pięć maksimów, 500 luk oraz 105 testów wyboru argumentu wielomianu. | Sprawdzić (61.4), ruch $U$ przy ustalonym indeksie, (61.6) i brak kontaktu przy (62.2). Samo (60.2) jest niezależne od analizy macierzy. |
+| [LXIII–LXVI](check_alfa_lxiii_lxv.py) | 100 kontroli kątowych, 216 036 prób trzech rozmiarów, 45 porównań różnic siodłowych, 10 wartości (66.3) i cztery porównania pochodnych w modelu (30.1). | Osobno sprawdzić małe $b$, główny obrót (64.5), wzrost modułu w (64.7) i pochodne (65.4). Współczynniki modelowe nie są osłoną błędu rzeczywistego minimum. |
 
 W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczniku potęg $A=-d/dt$, również ponad poziomem całkowania. Zamiana wszystkich pochodnych na te potęgi zachowuje wyznacznik przez znaki wierszy i kolumn. Mieszanie konwencji po obu stronach tego poziomu dawało w pierwszym uruchomieniu fałszywe zero dla $m=1,j=2$. Poprawiony test porównuje także ujemne niecałkowite węzły przez kontynuację funkcji gamma. Arytmetyka dokładna dotyczy porównań całkowitych i wymiernych, pozostałe nowe kontrole są diagnostyczne.
 
 **Kontrola zmian.** W pierwszym rachunku czwartego wyrazu brakowało $-2D_2$ z rozwinięcia $W^3/D^2$. Niezgodność z bezpośrednią całką ujawniła ten błąd. Tabela i [skrypt XLIV–XLVI](check_alfa_xliv_xlvi.py) zawierają poprawiony wzór. Dla $d=1/4$ i $d=2$ przy stukrotnym zmniejszeniu $e$ błąd po wyłączeniu czwartej potęgi spada około stukrotnie. Jest to diagnostyka. Wymierna kontrola znaków dotyczy współczynników wyprowadzonych w (46.8).
 
-**Rozdzielenie skutków potencjalnych luk.** Błąd w rozszerzeniu do zlewających się końców z XXXIX–XL pozostawia wcześniejsze (32.2), lecz wymagałby wycofania (40.1) oraz ponownego uzasadnienia małych różnic w XLII §7, a przez to również części XLIX i LI. Luka w XLI dla małych potęg pozostawia (34.1). Luka tylko w H3 dotyka pierwszej współrzędnej (43.5), bez wpływu na (43.1)–(43.2). Wspólny problem w XX.2 mógłby dotknąć wielu asymptotyk jednocześnie. Weryfikatory skończonych świadków, (42.8) i dokładny przykład (42.9) mają osobne argumenty. LII–LIV oraz LVI–LIX dzielą zależność od XX.2 i XXIII. Błąd lokalny w jednym z dwóch nowych argumentów nie zmieniałby drugiego. W razie luki pozostają starsze granice (44.1) dla theta i (40.2) dla kwadratu w granicach ich własnych przesłanek.
+**Rozdzielenie skutków potencjalnych luk.** Błąd w rozszerzeniu do zlewających się końców z XXXIX–XL pozostawia wcześniejsze (32.2), lecz wymagałby wycofania (40.1) oraz ponownego uzasadnienia małych różnic w XLII §7, a przez to również części XLIX i LI. Luka w XLI dla małych potęg pozostawia (34.1). Luka tylko w H3 dotyka pierwszej współrzędnej (43.5), bez wpływu na (43.1)–(43.2). Wspólny problem w XX.2 mógłby dotknąć wielu asymptotyk jednocześnie. Weryfikatory skończonych świadków, (42.8) i dokładny przykład (42.9) mają osobne argumenty. LII–LIV oraz LVI–LIX dzielą zależność od XX.2 i XXIII. Błąd lokalny w jednym z dwóch nowych argumentów nie zmieniałby drugiego. W razie luki pozostają starsze granice (44.1) dla theta i (40.2) dla kwadratu w granicach ich własnych przesłanek. LXI–LXII korzystają z LIII i XLIV. LXIII–LXV wymagają LVI oraz wspólnej geometrii XL §3. Błąd w samej dokładniejszej poprawce LXVI pozostawiłby (65.3).
 
 ## 5. Co zamknie pozostałe pytania
 
-1. **Jedna waga, $k=2$.** Skontrolować [LVI](ALFA_LVI.md)–[LIX](ALFA_LIX.md) od tożsamości do (59.2), następnie ustalić zasięg innych wag i potęg całkowitych.
-2. **Szereg i $0<k<1/2$.** Skontrolować [LIII](ALFA_LIII.md)–[LIV](ALFA_LIV.md) ze szczególnym uwzględnieniem deformacji i kolejności granic. Określić warunki rozdzielenia indeksów dla innych szeregów.
+1. **Jedna waga, całkowite $k\ge2$.** Skontrolować [LXIII](ALFA_LXIII.md)–[LXV](ALFA_LXV.md) na dokładnym potencjale. Zbadać rozróżnianie czterech kandydatów dla parzystego $k$.
+2. **Szereg i $0<k<1/2$.** Skontrolować [LXI](ALFA_LXI.md)–[LXII](ALFA_LXII.md) oraz zmierzyć wpływ grup bliskich wag naruszających (61.1).
 3. **Wielomiany.** Po [XLIX](ALFA_XLIX.md) i [LI](ALFA_LI.md) zbadać kilka ruchomych węzłów, zwłaszcza gdy ich odległość lub różnica modułów dąży do zera.
 4. **Częstości.** Po [XLVI](ALFA_XLVI.md) pozostały efektywne stałe i przypadek ruchomego odstępu wag.
 5. **Przejście między progami.** Po [L](ALFA_L.md) ustalić wybór poziomu w pasie błędu (50.4) i oszacować częstości wyjątków w (50.2).

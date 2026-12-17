@@ -63,8 +63,9 @@ M_F={}&\mathcal M_\Sigma(W_1)+\mathcal M_{\Gamma_2}(W_2)
 &+\mathcal M_{B_1}(W_1)+\mathcal M_{B_2}(W_2),\\
 \|\mu_R\|_{\Gamma_3}
 +\|\mu_F\|_{C_\infty}+\|\mu_1\|_{B_1}+\|\mu_2\|_{B_2}
-&\le \exp(-c q\varepsilon^3). \tag{19.1}
+&\le \exp(-c q\varepsilon^3).
 \end{aligned}
+\tag{19.1}
 $$
 
 Tu i dalej kreski normy na drodze oznaczają wariację. Równość wynika z przeniesienia pełnego pionu na $\Gamma_3\cup C_\infty$, rozdzielenia **tylko na skończonej części** i deformacji dwóch skończonych całek. Wszystkie drogi przecinają oś rzeczywistą po prawej od jedynego możliwego bieguna $w=0$. Zanik przy ustalonym $q$ z XVIII §6 wystarcza do deformacji pełnego pionu, gdyż $J>2p-2-m$ z §3 poniżej. Wielomiany przy $x_1$ nie zmieniają równości, bo odejmujemy dokładnie te same funkcje, które dodajemy. Osłona w (19.1) pozostaje prawdziwa z ustaloną potęgą $1+|w|$ pod całkami.

@@ -78,8 +78,9 @@ $$
 \int_\gamma e^{-rsx}F(x)\,dx
  &=\int_0^\rho e^{-rsx}\big(W(\omega Lx^k)-W(Lx^k)\big)\,dx\\
  &=d\,L^{j_0}\frac{\Gamma(1+kj_0)}{(rs)^{1+kj_0}}
-    \left(1+O_S(Lr^{-k})\right). \tag{29.4}
+    \left(1+O_S(Lr^{-k})\right).
 \end{aligned}
+\tag{29.4}
 $$
 
 W drugim przejściu dla $0\le x\le r^{-1/2}$ rozwijamy różnicę w (29.2), z resztą $O((Lx^k)^{j_0+1})$, po czym stosujemy całkę gamma. Przedłużenie głównej potęgi do nieskończoności kosztuje wykładniczo mało w $\sqrt r$. Na $[r^{-1/2},\rho]$ nie wystarcza sam globalny koszt $\exp(o(r))$. Na obu brzegach logarytm dodatniej majoranty modułu $W$ jest najwyżej $C'(1+L+\exp(L x^k))$. Tymczasem
