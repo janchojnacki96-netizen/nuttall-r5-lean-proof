@@ -17,7 +17,9 @@ jobs:
           - lane: C180 physical splice bank L2 from exact labels and signed margins
             module: Nuttall.DeficitIIFirstModeSpliceRawBankFromPhysicalLabels
             declarations: Nuttall.DeficitII.firstMode_native_fixed_splice_raw_bank_memLp_of_labels
-
+          - lane: B277 real level exclusion on both closed splice windows
+            module: Nuttall.DeficitIIFirstModeSpliceNonrealWindows
+            declarations: Nuttall.DeficitII.firstMode_fixed_splice_windows_exclude_real
     steps:
       - uses: actions/checkout@v4
         with:

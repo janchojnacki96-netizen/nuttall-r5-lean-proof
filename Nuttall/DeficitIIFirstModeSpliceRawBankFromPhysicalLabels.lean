@@ -6,7 +6,7 @@ namespace Nuttall.DeficitII
 open Complex Set Filter MeasureTheory Metric Nuttall.DeficitI TruncatedDeformation CurvedRoot
 open LensCommonCollar PhysicalCutClearance LowerEndpointGraph SzegoLocalTubeBound
 open LensPhysicalOrientation LensHorizontalOverlap LensEndpointAngles LensGlobalBlend
-open scoped Topology Matrix
+open scoped Topology Matrix ComplexConjugate
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -57,7 +57,7 @@ theorem firstMode_native_fixed_splice_raw_bank_memLp_of_labels
           (upperVerticalGConstant a u h R lam ε) tag (A.point s)
         ContinuousOn bank A.support ∧ MemLp bank 2 (volume.restrict A.support) := by
   intro w ZL ZU yL yU gL gU hLabel right tip child
-  let g := fun right tip => if tip then gU right else gL right
+  let g : Bool → Bool → ℝ → ℝ := fun right tip => if tip then gU right else gL right
   have hLab := c107_middle_carriers_from_stopped_labels G ρ χ g stopL stopU
     (fun side => by simpa only [g,Bool.false_eq_true,if_true,if_false] using hLabel side)
   obtain ⟨_,hHeights⟩ := firstMode_native_central_splice_strict_tip_heights G hLower hUpper hOrder
@@ -82,8 +82,9 @@ theorem firstMode_native_fixed_splice_raw_bank_memLp_of_labels
     cases tip
     · have hyl : y ∈ Icc (yL+w) (yL+4*w) := by
         simpa only [c73SpliceLo,c73SpliceHi,Bool.false_eq_true,if_false,c64CentralLo,yL,ZL,w] using hy
-      exact hL right y hyl
-    · exact hU right y (by simpa only [hU₀,hU₁] using hy)
+      simpa only [g,Bool.false_eq_true,if_false] using hL right y hyl
+    · have hyy : y ∈ Icc (-(yU+4*w)) (-(yU+w)) := by rwa [hU₀,hU₁]
+      simpa only [g,if_true] using hU right y hyy
   exact firstMode_native_splice_raw_bank_memLp_whole_support G HS hu hh hd hd₀ hS
     hCross haPhys hb₂ hDegree c hI right tip child (hLab.2 right tip)
     (hHeights tip).1 (hHeights tip).2 hSigned (fun hy => False.elim (hNonreal tip hy))
