@@ -1,6 +1,6 @@
 # Alfa CCVIII · obie granice z pokrycia przedziałami
 
-17 grudnia 2026 · [A7](PLAN_ABC_PO_CXCVIII.md) · [Stałe komórki](ALFA_CCVII.md) · [Poprzednie kryterium](ALFA_CXXXIV.md)
+17 grudnia 2026 · [A7](ARCHIWUM_A.md) · [Stałe komórki](ALFA_CCVII.md) · [Poprzednie kryterium](ALFA_CXXXIV.md)
 
 **Twierdzenie o profilu.** Dla nieskończonego szeregu XXXV z (207.1), $0<k<1/2$, bierzemy wyłącznie niepuste komórki z (207.2) oraz
 $$

@@ -1,6 +1,6 @@
 # Alfa CCXVIII · odbiór trwałego styku i złożenie profilu
 
-17 grudnia 2026 · [A3–A4](PLAN_ABC_PO_CXCVIII.md) · [Dwa maksima](ALFA_CLXXXVII.md) · [Interakcja](ALFA_CLXXXVIII.md) · [Macierz](ALFA_CCXVII.md)
+17 grudnia 2026 · [A3–A4](ARCHIWUM_A.md) · [Dwa maksima](ALFA_CLXXXVII.md) · [Interakcja](ALFA_CLXXXVIII.md) · [Macierz](ALFA_CCXVII.md)
 
 **Twierdzenie warunkowe.** Dla nieskończonego szeregu XXXV §1 przy $0<k<1/2$ i (176.1) na badanym ciągu, przy wejściach skalarnych i konturowych CLXXVII, CLXXIX, XC–XCIII, CXXII i (101.2), otrzymujemy dla każdych dopuszczalnych cięć
 $$

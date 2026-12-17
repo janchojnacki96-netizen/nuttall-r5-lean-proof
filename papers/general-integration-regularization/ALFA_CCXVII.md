@@ -1,6 +1,6 @@
 # Alfa CCXVII · kontrola macierzy od łuku do nieskończoności
 
-17 grudnia 2026 · [A1](PLAN_ABC_PO_CXCVIII.md) · [XX §3](ALFA_XX.md) · [XXIII](ALFA_XXIII.md) · [LIII](ALFA_LIII.md) · [CI](ALFA_CI.md)
+17 grudnia 2026 · [A1](ARCHIWUM_A.md) · [XX §3](ALFA_XX.md) · [XXIII](ALFA_XXIII.md) · [LIII](ALFA_LIII.md) · [CI](ALFA_CI.md)
 
 **Zakres.** Poniżej sprawdzamy implikację od danych skalarnych XX §3 i XXIII §1 do jądra dla A i B, lokalną deformację LIII oraz dopasowanie zakresów. To kontrola wewnętrzna. Wejściami pozostają konstrukcja łuku i znaki faz skalarnych XIX, XXIV, (36.2)–(36.8), XLI, XLIV, LII dla odpowiednich wag. Nie przyjmujemy odwracalności macierzy, normy Cauchy'ego ani wzoru (101.2). W §3 wzmacniamy ten wzór. W szczególności nie przedłużamy mechanicznie rzeczywistej (36.9) na całą płaszczyznę.
 

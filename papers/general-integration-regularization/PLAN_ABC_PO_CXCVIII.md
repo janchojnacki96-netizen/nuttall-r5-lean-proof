@@ -1,53 +1,21 @@
-# A–C · szczegółowy plan po Alfie CXCVIII
+# Plan szczegółowy B i C
 
-17 grudnia 2026 · [Stan G07](STATUS.md) · [Audyt punktów 1–8](AUDYT_1_8.md) · [Kryteria końcowe](STATUS.md#koniec)
+17 grudnia 2026 · [Stan G07](STATUS.md) · [Archiwum wyników](ARCHIWUM_A.md) · [Kryteria końcowe](STATUS.md#koniec)
 
-Lista obejmuje 24 zadania badawcze. Puste pole oznacza brak pełnego rozstrzygnięcia lub odbioru dowodu. Nie jest to miara procentowa. Przy każdym zamkniętym zadaniu dopisujemy numer wyniku, dokładny zakres i odsyłacz do dowodu. Kontrprzykład zamyka pytanie o konkretną tezę. Jeżeli szerszy cel pozostaje nierozwiązany, wpisujemy to osobno.
+**Pozostaje 10 zadań.** Tor B ma wyznaczyć następną poprawkę, gdy główna zanika. Tor C ma ustalić dokładną liczbę całkowań albo wskazać, dla jakich danych nie da się jej wyznaczyć.
 
-Dla funkcji $f$ i rzędu $r$ szukamy najmniejszej liczby całkowań $m_f(r)$ dającej wymagane znaki wszystkich minorów do rozmiaru $r$. W części programu o głównym wyrazie $2r$ oznaczamy $T=\log r$, $W=\log T$ i $E_r=kT(m_f(r)-2r)/(2r)$. A wyznacza profil $E_r$ z błędem zanikającym. B bada mniejszą skalę, gdy ten profil zanika. C rozstrzyga konkretną liczbę całkowitą. Zakresy parametrów są różne.
-
-## Postęp po Alfie CCXXIV
-
-**Zaznaczono 13 z 24 zadań w opisanym zakresie.** Pozostaje 11 otwartych. To rejestr wykonanych etapów, bez przeliczania na procent zaawansowania dowodu. A1, A3, A4, A8, B1 i B3 otrzymały kontrolę wewnętrzną lub wymagane zestawienie. Ich wnioski o minimum są warunkowe względem wskazanych osłon skalarnych i konturowych. Nie przeprowadzono niezależnej recenzji ani formalizacji Lean.
-
-| Tor | Zaznaczone | Otwarte | Najważniejszy wynik ostatniego etapu |
+| Tor | Opracowane w opisanym zakresie | Otwarte | Najbliższa praca |
 |---|---|---|---|
-| A | A1–A5, A7–A8 | A6 | [CCXXIV](ALFA_CCXXIV.md) klasyfikuje możliwe przedziały granic częściowych profilu przy (207.1). |
-| B | B1, B3 | B2, B4–B8 | [CCXXIII](ALFA_CCXXIII.md) sprawdza trzy przypadki i jedną kosztowną grupę. [CCXX](ALFA_CCXX.md) proponuje zniesienie wymogu regularnego czasu w ograniczonej skali. |
-| C | C1–C3, C8 | C4–C7 | [CCXXI](ALFA_CCXXI.md) koduje równość dwoma minimami. [CCXXII](ALFA_CCXXII.md) redukuje drugi poziom do jawnych porównań. |
+| B | B1, B3 | B2, B4–B8 | B4. Sprawdzić (220.2) i (220.4) dla pełnej fazy. |
+| C | C1–C3, C8 | C4–C7 | C4–C5. Sprawdzić możliwość dokładnego zera w (222.7) po podstawieniu warunku na pierwszy moment. |
 
-**Najbliższe prace.** W A6 sprawdzić (216.2) z zamrożeniem prostokąta i wspólnym błędem dla testów holomorficznych. W B4 sprawdzić (220.2) i (220.4) na pełnej fazie, w B2 zbadać $\xi\to0$, w B5 zacząć od stopnia 1. W C4–C5 zbadać, kiedy warunek $R_1(\alpha)=-A_j(\alpha)/B_j(\alpha)$ pozwala wykluczyć dokładne zero w (222.7). C6 nadal wymaga efektywnego początku CLXII.
-
-## A · Co wyznacza główną poprawkę
-
-**Punkt wyjścia.** [CLXXVI](ALFA_CLXXVI.md) definiuje koszt bloku po kasowaniu. [CLXXXVIII](ALFA_CLXXXVIII.md) zawiera projekt argumentu dla trwałego remisu. [CXCIII](ALFA_CXCIII.md) dowodzi istnienia niecałkowitej potęgi przy $n(X)=o(X)$ i $2k\notin\mathbb Z$. Przejście do (193.3) korzysta z wcześniejszej analizy.
-
-- [x] **A1. Sprawdzić podstawy macierzowe A i B.** Dla [XX.2](ALFA_XX.md), [XXIII](ALFA_XXIII.md), [LIII](ALFA_LIII.md) i [(101.2)](ALFA_CI.md) wypisać dopuszczalne rozmiary, parametry, kontury i stałe. Porównać je z rzeczywiście używanymi zakresami. Wynikiem ma być tabela każdej używanej nierówności i niezależna weryfikacja jej dowodu albo wskazanie luki.
-  - **Kontrola wewnętrzna.** [CCXVII §§1–4](ALFA_CCXVII.md) zestawia zakresy, ponawia rachunek odwracalności, lokalnej deformacji, błędu i daje (217.1) dla argumentów rzędu $1/b,1/c$. Założenia skalarne są wypisane osobno.
-- [x] **A2. Zweryfikować koszt bloku.** Sprawdzić (176.2)–(176.4) dla węzłów wielokrotnych i bardzo bliskich wag. Wykazać, że koszt interpolacji w logarytmie wynosi $o(r/T)$ także po przesunięciu dróg. Odzyskać moment wybranego bloku przy wyzerowaniu pozostałych.
-  - **Wynik.** [CCV §§1–3](ALFA_CCV.md) daje (205.1)–(205.2) z jawną zależnością od sumy logarytmów. Test obejmuje przesunięcia $10^{-90}$ i powtarzane węzły.
-- [x] **A3. Sprawdzić trwały remis.** Przejść przez [CLXXXVI](ALFA_CLXXXVI.md)–[CLXXXVIII](ALFA_CLXXXVIII.md). Skontrolować kolejność wyboru promieni, zmianę poziomu o pół kroku i dwa czasy przy tym samym rozmiarze. W fazie bliskiej $\pi$ wykazać, że reszta po uwzględnieniu interakcji nie wyczerpuje zapasu rzędu $\beta^2$.
-  - **Kontrola wewnętrzna.** [CCXVIII §§1–3](ALFA_CCXVIII.md) porządkuje oba promienie, daje (218.2) z czynnikiem normy wnętrza i kontroluje oba znaki po zaokrągleniu tej samej pary.
-- [x] **A4. Domknąć obecny zakres.** Zestawić górne i dolne oszacowanie dla granicy powyżej $B_k$, na dodatnim brzegu i przy zerze. Sprawdzić, że wybór dopuszczalnych cięć nie zmienia wyniku o więcej niż $o(1)$. Zapisać jedno twierdzenie dla $0<k<1/2$ z rozróżnieniem (176.1), (35.2) i (193.1).
-  - **Twierdzenie warunkowe.** [CCXVIII §4](ALFA_CCXVIII.md) składa trzy zakresy w (218.1), z [CCVII §3](ALFA_CCVII.md) dla cięć i [CCVI](ALFA_CCVI.md) przy zerze. Zależności analityczne pozostają jawne.
-- [x] **A5. Zbadać zerowy profil poza (193.1).** Zacząć od $a_j=j$ i $a_j=j/\log(j+1)$, które przekraczają próg liczności z CXCIII, ale spełniają (176.1). Dla wymiernego $k$ sprawdzić, czy brak (35.2) jest możliwy. Jeśli tak, poszukać dolnego oszacowania bez używania skoku lub wskazać funkcję naruszającą wzór.
-  - **Wynik.** [CCVI](ALFA_CCVI.md) dowodzi (206.1). Jeśli granica dolna profilu jest mniejsza od pełnego maksimum, brak (35.2) jest niemożliwy. Obejmuje to oba przykłady i każdy zerowy profil z (176.1). Poza pytaniem A5 pozostaje możliwość braku (35.2) przy pełnym maksimum.
-- [ ] **A6. Zbadać większą gęstość poza (176.1).** Rozróżnić dużą liczbę rozproszonych wag i koncentrację w jednym bloku. Jako pierwszy test wziąć $a_j=j^\delta$, $0<\delta<1$, na przedziale położeń sięgającym powyżej $\delta$. Oszacować straty osobno przy interpolacji i odzyskaniu momentu. Ustalić, czy potrzebny jest nowy profil.
-  - **Nowy projekt.** [CCXV](ALFA_CCXV.md) daje jeden funkcjonał dla ogona. [CCXVI](ALFA_CCXVI.md) uzyskuje warunkowo (216.1) przy współczynnikach 1 także dla $\delta<\sigma_k$. [Test](check_alfa_ccxvi.py) sprawdza reprezentacje. Pozostaje kontrola wspólnej deformacji i odzyskania masy w (216.2).
-  - **Częściowo.** [CCV §4](ALFA_CCV.md) wyklucza projekcję dowolnych danych o dotychczasowym koszcie w przykładzie potęgowym. Do sprawdzenia pozostają testy wykorzystujące szczególną postać amplitudy i sam profil.
-  - **Dalszy wynik.** [CCXIV](ALFA_CCXIV.md) obejmuje $j^\delta$ z $\delta\ge\sigma_k$ przy współczynnikach 1 i nową klasę skupisk (214.2) o dowolnym wykładniku liczności. W (214.3) wystarcza interpolacja w środkach. Przypadek poniżej progu podejmują CCXV–CCXVI.
-- [x] **A7. Rozstrzygnąć istnienie granicy.** Dla bloków zależnych od $r$ przełożyć [kryterium (134.4)](ALFA_CXXXIV.md) na warunek na wagi i koszty. Uzasadnić konieczność i wystarczalność. Przy braku granicy podać regułę dla granicy dolnej i górnej oraz przykład dwóch różnych podciągów.
-  - **Wynik.** [CCVII](ALFA_CCVII.md) daje stałą listę (207.2) dla pełnego ciągu z (176.1). [CCVIII](ALFA_CCVIII.md) wyznacza obie granice profilu przez (208.1), daje równoważność (208.2) i dwa podciągi. Przeniesienie na $E_r$ wymaga A4.
-- [x] **A8. Zamknąć klasyfikację A.** Opublikować tabelę klas, wzorów i wyjątków. Odtworzyć przypadek theta z LIV, przykład znoszących się par i przykład bez granicy. Dla każdej klasy rozdzielić granicę $m_f(r)/r$ od granicy $E_r$.
-  - **Tabela i wynik o profilu.** [CCXXIV](ALFA_CCXXIV.md) oddziela obie granice, odtwarza theta i pary oraz realizuje każdy przedział $[L,H]\subset[B_k,\mathcal C(k)]$ w (207.1). Wiersz A6 pozostaje oznaczony jako projekt.
-
-**Koniec A.** Dla każdej objętej klasy z danych funkcji wyznaczamy profil z dwiema zgodnymi granicami błędu i rozstrzygamy, czy poprawka ma granicę. A1–A4 dotyczą odbioru obecnego wzoru. A5–A7 wyznaczają jego szerszy zakres i kryterium zbieżności.
+Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całkowań dającą wymagane znaki wszystkich minorów do rozmiaru $r$. Przy wyrazie głównym $2r$ używamy $T=\log r$, $W=\log T$ i $E_r=kT(m_f(r)-2r)/(2r)$. Zaznaczono 6 z 16 etapów. W B1 i B3 wnioski o minimum są warunkowe względem wskazanych oszacowań. W C8 zweryfikowano format i opisane przykłady.
 
 ## B · Co zostaje, gdy główna poprawka zanika
 
 **Punkt wyjścia.** [CXCII](ALFA_CXCII.md) proponuje $E_r=Q_r+o(H_r^2)$ przy $k_c=1-2/\pi\le k<1/2$, rzadkich wagach (91.5) i koszcie grupy (190.1). $H_r=\max(M,J)$ łączy profil wag i próg skoku. Sam moduł współczynnika nie określa kosztu po kasowaniu.
 
-- [x] **B1. Odtworzyć (192.1) w obecnej klasie.** Po A1 sprawdzić trzy lokalne postacie (190.2), odwracalność jakobianu progów, (190.3) oraz odzyskanie amplitudy (191.2). Sprawdzić, czy zaokrąglenie poziomu i rozmiaru zachowuje oba znaki.
+- [x] **B1. Odtworzyć (192.1) w obecnej klasie.** Po [kontroli macierzy](ALFA_CCXVII.md) sprawdzić trzy lokalne postacie (190.2), odwracalność jakobianu progów, (190.3) oraz odzyskanie amplitudy (191.2). Sprawdzić, czy zaokrąglenie poziomu i rozmiaru zachowuje oba znaki.
   - **Kontrola wewnętrzna.** [CCXXIII §§1–4](ALFA_CCXXIII.md) odtwarza (190.2), (190.3), (191.2) i znaki dla jednej pary całkowitej, pod założeniami skalarnymi B1. Przy dodatnim profilu potrzebna dokładność to $o(1)$.
 - [ ] **B2. Ustalić, kiedy koszt zmienia wynik.** Dla każdej grupy porównać $D_i$ ze skalą działania $L_r$ z [CXC](ALFA_CXC.md). Oddzielić iloraz zanikający, skończony dodatni i rosnący do nieskończoności. Wskazać, które grupy można odrzucić z błędem $o(H_r^2)$.
   - **Częściowo.** [CCXI](ALFA_CCXI.md) porównuje koszty na obu skalach. [CCXIII](ALFA_CCXIII.md) daje (213.1) oraz przykład, gdy nawet $D_i/L_r\to\infty$ nie usuwa grupy. Pozostaje m.in. strefa $\xi\to0$ poza (152.1).
@@ -57,7 +25,7 @@ Dla funkcji $f$ i rzędu $r$ szukamy najmniejszej liczby całkowań $m_f(r)$ daj
   - **Projekt do kontroli.** [CCXIX](ALFA_CCXIX.md) daje rozdzielenie progów przed granicą zbiorów, [CCXX](ALFA_CCXX.md) dobiera fazę przy stałym module i proponuje (220.1) również dla CCXI §4. [Test](check_alfa_ccxx.py) dotyczy modelu. [CCXXIV §3](ALFA_CCXXIV.md) porównuje obie pary CXCII.
   - **Częściowo.** [CCXI §§2–4](ALFA_CCXI.md) i [CCXII](ALFA_CCXII.md) obejmują skończoną liczbę konkurentów oraz wskazane rosnące listy. Przypadek bez regularnych czasów wymaga dodatkowego argumentu z CCXIX–CCXX. [Test](check_alfa_ccxiii.py) obejmuje zmianę zwycięzcy i siatki z CCXI §4.
 - [ ] **B5. Dopuścić wielomiany przy wagach.** Najpierw stopień 1, potem 2 i dowolny wspólnie ograniczony stopień z [XXXV](ALFA_XXXV.md). Włączyć zera wielomianu w siodle, zmianę prefaktora pierwszej wagi i możliwość znikania początkowych momentów. Sprawdzić, które kroki wymagają (91.5).
-- [ ] **B6. Rozszerzyć liczność.** Po A2 i A6 porównać koszty pracy na blokach z dokładnością wymaganą w B. Osobno oszacować liczbę konkurujących par, koszt odzyskania amplitudy i błąd sumowania. Nie przenosić automatycznie błędu $o(1)$ z A na skalę $o(H_r^2)$.
+- [ ] **B6. Rozszerzyć liczność.** Porównać [koszt interpolacji bloków](ALFA_CCV.md) i [koszt odzyskania masy ogona](ALFA_CCXXVI.md) z dokładnością wymaganą w B. Osobno oszacować liczbę konkurujących par, koszt odzyskania amplitudy i błąd sumowania. Uzasadnić osobno przejście od błędu $o(1)$ do $o(H_r^2)$.
 - [ ] **B7. Sprawdzić wszystkie przejścia.** Zbadać $\lambda_r\to0$, $c_{\rm v}$, $1/2$, pozostałe dodatnie granice oraz $\infty$. Na każdym przejściu objąć podejście z obu stron, remis z częścią wewnętrzną i parametr $k=k_c$. Podać jedną regułę wyboru właściwego wzoru także dla ciągów oscylujących.
   - **Kontrola dla (190.1).** [CCXXIII §4](ALFA_CCXXIII.md) obejmuje wszystkie granice $\lambda_r$ i oscylacje tej klasy, w tym $k=k_c$. Poza nią obowiązują ograniczenia B2 i B4.
   - **Częściowo.** Przy $c\to0$ i ograniczonej skali z regularnymi czasami działa jeden wzór (211.1) także po obu stronach $1/2$. Przy rosnącej skali (213.2) wymaga dodatkowych warunków.
@@ -93,13 +61,10 @@ Dla funkcji $f$ i rzędu $r$ szukamy najmniejszej liczby całkowań $m_f(r)$ daj
 
 **Koniec C.** Dla zadeklarowanego modelu danych i klasy funkcji potrafimy ustalić dokładne minimum z certyfikatem albo mamy dowód niemożliwości określonej wersji zadania. Sama trudność obliczeń nie dowodzi niemożliwości. Wynik negatywny dla przybliżeń nie rozstrzyga klasy wymiernej.
 
-## Kolejność wykonania i końcowy odbiór
+## Kolejność pozostałych prac
 
-| Etap | Zadania | Co ma powstać |
+| Etap | B | C |
 |---|---|---|
-| 1. Fundamenty | A1–A4, B1, C1–C2 | Zweryfikowane obecne twierdzenia lub jawna lista luk z zależnymi wnioskami. C1–C2 można prowadzić niezależnie od A1. |
-| 2. Najprostsze otwarte przypadki | A5–A6, B2–B3, C3–C5 | Rozstrzygnięcia dla gęstszych wag, jednej kosztownej grupy, dwóch zmian znaku i pierwszych nowych momentów. |
-| 3. Złożenie wyników | A7, B4–B7, C6 | Kryterium zbieżności, zgodność skal, warunki stosowania testu przy dużym rzędzie. |
-| 4. Odbiór | A8, B8, C7–C8 | Tabela klas i wyłączeń, błędy, certyfikaty oraz spis pozostałych hipotez. |
-
-**Zakres końca.** To lista A–C po CXCVIII. Przy odbiorze całego G07 trzeba ją zestawić z [pozostałymi punktami audytu](AUDYT_1_8.md), w tym z całkowitymi potęgami, wielomianami i częstościami. Oddzielnie pozostają formalizacja w Lean, publikacja, silna hipoteza dla theta i dodatniość $D(n,r)$. Kolejną Alfę numerujemy dopiero po uzyskaniu wyniku matematycznego.
+| 1. Pierwsze otwarte przypadki | B4, B2. Pełna faza przy konkurencji grup i strefa $\xi\to0$. | C4, C5. Równości momentów, w tym warunek $R_1(\alpha)=-A_j(\alpha)/B_j(\alpha)$, gdy mianownik jest niezerowy. |
+| 2. Rozszerzenie zakresu | B5, B6. Zacząć od stopnia 1, następnie zbadać liczność i straty. | C6. Wyznaczyć efektywny początek stosowania CLXII. |
+| 3. Złożenie wyników | B7, B8. Sprawdzić przejścia i przeliczyć resztę na przedział dla minimum. | C7. Połączyć małe i duże rzędy, a wynik sprawdzić w formacie C8. |

@@ -1,6 +1,6 @@
 # Alfa CCVII · jedna lista kosztów dla wszystkich rzędów
 
-17 grudnia 2026 · [A4 i A7](PLAN_ABC_PO_CXCVIII.md) · [Bloki](ALFA_CLXXVI.md) · [Oszacowania](ALFA_CCV.md)
+17 grudnia 2026 · [A4 i A7](ARCHIWUM_A.md) · [Bloki](ALFA_CLXXVI.md) · [Oszacowania](ALFA_CCV.md)
 
 **Wynik.** Profil z CLXXVII przy (176.1) można z dokładnością $o(1)$ obliczać z jednej listy niezależnej od $r$. Dla dwóch dopuszczalnych cięć CLXXVI różnica profili jest $o(1)$ również na samym podciągu spełniającym (176.1). Oba porównania są niezależne od analizy wyznaczników.
 

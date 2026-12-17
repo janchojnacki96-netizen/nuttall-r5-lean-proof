@@ -1,6 +1,6 @@
 # Alfa CCXXIV · klasy A i wszystkie możliwe przedziały granic częściowych
 
-17 grudnia 2026 · [A8](PLAN_ABC_PO_CXCVIII.md) · [Podział](ALFA_CCVII.md) · [Granice](ALFA_CCVIII.md) · [Złożenie](ALFA_CCXVIII.md) · [Test](check_alfa_ccxxiv.py)
+17 grudnia 2026 · [A8](ARCHIWUM_A.md) · [Podział](ALFA_CCVII.md) · [Granice](ALFA_CCVIII.md) · [Złożenie](ALFA_CCXVIII.md) · [Test](check_alfa_ccxxiv.py)
 
 **Wynik skalarny.** W klasie (207.1) zbiór granic częściowych profilu jest zawsze całym przedziałem między liczbami z (208.1). Dla ustalonego $0<k<1/2$ każdy domknięty niepusty podprzedział $[L,H]\subset[B_k,\mathcal C(k)]$, również jednopunktowy, realizuje szereg dodatni złożony z pierwszej wagi i par o współczynnikach $+1,-1$. Przeniesienie tych zdań na $E_r$ jest warunkowe przez (218.1). Twierdzenie o samym profilu nie korzysta z analizy macierzowej.
 
@@ -14,7 +14,8 @@ Piszemy $T=\log r$, $E_r=kT(m_f(r)-2r)/(2r)$, $B_k=\max(0,\pi(1-k)/2-1)$, $\math
 | (207.1), czyli wykładnik liczności najwyżej 1 na całej półosi | 2 | $P(\log r)+o(1)$ z (207.4), obie granice (208.1), warunek zbieżności (208.2) lub $C_*=B_k$ | [CCVII](ALFA_CCVII.md)–[CCVIII](ALFA_CCVIII.md), (218.1) |
 | Pełna $\Phi(t^k)$ | 2 | $\mathcal C(k)+o(1)$ | [LIV](ALFA_LIV.md) i §2 |
 | Pary z §3 | 2 | dowolny przedział granic częściowych $[L,H]$ w dopuszczalnym zakresie | (207.1), (218.1) |
-| $a_j=j^\delta$, współczynniki 1, $0<\delta<1$, $c=0,b_0=1$ | 2 | $\max(0,R_k(\min(\delta,\sigma_k)))+o(1)$ | [CCXIV](ALFA_CCXIV.md) dla $\delta\ge\sigma_k$, [CCXV–CCXVI](ALFA_CCXVI.md) poniżej, z osobną kontrolą deformacji ogona do wykonania |
+| $a_j=j^\delta$, współczynniki 1, $0<\delta<1$, $c=0,b_0=1$ | 2 | $\max(0,R_k(\min(\delta,\sigma_k)))+o(1)$ | [CCXIV](ALFA_CCXIV.md) dla $\delta\ge\sigma_k$, [CCXXV](ALFA_CCXXV.md) i [CCXXVI](ALFA_CCXXVI.md) poniżej progu, wzór (226.1) |
+| Te same $j^\delta$ dla $\delta<\sigma_k$, współczynniki $1+d_j$ z (227.2) | 2 | $H+o(1)$ dla dowolnego wybranego $H\in(\mathcal M_k(\delta),\mathcal C(k)]$ | [CCXXVII](ALFA_CCXXVII.md), dowolnie mała suma przyrostów |
 | Grupy (214.2), w szczególności po $\lceil e^{n/\delta}\rceil$ wag | 2 | $\mathcal C(k)+o(1)$ | [CCXIV §§2–3](ALFA_CCXIV.md), dolna granica sumy współczynników i szerokość grup są istotne |
 
 W pierwszym wierszu przejście na pełny ciąg wymaga warunku na pełnym ciągu. W drugim wierszu (193.1) jest wystarczające, także dla (35.2), lecz z (207.1) nie wynika (193.1). Przy zaniku profilu (35.2) daje CCVI. Poza tabelą zostają m.in. dowolne konfiguracje o wykładniku liczności większym niż 1, dowolne współczynniki przy rozproszonych $j^\delta$ oraz $k\ge1/2$. Granica 2 nie ustala znaku pierwszego niezerowego wyrazu przy $E_r\to0$. Tym zajmuje się B.

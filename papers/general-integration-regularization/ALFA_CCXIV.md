@@ -1,6 +1,6 @@
 # Alfa CCXIV · rozproszone wagi i silnie skupione grupy powyżej granicy liczności
 
-17 grudnia 2026 · [A6](PLAN_ABC_PO_CXCVIII.md) · [Ograniczenie metody](ALFA_CCV.md) · [Ruch maksimum](ALFA_CXXXVI.md)
+17 grudnia 2026 · [A6](ARCHIWUM_A.md) · [Ograniczenie metody](ALFA_CCV.md) · [Ruch maksimum](ALFA_CXXXVI.md)
 
 **Projekt zastosowania.** Dla $0<k<1/2$ i XXXV z $P_j$ stałymi zachowujemy wejścia analityczne LXXIX, CXXXV–CXXXVI i CLXXVII. Przyjmujemy $a_1=1$, $P_1=1$. Podajemy dwie klasy, dla których projekt daje
 $$
@@ -56,4 +56,4 @@ Po normalizacji testu dostajemy dolną osłonę $e^{-o(R)}$ potrzebną w CXXXVI 
 
 W (135.1) i na bokach prostokątów CXXXVI §4 stosujemy nadal sumę modułów **oryginalnych** pojedynczych wag. Koszt $O(T)$ w logarytmie jest $o(R)$. Po normalizacji w maksimum dostajemy (135.2) jak dla wag pojedynczych, gdyż każda ma koszt nieujemny, a koszty zerowe dają osłonę z góry. Jedyna potrzebna dolna osłona normy w §3 tamtej notatki pochodzi teraz z (214.3). Zatem (136.1), wybór schodkowy, zamrożenie i przejście do dwóch znaków pozostają takie same. Daje to (214.1) przy wskazanych wejściach. Dla dodatnich współczynników 1 również surowy profil bloków dąży do $\mathcal C(k)$ przez moment zerowy i gęstość położeń.
 
-**Granica metody.** Nie ma sprzeczności z (205.3). Zamiast dowolnych dokładnych danych na wszystkich węzłach wymagamy jednego przybliżenia stałej po przemnożeniu przez konkretną funkcję. W (214.2) istotne są zarówno szerokość, jak i niezanikanie sumy. Dla rozproszonych $j^\delta$ przy $\delta<\sigma_k$ i dla szerszych skupisk argument pozostawia A6 otwarte.
+**Granica metody.** Nie ma sprzeczności z (205.3). Zamiast dowolnych dokładnych danych na wszystkich węzłach wymagamy jednego przybliżenia stałej po przemnożeniu przez konkretną funkcję. W (214.2) istotne są zarówno szerokość, jak i niezanikanie sumy. Dla rozproszonych $j^\delta$ przy $\delta<\sigma_k$ osobny argument dają [CCXXV](ALFA_CCXXV.md) i [CCXXVI](ALFA_CCXXVI.md). Szersze skupiska bez tych warunków nie należą do klasy (214.2).

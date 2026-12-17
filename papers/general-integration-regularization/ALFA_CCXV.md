@@ -1,6 +1,6 @@
 # Alfa CCXV · ogon wag potęgowych jako całka po zespolonych położeniach
 
-17 grudnia 2026 · [A6](PLAN_ABC_PO_CXCVIII.md) · [Punkt wyjścia](ALFA_CCXIV.md) · [Zastosowanie](ALFA_CCXVI.md)
+17 grudnia 2026 · [A6](ARCHIWUM_A.md) · [Punkt wyjścia](ALFA_CCXIV.md) · [Zastosowanie](ALFA_CCXVI.md)
 
 Przy $0<\delta<1$ i $Y=e^{t^k}$ badamy $\sum_{j\ge1}e^{-j^\delta Y}$. Odcinamy ogon między indeksami. Niech $J=n+1/2$, $n\ge1$ całkowite, $Z=J^\delta Y$, $P=\pi/2$ i
 $$

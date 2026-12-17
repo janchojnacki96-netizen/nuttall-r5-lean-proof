@@ -1,6 +1,6 @@
 # Alfa CCVI · zerowy profil sam wymusza niecałkowitą potęgę
 
-17 grudnia 2026 · [A5](PLAN_ABC_PO_CXCVIII.md) · [Dane](ALFA_XXXV.md) · [Profil](ALFA_CLXXVII.md) · [Interpolacja](ALFA_CCV.md)
+17 grudnia 2026 · [A5](ARCHIWUM_A.md) · [Dane](ALFA_XXXV.md) · [Profil](ALFA_CLXXVII.md) · [Interpolacja](ALFA_CCV.md)
 
 **Twierdzenie.** Przy danych XXXV §1, $0<k<1/2$ i (176.1) na badanym ciągu rzędów, dla dowolnych cięć CLXXVI zachodzi implikacja
 $$

@@ -1,6 +1,6 @@
 # Alfa CCV · dokładna granica kosztu metody interpolacyjnej
 
-17 grudnia 2026 · [A2 i część A6](PLAN_ABC_PO_CXCVIII.md) · [Bloki](ALFA_CLXXVI.md) · [Test](check_alfa_ccv.py)
+17 grudnia 2026 · [A2 i część A6](ARCHIWUM_A.md) · [Bloki](ALFA_CLXXVI.md) · [Test](check_alfa_ccv.py)
 
 **Wynik.** Sprawdzamy (176.2)–(176.4) ilościowo i dowodzimy odwrotności dla metody odzyskiwania dowolnych danych jednego bloku. Ustalamy $J\Subset(0,1)$, $T=\log r$, $R=r/T$, $h=T^{-2}$. Wszystkie liczności uwzględniają powtórzenia. Oznaczamy lewą stronę (176.1) przez $S_J$. W osłonach górnych używamy większego stałego przedziału $J'$ obejmującego z zapasem potrzebne cięcia i ich otoczenia z CLXXVI. Przyjmujemy $S_{J'}=o(R)$.
 
@@ -61,4 +61,4 @@ $$
 $$
 Ponieważ $|y-x_i|\le2|s-x_i|$, suma ta dominuje wkład zewnętrzny do (176.1). Własny blok kosztuje najwyżej $n\log(2/h)$ z poprzedniego akapitu. Dowodzi to (205.3).
 
-**Znaczenie dla A6.** Dla $a_j=j^\delta$, $0<\delta<1$, w przedziale $[\sigma_1,\sigma_2]\Subset(0,1)$ z $\sigma_2>\delta$ liczność jest rzędu $r^{\sigma_2/\delta}$. Już jej iloczyn z $\log2$ przekracza skalę $R$. Z (205.3) wynika niemożliwość jednolitej projekcji (205.2) z kosztem $e^{o(R)}$ na każdym ustalonym dysku. To ograniczenie metody dowolnych danych, a nie kontrprzykład dla profilu. Pozostaje zbadać testy dostosowane do konkretnego $W$ i rzeczywistych momentów, słabszą normę lub inny podział.
+**Znaczenie dla A6.** Dla $a_j=j^\delta$, $0<\delta<1$, w przedziale $[\sigma_1,\sigma_2]\Subset(0,1)$ z $\sigma_2>\delta$ liczność jest rzędu $r^{\sigma_2/\delta}$. Już jej iloczyn z $\log2$ przekracza skalę $R$. Z (205.3) wynika niemożliwość jednolitej projekcji (205.2) z kosztem $e^{o(R)}$ na każdym ustalonym dysku. Sama ta przeszkoda dotyczy projekcji dowolnych danych. [CCXXVI](ALFA_CCXXVI.md) wykorzystuje szczególny ogon i jeden test, a [CCXXVII §4](ALFA_CCXXVII.md) bada przedłużenie wzoru na profil poza (176.1).

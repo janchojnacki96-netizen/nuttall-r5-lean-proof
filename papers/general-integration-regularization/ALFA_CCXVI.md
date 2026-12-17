@@ -1,12 +1,12 @@
 # Alfa CCXVI · poprawka dla rozproszonych wag o współczynnikach 1
 
-17 grudnia 2026 · [A6](PLAN_ABC_PO_CXCVIII.md) · [Ogon](ALFA_CCXV.md) · [Interpolacja](ALFA_CXXXII.md) · [Test](check_alfa_ccxvi.py)
+17 grudnia 2026 · [A6](ARCHIWUM_A.md) · [Ogon](ALFA_CCXV.md) · [Interpolacja](ALFA_CXXXII.md) · [Test](check_alfa_ccxvi.py)
 
 **Projekt twierdzenia pod założeniami analitycznymi.** Dla $0<k<1/2$, $0<\delta<1$ i $f(t)=\sum_{j\ge1}e^{-j^\delta e^{t^k}}$ otrzymujemy
 $$
  E_r=\max\{0,R_k(\min(\delta,\sigma_k))\}+o(1).\tag{216.1}
 $$
-Korzystamy z wejść macierzowych i deformacji dla pojedynczej wagi z LXXIX, z (131.1)–(131.2), (130.4) i przejścia CXXII, CXXV–CXXVI, CXXXIII od prostokątów do znaku. Nowym krokiem jest zastąpienie całego ogona **jednym funkcjonałem**. Jego osłony i sposób użycia podajemy poniżej. Pozostaje niezależna weryfikacja łańcucha, w tym wspólnej deformacji w §2. W szczególności (216.1) nie jest certyfikatem skończonych minimów.
+Korzystamy z wejść macierzowych i deformacji dla pojedynczej wagi z LXXIX, z (131.1)–(131.2), (130.4) i przejścia CXXII, CXXV–CXXVI, CXXXIII od prostokątów do znaku. Nowym krokiem jest zastąpienie całego ogona **jednym funkcjonałem**. Jego osłony i sposób użycia podajemy poniżej. Wspólną deformację z §2 uzasadnia [CCXXV](ALFA_CCXXV.md), a [CCXXVI](ALFA_CCXXVI.md) uściśla koszt i wybór poziomu. Niezależna weryfikacja łańcucha pozostaje otwarta. W szczególności (216.1) nie jest certyfikatem skończonych minimów.
 
 Dla $\delta\ge\sigma_k$ stosujemy CCXIV §1. Dalej $s=\delta<\sigma_k$, $c_*=\max(0,R_k(s))$, $q=m/2$, $T=\log q$, $R=q/T$. Na całym środkowym przedziale LXXIX rozdzielamy szereg na $j<J$ i $H_J$, z $J$ z (215.6). Nie zmieniamy macierzy odniesienia ani interpolacji przy $X_c$. Dla każdego ustalonego $q$ rozdzielenie zaczynamy na $\Im z=P-\delta_0$ z dodatnim cosinusem, gdzie $z=L((\theta+(1-\theta)y)^k-1)$, $y$ jest zmienną całkowania. Tu $Z=J^\delta Y=q\varepsilon e^u$, $u=z+T x_J$. Wszelkie zmiany wysokości w ogonie stosujemy do jego przedłużenia z CCXV.
 
@@ -59,4 +59,4 @@ W CXXXIII §2 przyjmujemy $\Delta\downarrow0$ wolniej od wspólnego błędu w §
 
 Przy zmianie $q$ o $1/2$ zachowujemy stary indeks $J$ i listę. Przesunięcie $O(1/q)$ czasu oraz zmiana $p$ o $O(1)$ mieszczą się w tych samych osłonach. Przejście (125.5)–(126.2) daje dwa przeciwne znaki przy jednym $p'\le r$ i $2q'\ge2q$, więc $\liminf E_r\ge c_*-3\eta_1$. Zmniejszamy $\eta_1$ i stosujemy §1.
 
-**Przewidywana różnica klas.** Przy $k=1/4,\delta=1/6$ otrzymujemy ok. $0.239693$ zamiast pełnego maksimum ok. $0.267552$ z (214.2) przy tym samym wykładniku liczności. Dla $k>k_c$ i $0<\delta\le\sigma_z$ poprawka w tej skali zanika. W obu przypadkach $m_f(r)/r\to2$ w ramach projektu. Dowód wykorzystuje regularność dokładnego ogona i nie obejmuje dowolnych współczynników o module 1.
+**Różnica klas przy tych założeniach.** Przy $k=1/4,\delta=1/6$ otrzymujemy ok. $0.239693$ zamiast pełnego maksimum ok. $0.267552$ z (214.2) przy tym samym wykładniku liczności. Dla $k>k_c$ i $0<\delta\le\sigma_z$ poprawka w tej skali zanika. W obu przypadkach $m_f(r)/r\to2$ w ramach projektu. Dowód wykorzystuje regularność dokładnego ogona i nie obejmuje dowolnych współczynników o module 1.
