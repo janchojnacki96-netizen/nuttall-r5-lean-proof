@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B308 regular native calendar excludes all exact Airy interfaces
-            module: Nuttall.DeficitIIFirstModeNativeCircleCalendarGuards
-            declarations: Nuttall.DeficitII.firstMode_native_regular_height_off_cut_and_sector_interfaces
+          - lane: B309 exact regular native circle source and sector guards
+            module: Nuttall.DeficitIIFirstModeActualNativeCircleRegularGuards
+            declarations: Nuttall.DeficitII.firstMode_actual_native_circle_regular_guards
 
     steps:
       - uses: actions/checkout@v4
