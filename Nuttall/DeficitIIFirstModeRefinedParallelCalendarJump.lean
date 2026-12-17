@@ -63,7 +63,6 @@ theorem firstMode_refined_parallel_jump_of_calendar
     (hI : Integrable (firstModeSourceDensity q p a b d ε χ c)) :
     let j : D8StoppedArcIndex G.E G.N G.R := ⟨.inr (right,.inl (tip,true)),i⟩
     let A := d10StoppedSource G.E G.N G.R j
-    let x := s + (G.R right (.inl (tip,true))).start i
     let w := A.point s
     let H := firstModeStoppedH G q p a b u h R lam d ε ρ χ c ell
     let Raw := fun f : Bool => firstModeLipRawRow q p a b u h R lam d ε χ c ell
