@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B340 selected physical ray banks on exact square trim
-            module: Nuttall.DeficitIIFirstModeSquareRayLocalProbeReceipt
-            declarations: Nuttall.DeficitII.firstMode_square_ray_local_probe_receipt_of_selected_banks
+          - lane: B341 choose full physical banks on whole ray support
+            module: Nuttall.DeficitIIFirstModeD9RayWholeBanksOnSupport
+            declarations: Nuttall.DeficitII.firstMode_native_ray_has_whole_banks_on_support
 
     steps:
       - uses: actions/checkout@v4
