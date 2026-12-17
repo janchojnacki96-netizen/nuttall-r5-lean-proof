@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B371R exact turning square trim from calendar
-            module: Nuttall.DeficitIIFirstModeRefinedTurnCalendarSquareTrim
-            declarations: Nuttall.DeficitII.firstMode_refined_turn_square_trim_of_calendar
-          - lane: B372R exact parallel square trim from calendar
-            module: Nuttall.DeficitIIFirstModeRefinedParallelCalendarSquareTrim
-            declarations: Nuttall.DeficitII.firstMode_refined_parallel_square_trim_of_calendar
+          - lane: B373 actual straight collar full angular samples
+            module: Nuttall.DeficitIIFirstModeEndpointActualCollarAngularSamples
+            declarations: Nuttall.DeficitII.firstMode_actual_collar_profile_angular_labels
+          - lane: B360R reuse existing strict native parent coordinate
+            module: Nuttall.DeficitIINativeCellStrictParentParameter
+            declarations: Nuttall.DeficitII.native_cell_shift_mem_parent_open
 
     steps:
       - uses: actions/checkout@v4
