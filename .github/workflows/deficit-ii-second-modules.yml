@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B366 actual regular endpoint profile guards
-            module: Nuttall.DeficitIIFirstModeRefinedEndpointRegularHeightGuards
-            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_point_regular_height_guards
-          - lane: B367 radial analytic guards from actual calendar
-            module: Nuttall.DeficitIIFirstModeRadialChildCalendarAnalyticGuards
-            declarations: Nuttall.DeficitII.firstMode_actual_radial_child_analytic_guards_of_calendar
+          - lane: B368 same-calendar actual refined turn jump
+            module: Nuttall.DeficitIIFirstModeRefinedTurnCalendarJump
+            declarations: Nuttall.DeficitII.firstMode_refined_turn_jump_of_calendar
+          - lane: B369 same-calendar actual refined parallel jump
+            module: Nuttall.DeficitIIFirstModeRefinedParallelCalendarJump
+            declarations: Nuttall.DeficitII.firstMode_refined_parallel_jump_of_calendar
 
     steps:
       - uses: actions/checkout@v4
