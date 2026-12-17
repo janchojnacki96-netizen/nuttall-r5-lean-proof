@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B332 unified exact square circle probe and jump receipt
+          - lane: B332R unified literal circle probes with exact signed displacement
             module: Nuttall.DeficitIIFirstModeSquareCircleLocalProbeReceipt
             declarations: Nuttall.DeficitII.firstMode_square_circle_local_probe_receipt_of_calendar
 

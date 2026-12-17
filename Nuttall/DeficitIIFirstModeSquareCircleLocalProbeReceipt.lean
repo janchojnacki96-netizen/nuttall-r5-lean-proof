@@ -122,7 +122,7 @@ theorem firstMode_square_circle_local_probe_receipt_of_calendar
         hClip hAxis hEven hInv hWidth hLower hUpper hOrder hSeparate hUC slot child
         Y T P bands bandOf hBand rows ord hLabels hCoords band edge hSort marks hCalendar h0 hExt
         circle kind hCircle inv hα hαβ hβ hLabel hContact hOld hAux hMon hInv₀ s (hSide s hs)
-      simpa only [Hp,Hm,Hin,Hout,Ptip,if_false] using hL
+      simpa only [Hp,Hm,Hin,Hout,Ptip,Bool.false_eq_true,if_false] using hL
     · have hSep : 2*ε^8<‖(G.E true).chart.tip-(G.E false).chart.tip‖ := by
         rwa [norm_sub_rev]
       have hU := firstMode_square_upper_circle_trim_probes_and_jump (h:=h) (R:=R) (lam:=lam)
@@ -138,7 +138,7 @@ theorem firstMode_square_circle_local_probe_receipt_of_calendar
   apply Filter.Eventually.of_forall
   intro s hs k
   obtain ⟨hp,hm⟩ := (hAll s hs).2 k
-  simpa only [d10StoppedProbe,d10StoppedOrientation,d10StoppedSource,o,one_mul,neg_one_mul] using
+  simpa only [d10StoppedProbe,d10StoppedOrientation,d10StoppedSource,openedLipPhysicalNormal,o,mul_one,mul_neg_one,Function.comp_def] using
     And.intro (hp.comp (hProbe true)) (hm.comp (hProbe false))
 
 end
