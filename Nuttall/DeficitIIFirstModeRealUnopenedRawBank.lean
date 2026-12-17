@@ -49,6 +49,7 @@ theorem firstMode_lipRawRow_none_analyticAt_real
         funext z
         change Y₁ z/E z+(Y₂ z*E z)*0 = Y₁ z/E z
         simp
+      change AnalyticAt ℂ (fun z => firstModeLensRow none q p a b u h R lam d ε χ c ell z (0 : Fin 2)) w
       rw [hEq]
       exact hY₁.div hE hE₀
     · change AnalyticAt ℂ (fun z => Y₂ z*E z) w
