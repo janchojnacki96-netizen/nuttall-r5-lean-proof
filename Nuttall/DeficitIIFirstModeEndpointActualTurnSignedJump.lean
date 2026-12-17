@@ -2,7 +2,7 @@ import Nuttall.DeficitIIFirstModeEndpointSignedProbeJump
 import Nuttall.DeficitILensNativeTurnAngularSelection
 
 namespace Nuttall.DeficitII
-open Complex Set Filter MeasureTheory Nuttall.DeficitI CurvedRoot LensCommonCollar LowerEndpointGraph
+open Complex Set Filter Metric MeasureTheory Nuttall.DeficitI CurvedRoot LensCommonCollar LowerEndpointGraph
 open LensEndpointAngles LensPhysicalOrientation LensHorizontalOverlap PhysicalCutClearance SzegoLocalTubeBound
 open scoped Topology Matrix
 noncomputable section

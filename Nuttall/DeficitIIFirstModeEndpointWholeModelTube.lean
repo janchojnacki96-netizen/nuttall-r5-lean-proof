@@ -24,7 +24,7 @@ theorem firstMode_endpoint_modelSupport_logDomain_of_transverse_atlas
     (hTube : Q.V*(2*Q.C₁) < M)
     (hl : l ∈ modelSupport ρ Q.c₁ Q.C₁ rExit rEnd side) :
     D.Z l ∈ firstModeLogDomain d := by
-  have hc : 0 < Q.C₁ := (show 0 < 2*Q.c₁ by positivity).trans_le hSmall
+  have hc : 0 < Q.C₁ := (by linarith only [Q.c₁_pos] : 0 < 2*Q.c₁).trans_le hSmall
   have hRe : l.re ≤ 0 :=
     (modelSupport_re_le_neg_half_norm side hρ Q.c₁_pos hc hSmall hExit₀ l hl).trans
       (neg_nonpos.mpr (div_nonneg (norm_nonneg _) (by norm_num)))
