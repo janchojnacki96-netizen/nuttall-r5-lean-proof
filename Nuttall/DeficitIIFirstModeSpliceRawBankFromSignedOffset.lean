@@ -62,10 +62,10 @@ theorem firstMode_native_splice_raw_bank_memLp_of_signed_offset
     cases right
     · simp [sideSign] at h₁ h₂
       rw [abs_of_neg (by linarith only [hδ,h₁])]
-      exact ⟨h₁,h₂⟩
+      exact ⟨by linarith only [h₁],by linarith only [h₂]⟩
     · simp [sideSign] at h₁ h₂
       rw [abs_of_pos (hδ.trans_le h₁)]
-      exact ⟨h₁,h₂⟩
+      exact ⟨by linarith only [h₁],by linarith only [h₂]⟩
   have hoff (s : ℝ) (hs : s∈Icc l r) : A.point s ∉ range (physicalMomentPoint a b χ) := by
     have hy := hHeight s hs
     rintro ⟨y,hw⟩
