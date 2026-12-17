@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B343R transfer L2 to chosen physical ray bank by uniqueness
-            module: Nuttall.DeficitIIFirstModeD9SelectedRayBanksMemLp
-            declarations: Nuttall.DeficitII.firstMode_stopped_selected_ray_bank_continuous_memLp_of_decay
+          - lane: B344 full signed limits and L2 for same physical ray banks
+            module: Nuttall.DeficitIIFirstModeD9PhysicalRayL2WholeLimits
+            declarations: Nuttall.DeficitII.firstMode_native_ray_L2_whole_banks_of_normalized_row_decay
 
     steps:
       - uses: actions/checkout@v4
