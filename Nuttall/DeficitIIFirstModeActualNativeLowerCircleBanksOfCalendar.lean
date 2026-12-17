@@ -107,13 +107,13 @@ theorem firstMode_actual_native_lower_circle_banks_of_calendar
   have hRadius : ε^8<G.Q.R := by linarith only [hρ,hρR]
   rcases firstMode_actual_native_circle_horizontal_side G.E G.N G.R j false slot hParent X hy
     hRow marks hReg hExt with hl|hr
-  · have hl' : w.re<(G.E true).chart.tip.re := hwX.trans_lt hl
+  · have hl' : w.re<(G.E false).chart.tip.re := hwX.trans_lt hl
     have hh := firstMode_lower_left_circle_ordinary_banks
       (u:=u) (h:=h) (R:=R) (lam:=lam) G c HS hd hu hI hChartL hρ hRad hRadius hWidth
       hLower hUpper hOrder hSeparate hUC hClip.le j slot hParent X hRow hY hx hAt hl'
       (hNe _ hExt.1) (hNe _ hExt.2) hs hi hDom hSlit hPos hNeg hPU hPUUnit
     simpa only [right,if_neg (not_lt_of_gt hl')] using hh
-  · have hr' : (G.E true).chart.tip.re<w.re := hr.trans_eq hwX.symm
+  · have hr' : (G.E false).chart.tip.re<w.re := hr.trans_eq hwX.symm
     have hh := firstMode_lower_right_circle_ordinary_banks
       (u:=u) (h:=h) (R:=R) (lam:=lam) G c HS hd hu hI hChartL hρ hRad hRadius hWidth
       hLower hUpper hOrder hSeparate hUC hClip.le j slot hParent X hRow hY hx hAt hr'

@@ -14,10 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B316R both exact upper circle banks from native calendar germs
-            module: Nuttall.DeficitIIFirstModeActualNativeUpperCircleBanksOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_actual_native_upper_circle_banks_of_calendar
-          - lane: B318 both exact lower circle banks from the same native calendar
+          - lane: B318R both exact lower circle banks from native calendar germs
             module: Nuttall.DeficitIIFirstModeActualNativeLowerCircleBanksOfCalendar
             declarations: Nuttall.DeficitII.firstMode_actual_native_lower_circle_banks_of_calendar
 
