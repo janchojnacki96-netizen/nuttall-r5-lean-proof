@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B335S exact signs on middle and splice normal probes
-            module: Nuttall.DeficitIIFirstModeActualSquareNativeMiddleSignedProbes
-            declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_signed_probes
+          - lane: B337 select canonical banks by actual probe uniqueness
+            module: Nuttall.DeficitIIFirstModeExactTrimReceiptFromSelectedBanks
+            declarations: Nuttall.DeficitII.native_trim_local_probe_receipt_of_selected_height_banks
 
     steps:
       - uses: actions/checkout@v4
