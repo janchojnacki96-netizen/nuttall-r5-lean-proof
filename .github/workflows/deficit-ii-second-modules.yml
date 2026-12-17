@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B364 original-source and log-domain guards on endpoint support
-            module: Nuttall.DeficitIIFirstModeEndpointModelImageAnalyticGuards
-            declarations: Nuttall.DeficitII.firstMode_endpoint_model_image_analytic_guards
-          - lane: B365 pointwise literal radial child model support
-            module: Nuttall.DeficitIIFirstModeRadialChildPointModelSupport
-            declarations: Nuttall.DeficitII.firstMode_actual_radial_child_point_mem_model_support
+          - lane: B366 actual regular endpoint profile guards
+            module: Nuttall.DeficitIIFirstModeRefinedEndpointRegularHeightGuards
+            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_point_regular_height_guards
+          - lane: B367 radial analytic guards from actual calendar
+            module: Nuttall.DeficitIIFirstModeRadialChildCalendarAnalyticGuards
+            declarations: Nuttall.DeficitII.firstMode_actual_radial_child_analytic_guards_of_calendar
 
     steps:
       - uses: actions/checkout@v4
