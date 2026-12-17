@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B360 strict translated parent coordinate
-            module: Nuttall.DeficitIINativeCellStrictParentParameter
-            declarations: Nuttall.DeficitII.native_cell_shift_mem_parent_open
-          - lane: B361 refined parallel jump without parent-coordinate hypothesis
-            module: Nuttall.DeficitIIFirstModeRefinedParallelInteriorJump
-            declarations: Nuttall.DeficitII.firstMode_refined_parallel_signed_probe_jump_of_interior
+          - lane: B362 interior turn jump with derived model radius
+            module: Nuttall.DeficitIIFirstModeRefinedTurnInteriorJump
+            declarations: Nuttall.DeficitII.firstMode_refined_turn_signed_probe_jump_of_interior
+          - lane: B363 interior parallel jump with derived model radius
+            module: Nuttall.DeficitIIFirstModeRefinedParallelModelRadiusJump
+            declarations: Nuttall.DeficitII.firstMode_refined_parallel_probe_jump_of_model_radius
 
     steps:
       - uses: actions/checkout@v4
