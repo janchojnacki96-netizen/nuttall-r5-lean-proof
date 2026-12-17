@@ -138,6 +138,9 @@ theorem firstMode_actual_square_native_ray_signed_probes
       G D C hZ hTip hRad hOut hρ hSmall hPad hWidth hOrder c HS hu hh hd ha hb₂ hDegree hR hI
       tip src hParent circle Y T P bands bandOf hBand rows ord hLabels hCoords band edge
       hLabel hSort marks hCalendar hRay y hy
+  change orient * (A.tangent s).im = 1 at hOr
+  change s ∈ A.support at hSupp
+  change A.point s = w at hPoint
   have hNZ : orient≠0 := by
     intro he
     rw [he,zero_mul] at hOr

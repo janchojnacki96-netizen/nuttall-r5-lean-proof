@@ -14,10 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B334R actual square ray probes with explicit ordinary bank import
+          - lane: B334S actual square ray probes with explicit ordinary bank import
             module: Nuttall.DeficitIIFirstModeActualSquareNativeRaySignedProbes
             declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_signed_probes
-          - lane: B335 exact native middle and splice signed probes
+          - lane: B335R exact native middle and splice signed probes
             module: Nuttall.DeficitIIFirstModeActualSquareNativeMiddleSignedProbes
             declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_signed_probes
 

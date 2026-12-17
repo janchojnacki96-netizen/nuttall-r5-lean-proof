@@ -86,7 +86,7 @@ theorem firstMode_actual_square_native_middle_signed_probes
       Complex.imCLM.hasFDerivAt.comp_hasDerivAt s hJet
   have hNonneg : 0≤derivWithin (fun t => (A.point t).im) (Icc l r) s :=
     hMono.monotoneOn.derivWithin_nonneg
-  rw [hDY.hasDerivWithinAt.derivWithin (uniqueDiffOn_Icc (hs.1.trans hs.2).ne _
+  rw [hDY.hasDerivWithinAt.derivWithin (uniqueDiffOn_Icc (hs.1.trans hs.2) _
     (Ioo_subset_Icc_self hs))] at hNonneg
   have hPos : 0<(A.tangent s).im := lt_of_le_of_ne hNonneg (Ne.symm hNe)
   have ho : o=1 := rfl
