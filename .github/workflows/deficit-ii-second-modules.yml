@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B305 ordinary circle side filters on native circle rows
-            module: Nuttall.DeficitIIFirstModeNativeCircleDiskFaceLimits
-            declarations: Nuttall.DeficitII.firstMode_circle_native_ordinary_limits_of_disk_limits
+          - lane: B306 actual upper circle ordinary banks on square
+            module: Nuttall.DeficitIIFirstModeActualSquareUpperCircleOrdinary
+            declarations: Nuttall.DeficitII.firstMode_actual_square_upper_right_circle_ordinary Nuttall.DeficitII.firstMode_actual_square_upper_left_circle_ordinary
+          - lane: B307 actual lower circle ordinary banks on square
+            module: Nuttall.DeficitIIFirstModeActualSquareLowerCircleOrdinary
+            declarations: Nuttall.DeficitII.firstMode_actual_square_lower_right_circle_ordinary Nuttall.DeficitII.firstMode_actual_square_lower_left_circle_ordinary
 
     steps:
       - uses: actions/checkout@v4
