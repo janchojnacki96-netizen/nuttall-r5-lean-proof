@@ -14,13 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B287 every exact native middle or splice point lies on the actual selector rail
-            module: Nuttall.DeficitIIFirstModeActualNativeMiddleSelectorRail
-            declarations: Nuttall.DeficitII.firstMode_actual_native_middle_point_on_selector_rail
-
-          - lane: B288 regular guards of the literal native middle and splice children
-            module: Nuttall.DeficitIIFirstModeActualNativeMiddleRegularGuards
-            declarations: Nuttall.DeficitII.firstMode_actual_native_middle_regular_guards
+          - lane: B289 exact signed middle traces on the realized stop
+            module: Nuttall.DeficitIIFirstModeActualNativeMiddleNormalFromSortedAtlas
+            declarations: Nuttall.DeficitII.firstMode_actual_native_middle_normal_from_sorted_atlas
     steps:
       - uses: actions/checkout@v4
         with:
