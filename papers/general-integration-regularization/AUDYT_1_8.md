@@ -1,8 +1,16 @@
-# Ogólna teoria deficytu · punkty 1–8 po Alfie CXLVII
+# Ogólna teoria deficytu · punkty 1–8 po Alfie CLV
 
 17 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Kontrole XXXIX–XLIII](check_alfa_xxxix_xliii.py) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py) · [Kontrole XLVII](check_alfa_xlvii.py) · [Nowe kontrole XLVIII–LXVI](STATUS.md#audyt)
 
 **Status.** Zebranie projektów dowodów, ich zależności oraz wyników kontroli wewnętrznej. Niezależna recenzja pozostaje otwarta. Podane granice są wnioskami z argumentów wskazanych przy każdej klasie. Przy ustalonym $r$ badamy wszystkie rozmiary do $r$ na całej półosi. Dodatkowe całkowanie zachowuje wymagane znaki. Ścisłe dodatnie podpisane wrońskiany we wnętrzu wystarczają, jeden ściśle ujemny wyklucza dany poziom. Dla funkcji analitycznej we wnętrzu, przy wykluczeniu wrońskianów tożsamościowo zerowych, [LXVII](ALFA_LXVII.md) rozstrzyga też przypadek zera. Wymagana jest ścisłość niższych rzędów we wnętrzu, przy ostatnim wystarcza słaby znak.
+
+**CXLVIII–CLV · postęp A–C.** Wyniki asymptotyczne są projektami dowodów. Pozostaje niezależna weryfikacja XX.2, XXIII i zależnych oszacowań konturowych.
+
+**A. Profil.** [CXLVIII](ALFA_CXLVIII.md) ogranicza liczbę maksimów do dwóch w prawie każdym małym czasie. [CXLIX](ALFA_CXLIX.md) i [CL](ALFA_CL.md) pozwalają uzyskać oba znaki przy remisie. [CLI](ALFA_CLI.md) usuwa założenie o jednym maksimum przy $c>B_k$. [CLV](ALFA_CLV.md) zastępuje liczność i izolację wspólną osłoną (155.1).
+
+**B. Tempo.** [CLII](ALFA_CLII.md) daje (119.1) przy (152.1), także dla części ogonów z $D_i=0$. Przy dominującym skoku działa test (142.1) z profilem zatrzymanych grup.
+
+**C. Minimum.** [CLIII](ALFA_CLIII.md) daje dokładne kryterium zejścia o poziom przy znanym $SR_r$ wyżej. W pasie (50.1) przy założeniach CXIV tylko rozmiar $r$ wymaga szukania punktów wewnętrznych. [CLIV](ALFA_CLIV.md) pokazuje, dlaczego w ogólnej klasie analitycznej sam brzeg może zawieść.
 
 ## 1. Jak wybrać właściwe równanie
 
@@ -36,8 +44,8 @@ W klasach [G06](README.md#g06) rozpatrujemy $F(v)=e^{cv}\sum_j P_j(e^{b_0v})\exp
 | Całe grupy z (78.2), $0<1/\Gamma<\sigma_k$, dodatnia stała | [CXXX](ALFA_CXXX.md)–[CXXXIII](ALFA_CXXXIII.md) dają (130.3), także dla $D_i=i/\log^\alpha i$ w przykładzie CXXX. | Liczenie wszystkich wag w (130.1), izolacja wybranych grup i koszty z (130.2). |
 | Grupy z (78.2), $C_*>B_k$ | [CXXXIV](ALFA_CXXXIV.md)–[CXXXVI](ALFA_CXXXVI.md) dają $\limsup E_r=C_*$ oraz równoważność istnienia granicy i (134.4). | Zakładamy (134.1) i (134.2). [CXXXVIII](ALFA_CXXXVIII.md) pokazuje wpływ grupowania i oddzielny przykład bez granicy. |
 | Gęsta część z $0<s<\sigma_k$, $R_k(s)>0$ i dodatkowe rzadkie grupy | [CXXXIX](ALFA_CXXXIX.md) daje (139.1), [CXL](ALFA_CXL.md) dokładną granicę dolną i górną w CXXXVIII §3 oraz (140.4). | Dodatkowe położenia mają luki ilorazowe w zmiennej $u$. Nie jest wymagana zbieżność ich profilu. |
-| Profil bez luk ilorazowych | [CXLIV](ALFA_CXLIV.md) daje (144.2). | Wybór pojedynczego maksimum granicznego, (144.1), izolacja i $c>B_k$. |
-| Dominujący skok | [CXLII](ALFA_CXLII.md) daje (142.1), [CXLVII](ALFA_CXLVII.md) obejmuje też (147.1) przy (143.1). | W (143.2) bez (147.1) pozostaje osłona asymptotyczna. |
+| Profil bez luk ilorazowych | [CXLIV](ALFA_CXLIV.md) daje (144.2). | [CLI](ALFA_CLI.md) usuwa jedyność, [CLV](ALFA_CLV.md) dopuszcza (155.1) przy $c>B_k$. |
+| Dominujący skok | [CXLII](ALFA_CXLII.md) daje (142.1), [CXLVII](ALFA_CXLVII.md) obejmuje też (147.1), [CLII](ALFA_CLII.md) dopuszcza (152.1). | W (143.2) bez (147.1) pozostaje osłona asymptotyczna. |
 | Grupy z (78.2), $C_*=B_k$ | [CXXXVII](ALFA_CXXXVII.md) daje $E_r\to B_k$ bez (134.1)–(134.2). | Przy dodatnim brzegu potrzebne są XC–XCIII. Przy zerze używamy (35.2) wyprowadzonego z $\Gamma>1$. |
 | Zanik poprawki w klasach XCIX, $k_c\le k<1/2$ i $C_*=0$ | [CV](ALFA_CV.md) daje $E_r=\max(M(r),J(r))+O(\log\log r/\log r)$. Przy $k_c$ obowiązuje $\Gamma=\infty$. | [CIV](ALFA_CIV.md) sprawdza kontur. [CVI](ALFA_CVI.md) wyznacza przypadek równości stałych w (106.4). |
 | Obie klasy XCIX przy $k_c\le k<1/2$ i (118.1) | [CXIX](ALFA_CXIX.md) daje (119.1) także na podciągach zerowych przy dodatniej granicy górnej. | [CXVIII](ALFA_CXVIII.md) odcina dalekie grupy przed deformacją. Przy $\Gamma>1$ warunek jest automatyczny. |
@@ -173,6 +181,7 @@ Ta różnica wynika z zaniku niecałkowitych potęg dla pełnej sumy. Wzór (38.
 | [CXXXII](check_alfa_cxxxii.py) i [CXXXV](check_alfa_cxxxv.py) | 54 momenty, 486 warunków zerowych, 3 tożsamości, 60 próbek wzrostu, 200 par i 55 oszacowań. | Analityczność w położeniu wagi, (131.5), dwa zastosowania CXXXV i obcięcie (137.1). |
 | [CXL](check_alfa_cxl.py) | 2783 porównania profilu, 11 sprawdzeń skali i 5 częstości. | W (139.3) kontrola boków z zachowaniem kosztu. Przejście od profilu do rzeczywistego minimum. |
 | [CXLI](check_alfa_cxli.py) oraz [CXLIII](check_alfa_cxliii.py) | 160 tożsamości, remis, 1000 próbek pionu, 12 odcięć, 15 bloków, 132 momenty. | [CXLVI](ALFA_CXLVI.md) opisuje zakres kontroli i zależności. |
+| [Certyfikat](check_alfa_cxlviii.py) · [Macierze](check_alfa_cl.py) · [Przykłady](check_alfa_cliv.py) | 175 pól, 500 jąder, 1500 prób znaku, 27 porównań i przykład CLIV. | Do kontroli pozostaje przejście od kart do pełnego wyznacznika i (152.2). |
 
 W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczniku potęg $A=-d/dt$, również ponad poziomem całkowania. Zamiana wszystkich pochodnych na te potęgi zachowuje wyznacznik przez znaki wierszy i kolumn. Mieszanie konwencji po obu stronach tego poziomu dawało w pierwszym uruchomieniu fałszywe zero dla $m=1,j=2$. Poprawiony test porównuje także ujemne niecałkowite węzły przez kontynuację funkcji gamma. Arytmetyka dokładna dotyczy porównań całkowitych i wymiernych, pozostałe nowe kontrole są diagnostyczne.
 
@@ -193,7 +202,7 @@ W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczn
 ## 5. Co zamknie pozostałe pytania
 
 1. **Jedna waga, całkowite $k\ge2$.** Skontrolować [LXIII](ALFA_LXIII.md)–[LXV](ALFA_LXV.md) i [LXVIII](ALFA_LXVIII.md)–[LXX](ALFA_LXX.md) na dokładnym potencjale. Wyznaczyć rząd początkowy testu LXXIV i rozstrzygać zera w pasie błędu.
-2. **Szeregi.** Po [CXLV](ALFA_CXLV.md) rozstrzygnąć trwały remis, a po [CXLIII](ALFA_CXLIII.md) przypadek tańszego ogona poza (143.1).
+2. **Szeregi.** Zbadać przypadki poza (155.1) oraz poza (152.1), zwłaszcza $b>k/2$ w CLII.
 3. **Wielomiany.** Po [CXI](ALFA_CXI.md) sprawdzić jednostajność (110.2) i wyznaczyć szerokość przedziału dla minimum.
 4. **Częstości.** Po [XLVI](ALFA_XLVI.md) pozostały efektywne stałe i przypadek ruchomego odstępu wag. W XL.1 oszacować liczbę rzędów wyłączonych w (72.2). W (87.5) zbadać wpływ przejścia od wagi $1/r$ do liczenia bez wag.
 5. **Przejście między progami.** Skontrolować pięć pochodnych w [CXIII](ALFA_CXIII.md), ustalić efektywny próg dla (114.1) i oszacować częstości wyjątków w (50.2).

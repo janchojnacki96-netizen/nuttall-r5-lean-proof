@@ -354,7 +354,15 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[CXLVII](ALFA_CXLVII.md) wskazują następujące skale przy ustalonych lub wskazanych zmiennych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
+**CXLVIII–CLV · postęp A–C.** Wyniki asymptotyczne są projektami dowodów. Pozostaje niezależna weryfikacja XX.2, XXIII i zależnych oszacowań konturowych.
+
+**A. Profil.** [CXLVIII](ALFA_CXLVIII.md) ogranicza liczbę maksimów do dwóch w prawie każdym małym czasie. [CXLIX](ALFA_CXLIX.md) i [CL](ALFA_CL.md) pozwalają uzyskać oba znaki przy remisie. [CLI](ALFA_CLI.md) usuwa założenie o jednym maksimum przy $c>B_k$. [CLV](ALFA_CLV.md) zastępuje liczność i izolację wspólną osłoną (155.1).
+
+**B. Tempo.** [CLII](ALFA_CLII.md) daje (119.1) przy (152.1), także dla części ogonów z $D_i=0$. Przy dominującym skoku działa test (142.1) z profilem zatrzymanych grup.
+
+**C. Minimum.** [CLIII](ALFA_CLIII.md) daje dokładne kryterium zejścia o poziom przy znanym $SR_r$ wyżej. W pasie (50.1) przy założeniach CXIV tylko rozmiar $r$ wymaga szukania punktów wewnętrznych. [CLIV](ALFA_CLIV.md) pokazuje, dlaczego w ogólnej klasie analitycznej sam brzeg może zawieść.
+
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[CLV](ALFA_CLV.md) wskazują następujące skale przy ustalonych lub wskazanych zmiennych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
@@ -383,6 +391,9 @@ Badamy w kolejności:
 | [CXLI](ALFA_CXLI.md)–[CXLII](ALFA_CXLII.md) i [CXLVII](ALFA_CXLVII.md) | Znak w (141.1) jest algebraiczny. W (142.1) skontrolować rozmiar $p_*+1$ również przy $p_*=r$. W (147.1) sprawdzić zachowanie odcięcia przy tym samym $r$. |
 | [CXLIII](ALFA_CXLIII.md) | Koszt pionów i końców w (143.3), skok po odcięciu i dobór $d$ po ustaleniu zapasu. |
 | [CXLIV](ALFA_CXLIV.md)–[CXLVI](ALFA_CXLVI.md) | Dwa zastosowania (145.1), iteracja przy stałym podniesieniu, zachowanie kosztu w (146.2) i zależności LXXIX, CXXV–CXXVI. |
+| [CXLVIII](ALFA_CXLVIII.md)–[CLI](ALFA_CLI.md) i [CLV](ALFA_CLV.md) | Sprawdzić (148.2), wybór faz, krok dwa w CL, jednoczesne zamrożenie kart, normy przy (155.1). |
+| [CLII](ALFA_CLII.md) | Reszta (36.2) przy nieskończoności, zanik na skoku, użycie profilu obciętego w CXIX. |
+| [CLIII](ALFA_CLIII.md)–[CLIV](ALFA_CLIV.md) | Zera mianownika i znaki przy brzegu. Zastosowanie w (50.1) zależy od CXIV. |
 | Podciągi zerowe w obu klasach XCIX | [CII](ALFA_CII.md)–[CIII](ALFA_CIII.md) wyprowadzają (35.2) przy $2k\notin\mathbb Z$, w szczególności dla $0<k<1/2$. Projekt (103.4) obejmuje także $\liminf M=0<\limsup M$. Dowód o potęgach działa ponadto przy (103.2). |
 | Zanik granicy w klasach XCIX | [C](ALFA_C.md) oraz [CIV](ALFA_CIV.md)–[CVI](ALFA_CVI.md) przy $1-2/\pi\le k<1/2$, $C_*=0$ porównują skok w zerze z wkładem wag. Projekt (105.4) dotyczy dokładnych działań. W (106.5) rozstrzygamy zgodność pierwszych poprawek. |
 | Podciągi zerowe także przy dodatniej granicy górnej, $k_c\le k<1/2$ | [CXVIII](ALFA_CXVIII.md)–[CXIX](ALFA_CXIX.md) dają $E_r=\max(M(r),J(r))+O(\log\log r/\log r)$ w klasach XCIX przy (118.1), w szczególności gdy $\Gamma>1$. |
