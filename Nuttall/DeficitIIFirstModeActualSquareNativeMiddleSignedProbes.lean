@@ -118,10 +118,12 @@ theorem firstMode_actual_square_native_middle_signed_probes
       then z.re<Xedge z.im else Xedge z.im<z.re}] (A.point s)) at hE
     have hW' : Tendsto (openedLipPhysicalNormal w (A.tangent s) o)
         (𝓝[>] (0:ℝ)) (𝓝[{z : ℂ | z.re<Xedge z.im}] (cartPoint (Xedge y) y)) := by
-      simpa only [w,hPoint,if_pos hWP] using hW
+      rw [← hw]
+      simpa only [if_pos hWP] using hW
     have hE' : Tendsto (openedLipPhysicalNormal w (A.tangent s) (-o))
         (𝓝[>] (0:ℝ)) (𝓝[{z : ℂ | Xedge z.im<z.re}] (cartPoint (Xedge y) y)) := by
-      simpa only [w,hPoint,if_neg hn] using hE
+      rw [← hw]
+      simpa only [if_neg hn] using hE
     constructor
     · simpa only [Function.comp_def,hw] using (hBW.comp hW').comp (hProbe true)
     · simpa only [Function.comp_def,hw] using (hBE.comp hE').comp (hProbe false)

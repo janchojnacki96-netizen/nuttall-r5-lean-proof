@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B336 exact trim from height-indexed signed banks
-            module: Nuttall.DeficitIIFirstModeExactTrimReceiptFromHeight
-            declarations: Nuttall.DeficitII.native_trim_local_probe_receipt_of_height_banks
+          - lane: B335S exact signs on middle and splice normal probes
+            module: Nuttall.DeficitIIFirstModeActualSquareNativeMiddleSignedProbes
+            declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_signed_probes
 
     steps:
       - uses: actions/checkout@v4
