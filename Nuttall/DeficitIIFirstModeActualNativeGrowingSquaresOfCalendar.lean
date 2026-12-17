@@ -97,7 +97,8 @@ theorem firstMode_actual_native_growing_squares_of_calendar
         D8StoppedSquareBandNativeCover (n:=n) P circle kind Hminus Δ pole k := by
   intro E M R D b χ H J Par C carrier A y hContact hK hRay hExt hEnds hFib hStat hAxis
   have hRe (tip : Bool) : (E tip).chart.tip.re=p 0 := by
-    exact congrArg Complex.re (J₀.frame tip).center
+    have hh := congrArg Complex.re (J₀.frame tip).center
+    cases tip <;> simpa [d8CircleCenter, cauchyD8CircleCenter] using hh
   have hUp : (E true).chart.tip.im = b := congrArg Complex.im (J₀.frame true).center
   have hDn : (E false).chart.tip.im = -b := congrArg Complex.im (J₀.frame false).center
   have hShort (tip : Bool) : let E₀ := E tip
@@ -111,11 +112,14 @@ theorem firstMode_actual_native_growing_squares_of_calendar
     exact hCut
   have hComp : ∀ bank, IsCompact (J₀.contour.Lip bank) :=
     (J₀.lip_isCompact_and_common_right_bound hρ hSmall hDepth).1
-  exact firstMode_stopped_growing_squares_from_finite_heights E Q M R D (fun tip => (J₀.frame tip).C)
+  have hAll := firstMode_stopped_growing_squares_from_finite_heights E Q M R D (fun tip => (J₀.frame tip).C)
     hb χ χ₁ χ₂ hχ marks₀ exit (fun tip => (J₀.frame tip).orientation)
     (fun tip => (J₀.frame tip).Z_eq) (fun tip => (J₀.frame tip).modelRadius)
     hCut' hSeed J₀.contour.Lip J₀.lip_eq hComp hχC hRe
     hContact hK hRay hExt hShort hEnds hFib hStat hAxis
+  filter_upwards [hAll] with T hT
+  intro n Y hBot hTop hSort hRange
+  simpa only [A,y,C,carrier] using hT (n:=n) Y hBot hTop hSort hRange
 
 end
 end Nuttall.DeficitII
