@@ -26,8 +26,8 @@ theorem firstMode_native_middle_raw_bank_memLp_on_arclength_trim
     (hHeight : ∀ y∈Icc α β, y∈Ioo (-b) b ∧ y≠0)
     (hRail : ∀ y∈Icc α β, χ y≠g y)
     (hTube : ∀ y∈Icc α β, cartPoint (g y) y∈U) :
-    let i : FirstModeArc G := ⟨Sum.inr (right,Sum.inr splice),child⟩
-    let A := firstModeNativeSource G i
+    let i : D8StoppedArcIndex G.E G.N G.R := ⟨Sum.inr (right,Sum.inr splice),child⟩
+    let A := d10StoppedSource G.E G.N G.R i
     let bank := fun (tag : Option Bool) s => firstModeLipRawRow q p a b u h R lam d ε χ c
       (upperVerticalGConstant a u h R lam ε) tag (A.point s)
     (∀ s∈Icc l r, HasDerivAt A.point (A.tangent s) s) →
