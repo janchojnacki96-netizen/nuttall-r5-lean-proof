@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B282 select the literal middle row in the sorted physical atlas
-            module: Nuttall.DeficitIIFirstModeMiddlePointDataFromSortedAtlas
-            declarations: Nuttall.DeficitII.firstMode_native_middle_point_data_of_sorted_atlas
+          - lane: B283 exact normal banks and jump from the selected physical atlas row
+            module: Nuttall.DeficitIIFirstModeMiddleNormalFromSortedAtlas
+            declarations: Nuttall.DeficitII.firstMode_native_middle_normal_probes_from_sorted_atlas
 
     steps:
       - uses: actions/checkout@v4
