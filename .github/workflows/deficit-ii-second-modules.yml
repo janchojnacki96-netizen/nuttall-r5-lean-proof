@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B354 exact turn child and parent normal probes
+          - lane: B354R exact turn child and parent normal probes
             module: Nuttall.DeficitIIFirstModeExactNativeTurnChildProbe
             declarations: Nuttall.DeficitII.firstMode_native_turn_child_probes_eq_parent
 
