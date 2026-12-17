@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B280 literal middle signed normal traces at one regular point
-            module: Nuttall.DeficitIIFirstModeMiddlePointNormalProbes
-            declarations: Nuttall.DeficitII.firstMode_native_middle_normal_probes_at_point
+          - lane: B281 exact point and tangent selected from the actual middle band atlas
+            module: Nuttall.DeficitIIFirstModeMiddlePointDataFromBand
+            declarations: Nuttall.DeficitII.firstMode_native_middle_point_data_of_band_rows
 
     steps:
       - uses: actions/checkout@v4
