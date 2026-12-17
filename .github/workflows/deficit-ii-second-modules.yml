@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B283 exact normal banks and jump from the selected physical atlas row
-            module: Nuttall.DeficitIIFirstModeMiddleNormalFromSortedAtlas
-            declarations: Nuttall.DeficitII.firstMode_native_middle_normal_probes_from_sorted_atlas
+          - lane: B284 actual physical middle rail continuity strict order and logarithm tube
+            module: Nuttall.DeficitIIFirstModeActualMiddleRailsTube
+            declarations: Nuttall.DeficitII.firstMode_actual_middle_rails_and_tube
 
     steps:
       - uses: actions/checkout@v4
