@@ -50,6 +50,16 @@ theorem firstMode_actual_native_growing_squares_of_signed_saddle
     let y := fun j s => ((A j).point s).im
     ∃ marks₀ : Finset ℝ, 0 ∈ marks₀ ∧
       (∀ tip, d8ActualStoppedLensSeam E Q tip ∈ (marks₀ : Set ℝ)) ∧
+      (-b ∈ marks₀ ∧ b ∈ marks₀) ∧
+      (∀ tip, ((E tip).outRay 0).im ∈ marks₀) ∧
+      (∀ tip, (E tip).chart.tip.im-(E tip).ρ ∈ marks₀ ∧
+        (E tip).chart.tip.im+(E tip).ρ ∈ marks₀) ∧
+      (∀ j₁ j₂ : Par, j₁ ≠ j₂ → ∀ z ∈ C j₁ ∩ C j₂, z.im ∈ marks₀) ∧
+      (∀ j z, z ∈ (A j).closedSource → z ∈ curvedCut b χ → z.im ∈ marks₀) ∧
+      (∀ j (tip : Bool) (k : Option Bool) z, z ∈ (A j).closedSource →
+        z ∈ d8InternalAiryUnitAxis (D tip)
+          (actualInternalAiryDirection (actualAuxAiryDirection k)) Q.C₁ (E tip).ρ →
+        z.im ∈ marks₀) ∧
     ∀ᶠ T : ℝ in atTop, ∀ {n : ℕ} (Y : Fin (n+2) → ℝ),
     Y 0= -T → Y (Fin.last (n+1))=T → StrictMono Y →
     Set.range Y = ({-T,T} : Set ℝ) ∪ (marks₀ : Set ℝ) →
@@ -91,13 +101,17 @@ theorem firstMode_actual_native_growing_squares_of_signed_saddle
         (∀ j, IntegrableOn (G j) (A j).support volume) →
         D8StoppedSquareBandNativeCover (n:=n) P circle kind Hminus Δ pole k := by
   intro E M R D b χ Native Par C carrier A y
-  obtain ⟨exit,old,hK,hRay,hExt,_,hEnd,hStat,hContact,hAxis,marks,hSub,_,hSeam,_,_,_⟩ :=
+  obtain ⟨exit,old,hK,hRay,hExt,_,hEnd,hStat,hContact,hAxis,marks,hSub,_,hSeam,hCross,_,_⟩ :=
     firstMode_actual_native_calendar_of_signed_saddle S J U L he heSmall hbudget
       hTip hsu hsl hrl hU hL hρ hBandρ hSmall hdlo hdhi hLarge hDepth hb
       hMargin hR hS hCut.le hCurv hEnds hχC
   have hSeed := (firstMode_actual_native_stationary_of_signed_saddle S J U L he heSmall
     hbudget hTip hsu hsl hrl hU hL hρ.1 hSmall hdlo hdhi).1
-  refine ⟨marks,hSub hK.1,hSeam,?_⟩
+  refine ⟨marks,hSub hK.1,hSeam,⟨hSub hK.2.1,hSub hK.2.2⟩,
+    (fun tip => hSub (hRay tip)),(fun tip => ⟨hSub (hExt tip).1,hSub (hExt tip).2⟩),
+    (fun p q hn z hz => hSub (hContact p q hn z hz)),
+    (fun j z hsz hcut => hCross j (false,none) z hsz (Or.inl hcut)),
+    (fun j tip k z hsz hz => hCross j (tip,k) z hsz (Or.inr hz)),?_⟩
   apply firstMode_actual_native_growing_squares_of_calendar
     J hb hρ.1 hSmall hDepth hCut hSeed marks exit χ₁ χ₂ hχ hχC
   · exact fun p q hn z hz => hSub (hContact p q hn z hz)
