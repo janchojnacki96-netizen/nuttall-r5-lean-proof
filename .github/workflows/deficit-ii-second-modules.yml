@@ -17,6 +17,9 @@ jobs:
           - lane: B300 literal signed upper inverse horizontal component
             module: Nuttall.DeficitIIFirstModeSignedUpperInverseHorizontal
             declarations: Nuttall.DeficitII.firstMode_upper_inverse_center_horizontal_of_Q Nuttall.DeficitII.firstMode_signed_upper_inverse_center_horizontal
+          - lane: B301 signed lower inverse horizontal component by reflection
+            module: Nuttall.DeficitIIFirstModeSignedLowerInverseHorizontal
+            declarations: Nuttall.DeficitII.firstMode_center_derivatives_of_conjugate_germs Nuttall.DeficitII.firstMode_signed_lower_inverse_center_horizontal
     steps:
       - uses: actions/checkout@v4
         with:
