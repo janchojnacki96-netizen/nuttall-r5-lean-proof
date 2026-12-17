@@ -32,7 +32,10 @@ theorem firstMode_fixed_splice_signed_offset_bounds
     (∀ right y, y∈Icc (-(yU+4*w)) (-(yU+w)) →
       δ ≤ sideSign right*(gU right y-χ y) ∧ sideSign right*(gU right y-χ y) ≤ M) := by
   intro w yL yU gL gU δ M
-  have hd : 0 < δ := lt_min (div_pos (mul_pos q.c₁_pos hρ.1) q.M_pos) hρ.1
+  have hM₀ : 0 < q.M := by
+    unfold Scales.M
+    exact add_pos_of_pos_of_nonneg q.U_pos (div_nonneg q.μ_pos.le (by norm_num))
+  have hd : 0 < δ := lt_min (div_pos (mul_pos q.c₁_pos hρ.1) hM₀) hρ.1
   have hl := d8ActualJoinedReference_tamePair_of_chart DL hχL hρ hR
   have hu := d8ActualUpperReference_tamePair_of_chart DU hχU hρ hR
   refine ⟨hd,?_,?_⟩
