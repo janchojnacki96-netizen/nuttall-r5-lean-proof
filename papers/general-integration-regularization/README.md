@@ -87,7 +87,7 @@ Przed formułowaniem praw uniwersalnych tworzymy zestaw testów rozstrzygającyc
 | $Ae^{ct}e^{-a e^{bt}}$, $a,b,A>0$ | $m_f(r)=0$ dla wszystkich $r$ | Model dominującej części theta |
 | $e^{-t}+e^{-2t}$ | $m_f(r)=+\infty$ dla $r\ge2$ | Rzeczywista przeszkoda regularizacji |
 | $e^{-t^p}$, $p>0$ | Wyznaczyć klasy zależne od $p$ | Różne skale zanikania |
-| $e^{ct}P(e^{bt})e^{-a e^{bt}}$ | Zbadać wpływ wielomianu $P$ | Różnica względem czystego modelu |
+| $e^{ct}P(e^{bt})e^{-a e^{bt}}$ | [XLIX](ALFA_XLIX.md) dla ustalonego wielomianu dodatniego na rozważanym zakresie | Różnica względem czystego modelu po przeskalowaniu czasu |
 | Skończone i nieskończone sumy takich składników | Zbadać wpływ wag, ogona i symetrii | Modele interpolujące między prostym jądrem i theta |
 
 Dla modeli gaussowskiego i podwójnie wykładniczego redukcja do $e^{uv}$ z jedną odwróconą osią daje klasyczną ścisłą regularność znaków jądra wykładniczego; dodatnie czynniki rozdzielne nie zmieniają znaków minorów na poziomie $m=0$. Dołączyć niezależny dowód tej własności lub wskazać precyzyjne twierdzenie literaturowe.
@@ -352,15 +352,17 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[XLVII](ALFA_XLVII.md) wskazują następujące skale przy ustalonych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[LI](ALFA_LI.md) wskazują następujące skale przy ustalonych lub wskazanych zmiennych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
 | $f(t)=\exp(-\exp(t^k))$, $k=1$ | $m_f(r)=0$ dla każdego $r$ przez [G01](#g01). |
 | $k=1$, czynnik liniowy $x-\beta$ przy $x=ae^t$ | [XLII (42.11)](ALFA_XLII.md) daje 0, ostatecznie 1 albo $r/2+O_f(r/\log r)$. Przy $0<\beta<c$ mamy dokładny test (42.9). Wielomiany z (42.8) mają koszt 0. |
+| $k=1$, $f(t)=P(ae^t)\exp(ct-ae^t)$, ustalony wielomian rzeczywisty dodatni na $[a,\infty)$ | [XLIX](ALFA_XLIX.md) daje ostatecznie stały koszt lub $m_f=\mu+O_F(1)$ z $\mu\sim r/2$. Decydują węzły wielomianu operatora, w tym ich krotności. |
+| $k=1$, jeden prosty ruchomy węzeł i pozostałe wyjątkowe jak w [LI](ALFA_LI.md) | Przy $\log\lvert\xi\rvert\sim-\sigma r\log r$, $\sigma>0$, współczynnik to $\max(0,(1-\sigma)/2)$ dla $c\ne-N_s$. Dla $c=-N_s$ i $1/\sigma$ niecałkowitego koszt wynosi ostatecznie $\lfloor1/\sigma\rfloor$. |
 | Jeden składnik i całkowite $k\ge2$ | $C_f=1$ przez [XXXII (32.1)](ALFA_XXXII.md). [XXXIX](ALFA_XXXIX.md) i [XL](ALFA_XL.md) dają z XXVII granice $(1-o(1))r/(k\log r)\le r-m_f(r)\le K_f r/\log\log r$. [XLV](ALFA_XLV.md) daje jawną poprawkę do lewej strony w (45.1). |
 | Skończona suma z [XXXIV](ALFA_XXXIV.md), niecałkowite $k>0$ | $C_f=2$. [XLI (41.1)](ALFA_XLI.md) daje $m_f(r)-2r\sim(2/k)r/(\log r\,\log\log r)$ dla jednej wagi lub $k\ge 1-2/\pi$. Przy co najmniej dwóch wagach i mniejszym $k$ nadwyżka jest równoważna $(\pi(1-k)-2)r/(k\log r)$. |
-| Ustalona suma skończona z co najmniej dwiema wagami, zmienne $k$ blisko $k_c=1-2/\pi$ | [XLVII](ALFA_XLVII.md) daje $m_{f_k}=\max(X_b,X_J)+O_F(1)$. Próg skoku i próg ostatniej wagi przecinają się w punkcie (47.7). |
+| Ustalona suma skończona z co najmniej dwiema wagami, zmienne $k$ blisko $k_c=1-2/\pi$ | [XLVII](ALFA_XLVII.md) daje $m_{f_k}=\max(X_b,X_J)+O_F(1)$. Próg skoku i próg ostatniej wagi przecinają się w punkcie (47.7). Przy (50.1) [L](ALFA_L.md) podaje regułę zaokrąglenia z wyjątkami i test (50.4). |
 | Pełna theta, $2k\notin\mathbb Z$, $k>0$ | $C_f=2$, $m_f(r)=2r+O_k(r/\log r)$ przez [XXXV](ALFA_XXXV.md). Przy $0<k<1/2$ znak deficytu pozostaje otwarty. [XLI §§5–6](ALFA_XLI.md) i [XLIV](ALFA_XLIV.md) dają stałą metody w pierwszym pasie. Dla $k=1/4$ mamy od pewnego rzędu $m_f(r)\le2r+2.140424\,r/\log r$. |
 | Pierwsza niecałkowita potęga w zerze, warunki [XXXVI §1](ALFA_XXXVI.md) | Dla szeregów z $k\ge1/2$ i sum skończonych z $k>1-2/\pi$ projekt [XXXVIII (38.1)](ALFA_XXXVIII.md) daje $m_f(r)-2r\sim(2/k)r/(\log r\,\log\log r)$. Próg (38.7) uwzględnia parzystość rozmiaru. |
 | Dwa pierwsze składniki theta i pełna suma, $k>1/2$, $2k\notin\mathbb Z$ | Różnica minimów pary i pełnej sumy jest asymptotycznie równa $k\log r/\log\log r$ przez (38.9). |
@@ -404,7 +406,7 @@ Dokładne minimum znamy wtedy, gdy przedział zawiera dokładnie jedną liczbę 
 
 **Przykład z niecałkowitą potęgą.** Dla $f(t)=\exp(-\exp(t^{3/2}))$ [XXXVIII §6](ALFA_XXXVIII.md#cert) i [weryfikator](verify_alfa_xxxviii.py) dają $m_f(51)\ge103$, $m_f(101)\ge206$, $m_f(109)\ge223$, $m_f(131)\ge268$ i $m_f(151)\ge309$. Przedziałowa kongruencja wyznacza znak w zerze. Poprzedni wynik $m_f(101)\ge199$ z [XXXIV §4](ALFA_XXXIV.md) używa innego argumentu. To dolne granice dla jednej wagi, niezależne od asymptotyki.
 
-**Przykład z potęgą całkowitą.** Dla $f(t)=\exp(-\exp(t^2))$ mamy $m_f(100)\ge35$. [XXVII §5](ALFA_XXVII.md) podaje przejście od 100 zmian znaku do ujemnego podpisanego minoru na poziomie 34. [Osobny weryfikator](verify_alfa_xxvii_r100.py) sprawdza 101 ścisłych nierówności w arytmetyce całkowitej. Dokładne minimum pozostaje otwarte.
+**Przykład z potęgą całkowitą.** Dla $f(t)=\exp(-\exp(t^2))$ [XLVIII](ALFA_XLVIII.md) i [weryfikator](verify_alfa_xlviii.py) dają sześć dolnych granic, w tym $m_f(100)\ge89$, $m_f(200)\ge180$ przez rząd 199 oraz $m_f(233)\ge211$. Wcześniejszy wynik $m_f(100)\ge35$ z [XXVII §5](ALFA_XXVII.md) ma [osobny weryfikator](verify_alfa_xxvii_r100.py) oparty na 101 ścisłych nierównościach. Dokładne minima i asymptotyczna ostrość (45.1) pozostają otwarte.
 
 Metoda certyfikacji:
 
