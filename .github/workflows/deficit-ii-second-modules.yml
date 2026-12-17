@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B347 analyticity of both endpoint raw branches on true tube
-            module: Nuttall.DeficitIIFirstModeEndpointInverseRawAnalytic
-            declarations: Nuttall.DeficitII.firstMode_endpoint_inverse_model_all_raw_branches_analytic
+          - lane: B346S literal first-mode inverse raw germ and sorted banks
+            module: Nuttall.DeficitIIFirstModeEndpointInverseRawBanks
+            declarations: Nuttall.DeficitII.firstModeStoppedH_eventually_eq_endpointRaw_of_inverseModel Nuttall.DeficitII.firstMode_actual_stopped_endpoint_sorted_both_ordinary_banks
 
     steps:
       - uses: actions/checkout@v4

@@ -97,7 +97,7 @@ theorem firstMode_actual_stopped_endpoint_sorted_both_ordinary_banks
     ∀ k : Bool, ∀ j : Fin 2, Tendsto (fun z => (H z).ofLp j)
       (𝓝[side k] w) (𝓝 ((Raw k w).ofLp j)) := by
   intro w θ carrier side H Raw hFib hAna hZero hN hLabel hRaw k j
-  have hActual := d8ActualStoppedH_eventually_eq_endpointRaw_of_inverseModel G.E G.Q G.F F₁ F₂
+  have hActual := firstModeStoppedH_eventually_eq_endpointRaw_of_inverseModel G F₁ F₂
     n p a b u h R lam d ε ρ χ c ell tip (D tip) C hF hOrder hl hBand hOut
   have hLabelS := actual_stopped_endpoint_angular_label_on_strict_sorted_side
     G.E G.Q G.F G.N G.R D G.Q.C₁ b ρ χ tip k X i hY hX hCont hOrd U hU (normal k) (label k)
