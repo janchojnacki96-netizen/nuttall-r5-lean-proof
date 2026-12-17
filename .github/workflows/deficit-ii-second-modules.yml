@@ -14,9 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B274 literal unopened raw bank analytic at regular real crossing
-            module: Nuttall.DeficitIIFirstModeRealUnopenedRawBank
-            declarations: Nuttall.DeficitII.firstMode_lipRawRow_none_analyticAt_real
+          - lane: C174 literal compact middle banks through the real level
+            module: Nuttall.DeficitIIFirstModeMiddleRawBankThroughReal
+            declarations: Nuttall.DeficitII.firstMode_native_middle_raw_bank_memLp_through_real
+
     steps:
       - uses: actions/checkout@v4
         with:
