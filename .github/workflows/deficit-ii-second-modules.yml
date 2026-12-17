@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B312R signed exterior ray flux on the same square edge
-            module: Nuttall.DeficitIIFirstModeActualSquareNativeRayFlux
-            declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_flux
-          - lane: B313 same ray affine inverse and exact square trim endpoints
-            module: Nuttall.DeficitIIFirstModeNativeRayMatchesSquareTrim
-            declarations: Nuttall.DeficitII.firstMode_native_ray_affine_inverse_matches_trim
+          - lane: B314 native ray signed flux with exact square endpoints
+            module: Nuttall.DeficitIIFirstModeActualSquareNativeRayExactTrim
+            declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_flux_with_exact_trim
 
     steps:
       - uses: actions/checkout@v4
