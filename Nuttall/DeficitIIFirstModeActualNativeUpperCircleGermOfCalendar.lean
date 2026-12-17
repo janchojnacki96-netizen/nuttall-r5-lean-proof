@@ -47,7 +47,7 @@ theorem firstMode_actual_native_upper_circle_germ_of_calendar
     (N : Bool→D8StoppedLipParent→CauchyAnalyticSource) (T : D8StoppedArcRefinement N)
     {Lc F F₁ F₂ : Bool→ℂ→ℂ} {dl dh : Bool→ℝ}
     (D : ∀ t, PhysicalEndpointInverseCertificate (E t).chart.tip (Lc t) Q.R Q.S (dl t) (dh t) Q.K)
-    (C : ∀ t, Chart Q (E t).chart.tip (F t) (F₁ t) (F₂ t) (D t).Z (D t).Z₁ (sideSign t))
+    (C : ∀ t, Chart Q (E t).chart.tip (F t) (F₁ t) (F₂ t) (D t).Z (D t).Z₁ (if t then 1 else -1))
     (hChart : ∀ t, F t = fun z => Lc t (z-(E t).chart.tip))
     (hTip : ∀ t : Bool, (E t).chart.tip=cartPoint a (if t then b else -b))
     (hOut : ∀ t : Bool, (E t).o=if t then I else -I)

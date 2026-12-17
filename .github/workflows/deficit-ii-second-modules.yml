@@ -21,6 +21,10 @@ jobs:
             module: Nuttall.DeficitIIFirstModeActualNativeLowerCircleGermOfCalendar
             declarations: Nuttall.DeficitII.firstMode_actual_native_lower_circle_germ_of_calendar
 
+          - lane: B312 signed exterior ray flux on the same square edge
+            module: Nuttall.DeficitIIFirstModeActualSquareNativeRayFlux
+            declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_flux
+
     steps:
       - uses: actions/checkout@v4
         with:
