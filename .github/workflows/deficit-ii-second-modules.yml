@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B319 literal sorted square upper circle edge
-            module: Nuttall.DeficitIIFirstModeSquareUpperCircleBanksOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_banks_of_calendar
-          - lane: B320 literal sorted square lower circle edge
-            module: Nuttall.DeficitIIFirstModeSquareLowerCircleBanksOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_banks_of_calendar
+          - lane: B321 actual upper square circle trimmed signed flux
+            module: Nuttall.DeficitIIFirstModeSquareUpperCircleFluxOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_flux_of_calendar
+          - lane: B322 actual lower square circle trimmed signed flux
+            module: Nuttall.DeficitIIFirstModeSquareLowerCircleFluxOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_flux_of_calendar
 
     steps:
       - uses: actions/checkout@v4
