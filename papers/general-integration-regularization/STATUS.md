@@ -1,8 +1,18 @@
 # Ogólna teoria deficytu · stan badań
 
-**17 grudnia 2026 · po [Alfie LXXXVIII](ALFA_LXXXVIII.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
+**17 grudnia 2026 · po [Alfie C](ALFA_C.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
 
-> **Od LXXVI · trzy problemy dla $0<k<1/2$.** Oznaczamy $E_r=k(m_f(r)-2r)\log r/(2r)$. Poniżej są projekty dowodów zależne od analizy konturu w LXXIX–LXXXI. [Audyt](AUDYT_1_8.md) oddziela te przesłanki od wyników rachunkowych.
+> **Po Alfie C · trzy problemy dla szeregów, $0<k<1/2$.** Badamy $E_r=k(m_f(r)-2r)\log r/(2r)$. [XCIX](ALFA_XCIX.md) zawiera kryterium istnienia granicy w dwóch klasach, a [C](ALFA_C.md) opisuje kolejną skalę. Wyniki o rzeczywistym minimum są projektami do niezależnego audytu. Najpierw należy sprawdzić (90.3), (93.4), (95.3)–(96.4) i kontur w C §2.
+>
+> **Dodatni brzeg.** Gdy $M(r)\to B_k>0$, [XCIII](ALFA_XCIII.md) daje $E_r\to B_k$ dla wąskich grup z (80.1) i zanikiem szerokości jak w XCIII §1. [XCIX](ALFA_XCIX.md) obejmuje też dowolne odstępy w szeregu, gdy do $u=U$ mamy $\exp(o(U))$ wag. W tej klasie grupy ustala się raz regułą (99.1). W obu klasach przy $C_*>B_k$ granica istnieje dokładnie przy (99.7), przy $C_*=B_k$ zawsze.
+>
+> **Gęste środki.** Przy regularnych kosztach i prostych grupach [XCVI](ALFA_XCVI.md) rozszerza warunek $\tau/\Gamma<1/2$ do $\tau/\Gamma<1$ dla obciętego maksimum z dodatnią granicą. [XCVII](ALFA_XCVII.md)–[XCVIII](ALFA_XCVIII.md) obejmują równość 1 dla (97.1) z dowolnymi dopuszczalnymi współczynnikami okresowymi.
+>
+> **Gdy znika pierwsza poprawka.** Dla $1-2/\pi<k<1/2$ i $\Gamma\ge1/\sigma_z$ w klasach XCIX projekt [C](ALFA_C.md) daje $E_r=\max(M(r),1/\log\log r)+o(1/\log\log r)$. Przy równości (100.2) pokazuje różne stałe na drugiej skali dla tej samej wartości $\Gamma$.
+>
+> **Do potwierdzenia.** Kontrole skończone obejmują dokładną algebrę, przedziały wymierne i testy numeryczne. Pełne przejście od analizy konturu do znaku dla wszystkich dużych rzędów nie ma jeszcze niezależnej weryfikacji ani formalizacji Lean.
+>
+> **LXXVII–LXXXVIII · wcześniejsze wyniki dla $0<k<1/2$.** Oznaczamy $E_r=k(m_f(r)-2r)\log r/(2r)$. Poniżej są projekty dowodów zależne od analizy konturu w LXXIX–LXXXI. [Audyt](AUDYT_1_8.md) oddziela te przesłanki od wyników rachunkowych.
 >
 > **1. Jak silne jest kasowanie w grupie?** [LXXVIII](ALFA_LXXVIII.md) mierzy je liczbą $D_n$ z początkowych współczynników Taylora. Liczba wyrazów może rosnąć. Przy różnych znakach zakładamy $\limsup(\log N_n)/u_n<1/2$, przy zgodnych współczynnikach wystarcza ograniczenie liczności z XXXV. Nie ma minimalnego odstępu wewnątrz grupy. Pozostają założenia o jej szerokości i odległości od innych grup.
 >
@@ -30,7 +40,7 @@
 >
 > **G08 · wynik skończony.** Dla $\exp(-\exp(t^{3/2}))$ mamy [pięć certyfikatów](ALFA_XXXVIII.md#cert) przekroczenia $2r$, w tym $m_f(101)\ge206$ i $m_f(151)\ge309$. Są to dolne granice dla pojedynczej wagi. Certyfikaty minimów pełnej theta przy $k=3/2$ nadal kończą się na 218.
 >
-> **Następny krok.** Dla szeregów zbadać podciągi z $M(r)\to B_k>0$, graniczne $\tau/\Gamma=1/2$ przy $\Gamma\sigma_k>1$ i przypadek szerszych grup. Niezależnie sprawdzić LXXIX–LXXXI, drugą skalę (83.2) i (86.1)–(88.1). Dla XL.1 skontrolować wejścia XXXIX, XLV, LVI i LXIII–LXIV do (70.5) oraz uzyskać efektywny próg. Pozostaje pas (50.4).
+> **Następny krok.** Skontrolować wspólne wejścia XX.2 i XXIII oraz rozdzielenie dróg w XC i C. Zbadać nieregularne koszty przy $\tau/\Gamma=1$, wykładniczo liczne grupy z dowolnymi znakami, drugą skalę przy $k=k_c$ i podciągi z $M\to0<\limsup M$ bez (35.2). Dla XL.1 sprawdzić wejścia do (70.5) i uzyskać efektywny próg. Pozostaje pas (50.4).
 
 | Przykład | Wynik i status |
 |---|---|
@@ -42,6 +52,8 @@
 | Szeregi przy $0<k<1/2$ | [XXXV](ALFA_XXXV.md) daje $2r+O_f(r/\log r)$ przy (35.2). [XLI](ALFA_XLI.md) i [XLIV](ALFA_XLIV.md) wyznaczają stałą metody w pierwszym pasie i granicę z góry dla minimum nawet bez (35.2). Dla pełnej theta [LII](ALFA_LII.md)–[LIV](ALFA_LIV.md) dają zgodną dolną granicę do audytu. [LXI](ALFA_LXI.md) podaje warunek na podciąg wag, a [LXII](ALFA_LXII.md) przykład bez granicy drugiego współczynnika. |
 | Szeregi z parami bliskich wag | [LXXV](ALFA_LXXV.md) określa warunek wystarczający. [LXXVI](ALFA_LXXVI.md) porównuje dwa ściśle dodatnie szeregi o identycznych parametrach zaniku i jednostkowych modułach współczynników. |
 | Szeregi z grupami wag | [LXXXII](ALFA_LXXXII.md) opisuje profil, istnienie granicy i oscylacje przy lukach. [LXXXIII](ALFA_LXXXIII.md) daje dwa progi dla $k=2/5$ w (76.1), a [LXXXIV](ALFA_LXXXIV.md) pokazuje, jak rosnąca liczba zerowych momentów zmienia próg. |
+| Szeregi bez zadanych grup przy (91.5) | [XCI](ALFA_XCI.md) kontroluje kasowanie, [XCIII](ALFA_XCIII.md) daje profil, [XCIX](ALFA_XCIX.md) kryterium granicy, a [C](ALFA_C.md) porównuje skok w zerze z wkładem wag. |
+| Szeregi z gęstymi środkami | [XCVI](ALFA_XCVI.md) dopuszcza wielu konkurentów naraz. [XCVIII](ALFA_XCVIII.md) obejmuje m.in. wagi $n^{1/3}$ ze współczynnikami $(-1)^n e^{-n}$ dla $k=1/4$ w (97.1). |
 | Pełna theta przy $k=1/2,1$ | [Porównanie §3](AUDYT_1_8.md) z warunkami wcześniejszych prac. Przy $k=1/2$ różnica kosztów pary i pełnej sumy ma warunkowo współczynnik $\sqrt2\pi$ w skali $r/(\log r\,\log\log r)$. |
 
 > **Koniec G07** wymaga zgodnych oszacowań z obu stron oraz kontroli błędu dla rzeczywistej liczby całkowań w każdej objętej wynikiem klasie funkcji.
@@ -63,7 +75,7 @@
 | [G04](README.md#g04) Istnienie | Dowód do audytu przenosi znak z ogona przy warunku na rangę. Są kontrprzykłady bez tego warunku. | Zestawić dla badanych rodzin hipotezy, zakres zastosowania i przypadki wyłączone. |
 | [G05](README.md#g05) Wzrost | Konstrukcje do audytu dają m.in. $m_f(r)=2r-2$ dla klasy szeregów z G05-E1a. Inne przykłady dają wzrost ponadliniowy lub brak granicy ilorazu. | Skontrolować niezależnie współczynnik 1 z XXXII i współczynnik 2 z XXXIV–XXXV. |
 | [G06](README.md#g06) Deformacje | Liniowa granica górna z G06.1 do audytu. [XXV §1](ALFA_XXV.md) podaje warunki na sumę, stopnie, zbieżność i analityczność w zerze, [XXXII](ALFA_XXXII.md) obejmuje pojedynczą wagę przy całkowitym $k\ge2$. [XXXIV](ALFA_XXXIV.md) i [XXXV](ALFA_XXXV.md) obejmują pierwszą niecałkowitą potęgę w zerze. [XLIX](ALFA_XLIX.md) obejmuje ustalone wielomiany przy $k=1$. | Po [LI](ALFA_LI.md) zbadać kilka węzłów poruszających się jednocześnie, zwłaszcza kolizje. Uniwersalna teza o różnicy do dwóch jest fałszywa. |
-| **[G07](README.md#g07) Deficyt** | [XVIII](ALFA_XVIII.md)–[XXV](ALFA_XXV.md) zawierają projekt H1–H3 i porównania dwóch wag. [XXXIX](ALFA_XXXIX.md)–[LI](ALFA_LI.md) dodają znak dla jednej wagi przy całkowitym $k\ge2$, małe potęgi, wielomiany przy $k=1$ i częstości. [LIV](ALFA_LIV.md) i [LVIII](ALFA_LVIII.md)–[LIX](ALFA_LIX.md) zawierają projekty dwustronne dla dwóch głównych przykładów. [LX](ALFA_LX.md)–[LXVI](ALFA_LXVI.md) rozszerzają oba zakresy. [LXVII](ALFA_LXVII.md)–[LXXVI](ALFA_LXXVI.md) dodają kryterium znaków, wybór poziomów, częstości i wpływ bliskich par. [LXXVII](ALFA_LXXVII.md)–[LXXXVIII](ALFA_LXXXVIII.md) dodają profil grup, stałą po przekroczeniu (76.2) i kolejne wyrazy. | Niezależny audyt, efektywność, dodatni brzeg profilu i szersze grupy. |
+| **[G07](README.md#g07) Deficyt** | [XVIII](ALFA_XVIII.md)–[XXV](ALFA_XXV.md) zawierają projekt H1–H3 i porównania dwóch wag. [XXXIX](ALFA_XXXIX.md)–[LI](ALFA_LI.md) dodają znak dla jednej wagi przy całkowitym $k\ge2$, małe potęgi, wielomiany przy $k=1$ i częstości. [LIV](ALFA_LIV.md) i [LVIII](ALFA_LVIII.md)–[LIX](ALFA_LIX.md) zawierają projekty dwustronne dla dwóch głównych przykładów. [LX](ALFA_LX.md)–[LXVI](ALFA_LXVI.md) rozszerzają oba zakresy. [LXVII](ALFA_LXVII.md)–[LXXVI](ALFA_LXXVI.md) dodają kryterium znaków, wybór poziomów, częstości i wpływ bliskich par. [LXXVII](ALFA_LXXVII.md)–[LXXXVIII](ALFA_LXXXVIII.md) dodają profil grup, stałą po przekroczeniu (76.2) i kolejne wyrazy. [LXXXIX](ALFA_LXXXIX.md)–[C](ALFA_C.md) obejmują dodatni brzeg, szersze klasy rozstawu i drugą skalę zerowego profilu granicznego. | Niezależny audyt, efektywność i przypadki spoza (91.5), (96.2), (97.1) oraz XCIX. |
 | [G08](README.md#g08) Minima | Certyfikaty dla theta i przykładów spoza niej, w tym (27.8), [XXXVIII §6](ALFA_XXXVIII.md#cert) oraz [XLVIII](ALFA_XLVIII.md) i [LV](ALFA_LV.md) dla pojedynczych wag. Dla $\alpha=3/2$ od 219 do 230 mamy tylko dolne granice. | Ujednolicić odtwarzanie certyfikatów i test zgodności z [R5](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean). |
 | [G09](README.md#g09) Audyt i Lean | Są testy algebraiczne i przedziałowe oraz wykazy zależności w notatkach. | Nadać twierdzeniom wspólne identyfikatory, powiązać źródła i testy. Formalizację tej teorii zacząć od G00.1 i G02.1. |
 | [G10](README.md#g10) Publikacja | Wstępne porównania z literaturą. | Dokończyć przegląd i złożyć tekst według twierdzeń, z osobną listą ograniczeń. |
@@ -77,13 +89,13 @@
 | Nr | Postęp | Otwarte zadanie |
 |---|---|---|
 | 1 | [LV](ALFA_LV.md) potwierdza skończone znaki. Po LXIII–LXVI w XL.1 dochodzi [wypukłość](ALFA_LXXI.md) i [wybór pary w zerze](ALFA_LXXIV.md). | Znak w (56.2), rozdzielenie (64.5), błędy z pochodnymi w (70.5) oraz próg początkowy. |
-| 2 | [XLI](ALFA_XLI.md) obejmuje sumy skończone. Po LIV, LX–LXII i LXXV–LXXVI projekt [LXXXIII](ALFA_LXXXIII.md) określa stałą dla wszystkich $\gamma>0$ w (76.1). [LXXVIII](ALFA_LXXVIII.md) i [LXXXIV](ALFA_LXXXIV.md) dopuszczają rosnące grupy. | Skontrolować kontur (79.1), wybór w LXXX, znak w LXXXI i (83.2). Rozszerzyć warunki szerokości i odstępu między grupami. |
+| 2 | [XLI](ALFA_XLI.md) obejmuje sumy skończone. Po LIV, LX–LXII i LXXV–LXXVI projekt [LXXXIII](ALFA_LXXXIII.md) określa stałą dla wszystkich $\gamma>0$ w (76.1). [LXXVIII](ALFA_LXXVIII.md) i [LXXXIV](ALFA_LXXXIV.md) dopuszczają rosnące grupy. [XCIII](ALFA_XCIII.md) daje dodatni brzeg, [XCVI](ALFA_XCVI.md) i [XCVIII](ALFA_XCVIII.md) rozszerzają rozstaw. | Sprawdzić (90.3), (93.4), (96.4) i (98.2). Zbadać $\tau/\Gamma=1$ przy nieregularnych kosztach i znakach. |
 | 3 | [XLII](ALFA_XLII.md) daje test (42.9) w podklasie. [XLIX](ALFA_XLIX.md) obejmuje ustalone węzły dowolnych krotności, w tym sprzężone. [LI](ALFA_LI.md) dopuszcza jeden ruchomy węzeł przy pozostałych wyjątkowych. | Skontrolować (49.10)–(49.12) i (51.4). Zbadać wspólny ruch kilku węzłów. |
-| 4 | [Wzór A](AUDYT_1_8.md), [XLVII](ALFA_XLVII.md) i [L](ALFA_L.md) dają wspólny opis, a przy zbliżeniu progów regułę (50.2) z fazą i parzystością. [LXXXII](ALFA_LXXXII.md) i [LXXXVI](ALFA_LXXXVI.md) wyznaczają profil i dokładniejszy próg dla szeregów. | Rozstrzygnąć pas błędu w (50.4). Zbadać brzeg $M(r)\to B_k>0$. |
-| 5 | [Porównanie §2](AUDYT_1_8.md) rozdziela wpływ ogona, liczby wag, ich parametrów i analityczności w zerze. [XLVII §5](ALFA_XLVII.md) wyznacza ruchome przecięcie progów. [LI §3](ALFA_LI.md) wyznacza wpływ tempa zmiany węzła na koszt. [LXXXII](ALFA_LXXXII.md) daje warunek konieczny i wystarczający (82.3) przy $C_*>B_k$. | Warunki konieczne dla szerszej klasy i wagi zależne od rzędu. |
+| 4 | [Wzór A](AUDYT_1_8.md), [XLVII](ALFA_XLVII.md) i [L](ALFA_L.md) dają wspólny opis, a przy zbliżeniu progów regułę (50.2) z fazą i parzystością. [LXXXII](ALFA_LXXXII.md) i [LXXXVI](ALFA_LXXXVI.md) wyznaczają profil i dokładniejszy próg dla szeregów. [C](ALFA_C.md) daje maksimum dwóch poprawek w (100.1). | Rozstrzygnąć pas (50.4) i drugą skalę dla $k=k_c$. |
+| 5 | [Porównanie §2](AUDYT_1_8.md) rozdziela wpływ ogona, liczby wag, ich parametrów i analityczności w zerze. [XLVII §5](ALFA_XLVII.md) wyznacza ruchome przecięcie progów. [LI §3](ALFA_LI.md) wyznacza wpływ tempa zmiany węzła na koszt. [LXXXII](ALFA_LXXXII.md) daje warunek konieczny i wystarczający (82.3) przy $C_*>B_k$. [XCIX](ALFA_XCIX.md) rozszerza kryterium i usuwa (35.2) przy rozstrzyganiu istnienia granicy. | Szersze klasy gęstych grup, zmienne wagi i granica dolna przy $M\to0$ na podciągu bez (35.2). |
 | 6 | [Porównanie §3](AUDYT_1_8.md) obejmuje XV, Nuttalla i Srę. Sprawdzono składanie obu nierówności etapu 72 oraz zależności etapu 100. [XLIX](ALFA_XLIX.md) odzyskuje główne wyrazy XV.1 inną drogą. | Niezależna kontrola założeń obu wcześniejszych prac, zwłaszcza §§4–20 etapu 72. |
 | 7 | [XLIII](ALFA_XLIII.md) i [XLVI](ALFA_XLVI.md) dają częstości, powtórzenia i rozkład wspólny dla każdego ustalonego $B>0$ w XXV. [LXXII](ALFA_LXXII.md) i [LXXIII](ALFA_LXXIII.md) opisują częstości w XL.1. [LXXXVII](ALFA_LXXXVII.md) daje rozkład oscylacji w (76.1) z wagą $1/r$. | Częstości wyjątków w [L](ALFA_L.md), efektywne stałe w błędzie oraz odstęp wag zależny od rzędu. |
-| 8 | [Kontrole wewnętrzne](AUDYT_1_8.md), w tym [LXVIII](ALFA_LXVIII.md) i [LXIX](ALFA_LXIX.md). Lokalnie przeszło 31 skryptów Pythona i generator C++. | **Niezależna recenzja pozostaje otwarta.** Priorytet mają XX.2 i XXIII, geometria XXXIX i XLV, przesunięcie (70.1), a dla szeregów LIII, LXI, LXXV–LXXVI, LXXIX–LXXXI, LXXXIII i LXXXVI–LXXXVIII. |
+| 8 | [Kontrole wewnętrzne](AUDYT_1_8.md), w tym [LXVIII](ALFA_LXVIII.md) i [LXIX](ALFA_LXIX.md). Lokalnie przeszło 36 skryptów Pythona i generator C++. | **Niezależna recenzja pozostaje otwarta.** Priorytet mają XX.2 i XXIII, geometria XXXIX i XLV, przesunięcie (70.1), a dla szeregów LIII, LXI, LXXV–LXXVI, LXXIX–LXXXI, LXXXIII i LXXXVI–LXXXVIII oraz XC, XCIII, XCVI i C. |
 
 ### Historia kroków G07
 
@@ -136,8 +148,11 @@ Zaznaczenie oznacza wykonanie opisanej czynności. Przygotowanie dowodu warunkow
 - [x] **Grupy i koszt.** [LXXVII](ALFA_LXXVII.md)–[LXXXI](ALFA_LXXXI.md) wyprowadzają profil oraz proponują przejście od niego do minimum.
 - [x] **Klasyfikacja w klasie LXXXII.** [LXXXII](ALFA_LXXXII.md)–[LXXXV](ALFA_LXXXV.md) zawierają kryterium, stałą dla (76.1), skalę po jej zaniku i przykłady.
 - [x] **Dalsze wyrazy.** [LXXXVI](ALFA_LXXXVI.md)–[LXXXVIII](ALFA_LXXXVIII.md) podają dokładniejszy próg poza brzegiem oraz rozwinięcie dla par z dodatnią granicą.
-- [ ] **Zakres profilu.** Podciągi z $M(r)\to B_k>0$, graniczny odstęp w (85.1) przy obciętym maksimum i szersze grupy.
-- [ ] **Niezależna weryfikacja XVIII–LXXXVIII.** Sprawdzić dowody na rzeczywistych drogach według listy niżej. Zaznaczyć poprawki i ich wpływ na każdy wniosek.
+- [x] **Dodatni brzeg.** [LXXXIX](ALFA_LXXXIX.md)–[XCIII](ALFA_XCIII.md) podają projekt (93.1) także dla $c=B_k>0$. W klasie (91.5) odstępy mogą być dowolnie małe.
+- [x] **Rozstaw z (85.1).** [XCIV](ALFA_XCIV.md)–[XCVI](ALFA_XCVI.md) obejmują wcześniejszy przypadek $\tau/\Gamma=1/2$ i rozszerzają zakres. [XCVII](ALFA_XCVII.md)–[XCVIII](ALFA_XCVIII.md) dają rodzinę z $\tau/\Gamma=1$.
+- [x] **Granica i kolejna skala.** [XCIX](ALFA_XCIX.md) ustala grupy bez znajomości rzędu i rozstrzyga istnienie granicy w podanych klasach. [C](ALFA_C.md) proponuje (100.1)–(100.2).
+- [ ] **Zakres profilu.** Granica $\tau/\Gamma=1$ poza (97.1), dowolne współczynniki w gęstych grupach, druga skala przy $k_c$ i nieregularne podciągi zerowe bez (35.2).
+- [ ] **Niezależna weryfikacja XVIII–C.** Sprawdzić dowody na rzeczywistych drogach według listy niżej. Zaznaczyć poprawki i ich wpływ na każdy wniosek.
 
 <a name="audyt"></a>
 ## Zależności i niezależny audyt G07
@@ -187,8 +202,12 @@ Zaznaczenia powyżej dotyczą zapisania argumentów. Każdy z poniższych punkt�
 | [LXXVII](ALFA_LXXVII.md)–[LXXXI](ALFA_LXXXI.md), znak pochodnej przy stałej wadze, reszta (78.6), przedłużony kontur, rozdzielenie progów (80.4), unikanie zer (80.6) i wybór całkowitego rzędu. | (82.1)–(82.3) i (83.1) korzystają z wcześniejszych oszacowań LII–LIII i przejścia od znaku do minimum. Sama rekurencja (78.4) nie wymaga tych oszacowań. |
 | [LXXXII](ALFA_LXXXII.md)–[LXXXV](ALFA_LXXXV.md), wybór podciągu, wzrost po połączeniu par, zapas na drugim progu i sumowanie bliskich środków. | (83.2) wymaga dodatkowo XXXVI–XXXVIII. (85.1) dotyczy osobnego rozszerzenia. Nie używamy go do wyznaczenia stałej par. |
 | [LXXXVI](ALFA_LXXXVI.md)–[LXXXVIII](ALFA_LXXXVIII.md), malejące okno czasu, rozwinięcie maksimum po indeksach całkowitych, druga pochodna działania i ruch siodła. | Zależność (87.2) od (86.1) i wzoru (88.1) na stałą. Ewentualna luka na tym etapie nie unieważnia wyprowadzenia (83.1). |
+| [LXXXIX](ALFA_LXXXIX.md)–[XCIII](ALFA_XCIII.md), przedłużenie (89.3), odcięcie w $x_\natural$, powrót (90.3), projekcja (91.2), dobór czasu (92.5) i dokładność $o(\beta^2)$ w (93.4). | Dodatni brzeg w (93.1) i profil przy dowolnych odstępach w (91.5) zależą od XX.2, XXIII i XC. Projekcja algebraiczna ma osobny dowód. |
+| [XCIV](ALFA_XCIV.md)–[XCVI](ALFA_XCVI.md), osłona obwiedni, niezerowa pochodna w (95.4), uśrednienie faz i oszacowanie wyznacznika ze zsumowanymi masami. | (96.2) używa LXXXV §1–2, LIII i LXXIX. Nie korzysta z konturu XC ani z (93.1). |
+| [XCVII](ALFA_XCVII.md)–[XCVIII](ALFA_XCVIII.md), dopasowanie pochodnej fazy modulo $2\pi$ i suma Gaussa z (98.2). | Równość 1 dla (97.1) wykorzystuje (95.2), argument po zaokrągleniu z XCVI i LIII, bez (95.7). |
+| [XCIX](ALFA_XCIX.md)–[C](ALFA_C.md), porównanie dwóch podziałów, całkowitość po połączeniu grup, pion w $U_-$ oraz porównanie ze skokiem i (38.7). | (99.6)–(99.7) zależą od (93.1) i LXXVII. (100.1) używa dodatkowo XXXVI–XXXVIII i własnego rozdzielenia w C §2. |
 
-**Odtwarzanie kontroli.** W katalogu tej strony uruchomić polecenia w Pythonie 3 bez opcji optymalizacji. Do pierwszych trzech potrzebne są mpmath i SymPy. Czwarty i szósty wymagają mpmath, siódmy SymPy. Piąty używa tylko liczb całkowitych. Ósmy korzysta z mpmath do zaproponowania mnożnika i sprawdza nierówności w arytmetyce całkowitej. Dziewiąty i dziesiąty wymagają mpmath. Dziesiąty importuje moduł ósmego. Jedenasty korzysta z mpmath i biblioteki standardowej. Dwunasty wymaga mpmath oraz SymPy, trzynasty mpmath. Czternasty wymaga mpmath, piętnasty SymPy i mpmath, szesnasty mpmath oraz pliku trzynastego w tym samym katalogu. Siedemnasty wymaga wyłącznie biblioteki standardowej. Testy LII–LIV, LVI–LIX i LXIII–LXVI wymagają mpmath, testy LX–LXII, LXVII–LXIX i LXX–LXXIV wymagają mpmath i SymPy, test LXXV–LXXVI wymaga mpmath. Do [LV](ALFA_LV.md) potrzebne są również C++17, OpenMP, GMP i GMPXX. Ostatnie trzy polecenia należy wykonać w kolejności z listy, korzystając ze świeżo obliczonych przedziałów. Wśród sześciu nowych skryptów LXXVII–LXXXVIII test rekurencji i weryfikator LXXXII wymagają tylko biblioteki standardowej. Pozostałe wymagają mpmath. Plik check_alfa_lxxvii_lxxx.py musi być w tym samym katalogu.
+**Odtwarzanie kontroli.** W katalogu tej strony uruchomić polecenia w Pythonie 3 bez opcji optymalizacji. Do pierwszych trzech potrzebne są mpmath i SymPy. Czwarty i szósty wymagają mpmath, siódmy SymPy. Piąty używa tylko liczb całkowitych. Ósmy korzysta z mpmath do zaproponowania mnożnika i sprawdza nierówności w arytmetyce całkowitej. Dziewiąty i dziesiąty wymagają mpmath. Dziesiąty importuje moduł ósmego. Jedenasty korzysta z mpmath i biblioteki standardowej. Dwunasty wymaga mpmath oraz SymPy, trzynasty mpmath. Czternasty wymaga mpmath, piętnasty SymPy i mpmath, szesnasty mpmath oraz pliku trzynastego w tym samym katalogu. Siedemnasty wymaga wyłącznie biblioteki standardowej. Testy LII–LIV, LVI–LIX i LXIII–LXVI wymagają mpmath, testy LX–LXII, LXVII–LXIX i LXX–LXXIV wymagają mpmath i SymPy, test LXXV–LXXVI wymaga mpmath. Do [LV](ALFA_LV.md) potrzebne są również C++17, OpenMP, GMP i GMPXX. Ostatnie trzy polecenia należy wykonać w kolejności z listy, korzystając ze świeżo obliczonych przedziałów. Wśród sześciu nowych skryptów LXXVII–LXXXVIII test rekurencji i weryfikator LXXXII wymagają tylko biblioteki standardowej. Pozostałe wymagają mpmath. Plik check_alfa_lxxvii_lxxx.py musi być w tym samym katalogu. Wśród testów LXXXIX–C skrypty dla konturu XC i sumy XCVIII wymagają NumPy. Test XCIV–XCVI korzysta z mpmath i modułu LXXVII–LXXX. XCI i C używają tylko biblioteki standardowej oraz w przypadku C weryfikatora LXXXII.
 
 ~~~bash
 python3 check_alfa_xviii.py
@@ -221,6 +240,11 @@ python3 check_alfa_lxxxi_lxxxv.py
 python3 verify_alfa_lxxxii.py
 python3 check_alfa_lxxxvi_lxxxvii.py
 python3 check_alfa_lxxxviii.py
+python3 check_alfa_lxxxix_xc.py
+python3 check_alfa_xci.py
+python3 check_alfa_xciv_xcvi.py
+python3 check_alfa_xcvii_xcviii.py
+python3 check_alfa_c.py
 g++ -O3 -std=c++17 -fopenmp moments_lv.cpp -lgmpxx -lgmp -o moments_lv
 ./moments_lv > moments_lv.tmp
 python3 verify_alfa_lv.py
@@ -250,7 +274,9 @@ Dziewiąty sprawdza rachunek luki, orientację skoku na modelu z oboma znakami i
 
 [Weryfikator LXXXII](verify_alfa_lxxxii.py) zamyka na liczbach wymiernych przedziały z (82.5) i progi LXXXIII. [Test LXXXVIII](check_alfa_lxxxviii.py) porównuje dwie reprezentacje drugiego wyrazu działania dla czterech par parametrów. To kontrola numeryczna.
 
-**Lokalnie przeszło 31 skryptów Pythona i obliczenie przedziałów w C++.** Niezależna kontrola analizy asymptotycznej i formalizacja pozostają otwarte.
+[Kontur XC](check_alfa_lxxxix_xc.py) sprawdza numerycznie 54 siodła dla dokładnego potencjału. [Projekcja XCI](check_alfa_xci.py) działa na liczbach wymiernych. [Test XCIV–XCVI](check_alfa_xciv_xcvi.py) kontroluje pochodne, średnie faz i wykładniki błędów. [Suma XCVIII](check_alfa_xcvii_xcviii.py) obejmuje 90 modeli rezonansu. [Weryfikator C](check_alfa_c.py) potwierdza przedziały parametrów w przykładzie (100.2).
+
+**Lokalnie przeszło 36 skryptów Pythona i obliczenie przedziałów w C++.** Niezależna kontrola analizy asymptotycznej i formalizacja pozostają otwarte.
 
 <a name="koniec"></a>
 ## Kiedy kończymy
@@ -269,7 +295,7 @@ Dziewiąty sprawdza rachunek luki, orientację skoku na modelu z oboma znakami i
 <details>
 <summary><strong>Wyniki kontrolne i źródła do audytu</strong></summary>
 
-W PR #241 są plan, mapa oraz Alfy XVIII–LXXXVIII z testami. Części do XVII włącznie są odrębnymi notatkami projektu.
+W PR #241 są plan, mapa oraz Alfy XVIII–C z testami. Części do XVII włącznie są odrębnymi notatkami projektu.
 
 | Źródło | Co odszukać |
 |---|---|
@@ -314,6 +340,11 @@ W PR #241 są plan, mapa oraz Alfy XVIII–LXXXVIII z testami. Części do XVII 
 | [LXXXII](ALFA_LXXXII.md), [LXXXIII](ALFA_LXXXIII.md) · [Weryfikator](verify_alfa_lxxxii.py) | Klasyfikacja, oscylacje i dwa progi przy przeciwnych znakach. |
 | [LXXXIV](ALFA_LXXXIV.md), [LXXXV](ALFA_LXXXV.md) · [Testy](check_alfa_lxxxi_lxxxv.py) | Grupy rosnące i gęstsze środki. |
 | [LXXXVI](ALFA_LXXXVI.md), [LXXXVII](ALFA_LXXXVII.md), [LXXXVIII](ALFA_LXXXVIII.md) · [Test maksimum](check_alfa_lxxxvi_lxxxvii.py) · [Test całek](check_alfa_lxxxviii.py) | Dokładniejszy próg, rozkład oscylacji i jawna stała. |
+| [LXXXIX](ALFA_LXXXIX.md), [XC](ALFA_XC.md) · [Test](check_alfa_lxxxix_xc.py) | Próg przy końcu łuku i rozdzielenie drogi. |
+| [XCI](ALFA_XCI.md), [XCII](ALFA_XCII.md), [XCIII](ALFA_XCIII.md) · [Test](check_alfa_xci.py) | Rozdzielanie danych grup, wybór czasu i dodatni brzeg. |
+| [XCIV](ALFA_XCIV.md), [XCV](ALFA_XCV.md), [XCVI](ALFA_XCVI.md) · [Test](check_alfa_xciv_xcvi.py) | Skupienie konkurentów i uśrednianie faz dla gęstych środków. |
+| [XCVII](ALFA_XCVII.md), [XCVIII](ALFA_XCVIII.md) · [Test](check_alfa_xcvii_xcviii.py) | Rezonans i suma Gaussa przy granicznym rozstawie. |
+| [XCIX](ALFA_XCIX.md), [C](ALFA_C.md) · [Test](check_alfa_c.py) | Klasyfikacja i maksimum dwóch poprawek po zaniku granicy. |
 
 **Punkt do kontroli.** W tabeli 1–218 jest 6 trójek na 22 maksymalne bloki powtórzeń. Warunkowa granica z XVII, tw. 3a, odtworzona w XLIII §3, wynosi około 85,15%. Nie znamy rzędu, od którego błąd przybliżenia jest mały.
 

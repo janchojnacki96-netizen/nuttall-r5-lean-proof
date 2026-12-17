@@ -354,7 +354,7 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[LXXXVIII](ALFA_LXXXVIII.md) wskazują następujące skale przy ustalonych lub wskazanych zmiennych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[C](ALFA_C.md) wskazują następujące skale przy ustalonych lub wskazanych zmiennych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
@@ -372,6 +372,9 @@ Badamy w kolejności:
 | Pary wag przy $0<k<1/2$ | [LXXV](ALFA_LXXV.md) dopuszcza dowolnie bliskie pary zgodnych jednomianów tego samego stopnia pod warunkiem oddzielenia od innych wag i osłony współczynnika. [LXXVI](ALFA_LXXVI.md) wyznacza próg kasowania w (76.1). [LXXXIII](ALFA_LXXXIII.md) wyznacza w projekcie stałą także po przekroczeniu progu i nową skalę po jej zaniku. |
 | Wąskie grupy wag przy $0<k<1/2$ | [LXXVII](ALFA_LXXVII.md)–[LXXXII](ALFA_LXXXII.md) opisują wpływ rozkładu środków i kasowania wewnątrz grup na minimum. (82.3) jest kryterium istnienia granicy przy $C_*>B_k$. [LXXXIV](ALFA_LXXXIV.md) i [LXXXV](ALFA_LXXXV.md) podają przykłady rosnących grup i osobne rozszerzenie dla gęstszych środków. |
 | Dokładność dla szeregów | Przy zapasie nad $B_k$ i w klasie [LXXXVI](ALFA_LXXXVI.md) próg z dokładnych działań daje błąd $O(r^{1-\delta})$. Dla par z (76.1) z dodatnią granicą [LXXXVII](ALFA_LXXXVII.md)–[LXXXVIII](ALFA_LXXXVIII.md) podają rozwinięcie przez wyrazy rzędu $r/\log^2 r$. |
+| Dodatni brzeg i dowolnie bliskie wagi przy (91.5) | [LXXXIX](ALFA_LXXXIX.md)–[XCIII](ALFA_XCIII.md) obejmują $M(r)\to B_k>0$. [XCIX](ALFA_XCIX.md) podaje stały podział wag i kryterium granicy w dwóch klasach, bez dodatkowego założenia (35.2) do samej klasyfikacji. |
+| Gęste środki i regularny koszt | [XCIV](ALFA_XCIV.md)–[XCVI](ALFA_XCVI.md) dają (96.2) przez uśrednianie faz. [XCVII](ALFA_XCVII.md)–[XCVIII](ALFA_XCVIII.md) obejmują przypadek graniczny dla (97.1) z okresowymi współczynnikami. |
+| Zanik granicy w klasach XCIX | Przy $1-2/\pi<k<1/2$ oraz $\Gamma\ge1/\sigma_z$ projekt [C](ALFA_C.md) porównuje skok w zerze z wkładem wag. W (100.2) stałe 1 i 2 na drugiej skali występują dla tej samej wartości $\Gamma$. |
 | Pierwsza niecałkowita potęga w zerze, warunki [XXXVI §1](ALFA_XXXVI.md) | Dla szeregów z $k\ge1/2$ i sum skończonych z $k>1-2/\pi$ projekt [XXXVIII (38.1)](ALFA_XXXVIII.md) daje $m_f(r)-2r\sim(2/k)r/(\log r\,\log\log r)$. Próg (38.7) uwzględnia parzystość rozmiaru. |
 | Dwa pierwsze składniki theta i pełna suma, $k>1/2$, $2k\notin\mathbb Z$ | Różnica minimów pary i pełnej sumy jest asymptotycznie równa $k\log r/\log\log r$ przez (38.9). |
 | Co najmniej dwa składniki z XXV | $C_f=2$, deficyt ma główny wyraz $(2+\pi(k-1))r/(k\log r)$. Równanie (25.6) z (25.1) daje dokładność $O_F(1)$. |

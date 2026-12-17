@@ -1,4 +1,4 @@
-# Ogólna teoria deficytu · punkty 1–8 po Alfie LXXXVIII
+# Ogólna teoria deficytu · punkty 1–8 po Alfie C
 
 17 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Kontrole XXXIX–XLIII](check_alfa_xxxix_xliii.py) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py) · [Kontrole XLVII](check_alfa_xlvii.py) · [Nowe kontrole XLVIII–LXVI](STATUS.md#audyt)
 
@@ -26,6 +26,9 @@ W klasach [G06](README.md#g06) rozpatrujemy $F(v)=e^{cv}\sum_j P_j(e^{b_0v})\exp
 | Grupy z (78.1), (80.1) i warunkami szerokości z [LXXXII](ALFA_LXXXII.md) | $E_r=M(r)+o(1)$ przy $\liminf M>B_k$ lub przy $B_k=0$ i (35.2) | Dla $C_*>B_k$ granica istnieje dokładnie przy (82.3). Potrzebny jest podciąg dostatecznie gęstych środków z kontrolowanym $D_n$. |
 | Przeciwne znaki w (76.1) | [LXXXIII](ALFA_LXXXIII.md) proponuje $\lim E_r=\max(0,R_k(\min(\sigma_k,1/\gamma)))$ | W przypadku zaniku dla $k>1-2/\pi$ dodatkowe przesłanki dają (83.2). Przy dodatniej granicy [LXXXVII](ALFA_LXXXVII.md) daje kolejny wyraz z oscylacją po przekroczeniu pierwszego progu. |
 | Rosnące grupy i gęstsze środki | [LXXXIV](ALFA_LXXXIV.md) zastępuje $\gamma$ przez $\gamma+\lambda$ w przykładzie dwumianowym. [LXXXV](ALFA_LXXXV.md) daje granicę przy (85.1) i wskazanych tam ograniczeniach. | Przypadek LXXXV wymaga regularnego kosztu i ograniczonego rzędu różnic lub stopnia jednomianów. Nie łączymy automatycznie tych rozszerzeń. |
+| Dwie klasy [XCIX](ALFA_XCIX.md), $0<k<1/2$ | $\limsup E_r=C_*$ i kryterium (99.7) przy $C_*>B_k$. Gdy $C_*=B_k$, zawsze $E_r\to B_k$. | Klasa XCIII z (80.1) i dostatecznie wąskimi grupami lub klasa (91.5) bez założeń o odstępach. Istnienie granicy można rozstrzygać bez (35.2). |
+| Regularne koszty, jednomiany lub różnice dzielone ograniczonego rzędu | [XCVI](ALFA_XCVI.md) rozszerza (85.1) do (96.2). [XCVIII](ALFA_XCVIII.md) obejmuje też $\tau/\Gamma=1$ dla (97.1). | Przy obciętym maksimum i $C_*>0$ wystarcza $\tau/\Gamma<1$. Równość w przykładzie wymaga argumentu dla okresowych współczynników. |
+| Zanik poprawki w klasach XCIX, $k_c<k<1/2$ i $\Gamma\ge1/\sigma_z$ | [C](ALFA_C.md) daje $E_r=\max(M(r),1/\log\log r)+o(1/\log\log r)$. | W (100.2) przy tej samej wartości $\Gamma$ następna stała zależy od dalszego wyrazu w koszcie kasowania. |
 
 Dla pełnej theta parzystość usuwa wyraz niecałkowity przy $2k\in\mathbb Z$. Dla pary theta pochodna po $v$ w zerze jest dodatnia. W szczególności pełne przypadki $k=1$ i $k=1/2$ wchodzą przez osobne argumenty z §3. Współczynnik $C_f$ może nie istnieć poza objętymi klasami, zob. [G05](README.md#g05).
 
@@ -139,6 +142,11 @@ Ta różnica wynika z zaniku niecałkowitych potęg dla pełnej sumy. Wzór (38.
 | [LXXVII–LXXX](check_alfa_lxxvii_lxxx.py) i [rekurencja](check_alfa_lxxviii.py) | 1368 kontroli pochodnych i progów, 228 konfiguracji konturu, 120 oszacowań iloczynu. Dokładne rachunki dla 504 współczynników i 48 siatek do 24 kolejnych skasowań. | Sprawdzić (78.6) przy rosnącej liczbie wag, rzeczywisty kontur LXXIX oraz jednostajność (80.4) i (80.6). |
 | [LXXXI–LXXXV](check_alfa_lxxxi_lxxxv.py) i [przedziały wymierne](verify_alfa_lxxxii.py) | 596 luk geometrycznych, 30 profili, 9 porównań nachyleń, 100 porównań znaków i 4 sumy. Wymierne przedziały z (82.5), znak dla $k=9/20$ i progi dla $k=2/5$. | Sprawdzić znak całki po wyborze rzędu, dobór podciągu w (82.3), zapas w (83.2) przy równości i sumowanie w (85.1). |
 | [LXXXVI–LXXXVII](check_alfa_lxxxvi_lxxxvii.py) i [LXXXVIII](check_alfa_lxxxviii.py) | Maksimum po indeksach całkowitych, cztery rozwinięcia modelowe oraz cztery porównania dwóch reprezentacji stałej z (88.1). | Skontrolować malejące okno czasu w (86.1), błąd po maksymalizacji i ruch siodła w drugiej pochodnej. Modelowe rozwinięcia i kwadratury to testy numeryczne. |
+| [LXXXIX–XC](check_alfa_lxxxix_xc.py) | 54 siodła przy dwóch rozdzielczościach obwodu, 1566 oszacowań skośnego odcinka i 162 porównania na pionie. Numeryka na dokładnym potencjale. | Jednostajność (90.2)–(90.3), rozdzielenie w $x_\natural$, osłona ogona i jądro na wyjściu odniesienia. |
+| [XCI–XCIII](check_alfa_xci.py) | 252 dokładne projekcje danych pochodnych do odstępów $10^{-120}$ i 20 rzędów kasowania. | (91.2) przy rosnącej liczbie węzłów, odwrócenie argumentu w (92.5), błąd $o(\beta^2)$ w (93.4). |
+| [XCIV–XCVI](check_alfa_xciv_xcvi.py) | 16 testów ruchu progu i fazy, 12 średnich z pełnym kasowaniem w jednym czasie i 499 wymiernych wyborów wykładnika odstępów. | Jednostajność krzywej (95.3), błąd względny po zaokrągleniu i kolejność użycia jądra w XCVI §3. |
+| [XCVII–XCVIII](check_alfa_xcvii_xcviii.py) | 90 modeli z różnymi okresami i znakami. Porównanie całki z sumami dla fazy kwadratowej i logarytmicznej. | Dokładne nachylenie w (97.6) i powrót z sumy modelowej do rzeczywistych wyznaczników. |
+| [XCIX–C](check_alfa_c.py) | Wymierne przedziały pochodnej $R_k'(\sigma_z)$ i parametru dającego stałą 2 dla $k=2/5,9/20$. | (99.2) na drugiej skali, rozdzielenie szeregu w $U_-$ i zastosowanie (38.7) w obecności kart. |
 
 W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczniku potęg $A=-d/dt$, również ponad poziomem całkowania. Zamiana wszystkich pochodnych na te potęgi zachowuje wyznacznik przez znaki wierszy i kolumn. Mieszanie konwencji po obu stronach tego poziomu dawało w pierwszym uruchomieniu fałszywe zero dla $m=1,j=2$. Poprawiony test porównuje także ujemne niecałkowite węzły przez kontynuację funkcji gamma. Arytmetyka dokładna dotyczy porównań całkowitych i wymiernych, pozostałe nowe kontrole są diagnostyczne.
 
@@ -148,11 +156,13 @@ W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczn
 
 **Zależności po LXXVI.** Rekurencja grup i obliczenia wymierne w [LXXXII](ALFA_LXXXII.md) mają osobne uzasadnienia. Użycie profilu do wyznaczenia minimum zależy od [LXXIX](ALFA_LXXIX.md)–[LXXXI](ALFA_LXXXI.md), w szczególności od przeniesienia wcześniejszych oszacowań na szerszy kontur. W miejscu zaniku poprawki (83.2) wymaga dodatkowo XXXVI–XXXVIII. Dalsze rozwinięcie (87.2) korzysta z (86.1) i stałej obliczonej w (88.1). Podstawowa granica (83.1) ich nie wymaga.
 
+**Zależności po LXXXVIII.** [XCIII](ALFA_XCIII.md) wymaga XC i wcześniejszych XX.2 oraz XXIII. [XCVI](ALFA_XCVI.md) i przykład (97.1) korzystają z LIII i LXXIX poza końcem, więc nie potrzebują konturu XC. Algebra XCI i argument o całkowitości w XCIX §2 nie używają analizy wyznaczników. Druga skala w [C](ALFA_C.md) korzysta z osobnego rozdzielenia szeregu i powrotu do skoku z XXXVII–XXXVIII. Ewentualna luka w tym ostatnim przejściu pozostawia osobne wyprowadzenie kryterium (99.7).
+
 ## 5. Co zamknie pozostałe pytania
 
 1. **Jedna waga, całkowite $k\ge2$.** Skontrolować [LXIII](ALFA_LXIII.md)–[LXV](ALFA_LXV.md) i [LXVIII](ALFA_LXVIII.md)–[LXX](ALFA_LXX.md) na dokładnym potencjale. Wyznaczyć rząd początkowy testu LXXIV i rozstrzygać zera w pasie błędu.
-2. **Szereg i $0<k<1/2$.** Ustalić dolną granicę przy $M(r)\to B_k>0$. Zbadać szersze grupy i graniczne $\tau/\Gamma=1/2$ przy $\Gamma\sigma_k>1$ w [LXXXV](ALFA_LXXXV.md).
+2. **Szereg i $0<k<1/2$.** Zbadać równość $\tau/\Gamma=1$ przy nieregularnych kosztach i znakach, grupy o rosnącym rzędzie przy gęstych środkach, drugą skalę przy $k=k_c$ i zerowe podciągi z dodatnią granicą górną bez (35.2).
 3. **Wielomiany.** Po [XLIX](ALFA_XLIX.md) i [LI](ALFA_LI.md) zbadać kilka ruchomych węzłów, zwłaszcza gdy ich odległość lub różnica modułów dąży do zera.
 4. **Częstości.** Po [XLVI](ALFA_XLVI.md) pozostały efektywne stałe i przypadek ruchomego odstępu wag. W XL.1 oszacować liczbę rzędów wyłączonych w (72.2). W (87.5) zbadać wpływ przejścia od wagi $1/r$ do liczenia bez wag.
 5. **Przejście między progami.** Po [L](ALFA_L.md) ustalić wybór poziomu w pasie błędu (50.4) i oszacować częstości wyjątków w (50.2).
-6. **Recenzja.** Rozpocząć od XX.2 i XXIII według [pełnej listy zależności](STATUS.md#audyt). Następnie osobno sprawdzić dwa nowe przejścia (39.7) i (41.3). Dla grup wag przejść od (79.1) do (82.1) na dokładnym potencjale.
+6. **Recenzja.** Rozpocząć od XX.2 i XXIII według [pełnej listy zależności](STATUS.md#audyt). Następnie osobno sprawdzić dwa nowe przejścia (39.7) i (41.3). Dla grup wag przejść od (79.1) do (82.1) na dokładnym potencjale. W nowej części sprawdzić osobno przesunięcie w XC §3, (93.4), (95.7)–(96.4) i kontur w C §2.
