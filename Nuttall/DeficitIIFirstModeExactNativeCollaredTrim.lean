@@ -43,24 +43,24 @@ theorem native_collared_trim_of_inverse_height
     obtain ⟨hx,hfx,_⟩ := hInv t ⟨ha₀.trans ht.1,ht.2.trans hb₁⟩
     have hxC := Ioo_subset_Icc_self hx
     rcases hMon with hm|hm
-    · have h₁ : inv a<inv t := by
+    · have h₁ : inv a< inv t := by
         by_contra! h
         have hle := hm.monotoneOn hxC haC h
         rw [hfx,hfa] at hle
         exact ht.1.not_ge hle
-      have h₂ : inv t<inv b := by
+      have h₂ : inv t< inv b := by
         by_contra! h
         have hle := hm.monotoneOn hbC hxC h
         rw [hfb,hfx] at hle
         exact ht.2.not_ge hle
       rw [min_eq_left (h₁.trans h₂).le,max_eq_right (h₁.trans h₂).le]
       exact ⟨h₁,h₂⟩
-    · have h₁ : inv b<inv t := by
+    · have h₁ : inv b< inv t := by
         by_contra! h
         have hle := hm.antitoneOn hxC hbC h
         rw [hfx,hfb] at hle
         exact ht.2.not_ge hle
-      have h₂ : inv t<inv a := by
+      have h₂ : inv t< inv a := by
         by_contra! h
         have hle := hm.antitoneOn haC hxC h
         rw [hfa,hfx] at hle

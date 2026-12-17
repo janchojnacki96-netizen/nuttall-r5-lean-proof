@@ -165,12 +165,18 @@ theorem firstMode_square_lower_circle_flux_of_calendar
       circle hCircle X (P.X₁ band) (P.label band) edge hLabel inv
       hα hαβ hβ hlr hDeriv hOrd pole hSupp hMon hJet hVC hInvGeo hL hX₁ hMiss 
     intro y hy
-    simpa only [if_neg (not_lt_of_gt (hL y hy))] using hBanks y hy
+    have hh := hBanks y hy
+    dsimp only at hh
+    have he : ¬ ((G.E false).chart.tip.re < (cartPoint (P.X band edge.castSucc.succ y) y).re) := not_lt_of_gt (hL y hy)
+    simpa only [if_neg he] using hh
   · apply firstMode_lower_right_circle_band_flux (q:=q) (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (lam:=lam) (d:=d) (ε:=ε) G χ c k j slot hParent (hRad false)
       circle hCircle X (P.X₁ band) (P.label band) edge hLabel inv
       hα hαβ hβ hlr hDeriv hOrd pole hSupp hMon hJet hVC hInvGeo hRgt hX₁ hMiss 
     intro y hy
-    simpa only [if_pos (hRgt y hy)] using hBanks y hy
+    have hh := hBanks y hy
+    dsimp only at hh
+    have he : (G.E false).chart.tip.re < (cartPoint (P.X band edge.castSucc.succ y) y).re := hRgt y hy
+    simpa only [if_pos he] using hh
 
 end
 end Nuttall.DeficitII

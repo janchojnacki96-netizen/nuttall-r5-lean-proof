@@ -168,7 +168,7 @@ theorem firstMode_square_upper_circle_flux_of_calendar
     · intro he
       have ht := hOld (W₀ y) (hRow y (hY y hy)) he
       rw [show (W₀ y).im=y from cartPoint_im _ _] at ht
-      exact hReg ht
+      exact hReg y hy ht
     exact firstMode_actual_native_upper_circle_germ_of_calendar (u:=u) (h:=h) (R:=R) (lam:=lam)
       (F:=G.F) G.Q G.E G.N G.R D C hChart hTip hOut hRad hq hd hρ hdhi hC hM HS c hI hu hρR hρS hSmall
       hClip hAxis j slot hParent (X mid) (hY y hy) marks h0 (hReg y hy) hContact hOld hAux hRow
@@ -177,12 +177,18 @@ theorem firstMode_square_upper_circle_flux_of_calendar
       circle hCircle X (P.X₁ band) (P.label band) edge hLabel inv
       hα hαβ hβ hlr hDeriv hOrd pole hSupp hMon hJet hVC hInvGeo hL hX₁ hMiss hLocal
     intro y hy
-    simpa only [if_neg (not_lt_of_gt (hL y hy))] using hBanks y hy
+    have hh := hBanks y hy
+    dsimp only at hh
+    have he : ¬ ((G.E true).chart.tip.re < (cartPoint (P.X band edge.castSucc.succ y) y).re) := not_lt_of_gt (hL y hy)
+    simpa only [if_neg he] using hh
   · apply firstMode_upper_right_circle_band_flux (q:=q) (a:=a) (b:=b) (u:=u) (h:=h) (R:=R) (lam:=lam) (d:=d) (ε:=ε) G c k HS j slot hParent (hRad true)
       circle hCircle X (P.X₁ band) (P.label band) edge hLabel inv
       hα hαβ hβ hlr hDeriv hOrd pole hSupp hMon hJet hVC hInvGeo hRgt hX₁ hMiss hLocal
     intro y hy
-    simpa only [if_pos (hRgt y hy)] using hBanks y hy
+    have hh := hBanks y hy
+    dsimp only at hh
+    have he : (G.E true).chart.tip.re < (cartPoint (P.X band edge.castSucc.succ y) y).re := hRgt y hy
+    simpa only [if_pos he] using hh
 
 end
 end Nuttall.DeficitII
