@@ -82,7 +82,7 @@ W konsekwencji po zachowaniu dokładnie dwóch okien z XVIII §3, o półszeroko
 
 ## 3. Lemat macierzowy XX.2
 
-Podajemy argument również dla zastosowania w XXI. Niech na skończonej drodze $\Sigma$ zorientowanej w górę waga będzie równa $F=f_q e^{-qV_1}$. Zakładamy następujące dane skalarne.
+Podajemy argument również dla zastosowania w XXI. Niech na skończonej drodze $\Sigma$ zorientowanej w górę waga będzie równa $F=f_q e^{-qV_1}$. W całym lemacie przyjmujemy też oba warunki jednostajności z [XXIII §1](ALFA_XXIII.md), w szczególności kontrolę przedłużeń fazy i stosunku długości podłuku do cięciwy. Dla zastosowań do szeregów w XC i C sprawdzenie danych znajduje się w [CI §1](ALFA_CI.md). Zakładamy następujące dane skalarne.
 
 - Łuk $K$ i dwa wyjścia mają jednostajnie ograniczoną długość i regularne karty jak w XIX §2. Końce są oddzielone od siebie. Drogi poza ustalonymi otoczeniami wspólnych końców są rozdzielone, a wyjścia są poprzeczne do łuku w sensie oddzielenia kierunków wychodzących. Zakładamy jednostajne osłony analitycznych kart wraz z odwrotnościami, na środkowej części wykresy z ograniczoną krzywizną i prostoliniowe wyjścia, jak w obu zastosowaniach.
 - $G=\lambda\log w+O(1/w)$ ma pochodną analityczną poza $K$, okres $2\pi i\lambda$, $q\lambda=p$. Na $K$ zachodzi $G_++G_-=V_1+\ell$ modulo okres. Faza $\varphi=2G-\ell-V_1$ ma zerową część rzeczywistą na $K$, dodatnią pochodną normalną od obu brzegów, oddzieloną od zera poza otoczeniami końców, i regularne karty $L_A=(-3\varphi/4)^{2/3}$ po lokalnym odjęciu okresu. Łuk w karcie biegnie po ujemnej półosi. Na wyjściach $\Re\varphi\le-c\chi\min(\tau^{3/2},1)$ przy odległości łukowej $\tau$, a kąt początkowy w karcie ma moduł $\le\pi/3-c\chi$.
