@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C175 central native bank L2 from exact graph and physical tube
-            module: Nuttall.DeficitIIFirstModeCentralRawBankFromCarrier
-            declarations: Nuttall.DeficitII.firstMode_native_central_raw_bank_memLp_of_carrier
+          - lane: C176 compact central native banks from selected labelled atlas
+            module: Nuttall.DeficitIIFirstModeCentralRawBankFromLabels
+            declarations: Nuttall.DeficitII.firstMode_native_central_raw_bank_memLp_of_labels
 
     steps:
       - uses: actions/checkout@v4
