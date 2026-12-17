@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B281 exact point and tangent selected from the actual middle band atlas
-            module: Nuttall.DeficitIIFirstModeMiddlePointDataFromBand
-            declarations: Nuttall.DeficitII.firstMode_native_middle_point_data_of_band_rows
+          - lane: B282 select the literal middle row in the sorted physical atlas
+            module: Nuttall.DeficitIIFirstModeMiddlePointDataFromSortedAtlas
+            declarations: Nuttall.DeficitII.firstMode_native_middle_point_data_of_sorted_atlas
 
     steps:
       - uses: actions/checkout@v4
