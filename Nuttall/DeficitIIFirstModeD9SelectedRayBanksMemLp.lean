@@ -64,9 +64,10 @@ theorem firstMode_stopped_selected_ray_bank_continuous_memLp_of_decay
   · apply hCont.congr
     intro s hs
     first | exact hEq hs | exact (hEq hs).symm
-  · apply hLp.congr
-    filter_upwards [hS] with s hs
-    first | exact hEq hs | exact (hEq hs).symm
+  · have hAE : B =ᵐ[μ] B₀ := by
+      filter_upwards [hS] with s hs
+      exact hEq hs
+    exact (memLp_congr_ae hAE).2 hLp
 
 end
 end Nuttall.DeficitII
