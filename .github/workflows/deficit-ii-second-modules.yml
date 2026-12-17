@@ -18,6 +18,9 @@ jobs:
             module: Nuttall.DeficitIIFirstModeActualNativeMiddleSelectorRail
             declarations: Nuttall.DeficitII.firstMode_actual_native_middle_point_on_selector_rail
 
+          - lane: B288 regular guards of the literal native middle and splice children
+            module: Nuttall.DeficitIIFirstModeActualNativeMiddleRegularGuards
+            declarations: Nuttall.DeficitII.firstMode_actual_native_middle_regular_guards
     steps:
       - uses: actions/checkout@v4
         with:
