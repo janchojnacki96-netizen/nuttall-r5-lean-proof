@@ -14,9 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B302 fixed actual signed-saddle calendar from retained charts and scales
-            module: Nuttall.DeficitIIFirstModeActualSignedSaddleCalendar
-            declarations: Nuttall.DeficitII.firstMode_actual_native_calendar_of_signed_saddle
+          - lane: B303 actual signed saddle growing squares from enlarged calendar
+            module: Nuttall.DeficitIIFirstModeActualSignedSaddleGrowingSquares
+            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_of_signed_saddle
+
     steps:
       - uses: actions/checkout@v4
         with:
