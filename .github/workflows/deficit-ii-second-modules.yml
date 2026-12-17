@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C179 splice physical bank L2 on whole exact native support
-            module: Nuttall.DeficitIIFirstModeSpliceRawBankWholeSupport
-            declarations: Nuttall.DeficitII.firstMode_native_splice_raw_bank_memLp_whole_support
+          - lane: B276 lower and reflected upper physical splice signed offset bounds
+            module: Nuttall.DeficitIIFirstModeSplicePhysicalOffsetBounds
+            declarations: Nuttall.DeficitII.firstMode_fixed_splice_signed_offset_bounds
 
     steps:
       - uses: actions/checkout@v4
