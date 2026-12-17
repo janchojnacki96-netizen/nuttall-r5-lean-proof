@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B291 growing square coordinates for literal physical stop
-            module: Nuttall.DeficitIIFirstModeActualNativeGrowingSquaresOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_of_calendar
           - lane: B294 exact native middle signed flux in trimmed square band
             module: Nuttall.DeficitIIFirstModeActualSquareNativeMiddleFlux
             declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_flux
+          - lane: B295 finite native fibres on the realized signed saddle
+            module: Nuttall.DeficitIIFirstModeActualSignedNativeHeightFibres
+            declarations: Nuttall.DeficitII.firstMode_actual_native_finite_height_of_signed_saddle
     steps:
       - uses: actions/checkout@v4
         with:
