@@ -115,12 +115,18 @@ theorem firstMode_square_upper_circle_probes_and_jump_of_calendar
   have hb := firstMode_circle_native_probes_of_ordinary_graph_limits
     (fun z => H z k) G.E G.N G.R true slot child circle kind hCircle s hs
     X hy hX hLo hHi (Hin.ofLp k) (Hout.ofLp k) hRow hx
-    ⟨(tendsto_pi_nhds.mp hh.1) k,(tendsto_pi_nhds.mp hh.2.1) k⟩
+    (by
+      have hw := (tendsto_pi_nhds.mp hh.1) k
+      have he := (tendsto_pi_nhds.mp hh.2.1) k
+      dsimp only at hw he ⊢
+      by_cases hc : (G.E true).chart.tip.re < (cartPoint (P.X band edge.castSucc.succ y) y).re
+      · simpa only [X,w,if_pos hc] using And.intro hw he
+      · simpa only [X,w,if_neg hc] using And.intro hw he)
   refine ⟨?_,?_,hh.2.2 rev⟩
   · have hp := hb 1 (Or.inl rfl)
-    rcases hCircle with hc|hc <;> simpa [Hp,rev,hc] using hp
+    rcases hCircle with hc|hc <;> convert hp using 1 <;> norm_num [j,Hp,rev,hc]
   · have hm := hb (-1) (Or.inr rfl)
-    rcases hCircle with hc|hc <;> simpa [Hm,rev,hc] using hm
+    rcases hCircle with hc|hc <;> convert hm using 1 <;> norm_num [j,Hm,rev,hc]
 
 end
 end Nuttall.DeficitII
