@@ -1,10 +1,18 @@
-# Ogólna teoria deficytu · punkty 1–8 po Alfie CLXXXV
+# Ogólna teoria deficytu · punkty 1–8 po Alfie CXCVIII
 
 17 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Kontrole XXXIX–XLIII](check_alfa_xxxix_xliii.py) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py) · [Kontrole XLVII](check_alfa_xlvii.py) · [Nowe kontrole XLVIII–LXVI](STATUS.md#audyt)
 
 **Status.** Zebranie projektów dowodów, ich zależności oraz wyników kontroli wewnętrznej. Niezależna recenzja pozostaje otwarta. Podane granice są wnioskami z argumentów wskazanych przy każdej klasie. Przy ustalonym $r$ badamy wszystkie rozmiary do $r$ na całej półosi. Dodatkowe całkowanie zachowuje wymagane znaki. Ścisłe dodatnie podpisane wrońskiany we wnętrzu wystarczają, jeden ściśle ujemny wyklucza dany poziom. Dla funkcji analitycznej we wnętrzu, przy wykluczeniu wrońskianów tożsamościowo zerowych, [LXVII](ALFA_LXVII.md) rozstrzyga też przypadek zera. Wymagana jest ścisłość niższych rzędów we wnętrzu, przy ostatnim wystarcza słaby znak.
 
-**CLXIX–CLXXXV · stan A–C.** Wyniki asymptotyczne w A i B są projektami dowodów zależnymi od analizy macierzy i konturów. Certyfikat (183.1) w C jest od nich niezależny.
+**CLXXXVI–CXCVIII · stan A–C.** A i B pozostają projektami dowodów zależnymi od analizy macierzowej i konturowej. Wyniki C poniżej mają osobne dowody.
+
+**A. Profil po kasowaniu.** [CLXXXVI](ALFA_CLXXXVI.md)–[CLXXXVIII](ALFA_CLXXXVIII.md) obejmują trwały styk dodatniego brzegu z wnętrzem przy (176.1). [CLXXXIX](ALFA_CLXXXIX.md) daje drugi dowód dla (91.5), a [CXCIII](ALFA_CXCIII.md) rozszerza (103.2) do liczności $n(X)=o(X)$ bez założeń o odstępach. W tej klasie projekt daje $E_r=M_{\rm bl}(r)+o(1)$ dla nieskończonych szeregów z XXXV i $0<k<1/2$. Kontrola dla theta odtwarza współczynnik z LIV.
+
+**B. Druga poprawka.** [CXC](ALFA_CXC.md)–[CXCII](ALFA_CXCII.md) dają (192.1) przy (91.5), (190.1) i $k_c\le k<1/2$. W (185.1) wolno dojść do $\gamma=1$ włącznie. Dla obu znaków liczy się koszt grupy po kasowaniu. Przykład CXCII §3 pokazuje błąd pomijania tego kosztu. To wynik asymptotyczny.
+
+**C. Minimum całkowite.** [CXCIV](ALFA_CXCIV.md)–[CXCV](ALFA_CXCV.md) rozstrzygają zera dla wymiernych danych w dwóch klasach, na poziomach zachowujących wskazaną postać. [CXCVI](ALFA_CXCVI.md) daje (196.2) i test brzegu przy jednej zmianie znaku. [CXCVII](ALFA_CXCVII.md) dowodzi, że dla każdego $r\ge2$ i $M\ge0$ istnieje funkcja z jedną wagą i wielomianem liniowym, z minimami 0 dla niższych rzędów oraz $M$ dla rzędu $r$. [CXCVIII](ALFA_CXCVIII.md) zawiera 11 certyfikatów, w tym $m_f(2)=20$ dla konkretnego jądra. To wyklucza wspólne ograniczenie górne zależne tylko od rzędu i parametrów wymienionych w CXCVII.
+
+**CLXIX–CLXXXV · wcześniejsze wyniki.** Wyniki asymptotyczne w A i B są projektami dowodów zależnymi od analizy macierzy i konturów. Certyfikat (183.1) w C jest od nich niezależny.
 
 **A. Kasowanie w blokach.** [CLXXVI](ALFA_CLXXVI.md) mierzy momenty całego bloku, z uwzględnieniem znaków. [CLXXVII](ALFA_CLXXVII.md) daje (177.1) przy (176.1). W [CLXXVIII](ALFA_CLXXVIII.md) jedna lista wag i modułów pozwala uzyskać wszystkie granice z przedziału $[0,\mathcal C(k)]$ na wspólnym podciągu. Na dodatnim brzegu [CLXXIX](ALFA_CLXXIX.md) pozostawia przypadek trwałego styku z całym łukiem.
 
@@ -61,10 +69,12 @@ W klasach [G06](README.md#g06) rozpatrujemy $F(v)=e^{cv}\sum_j P_j(e^{b_0v})\exp
 | Grupy z (78.2), $C_*>B_k$ | [CXXXIV](ALFA_CXXXIV.md)–[CXXXVI](ALFA_CXXXVI.md) dają $\limsup E_r=C_*$ oraz równoważność istnienia granicy i (134.4). | Zakładamy (134.1) i (134.2). [CXXXVIII](ALFA_CXXXVIII.md) pokazuje wpływ grupowania i oddzielny przykład bez granicy. |
 | Gęsta część z $0<s<\sigma_k$, $R_k(s)>0$ i dodatkowe rzadkie grupy | [CXXXIX](ALFA_CXXXIX.md) daje (139.1), [CXL](ALFA_CXL.md) dokładną granicę dolną i górną w CXXXVIII §3 oraz (140.4). | Dodatkowe położenia mają luki ilorazowe w zmiennej $u$. Nie jest wymagana zbieżność ich profilu. |
 | Profil bez luk ilorazowych | [CXLIV](ALFA_CXLIV.md) daje (144.2). | [CLI](ALFA_CLI.md) usuwa jedyność, [CLV](ALFA_CLV.md) dopuszcza (155.1) przy $c>B_k$. |
-| Bloki naprzemienne | [CLXXVI](ALFA_CLXXVI.md)–[CLXXVIII](ALFA_CLXXVIII.md) dają (177.1) i (178.3). | (176.1) i przy dodatnim brzegu dodatkowo [CLXXIX](ALFA_CLXXIX.md). Przy zerowej granicy potrzebne (35.2). |
-| Wagi przy końcu | [CLXXV](ALFA_CLXXV.md) i [CLXXXV](ALFA_CLXXXV.md) dają (175.1) dla dowolnej skali. | (91.5), (185.1) i $k_c\le k<1/2$. Bez (168.1). |
+| Bloki po kasowaniu | [CLXXVII](ALFA_CLXXVII.md) i [CLXXXVIII](ALFA_CLXXXVIII.md) obejmują także trwały styk. | (176.1) i przy zerowym profilu (35.2), automatyczne przy (193.1) przez [CXCIII](ALFA_CXCIII.md). |
+| Wagi przy końcu | [CXCII](ALFA_CXCII.md) daje (192.1) przy obu znakach dla dowolnej skali. | (91.5), (190.1) i $k_c\le k<1/2$. Bez (168.1). |
 | Zejście przy zbiegu progów | [CLXI](ALFA_CLXI.md) i [CLXII](ALFA_CLXII.md) dają konieczność i ograniczenie badania wnętrza. | Wymaga CXIV, znanego wyższego poziomu i (50.1). |
 | Minimum przy ustalonym rzędzie | [CLXXX](ALFA_CLXXX.md)–[CLXXXI](ALFA_CLXXXI.md) dają test, [CLXXXIII](ALFA_CLXXXIII.md) certyfikat (183.1). | Skończone sumy przy $0<k\le1$, dokładne porównania. Granicę modelu danych opisuje [CLXXXII](ALFA_CLXXXII.md). |
+| Dane wymierne | [CXCIV](ALFA_CXCIV.md) i [CXCV](ALFA_CXCV.md) rozstrzygają także równości. | Jedna waga lub wiele przy $k=1$, na poziomach zachowujących rozpatrywaną postać. |
+| Jedna zmiana znaku | [CXCVI](ALFA_CXCVI.md) daje (196.2), [CXCVII](ALFA_CXCVII.md) daje (197.2), [CXCVIII](ALFA_CXCVIII.md) certyfikaty. | Dodatniość niższych rozmiarów i zanik ilorazu. Progi (197.2) dla podanej rodziny. |
 | Dominujący skok | [CXLII](ALFA_CXLII.md) daje (142.1), [CXLVII](ALFA_CXLVII.md) obejmuje też (147.1), [CLII](ALFA_CLII.md) dopuszcza (152.1). | W (143.2) bez (147.1) pozostaje osłona asymptotyczna. |
 | Grupy z (78.2), $C_*=B_k$ | [CXXXVII](ALFA_CXXXVII.md) daje $E_r\to B_k$ bez (134.1)–(134.2). | Przy dodatnim brzegu potrzebne są XC–XCIII. Przy zerze używamy (35.2) wyprowadzonego z $\Gamma>1$. |
 | Zanik poprawki w klasach XCIX, $k_c\le k<1/2$ i $C_*=0$ | [CV](ALFA_CV.md) daje $E_r=\max(M(r),J(r))+O(\log\log r/\log r)$. Przy $k_c$ obowiązuje $\Gamma=\infty$. | [CIV](ALFA_CIV.md) sprawdza kontur. [CVI](ALFA_CVI.md) wyznacza przypadek równości stałych w (106.4). |
@@ -224,8 +234,8 @@ W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczn
 ## 5. Co zamknie pozostałe pytania
 
 1. **Jedna waga, całkowite $k\ge2$.** Skontrolować [LXIII](ALFA_LXIII.md)–[LXV](ALFA_LXV.md) i [LXVIII](ALFA_LXVIII.md)–[LXX](ALFA_LXX.md) na dokładnym potencjale. Wyznaczyć rząd początkowy testu LXXIV i rozstrzygać zera w pasie błędu.
-2. **Szeregi.** Po [CLXXIX](ALFA_CLXXIX.md) rozstrzygnąć trwały styk na dodatnim brzegu i gęstości poza (176.1). Po [CLXXXV](ALFA_CLXXXV.md) zbadać $\gamma=1/2$ i znaki mieszane.
+2. **Szeregi.** Po [CLXXXVIII](ALFA_CLXXXVIII.md) i [CXCIII](ALFA_CXCIII.md) zbadać liczności poza (176.1) i zerowy profil bez (35.2). Po [CXCII](ALFA_CXCII.md) przejść do kosztów poza (190.1) i wielomianów.
 3. **Wielomiany.** Po [CXI](ALFA_CXI.md) sprawdzić jednostajność (110.2) i wyznaczyć szerokość przedziału dla minimum.
 4. **Częstości.** Po [XLVI](ALFA_XLVI.md) pozostały efektywne stałe i przypadek ruchomego odstępu wag. W XL.1 oszacować liczbę rzędów wyłączonych w (72.2). W (87.5) zbadać wpływ przejścia od wagi $1/r$ do liczenia bez wag.
-5. **Przejście między progami.** Skontrolować pięć pochodnych w [CXIII](ALFA_CXIII.md), ustalić efektywny próg dla (114.1) i oszacować częstości wyjątków w (50.2). W teście [CLXXXI](ALFA_CLXXXI.md) rozstrzygnąć zera dla danych wymiernych.
-6. **Recenzja.** Rozpocząć od XX.2 i XXIII według [pełnej listy zależności](STATUS.md#audyt). Następnie osobno sprawdzić dwa nowe przejścia (39.7) i (41.3). Dla grup wag przejść od (79.1) do (82.1) na dokładnym potencjale. W nowej części sprawdzić osobno przesunięcie w XC §3, (93.4), (95.7)–(96.4) i kontur w C §2. Po kontroli wewnętrznej CI oraz CIV zweryfikować osobno (102.4), (105.4), (107.5) oraz (108.5) i (109.7). Sprawdzić także trzy przejścia do znaku wymienione w §4 dla CXX–CXL. W CLXIX–CLXXXV przejść przez (170.1), (173.2), (176.4), wybór w CLXXIX, certyfikat (183.1) i (185.3).
+5. **Przejście między progami.** Skontrolować pięć pochodnych w [CXIII](ALFA_CXIII.md), ustalić efektywny próg dla (114.1) i oszacować częstości wyjątków w (50.2). W teście [CLXXXI](ALFA_CLXXXI.md) rozstrzygnąć zera dla danych wymiernych poza klasami [CXCV](ALFA_CXCV.md), w tym dla kolejnych momentów.
+6. **Recenzja.** Rozpocząć od XX.2 i XXIII według [pełnej listy zależności](STATUS.md#audyt). Następnie osobno sprawdzić dwa nowe przejścia (39.7) i (41.3). Dla grup wag przejść od (79.1) do (82.1) na dokładnym potencjale. W nowej części sprawdzić osobno przesunięcie w XC §3, (93.4), (95.7)–(96.4) i kontur w C §2. Po kontroli wewnętrznej CI oraz CIV zweryfikować osobno (102.4), (105.4), (107.5) oraz (108.5) i (109.7). Sprawdzić także trzy przejścia do znaku wymienione w §4 dla CXX–CXL. W CLXIX–CLXXXV przejść przez (170.1), (173.2), (176.4), wybór w CLXXIX, certyfikat (183.1) i (185.3). W CLXXXVI–CXCVIII osobno przejść przez (188.2), (190.2), (191.2), (193.2), (196.2) i (197.5).
