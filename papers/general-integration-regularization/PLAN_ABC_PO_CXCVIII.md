@@ -2,14 +2,14 @@
 
 17 grudnia 2026 · [Stan G07](STATUS.md) · [Archiwum wyników](ARCHIWUM_A.md) · [Kryteria końcowe](STATUS.md#koniec)
 
-**Pozostaje 9 zadań.** Tor B ma wyznaczyć następną poprawkę, gdy główna zanika. Tor C ma ustalić dokładną liczbę całkowań albo wskazać, dla jakich danych nie da się jej wyznaczyć.
+**Pozostaje 8 zadań.** Tor B ma wyznaczyć następną poprawkę, gdy główna zanika. Tor C ma ustalić dokładną liczbę całkowań albo wskazać, dla jakich danych nie da się jej wyznaczyć.
 
 | Tor | Opracowane w opisanym zakresie | Otwarte | Najbliższa praca |
 |---|---|---|---|
 | B | B1, B3 | B2, B4–B8 | B4. Sprawdzić (220.2) i (220.4) dla pełnej fazy. |
-| C | C1–C3, C7–C8 | C4–C6 | C4–C5. Rozstrzygnąć dokładne zero dla zadanej wagi lub znaleźć test omijający ten problem. W C6 wyznaczyć początek oszacowań wejściowych. |
+| C | C1–C3, C6–C8 | C4–C5 | Rozstrzygnąć dokładne zero dla zadanej wagi i punktów styku lub znaleźć test omijający ten problem. |
 
-Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całkowań dającą wymagane znaki wszystkich minorów do rozmiaru $r$. Przy wyrazie głównym $2r$ używamy $T=\log r$, $W=\log T$ i $E_r=kT(m_f(r)-2r)/(2r)$. Zaznaczono 7 z 16 etapów. W B1 i B3 wnioski o minimum są warunkowe względem wskazanych oszacowań. W C7 połączono metody w zależności od dostępnych porównań, a w C8 zweryfikowano format i przykłady.
+Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całkowań dającą wymagane znaki wszystkich minorów do rozmiaru $r$. Przy wyrazie głównym $2r$ używamy $T=\log r$, $W=\log T$ i $E_r=kT(m_f(r)-2r)/(2r)$. Zaznaczono 8 z 16 etapów. W B1 i B3 wnioski o minimum są warunkowe względem wskazanych oszacowań. W C6 podano matematyczny algorytm do audytu. W C7 połączono metody w zależności od dostępnych porównań, a w C8 zweryfikowano format i przykłady.
 
 ## B · Co zostaje, gdy główna poprawka zanika
 
@@ -36,7 +36,9 @@ Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całk
 
 ## C · Jak znaleźć dokładne minimum
 
-**Po Alfie CCXXXII.** [Tabela progów i zakresy obliczalności](ALFA_CCXXXII.md) oraz [weryfikator](check_alfa_c_228_232.js) rozstrzygają rodzinę (197.2) dla $r=2,3,4,5$ oraz każdej dodatniej wagi wymiernej o mianowniku do miliona po skróceniu. Ogólny test dla wymiernych danych CLXXX nadal zależy od C4–C5. W modelu z dokładnymi porównaniami można obliczyć minimum bez progu C6.
+**Po Alfie CCXXXVII.** [Wynik C6 i algorytm](ALFA_CCXXXVII.md) daje dla skończonych danych w (50.1) $L_0=\max\{4A_0+26,3(K+A_0)+9\}$ po przyjęciu całkowitych osłon. Początek testu CLXII wyznacza (237.4). Dowód wymaga kontroli analitycznej. [Skrypt](check_alfa_c6.py) sprawdza rachunek i końcową część algorytmu. Nie wyliczono pełnego liczbowego progu dla konkretnej funkcji.
+
+**Poprzedni wynik.** [Tabela progów i zakresy obliczalności](ALFA_CCXXXII.md) oraz [weryfikator](check_alfa_c_228_232.js) rozstrzygają rodzinę (197.2) dla $r=2,3,4,5$ oraz każdej dodatniej wagi wymiernej o mianowniku do miliona po skróceniu. Ogólny test dla wymiernych danych CLXXX nadal zależy od C4–C5. W modelu z dokładnymi porównaniami można obliczyć minimum bez progu C6.
 
 **Punkt wyjścia.** [CXCIV](ALFA_CXCIV.md)–[CXCV](ALFA_CXCV.md) dają algorytm na poziomach zachowujących określoną postać. [CXCVI](ALFA_CXCVI.md) umożliwia test w zerze przy jednej zmianie znaku. [CXCVII](ALFA_CXCVII.md)–[CXCVIII](ALFA_CXCVIII.md) dają dowolny skok minimum i 11 przykładów. [CLXXXII](ALFA_CLXXXII.md) wyklucza uniwersalny algorytm z samych przybliżeń dowolnych obliczalnych współczynników.
 
@@ -56,8 +58,9 @@ Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całk
   - **Redukcja.** [CCXXII §§1–4](ALFA_CCXXII.md) daje (222.1)–(222.4), podział i rozpoznawanie krotności również przy zerowym kofaktorze. Drugi poziom nadal wymaga wymienionych w §4 porównań przy równości.
   - **Częściowo.** [CCIV §3](ALFA_CCIV.md) sprowadza pierwszą całkę jednej wagi z wielomianem do porównań w punktach algebraicznych. Brakuje ogólnego testu równości i rozszerzenia na wyższe całki.
   - **Dalszy wynik.** [CCX §§2–3](ALFA_CCX.md) przenosi to samo pytanie do minimum wewnętrznego, z podwójnym zerem w razie równości. Dwa certyfikowane minima po przeciwnych stronach progu to 1 i 2.
-- [ ] **C6. Wyznaczyć jawny próg rzędu.** Prześledzić stałe od (113.1) przez (114.1) do [CLXII](ALFA_CLXII.md). Uzyskać obliczalne $r_0$ i $L_0$ w pasie (50.1), z kontrolą pięciu pochodnych. Oddzielić najwyżej cztery końcowe porównania w minimach wewnętrznych od kosztu znalezienia tych punktów.
-  - **Jawne oszacowanie warunkowe.** [CCXXXI](ALFA_CCXXXI.md) uzasadnia pięć pochodnych i najwyżej cztery minima z nierówności (231.1) i dodatkowego warunku z §3. W §4 podaje wzory na $L_0,D,r_0$. Potrzebne są skuteczne osłony w XLVII i CXIII, w tym $Q_{\rm out}$ dla dróg poza badanym zakresem oraz $Q_{\rm in}(L_0,D)$ dla pochodnych i parametrów modelu.
+- [x] **C6. Wyznaczyć jawny próg rzędu.** Prześledzić stałe od (113.1) przez (114.1) do [CLXII](ALFA_CLXII.md). Uzyskać obliczalne $r_0$ i $L_0$ w pasie (50.1), z kontrolą pięciu pochodnych. Oddzielić najwyżej cztery końcowe porównania w minimach wewnętrznych od kosztu znalezienia tych punktów.
+  - **Konstrukcja do audytu.** [CCXXXIII](ALFA_CCXXXIII.md) podaje dane i reguły wyznaczania stałych, [CCXXXIV](ALFA_CCXXXIV.md) usuwa podciągi z zakresu zewnętrznego, [CCXXXV](ALFA_CCXXXV.md) wprowadza stały prostokąt dla sum skończonych. [CCXXXVI](ALFA_CCXXXVI.md) wyznacza koszt macierzy i pięciu pochodnych. [CCXXXVII](ALFA_CCXXXVII.md) wyprowadza oba progi wejściowe z danych zamiast zakładać ich znajomość w [CCXXXI §4](ALFA_CCXXXI.md). Przy zejściu ze znanego sukcesu poziomu powyżej pozostają co najwyżej cztery końcowe porównania w minimach wewnętrznych. Lokalizacja i dokładne równości są osobnymi problemami.
+  - **Zakres weryfikacji.** [Test](check_alfa_c6.py) sprawdza wybrane tożsamości i nierówności. Pełna implementacja przedziałowa i niezależna weryfikacja pozostają odrębne od konstrukcji matematycznej.
 - [x] **C7. Połączyć małe i duże rzędy.** Dla $r<r_0$ użyć odcięcia [CLXXX](ALFA_CLXXX.md) i testu skończonego, o ile porównania są rozstrzygalne. Powyżej progu użyć efektywnego przedziału z B8 lub niezależnej granicy górnej. Dla każdej klasy uzasadnić znalezienie pierwszego poprawnego poziomu. W samej rodzinie (197.2) odróżnić znalezienie przykładowej wagi od rozpoznania równości zadanej wagi z progiem.
   - **Złożenie w zakresie podanych operacji.** [CCXXXII §5](ALFA_CCXXXII.md) daje procedurę dla wszystkich rzędów, w tym najwyżej $\lceil\log_2 r\rceil$ decyzji o poziomach przy teście zerowania z [CCXXIX](ALFA_CCXXIX.md). Warunki C6 pozwalają skrócić test w oknie. Dla danych wymiernych bez takiej operacji granice stosowalności podaje tabela w §5. W rodzinie (197.2) [CCXXX](ALFA_CCXXX.md) daje wzory (230.1)–(230.2), a [CCXXXII §§1–4](ALFA_CCXXXII.md) certyfikat ograniczonych mianowników. Ogólna równość zadanej wagi z progiem należy do C4.
   - **Częściowo.** [CCI](ALFA_CCI.md) usuwa zależność zakończenia CLXXXI od (34.2) przy każdym ustalonym rzędzie. [CCII](ALFA_CCII.md) daje przedział szerokości co najwyżej $2r-2$ na danych wymiernych. Dokładny wybór poziomu w przedziale nadal wymaga C4–C5.
@@ -72,5 +75,5 @@ Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całk
 | Etap | B | C |
 |---|---|---|
 | 1. Pierwsze otwarte przypadki | B4, B2. Pełna faza przy konkurencji grup i strefa $\xi\to0$. | C4, C5. Równości momentów, w tym warunek $R_1(\alpha)=-A_j(\alpha)/B_j(\alpha)$, gdy mianownik jest niezerowy. |
-| 2. Rozszerzenie zakresu | B5, B6. Zacząć od stopnia 1, następnie zbadać liczność i straty. | C6. Wyprowadzić $Q_{\rm out},Q_{\rm in}$ i stałe z [CCXXXI §4](ALFA_CCXXXI.md) z danych funkcji. |
-| 3. Złożenie wyników | B7, B8. Sprawdzić przejścia i przeliczyć resztę na przedział dla minimum. | Po C4–C6 zastosować gotowe procedury C7 i C8 w rozszerzonej klasie danych. |
+| 2. Rozszerzenie zakresu | B5, B6. Zacząć od stopnia 1, następnie zbadać liczność i straty. | C4–C5. Przejść od pierwszego momentu do (222.7) i od punktów algebraicznych do ogólnych punktów styku. |
+| 3. Złożenie wyników | B7, B8. Sprawdzić przejścia i przeliczyć resztę na przedział dla minimum. | Po C4–C5 zastosować procedury C6–C8 w rozszerzonej klasie danych. |
