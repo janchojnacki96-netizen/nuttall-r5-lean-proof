@@ -1,6 +1,6 @@
-# Ogólna teoria deficytu · punkty 1–8 po Alfie XLIII
+# Ogólna teoria deficytu · punkty 1–8 po Alfie XLVI
 
-16 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Nowe kontrole](check_alfa_xxxix_xliii.py)
+17 grudnia 2026 · [Stan i następne kroki](STATUS.md#kolejnosc) · [Plan G00–G11](README.md) · [Kontrole XXXIX–XLIII](check_alfa_xxxix_xliii.py) · [Kontrole XLIV–XLVI](check_alfa_xliv_xlvi.py)
 
 **Status.** Zebranie projektów dowodów, ich zależności oraz wyników kontroli wewnętrznej. Niezależna recenzja pozostaje otwarta. Podane granice są wnioskami z argumentów wskazanych przy każdej klasie. Przy ustalonym $r$ badamy wszystkie rozmiary do $r$ na całej półosi. Dodatkowe całkowanie zachowuje wymagane znaki. Ścisłe dodatnie podpisane wrońskiany we wnętrzu wystarczają, jeden ściśle ujemny wyklucza dany poziom. Same zera wymagają osobnego argumentu.
 
@@ -14,10 +14,10 @@ W klasach [G06](README.md#g06) rozpatrujemy $F(v)=e^{cv}\sum_j P_j(e^{b_0v})\exp
 |---|---|---|
 | $k=1$, jedna waga, stały dodatni wielomian | $m_f=0$ | Model [G01](README.md#g01), także po przesunięciu wykładnika $c$ przez czynnik jednomianowy. |
 | $k=1$, jedna waga z czynnikiem $x-\beta$, $x=ae^t$, po przeskalowaniu czasu | $0$, ostatecznie $1$ albo $r/2+O(r/\log r)$ | Klasyfikacja (42.11) i dokładny test (42.9) w podklasie. [XLII](ALFA_XLII.md) oddziela dowód elementarny od użycia XL dla $\beta<0$ niecałkowitego. |
-| $k\ge2$ całkowite, jedna waga | $C_f=1$, $(1-o(1))r/(k\log r)\le\Delta_f\le K_f r/\log\log r$ | [XXVII](ALFA_XXVII.md) i [XXXIX](ALFA_XXXIX.md)–[XL](ALFA_XL.md). Znak w projekcie jest dodatni. Granice mają różne skale. |
+| $k\ge2$ całkowite, jedna waga | $C_f=1$, $(1-o(1))r/(k\log r)\le\Delta_f\le K_f r/\log\log r$ | [XXVII](ALFA_XXVII.md) i [XXXIX](ALFA_XXXIX.md)–[XL](ALFA_XL.md). [XLV](ALFA_XLV.md) daje stratę względną $H_0/(2\log\log r)$ przed zaokrągleniem przy $H_0>7.79415564$. Granice nadal mają różne skale. |
 | $k>1$, analityczność w zerze, co najmniej dwie wagi z XXV | $C_f=2$, $\Delta_f\sim(2+\pi(k-1))r/(k\log r)$ | Próg (25.6) z błędem $O_F(1)$ dla minimum. [XXV](ALFA_XXV.md) wymaga m.in. dodatnich dwóch pierwszych współczynników wiodących. |
 | $k>0$ niecałkowite, dowolna suma skończona z XXXIV | $C_f=2$, $\Delta_f<0$ od pewnego rzędu | Wspólny wzór poniżej z [XXXVIII](ALFA_XXXVIII.md) i [XLI](ALFA_XLI.md). |
-| Szereg z pierwszą niecałkowitą potęgą (35.2) | $C_f=2$. Dla $k\ge1/2$ mamy $\Delta_f\sim-(2/k)r/(\log r\,\log\log r)$ | [XXXV](ALFA_XXXV.md) i [XXXVIII](ALFA_XXXVIII.md). Poniżej połowy pozostaje $O_f(r/\log r)$ z nieustalonym znakiem. |
+| Szereg z pierwszą niecałkowitą potęgą (35.2) | $C_f=2$. Dla $k\ge1/2$ mamy $\Delta_f\sim-(2/k)r/(\log r\,\log\log r)$ | [XXXV](ALFA_XXXV.md) i [XXXVIII](ALFA_XXXVIII.md). Poniżej połowy [XLIV](ALFA_XLIV.md) daje $\liminf k\Delta_f\log r/(2r)\ge-\mathcal C(k)$. Znak pozostaje otwarty. |
 
 Dla pełnej theta parzystość usuwa wyraz niecałkowity przy $2k\in\mathbb Z$. Dla pary theta pochodna po $v$ w zerze jest dodatnia. W szczególności pełne przypadki $k=1$ i $k=1/2$ wchodzą przez osobne argumenty z §3. Współczynnik $C_f$ może nie istnieć poza objętymi klasami, zob. [G05](README.md#g05).
 
@@ -96,16 +96,21 @@ Ta różnica wynika z zaniku niecałkowitych potęg dla pełnej sumy. Wzór (38.
 | XXX–XXXII oraz XXXIX–XL | Model (30.1) porównano z (39.2) i (39.9) dla trzech stosunków $h/\varepsilon$. Sprawdzono 63 wartości (40.5) z rzeczywistą funkcją $H$. | Złożenie obu skal w (39.4)–(39.8), oba brzegi logarytmu oraz koszt modelu zewnętrznego i operatora Cauchy'ego w XL §3. Weryfikacja jednego końca nie wystarcza do osłony całego konturu. |
 | XXXIII–XXXVIII oraz XLI | Osobno znak skoku i parzystość, kontakt (41.6), pochodna po $B$ i koszt (41.7)–(41.9). Podstawienie $1-X=\tanh v$ usuwa pozorną osobliwość w mianowniku (41.6) przy $X\to1$. | Wymiana kolejności całkowania w XXXVII, kontrola przy ciągach zer i po zmianie dróg w (41.2)–(41.3). Dla szeregów poniżej połowy (41.8) ogranicza wyłącznie określoną metodę. |
 | XV i XLII | 1372 dokładne porównania wyznaczników całkowitych z macierzą Pascala, 132 porównania numeryczne ilorazu wrońskianów z wielomianem momentowym, w tym 21 ujemnych. Trzy wymierne znaki w §6. | Kontrola (42.6) przy ruchomym $u$ i użycie XL dla małych $j-m$ w §7. (42.8)–(42.10) nie wymagają XL. |
-| XVII i XLIII | Pola dla siedmiu wartości $2Y$ przez bezpośredni podział osi $z$, również przy $2Y<1$ i całkowitym $2Y$. Uwzględniono wszystkie możliwe okna w (43.5). | Przy wyjątkowym $B$ z XXV wciąż brak potrzebnej rozbieżności dwuwymiarowej. Dla $\Phi(t^{3/2})$ uzyskane współczynniki $0.922810591,\ 0.544671131,\ 0.250490331$ dotyczą odpowiednio trafień testu brzegowego, początków par i trójek względem $R/\log R$. |
+| XVII i XLIII | Pola dla siedmiu wartości $2Y$ przez bezpośredni podział osi $z$, również przy $2Y<1$ i całkowitym $2Y$. Uwzględniono wszystkie możliwe okna w (43.5). | Rozbieżność dla wyjątkowego $B$ uzupełnia XLVI. Dla $\Phi(t^{3/2})$ uzyskane współczynniki $0.922810591,\ 0.544671131,\ 0.250490331$ dotyczą odpowiednio trafień testu brzegowego, początków par i trójek względem $R/\log R$. |
+| XLIV | Przy $k=1/4$ sprawdzono 3901 węzłów i błąd interpolacji, z wymiernymi osłonami na całej półosi. | Ponownie sprawdzić (44.4), drogę przy małych $X$ i zależności od XXXVI. |
+| XLV | W modelu (30.1) przy $H=4,11$ porównano całkę po łuku koła i promieniu z wyrazem granicznym. | Osłona na całej zmiennej drodze w (45.7) i argument macierzowy przy malejącym $b$. |
+| XLVI | Pięć wymiernych przedziałów dla współczynników w (46.8) oraz bezpośrednia kontrola numeryczna pełnej fazy przy dwóch $d$. | Równania końca, normalizacja $D$, współczynnik $-2D_2$ w (46.7) i przejście do częstości. |
 
-W nowym skrypcie używamy w całym wyznaczniku potęg $A=-d/dt$, również ponad poziomem całkowania. Zamiana wszystkich pochodnych na te potęgi zachowuje wyznacznik przez znaki wierszy i kolumn. Mieszanie konwencji po obu stronach tego poziomu dawało w pierwszym uruchomieniu fałszywe zero dla $m=1,j=2$. Poprawiony test porównuje także ujemne niecałkowite węzły przez kontynuację funkcji gamma. Arytmetyka dokładna dotyczy porównań całkowitych i wymiernych, pozostałe nowe kontrole są diagnostyczne.
+W [skrypcie XXXIX–XLIII](check_alfa_xxxix_xliii.py) używamy w całym wyznaczniku potęg $A=-d/dt$, również ponad poziomem całkowania. Zamiana wszystkich pochodnych na te potęgi zachowuje wyznacznik przez znaki wierszy i kolumn. Mieszanie konwencji po obu stronach tego poziomu dawało w pierwszym uruchomieniu fałszywe zero dla $m=1,j=2$. Poprawiony test porównuje także ujemne niecałkowite węzły przez kontynuację funkcji gamma. Arytmetyka dokładna dotyczy porównań całkowitych i wymiernych, pozostałe nowe kontrole są diagnostyczne.
+
+**Kontrola zmian.** W pierwszym rachunku czwartego wyrazu brakowało $-2D_2$ z rozwinięcia $W^3/D^2$. Niezgodność z bezpośrednią całką ujawniła ten błąd. Tabela i [skrypt XLIV–XLVI](check_alfa_xliv_xlvi.py) zawierają poprawiony wzór. Dla $d=1/4$ i $d=2$ przy stukrotnym zmniejszeniu $e$ błąd po wyłączeniu czwartej potęgi spada około stukrotnie. Jest to diagnostyka. Wymierna kontrola znaków dotyczy współczynników wyprowadzonych w (46.8).
 
 **Rozdzielenie skutków potencjalnych luk.** Błąd w rozszerzeniu do zlewających się końców z XXXIX–XL pozostawia wcześniejsze (32.2), lecz wymagałby wycofania (40.1) oraz ponownego uzasadnienia małych różnic w XLII §7. Luka w XLI dla małych potęg pozostawia (34.1). Luka tylko w H3 dotyka pierwszej współrzędnej (43.5), bez wpływu na (43.1)–(43.2). Wspólny problem w XX.2 mógłby dotknąć wielu asymptotyk jednocześnie. Weryfikatory skończonych świadków, (42.8) i dokładny przykład (42.9) mają osobne argumenty.
 
 ## 5. Co zamknie pozostałe pytania
 
-1. **Jedna waga, $k=2$.** Dla $m=\lfloor r-(1+\epsilon)r/(2\log r)\rfloor$ znaleźć ujemny podpisany minor albo przedłużyć obszar ścisłych znaków. W (39.1) znika zapas i samo równanie końców o niczym nie rozstrzyga.
+1. **Jedna waga, $k=2$.** Dla $m=\lfloor r-(1+\epsilon)r/(2\log r)\rfloor$ znaleźć ujemny podpisany minor albo przedłużyć obszar ścisłych znaków. Ujemny zapas w (45.7) jest wystarczający. Dodatnia majoranta nie wyklucza poprawnego znaku.
 2. **Szereg i $0<k<1/2$.** W punkcie maksymalizującym (41.7) zachować fazę sumy przed szacowaniem modułu, sprawdzić możliwość przekształcenia theta. Nie stosować granicy po liczbie składników do (A).
 3. **Wielomiany.** Po (42.11) przejść do dwóch dowolnych węzłów o różnych znakach, następnie zbadać parę sprzężoną i parametry zbliżające się do $0,-1,\ldots$.
-4. **Częstości.** W wyjątkowym $B$ obliczyć kolejną pochodną wektora faz i sprawdzić niezależność. Dla wyników przy stałym $B$ pozostało określić efektywne stałe.
+4. **Częstości.** Po [XLVI](ALFA_XLVI.md) pozostały efektywne stałe i przypadek ruchomego odstępu wag.
 5. **Recenzja.** Rozpocząć od XX.2 i XXIII według [pełnej listy zależności](STATUS.md#audyt). Następnie osobno sprawdzić dwa nowe przejścia (39.7) i (41.3).
