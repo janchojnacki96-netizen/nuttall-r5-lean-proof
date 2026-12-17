@@ -45,15 +45,15 @@ theorem native_vertical_probes_of_ordinary_graph_banks
   have hp1 : Tendsto (fun t : ℝ => w-(t:ℂ)) (𝓝[>] (0:ℝ))
       (𝓝[{z : ℂ | z.re<X z.im}] w) := by
     refine le_inf hp0 (Filter.le_principal_iff.mpr ?_)
+    change ∀ᶠ t : ℝ in 𝓝[>] (0:ℝ), (w-(t:ℂ)).re<X (w-(t:ℂ)).im
     filter_upwards [self_mem_nhdsWithin (s:=Ioi (0:ℝ))] with t ht0
-    change (w-(t:ℂ)).re<X (w-(t:ℂ)).im
     simp only [Complex.sub_re,Complex.sub_im,Complex.ofReal_re,Complex.ofReal_im,sub_zero,←hAt]
     exact sub_lt_self _ ht0
   have hm1 : Tendsto (fun t : ℝ => w+(t:ℂ)) (𝓝[>] (0:ℝ))
       (𝓝[{z : ℂ | X z.im<z.re}] w) := by
     refine le_inf hm0 (Filter.le_principal_iff.mpr ?_)
+    change ∀ᶠ t : ℝ in 𝓝[>] (0:ℝ), X (w+(t:ℂ)).im<(w+(t:ℂ)).re
     filter_upwards [self_mem_nhdsWithin (s:=Ioi (0:ℝ))] with t ht0
-    change X (w+(t:ℂ)).im<(w+(t:ℂ)).re
     simp only [Complex.add_re,Complex.add_im,Complex.ofReal_re,Complex.ofReal_im,add_zero,←hAt]
     exact lt_add_of_pos_right _ ht0
   exact ⟨by simpa only [Function.comp_def,hPlus] using (hW.comp hp1).comp (hProbe true),
