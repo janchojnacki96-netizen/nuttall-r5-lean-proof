@@ -17,9 +17,9 @@ germ and Airy unit come from the same native contact calendar. -/
 theorem firstMode_actual_native_upper_circle_banks_of_calendar
     {q p : ℕ} {a b u h R lam d ε Xr L η B Bcap M : ℝ} {χ : ℝ→ℝ} {W : Set ℂ}
     (G : D10ActualStoppedContour)
-    {Lc G.F₁ G.F₂ : Bool→ℂ→ℂ} {dl dh : Bool→ℝ}
+    {Lc F₁ F₂ : Bool→ℂ→ℂ} {dl dh : Bool→ℝ}
     (D : ∀ t, PhysicalEndpointInverseCertificate (G.E t).chart.tip (Lc t) G.Q.R G.Q.S (dl t) (dh t) G.Q.K)
-    (C : ∀ t, Chart G.Q (G.E t).chart.tip (G.F t) (G.F₁ t) (G.F₂ t) (D t).Z (D t).Z₁ (if t then 1 else -1))
+    (C : ∀ t, Chart G.Q (G.E t).chart.tip (G.F t) (F₁ t) (F₂ t) (D t).Z (D t).Z₁ (if t then 1 else -1))
     (hZ : ∀ t, (G.E t).chart.Z=(D t).Z)
     (hChart : ∀ t, G.F t = fun z => Lc t (z-(G.E t).chart.tip))
     (hTip : ∀ t : Bool, (G.E t).chart.tip=cartPoint a (if t then b else -b))
@@ -79,7 +79,11 @@ theorem firstMode_actual_native_upper_circle_banks_of_calendar
   have hNe (t : ℝ) (ht : t∈marks) : w.im≠t := by
     intro he
     exact hReg ((hwY.symm.trans he).symm ▸ ht)
-  have hcut : w∉curvedCut b χ := fun hm => hReg (hwY ▸ hOld w (hRow y hy) hm)
+  have hcut : w∉curvedCut b χ := by
+    intro hm
+    have he := hOld w (hRow y hy) hm
+    rw [hwY] at he
+    exact hReg he
   obtain ⟨hS,hP,hUnit⟩ :=
     firstMode_actual_native_upper_circle_germ_of_calendar (u:=u) (h:=h) (R:=R) (lam:=lam)
       G.Q G.E G.N G.R D C hChart hTip hOut hRad hq hd hρ hdhi hC hM HS c hI hu hρR hρS hSmall
