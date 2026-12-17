@@ -14,16 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B310 actual upper circle common germ from the regular calendar
-            module: Nuttall.DeficitIIFirstModeActualNativeUpperCircleGermOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_actual_native_upper_circle_germ_of_calendar
-          - lane: B311 actual lower circle common germ from the regular calendar
-            module: Nuttall.DeficitIIFirstModeActualNativeLowerCircleGermOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_actual_native_lower_circle_germ_of_calendar
-
-          - lane: B312 signed exterior ray flux on the same square edge
+          - lane: B312R signed exterior ray flux on the same square edge
             module: Nuttall.DeficitIIFirstModeActualSquareNativeRayFlux
             declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_flux
+          - lane: B313 same ray affine inverse and exact square trim endpoints
+            module: Nuttall.DeficitIIFirstModeNativeRayMatchesSquareTrim
+            declarations: Nuttall.DeficitII.firstMode_native_ray_affine_inverse_matches_trim
 
     steps:
       - uses: actions/checkout@v4

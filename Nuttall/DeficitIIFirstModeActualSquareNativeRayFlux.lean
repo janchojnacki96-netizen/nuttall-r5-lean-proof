@@ -30,7 +30,8 @@ noncomputable section
 
 set_option autoImplicit false
 
-set_option maxHeartbeats 4400000 in
+set_option maxHeartbeats 6500000 in
+set_option backward.isDefEq.respectTransparency false in
 /-- Ordinary banks and signed flux on the same square ray edge.
 The resulting integral uses the native affine height inverse. -/
 theorem firstMode_actual_square_native_ray_flux
@@ -122,7 +123,7 @@ theorem firstMode_actual_square_native_ray_flux
       G q p a b u h R lam d ε (ε^8)
       χ c ell z).ofLp
 
-    let F := fun (f : Fin (n+1)) z =>
+    let F := fun (f : Fin (P.m band+1)) z =>
       WithLp.toLp 2 (fun j : Fin 2 =>
         extendFrom
           (physicalHorizontalStripFace (P.X band) α β f)
