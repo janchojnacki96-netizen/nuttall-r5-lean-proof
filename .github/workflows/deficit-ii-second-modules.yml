@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B348 ordinary endpoint banks without named normal samples
-            module: Nuttall.DeficitIIFirstModeEndpointSortedOrdinaryExists
-            declarations: Nuttall.DeficitII.firstMode_endpoint_sorted_exists_ordinary_bank_of_chart
+          - lane: B349 actual ordinary endpoint banks from physical profile
+            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryBanksFromProfile
+            declarations: Nuttall.DeficitII.firstMode_endpoint_sorted_ordinary_banks_of_profile
 
     steps:
       - uses: actions/checkout@v4
