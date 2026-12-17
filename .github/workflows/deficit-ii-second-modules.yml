@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B349 actual ordinary endpoint banks from physical profile
+          - lane: B349R actual ordinary endpoint banks from physical profile
             module: Nuttall.DeficitIIFirstModeEndpointOrdinaryBanksFromProfile
             declarations: Nuttall.DeficitII.firstMode_endpoint_sorted_ordinary_banks_of_profile
 

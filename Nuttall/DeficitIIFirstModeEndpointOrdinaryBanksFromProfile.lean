@@ -43,12 +43,12 @@ theorem firstMode_endpoint_sorted_ordinary_banks_of_profile
     (stop : Bool → Bool → ℝ)
     (hStop : ∀ right, let s := stop tip right
       2*(G.Q.C₁*ρ) ≤ s ∧ s ≤ G.Q.S ∧
-      (D.Z (lensHorizontal (G.Q.c₁*ρ) (endpointLensUpper tip right) s)).im =
+      ((D tip).Z (lensHorizontal (G.Q.c₁*ρ) (endpointLensUpper tip right) s)).im =
         d8ActualStoppedLensSeam G.E G.Q tip)
     (hCollar : ∀ t right, ((G.E t).collar (endpointLensUpper t right)).stop = G.Q.C₁*ρ)
     (hEntrance : ∀ right, let s := ((G.E tip).collar (endpointLensUpper tip right)).start
       0 ≤ s ∧ s ≤ G.Q.C₁*ρ ∧
-      ‖D.Z (lensRay (endpointLensUpper tip right) s)-(G.E tip).chart.tip‖ = ρ)
+      ‖(D tip).Z (lensRay (endpointLensUpper tip right) s)-(G.E tip).chart.tip‖ = ρ)
     (gL cMid gU : Bool → ℝ → ℝ) (lL rL u₀ u₁ : Bool → ℝ)
     (N : ∀ right, D8StoppedLipLabelCarriers (G.N right) (G.E false).chart.Z (G.E true).chart.Z
       ρ G.Q.c₁ G.Q.C₁ (stop false right) (stop true right)
