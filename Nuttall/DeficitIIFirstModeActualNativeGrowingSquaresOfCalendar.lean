@@ -122,9 +122,13 @@ theorem firstMode_actual_native_growing_squares_of_calendar
   intro n Y hBot hTop hSort hRange
   obtain ⟨band, hBand, rows, l, r, inv, hFrag, P, ord, hLabel, hX, hTrim, hCover⟩ :=
     hT (n:=n) Y hBot hTop hSort hRange
-  refine ⟨band,hBand,rows,l,r,inv,?_,P,ord,hLabel,hX,hTrim,?_⟩
+  refine ⟨band,hBand,rows,l,r,inv,?_,P,ord,hLabel,hX,?_,?_⟩
   · intro e j f
     exact hFrag e j f
+  · intro δ i e
+    cases he : ord i e with
+    | mk parent j =>
+      cases parent <;> simpa only [he] using hTrim δ i e
   · intro circle kind Hminus Δ pole k G hInt
     exact hCover circle kind Hminus Δ pole k (fun j => hInt j)
 
