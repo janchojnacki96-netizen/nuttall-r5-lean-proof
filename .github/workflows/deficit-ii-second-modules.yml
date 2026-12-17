@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B315 both halves exhaust regular native circle rows
-            module: Nuttall.DeficitIIFirstModeActualNativeCircleSide
-            declarations: Nuttall.DeficitII.firstMode_actual_native_circle_horizontal_side
+          - lane: B316 both exact upper circle banks from native calendar germs
+            module: Nuttall.DeficitIIFirstModeActualNativeUpperCircleBanksOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_actual_native_upper_circle_banks_of_calendar
+          - lane: B317 recover exact upper Airy germ from reflected lower matrix
+            module: Nuttall.DeficitIIFirstModeCircleGermReflectionReverse
+            declarations: Nuttall.DeficitII.firstMode_circle_reflected_parametrix_germ_reverse
 
     steps:
       - uses: actions/checkout@v4
