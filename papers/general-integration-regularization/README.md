@@ -354,7 +354,7 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[CXL](ALFA_CXL.md) wskazują następujące skale przy ustalonych lub wskazanych zmiennych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[CXLVII](ALFA_CXLVII.md) wskazują następujące skale przy ustalonych lub wskazanych zmiennych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
@@ -380,6 +380,9 @@ Badamy w kolejności:
 | Nieregularne wagi i grupy, maksimum ograniczone kosztem | [CXXVII](ALFA_CXXVII.md)–[CXXIX](ALFA_CXXIX.md) stosują odstęp zależny od kosztu. [CXXX](ALFA_CXXX.md)–[CXXXIII](ALFA_CXXXIII.md) obejmują także graniczną gęstość $\tau=\Gamma$ w drugim wierszu (96.2), przy założeniach XCVI. |
 | Kryterium dla gęstych grup z (78.2) | [CXXXIV](ALFA_CXXXIV.md)–[CXXXVII](ALFA_CXXXVII.md) dają $\limsup E_r=C_*$ i przy $C_*>B_k$ równoważność istnienia granicy z (134.4) pod warunkami (134.1)–(134.2). Dla $C_*=B_k$ oba warunki odpadają. [CXXXVIII](ALFA_CXXXVIII.md) pokazuje dwie wartości granicy i przykład bez granicy. |
 | Gęsta lista i dodatkowe grupy z lukami ilorazowymi | [CXXXIX](ALFA_CXXXIX.md) daje $E_r=M(r)+o(1)$ przy podanych założeniach. [CXL](ALFA_CXL.md) wyznacza oba końce oscylacji i częstości z wagą $1/(r\log r)$ w trzecim przykładzie CXXXVIII. |
+| [CXLI](ALFA_CXLI.md)–[CXLII](ALFA_CXLII.md) i [CXLVII](ALFA_CXLVII.md) | Znak w (141.1) jest algebraiczny. W (142.1) skontrolować rozmiar $p_*+1$ również przy $p_*=r$. W (147.1) sprawdzić zachowanie odcięcia przy tym samym $r$. |
+| [CXLIII](ALFA_CXLIII.md) | Koszt pionów i końców w (143.3), skok po odcięciu i dobór $d$ po ustaleniu zapasu. |
+| [CXLIV](ALFA_CXLIV.md)–[CXLVI](ALFA_CXLVI.md) | Dwa zastosowania (145.1), iteracja przy stałym podniesieniu, zachowanie kosztu w (146.2) i zależności LXXIX, CXXV–CXXVI. |
 | Podciągi zerowe w obu klasach XCIX | [CII](ALFA_CII.md)–[CIII](ALFA_CIII.md) wyprowadzają (35.2) przy $2k\notin\mathbb Z$, w szczególności dla $0<k<1/2$. Projekt (103.4) obejmuje także $\liminf M=0<\limsup M$. Dowód o potęgach działa ponadto przy (103.2). |
 | Zanik granicy w klasach XCIX | [C](ALFA_C.md) oraz [CIV](ALFA_CIV.md)–[CVI](ALFA_CVI.md) przy $1-2/\pi\le k<1/2$, $C_*=0$ porównują skok w zerze z wkładem wag. Projekt (105.4) dotyczy dokładnych działań. W (106.5) rozstrzygamy zgodność pierwszych poprawek. |
 | Podciągi zerowe także przy dodatniej granicy górnej, $k_c\le k<1/2$ | [CXVIII](ALFA_CXVIII.md)–[CXIX](ALFA_CXIX.md) dają $E_r=\max(M(r),J(r))+O(\log\log r/\log r)$ w klasach XCIX przy (118.1), w szczególności gdy $\Gamma>1$. |
