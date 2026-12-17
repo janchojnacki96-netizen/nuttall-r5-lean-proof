@@ -1,8 +1,16 @@
 # Ogólna teoria deficytu · stan badań
 
-**17 grudnia 2026 · po [Alfie CXCVIII](ALFA_CXCVIII.md) · [Plan A–C · 24 kroki](PLAN_ABC_PO_CXCVIII.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
+**17 grudnia 2026 · po [Alfie CCV](ALFA_CCV.md) · [Plan A–C · 24 kroki](PLAN_ABC_PO_CXCVIII.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
 
-> **CLXXXVI–CXCVIII · stan A–C.** A i B pozostają projektami dowodów zależnymi od analizy macierzowej i konturowej. Wyniki C poniżej mają osobne dowody.
+> **CCV · A2.** [Oszacowania (205.1)–(205.3)](ALFA_CCV.md) sprawdzają koszt interpolacji i odzyskanie momentu przy lokalnych założeniach A1. Dla A6 wykazano przeszkodę dla projekcji dowolnych danych, bez obalenia wzoru na profil. Łącznie zaznaczono 5 z 24 zadań.
+
+> **CXCIX–CCIV · wykonano C1, C2, C3 i C8 z [planu A–C](PLAN_ABC_PO_CXCVIII.md).** [CXCIX](ALFA_CXCIX.md) rozdziela trzy rodzaje danych. [CC](ALFA_CC.md) weryfikuje tożsamości i daje najwyżej $\lceil n/2\rceil$ końcowych porównań przy $n$ zmianach znaku oraz ścisłości niższych rozmiarów.
+>
+> [CCI](ALFA_CCI.md) dowodzi, że dla skończonych sum z CLXXX przy dowolnym ustalonym $r$ i $0<k\le1$ wystarczająco wiele całkowań daje ścisłe znaki. Nie używa (34.2). [CCII](ALFA_CCII.md) daje na wymiernych danych obliczalny przedział dla minimum o szerokości $\le2r-2$, przy $k=1$ nawet $\le r-1$. To szerokość przedziału, nie ograniczenie samego minimum.
+>
+> [CCIII](ALFA_CCIII.md) weryfikuje 11 minimów i dokładne styki. [CCIV](ALFA_CCIV.md) rozstrzyga czystą wagę $e^{-a e^t}$ i izoluje problem równości dla pierwszej całki z wielomianem. Otwarte są C4–C7 w pełnej ogólności, w tym efektywny próg CLXII. A i B pozostają projektami do audytu.
+
+> **CLXXXVI–CXCVIII · wcześniejszy stan A–C.** A i B pozostają projektami dowodów zależnymi od analizy macierzowej i konturowej. Wyniki C poniżej mają osobne dowody.
 >
 > **A. Profil po kasowaniu.** [CLXXXVI](ALFA_CLXXXVI.md)–[CLXXXVIII](ALFA_CLXXXVIII.md) obejmują trwały styk dodatniego brzegu z wnętrzem przy (176.1). [CLXXXIX](ALFA_CLXXXIX.md) daje drugi dowód dla (91.5), a [CXCIII](ALFA_CXCIII.md) rozszerza (103.2) do liczności $n(X)=o(X)$ bez założeń o odstępach. W tej klasie projekt daje $E_r=M_{\rm bl}(r)+o(1)$ dla nieskończonych szeregów z XXXV i $0<k<1/2$. Kontrola dla theta odtwarza współczynnik z LIV.
 >
@@ -123,7 +131,7 @@
 
 </details>
 
-> **Następny krok.** W A zbadać liczności poza (176.1) oraz przypadek zerowego profilu bez (35.2) poza (193.1). W B wyznaczyć poprawkę przy większych kosztach grup i przy wielomianach z XXXV. W C pozostają dokładne równości dla ogólnych momentów wymiernych danych z CLXXXI oraz efektywny próg rzędu w CLXII. Audyt rozpocząć od XX.2, XXIII i (101.2), następnie sprawdzić (188.2), (190.2), (191.2) i przejście do (192.1).
+> **Następny krok.** W A zbadać liczności poza (176.1) oraz przypadek zerowego profilu bez (35.2) poza (193.1). W B wyznaczyć poprawkę przy większych kosztach grup i przy wielomianach z XXXV. W C zacząć od porównań (204.1)–(204.2), następnie przejść do dalszych momentów i efektywnego progu CLXII. Audyt rozpocząć od XX.2, XXIII i (101.2), następnie sprawdzić (188.2), (190.2), (191.2) i przejście do (192.1).
 
 | Przykład | Wynik i status |
 |---|---|
@@ -182,7 +190,7 @@
 | 5 | [Porównanie §2](AUDYT_1_8.md) rozdziela wpływ ogona, liczby wag, ich parametrów i analityczności w zerze. [XLVII §5](ALFA_XLVII.md) wyznacza ruchome przecięcie progów. [LI §3](ALFA_LI.md) wyznacza wpływ tempa zmiany węzła na koszt. [LXXXII](ALFA_LXXXII.md) daje warunek konieczny i wystarczający (82.3) przy $C_*>B_k$. [XCIX](ALFA_XCIX.md) rozszerza kryterium i usuwa (35.2) przy rozstrzyganiu istnienia granicy. [CII](ALFA_CII.md)–[CIII](ALFA_CIII.md) wyprowadzają (35.2) i domykają (103.4) w tych klasach. [CXII](ALFA_CXII.md) daje rozdzielenie grup, [CXVI](ALFA_CXVI.md) także kryterium wystarczające przez korelacje. [CXXXIV](ALFA_CXXXIV.md) daje (134.3) i kryterium (134.4) przy (134.1)–(134.2), [CXXXVII](ALFA_CXXXVII.md) obejmuje oba brzegi. [CLXXVI](ALFA_CLXXVI.md) daje podział zależny od rzędu przy (176.1). | Przenieść kryterium granicy na nowy podział i zbadać większe liczności. |
 | 6 | [Porównanie §3](AUDYT_1_8.md) obejmuje XV, Nuttalla i Srę. Sprawdzono składanie obu nierówności etapu 72 oraz zależności etapu 100. [XLIX](ALFA_XLIX.md) odzyskuje główne wyrazy XV.1 inną drogą. | Niezależna kontrola założeń obu wcześniejszych prac, zwłaszcza §§4–20 etapu 72. |
 | 7 | [XLIII](ALFA_XLIII.md) i [XLVI](ALFA_XLVI.md) dają częstości, powtórzenia i rozkład wspólny dla każdego ustalonego $B>0$ w XXV. [LXXII](ALFA_LXXII.md) i [LXXIII](ALFA_LXXIII.md) opisują częstości w XL.1. [LXXXVII](ALFA_LXXXVII.md) daje rozkład oscylacji w (76.1) z wagą $1/r$. [CXVI](ALFA_CXVI.md) ogranicza liczbę rzędów poza ustaloną tolerancją w (116.2). Przy (121.1) [CXXVI](ALFA_CXXVI.md) wyklucza wszystkie takie wyjątki od pewnego rzędu. [CXL](ALFA_CXL.md) daje częstości dla trzeciego przykładu CXXXVIII. | Częstości wyjątków w [L](ALFA_L.md), efektywne stałe w błędzie oraz odstęp wag zależny od rzędu. |
-| 8 | [Kontrole wewnętrzne](AUDYT_1_8.md), w tym [LXVIII](ALFA_LXVIII.md) i [LXIX](ALFA_LXIX.md). [CI](ALFA_CI.md) i [CIV](ALFA_CIV.md) sprawdzają jądro i kontur. Lokalnie przeszły 68 skryptów Pythona i generator C++. | **Niezależna recenzja pozostaje otwarta.** Priorytet mają XX.2 i XXIII, geometria XXXIX i XLV, przesunięcie (70.1), a dla szeregów LIII, LXI, LXXV–LXXVI, LXXIX–LXXXI, LXXXIII i LXXXVI–LXXXVIII oraz XC, XCIII, XCVI, C oraz CI–CXCVIII. |
+| 8 | [Kontrole wewnętrzne](AUDYT_1_8.md), w tym [LXVIII](ALFA_LXVIII.md) i [LXIX](ALFA_LXIX.md). [CI](ALFA_CI.md) i [CIV](ALFA_CIV.md) sprawdzają jądro i kontur. Do CXCVIII przeszło 68 skryptów i generator C++. Nowe [testy CC](check_alfa_cc.py) i [CCV](check_alfa_ccv.py) przeszły lokalnie. | **Niezależna recenzja pozostaje otwarta.** Priorytet mają XX.2 i XXIII, geometria XXXIX i XLV, przesunięcie (70.1), a dla szeregów LIII, LXI, LXXV–LXXVI, LXXIX–LXXXI, LXXXIII i LXXXVI–LXXXVIII oraz XC, XCIII, XCVI, C oraz CI–CXCVIII. |
 
 ### Historia kroków G07
 
@@ -261,7 +269,7 @@ Zaznaczenie oznacza wykonanie opisanej czynności. Przygotowanie dowodu warunkow
 - [x] **Projekt B.** [CXCII](ALFA_CXCII.md) obejmuje oba znaki przy (190.1).
 - [x] **C w podanych klasach.** [CXCIV](ALFA_CXCIV.md)–[CXCVIII](ALFA_CXCVIII.md) obejmują test wymierny, jedną zmianę znaku oraz dowolny skok minimum przy jednej wadze.
 - [ ] **Zakres profilu i porównań.** Trwały styk CLXXIX, gęstsze bloki, oba znaki w B i efektywny test C przy danych wymiernych.
-- [ ] **Niezależna weryfikacja XVIII–CXCVIII.** Sprawdzić dowody na rzeczywistych drogach według listy niżej. Zaznaczyć poprawki i ich wpływ na każdy wniosek.
+- [ ] **Niezależna weryfikacja XVIII–CCV.** Sprawdzić dowody na rzeczywistych drogach według listy niżej. Zaznaczyć poprawki i ich wpływ na każdy wniosek.
 
 <a name="audyt"></a>
 ## Zależności i niezależny audyt G07
@@ -349,6 +357,8 @@ Zaznaczenia powyżej dotyczą zapisania argumentów. Każdy z poniższych punkt�
 | [CXC](ALFA_CXC.md)–[CXCII](ALFA_CXCII.md) | Pochodne dokładnych progów, wspólna droga grup, odtworzenie amplitudy i błąd po sumowaniu. |
 | [CXCIV](ALFA_CXCIV.md)–[CXCV](ALFA_CXCV.md) | Równości, krotności, otwarty brzeg oraz kryterium zakończenia (195.1). |
 | [CXCVI](ALFA_CXCVI.md)–[CXCVIII](ALFA_CXCVIII.md) | Znak w (196.1), zanik stałej, oba końce prostej, koncentracja (197.5) i błędy certyfikatów. |
+| [CXCIX](ALFA_CXCIX.md)–[CCIV](ALFA_CCIV.md) | Minimalne testy (200.1), koncentracja (201.2), ścisłość (202.2), porównania (204.2). |
+| [CCV](ALFA_CCV.md) | Zależność od karty, koszt przesunięcia przy A1 oraz zakres odwrotności (205.3). |
 
 **Odtwarzanie kontroli.** W katalogu tej strony uruchomić polecenia w Pythonie 3 bez opcji optymalizacji. Do pierwszych trzech potrzebne są mpmath i SymPy. Czwarty i szósty wymagają mpmath, siódmy SymPy. Piąty używa tylko liczb całkowitych. Ósmy korzysta z mpmath do zaproponowania mnożnika i sprawdza nierówności w arytmetyce całkowitej. Dziewiąty i dziesiąty wymagają mpmath. Dziesiąty importuje moduł ósmego. Jedenasty korzysta z mpmath i biblioteki standardowej. Dwunasty wymaga mpmath oraz SymPy, trzynasty mpmath. Czternasty wymaga mpmath, piętnasty SymPy i mpmath, szesnasty mpmath oraz pliku trzynastego w tym samym katalogu. Siedemnasty wymaga wyłącznie biblioteki standardowej. Testy LII–LIV, LVI–LIX i LXIII–LXVI wymagają mpmath, testy LX–LXII, LXVII–LXIX i LXX–LXXIV wymagają mpmath i SymPy, test LXXV–LXXVI wymaga mpmath. Do [LV](ALFA_LV.md) potrzebne są również C++17, OpenMP, GMP i GMPXX. Ostatnie trzy polecenia należy wykonać w kolejności z listy, korzystając ze świeżo obliczonych przedziałów. Wśród sześciu nowych skryptów LXXVII–LXXXVIII test rekurencji i weryfikator LXXXII wymagają tylko biblioteki standardowej. Pozostałe wymagają mpmath. Plik check_alfa_lxxvii_lxxx.py musi być w tym samym katalogu. Wśród testów LXXXIX–C skrypty dla konturu XC i sumy XCVIII wymagają NumPy. Test XCIV–XCVI korzysta z mpmath i modułu LXXVII–LXXX. XCI i C używają tylko biblioteki standardowej oraz w przypadku C weryfikatora LXXXII. CI wymaga mpmath, CII wymaga SymPy, CVI wymaga mpmath, SymPy, NumPy oraz modułów verify_alfa_lxxxii.py i check_alfa_lxxxix_xc.py. CVII–CIX używa NumPy i mpmath. Skrypt CX wymaga SymPy, CXIII wymaga mpmath i SymPy, CXV wymaga NumPy i mpmath, CXIX wymaga mpmath. CXX, CXXV, CXXXII oraz CXXXV wymagają mpmath, CXXIII wymaga NumPy, a CXXVII wymaga NumPy i SciPy. CXL używa biblioteki standardowej. CXLI wymaga SymPy, CXLIII używa tylko biblioteki standardowej. Nowe skrypty dla CLXXV, CLXXVIII, CLXXX i CLXXXV korzystają łącznie z mpmath i SymPy. Dla CLXXXVIII i CXCII potrzebny jest mpmath, dla CLXXXIX także SymPy. CXCIV i CXCVI korzystają z SymPy oraz biblioteki standardowej.
 
@@ -420,6 +430,8 @@ python3 check_alfa_clxxxix.py
 python3 check_alfa_cxcii.py
 python3 check_alfa_cxciv.py
 python3 check_alfa_cxcvi.py
+python3 check_alfa_cc.py
+python3 check_alfa_ccv.py
 g++ -O3 -std=c++17 -fopenmp moments_lv.cpp -lgmpxx -lgmp -o moments_lv
 ./moments_lv > moments_lv.tmp
 python3 verify_alfa_lv.py
@@ -457,6 +469,8 @@ Dziewiąty sprawdza rachunek luki, orientację skoku na modelu z oboma znakami i
 
 **Kontrole CXX–CXL.** [CXX](check_alfa_cxx.py) sprawdza 20 tożsamości i 60 pochodnych przy dużej wariacji, [CXXIII](check_alfa_cxxiii.py) 12 odzyskanych współczynników i 36 sum zespolonych. [CXXV](check_alfa_cxxv.py) obejmuje 2001 dokładnych zaokrągleń i 372 wyznaczniki modelowe. [CXXVII](check_alfa_cxxvii.py) sprawdza 199 999 odstępów i 160 całkowań przez części. [CXXXII](check_alfa_cxxxii.py) obejmuje 54 momenty, 486 warunków zerowych i 3 tożsamości z funkcjami wykładniczymi. [CXXXV](check_alfa_cxxxv.py) sprawdza 60 próbek wzrostu, 200 par i 55 oszacowań na podciągu. [CXL](check_alfa_cxl.py) obejmuje 2783 porównania profilu, 11 testów skali i 5 częstości. To testy składowych argumentu. Nie weryfikują wszystkich dużych wyznaczników.
 
+**Kontrola po CCV.** Skrypt check_alfa_ccv.py wykorzystuje SymPy do sprawdzenia obu kierunków osłony interpolacyjnej na trzech przykładach. Nowy skrypt check_alfa_cc.py wymaga SymPy, modułów CXCIV i CXCVI oraz tabeli CXCVIII. Przeszedł razem z pięcioma ponowionymi skryptami dla CXLI, LXVII–LXIX, CLXXX, CXCIV i CXCVI. Łącznie wykaz zawiera 70 skryptów Pythona. W tej iteracji nie powtarzano całego zestawu.
+
 **Kontrole etapów XVIII–CXCVIII obejmują 68 skryptów Pythona i generator C++.** Ponownie uruchomiono 63 wcześniejsze skrypty i odtworzono przedziały LV. Przeszło też pięć nowych skryptów. [Test A](check_alfa_clxxxviii.py), [filtr](check_alfa_clxxxix.py) i [test B](check_alfa_cxcii.py) sprawdzają modele i rachunki pomocnicze. [Test znaku](check_alfa_cxciv.py) oraz [certyfikaty](check_alfa_cxcvi.py) dotyczą C. Testy nie zastępują dowodów przejść asymptotycznych ani niezależnej recenzji.
 
 <a name="koniec"></a>
@@ -478,7 +492,7 @@ W klasie [CXXXIV](ALFA_CXXXIV.md) projekt ustala granicę górną poprawki i kry
 <details>
 <summary><strong>Wyniki kontrolne i źródła do audytu</strong></summary>
 
-W PR #241 są plan, mapa oraz Alfy XVIII–CXCVIII z testami. Części do XVII włącznie są odrębnymi notatkami projektu.
+W PR #241 są plan, mapa oraz Alfy XVIII–CCV z testami. Części do XVII włącznie są odrębnymi notatkami projektu.
 
 | Źródło | Co odszukać |
 |---|---|
