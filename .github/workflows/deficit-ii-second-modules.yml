@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B332R unified literal circle probes with exact signed displacement
-            module: Nuttall.DeficitIIFirstModeSquareCircleLocalProbeReceipt
-            declarations: Nuttall.DeficitII.firstMode_square_circle_local_probe_receipt_of_calendar
+          - lane: B333 vertical physical normal probes directly from exact graph banks
+            module: Nuttall.DeficitIIFirstModeVerticalProbeFromOrdinaryGraph
+            declarations: Nuttall.DeficitII.native_vertical_probes_of_ordinary_graph_banks
 
     steps:
       - uses: actions/checkout@v4
