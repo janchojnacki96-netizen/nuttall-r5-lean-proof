@@ -18,6 +18,9 @@ jobs:
             module: Nuttall.DeficitIIFirstModeActualMiddleDiskClearance
             declarations: Nuttall.DeficitII.firstMode_actual_middle_height_and_disk_clearance
 
+          - lane: B286 actual middle rail lies in the literal physical tube itself
+            module: Nuttall.DeficitIIFirstModeActualMiddlePhysicalTube
+            declarations: Nuttall.DeficitII.firstMode_actual_middle_rail_mem_physical_tube
     steps:
       - uses: actions/checkout@v4
         with:

@@ -1,4 +1,5 @@
 import Nuttall.DeficitID10ActualClosedMiddleDisplacement
+import Nuttall.DeficitID10ActualNativeGeometryContour
 
 namespace Nuttall.DeficitII
 open Complex Set Nuttall.DeficitI TruncatedDeformation LensCommonCollar LensHorizontalOverlap
@@ -35,6 +36,7 @@ theorem firstMode_actual_middle_height_and_disk_clearance
   have hz' : z.im ∈ Icc (d10NativeFixedStart Q Z false) (-d10NativeFixedStart Q Z true) := by
     simpa only [hL,hU] using hz
   have hy := (d8ActualFixedWindow_axis_anchors_and_middle_band (C true) (C false) hA hB).2.2 hz'
+  change z.im ∈ Icc (-(p 1)+Q.my*Q.t₀) (p 1-Q.my*Q.t₀) at hy
   have hDepth : 0 < Q.my*Q.t₀ := mul_pos Q.my_pos Q.t₀_pos
   refine ⟨⟨by linarith only [hy.1,hDepth],by linarith only [hy.2,hDepth]⟩,?_⟩
   intro tip
