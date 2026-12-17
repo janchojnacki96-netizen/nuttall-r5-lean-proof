@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B284 actual physical middle rail continuity strict order and logarithm tube
-            module: Nuttall.DeficitIIFirstModeActualMiddleRailsTube
-            declarations: Nuttall.DeficitII.firstMode_actual_middle_rails_and_tube
+          - lane: B285 actual closed middle height strictly clears both endpoint disks
+            module: Nuttall.DeficitIIFirstModeActualMiddleDiskClearance
+            declarations: Nuttall.DeficitII.firstMode_actual_middle_height_and_disk_clearance
 
     steps:
       - uses: actions/checkout@v4
