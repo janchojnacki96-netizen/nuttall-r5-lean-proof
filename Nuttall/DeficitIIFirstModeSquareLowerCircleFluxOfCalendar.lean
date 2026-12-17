@@ -113,7 +113,7 @@ theorem firstMode_square_lower_circle_flux_of_calendar
      StrictAntiOn (fun s => (A.point s).im) (Icc l r)) →
     (∀ s∈Ioo l r, HasDerivAt A.point (A.tangent s) s) →
     ContinuousOn (fun s => (A.tangent s).im) (Ioo l r) →
-    (∀ y∈Ioo lo hi,
+    (∀ y∈Ioo (Y band.castSucc) (Y band.succ),
       inv y∈Ioo l r ∧ (A.point (inv y)).im=y ∧
       A.point (inv y)=W₀ y ∧
       (P.X₁ band) mid y=(A.tangent (inv y)).re/(A.tangent (inv y)).im ∧

@@ -114,7 +114,7 @@ theorem firstMode_square_upper_circle_flux_of_calendar
 
     ContinuousOn (fun s => (A.tangent s).im) (Ioo l r) →
 
-    (∀ y∈Ioo lo hi,
+    (∀ y∈Ioo (Y band.castSucc) (Y band.succ),
       inv y∈Ioo l r ∧ (A.point (inv y)).im=y ∧
       A.point (inv y)=W₀ y ∧
       (P.X₁ band) mid y=(A.tangent (inv y)).re/(A.tangent (inv y)).im ∧
@@ -168,8 +168,8 @@ theorem firstMode_square_upper_circle_flux_of_calendar
       rw [show (W₀ y).im=y from cartPoint_im _ _] at ht
       exact hReg ht
     exact firstMode_actual_native_upper_circle_germ_of_calendar (u:=u) (h:=h) (R:=R) (lam:=lam)
-      G.Q G.E G.N G.R D C hChart hTip hOut hRad hq hd hρ hdhi hC hM HS c hI hu hρR hρS hSmall
-      hClip hAxis (F:=G.F) j slot hParent (X mid) (hY y hy) marks h0 hReg hContact hOld hAux hRow
+      (F:=G.F) G.Q G.E G.N G.R D C hChart hTip hOut hRad hq hd hρ hdhi hC hM HS c hI hu hρR hρS hSmall
+      hClip hAxis j slot hParent (X mid) (hY y hy) marks h0 hReg hContact hOld hAux hRow
   rcases hSide with hL|hRgt
   · apply firstMode_upper_left_circle_band_flux G c k HS j slot hParent (hRad true)
       circle hCircle X (P.X₁ band) (P.label band) edge hLabel inv

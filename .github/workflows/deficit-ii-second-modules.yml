@@ -14,12 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B321 actual upper square circle trimmed signed flux
+          - lane: B321R exact upper circle flux with actual trim bounds
             module: Nuttall.DeficitIIFirstModeSquareUpperCircleFluxOfCalendar
             declarations: Nuttall.DeficitII.firstMode_square_upper_circle_flux_of_calendar
-          - lane: B322 actual lower square circle trimmed signed flux
+          - lane: B322R exact lower circle flux with actual trim bounds
             module: Nuttall.DeficitIIFirstModeSquareLowerCircleFluxOfCalendar
             declarations: Nuttall.DeficitII.firstMode_square_lower_circle_flux_of_calendar
+          - lane: B323 constant half of physical circle on a regular trim
+            module: Nuttall.DeficitIIFirstModeActualNativeCircleTrimSide
+            declarations: Nuttall.DeficitII.firstMode_actual_native_circle_trim_side
 
     steps:
       - uses: actions/checkout@v4
