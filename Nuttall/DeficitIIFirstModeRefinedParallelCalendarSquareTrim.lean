@@ -102,8 +102,8 @@ theorem firstMode_refined_parallel_square_trim_of_calendar
   have hInside := firstMode_actual_radial_child_interior_of_unmarked_height G tip right true
     D hLiteral i (inv y) marks hLeft hRight hs hY
   have h := firstMode_refined_parallel_jump_of_calendar probe hProbe G F₁ F₂ q p a b u h R lam d ε ρ
-    χ c ell tip right D C hF hOrder stop N hZ hRad hDhi hTiny hTips hDepth hOpp hStopY hCollarStop marks hMarks h0
-    hLiteral circle i (inv y) hρ hSmall hdlo hdhi hStop hCap hAnalytic
+    χ c ell tip right D C hF hOrder hρ hSmall hdlo hdhi stop N hZ hRad hDhi hTiny hTips hDepth hOpp hStopY hCollarStop marks hMarks h0
+    hLiteral circle i (inv y) hStop hCap hAnalytic
     HS hAxis hL hU hExit₀ hExit hEnd hDisk hTube hA hb hEnds hd hu hI hInside hContact hY
   have hOrient : d8StoppedContourOrientation circle
       (fun _ => d8StoppedLipParent_direction) j.1 = o := rfl
@@ -115,9 +115,13 @@ theorem firstMode_refined_parallel_square_trim_of_calendar
     rw [hOrient]
   refine ⟨h.1,fun k => ⟨?_,?_⟩⟩
   · have hh := h.2 true k
-    simpa only [H,Hp,if_true,he,mul_one] using hh
+    change Tendsto (fun v => (H (d10StoppedProbe circle (fun _ => d8StoppedLipParent_direction)
+      1 (probe true v) j (inv y))).ofLp k) lProbe (𝓝 ((Hp (inv y)).ofLp k)) at hh
+    simpa only [he,mul_one] using hh
   · have hh := h.2 false k
-    simpa only [H,Hm,Bool.false_eq_true,if_false,he,mul_neg_one] using hh
+    change Tendsto (fun v => (H (d10StoppedProbe circle (fun _ => d8StoppedLipParent_direction)
+      (-1) (probe false v) j (inv y))).ofLp k) lProbe (𝓝 ((Hm (inv y)).ofLp k)) at hh
+    simpa only [he,mul_neg_one] using hh
 
 end
 end Nuttall.DeficitII

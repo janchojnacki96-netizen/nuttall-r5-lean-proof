@@ -14,10 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B371 exact turning square trim from calendar
+          - lane: B371R exact turning square trim from calendar
             module: Nuttall.DeficitIIFirstModeRefinedTurnCalendarSquareTrim
             declarations: Nuttall.DeficitII.firstMode_refined_turn_square_trim_of_calendar
-          - lane: B372 exact parallel square trim from calendar
+          - lane: B372R exact parallel square trim from calendar
             module: Nuttall.DeficitIIFirstModeRefinedParallelCalendarSquareTrim
             declarations: Nuttall.DeficitII.firstMode_refined_parallel_square_trim_of_calendar
 
