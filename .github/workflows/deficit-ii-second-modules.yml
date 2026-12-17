@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B303R retain physical exclusions in the growing square calendar
-            module: Nuttall.DeficitIIFirstModeActualSignedSaddleGrowingSquares
-            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_of_signed_saddle
+          - lane: B304 ordinary exterior ray banks on actual growing square edges
+            module: Nuttall.DeficitIIFirstModeActualSquareNativeRayOrdinary
+            declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_ordinary
 
     steps:
       - uses: actions/checkout@v4
