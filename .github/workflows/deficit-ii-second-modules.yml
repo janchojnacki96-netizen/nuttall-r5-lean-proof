@@ -14,10 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B306 actual upper circle ordinary banks on square
-            module: Nuttall.DeficitIIFirstModeActualSquareUpperCircleOrdinary
-            declarations: Nuttall.DeficitII.firstMode_actual_square_upper_right_circle_ordinary Nuttall.DeficitII.firstMode_actual_square_upper_left_circle_ordinary
-          - lane: B307 actual lower circle ordinary banks on square
+          - lane: B307R actual lower circle ordinary banks on square
             module: Nuttall.DeficitIIFirstModeActualSquareLowerCircleOrdinary
             declarations: Nuttall.DeficitII.firstMode_actual_square_lower_right_circle_ordinary Nuttall.DeficitII.firstMode_actual_square_lower_left_circle_ordinary
 

@@ -3,7 +3,7 @@ import Nuttall.DeficitIIFirstModeLowerLeftCircleBanks
 import Nuttall.DeficitIActualStoppedSquareNativeFragmentsOnSameP
 
 namespace Nuttall.DeficitII
-open Complex Set Filter Metric Nuttall.DeficitI TruncatedDeformation CurvedRoot LensCommonCollar
+open Complex Set Filter Metric MeasureTheory Nuttall.DeficitI TruncatedDeformation CurvedRoot LensCommonCollar
 open LowerEndpointGraph LensHorizontalOverlap SzegoLocalTubeBound OuterReflection Airy Airy.Saddle
 open scoped Topology Matrix BigOperators ComplexConjugate
 noncomputable section
