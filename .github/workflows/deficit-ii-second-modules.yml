@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B357 exact parallel child and parent normal probes
-            module: Nuttall.DeficitIIFirstModeExactNativeParallelChildProbe
-            declarations: Nuttall.DeficitII.firstMode_native_parallel_child_probes_eq_parent
-          - lane: B358 exact refined turn signed jump
+          - lane: B358R exact refined turn signed jump
             module: Nuttall.DeficitIIFirstModeRefinedTurnSignedJump
             declarations: Nuttall.DeficitII.firstMode_refined_turn_signed_probe_jump
+          - lane: B359 exact refined parallel signed jump
+            module: Nuttall.DeficitIIFirstModeRefinedParallelSignedJump
+            declarations: Nuttall.DeficitII.firstMode_refined_parallel_signed_probe_jump
 
     steps:
       - uses: actions/checkout@v4

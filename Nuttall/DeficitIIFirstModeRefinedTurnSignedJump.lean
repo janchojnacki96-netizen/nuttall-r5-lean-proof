@@ -68,9 +68,19 @@ theorem firstMode_refined_turn_signed_probe_jump
   · simpa only [Raw,Δ,hw] using h.1
   · intro f k
     have h₀ := h.2 f k
+    have hNeg (t : ℝ) :
+        d10StoppedProbe circle (fun _ => d8StoppedLipParent_direction) (-1) t j s =
+          openedLipPhysicalNormal (T.point x) (T.tangent x)
+            (-(if tip then -1 else 1 : ℝ)) t := by
+      simpa only [mul_neg_one] using hN (-1) t
+    have hPos (t : ℝ) :
+        d10StoppedProbe circle (fun _ => d8StoppedLipParent_direction) 1 t j s =
+          openedLipPhysicalNormal (T.point x) (T.tangent x)
+            (if tip then -1 else 1 : ℝ) t := by
+      simpa only [mul_one] using hN 1 t
     cases f
-    · simpa only [H,Raw,hw,Bool.false_eq_true,if_false,hN,mul_neg_one] using h₀
-    · simpa only [H,Raw,hw,if_true,hN,mul_one] using h₀
+    · simpa only [H,Raw,hw,Bool.false_eq_true,if_false,hNeg] using h₀
+    · simpa only [H,Raw,hw,if_true,hPos] using h₀
 
 end
 end Nuttall.DeficitII
