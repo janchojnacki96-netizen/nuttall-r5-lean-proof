@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B352S actual native turn labels and signed jump
-            module: Nuttall.DeficitIIFirstModeEndpointActualTurnSignedJump
-            declarations: Nuttall.DeficitII.firstMode_actual_turn_signed_probe_jump
-          - lane: B353R common transverse tube on exact endpoint pieces
-            module: Nuttall.DeficitIIFirstModeEndpointWholeModelTube
-            declarations: Nuttall.DeficitII.firstMode_endpoint_modelSupport_logDomain_of_transverse_atlas
+          - lane: B354 exact turn child and parent normal probes
+            module: Nuttall.DeficitIIFirstModeExactNativeTurnChildProbe
+            declarations: Nuttall.DeficitII.firstMode_native_turn_child_probes_eq_parent
 
     steps:
       - uses: actions/checkout@v4
