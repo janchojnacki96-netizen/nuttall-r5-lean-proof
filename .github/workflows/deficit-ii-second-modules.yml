@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B362 interior turn jump with derived model radius
-            module: Nuttall.DeficitIIFirstModeRefinedTurnInteriorJump
-            declarations: Nuttall.DeficitII.firstMode_refined_turn_signed_probe_jump_of_interior
-          - lane: B363 interior parallel jump with derived model radius
-            module: Nuttall.DeficitIIFirstModeRefinedParallelModelRadiusJump
-            declarations: Nuttall.DeficitII.firstMode_refined_parallel_probe_jump_of_model_radius
+          - lane: B364 original-source and log-domain guards on endpoint support
+            module: Nuttall.DeficitIIFirstModeEndpointModelImageAnalyticGuards
+            declarations: Nuttall.DeficitII.firstMode_endpoint_model_image_analytic_guards
+          - lane: B365 pointwise literal radial child model support
+            module: Nuttall.DeficitIIFirstModeRadialChildPointModelSupport
+            declarations: Nuttall.DeficitII.firstMode_actual_radial_child_point_mem_model_support
 
     steps:
       - uses: actions/checkout@v4
