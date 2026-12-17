@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B279 exact physical unified event calendar null on middle arclength
-            module: Nuttall.DeficitIIFirstModeMiddleAEUnifiedEvents
-            declarations: Nuttall.DeficitII.firstMode_native_middle_ae_off_unified_height_events
+          - lane: B280 literal middle signed normal traces at one regular point
+            module: Nuttall.DeficitIIFirstModeMiddlePointNormalProbes
+            declarations: Nuttall.DeficitII.firstMode_native_middle_normal_probes_at_point
 
     steps:
       - uses: actions/checkout@v4
