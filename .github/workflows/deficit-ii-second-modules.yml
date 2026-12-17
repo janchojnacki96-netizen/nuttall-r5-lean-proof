@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B337 select canonical banks by actual probe uniqueness
-            module: Nuttall.DeficitIIFirstModeExactTrimReceiptFromSelectedBanks
-            declarations: Nuttall.DeficitII.native_trim_local_probe_receipt_of_selected_height_banks
+          - lane: B338 middle and splice exact physical trim receipt
+            module: Nuttall.DeficitIIFirstModeSquareMiddleLocalProbeReceipt
+            declarations: Nuttall.DeficitII.firstMode_square_middle_local_probe_receipt_of_inverse
 
     steps:
       - uses: actions/checkout@v4
