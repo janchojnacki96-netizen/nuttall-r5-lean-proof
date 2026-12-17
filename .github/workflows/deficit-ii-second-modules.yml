@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B369R same-calendar actual refined parallel jump
-            module: Nuttall.DeficitIIFirstModeRefinedParallelCalendarJump
-            declarations: Nuttall.DeficitII.firstMode_refined_parallel_jump_of_calendar
-          - lane: B370 strict radial interior at any unmarked inverse height
-            module: Nuttall.DeficitIIFirstModeRadialChildInteriorOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_actual_radial_child_interior_of_unmarked_height
+          - lane: B371 exact turning square trim from calendar
+            module: Nuttall.DeficitIIFirstModeRefinedTurnCalendarSquareTrim
+            declarations: Nuttall.DeficitII.firstMode_refined_turn_square_trim_of_calendar
+          - lane: B372 exact parallel square trim from calendar
+            module: Nuttall.DeficitIIFirstModeRefinedParallelCalendarSquareTrim
+            declarations: Nuttall.DeficitII.firstMode_refined_parallel_square_trim_of_calendar
 
     steps:
       - uses: actions/checkout@v4
