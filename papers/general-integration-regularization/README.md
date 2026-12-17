@@ -354,6 +354,16 @@ Badamy w kolejności:
 
 **Pełna theta przy $k=3/2,5/2,\ldots$**. Dla tej podklasy powstał [projekt dowodu XXI.1](ALFA_XXI.md). Próg $X$ z [XVIII](ALFA_XVIII.md) lokalizuje całkowite minimum z błędem $O_k(1)$. Główny wyraz deficytu wynosi $(2+\pi(k-1))r/(k\log r)$. [XXII](ALFA_XXII.md) opisuje osobno błąd testu przy zerze. [Zależności i punkty audytu](STATUS.md#audyt) obejmują oszacowania rzeczywistej miary w [XIX](ALFA_XIX.md) i macierzy w [XX](ALFA_XX.md). To wynik do niezależnego sprawdzenia dla ustalonego wykładnika. Dodatkowe kontrole obu zastosowań XX.2 i wyboru stałych zawierają [XXIII](ALFA_XXIII.md) i [XXIV](ALFA_XXIV.md).
 
+**CLXIX–CLXXXV · stan A–C.** Wyniki asymptotyczne w A i B są projektami dowodów zależnymi od analizy macierzy i konturów. Certyfikat (183.1) w C jest od nich niezależny.
+
+**A. Kasowanie w blokach.** [CLXXVI](ALFA_CLXXVI.md) mierzy momenty całego bloku, z uwzględnieniem znaków. [CLXXVII](ALFA_CLXXVII.md) daje (177.1) przy (176.1). W [CLXXVIII](ALFA_CLXXVIII.md) jedna lista wag i modułów pozwala uzyskać wszystkie granice z przedziału $[0,\mathcal C(k)]$ na wspólnym podciągu. Na dodatnim brzegu [CLXXIX](ALFA_CLXXIX.md) pozostawia przypadek trwałego styku z całym łukiem.
+
+**B. Konkurencja wag.** [CLXIX](ALFA_CLXIX.md)–[CLXXI](ALFA_CLXXI.md) usuwają (168.1) i uwzględniają remis. [CLXXII](ALFA_CLXXII.md)–[CLXXV](ALFA_CLXXV.md) obejmują również $\lambda_r\to\infty$. W (175.1) mamy jeden wzór dla wszystkich rzędów w sensie asymptotycznym. [CLXXXIV](ALFA_CLXXXIV.md)–[CLXXXV](ALFA_CLXXXV.md) dopuszczają dodatnie współczynniki z (185.1) przy (91.5) i $k_c\le k<1/2$. Wzór nie gwarantuje dokładnego zaokrąglenia.
+
+**C. Dokładne minimum.** [CLXXX](ALFA_CLXXX.md) odcina ogon dla ustalonych $r,m$ w sumach skończonych z $0<k\le1$. [CLXXXI](ALFA_CLXXXI.md) sprowadza znak do skończonej listy dokładnych porównań. [CLXXXII](ALFA_CLXXXII.md) wyklucza uniwersalny algorytm na samych przybliżeniach dowolnych obliczalnych współczynników. [CLXXXIII](ALFA_CLXXXIII.md) certyfikuje próg $1.65956<c_*<1.65958$ i minima 1 oraz 0 dla dwóch wag przy $k=1/3,r=2$.
+
+**Następny krok.** W A rozstrzygnąć trwały styk z CLXXIX i zakres poza (176.1). W B sprawdzić granicę $\gamma=1/2$ i kasowanie dla współczynników obu znaków. W C zbadać równości dla danych wymiernych i wyznaczyć jawny próg rzędu dla CLXII. W audycie priorytet mają XX.2, XXIII, (101.2), (173.2), (176.4) i (185.3).
+
 **CLVI–CLXVIII · A–C.** Projekty dowodów zależne od analizy macierzy i konturów. Ustalono granice trzech uproszczeń.
 
 **A. Kasowanie.** [CLIX](ALFA_CLIX.md) daje dwie dodatnie funkcje z tymi samymi wagami i modułami współczynników oraz różnymi granicami na podciągu. W (155.1) dowolne $O(r/T)$ zamiast $o(r/T)$ nie wystarcza.
@@ -370,7 +380,7 @@ Badamy w kolejności:
 
 **C. Minimum.** [CLIII](ALFA_CLIII.md) daje dokładne kryterium zejścia o poziom przy znanym $SR_r$ wyżej. W pasie (50.1) przy założeniach CXIV tylko rozmiar $r$ wymaga szukania punktów wewnętrznych. [CLIV](ALFA_CLIV.md) pokazuje, dlaczego w ogólnej klasie analitycznej sam brzeg może zawieść.
 
-**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[CLXVIII](ALFA_CLXVIII.md) wskazują następujące skale przy ustalonych lub wskazanych zmiennych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
+**Porównanie klas G06.** Projekty dowodów [XXV](ALFA_XXV.md)–[CLXXXV](ALFA_CLXXXV.md) wskazują następujące skale przy ustalonych lub wskazanych zmiennych parametrach. Każdy wiersz wymaga warunków z podanej notatki. [Zestawienie i zależności](AUDYT_1_8.md) podaje wspólny wzór A, warunkowe porównanie B i granicę C przy ruchomym wykładniku.
 
 | Funkcja lub zmiana | Wynik do audytu |
 |---|---|
@@ -406,6 +416,11 @@ Badamy w kolejności:
 | [CLIX](ALFA_CLIX.md) | Stała niezależna od szerokości bloku w (159.2) i wspólne odniesienie dla wcześniejszych bloków. |
 | [CLX](ALFA_CLX.md)–[CLXII](ALFA_CLXII.md) | Pochodna wzdłuż progu, zapas siatki, pięć pochodnych w CXIII i (162.1). |
 | [CLXIII](ALFA_CLXIII.md)–[CLXVIII](ALFA_CLXVIII.md) | Krzywizna obu siodeł, pion zależny od punktu, prostokąt zespolony, skok przy styku, wariacja i znak w (167.2), granica jądra w CLXVIII. |
+| [CLXIX](ALFA_CLXIX.md)–[CLXXI](ALFA_CLXXI.md) | Wybór poziomu na łuku, sumowanie po odjęciu wierszy, przedział czasu przesunięty poza skok. |
+| [CLXXII](ALFA_CLXXII.md)–[CLXXV](ALFA_CLXXV.md) | Nieparzystość szeregu przy nieskończoności, łuk zamiast środka pionu, zapas kąta i lewy bok w (174.1). |
+| [CLXXVI](ALFA_CLXXVI.md)–[CLXXIX](ALFA_CLXXIX.md) | Pomiary całego bloku, odtworzenie danych Hermite’a, zmiana drogi i wybór czasów przy dodatnim brzegu. |
+| [CLXXX](ALFA_CLXXX.md)–[CLXXXIII](ALFA_CLXXXIII.md) | Stałe w (180.1), przypadek tożsamościowy w (181.1), dokładne porównania, odtworzenie (183.2). |
+| [CLXXXIV](ALFA_CLXXXIV.md)–[CLXXXV](ALFA_CLXXXV.md) | Wybór punktu po zaokrągleniu, osłona przez zera, wspólne przesunięcie listy i względny błąd (185.3). |
 | Podciągi zerowe w obu klasach XCIX | [CII](ALFA_CII.md)–[CIII](ALFA_CIII.md) wyprowadzają (35.2) przy $2k\notin\mathbb Z$, w szczególności dla $0<k<1/2$. Projekt (103.4) obejmuje także $\liminf M=0<\limsup M$. Dowód o potęgach działa ponadto przy (103.2). |
 | Zanik granicy w klasach XCIX | [C](ALFA_C.md) oraz [CIV](ALFA_CIV.md)–[CVI](ALFA_CVI.md) przy $1-2/\pi\le k<1/2$, $C_*=0$ porównują skok w zerze z wkładem wag. Projekt (105.4) dotyczy dokładnych działań. W (106.5) rozstrzygamy zgodność pierwszych poprawek. |
 | Podciągi zerowe także przy dodatniej granicy górnej, $k_c\le k<1/2$ | [CXVIII](ALFA_CXVIII.md)–[CXIX](ALFA_CXIX.md) dają $E_r=\max(M(r),J(r))+O(\log\log r/\log r)$ w klasach XCIX przy (118.1), w szczególności gdy $\Gamma>1$. |
