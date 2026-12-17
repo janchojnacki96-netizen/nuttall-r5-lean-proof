@@ -17,6 +17,9 @@ jobs:
           - lane: C173 exact middle arclength trim L2 banks and signed traces
             module: Nuttall.DeficitIIFirstModeMiddleTrimBankJumpL2
             declarations: Nuttall.DeficitII.firstMode_native_middle_trim_L2_and_signed_traces
+          - lane: B274 literal unopened raw bank analytic at regular real crossing
+            module: Nuttall.DeficitIIFirstModeRealUnopenedRawBank
+            declarations: Nuttall.DeficitII.firstMode_lipRawRow_none_analyticAt_real
     steps:
       - uses: actions/checkout@v4
         with:
