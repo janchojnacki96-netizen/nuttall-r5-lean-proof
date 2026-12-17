@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B339 identify exact native ray inverse at physical height
-            module: Nuttall.DeficitIIFirstModeExactRayInverseOfHeight
-            declarations: Nuttall.DeficitII.firstMode_native_ray_parameter_eq_of_physical_height
+          - lane: B340 selected physical ray banks on exact square trim
+            module: Nuttall.DeficitIIFirstModeSquareRayLocalProbeReceipt
+            declarations: Nuttall.DeficitII.firstMode_square_ray_local_probe_receipt_of_selected_banks
 
     steps:
       - uses: actions/checkout@v4
