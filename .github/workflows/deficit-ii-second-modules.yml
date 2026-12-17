@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B327R literal upper signed probe branches at fixed coordinate
-            module: Nuttall.DeficitIIFirstModeSquareUpperCircleProbesOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_probes_and_jump_of_calendar
-          - lane: B328R literal lower signed probe branches at fixed coordinate
-            module: Nuttall.DeficitIIFirstModeSquareLowerCircleProbesOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_probes_and_jump_of_calendar
+          - lane: B329 literal native trim roundtrip on its sorted graph
+            module: Nuttall.DeficitIIFirstModeTrimInverseGraphRoundtrip
+            declarations: Nuttall.DeficitII.native_trim_inverse_roundtrip_on_sorted_graph
 
     steps:
       - uses: actions/checkout@v4
