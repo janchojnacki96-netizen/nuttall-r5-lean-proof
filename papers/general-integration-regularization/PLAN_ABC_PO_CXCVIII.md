@@ -7,7 +7,7 @@
 | Tor | Opracowane w opisanym zakresie | Otwarte | Najbliższa praca |
 |---|---|---|---|
 | B | B1, B3 | B2, B4–B8 | B4. Sprawdzić (220.2) i (220.4) dla pełnej fazy. |
-| C | C1–C3, C6–C8 | C4–C5 | Rozstrzygnąć dokładne zero dla zadanej wagi i punktów styku lub znaleźć test omijający ten problem. |
+| C | C1–C3, C6–C8 | C4–C5 | Po wyjęciu wspólnych czynników rozpoznać zerowanie pozostałej kombinacji momentów dla zadanych danych. |
 
 Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całkowań dającą wymagane znaki wszystkich minorów do rozmiaru $r$. Przy wyrazie głównym $2r$ używamy $T=\log r$, $W=\log T$ i $E_r=kT(m_f(r)-2r)/(2r)$. Zaznaczono 8 z 16 etapów. W B1 i B3 wnioski o minimum są warunkowe względem wskazanych oszacowań. W C6 podano matematyczny algorytm do audytu. W C7 połączono metody w zależności od dostępnych porównań, a w C8 zweryfikowano format i przykłady.
 
@@ -36,6 +36,8 @@ Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całk
 
 ## C · Jak znaleźć dokładne minimum
 
+**Po Alfie CCXLI.** [CCXXXVIII](ALFA_CCXXXVIII.md) rozpoznaje zera wynikające ze wspólnego czynnika i daje dokładny przykład (238.3). [CCXXXIX §5](ALFA_CCXXXIX.md) konstruuje dla każdego $r\ge3$, $M\ge1$ i każdej parzystej krotności $e\ge2$ funkcję z minimum $M$ i dokładnym zerem na brzegu lub we wnętrzu. [CCXL](ALFA_CCXL.md) ogranicza liczbę wyjątków na lokalnych siatkach przez (240.1). [CCXLI](ALFA_CCXLI.md) podaje [program dla poziomów 0 i 1](certify_alfa_ccxli.py). Ogólny test dla pojedynczej zadanej funkcji pozostaje otwarty. Projekty dowodów wymagają niezależnej kontroli.
+
 **Po Alfie CCXXXVII.** [Wynik C6 i algorytm](ALFA_CCXXXVII.md) daje dla skończonych danych w (50.1) $L_0=\max\{4A_0+26,3(K+A_0)+9\}$ po przyjęciu całkowitych osłon. Początek testu CLXII wyznacza (237.4). Dowód wymaga kontroli analitycznej. [Skrypt](check_alfa_c6.py) sprawdza rachunek i końcową część algorytmu. Nie wyliczono pełnego liczbowego progu dla konkretnej funkcji.
 
 **Poprzedni wynik.** [Tabela progów i zakresy obliczalności](ALFA_CCXXXII.md) oraz [weryfikator](check_alfa_c_228_232.js) rozstrzygają rodzinę (197.2) dla $r=2,3,4,5$ oraz każdej dodatniej wagi wymiernej o mianowniku do miliona po skróceniu. Ogólny test dla wymiernych danych CLXXX nadal zależy od C4–C5. W modelu z dokładnymi porównaniami można obliczyć minimum bez progu C6.
@@ -49,11 +51,13 @@ Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całk
 - [x] **C3. Rozszerzyć test na wiele zmian znaku.** Zacząć od dwóch zmian i uwzględnić zera bez zmiany znaku. Użyć (196.2) do podziału na odcinki monotoniczności. Sprawdzić ścisłość niższych rozmiarów i słaby znak ostatniego według (67.1). Podać ograniczenie liczby wymaganych porównań.
   - **Wynik.** [CC §§3–4](ALFA_CC.md) daje najwyżej $\lceil n/2\rceil$ końcowych porównań przy $n$ zmianach znaku, ścisłych niższych rozmiarach i dodatnim ogonie. Lokalizacja zer pozostaje osobną operacją.
 - [ ] **C4. Rozstrzygnąć równości momentów w zerze.** Zacząć od pierwszej całki poza (195.1), przykładowo $e^{-a e^t}$ przy wymiernym $a>0$. Dla kolejnych poziomów wyodrębnić konkretne kombinacje momentów w wyznacznikach. Wykazać znak, podać test zera albo nazwać dokładnie brakujące twierdzenie i pozostawić sprawę otwartą.
+  - **Dokładne zera na brzegu.** [CCXXXVIII §§1–3](ALFA_CCXXXVIII.md) daje (238.1) i przykład dla $A=1$. [CCXXXIX §5](ALFA_CCXXXIX.md) dowodzi porażki wcześniejszego poziomu w innym punkcie przez (239.4). [CCXLI §§1–2](ALFA_CCXLI.md) daje wymierne osłony (241.1) na całej półosi i dowód zakończenia, gdy po podziale reszta ma ścisły znak. Nadal trzeba rozpoznać jej ewentualne zero w $A$.
   - **Ograniczenie liczby wyjątków.** [CCXXVIII](ALFA_CCXXVIII.md) daje (228.1). W grupie rangi $d$ relacje wielomianowe między pierwszymi $M$ momentami mogą wystąpić w co najwyżej $M+d$ argumentach. Dla ustalonej grupy i ustalonego $M$ §4 daje niekonstruktywny dowód istnienia procedury. Nadal brak metody do rozstrzygania dowolnego $R_1(a)=q$ dla wymiernych $a>0,q$ na wejściu. [CCXXI](ALFA_CCXXI.md) wykazuje konieczność takiej decyzji dla ogólnego algorytmu minimum.
   - **Redukcja.** [CCXXI](ALFA_CCXXI.md) daje oba kierunki porównania w (221.1) i osiem minimów. [CCXXII §3](ALFA_CCXXII.md) wyznacza wielomiany momentów na każdym poziomie. Pozostają testy zera, w tym (222.7) na brzegu.
   - **Częściowo.** [CCIV §§1–2,4](ALFA_CCIV.md) rozstrzyga wszystkie poziomy dla czystej jednej wagi przy $k=1$ i wskazuje wyznaczniki momentów. Przy wielomianie pozostają możliwe równości z (204.1).
   - **Dalszy wynik.** [CCX §1](ALFA_CCX.md) realizuje porównanie $R(a)$ z wymiernym kandydatem w teście całej półosi dla każdego wymiernego $a>0$. [Test](check_alfa_ccx.py) rozdziela dwa wymierne parametry odległe o $10^{-50}$.
 - [ ] **C5. Rozstrzygnąć równości we wnętrzu.** W [CLXXXI](ALFA_CLXXXI.md) zbadać wspólne zera wyznacznika i pochodnej w punktach określonych przez wcześniejsze równania. Rozróżnić styk od zmiany znaku. Za wynik algorytmiczny uznać tylko procedurę z dowodem zakończenia również przy równości.
+  - **Dokładne styki i granice metody.** [CCXXXIX](ALFA_CCXXXIX.md) daje dowolną parzystą krotność na pierwszym poprawnym poziomie. [CCXL §§2–5](ALFA_CCXL.md) ogranicza liczbę możliwych wyjątków na każdej z wybranych prostych, także dla potęg ułamkowych. [Test](check_alfa_c45.py) obejmuje przykłady i obliczenia symboliczne. Dla zadanej funkcji pozostaje wielokrotne zero po wyjęciu wspólnych czynników, w pierwszej całce opisane w [CCXLI §4](ALFA_CCXLI.md).
   - **Nowa redukcja.** [CCXXIX](ALFA_CCXXIX.md) zastępuje ocenę w nieznanych punktach przez test (229.3) z całek po wymiernym prostokącie. Obejmuje wszystkie krotności przy dokładnym porównaniu. Pozostaje rozstrzygnąć zerowanie wielomianów w (229.1) lub ominąć te porównania. [CCXXVIII §3](ALFA_CCXXVIII.md) ogranicza do dwóch liczbę algebraicznych argumentów, w których oba pierwsze momenty są algebraiczne.
   - **Redukcja.** [CCXXII §§1–4](ALFA_CCXXII.md) daje (222.1)–(222.4), podział i rozpoznawanie krotności również przy zerowym kofaktorze. Drugi poziom nadal wymaga wymienionych w §4 porównań przy równości.
   - **Częściowo.** [CCIV §3](ALFA_CCIV.md) sprowadza pierwszą całkę jednej wagi z wielomianem do porównań w punktach algebraicznych. Brakuje ogólnego testu równości i rozszerzenia na wyższe całki.
@@ -74,6 +78,6 @@ Dla funkcji $f$ i rzędu $r$ oznaczamy przez $m_f(r)$ najmniejszą liczbę całk
 
 | Etap | B | C |
 |---|---|---|
-| 1. Pierwsze otwarte przypadki | B4, B2. Pełna faza przy konkurencji grup i strefa $\xi\to0$. | C4, C5. Równości momentów, w tym warunek $R_1(\alpha)=-A_j(\alpha)/B_j(\alpha)$, gdy mianownik jest niezerowy. |
+| 1. Pierwsze otwarte przypadki | B4, B2. Pełna faza przy konkurencji grup i strefa $\xi\to0$. | C4, C5. Po (238.1) rozstrzygnąć $R_1(\alpha)=-A_0(\alpha)/B_0(\alpha)$ w [CCXLI §4](ALFA_CCXLI.md) dla zadanych argumentów. |
 | 2. Rozszerzenie zakresu | B5, B6. Zacząć od stopnia 1, następnie zbadać liczność i straty. | C4–C5. Przejść od pierwszego momentu do (222.7) i od punktów algebraicznych do ogólnych punktów styku. |
 | 3. Złożenie wyników | B7, B8. Sprawdzić przejścia i przeliczyć resztę na przedział dla minimum. | Po C4–C5 zastosować procedury C6–C8 w rozszerzonej klasie danych. |
