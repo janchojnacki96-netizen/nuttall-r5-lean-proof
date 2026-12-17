@@ -14,13 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B351R exact endpoint signed jump from physical sample labels
-            module: Nuttall.DeficitIIFirstModeEndpointSignedProbeJump
-            declarations: Nuttall.DeficitII.firstMode_endpoint_native_signed_probes_and_jump_of_labels
-
-          - lane: B352R actual native turn labels and signed jump
-            module: Nuttall.DeficitIIFirstModeEndpointActualTurnSignedJump
-            declarations: Nuttall.DeficitII.firstMode_actual_turn_signed_probe_jump
+          - lane: B353 common tube for all three actual endpoint pieces
+            module: Nuttall.DeficitIIFirstModeEndpointWholeModelTube
+            declarations: Nuttall.DeficitII.firstMode_endpoint_modelSupport_logDomain_of_transverse_atlas
 
     steps:
       - uses: actions/checkout@v4
