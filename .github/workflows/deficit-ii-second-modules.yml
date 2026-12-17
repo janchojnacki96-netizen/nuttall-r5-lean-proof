@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B333 vertical physical normal probes directly from exact graph banks
+          - lane: B333R vertical normal probes by explicit filter preimage
             module: Nuttall.DeficitIIFirstModeVerticalProbeFromOrdinaryGraph
             declarations: Nuttall.DeficitII.native_vertical_probes_of_ordinary_graph_banks
+          - lane: B334 actual square ray signed probes and exact native jump
+            module: Nuttall.DeficitIIFirstModeActualSquareNativeRaySignedProbes
+            declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_signed_probes
 
     steps:
       - uses: actions/checkout@v4
