@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B350 parallel endpoint model tube from transverse width
-            module: Nuttall.DeficitIIFirstModeEndpointNegativeModelTube
-            declarations: Nuttall.DeficitII.firstMode_endpoint_negative_model_logDomain_of_transverse_width
+          - lane: B351 exact endpoint signed jump from physical sample labels
+            module: Nuttall.DeficitIIFirstModeEndpointSignedProbeJump
+            declarations: Nuttall.DeficitII.firstMode_endpoint_native_signed_probes_and_jump_of_labels
 
     steps:
       - uses: actions/checkout@v4
