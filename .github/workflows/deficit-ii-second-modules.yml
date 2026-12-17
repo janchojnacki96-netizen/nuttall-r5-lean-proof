@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B329 literal native trim roundtrip on its sorted graph
-            module: Nuttall.DeficitIIFirstModeTrimInverseGraphRoundtrip
-            declarations: Nuttall.DeficitII.native_trim_inverse_roundtrip_on_sorted_graph
+          - lane: B330 upper exact native trim signed probes and jump at all parameters
+            module: Nuttall.DeficitIIFirstModeSquareUpperCircleTrimProbes
+            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_trim_probes_and_jump
+          - lane: B331 lower exact native trim signed probes and jump at all parameters
+            module: Nuttall.DeficitIIFirstModeSquareLowerCircleTrimProbes
+            declarations: Nuttall.DeficitII.firstMode_square_lower_circle_trim_probes_and_jump
 
     steps:
       - uses: actions/checkout@v4
