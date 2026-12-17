@@ -77,10 +77,10 @@ theorem firstMode_signed_upper_inverse_center_horizontal
     rw [chartQ_zero,show (2:ℂ)=((2:ℝ):ℂ) by norm_num,Complex.div_ofReal_im]
     exact div_nonpos_of_nonpos_of_nonneg hHi (by norm_num)
   obtain ⟨_,_,hd,_⟩ := endpoint_chart_local ((Real.pi:ℂ)*I) hHa hH0
-  rw [D.centerDerivative]
-  change ‖(deriv (chartL H ((Real.pi:ℂ)*I)) 0)⁻¹‖/2 ≤
-    (-((deriv (chartL H ((Real.pi:ℂ)*I)) 0)⁻¹)).re
-  rw [hd.deriv]
+  have hChart : d66Chart S 1 = chartL H ((Real.pi:ℂ)*I) := by
+    change chartL H (((1:ℝ):ℂ)*(Real.pi:ℂ)*I) = _
+    simp only [Complex.ofReal_one,one_mul]
+  rw [D.centerDerivative,hChart,hd.deriv]
   exact firstMode_upper_inverse_center_horizontal_of_Q hQRe hQIm
 
 end
