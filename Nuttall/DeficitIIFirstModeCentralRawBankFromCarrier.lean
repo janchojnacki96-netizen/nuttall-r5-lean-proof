@@ -47,7 +47,10 @@ theorem firstMode_native_central_raw_bank_memLp_of_carrier
     rw [hCarrier] at hp
     obtain ⟨y,hy,hw⟩ := hp
     rw [←hw]
-    simpa only [graphPoint,cartPoint_re,cartPoint_im] using
+    change (cartPoint (χ y+sideSign right*ρ) y).im ∈ Ioo (-b) b ∧
+      (cartPoint (χ y+sideSign right*ρ) y).re =
+        χ (cartPoint (χ y+sideSign right*ρ) y).im+sideSign right*ρ
+    simpa only [cartPoint_re,cartPoint_im] using
       (show y∈Ioo (-b) b ∧ χ y+sideSign right*ρ = χ y+sideSign right*ρ from
         ⟨⟨hLo.trans_le hy.1,hy.2.trans_lt hHi⟩,rfl⟩)
   have hOffset : |sideSign right*ρ| = ρ := by
@@ -69,7 +72,7 @@ theorem firstMode_native_central_raw_bank_memLp_of_carrier
     have hk : k ∈ curvedCut b χ := by
       change k.im ∈ Icc (-b) b ∧ k.re=χ k.im
       simp only [k,cartPoint_re,cartPoint_im]
-      exact ⟨Ioo_subset_Icc_self hy,rfl⟩
+      exact ⟨Ioo_subset_Icc_self hy,True.intro⟩
     have hEq : w-k = ((w.re-χ w.im:ℝ):ℂ) := by
       apply Complex.ext <;> simp [k,Complex.sub_re,Complex.sub_im,cartPoint_im,cartPoint_re]
     have hDist := infDist_le_dist_of_mem (x:=w) hk
