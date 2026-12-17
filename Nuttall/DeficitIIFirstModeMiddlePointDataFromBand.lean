@@ -49,7 +49,8 @@ theorem firstMode_native_middle_point_data_of_band_rows
   rw [he] at ht hPt hSlope hVel
   have hDeriv : HasDerivAt A.point (A.tangent s) s := by
     have H := hc.shortData.curveDeriv s (Ioo_subset_Icc_self hs)
-    rw [← hc.tangent hsSupp] at H
+    rw [show A.tangent s = Rm.parentTangent (Rm.start child+s) from hc.tangent hsSupp]
+
     apply H.congr_of_eventuallyEq
     filter_upwards [Ioo_mem_nhds hs.1 hs.2] with t ht
     exact hc.point (hc.support.symm ▸ Ioo_subset_Icc_self ht)
