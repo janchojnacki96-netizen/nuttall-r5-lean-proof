@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B358R exact refined turn signed jump
-            module: Nuttall.DeficitIIFirstModeRefinedTurnSignedJump
-            declarations: Nuttall.DeficitII.firstMode_refined_turn_signed_probe_jump
-          - lane: B359 exact refined parallel signed jump
-            module: Nuttall.DeficitIIFirstModeRefinedParallelSignedJump
-            declarations: Nuttall.DeficitII.firstMode_refined_parallel_signed_probe_jump
+          - lane: B360 strict translated parent coordinate
+            module: Nuttall.DeficitIINativeCellStrictParentParameter
+            declarations: Nuttall.DeficitII.native_cell_shift_mem_parent_open
+          - lane: B361 refined parallel jump without parent-coordinate hypothesis
+            module: Nuttall.DeficitIIFirstModeRefinedParallelInteriorJump
+            declarations: Nuttall.DeficitII.firstMode_refined_parallel_signed_probe_jump_of_interior
 
     steps:
       - uses: actions/checkout@v4
