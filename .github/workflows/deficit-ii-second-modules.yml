@@ -18,6 +18,10 @@ jobs:
             module: Nuttall.DeficitIIFirstModeEndpointSignedProbeJump
             declarations: Nuttall.DeficitII.firstMode_endpoint_native_signed_probes_and_jump_of_labels
 
+          - lane: B352 actual native turn labels and signed jump
+            module: Nuttall.DeficitIIFirstModeEndpointActualTurnSignedJump
+            declarations: Nuttall.DeficitII.firstMode_actual_turn_signed_probe_jump
+
     steps:
       - uses: actions/checkout@v4
         with:
