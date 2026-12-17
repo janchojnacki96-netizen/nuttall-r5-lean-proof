@@ -1,8 +1,10 @@
 # Ogólna teoria deficytu · stan badań
 
-**17 grudnia 2026 · po [Alfie CCXLVI](ALFA_CCXLVI.md) · [Plan B](PLAN_ABC_PO_CXCVIII.md) · [Archiwum A](ARCHIWUM_A.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
+**17 grudnia 2026 · po [Alfie CCL](ALFA_CCL.md) · [Plan B](PLAN_ABC_PO_CXCVIII.md) · [Archiwum A](ARCHIWUM_A.md) · [Punkty 1–8](#kolejnosc) · [Porównanie i audyt](AUDYT_1_8.md) · [Pełny plan G00–G11](README.md) · [PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241)**
 
-**W planie B pozostaje 6 zadań.** Aktywne są B2 i B4–B8. B1 i B3 opracowano warunkowo. C4 i C5 pozostają otwarte w [dyskusji do przyszłej pracy](DYSKUSJA_C.md). [CCXXXII §5](ALFA_CCXXXII.md) łączy metody dla małych i dużych rzędów w C7 przy określonych operacjach. Dla dowolnych danych wymiernych CLXXX nadal brakuje decyzji w przypadkach dokładnych zer.
+**B1–B8 opracowano warunkowo.** [CCXLVII](ALFA_CCXLVII.md) sprawdza pełną fazę i wielomiany. [CCXLVIII](ALFA_CCXLVIII.md) uwzględnia koszt bliski całemu działaniu. [CCXLIX](ALFA_CCXLIX.md) daje projekt (249.1) przy $M_d,c\to0$ i (91.5), [CCL](ALFA_CCL.md) podaje zakres większej liczności przy (190.1) i przedział asymptotyczny. [Test](check_alfa_ccl.py) obejmuje rachunki skalarne.
+
+C4 i C5 pozostają otwarte w [dyskusji do przyszłej pracy](DYSKUSJA_C.md). [CCXXXII §5](ALFA_CCXXXII.md) łączy metody dla małych i dużych rzędów w C7 przy określonych operacjach. Dla dowolnych danych wymiernych CLXXX nadal brakuje decyzji w przypadkach dokładnych zer.
 
 **C4–C5 · dalsze poziomy i równoważność.** [CCXLII](ALFA_CCXLII.md) daje wspólny błąd (242.1). [CCXLIII](ALFA_CCXLIII.md) podaje [certyfikator wielu poziomów](certify_alfa_ccxliii.py) dla jednej wagi z potęgami całkowitymi i dowód (243.3). Dla $s=e^t/2$ i $f=e^{-s}(1+s^{10})$ otrzymano $m_f(3)=m_f(4)=3$, $m_f(5)=4$. [CCXLIV](ALFA_CCXLIV.md) i [CCXLV](ALFA_CCXLV.md) dają projekt równoważności decyzji o pierwszej całce przy $k=1$ z (244.1). [CCXLVI](ALFA_CCXLVI.md) daje (246.2)–(246.3). W najwyżej jednym dodatnim punkcie algebraicznym oba pierwsze momenty mogą być algebraiczne. (246.4) jest nieudowodnionym warunkiem wystarczającym dla jednej wagi.
 
@@ -166,7 +168,7 @@
 
 </details>
 
-> **[Kolejność prac B](PLAN_ABC_PO_CXCVIII.md).** W B4 sprawdzić pełną fazę, w B2 zbadać $\xi\to0$, w B5 zacząć od stopnia 1. Dla C6 niezależnie sprawdzić konstrukcję progów w CCXXXIII–CCXXXVII.
+> **[Audyt B](PLAN_ABC_PO_CXCVIII.md).** Priorytetem są deformacja CCXLVIII §2 i jednoczesny wybór progów CCXLIX §2. Dla C6 niezależnie sprawdzić konstrukcję progów w CCXXXIII–CCXXXVII.
 
 | Przykład | Wynik i status |
 |---|---|
@@ -311,7 +313,7 @@ Zaznaczenie oznacza wykonanie opisanej czynności. Przygotowanie dowodu warunkow
 - [x] **Zakończenie A6 w zakresie planu.** [CCXXV](ALFA_CCXXV.md)–[CCXXVII](ALFA_CCXXVII.md) i [archiwum wyników](ARCHIWUM_A.md) z założeniami.
 - [x] **C6 w (50.1).** [CCXXXVII](ALFA_CCXXXVII.md) podaje sposób wyznaczania progu z danych funkcji, do audytu.
 - [x] **C7 przy zadeklarowanych porównaniach.** [CCXXXII](ALFA_CCXXXII.md) zestawia procedury i certyfikaty. Dla dowolnych danych wymiernych pozostają C4–C5.
-- [ ] **[Plan szczegółowy B](PLAN_ABC_PO_CXCVIII.md).** B2 i B4–B8.
+- [x] **[Plan szczegółowy B](PLAN_ABC_PO_CXCVIII.md).** B1–B8 w zakresie projektu warunkowego do audytu.
 - [ ] **Niezależna weryfikacja XVIII–CCXLVI.** Sprawdzić dowody na rzeczywistych drogach według listy niżej. Zaznaczyć poprawki i ich wpływ na każdy wniosek.
 
 <a name="audyt"></a>
