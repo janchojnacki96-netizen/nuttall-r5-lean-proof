@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C172 literal middle banks L2 in native arclength
-            module: Nuttall.DeficitIIFirstModeMiddleRawBankArclengthL2
-            declarations: Nuttall.DeficitII.firstMode_native_middle_raw_bank_memLp_on_arclength_trim
-          - lane: B273 native middle inverse on the exact arclength trim
-            module: Nuttall.DeficitIIFirstModeMiddleHeightInverseTrim
-            declarations: Nuttall.DeficitII.firstMode_native_middle_height_inverse_on_trim
+          - lane: C173 exact middle arclength trim L2 banks and signed traces
+            module: Nuttall.DeficitIIFirstModeMiddleTrimBankJumpL2
+            declarations: Nuttall.DeficitII.firstMode_native_middle_trim_L2_and_signed_traces
     steps:
       - uses: actions/checkout@v4
         with:
