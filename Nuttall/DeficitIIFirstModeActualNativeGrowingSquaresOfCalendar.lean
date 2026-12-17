@@ -97,6 +97,7 @@ theorem firstMode_actual_native_growing_squares_of_calendar
         D8StoppedSquareBandNativeCover (n:=n) P circle kind Hminus Δ pole k := by
   intro E M R D b χ H J Par C carrier A y hContact hK hRay hExt hEnds hFib hStat hAxis
   have hRe (tip : Bool) : (E tip).chart.tip.re=p 0 := by
+    change (J₀.frame tip).E.chart.tip.re = p 0
     have hh := congrArg Complex.re (J₀.frame tip).center
     cases tip <;> simpa [d8CircleCenter, cauchyD8CircleCenter] using hh
   have hUp : (E true).chart.tip.im = b := congrArg Complex.im (J₀.frame true).center
@@ -119,7 +120,13 @@ theorem firstMode_actual_native_growing_squares_of_calendar
     hContact hK hRay hExt hShort hEnds hFib hStat hAxis
   filter_upwards [hAll] with T hT
   intro n Y hBot hTop hSort hRange
-  simpa only [A,y,C,carrier] using hT (n:=n) Y hBot hTop hSort hRange
+  obtain ⟨band, hBand, rows, l, r, inv, hFrag, P, ord, hLabel, hX, hTrim, hCover⟩ :=
+    hT (n:=n) Y hBot hTop hSort hRange
+  refine ⟨band,hBand,rows,l,r,inv,?_,P,ord,hLabel,hX,hTrim,?_⟩
+  · intro e j f
+    exact hFrag e j f
+  · intro circle kind Hminus Δ pole k G hInt
+    exact hCover circle kind Hminus Δ pole k (fun j => hInt j)
 
 end
 end Nuttall.DeficitII
