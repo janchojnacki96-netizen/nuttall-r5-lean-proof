@@ -3,7 +3,7 @@ import Nuttall.DeficitIIFirstModeAiryCircleGeometry
 import Nuttall.DeficitIIFirstModeAiryCircleTrace
 
 namespace Nuttall.DeficitII
-open Complex Set Filter MeasureTheory Nuttall.DeficitI TruncatedDeformation CurvedRoot LensCommonCollar
+open Complex Set Filter MeasureTheory Metric Nuttall.DeficitI TruncatedDeformation CurvedRoot LensCommonCollar
 open LowerEndpointGraph OuterReflection SzegoLocalTubeBound PhysicalCutClearance Airy Airy.Saddle
 open scoped Topology Matrix Matrix.Norms.Operator ComplexConjugate
 noncomputable section
