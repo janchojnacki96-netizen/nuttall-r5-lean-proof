@@ -11,3 +11,13 @@ To notatki startowe, nie decyzje matematyczne po recenzji.
 Aktualizacja N01: dostęp do przypiętego archiwum odzyskano; zweryfikowano zgodność sum i archiwalne zakresy. Nadal nie zatwierdzono pełnego argumentu ani niezależnego przeliczenia. Szczegóły w REPRODUCIBILITY.md.
 
 Ponowione obliczenia przeszły. Otwarte pozostaje powiązanie kontroli z pełnym dowodem (starsze tabele sprawdzono, nie odtworzono z transformaty).
+
+### H01-a · błędny obszar wartości całki Cauchy’ego
+
+Źródło: [XVIII, akapit po definicji prefaktora](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/ALFA_XVIII.md#L112-L120). Dla dodatnio zorientowanej pętli Γ wokół cięcia z gałęzią T(ξ)∼ξ w nieskończoności, całka J(w)=∮Γ dξ/(2πi T(ξ)(ξ−w)) wynosi 0 dla w wewnątrz Γ poza cięciem i −1/T(w) dla w na zewnątrz Γ. Dowód: rozciągnąć Γ do dużego okręgu o całce dążącej do 0, bo integrand jest O(ξ⁻²); w zewnętrznym pierścieniu pojawia się residuum 1/T(w) dokładnie wtedy, gdy w leży poza Γ. Punktów na Γ nie obejmuje wzór. XVIII omyłkowo przypisuje −1/T(w) wnętrzu; poprawny wariant 0 jest stosowany w XIX §2.
+
+Poprawka zakresu: dla holomorficznego F w potrzebnym otoczeniu różnicowy iloraz zachowuje właściwą definicję prefaktora. Posiadamy uzasadnienie tej poprawki, ale wciąż sprawdzamy, gdzie dokładnie w dowodzie użyto gałęzi wewnętrznej, a gdzie zewnętrznej. Nie zmieniono notatki źródłowej w innym PR.
+
+### H01-b · ograniczenie θ
+
+Budżet dysku w XIX wymaga [P(1+(k−1)h)+3η](1−h)^(k−1)<P, gdzie h=1−θ. Gdy h→0, część bez η wynosi P[1−k(k−1)h²/2+O(h³)]. Każde stałe η>0 w końcu przekracza ten zapas. Nie wolno używać dowodu przy ustalonym θ_c<1 jako jednostajnego dla θ→1. Nie jest to kontrprzykład do tezy zawężonej do stałego θ_c.

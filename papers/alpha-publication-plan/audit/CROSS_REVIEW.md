@@ -13,3 +13,13 @@ Plan A→D, B→E, C→B, D→A, E→C (autor → recenzent). Najpierw samodziel
 | N01 | E → C | Zakres analityczny, osobno pokrycie certyfikatów | oczekuje |
 
 Dopiero po tych niezależnych wyprowadzeniach należy porównać z argumentami autorów.
+
+## Druga część recenzji pierwszej fali
+
+- F01: niezależny rachunek potwierdził znak permutacji i parzystość, z rozdzieleniem założeń ogona i brzegów; trwa porównanie.
+- C01: niezależna kontrola potwierdziła mechanizm jednego prostego zera oraz potrzebę osobnego argumentu dla CLXXXIII; trwa porównanie granic zakresów.
+- N01: niezależna kontrola potwierdziła rachunek analityczny r≥10¹¹. Przekazano świeże odtworzenie certyfikatów do kontroli zastosowań poniżej tego progu.
+- H01: niezależna kontrola wykryła H01-a; lokalny poprawiony rachunek zapisany w GAPS.md. Sprawdzany wpływ na resztę dowodu.
+- T01: oczekuje na zakończenie pierwszego wyprowadzenia recenzenta.
+
+Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń zależnych nie jest jeszcze zaakceptowana.

@@ -13,3 +13,5 @@
 - C02 ← H05; C03 ← G04, a Z01 można sprawdzić bez B01 przy zadanym jawnym błędzie.
 
 Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.
+
+- H01-a: po poprawce rozdzielić wartości wewnętrzne i zewnętrzne w osłonach fazy/prefaktora. H01-b: ustalone θ_c<1; H03 z θ→1 nie odziedziczy tych samych stałych bez nowego rachunku.

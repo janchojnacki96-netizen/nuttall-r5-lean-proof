@@ -2,12 +2,12 @@
 
 18 grudnia 2026. Wpisy koordynatora są wstępne. Potwierdzono pięć rozmów w najwyższym zwykłym Chat (6 Pro, 5/5). Brak zaakceptowanych zadań i zakończonych recenzji krzyżowych. Audyt bez Lean, bez CI i bez pisania artykułu.
 
-**Stan 18 grudnia, pierwsza fala:** odebrano pięć pierwszych wyprowadzeń i wysłano pięć ślepych recenzji krzyżowych. W N01 odtworzono siedem certyfikatów i sprawdzono zapisane tabele; trwa niezależna kontrola argumentu. 0/42 zaakceptowanych.
+**Stan 18 grudnia, druga część recenzji:** w H01 potwierdzono błąd przypisania obszaru i zapisano lokalną poprawkę; jej wpływ na dowód nadal w kontroli. F01, C01 i N01 w porównaniu, T01 w pierwszej recenzji. F02, T02, Z01 i N02 rozpoczęte. 0/42 zaakceptowanych.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
 | F01 · Definicja minimum | A | D | REVIEW |
-| F02 · Normalizacja | A | D | OPEN |
+| F02 · Normalizacja | A | D | IN PROGRESS |
 | F03 · Momenty i Toda | A | D | OPEN |
 | D01 · Rewizje | A | D | IN PROGRESS |
 | D02 · Brakujące źródła | A | D | OPEN |
@@ -15,7 +15,7 @@
 | R01 · Dokładnie jedno całkowanie | A | D | OPEN |
 | G01 · G05-E1 i E4 | A | D | OPEN |
 | G02 · G05-E2 | A | D | OPEN |
-| H01 · Transformata i kontur | B | E | REVIEW |
+| H01 · Transformata i kontur | B | E | GAP |
 | H02 · Problem macierzowy | B | E | OPEN |
 | H03 · Znak i progi | B | E | OPEN |
 | H04 · Twierdzenie 1 | B | E | OPEN |
@@ -23,7 +23,7 @@
 | A01 · Pierwsza poprawka | B | E | OPEN |
 | B01 · Druga poprawka | B | E | OPEN |
 | T01 · $0<\alpha<1/2$ | C | B | REVIEW |
-| T02 · $\alpha=1/2$ | C | B | OPEN |
+| T02 · $\alpha=1/2$ | C | B | IN PROGRESS |
 | T03 · $1/2<\alpha<1$ | C | B | OPEN |
 | T04 · $\alpha=1$ | C | B | OPEN |
 | T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | OPEN |
@@ -33,11 +33,11 @@
 | C01 · Twierdzenia 2 i 3 | D | A | REVIEW |
 | C02 · Twierdzenie 4 | D | A | OPEN |
 | C03 · Redukcja C6 | D | A | OPEN |
-| Z01 · Zaokrąglanie z CCL | D | A | OPEN |
+| Z01 · Zaokrąglanie z CCL | D | A | IN PROGRESS |
 | G05 · Przyrosty i amplitudy | D | A | OPEN |
 | G06 · Zbieżność i oscylacje | D | A | OPEN |
 | N01 · Poziom $2r$ | E | C | REVIEW |
-| N02 · Granica 2 | E | C | OPEN |
+| N02 · Granica 2 | E | C | IN PROGRESS |
 | N05 · Dolny trójkąt | E | C | OPEN |
 | N03 · Deficyt I | E | C | OPEN |
 | N04 · Deficyt II | E | C | OPEN |
