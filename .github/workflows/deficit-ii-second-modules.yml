@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B422 actual common banks on the nine auxiliary square edges
-            module: Nuttall.DeficitIIFirstModeSquareAuxiliaryOrdinaryCallbacks
-            declarations: Nuttall.DeficitII.firstMode_actual_square_auxiliary_ordinary_callbacks
+          - lane: B423 signed whole source endpoint traces and L2
+            module: Nuttall.DeficitIIFirstModeEndpointWholeSourceBankReceipts
+            declarations: Nuttall.DeficitII.firstMode_refined_turn_whole_source_bank_receipt Nuttall.DeficitII.firstMode_refined_parallel_whole_source_bank_receipt Nuttall.DeficitII.firstMode_native_collar_whole_source_bank_receipt
 
     steps:
       - uses: actions/checkout@v4
