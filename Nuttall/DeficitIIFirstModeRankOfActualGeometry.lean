@@ -31,7 +31,8 @@ def firstMode_rank_of_actual_geometry
     FirstModeRankInput q p d ε x₀ := by
   let χ := supportCut par X
   have heA : ε*(|par 0|+1) ≤ 2 :=
-    (mul_le_mul_of_nonneg_left (add_le_add_right (le_max_left _ _) 1) he.le).trans heM
+    (mul_le_mul_of_nonneg_left (show |par 0|+1 ≤ max |par 0| |x₀|+1 by
+      linarith only [le_max_left |par 0| |x₀|]) he.le).trans heM
   have hMom (j : ℕ) :=
     firstModeMonomial_transport (L := L) hq hd he graph.height_pos hdom heM hL
       graph.graph_cont ⟨graph.left_end,graph.right_end⟩ hder graph.graph_deriv_bound hCut j
