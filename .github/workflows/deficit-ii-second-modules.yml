@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B464 normal probes avoid extended exceptional heights
-            module: Nuttall.DeficitIIFirstModeNativeProbesAvoidMarkedHeights
-            declarations: Nuttall.DeficitII.firstMode_native_probes_avoid_marked_height_extension
-          - lane: B465 real vanishing from unmarked heights
-            module: Nuttall.DeficitIIFirstModeRealVanishOfUnmarkedHeights
-            declarations: Nuttall.DeficitII.firstMode_real_vanish_of_off_marked_heights
+          - lane: B466 D9 data from common physical banks
+            module: Nuttall.DeficitIIFirstModeAugmentedD9DataOfBankPairs
+            declarations: Nuttall.DeficitII.firstMode_augmented_d9_data_of_native_bank_pairs
 
     steps:
       - uses: actions/checkout@v4
