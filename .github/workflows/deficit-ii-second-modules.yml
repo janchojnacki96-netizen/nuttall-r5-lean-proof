@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B416 closed endpoint compactness
-            module: Nuttall.DeficitIIFirstModeEndpointClosedModelCompact
-            declarations: Nuttall.DeficitII.firstMode_endpoint_closed_model_image_compact
+          - lane: B417 physical endpoint whole-source L2
+            module: Nuttall.DeficitIIFirstModeEndpointActualRawBankMemLp
+            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_raw_bank_memLp
+          - lane: B418 physical endpoint whole-source L2
+            module: Nuttall.DeficitIIFirstModeEndpointNativeFiniteMeasure
+            declarations: Nuttall.DeficitII.firstMode_refined_radial_source_measure_lt_top Nuttall.DeficitII.firstMode_refined_collar_source_measure_lt_top
 
     steps:
       - uses: actions/checkout@v4
