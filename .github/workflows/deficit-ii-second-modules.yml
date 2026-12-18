@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B479 fixed physical D7 and D9 window budgets
-            module: Nuttall.DeficitIIFirstModeFixedPhysicalWindowBudgets
-            declarations: Nuttall.DeficitII.firstMode_fixed_physical_d7_d9_budgets_on_window
+          - lane: B480 actual framed auxiliary edges
+            module: Nuttall.DeficitIIFirstModePhysicalSquareFrameAuxiliary
+            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_auxiliary_ordinary
 
     steps:
       - uses: actions/checkout@v4
