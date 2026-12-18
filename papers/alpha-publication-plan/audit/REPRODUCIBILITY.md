@@ -59,3 +59,9 @@ Polecenie `python3 -u luka.py --max-rank 32 --workers 5 --csv regenerated_X.csv`
 ### C01 · niezależne ponowienie CLXXXIII
 
 Na źródle b14e321b874c944c2235fdbcf717af505e1e47cd, blob skryptu ec0d8242c186f4784aa7d7dedd2ec1a5801744f7, wykonano `python check_alfa_clxxx.py` bez opcji -O. Kod wyjścia 0: 8 wyznaczników gaussowskich i 15 redukcji stopnia; 2987 całych odcinków dla maksimum; 8192 odcinków dla osłony G przy 1.65≤c≤1.66, zapas >17/1000. Osłona ogona G(4)≤78F(4) wynika z Y(4)−1.66>1 i z ∫_4^∞3s²exp(−(s−4)) ds=78. Rachunek nie jest próbkowaniem i nie zastępuje analitycznego przejścia do minimum. W CCXXXII odrębna kontrola arytmetyki i znaków dała 138/138, w tym cztery poziomy końcowe.
+
+### R01 i T02 · ponowione obliczenia
+
+R01: na dfaede6d37bb019d97a223d500cbade407e0f994 odtworzono certificate/audyt_theta_W5_integer.py (blob c023d40382fdda3fb3d262b94303b3e6b57444b8) i sąsiedni w5_przedzialy.txt, uruchamiając python3 audyt_theta_W5_integer.py. Kod 0, 51/51 komórek, 255/255 ścisłych znaków, 51/51 surowych przekątnych A11 ujemnych; skrypt sprawdza oba warianty osłony ogona <10⁻³⁵ i stosunek kolejnych wyrazów <1/2. Najmniejszy raportowany margines pivota ostatniego rzędu ok. 0.00015694 w komórce 27; decyzje znakowe całkowitoliczbowe, wartość dziesiętna tylko do prezentacji.
+
+T02, 65 I §4(5): świeże uruchomienie niezależnego rachunku w skali 2⁹⁰ (256 odcinków θ, 512 odcinków u, 3 pasy η) dało kolejno dolne marginesy 0.0273177, 0.0120472, 0.0043534 przy wymaganym 0.002. To kontrola lokalna; jeszcze nie publikujemy kodu jako sprawdzonego dowodu bez osobnego sprawdzenia jego majorant analitycznych i źródłowej normalizacji. Nie odtworzono niezależnie §5(6) ani §7(8).
