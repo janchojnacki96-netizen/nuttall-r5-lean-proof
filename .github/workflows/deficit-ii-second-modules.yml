@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C208 compatible kernel bounds for all-orders error
-            module: Nuttall.DeficitIICDC11KernelInput
-            declarations: Nuttall.DeficitII.c208_scale_pow_five Nuttall.DeficitII.c208_cd_comparison_c11_input
+          - lane: C209 logarithm error at the exact conjugate saddles
+            module: Nuttall.DeficitIICDActualSzegoPair
+            declarations: Nuttall.DeficitII.c209_actual_saddle_height_pair Nuttall.DeficitII.c209_actual_saddle_szego_pair
 
     steps:
       - uses: actions/checkout@v4
