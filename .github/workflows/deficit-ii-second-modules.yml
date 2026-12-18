@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B402R exact calendar ordinary endpoint square banks
-            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryOnExactSquare
-            declarations: Nuttall.DeficitII.firstMode_endpoint_ordinary_banks_on_square_from_log_domain
-          - lane: B403 exact calendar ordinary endpoint square banks
-            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryOnCalendarSquare
-            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_ordinary_banks_of_same_square_calendar
+          - lane: B404 exact endpoint model and inverse square banks
+            module: Nuttall.DeficitIIFirstModeEndpointClosedSourceActualModelSupport
+            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_closed_source_mem_actual_model_support
+          - lane: B405 exact endpoint model and inverse square banks
+            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryViaSquareInverse
+            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_ordinary_banks_of_square_inverse
 
     steps:
       - uses: actions/checkout@v4
