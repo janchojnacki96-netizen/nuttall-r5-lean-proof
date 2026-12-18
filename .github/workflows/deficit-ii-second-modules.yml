@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B417 exact endpoint whole-source L2 retry
-            module: Nuttall.DeficitIIFirstModeEndpointActualRawBankMemLp
-            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_raw_bank_memLp
+          - lane: B421 literal endpoint bank pair in L2
+            module: Nuttall.DeficitIIFirstModeEndpointNamedRawBankMemLp
+            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_named_raw_banks_memLp
 
     steps:
       - uses: actions/checkout@v4
