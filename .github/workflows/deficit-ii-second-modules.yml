@@ -14,9 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: Z all integrated Deficit II modules with conditional headline audit
-            module: Nuttall.DeficitIIIntegratedAudit
-            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_of_signed_saddle Nuttall.DeficitII.firstMode_actual_square_native_ray_ordinary Nuttall.DeficitII.firstMode_actual_square_upper_right_circle_ordinary Nuttall.DeficitII.firstMode_actual_square_lower_right_circle_ordinary Nuttall.DeficitII.firstMode_native_regular_height_off_cut_and_sector_interfaces Nuttall.DeficitII.firstMode_homogeneous_hRep_of_native_bands Nuttall.DeficitII.FirstModeRankInput.det_ne_zero_of_augmented_vanish Nuttall.DeficitII.c11_uniform_remainder Nuttall.DeficitII.tempo_negative_witness_of_fivePhase Nuttall.DeficitII.eventually_tempo_reciprocal_error_le Nuttall.DeficitII.tendsto_tempo_reciprocal_deficit_error_of_negative_witness Nuttall.DeficitII.tendsto_tempo_limits_of_negative_witness Nuttall.DeficitII.firstMode_refined_turn_whole_source_bank_receipt Nuttall.DeficitII.firstMode_refined_parallel_whole_source_bank_receipt Nuttall.DeficitII.firstMode_native_collar_whole_source_bank_receipt Nuttall.DeficitII.firstMode_actual_geometry_square_auxiliary_ordinary Nuttall.DeficitII.firstMode_square_native_point_recovers_own_edge_and_inverse
+          - lane: B427 same square middle full source traces
+            module: Nuttall.DeficitIIFirstModeSquareUnmarkedHeightBand
+            declarations: Nuttall.DeficitII.firstMode_square_unmarked_height_in_some_band
+          - lane: B428 same square middle full source traces
+            module: Nuttall.DeficitIIFirstModeSquareMiddleFullSourceSignedTraces
+            declarations: Nuttall.DeficitII.firstMode_actual_middle_source_signed_probes_on_square
+          - lane: B430 physical whole middle support
+            module: Nuttall.DeficitIIFirstModeActualMiddleRawBankWholeSupport
+            declarations: Nuttall.DeficitII.firstMode_actual_native_middle_raw_bank_memLp_whole_support
 
     steps:
       - uses: actions/checkout@v4

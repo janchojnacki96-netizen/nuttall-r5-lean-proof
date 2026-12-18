@@ -14,6 +14,7 @@ theorem firstMode_square_unmarked_height_in_some_band
     (hBand : ∀ i, (bandOf i).1 = (Y i.castSucc,Y i.succ))
     (hy : y ∈ Ioo (-T) T) (hReg : y ∉ marks) :
     ∃ i : Fin (n+1), y ∈ Ioo (Y i.castSucc) (Y i.succ) := by
+  classical
   let G := insert (-T) (insert T marks)
   have hB : -T ∈ G := Finset.mem_insert_self _ _
   have hT : T ∈ G := Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
@@ -31,15 +32,23 @@ theorem firstMode_square_unmarked_height_in_some_band
   have hrT : r ≤ T := by
     by_contra he
     exact Set.disjoint_left.mp hGap ⟨hyG.1.trans hy.2,lt_of_not_ge he⟩ hT
+  have hg (z : ℝ×ℝ) : z ∈ d8ActualTrimmedSquareHeightGaps G (-T) T ↔
+      z.1 ∈ G ∧ z.2 ∈ G ∧ -T ≤ z.1 ∧ z.2 ≤ T ∧ z.1 < z.2 ∧
+        Disjoint (Ioo z.1 z.2) (G : Set ℝ) := by
+    have hp : z ∈ G.product G ↔ z.1 ∈ G ∧ z.2 ∈ G := Finset.mem_product
+    simp only [d8ActualTrimmedSquareHeightGaps,Finset.mem_filter,hp,and_assoc]
   let g : (d8ActualTrimmedSquareHeightGaps G (-T) T : Set (ℝ×ℝ)) :=
-    ⟨(l,r),Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hl,hr⟩,
-      hBl,hrT,hyG.1.trans hyG.2,hGap⟩⟩
+    ⟨(l,r),(hg _).mpr ⟨hl,hr,hBl,hrT,hyG.1.trans hyG.2,hGap⟩⟩
   let i := bandOf.symm g
   have he : (l,r) = (Y i.castSucc,Y i.succ) := by
     have H := hBand i
     rw [show bandOf i = g from bandOf.apply_symm_apply g] at H
     exact H
-  exact ⟨i,⟨(congrArg Prod.fst he) ▸ hyG.1,(congrArg Prod.snd he) ▸ hyG.2⟩⟩
+  have hL : l = Y i.castSucc := congrArg Prod.fst he
+  have hR : r = Y i.succ := congrArg Prod.snd he
+  refine ⟨i,?_⟩
+  rw [← hL,← hR]
+  exact hyG
 
 end
 end Nuttall.DeficitII

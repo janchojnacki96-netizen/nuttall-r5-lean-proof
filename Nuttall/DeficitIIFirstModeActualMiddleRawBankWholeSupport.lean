@@ -80,7 +80,12 @@ theorem firstMode_actual_native_middle_raw_bank_memLp_whole_support
       nlinarith only [hmul,hS,hρ.1]
     exact firstMode_native_central_raw_bank_memLp_whole_support G HS hu hh hd hρ.1 hS' hCross
       ha hb₂ hDegree c hI right child g J.stopL J.stopU
-      (fun side => by simpa only [g,Bool.false_eq_true,if_true,if_false] using hLabel side)
+      (fun side => by
+        first
+        | exact hLabel side
+        | simpa only [g,G,D10ActualNativeGeometry.contour,d10NativeCenterGraph,
+            d10NativeFixedStart,d10NativeFixedEnd,d10NativeFixedEdge,Bool.false_eq_true,
+            if_true,if_false,Bool.coe_false,Bool.coe_true] using hLabel side)
       hLower hUpper hOrder tag
   | some tip =>
     have hCross' : 0 < χ 0 := by linarith only [hCross,hρ.1]

@@ -91,7 +91,8 @@ theorem firstMode_actual_middle_source_signed_probes_on_square
   have hc : A.support = Icc 0 (G.R right (Sum.inr splice)).length :=
     ((G.R right (Sum.inr splice)).chart child).support
   have hsI : s ∈ Ioo 0 (G.R right (Sum.inr splice)).length := by
-    have Hs := hc ▸ hs
+    have Hs : s ∈ Icc 0 (G.R right (Sum.inr splice)).length := by
+      rwa [← hc]
     refine ⟨lt_of_le_of_ne Hs.1 ?_,lt_of_le_of_ne Hs.2 ?_⟩
     · intro he
       apply hReg
@@ -106,7 +107,7 @@ theorem firstMode_actual_middle_source_signed_probes_on_square
   obtain ⟨ho,hJump,hBank⟩ := firstMode_actual_square_native_middle_signed_probes
     (q:=q) (h:=h) (R:=R) (lam:=lam) probe hProbe J hDepth hρ c hTube hRad hCont HS hd hu hI
     right splice child P i e hSort h0 hlo hhi rows' ord' hLabel (hLabel' e)
-    (fun t => (hX' e t).1) s hsI (le_of_eq hc.symm) hI'.1 w.im hi hw.symm hI'.2.1 hI'.2.2
+    (fun t => (hX' e t).1) s hsI (fun t ht => hc.symm ▸ ht) hI'.1 w.im hi hw.symm hI'.2.1 hI'.2.2
   have turn (g : ν → D8Row) (v : D8Row)
       (hv : ∀ k : Fin 2, Tendsto (fun t => (g t).ofLp k) lProbe (𝓝 (v.ofLp k))) :
       Tendsto g lProbe (𝓝 v) :=
