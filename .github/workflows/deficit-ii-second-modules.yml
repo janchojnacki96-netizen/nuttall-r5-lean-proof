@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B410 same physical square row identity
-            module: Nuttall.DeficitIIFirstModeSquareRowsAndEdgeFragments
-            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_with_rows_and_edge_fragments
-          - lane: B411 same physical square row identity
-            module: Nuttall.DeficitIIFirstModeSquareRowsExactHeights
-            declarations: Nuttall.DeficitII.firstMode_square_rows_reindex_exact_heights
+          - lane: B412 physical ordinary callback
+            module: Nuttall.DeficitIIFirstModeSquareRayOrdinaryCallback
+            declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_ordinary_callback
+          - lane: B413 physical ordinary callback
+            module: Nuttall.DeficitIIFirstModeSquareMiddleOrdinaryCallback
+            declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_ordinary_callback
 
     steps:
       - uses: actions/checkout@v4
