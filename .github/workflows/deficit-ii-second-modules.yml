@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B447 common endpoint banks
-            module: Nuttall.DeficitIIFirstModePhysicalEndpointSourceBankPairs
-            declarations: Nuttall.DeficitII.firstMode_physical_refined_turn_source_bank_pair Nuttall.DeficitII.firstMode_physical_refined_parallel_source_bank_pair Nuttall.DeficitII.firstMode_physical_native_collar_source_bank_pair
-          - lane: B448 common exact middle banks
-            module: Nuttall.DeficitIIFirstModePhysicalMiddleBankPairOfFragments
-            declarations: Nuttall.DeficitII.firstMode_physical_middle_bank_pair_of_same_fragments
-          - lane: B449 actual circle jump measurable
-            module: Nuttall.DeficitIIFirstModePhysicalNativeCircleJumpMeasurable
-            declarations: Nuttall.DeficitII.firstMode_physical_native_circle_jump_measurable
+          - lane: B450 finite lip forcing of actual jump
+            module: Nuttall.DeficitIIFirstModePhysicalNativeLipForcing
+            declarations: Nuttall.DeficitII.firstMode_physical_native_lip_forcing
 
     steps:
       - uses: actions/checkout@v4
