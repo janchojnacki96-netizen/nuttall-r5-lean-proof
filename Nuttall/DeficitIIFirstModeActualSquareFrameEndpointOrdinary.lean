@@ -87,7 +87,7 @@ theorem firstMode_actual_square_frame_endpoint_ordinary
   let gU := fun right => d10NativeUpperGraph Q Z (ε^8) χ right
   exact firstMode_physical_square_frame_endpoint_ordinary G
     (fun tip => d10FrameDeriv par tip (G.E tip).chart.tip)
-    (fun tip => d10FrameDeriv2 par tip (G.E tip).chart.tip)
+    (fun tip => d10FrameSecond par tip (G.E tip).chart.tip)
     q p a b u h R lam d ε (ε^8) χ c ell D (fun tip => (J.frame tip).C)
     (fun _ _ => rfl) hOrder marks pole T F (fun tip => (J.frame tip).Z_eq.symm)
     hρ hSmall (fun _ => hdhi) (fun tip => (J.frame tip).radius)

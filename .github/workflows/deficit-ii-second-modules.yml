@@ -20,6 +20,9 @@ jobs:
           - lane: B490 exact physical endpoint ordinary callback
             module: Nuttall.DeficitIIFirstModeActualSquareFrameEndpointOrdinary
             declarations: Nuttall.DeficitII.firstMode_actual_square_frame_endpoint_ordinary
+          - lane: B491 actual fixed ray edge callbacks
+            module: Nuttall.DeficitIIFirstModeActualSquareFrameRayOrdinary
+            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_ray_ordinary
 
     steps:
       - uses: actions/checkout@v4
