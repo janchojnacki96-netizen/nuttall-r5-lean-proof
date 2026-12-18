@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C206 relative physical outer CD error at both nodes
-            module: Nuttall.DeficitIICDOuterSzegoRelativeError
-            declarations: Nuttall.DeficitII.c206_literal_outer_kernel_relative_error
+          - lane: B492 use literal D9 budget in physical Cauchy exhaustion
+            module: Nuttall.DeficitIIFirstModeD9RepresentationOfPhysicalFrames
+            declarations: Nuttall.DeficitII.firstMode_d9_representation_of_physical_square_frames
 
     steps:
       - uses: actions/checkout@v4
