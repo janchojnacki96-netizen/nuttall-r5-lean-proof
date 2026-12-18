@@ -14,9 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B460 representation from actual growing atlas
-            module: Nuttall.DeficitIIFirstModeRepresentationOfActualGrowingAtlas
-            declarations: Nuttall.DeficitII.firstMode_hRep_of_actual_signed_atlas_and_local_edges
+          - lane: B461 exact D9 ray bound
+            module: Nuttall.DeficitIIFirstModePhysicalNativeRayD9Bound
+            declarations: Nuttall.DeficitII.firstMode_physical_native_ray_d9_bound
+          - lane: B462 exact D9 circle bound
+            module: Nuttall.DeficitIIFirstModePhysicalNativeCircleD9Bound
+            declarations: Nuttall.DeficitII.firstMode_physical_native_circle_d9_bound
+          - lane: B463 exact D9 lip bound
+            module: Nuttall.DeficitIIFirstModePhysicalNativeLipD9Bound
+            declarations: Nuttall.DeficitII.firstMode_physical_native_lip_d9_bound
 
     steps:
       - uses: actions/checkout@v4
