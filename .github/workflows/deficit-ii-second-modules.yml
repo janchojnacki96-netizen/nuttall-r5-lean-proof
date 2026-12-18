@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B375R exact first-mode signed collar jump
-            module: Nuttall.DeficitIIFirstModeEndpointActualCollarSignedJump
-            declarations: Nuttall.DeficitII.firstMode_actual_collar_signed_probe_jump
-          - lane: B376 literal refined collar normal probes
-            module: Nuttall.DeficitIIFirstModeExactNativeCollarChildProbe
-            declarations: Nuttall.DeficitII.firstMode_actual_native_collar_probes_eq_parent
+          - lane: B377 exact signed jump on native indexed collar
+            module: Nuttall.DeficitIIFirstModeNativeCollarSignedJump
+            declarations: Nuttall.DeficitII.firstMode_native_collar_signed_probe_jump
+          - lane: B378 pointwise literal collar model support
+            module: Nuttall.DeficitIIFirstModeNativeCollarPointModelSupport
+            declarations: Nuttall.DeficitII.firstMode_actual_native_collar_point_mem_model_support
 
     steps:
       - uses: actions/checkout@v4
