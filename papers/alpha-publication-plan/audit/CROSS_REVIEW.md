@@ -55,3 +55,9 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - **N01 — VERIFIED:** zgodność niezależnego dowodu analitycznego, świeże wyniki siedmiu bloków i wszystkich trzech tabel, sprawdzone zszycia oraz ścisłość w zerze.
 - **N02, N05:** ślepe odtworzenia zgodne co do kofaktorów, przesunięcia q na wszystkie duże r oraz dwóch przejść do minorów parzystych. Końcowe porównanie w toku.
 - **H02, T02:** dokładne brakujące kontrole w dziennikach B/C; bez zmiany statusu na VERIFIED.
+
+## Dalsze porównania
+
+- C01: odtworzono oba rachunki skończone; recenzent dostał końcowe porównanie dokładnego zakresu, poziomu 1 i globalnej przesłanki CXCVII. Prace nad R01 i G05 prowadzone niezależnie.
+- N03: niezależne rachunki zgodne co do naprawy argumentu na łuku oraz jednostajnej skali a i iloczynu norm. Otwarte jest przypięcie wszystkich przesłanek geometrycznych i przeniesienia znaku, nie rachunek wykładników.
+- D02: zlokalizowano kopie źródłowe zeszytu G00–G08, Alfy III, IV, VI–X oraz noty o przekątnej. Numery wersji tych kopii nie są ani publiczną rewizją Git, ani sumą kontrolną. D02 pozostaje otwarte do wskazania publicznego źródła lub pełnego samodzielnego dowodu; nie opublikowano prywatnych odsyłaczy.

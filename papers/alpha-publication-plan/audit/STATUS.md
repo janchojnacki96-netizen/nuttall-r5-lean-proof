@@ -2,7 +2,7 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 16:12 CET: 7/42 zweryfikowanych.** Przyjęto F03 (momenty i Toda), D01 (przypięte rewizje) i N01 (ścisły znak na poziomie 2r; odtworzono wszystkie trzy historyczne tabele i siedem późniejszych zakresów). N02 i N05 zgodne w ślepej recenzji, w końcowym porównaniu. H02 nadal wymaga sprawdzenia wspólnych stałych na rzeczywistej rodzinie. T02: przedstawiono nowy certyfikat dla 65 I §4(5), oczekuje na powtórzenie niezależne; §5(6) i dalsze osłony otwarte.
+**Stan 18 grudnia, 16:33 CET: 7/42 zweryfikowanych.** Odtworzono 138 znaków CCXXXII oraz certyfikat CLXXXIII z pełnym pokryciem odcinków; C01 pozostaje w porównaniu końcowym. W N03 ustalono poprawny skok na zakrzywionym cięciu i jednostajną skalę progu §10; pełna kontrola redukcji i geometrii pozostaje osobna. Zlokalizowano materiały D02 w kopiach roboczych, ale nie zastępuje to publicznych źródeł ani audytu dowodów.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
@@ -12,7 +12,7 @@
 | D01 · Rewizje | A | D | VERIFIED |
 | D02 · Brakujące źródła | A | D | IN PROGRESS |
 | D03 · Porównanie treści | A | D | OPEN |
-| R01 · Dokładnie jedno całkowanie | A | D | OPEN |
+| R01 · Dokładnie jedno całkowanie | A | D | IN PROGRESS |
 | G01 · G05-E1 i E4 | A | D | OPEN |
 | G02 · G05-E2 | A | D | OPEN |
 | H01 · Transformata i kontur | B | E | VERIFIED |
@@ -34,14 +34,14 @@
 | C02 · Twierdzenie 4 | D | A | CONDITIONAL |
 | C03 · Redukcja C6 | D | A | OPEN |
 | Z01 · Zaokrąglanie z CCL | D | A | VERIFIED |
-| G05 · Przyrosty i amplitudy | D | A | OPEN |
+| G05 · Przyrosty i amplitudy | D | A | IN PROGRESS |
 | G06 · Zbieżność i oscylacje | D | A | OPEN |
 | N01 · Poziom $2r$ | E | C | VERIFIED |
 | N02 · Granica 2 | E | C | REVIEW |
 | N05 · Dolny trójkąt | E | C | REVIEW |
 | N03 · Deficyt I | E | C | REVIEW |
 | N04 · Deficyt II | E | C | OPEN |
-| N06 · Pas asymptotyczny | E | C | OPEN |
+| N06 · Pas asymptotyczny | E | C | IN PROGRESS |
 | S01 · Certyfikaty | E | C | OPEN |
 | S02 · Duże rzędy | E | C | OPEN |
 | S03 · Inne wykładniki | E | C | OPEN |
