@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C204 relative literal Szego first jet
-            module: Nuttall.DeficitIIRelativeSzegoJet
-            declarations: Nuttall.DeficitII.c204_literal_szego_relative_jet
+          - lane: B489 D9 data on the actual physical marked contour
+            module: Nuttall.DeficitIIFirstModeD9DataOfPhysicalMarks
+            declarations: Nuttall.DeficitII.firstMode_d9_data_of_physical_marks
 
     steps:
       - uses: actions/checkout@v4
