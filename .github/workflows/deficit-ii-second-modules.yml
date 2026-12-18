@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B406R exact native square integration without alternate banks
-            module: Nuttall.DeficitIIFirstModeSquareBandReceiptsFromSourceSequence
-            declarations: Nuttall.DeficitII.firstMode_square_band_receipts_from_actual_source_sequence
-          - lane: B407 exact native square integration without alternate banks
-            module: Nuttall.DeficitIIFirstModeSquareNativeOrdinaryParentCases
-            declarations: Nuttall.DeficitII.firstMode_square_native_ordinary_of_actual_parent_cases
+          - lane: B408 exact endpoint or full square event fields
+            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryOnWholeSquareBand
+            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_ordinary_banks_on_square_band
+          - lane: B409 exact endpoint or full square event fields
+            module: Nuttall.DeficitIIFirstModeSquareEventualTrimData
+            declarations: Nuttall.DeficitII.firstMode_square_eventual_trim_data_of_physical_endpoints_and_caps
 
     steps:
       - uses: actions/checkout@v4
