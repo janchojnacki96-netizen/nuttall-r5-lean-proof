@@ -19,7 +19,7 @@
 | H02 · Problem macierzowy | B | E | VERIFIED |
 | H03 · Znak i progi | B | E | CONDITIONAL |
 | H04 · Twierdzenie 1 | B | E | REVIEW |
-| H05 · Niezależna droga | B | E | REVIEW |
+| H05 · Niezależna droga | B | E | VERIFIED |
 | A01 · Pierwsza poprawka | B | E | OPEN |
 | B01 · Druga poprawka | B | E | OPEN |
 | T01 · $0<\alpha<1/2$ | C | B | REVIEW |
@@ -31,7 +31,7 @@
 | G03 · Jedna waga i sumy | C | B | OPEN |
 | G04 · Przejście krytyczne | C | B | IN PROGRESS |
 | C01 · Twierdzenia 2 i 3 | D | A | VERIFIED |
-| C02 · Twierdzenie 4 | D | A | CONDITIONAL |
+| C02 · Twierdzenie 4 | D | A | VERIFIED |
 | C03 · Redukcja C6 | D | A | CONDITIONAL |
 | Z01 · Zaokrąglanie z CCL | D | A | VERIFIED |
 | G05 · Przyrosty i amplitudy | D | A | CONDITIONAL |
@@ -69,3 +69,5 @@
 18:34 CET: H04 i H05 w niezależnej recenzji. Odnaleziono archiwum tabeli 1024 (D02); świeże przeliczenie i analiza G08.T3 przed akceptacją. Część skalarna G04 oraz lokalny krok C03 nie zastępują globalnego znaku. G06 rozdziela zbiór skupienia profilu od zbioru skupienia rzeczywistych minimów.
 
 18:54 CET: 17/42. C02: przedział co najwyżej r kandydatów po niezależnym sprawdzeniu wejść, nie algorytm dokładnego minimum. G04: odrębne pokrycie zewnętrzne, model trzech okien tylko przy ograniczonych amplitudach. D02: 13 kontrolnych znaków, nie pełny przebieg tabeli 1024.
+
+19:14 CET: H05 i C02 zweryfikowane. Dla skończonej klasy i 0<α≤1 istnieje skuteczny poziom przy każdym ustalonym r. Dla wymiernych danych algorytm zwraca co najwyżej r kandydatów, niekoniecznie dokładną wartość minimum. G04: dolny świadek przy styku odtworzony w swoim zakresie; G06: dla pełnego szeregu pozostaje osłona ważonej wariacji.

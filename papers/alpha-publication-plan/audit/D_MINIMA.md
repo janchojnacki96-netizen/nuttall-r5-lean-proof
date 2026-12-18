@@ -80,3 +80,13 @@ Przedział zawiera co najwyżej r kandydatów, niekoniecznie rozstrzyga dokładn
 ### G04/C03 · właściwe sklejenie zakresów
 
 Osłona trzech okien nie jest globalna po m: przy m=X_J−A/h²+O(1) nawet s=O(h) jest zgodne z amplitudą |z_J|=q^(ABk+o(1)), B=log(a_J/a₁). Suma wszystkich rzędów nie ma wtedy zapewnionej małości: dla ABk>2/5 mechanizm oparty na masie okna i szerokości q^−2/5 nie daje zaniku. To ograniczenie metody, nie ujemny świadek wyznacznika. CCXXXIV obsługuje zewnętrzny zakres osobno pełną transformatą, a CCXXXVII używa CCXXXV–VI po osłonach amplitud i ograniczeniu do właściwego pasma. Nie trzeba kontrolować wszystkich m poniżej minimum: jeden dolny świadek wystarczy przez dziedziczenie znaku na większych poziomach. Nadal do niezależnego domknięcia znak przy bliskich progach oraz możliwej kompensacji, na rzeczywistym ilorazie.
+
+### C02 · VERIFIED (przedział, nie dokładne minimum)
+
+Ślepe odtworzenie A zgodne z D: CCII §1–3 (blob b20c07259be15ff0d63930f51e036e3ebe810f77) i CCIX §1–3 (43f43be8ca108ac5cc256d4e294c4e14ef682ee7). H05 zapewnia teraz skończone minimum, CLXXX efektywny próg czasu dla zadanego r,m. Dla dodatniej skończonej sumy z wymiernym opisem i 0<k≤1, przeplatany algorytm kończy się z przedziałem U−L≤r−1, więc z co najwyżej r kandydatami. Istnienie i długość nie wymagają rozstrzygnięcia dokładnych zer. Mocniejsze procedury (szerokość 1 lub dokładne minimum) pozostają zależne od osobnych dokładnych porównań; badania styku nie zaliczyć do zweryfikowanej tezy.
+
+### G04/G06 · rozstrzygnięte kroki i pozostałe wejścia
+
+G04: przy wejściu trzech okien XLVII §3 odtworzono ujemny świadek także dla X_b=X_J. Gdy przeważa brzeg, wybieramy parzystość p=r lub r−1, z ujemnym znakiem przy t=0 zachowanym dla małego t>0. W pozostałym przypadku p=r i mały dodatni czas θ=y/(qh) dostraja fazę do nieparzystej wielokrotności π oraz tłumi skok brzegowy jak exp(−c/h²) pomnożony przez wielomian w 1/h. Przesunięcie y o stałą liczbę pełnych okresów przed zaokrągleniem pozwala utrzymać m<max(X_b,X_J) i |m−X_J+2y|≤1/2+O(h). Model ma zapas ≤−B²h²/2 po uwzględnieniu reszty. Wniosek zależy od dosłownego dodatniego odniesienia i osłon amplitudy we wskazanych poziomach. Do pełnego G04 pozostaje niezależna kontrola górnego poziomu równocześnie dla wszystkich p,t.
+
+G06: na r_j=floor(n_j(log n_j)^2) izolowana specjalna waga ma znormalizowany koszt asymptotycznie 1/(8 log n_j) i położenie logarytmiczne dążące do 1/3. Dostrojenie modułu i rzeczywistego czasu daje ujemny model dla krańca c₁. Nie daje jeszcze ujemnego minora pełnego szeregu: brakuje kontroli ważonej wariacji całej pozostałej miary na konturze i osłon jądra w tej samej normalizacji. Nie zaliczono wyniku rzeczywistych minimów.
