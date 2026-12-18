@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C203 literal physical Szego first jet
-            module: Nuttall.DeficitIISzegoFactorJet
-            declarations: Nuttall.DeficitII.c203_exp_jet_error Nuttall.DeficitII.c203_literal_szego_factor_jet
+          - lane: C204 relative literal Szego first jet
+            module: Nuttall.DeficitIIRelativeSzegoJet
+            declarations: Nuttall.DeficitII.c204_literal_szego_relative_jet
 
     steps:
       - uses: actions/checkout@v4
