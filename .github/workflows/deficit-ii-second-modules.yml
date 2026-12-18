@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B385 exact ordered square native inverse probes and old-cut guard
-            module: Nuttall.DeficitIIFirstModeActualSignedSaddleRegularNativeTrims
-            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_with_regular_native_trims
+          - lane: B386 physical square edge fragments and exact trim endpoints
+            module: Nuttall.DeficitIIFirstModeActualSignedSaddleEdgeFragments
+            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_with_edge_fragments
 
     steps:
       - uses: actions/checkout@v4
