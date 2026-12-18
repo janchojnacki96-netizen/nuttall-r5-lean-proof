@@ -41,7 +41,7 @@ Niech $\Psi_0=\Phi$ będzie jądrem theta Riemanna i $\Psi_{m+1}(t)=\int_t^\inft
 $$
 H_p(g;t)=[g^{(i+j)}(t)]_{i,j=0}^{p-1},\qquad W_p(g;t)=\det H_p(g;t).
 $$
-Znak wymagany dla $p=5$ jest nieujemny. W [§2 pracy o ograniczeniach liniowych](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/linear-bounds/PL/main.tex) obliczenie przedziałowe daje $W_5(\Phi;0)<0$. Przez ciągłość znak zawodzi też we wnętrzu. Dlatego $m_\Phi(5)\ge1$.
+Znak wymagany dla $p=5$ jest nieujemny. W [§2 pracy o ograniczeniach liniowych](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/linear-bounds/PL/main.tex) obliczenie przedziałowe daje $W_5(\Phi;0)<0$. Przez ciągłość znak zawodzi też we wnętrzu. Dlatego $m_\Phi(5)\ge1$.
 
 ## 1.2. Jak nieskończoność przechodzi w zero
 
@@ -584,7 +584,7 @@ Dla tej samej rodziny twierdzenie 5 opisuje wzrost minimum. W dowodzie istnienia
 
 ## 9.3. Dlaczego wystarcza poziom $2r$
 
-Do uzyskania $q=r$ potrzebujemy dodatkowego argumentu. W [twierdzeniu 4.1](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/linear-bounds/PL/main.tex) wykorzystać przesunięcia $a=\tfrac12\log j$ składników theta i tożsamość Andréiefa. Wydzielić przypadek krytyczny największego rozmiaru, a następnie wskazać, jak dopełnienie Schura i certyfikaty uzupełniają oszacowania analityczne. Wynik zapisać w pełnej postaci
+Do uzyskania $q=r$ potrzebujemy dodatkowego argumentu. W [twierdzeniu 4.1](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/linear-bounds/PL/main.tex) wykorzystać przesunięcia $a=\tfrac12\log j$ składników theta i tożsamość Andréiefa. Wydzielić przypadek krytyczny największego rozmiaru, a następnie wskazać, jak dopełnienie Schura i certyfikaty uzupełniają oszacowania analityczne. Wynik zapisać w pełnej postaci
 $$
 T_{p,2r}(t)>0\quad(1\le p\le r,\ t\ge0)
 \quad\Longrightarrow\quad m(r)\le2r\qquad(r\ge1).
@@ -599,13 +599,13 @@ To drugi, samodzielny dowód istnienia. Poziom $2r$ jest wystarczający. Dla $r=
 
 ## 10.1. Skąd bierze się granica 2
 
-Ograniczenie z rozdziału 9 daje tylko górną granicę ilorazu. Dla dolnej przedstawić argument z [projektu „Limit 2”](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/limit-two/README.md). Zbyt niski poziom całkowania ogranicza dopuszczalną liczbę zer w układzie Czebyszewa. Analiza transformaty Mellina prowadzi w tym projekcie do większej liczby zmian znaku. Przy poprawności tych oszacowań od pewnego rzędu
+Ograniczenie z rozdziału 9 daje tylko górną granicę ilorazu. Dla dolnej przedstawić argument z [projektu „Limit 2”, §1 i §13](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/limit-two/PL/main.tex). Zbyt niski poziom całkowania ogranicza dopuszczalną liczbę zer w układzie Czebyszewa. Analiza transformaty Mellina prowadzi w tym projekcie do większej liczby zmian znaku. Przy poprawności tych oszacowań od pewnego rzędu
 $$
 2-\frac{3}{\sqrt{\log\log r}}\le\frac{m(r)}r\le2
 \quad\Longrightarrow\quad
 \lim_{r\to\infty}\frac{m(r)}r=2.
 $$
-To droga do granicy niezależna od dokładnej stałej w rozwinięciu deficytu. W krótkiej wersji tekstu granicę można również wyprowadzić z punktu 6.2.
+To droga do granicy niezależna od dokładnej stałej w rozwinięciu deficytu. W krótkiej wersji tekstu granicę można również wyprowadzić z §10.2.
 
 ## 10.2. Ile całkowań oszczędzamy
 
@@ -615,7 +615,7 @@ $$
 \qquad\text{oraz}\qquad
 \underbrace{\Delta_r\le\frac{2r}{L_r+1-\eta}}_{\text{Deficyt II}}.
 $$
-[Część I, §10](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/deficit-asymptotics/Dowod_deficytu.tex) dostarcza poziomu wystarczającego. [Część II, §1](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/deficit-asymptotics/Tempo.tex) wyklucza zbyt niski poziom. Po przyjęciu obu argumentów
+[Część I, §10, Wniosek 2](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/deficit-asymptotics/Dowod_deficytu.tex) dostarcza poziomu wystarczającego. [Część II, §1, wzór (1)](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/deficit-asymptotics/Tempo.tex) wyklucza zbyt niski poziom. Po przyjęciu obu argumentów
 $$
 \frac{2r}{\Delta_r}=\log r-\log\log r+1-\log\pi+o(1),
 \qquad\Delta_r\sim\frac{2r}{\log r}.
@@ -741,7 +741,7 @@ $$
 T_{p,m}(0)>0\qquad
 (1\le p\le r,\quad 2n+1-r+p\le m\le 2n+2r-1).
 $$
-Gdy $n\ge r$, dolny koniec jest co najmniej $2p+1$. Ścisłe znaki na poziomie $2p$ z rozdziału 9 i ich dziedziczenie z [lematu 1.1](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/main/papers/linear-bounds/PL/main.tex) wystarczają. Tak odzyskujemy twierdzenie 6.2. Sama nierówność dla minimum w słabej konwencji nie zastępuje kontroli znaku w zerze.
+Gdy $n\ge r$, dolny koniec jest co najmniej $2p+1$. Ścisłe znaki na poziomie $2p$ z rozdziału 9 i ich dziedziczenie z [lematu 1.1](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/linear-bounds/PL/main.tex) wystarczają. Tak odzyskujemy twierdzenie 6.2. Sama nierówność dla minimum w słabej konwencji nie zastępuje kontroli znaku w zerze.
 
 ## Przykład zamykający argument
 

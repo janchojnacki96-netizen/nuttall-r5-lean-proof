@@ -21,3 +21,11 @@ Poprawka zakresu: dla holomorficznego F w potrzebnym otoczeniu różnicowy ilora
 ### H01-b · ograniczenie θ
 
 Budżet dysku w XIX wymaga [P(1+(k−1)h)+3η](1−h)^(k−1)<P, gdzie h=1−θ. Gdy h→0, część bez η wynosi P[1−k(k−1)h²/2+O(h³)]. Każde stałe η>0 w końcu przekracza ten zapas. Nie wolno używać dowodu przy ustalonym θ_c<1 jako jednostajnego dla θ→1. Nie jest to kontrprzykład do tezy zawężonej do stałego θ_c.
+
+### H01-a · rozstrzygnięcie
+
+Lokalna korekta obowiązuje w audytowanej wersji XVIII–XIX; autor toru i recenzent zgodnie potwierdzili zachowanie wzorów fazy po uwzględnieniu skoku i niezmieniony prefaktor przez iloraz różnicowy. Zakres ograniczony do ustalonego θ_c<1. Kwestia rozciągnięcia tych konkretnych osłon na θ→1 nie została rozwiązana przez H01 i nie jest jego częścią.
+
+### N03-a · trasa czwartego pierwiastka (§7)
+
+Pierwsze odtworzenie znalazło nieprecyzyjny opis wartości argumentów na bankach. Wystarczy i należy wykazać skok **o** 2π na właściwej zorientowanej gałęzi pierwiastka, nie twierdzić, że przy zespolonym łuku argumenty bezwzględnie wynoszą −π i π. Sprawdzana niezależnie poprawna macierz skoku i jej użycie w kontrakcji §10. Poprawki nie przyjęto jeszcze jako pełnego zatwierdzenia N03.

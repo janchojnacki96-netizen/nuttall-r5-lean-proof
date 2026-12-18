@@ -39,3 +39,11 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - **N01:** zbieżna recenzja dla r≥10¹¹; odrębna kontrola odtwarzalności w REPRODUCIBILITY.md. Samo zapisane pokrycie nie rozstrzyga poprawności każdej osłony normy.
 - **N02, N05:** przekazano ślepą recenzję dwóch oszacowań transferu (w tym brzegowego) i obu zastosowań kryterium minorów.
 - **C02:** pierwszy argument rozdziela dolne świadectwo i górne pokrycie; bez efektywnego ogona i istnienia z H05 wniosek o zakończeniu pozostaje warunkowy.
+
+## Zweryfikowane porównania
+
+- **F02 — VERIFIED:** niezależne rachunki zgadzają się co do kongruencji, eksponentu, maksymalnego stopnia jetu i przeskalowania przez pierwiastki silni przed użyciem progu 1. Wniosek ogonowy dla ustalonego r.
+- **Z01 — VERIFIED:** oba dowody podają ten sam dokładny przedział, gwarancję co najwyżej jednego i ostry przypadek graniczny. Wniosek dla rzeczywistego minimum pozostaje zależny od rzeczywistej osłony.
+- **H01 — VERIFIED po wskazanej naprawie:** obie strony porównania zgodne; odbicia, oba łączniki, zero parametru a oraz ograniczenie do ustalonego θ_c odnotowane w dzienniku B. Nie zamyka H02 ani T01.
+- **F03:** ślepa recenzja zgodna z istnieniem pojedynczego brakującego momentu przy m=2r−2 oraz z Todą bez dzielenia. Porównanie końcowe zlecono.
+- **D01:** przypięto sześć odsyłaczy podczas niezależnej kontroli źródeł; odesłanie wewnętrzne §10.1 do §6.2 skorygowano na §10.2, bez zmiany numeru twierdzenia 6.2 o ograniczeniach liniowych.

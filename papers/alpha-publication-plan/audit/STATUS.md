@@ -2,21 +2,21 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 15:34 CET: 1/42 zweryfikowanych.** F02 i Z01 przeszły niezależne odtworzenie, trwa porównanie końcowe. N01: niezależnie sprawdzono dokładne wymierne pokrycie wszystkich zapisanych komórek dla małych rzędów, ale nie odtworzono jeszcze ich osłon normy. T02: rozdzielono stronę konieczną od otwartego oszacowania 65 I §4(5). N02, N05 oraz F03 przekazano do niezależnej recenzji.
+**Stan 18 grudnia, 15:55 CET: 4/42 zweryfikowane.** Zatwierdzono F01, F02, Z01 oraz H01 po korekcie, w jego pierwotnym, ograniczonym zakresie. D01: przypięto sześć odsyłaczy; trwa porównanie niezależne. N01: odtworzono obie historyczne tabele w zmiennej t; trwa odtwarzanie tabeli X. N03: pierwszy dowód odtworzony, z lokalną poprawką argumentu czwartego pierwiastka, nadal pod niezależną recenzją.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
 | F01 · Definicja minimum | A | D | VERIFIED |
-| F02 · Normalizacja | A | D | REVIEW |
+| F02 · Normalizacja | A | D | VERIFIED |
 | F03 · Momenty i Toda | A | D | REVIEW |
-| D01 · Rewizje | A | D | IN PROGRESS |
-| D02 · Brakujące źródła | A | D | OPEN |
+| D01 · Rewizje | A | D | REVIEW |
+| D02 · Brakujące źródła | A | D | IN PROGRESS |
 | D03 · Porównanie treści | A | D | OPEN |
 | R01 · Dokładnie jedno całkowanie | A | D | OPEN |
 | G01 · G05-E1 i E4 | A | D | OPEN |
 | G02 · G05-E2 | A | D | OPEN |
-| H01 · Transformata i kontur | B | E | GAP |
-| H02 · Problem macierzowy | B | E | OPEN |
+| H01 · Transformata i kontur | B | E | VERIFIED |
+| H02 · Problem macierzowy | B | E | REVIEW |
 | H03 · Znak i progi | B | E | OPEN |
 | H04 · Twierdzenie 1 | B | E | OPEN |
 | H05 · Niezależna droga | B | E | OPEN |
@@ -33,13 +33,13 @@
 | C01 · Twierdzenia 2 i 3 | D | A | REVIEW |
 | C02 · Twierdzenie 4 | D | A | CONDITIONAL |
 | C03 · Redukcja C6 | D | A | OPEN |
-| Z01 · Zaokrąglanie z CCL | D | A | REVIEW |
+| Z01 · Zaokrąglanie z CCL | D | A | VERIFIED |
 | G05 · Przyrosty i amplitudy | D | A | OPEN |
 | G06 · Zbieżność i oscylacje | D | A | OPEN |
 | N01 · Poziom $2r$ | E | C | REVIEW |
 | N02 · Granica 2 | E | C | REVIEW |
 | N05 · Dolny trójkąt | E | C | REVIEW |
-| N03 · Deficyt I | E | C | IN PROGRESS |
+| N03 · Deficyt I | E | C | REVIEW |
 | N04 · Deficyt II | E | C | OPEN |
 | N06 · Pas asymptotyczny | E | C | OPEN |
 | S01 · Certyfikaty | E | C | OPEN |

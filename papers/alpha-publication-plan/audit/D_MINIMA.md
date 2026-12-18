@@ -34,3 +34,8 @@ Dla ustalonego r ważne są: ścisłe znaki niższych rzędów na całej osi, je
 ### Z01 · niezależny rachunek do recenzji
 
 Przy całkowitej niewiadomej $m$ i osłonie $|E_r-P|\le e$ po przeskalowaniu otrzymuje się $m\in[\lceil x-d\rceil,\lfloor x+d\rfloor]$, gdzie $d=2re/(\alpha\log r)$. Długość przedziału rzeczywistego mniejsza niż jeden gwarantuje co najwyżej jedną liczbę całkowitą, zatem potrzebny jest ostry próg $e<\alpha\log r/(4r)$; przy środku połówkowym i równości oba końce są całkowite. Ten rachunek nie dostarcza osłony rzeczywistego minimum ani efektywnego progu. 
+
+
+### Z01 · zatwierdzony rachunek całkowity
+
+Dla $r>1$, $\alpha>0$ i znanej osłony $e\ge0$, piszemy $x=2r+2rP/(\alpha\log r)$, $d=2re/(\alpha\log r)$. Dzieląc nierówność przez dodatnią liczbę $\alpha\log r/(2r)$, otrzymujemy dokładnie $x-d\le m\le x+d$. Dla $m\in\mathbb N_0$ końce to $L_+=\max(0,\lceil x-d\rceil)$ oraz $U=\lfloor x+d\rfloor$; jeśli $L_+>U$, zbiór jest pusty. Długość $2d<1$ daje co najwyżej jednego kandydata, a dokładnie jednego tylko jeśli osłona rzeczywiście obejmuje skończone minimum. Przy $x=N+1/2$, $d=1/2$ mieszczą się równocześnie $N$ i $N+1$, więc próg jest ostry. Żadna konkretna aplikacja bez liczbowego, udowodnionego błędu obejmującego prawdziwe minimum nie korzysta jeszcze z tej gwarancji.

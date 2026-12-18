@@ -47,3 +47,7 @@ Odczytano oryginalne pliki ze sprawdzonego `certificates.zip` (SHA-256 wcześnie
 | certyfikat_X.csv | 2–32 | [8, 76(r−1)] | 8615 | 874996571 / 1000000000 |
 
 Warunek zszycia: 8<πe; prawy koniec X przekracza próg analityczny. To weryfikuje pokrycie i **zapisane wartości**, nie ponownie wyliczone osłony normy. Rozpoczęto niezależne uruchomienie weryfikatora dla wymiernej siatki t w czystym Pythonie, bez kompilacji rozszerzenia. Nie przypisujemy mu jeszcze wyniku.
+
+### N01 · świeże odtworzenie obu tabel zmiennej t
+
+`historical32/replay_t.py` uruchomiono w czystym Pythonie z modułem mpmath, bez budowania GMP, ze sprawdzonymi asercjami. Zakończył się kodem 0 i odtworzył bajt w bajt obie tabele, **2304 komórki**, łącznie z początkiem t=0. SHA-256 odtworzone i oryginalne: `befdc5f9687b92681672006c3b6f8a953692dcfd2f5349ec70b7df09919c9161` dla [0,1/16], `7181890789920e925e43a7ac648e364d007bbcb4817979558520f068fdd944e3` dla [1/16,1/4]. Osobno uruchomiono odtwarzanie tabeli X tym samym wydaniem (`luka.py --max-rank 32 --workers 5 --csv regenerated_X.csv`); wynik nie jest jeszcze odnotowany.
