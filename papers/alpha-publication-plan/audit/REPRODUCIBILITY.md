@@ -107,3 +107,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 - S03 / Alfa IX, odcinek u∈[1/25,1/10]: świeży raport używa s03_a25_m2_u004_010_selfcontained.py, sam liczy momenty i reszty; 25 komórek × 5 znaków. Skrypt do przypięcia i niezależnego odtworzenia. Nie zaliczać jako uruchomienia oryginalnego rank/two.py ani pełnej półosi.
 
 - S03 / α=5/2 / m=2 / [1/10,1/4]: raport samodzielnego przebiegu s03_a25_m2_u010_025_selfcontained.py, Python 3.13.5 z mpmath==1.3.0, SHA-256 e20e54f509105bd26963e7ece30b15cc863b8405c408cf3fd83c74a9687f87bb. Po przypięciu skryptu sprawdzić wszystkie 38 komórek i obie osłony reszty przed kongruencją; historyczny program Arb nie był uruchamiany w tej rundzie.
+
+- S03 / m=2 / [1/4,1/2]: raport świeżego przebiegu s03_a25_m2_u025_050_local.py (mpmath==1.3.0), SHA-256 afe116ea05a78c4cdb3297ec144d69b14de34235bb6ffd3c3d6a39c995105c15; segmenty 0–17, 17–34, 34–52, 52–70, 70–76 oraz s03_a25_m2_u025_050_verify_segments.py. Przed akceptacją przypiąć skrypt i osłony. Korekta dolnej osłony rzędu 5 w E_NUTTALL; sam znak nie jest podważony przez tę różnicę.

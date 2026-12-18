@@ -148,3 +148,7 @@ W ustalonym zwartym przedziale δ/ε⊂(0,∞) pełne równanie końców XXI §2
 ### T06 · ostatni reżim δ/ε→∞
 
 Przy A(t)<C₀q i δ/ε→∞ zakończenia mają a=2δ+O(ε), b oddzielone od zera w rozpatrywanym zakresie p. Wystarcza fizyczne x₀=0; pełną transformatę deformuje się bez wielomianu przesuniętego początku. Odtworzono osłony amplitudy, kąt ≥cδ, i resztę pionów exp(−cqδ). Na powrocie do pełnego wyznacznika przy wejściach XX.2/XXIII użyto sumy majorant Hadamarda, co daje det M/det M°=1+o(1), nie samą kontrolę pojedynczego momentu. Nie oznacza niezależnego zatwierdzenia wspólnej nieosobliwości M° i globalnego łuku XXI §2. Do tego potrzebna jest kontrola dokładnie tego samego p,q,t w trzech reżimach, przed przejściem do znaku całej (34.2).
+
+### T06 · zastosowanie XX.2/XXIII i dokładny brak przy θ=0
+
+W dowodzie przez sprzeczność jednego C_f′ nie trzeba budować jednego konturu dla wszystkich limitów δ/ε; wolno wybrać kartę po wydzieleniu podciągu, ale wszystkie części jednego rozkładu momentów muszą używać identycznego p,q,t i normalizacji. XX.2 z XXIII.2 wystarcza przy literalnych wejściach do skoku i początku pionu, bez absolutnej dolnej osłony det M°. Kluczowy test pozostały w (11): przy θ=0 oraz δ/ε→∞ trzeba dopasować nieuzupełnioną pełną transformatę XXXIV. Nie można powołać XXI (21.4) z pochodnymi brzegowymi przy α=5/4. Dopiero niezależna kontrola tego przypadku pozwala zaliczyć złożenie (34.2).

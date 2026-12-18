@@ -150,3 +150,11 @@ Po wyborze całkowitych p,q poza oknem o promieniu r^(-7/20), lecz w małej karc
 ### A01 · zapas w dwóch czasach, brak porównania dróg
 
 Dla y=√q(θ−θ_*) na dwóch dostrojonych czasach przy tym samym p,m mamy θ_±−θ_*=O(T/q), więc kara q^γ y²=O(q^(γ−1)T²)=o(1), a ruch p_e jest O(1). W drugim wariancie zostaje zapas A−C₁−o(1). Z (186.5) wynika ścisła osłona normy tylko na tej samej zamrożonej drodze. Aby przenieść osłonę na dokładny funkcjonał, trzeba wykazać ||J_phys−I_fr||_D≤exp(−cR+o(R)) dla obu czasów z CXXII §3 i CLXXVII §3, w normie holomorficznych testów, nie w wariacji miar o różnych nośnikach.
+
+### B01 · prawa droga po przełączeniu na oryginalną sumę
+
+Dla |ζ|>Kr odtworzono osłonę (EXT-right) przy wejściach geometrycznych CCXLVIII oraz jądrowych CCXVII: przełączenie dopiero w sektorze z ustalonym dodatnim cosinusem daje zanik e^(−c_K r), bez dodatkowego wyrazu brzegowego w punkcie przełączenia. Całkowanie po w zachowuje potęgę |w|^(−2(q−p)); ogon X>2 używa dodatniego pionu. Wynik nie rozstrzyga skoku ani odrzuconych grup.
+
+### A01 · dokładne porównanie lokalnych funkcjonałów
+
+Zmiana CXXII (122.4) zachowuje fizyczny argument, ale zamrożony test musi być g(σ_s q_b w/q_s), razem z pełnym mnożnikiem; zastąpienie przez g(w) wnosi błąd algebraiczny większy niż e^(−cR). Porównanie lokalne przez homologię prostokątów obciąża tylko cztery przesuwane boki. Po zastosowaniu (176.4) do całego podpisanego bloku strata cR pochłania O(q/T²)+o(R), jednolicie w dwóch czasach. Rozkład globalny zawiera niezależnie globalne łączniki i inne karty, w tym niedopuszczalną do odrzucenia grupę końcową. Nie utożsamiać pełnej różnicy z wykładniczą resztą lokalną; następny krok to włączenie tej grupy do (188.2) i kontrola pozostałych kart.

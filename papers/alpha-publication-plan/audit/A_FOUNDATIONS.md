@@ -167,3 +167,7 @@ Dla Mb≤t,s≤η górne wyjście i właściwa gałąź K leżą po przeciwnych 
 ### G03 · połączenie skali b z pośrednim klinem
 
 W nakładce koło Mb rozdzielone gałęzie kosztują jądro O((r+s)^(-1)). Kawałków jednej gałęzi nie rozdziela się sztucznym dodatnim odstępem: używa się jednego miejscowego operatora Hilberta lub Carlemana. Dla bliskich brzegów soczewki trzeba sprawdzić porównanie z przesuniętym jądrem Cauchy’ego przy wspólnej, regularnej interpolacji; sam moduł 1/|s−t+iε| dawałby sztuczną stratę. Zaproponowana konstrukcja daje lokalną normę O_M(1), nie normę na odcinkach przy zewnętrznym η.
+
+### G03 · styk z zewnętrzną poziomicą przy η
+
+Na η/2≤|w−a|≤2η wykorzystano jedną dokładną poziomicę oraz wspólne normalne odsunięcia. Dolna połowa wynika ze sprzężenia i odwrócenia orientacji. Lokalny ubytek fazy przy brzegu ma osłonę cηb^(35/3); bliskie łuki obsługuje operator przesuniętego jądra Cauchy’ego, rozdzielone przez osłonę odległości i test Schura. Norma bloku jest O_η(1); kolejny audyt musi objąć pary z nieograniczonym radialnym wyjściem i dokładne przycięcia.
