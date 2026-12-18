@@ -92,9 +92,16 @@ theorem firstMode_square_band_receipts_from_actual_source_sequence
       obtain ⟨hOpen,hY,hPoint,_,_⟩ := hI t ht
       exact ⟨hOpen,hY,hPoint,hS t ht⟩)
     hBanks hSmall
-  exact firstMode_square_band_receipts_from_native_probes (lProbe:=atTop) (fun (_ : Bool) => κ)
+  refine firstMode_square_band_receipts_from_native_probes (lProbe:=atTop) (fun (_ : Bool) => κ)
     (fun _ => hκ) HH stop.E b C₁ χ stop.N stop.R D circle kind hCircle Hminus Hplus Δ
-    Y T pole k P lb ub inv hPole hWall hLoc hNatOrd hAux hFrag hEvt hLocal hCover
+    Y T pole k P lb ub inv hPole hWall hLoc hNatOrd hAux hFrag hEvt hLocal ?_
+  filter_upwards [hCover] with δ hδ
+  refine Eq.trans ?_ hδ
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro e _
+  cases he : P.label i e <;> simp only [localNative,he] <;> rfl
 
 end
 end Nuttall.DeficitII
