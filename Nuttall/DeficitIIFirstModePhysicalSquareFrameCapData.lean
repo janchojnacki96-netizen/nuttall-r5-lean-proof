@@ -7,16 +7,16 @@ namespace Nuttall.DeficitII
 open Nuttall.DeficitI TruncatedDeformation LensCommonCollar CurvedRoot CurvedQuarterRoot LensHorizontalOverlap
 open Complex Set Filter MeasureTheory Metric
 open SzegoLocalTubeBound LowerEndpointGraph PhysicalPhaseAdapter HomogeneousRow PhysicalCutClearance
-open LensPhysicalOrientation
+open LensPhysicalOrientation RightStripBoundary LensEndpointActualLift
 open scoped ComplexConjugate
 open scoped Topology Interval
 noncomputable section
 
-set_option maxHeartbeats 4500000 in
+set_option maxHeartbeats 5600000 in
 /-- Produce both cap limits and trimmed integrability on the selected
 physical frame. Finite-turn and graph data come from its native geometry. -/
 theorem firstMode_actual_square_frame_cap_data
-    {Q : Scales} {dlo dhi X R₀ speed count ε : ℝ} {par : PhaseParameterVector}
+    {Q : Scales} {dlo dhi X R₀ speed count ε : ℝ} {par : RightStripBoundary.PhaseParameterVector}
     {circle : Bool → ℝ} (J : D10ActualNativeGeometry Q dlo dhi X (ε^8) R₀ speed count par circle)
     (hdlo : 0 < dlo) (hdhi : 0 < dhi)
     {q p : ℕ} {u h R lam d Xr L η B K : ℝ} {χ₂ : ℝ → ℝ} :

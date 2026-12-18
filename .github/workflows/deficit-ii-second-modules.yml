@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C202 differentiated literal to model Szego error
-            module: Nuttall.DeficitIISzegoDerivativeReplacement
-            declarations: Nuttall.DeficitII.c202_szegoExponent_derivative_error_on_shifted_disk
+          - lane: B481 actual framed cap limits and integrability
+            module: Nuttall.DeficitIIFirstModePhysicalSquareFrameCapData
+            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_cap_data
 
     steps:
       - uses: actions/checkout@v4
