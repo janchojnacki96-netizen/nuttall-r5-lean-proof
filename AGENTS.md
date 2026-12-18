@@ -1,5 +1,13 @@
 # Formalizacja preprintu w Lean
 
+## Deficyt II — instrukcja dla koordynatora i torów A–D
+
+Na gałęzi `work/deficit-part-ii-formalization` i jej gałęziach roboczych zacznij od [planu i dziennika części II](docs/deficit-part-ii-formalization.md). Dla prac nad częścią II ten plan ma pierwszeństwo przed ogólnymi zasadami preprintu poniżej. Źródłem jest przypięty `Tempo.tex`. Nie dodawaj nowych aksjomatów, również literaturowych.
+
+Ustal z koordynatorem SHA wspólnej bazy i właściciela modułu. Sprawdź rzeczywiste deklaracje z części I, w tym I.§10. Pracuj nad pierwszym wolnym krokiem swojego toru. Przekaż koordynatorowi commit, typ twierdzenia, otwarte przesłanki, wynik niezależnego importu i kontroli aksjomatów oraz kolejne zadanie. Koordynator aktualizuje dziennik i wspólne importy. Nie uznawaj za zamknięte wyników warunkowych ani nieobjętych testem CI.
+
+## Preprint liniowy
+
 Instrukcja dotyczy prac nad preprintem na gałęzi `formalization/preprint`.
 [Plan prac i aktualny stan](docs/formalization-plan.md) jest wspólnym miejscem przekazywania pracy między agentami.
 

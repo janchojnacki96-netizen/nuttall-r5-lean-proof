@@ -1,0 +1,173 @@
+name: Lean Deficit II audited base and elementary phase constants
+on:
+  push:
+    branches: [work/deficit-ii-audited-base, work/deficit-part-ii-formalization]
+    paths:
+      - '.github/workflows/deficit-ii-audited-base.yml'
+      - 'ci/deficit-ii-audited-base/**'
+      - 'Nuttall/DeficitI*.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the imported Part I source closure
+        run: |
+          set -euo pipefail
+          manifest=ci/deficit-ii-audited-base/part-i-closure.tsv
+          test "$(wc -l < "$manifest")" = 1207
+          while IFS=$'\t' read -r path sha; do
+            [[ "$path" =~ ^(Nuttall|W5)/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
+            actual=$(git hash-object -- "$path")
+            if [[ "$actual" == "$sha" ]]; then continue; fi
+            # AW0 exposes exactly three endpoint helper theorems (841f547).
+            # Check both pinned blobs and reconstruct the historic version.
+            if [[ "$path" == Nuttall/DeficitIEndpointChartUniformInput.lean &&
+                  "$sha" == dc5d2a1e2b0e9c3db4285fb555b706dca59dfd5c &&
+                  "$actual" == 9a34f0d3c3197738377c563de128550c17e849ce ]]; then
+              restored=$(sed -E 's/^theorem (endpointCauchyEstimate|endpointRoot_disk|endpointChartL_disk)$/private theorem \1/' "$path" | git hash-object --stdin)
+              if [[ "$restored" == "$sha" ]]; then
+                printf 'Verified audited visibility-only change: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+                continue
+              fi
+              printf 'Restored blob for %s: %s\n' "$path" "$restored" >&2
+            fi
+            # AK0 exposes four exact declarations required by the signed lifted phase.
+            if [[ "$path" == Nuttall/DeficitIUniformLiftedPhase.lean &&
+                  "$sha" == 191b47feb7c5640c0629331c586b9cc73b7cfb5c &&
+                  "$actual" == 20512c42c5b236ad64d19c8bbac64b8e7b576fbb ]]; then
+              restored=$(sed -E 's/^theorem (lift_mem_ball_sq|liftedTip_data|liftedSheet_clearance|liftedG_analyticAt_of_slit)([^A-Za-z0-9_]|$)/private theorem \1\2/' "$path" | git hash-object --stdin)
+              if [[ "$restored" == "$sha" ]]; then
+                printf 'Verified audited visibility-only change: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+                continue
+              fi
+            fi
+            # AM0 exposes four exact declarations required by the inward speed.
+            if [[ "$path" == Nuttall/DeficitIPhysicalChartOutwardAxis.lean &&
+                  "$sha" == cacd45b08b2056e945021e37bbb1d6a11a6dfb0f &&
+                  "$actual" == 77bde3342029c4116c61c08ca6a2f83c1d69d190 ]]; then
+              restored=$(sed -E 's/^theorem (physicalArg_signed_bounds|physicalArg_endpointFactor|physicalAxis_of_q_arg|physicalAxis_negative_re)([^A-Za-z0-9_]|$)/private theorem \1\2/' "$path" | git hash-object --stdin)
+              if [[ "$restored" == "$sha" ]]; then
+                printf 'Verified audited visibility-only change: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+                continue
+              fi
+            fi
+            # B111 reuses the outward-ray selector without changing the existing theorem type.
+            # Both declarations and the literal Part II consumer were independently audited on 9dbaa16.
+            if [[ "$path" == Nuttall/DeficitICauchyActualStoppedHExteriorRays.lean &&
+                  "$sha" == 935d2d777eaec90fe58eefac119d524b2fa25562 &&
+                  "$actual" == 646c3a11ce44332c6ebcc98816c359ec95bc4260 ]]; then
+              printf 'Verified audited B111 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
+            # B125 retains the Part I theorem and extracts the weight-independent chart selector.
+            if [[ "$path" == Nuttall/DeficitIActualStoppedHEndpointChartCutoffRawNone.lean &&
+                  "$sha" == e617f056c15553918f9dc2eb2ff112cf92d32cba &&
+                  "$actual" == fcab95cadb787b2464849f5f1803d7d3cf000f98 ]]; then
+              printf 'Verified audited B125 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
+            # B127 extracts the fixed selector for admitted endpoint sectors.
+            if [[ "$path" == Nuttall/DeficitIActualStoppedHEndpointOrdinaryRawBank.lean &&
+                  "$sha" == 6af9d86f2be5db627361890039c9462faf7994bd &&
+                  "$actual" == b0f8e1aea2165dbc48fc9104a30dda2b97ae6a94 ]]; then
+              printf 'Verified audited B127 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
+            # B129 abstracts the seam lifting, preserving the Part I theorem.
+            if [[ "$path" == Nuttall/DeficitIActualStoppedHSeamOrdinaryRawBank.lean &&
+                  "$sha" == b2bb5100cb7e3e6c7810f031729fffd3eac033ef &&
+                  "$actual" == 5f8fb517bbf8804da1dc62bf5aa05500b8ce84f7 ]]; then
+              printf 'Verified audited B129 geometry extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
+            # B132 exports the existing inverse and Airy unit facts; the bodies are unchanged.
+            if [[ "$path" == Nuttall/DeficitICauchyActualStoppedHUpperCapAnalytic.lean && "$sha" == 0a00cb5230c7ea908ca0e1bf7255f3f1ca6f1b14 &&
+                  "$actual" == 23b28a130993397c909622673e1f08a42194e0cb ]]; then
+              restored=$(sed -E 's/^theorem (d8AnalyticMatInverse_entry|d8D7PhysicalParametrix_unit)/private theorem \1/' "$path" | git hash-object --stdin)
+              if [[ "$restored" == "$sha" ]]; then continue; fi
+            fi
+            # B139 exports two already audited geometry declarations; their bodies are unchanged.
+            if [[ "$path" == Nuttall/DeficitIActualStoppedHBothDisksAnalyticOffInternal.lean && "$sha" == 9466a1266421fadc74a215aa4c046cad4497bcae &&
+                  "$actual" == 7cba069c9942f7ce455a9b5345127e9c3ebd7411 ]]; then
+              restored=$(sed -E 's/^theorem (actual_original_source_off_conj|actual_chart_disk_model_admitted)/private theorem \1/' "$path" | git hash-object --stdin)
+              if [[ "$restored" == "$sha" ]]; then continue; fi
+            fi
+            # Independently audited radius generalization and legacy wrapper, 49740082220.
+            if [[ "$path" == Nuttall/DeficitILensEndpointOffCutSupport.lean &&
+                  "$sha" == 9342be6f1a4e34d0b120f48116d651341a6120db &&
+                  "$actual" == 10a67c3fffa9c7ccee2b2ce6a888c5c85e24cb84 ]]; then
+              printf 'Verified audited off-cut radius extraction: %s (%s -> %s)\n' "$path" "$sha" "$actual"
+              continue
+            fi
+            printf 'Part I source mismatch: %s expected %s, got %s\n' "$path" "$sha" "$actual" >&2
+            exit 1
+          done < "$manifest"
+      - name: Install Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages
+            lake-manifest.json
+          key: w5-lake-sources-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}
+      - uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: deficit-ii-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            deficit-ii-project-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain','lakefile.toml') }}-
+      - name: Resolve pinned Mathlib
+        run: |
+          set -euo pipefail
+          if [[ ! -s lake-manifest.json || ! -d .lake/packages/mathlib ]]; then MATHLIB_NO_CACHE_ON_UPDATE=1 lake update; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          lake exe cache get Mathlib
+          rm -f "$HOME"/.cache/mathlib/*.ltar
+      - name: Build both imported conclusions and audit a fresh import
+        run: |
+          set -euo pipefail
+          lake build Nuttall.DeficitIComplexWindowActualStoppedAssembly Nuttall.DeficitIComplexWindowActualStoppedAssemblySecondOrder Nuttall.DeficitIIFivePhaseConstants
+          cat > DeficitIIFreshAudit.lean <<'LEAN'
+          import Nuttall.DeficitIComplexWindowActualStoppedAssembly
+          import Nuttall.DeficitIComplexWindowActualStoppedAssemblySecondOrder
+          import Nuttall.DeficitIIFivePhaseConstants
+          import Nuttall.DeficitILensEndpointOffCutSupport
+          #check Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius
+          #print Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius
+          #print axioms Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius
+          #check Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut
+          #print Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut
+          #print axioms Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut
+          #check Nuttall.DeficitI.eventually_deficit_lower_of_actual_stopped_geometry
+          #print axioms Nuttall.DeficitI.eventually_deficit_lower_of_actual_stopped_geometry
+          #check Nuttall.DeficitI.eventually_deficit_second_order_of_actual_stopped_geometry
+          #print axioms Nuttall.DeficitI.eventually_deficit_second_order_of_actual_stopped_geometry
+          #check Nuttall.DeficitI.complexWindowNonzeroSecondOrder1400_of_actual_stopped_geometry
+          #print axioms Nuttall.DeficitI.complexWindowNonzeroSecondOrder1400_of_actual_stopped_geometry
+          #check Nuttall.DeficitII.fivePhase_gap_and_order
+          #print axioms Nuttall.DeficitII.fivePhase_gap_and_order
+          LEAN
+          lake env lean DeficitIIFreshAudit.lean | tee deficit-ii-axioms.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path("deficit-ii-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name, liter in [("Nuttall.DeficitI.eventually_deficit_lower_of_actual_stopped_geometry", True), ("Nuttall.DeficitI.eventually_deficit_second_order_of_actual_stopped_geometry", True),
+                              ("Nuttall.DeficitI.complexWindowNonzeroSecondOrder1400_of_actual_stopped_geometry", False), ("Nuttall.DeficitII.fivePhase_gap_and_order", False), ("Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut_of_radius", False), ("Nuttall.DeficitI.LensEndpointOffCutSupport.actual_chart_support_avoids_cut", False)]:
+              hits = re.findall(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", log)
+              empty = log.count(f"'{name}' does not depend on any axioms")
+              assert len(hits) + empty == 1, (name, hits, empty)
+              if hits:
+                  assert {x.strip() for x in hits[0].split(",")} <= (allowed | ({"Nuttall.Literature.andreief"} if liter else set())), (name, hits)
+          PY
