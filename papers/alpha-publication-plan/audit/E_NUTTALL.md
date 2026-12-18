@@ -50,3 +50,12 @@ Ponowne wykonanie siedmiu zadań zakończyło się powodzeniem; status całego N
 ### N05 · pierwsze odtworzenie, przed recenzją
 
 Dodatniość potrzebnych bloków wynika z $T_{p,m}(0)>0$ dla $2n+1-r+p\le m\le2n+2r-1$, $1\le p\le r$. Odwrócenie kolumn w macierzy rozszerzonych momentów daje dokładnie podpisany wyznacznik, a dwukrotne przejście od kolejnych do dowolnych minorów pozwala wybrać parzyste kolumny i parzyste wiersze. Warunek ścisły nie wynika z ciągłości; przejście do wyższego poziomu korzysta z całki ściśle podpisanego wyznacznika mieszanego, z brzegiem $t=0$ objętym już przez przesłankę. Dla $n\ge r$ wykorzystuje się $m\ge 2p+1$. Pozostaje niezależne odtworzenie i kontrola zakresu N01 przy małych rzędach. Na przekątnej $n=r-1$ sam N01 nie dostarcza znaku $T_{r,2r-1}(0)$; nie rozszerzamy na nią twierdzenia.
+
+
+### N01 · zatwierdzony ścisły poziom $2r$
+
+Dla pełnej $\Phi$, każdy całkowity $r\ge1$, $1\le p\le r$ oraz $t\ge0$:
+$$T_{p,2r}(t)>0.$$
+Przesunięcie to $\Phi_j(t)=j^{-1/2}\Phi_1(t+\tfrac12\log j)$. Po odwróceniu wierszy znak podpisanego wyznacznika pochodzi z całki Andréiefa z uporządkowanymi argumentami i dodatnim Vandermonde’em w $e^{4u}$. W gałęzi krytycznej $p=r$ trzeba kontrolować dopełnienie Schura z członem $-S_\ell$ i odróżniać warunki parzystości na progach; nie wystarcza osłona dla $p<r$. Dwie niezależne kontrole odtworzyły rachunek analityczny dla $r\ge10^{11}$, także przy $t=0$. Zakres od 33 do $10^{11}-1$ pokrywa siedem świeżo odtworzonych zestawów, w tym osobne bloki Schura. Dolny zakres do 32 pokrywają trzy świeżo odtworzone tabele i osobny analityczny ogon; dla $r=1$ bezpośrednio wszystkie składniki theta są dodatnie. Połączenia są domknięte; początki w $t=0$ mają ścisły margines normowy. Szczegóły odtworzenia i sumy kontrolne: [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+Źródło: [ograniczenia liniowe, Twierdzenie 4.1, §4.2 i dodatki](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/linear-bounds/PL/main.tex). Z F01 wynika $m_\Phi(r)\le2r$. To nie dowodzi równości, silnej hipotezy ani Deficytu II.

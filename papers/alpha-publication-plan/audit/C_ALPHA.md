@@ -46,3 +46,7 @@ Oba kierunki zgłoszono z różnymi zależnościami: górna osłona nadwyżki wy
 ### T02 · rozdzielenie obu stron, $\alpha=1/2$
 
 Pierwsze odtworzenie na rewizji #240 wyprowadza konieczną stronę (górną granicę deficytu) poprzez świadectwo przy $t=0$, bez zakładania skończoności minimum. Druga strona wciąż korzysta z jednostajnych osłon 65 I–II. Pierwszy jawny punkt do ponownego dowodu: 65 I §4(5), przy ograniczonym parametrze siodła. Przy krytycznym parametrze kontur dochodzi do $\lvert\Im\sqrt Q\rvert=\pi/2$; przesunięcie na niższą wartość przywraca dodatni odstęp pierwszego rzędu. Nie wolno uznać przeciwnego kierunku na podstawie przejścia przez brzeg zbieżności. Obliczenie $c_*=\pi\sqrt2-4$ oraz kontrola 91 wymiernych współczynników Bernsteina w etapie 70 nie rozstrzygają brakującej nierówności. Pełne T02 nie jest zatwierdzone.
+
+### T02 · przedstawiona poprawka i jej kontrola
+
+Dla 65 I §4(5) przedstawiono osłonę po dokładnej zamianie zmiennej i sumowaniu dolnych granic na całych komórkach; zgłoszony margines 0,0043534 przewyższa wymagane 0,002. Poproszono o samodzielnie odtwarzalny plik/pseudokod z zaokrągleniami i pełnym pokryciem. Do tego czasu osłona pozostaje w recenzji. Dalszy niezależny obowiązek: §5(6), a potem pozostałe przesłanki 65 I i II. Nie przyjmujemy pełnego T02 na podstawie pojedynczego rachunku.

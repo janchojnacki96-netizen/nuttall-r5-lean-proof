@@ -47,3 +47,11 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - **H01 — VERIFIED po wskazanej naprawie:** obie strony porównania zgodne; odbicia, oba łączniki, zero parametru a oraz ograniczenie do ustalonego θ_c odnotowane w dzienniku B. Nie zamyka H02 ani T01.
 - **F03:** ślepa recenzja zgodna z istnieniem pojedynczego brakującego momentu przy m=2r−2 oraz z Todą bez dzielenia. Porównanie końcowe zlecono.
 - **D01:** przypięto sześć odsyłaczy podczas niezależnej kontroli źródeł; odesłanie wewnętrzne §10.1 do §6.2 skorygowano na §10.2, bez zmiany numeru twierdzenia 6.2 o ograniczeniach liniowych.
+
+## Zakończone i bieżące recenzje
+
+- **F03 — VERIFIED:** potwierdzono rząd pochodnych, obie formuły wariancyjne, hipotezę dodatniości punktowej przy dywergencji i znak Tody w trzech rzędach.
+- **D01 — VERIFIED:** sześć wcześniej ruchomych odsyłaczy jest przypiętych i niezależnie zidentyfikowanych. Nie jest to zatwierdzenie cytowanych dowodów.
+- **N01 — VERIFIED:** zgodność niezależnego dowodu analitycznego, świeże wyniki siedmiu bloków i wszystkich trzech tabel, sprawdzone zszycia oraz ścisłość w zerze.
+- **N02, N05:** ślepe odtworzenia zgodne co do kofaktorów, przesunięcia q na wszystkie duże r oraz dwóch przejść do minorów parzystych. Końcowe porównanie w toku.
+- **H02, T02:** dokładne brakujące kontrole w dziennikach B/C; bez zmiany statusu na VERIFIED.

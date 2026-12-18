@@ -2,14 +2,14 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 15:55 CET: 4/42 zweryfikowane.** Zatwierdzono F01, F02, Z01 oraz H01 po korekcie, w jego pierwotnym, ograniczonym zakresie. D01: przypięto sześć odsyłaczy; trwa porównanie niezależne. N01: odtworzono obie historyczne tabele w zmiennej t; trwa odtwarzanie tabeli X. N03: pierwszy dowód odtworzony, z lokalną poprawką argumentu czwartego pierwiastka, nadal pod niezależną recenzją.
+**Stan 18 grudnia, 16:12 CET: 7/42 zweryfikowanych.** Przyjęto F03 (momenty i Toda), D01 (przypięte rewizje) i N01 (ścisły znak na poziomie 2r; odtworzono wszystkie trzy historyczne tabele i siedem późniejszych zakresów). N02 i N05 zgodne w ślepej recenzji, w końcowym porównaniu. H02 nadal wymaga sprawdzenia wspólnych stałych na rzeczywistej rodzinie. T02: przedstawiono nowy certyfikat dla 65 I §4(5), oczekuje na powtórzenie niezależne; §5(6) i dalsze osłony otwarte.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
 | F01 · Definicja minimum | A | D | VERIFIED |
 | F02 · Normalizacja | A | D | VERIFIED |
-| F03 · Momenty i Toda | A | D | REVIEW |
-| D01 · Rewizje | A | D | REVIEW |
+| F03 · Momenty i Toda | A | D | VERIFIED |
+| D01 · Rewizje | A | D | VERIFIED |
 | D02 · Brakujące źródła | A | D | IN PROGRESS |
 | D03 · Porównanie treści | A | D | OPEN |
 | R01 · Dokładnie jedno całkowanie | A | D | OPEN |
@@ -36,7 +36,7 @@
 | Z01 · Zaokrąglanie z CCL | D | A | VERIFIED |
 | G05 · Przyrosty i amplitudy | D | A | OPEN |
 | G06 · Zbieżność i oscylacje | D | A | OPEN |
-| N01 · Poziom $2r$ | E | C | REVIEW |
+| N01 · Poziom $2r$ | E | C | VERIFIED |
 | N02 · Granica 2 | E | C | REVIEW |
 | N05 · Dolny trójkąt | E | C | REVIEW |
 | N03 · Deficyt I | E | C | REVIEW |
