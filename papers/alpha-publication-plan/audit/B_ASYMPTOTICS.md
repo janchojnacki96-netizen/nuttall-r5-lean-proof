@@ -94,3 +94,11 @@ Literalna droga v w CCXLVIII §2 i kierunek zaniku na trzech odcinkach sprawdzon
 ### A01 · ślepa recenzja trwałego styku
 
 Dla małego k dodatni prosty pierwiastek powstaje ze skali v=kz, z z*=3P/(8−3P), P=π/2. Koszt przy θ=0 jest dodatni z rozwinięcia v tanh²v−P(1−k)(v−tanh v)=v³(1−P(1−k)/3)+O(v⁵). Ścisła wklęsłość w θ na lokalnym prostokącie umożliwia skalarne b(x)=D(x,θ(x)), które zapewnia remis z brzegiem na całym przedziale; pojedyncze ustalone dodatnie położenie nie wystarcza. Próbkowanie na rzadkich skalach pokazuje, że sama liczność i koszt interpolacji (176.1) nie wykluczają tej geometrii. Nie jest to kontrprzykład do (188.1). Wciąż potrzeba normy wewnętrznego funkcjonału na większych dyskach i pełnego mieszanego błędu o(β²), przy wspólnym p,m.
+
+### B01 · wysoka deformacja a separacja progów
+
+Na wysokiej lewej drodze amplituda jest rozdzielona przed deformacją; nieskończony szereg nie opuszcza dziedziny zbieżności. Przy wejściach XXXVI (36.3), XCI (91.4) odzyskano górny zanik wzdłuż pionu/poziomu oraz lewego łącznika; składnik e^u zostaje w całce po wysokości jako różnica brzegowa ograniczona przez 2e^(Re u). Prawy łącznik pozostaje poniżej π/2; za odcięciem wraca szereg pierwotny. To nie daje różnicowej osłony między bardzo bliskimi progami CCXLIX §2. Do niej potrzeba małego względnego błędu dla P_z i P_E także po różniczkowaniu po log ρ, na wspólnej aktywnej karcie z ruchomym q(E), oraz odrębnej kontroli kosztu kasowania i odtworzenia amplitudy. Nie różniczkować osobno logarytmu sumy grupowej w jej zerze.
+
+### A01 · które o(β²) jest niezbędne
+
+Przy wejściach (101.2), XCIII (93.4) i normie J rozwinięcie (188.2) rozdziela błąd aproksymacji o(β²) od wkładu mieszanego O(||J||·(β|1+Z|+β²)), bez odwracania potencjalnie osobliwego bloku końców. Para wpisów mieszanych kosztuje O(β), z dodatkowym kofaktorem rzędu |1+Z|+β; dwie pary kosztują O(β²). Dla ||J||=O(1) i |1+Z|≥Kβ względny błąd wobec |1+Z|² można zmniejszyć dużym K. Przy |1+Z|=o(β) potrzeba osobnej małości normy J; ||J||≤C exp(−cA) przy dużym ustalonym A daje dowolnie mały ułamek β², nie dosłowne o(β²). Pierwszy brak: jednostajna osłona normy na powiększonych dyskach po zamrożeniu rzeczywistych prostokątów (CLXXVII §3 / CLXXXVII §3) i jawne ilościowe użycie (101.2). Sam profil rzeczywisty nie ogranicza normy analitycznej.
