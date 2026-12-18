@@ -23,3 +23,6 @@ Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.
 - G02: Cauchy–Binet, G01 (osłona Vandermonde’a i transfer na węzły), F01 (zachowanie znaków). Brak zależności od H1–H3 lub numeryki.
 
 - D03 (porównanie treści, nie kompilacja): przypięcie 968c92c dotyczy etapu organizacyjnego #238. Końcowy typ Deficytu I znajduje się na 65fb4a9b652ecf5000c61cc2c27257387487e2b3, w DeficitIComplexWindowActualStoppedAssemblySecondOrder.lean; osobny most do ścisłych znaków jest w DeficitISecondOrderSignBridge.lean. Granica 2 ma odrębną końcową deklarację. W odczytanym zakresie Deficytu II typy przyjmują TempoNegativeHankelWitness. Nie uruchomiono Lean.
+
+- N04: dokładne przekształcenie pierwszej wagi i model I §§7–9, ale z promieniem i tłumieniem Tempo, perturbacja oddzielnie w d Re w>1. N03 + N04 dają dwustronną asymptotykę; N06 nadal potrzebuje tylko N03 i dyskretnego N05.
+- H04: dla ustalonego 0<α<1 zgłoszono samodzielny lemat dla małych rozmiarów p≤ηm, wystarczający do istnienia w tym zakresie po niezależnej kontroli. To nie jest osłona (34.2) ani cały zakres Tw. 1.

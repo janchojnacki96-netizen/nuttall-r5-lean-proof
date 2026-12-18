@@ -69,3 +69,5 @@ T02, 65 I §4(5): świeże uruchomienie niezależnego rachunku w skali 2⁹⁰ (
 ### R01 · niezależny dolny świadek pełnej thety
 
 Arytmetyka przedziałowa w skali 2⁷⁶⁸: Machin z 200 i 80 wyrazami odpowiednich szeregów naprzemiennych, pierwsze 24 składniki, P₀(y)=2y²−3y i P_{k+1}=(1−4y)P_k+4yP_k' do k=8, obliczenie wyznacznika przez 120 permutacji z zaokrągleniem na zewnątrz. Na |z|≤1/8 można ograniczyć ogon od n=25 przez 40000e^(−625π/3)<2⁻⁹⁰⁰, gdyż każdy składnik ≤20000e^(−π n²/3) i stosunek kolejnych <1/2. Do pochodnej rzędu k dodano symetrycznie błąd 2⁻⁹⁰⁰ k! 8^k. Wynik mieści się ściśle w ujemnym przedziale [−3993243730834984210, −3993243730834984209] (sprawdzone testem całkowitoliczbowym). Rachunek nie zakłada ucięcia thety ani nie zastępuje argumentu konfluencji.
+
+- S01 (częściowy): pierwszy pakiet IV, r≤51, zgłoszono świeże odtworzenie ośmiu przebiegów: 66 dolnych świadków i 68 pokryć, 5025 zaakceptowanych komórek na 8856 prób; 134 rekordy zgodne po usunięciu czasu wykonania. V–VI i pięć przebiegów trzeciego składnika mają dopiero sprawdzenie archiwów; konieczne niezależne odtworzenie. Same nazwy materiałów nie zastępują publicznie dostępnych wersji.

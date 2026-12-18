@@ -2,7 +2,7 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 17:54 CET: 16/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04: zgłoszono kandydat na dowód niezerowości dokładnego mianownika także po lewej stronie osi; potrzebuje niezależnego audytu. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
+**Stan 18 grudnia, 18:13 CET: 17/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04 zamknięty matematycznie: rzeczywisty mianownik, pełna reszta i oba znaki dla tego samego rzędu, następnie obie strony asymptotyki. Nie jest to wynik Lean. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
@@ -29,7 +29,7 @@
 | T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | OPEN |
 | T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | B | OPEN |
 | G03 · Jedna waga i sumy | C | B | OPEN |
-| G04 · Przejście krytyczne | C | B | OPEN |
+| G04 · Przejście krytyczne | C | B | IN PROGRESS |
 | C01 · Twierdzenia 2 i 3 | D | A | VERIFIED |
 | C02 · Twierdzenie 4 | D | A | CONDITIONAL |
 | C03 · Redukcja C6 | D | A | CONDITIONAL |
@@ -40,9 +40,9 @@
 | N02 · Granica 2 | E | C | VERIFIED |
 | N05 · Dolny trójkąt | E | C | VERIFIED |
 | N03 · Deficyt I | E | C | VERIFIED |
-| N04 · Deficyt II | E | C | REVIEW |
+| N04 · Deficyt II | E | C | VERIFIED |
 | N06 · Pas asymptotyczny | E | C | VERIFIED |
-| S01 · Certyfikaty | E | C | IN PROGRESS |
+| S01 · Certyfikaty | E | C | REVIEW |
 | S02 · Duże rzędy | E | C | OPEN |
 | S03 · Inne wykładniki | E | C | OPEN |
 | E01 · Zgodność redakcyjna | Koordynator | – | IN PROGRESS |

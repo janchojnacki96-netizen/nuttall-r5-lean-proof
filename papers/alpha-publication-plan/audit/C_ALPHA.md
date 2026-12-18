@@ -57,3 +57,6 @@ Otrzymano zamknięty weryfikator całkowitoliczbowy 65 I §4(5) i odrębne pokry
 
 ### T02 · uzupełnienie części I
 Niezależne wyprowadzenie (8) i propagacja w §§10–15 zgłoszone z certyfikatem przedziałowym; nie utożsamiamy tego z audytem całości etapu 72. W trakcie są części II–III i osobna kontrola arytmetyki §7(8).
+
+### T02 · część II, mały koniec
+Odtworzono analityczną jednostajność przy Z=m/(πe^(4√t))→0 ze wspólnym progiem; na zwartym [Z_*,96] nadal trzeba powtórzyć osłony przedziałowe II §4(2) i dalsze. Dolna osłona deficytu z etapu 72 jest warunkowa i nie zastępuje przeciwnej nierówności.

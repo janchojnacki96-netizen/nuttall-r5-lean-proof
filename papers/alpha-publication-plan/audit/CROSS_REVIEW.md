@@ -83,3 +83,6 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 
 - **G02 — VERIFIED:** niezależna zgodność dla obu parzystości, pary wewnątrz pozycji i ścisłego świadka przy skoku. Samodzielny dowód w A_FOUNDATIONS.md, włącznie z poprawionym zakresem obcięcia.
 - N04: niezależnie sprawdzona pełna reszta, wyraz mieszany, możliwość uzyskania przeciwnych znaków ilorazu przy jednym p. Pozostało połączenie z ilościowym wejściem rzeczywistego modelu na całej rurce, nie tylko niezerowość.
+
+- **N04 — VERIFIED:** krzyżowa zgodność na wspólnym konturze ze smukłą soczewką, cykl (A1) i (A2) domknięty. Sprawdzono niezależnie wszystkie stopnie wyznacznika, rzeczywiste znaki dla tego samego p, (22) oraz arytmetykę §10. Bez kompilacji.
+- S01: pierwszy pakiet dla r≤51 odtworzono; szerszy zakres i trzeci składnik nadal do powtórzenia.
