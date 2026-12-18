@@ -81,3 +81,25 @@ Dla naprzemiennej sumy e^(−λ_i t) Cauchy–Binet daje podpisany znak (-1)^d, 
 ### R01 · VERIFIED po ślepej recenzji
 
 Niezależny dowód potwierdził dokładnie dwa kierunki dla tej samej pełnej thety i definicji minimum. Znak W₅(Φ;0)<0, z udowodnioną resztą pełnego szeregu, daje naruszenie warunku na rozdzielonych dodatnich węzłach. Po jednym całkowaniu kongruencja daje właściwe ścisłe znaki wszystkich pięciu podpisanych wrońskianów na całej półosi: domknięcie styków 51 komórek, osłony ogona i dodatni czynnik dla każdego skończonego t≥0. Nie podstawia się t=0 w miejsce x=0 odpowiadającego t→∞. Wniosek m_Φ(5)=1 dotyczy wyłącznie rzędu 5, nie każdej funkcji theta ani nie rozstrzyga S01.
+
+### G01 · E1 i E4: samodzielny dowód dla wszystkich rzędów
+
+Niech $Ih(t)=\int_t^\infty h(u)\,du$ i $m_f(r)$ będzie minimum dla znaków $(-1)^{j(j-1)/2}$ na wszystkich rozdzielonych węzłach w obu zmiennych, $j\le r$.
+
+- **E1:** $M_1=0$, $M_{i+1}-M_i\in\{0,1,2\}$, $q=10^4$, $\lambda_i=q^{i-1}$, $c_1=1$, $c_{i+1}/c_i=q^{M_i-2(i-1)-1/2}$. Wtedy $m_f(r)=M_r$.
+- **E4:** $\lambda_1=c_1=1$, $q_i=\lambda_{i+1}/\lambda_i\ge Q=10^4$, $q_i^{-5/8}\le a_i=c_{i+1}/c_i\le q_i^{-3/8}$, bez górnego ograniczenia na ilorazy. Wtedy $m_f(r)=2r-2$.
+
+W obu tezach używamy jednej funkcji $f(t)=\sum_{i\ge1}(-1)^{i-1}c_i e^{-\lambda_i t}$. W E1 i E4 odpowiednio $c_{i+1}/c_i\le 1/100$ i $\le Q^{-3/8}=:s<1/30$. Szereg zbiega jednostajnie do funkcji dodatniej: względnie do $e^{-t}$ reszta jest najwyżej $s/(1-s)$ (w E1 użyj $1/100$ zamiast $s$). Całkowanie wyrazowe daje czynnik $\lambda_i^{-m}$ dla $I^mf$. Dla $t>0$ wszystkie pochodne są lokalnie jednostajnie zbieżne.
+
+Dla podpisanego wrońskianu rzędu $j$, podzielonego przez dodatni moduł składnika bazowego $J=(1,\ldots,j)$, Cauchy–Binet daje szereg $Z$. Zbiór $U=(i_1<\cdots<i_j)$ ma znak $(-1)^d$, $d=\sum_\ell(i_\ell-\ell)$, i moduł równy
+$$R_U\prod_{\ell=1}^j\prod_{i=\ell}^{i_\ell-1}
+a_i q_i^{2(\ell-1)-m} e^{-(\lambda_{i+1}-\lambda_i)t},
+\qquad
+R_U=\prod_{a<b}\left(\frac{1-\lambda_{i_a}/\lambda_{i_b}}{1-\lambda_a/\lambda_b}\right)^2.$$
+Nieskończoną wersję otrzymujemy przez obcięcia: kwadrat Vandermonde’a jest najwyżej $\prod_{i\in U}\lambda_i^{2j-2}$, więc absolutna suma dominuje się przez potęgę odpowiedniej sumy modułów pochodnej. Przy nieprzesuniętym prawym indeksie $b$ czynniki $R_U$ są równe 1; przy innych ograniczenie mianowników przez $-\log(1-x)\le2x$ daje $\log R_U\le4d/(Q-1)$, zatem $R_U\le2^d$. Dla $d=1$ przesunięty jest tylko ostatni indeks, więc wtedy $R_U\ge1$; **nie** używamy tej dolnej osłony ogólnie na zmiennej siatce. Dla $d\ge1$ jest co najwyżej $2^{d-1}$ możliwości (podziały $d$ są szczególnymi kompozycjami). Jeśli każdy krok w iloczynie jest najwyżej $b<1/4$, to $|Z-1|\le2b/(1-4b)$. Jeśli pierwszy krok ostatniej pozycji wynosi $E$ i pozostałe kroki są najwyżej $b$, to każdy niebazowy składnik zawiera $E$, stąd $Z\le1-E+8Eb/(1-4b)$.
+
+W E1 dla $m=M_r$, $j\le r$ krok jest najwyżej $q^{-1/2}$, bo $M_i-2(i-\ell)\le M_\ell\le M_r$. Przy skoku w $j$, na poziomie $M_j-1$ i w czasie $1/\lambda_{j+1}$ wszystkie wcześniejsze pozycje zachowują osłonę $1/100$, bo $M_\ell\le M_{j-1}\le M_j-1$. W ostatniej pozycji pierwszy krok daje $E=\sqrt q\exp(-(1-1/q))$, a dalsze dają co najwyżej $\sqrt q\exp(-(q-1))\le1/100$. Dlatego $Z\le1-11E/12<0$. Świadek rzędu z początku odcinka stałości stosuje się do wszystkich późniejszych rzędów tej stałości; dla $M_r=0$ dolna granica jest automatyczna.
+
+W E4 dla $m=2r-2$, $j\le r$ każdy krok jest najwyżej $s$, bo wykładnik $2(\ell-1)-m$ jest niedodatni. Dla $j\ge2$, $m=2j-3$, $t=1/\lambda_{j+1}$ pierwszy krok ostatniej pozycji ma $E\ge q_j^{3/8}/e>10$. Wcześniejsze pozycje mają wykładnik najwyżej $-1$, a następne kroki ostatniej pozycji są osłonięte przez $q_i^{5/8}e^{-(q_i-1)}\le q_i^{-3/8}$. Zatem $Z\le 1-2E/3<0$. Kontrolujemy resztę względem tego samego $E$, także przy nieograniczonym $q_j$.
+
+Na górnym poziomie wszystkie pochodne do $2r-2$ zbiegają bezwzględnie i jednostajnie włącznie z zerem: w E1 od $i\ge r$ iloraz kolejnych modułów jest najwyżej $q^{-1/2}$, a w E4 każdy moduł jest najwyżej $c_i$. Nie zakłada się gładkości samego $f$ na brzegu. Przez ścisłe kryterium F01 (kolejny argument Czebyszewa najpierw dla pochodnych, potem przesunięć) górny znak dotyczy rozdzielonych węzłów, także z brzegiem. Dolny znak przenosi się przez zlanie węzłów w dodatnim czasie i wyklucza nawet słabą regularność. Wszystkie jeszcze niższe poziomy wyklucza zachowanie znaków przez całkowanie: po odjęciu kolejnych wierszy wyznacznik zintegrowanego jądra jest całką wyznacznika po rozłącznych uporządkowanych przedziałach. Wynik więc jest dokładny zarówno dla słabej, jak i ścisłej definicji. Nie przenosi się na dowolne obcięcie szeregu.

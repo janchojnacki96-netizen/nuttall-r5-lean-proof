@@ -76,3 +76,4 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - R01: skontrolowano niezależnym rachunkiem także wartość dolnego świadka; ślepa recenzja pełnego dowodu jeszcze w toku.
 - H03 i N04: rozdzielone odpowiedzialności za znak punktu odniesienia, dokładną odwracalność po lewej stronie osi oraz pełny szereg perturbacji.
 - **R01 — VERIFIED:** niezależne odtworzenie zgodne co do dolnego świadka, dokładnej kongruencji, 51 komórek/255 znaków i całego ogona. Rachunek z danych powtórzony przez koordynatora, bez Lean.
+- **G01 — VERIFIED:** dwa niezależne rachunki potwierdzają E1 i E4. Dolna osłona czynnika Vandermonde’a dotyczy tylko jednego przesunięcia; właściwy jet w zerze uzyskano na górnym poziomie. Samodzielny dowód w A_FOUNDATIONS.md. G02 skierowano do ślepej recenzji.

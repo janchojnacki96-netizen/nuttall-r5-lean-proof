@@ -2,7 +2,7 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 17:16 CET: 14/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04: zgłoszono kandydat na dowód niezerowości dokładnego mianownika także po lewej stronie osi; potrzebuje niezależnego audytu. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania.
+**Stan 18 grudnia, 17:34 CET: 15/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04: zgłoszono kandydat na dowód niezerowości dokładnego mianownika także po lewej stronie osi; potrzebuje niezależnego audytu. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 jest w niezależnej recenzji.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
@@ -11,10 +11,10 @@
 | F03 · Momenty i Toda | A | D | VERIFIED |
 | D01 · Rewizje | A | D | VERIFIED |
 | D02 · Brakujące źródła | A | D | IN PROGRESS |
-| D03 · Porównanie treści | A | D | OPEN |
+| D03 · Porównanie treści | A | D | IN PROGRESS |
 | R01 · Dokładnie jedno całkowanie | A | D | VERIFIED |
-| G01 · G05-E1 i E4 | A | D | REVIEW |
-| G02 · G05-E2 | A | D | IN PROGRESS |
+| G01 · G05-E1 i E4 | A | D | VERIFIED |
+| G02 · G05-E2 | A | D | REVIEW |
 | H01 · Transformata i kontur | B | E | VERIFIED |
 | H02 · Problem macierzowy | B | E | VERIFIED |
 | H03 · Znak i progi | B | E | CONDITIONAL |
@@ -42,7 +42,7 @@
 | N03 · Deficyt I | E | C | VERIFIED |
 | N04 · Deficyt II | E | C | REVIEW |
 | N06 · Pas asymptotyczny | E | C | VERIFIED |
-| S01 · Certyfikaty | E | C | OPEN |
+| S01 · Certyfikaty | E | C | IN PROGRESS |
 | S02 · Duże rzędy | E | C | OPEN |
 | S03 · Inne wykładniki | E | C | OPEN |
 | E01 · Zgodność redakcyjna | Koordynator | – | IN PROGRESS |
