@@ -35,3 +35,15 @@ Przypięte źródło: [check_alfa_c_228_232.js](https://github.com/janchojnacki9
 Przypięte `certificates.zip` (rewizja `cc90e11642c088c7df70389228095200184a0dc6`), SHA-256 `e9122d0e922f07b3181da48825fa07596dd61f4ce44868ee516ab9bbd76a0cc3`. Sprawdzono wszystkie 105 sum wpisanych w manifeście i zgodność listy plików. Uruchomiono parser `check_archived_blocks` na `upper/fresh_replay.log`: zapisane pokrycia h≥1, h≥0, bloków dużych i czterech bloków Schura są ciągłe w zapisanym zakresie. To kontrola archiwalnych logów, nie przeliczenie nierówności. Rozpoczęto ponowne wykonanie `python -u sprawdz.py` z katalogu `upper` (Python 3.12.16, NumPy 2.3.5, mpmath 1.3.0). Skrypt sprawdza stare tabele i przelicza siedem zadań skończonych; nie uruchamia Lean. Zasięg analityczny i matematyczne założenia osłon nadal do kontroli krzyżowej.
 
 **Ponowne wykonanie zakończone:** kod wyjścia 0, 10 919 starszych komórek (459 + 1 845 + 8 615) sprawdzonych pod względem domknięcia pokrycia i zapisanych granic, siedem nowych zadań zakończonych PASS, świeży log identyczny bajt po bajcie z `upper/fresh_replay.log` (SHA-256 `aed4533e3febd16492ccfab193b1b632d1bbc1e941997563d166ecf7005398e0`). Stare komórki zostały sprawdzone z danych, nie zregenerowane. Oddzielna kontrola matematyczna osłon nadal w recenzji.
+
+### N01 · oddzielna kontrola wymierna historycznych tabel
+
+Odczytano oryginalne pliki ze sprawdzonego `certificates.zip` (SHA-256 wcześniej podane). Osobny rachunek z `fractions.Fraction` pogrupował komórki po rzędzie, uporządkował końce, sprawdził warunki: pierwszy koniec równy lewemu krańcowi, każde następne wejście równe poprzedniemu wyjściu, niezerowa długość, poprawny prawy kraniec oraz zapisany licznik normy w odpowiedniej skali poniżej 1.
+
+| Plik w historical32 | Rzędy | Domknięte pokrycie na każdy rząd | Komórki | Maksymalny zapisany licznik/skala |
+|---|---|---|---:|---:|
+| t_0_do_1_16.csv | 1–32 | [0, 1/16]; wszystkie 32 zaczynają się w 0 | 459 | 74922273 / 100000000 |
+| t_1_16_do_1_4.csv | 1–32 | [1/16, 1/4] | 1845 | 74985709 / 100000000 |
+| certyfikat_X.csv | 2–32 | [8, 76(r−1)] | 8615 | 874996571 / 1000000000 |
+
+Warunek zszycia: 8<πe; prawy koniec X przekracza próg analityczny. To weryfikuje pokrycie i **zapisane wartości**, nie ponownie wyliczone osłony normy. Rozpoczęto niezależne uruchomienie weryfikatora dla wymiernej siatki t w czystym Pythonie, bez kompilacji rozszerzenia. Nie przypisujemy mu jeszcze wyniku.

@@ -41,3 +41,8 @@ Niech N(v) będzie licznikiem w definicji 𝒞(α) z planu, a F(v)=N(v)/v. Mamy 
 ### T01 · pierwsze wyprowadzenie przekazane do recenzji
 
 Oba kierunki zgłoszono z różnymi zależnościami: górna osłona nadwyżki wymaga kontroli wszystkich wag, dolna wymaga rosnącego indeksu, zaokrąglenia rzędu oraz przeciwnych znaków przy tych samych parametrach. Osobno stoją: istnienie dodatniego maksimum, rozdzielenie pełnej sumy przed wyjściem poza pas zbieżności, odwracalność i pełna reszta wyznacznika. Recenzja ma sprawdzić analityczne przesłanki, nie sam dodatni współczynnik. Żadnego kierunku asymptotyki nie zaakceptowano na tym etapie.
+
+
+### T02 · rozdzielenie obu stron, $\alpha=1/2$
+
+Pierwsze odtworzenie na rewizji #240 wyprowadza konieczną stronę (górną granicę deficytu) poprzez świadectwo przy $t=0$, bez zakładania skończoności minimum. Druga strona wciąż korzysta z jednostajnych osłon 65 I–II. Pierwszy jawny punkt do ponownego dowodu: 65 I §4(5), przy ograniczonym parametrze siodła. Przy krytycznym parametrze kontur dochodzi do $\lvert\Im\sqrt Q\rvert=\pi/2$; przesunięcie na niższą wartość przywraca dodatni odstęp pierwszego rzędu. Nie wolno uznać przeciwnego kierunku na podstawie przejścia przez brzeg zbieżności. Obliczenie $c_*=\pi\sqrt2-4$ oraz kontrola 91 wymiernych współczynników Bernsteina w etapie 70 nie rozstrzygają brakującej nierówności. Pełne T02 nie jest zatwierdzone.

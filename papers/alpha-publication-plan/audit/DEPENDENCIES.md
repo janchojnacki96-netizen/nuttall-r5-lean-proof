@@ -15,3 +15,6 @@
 Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.
 
 - H01-a: po poprawce rozdzielić wartości wewnętrzne i zewnętrzne w osłonach fazy/prefaktora. H01-b: ustalone θ_c<1; H03 z θ→1 nie odziedziczy tych samych stałych bez nowego rachunku.
+
+- T02: strona konieczna i strona wystarczająca mają inne wejścia; osłona 65 I §4(5) i pozostałe ograniczenia z 65 I–II są otwarte. Nie zastępować ich certyfikatem 91 współczynników z etapu 70.
+- N05: logiczna redukcja opiera się na ścisłym (T_{p,m}(0)>0); słaby (SR_r) i nierówność dla minimum nie wystarczą. N02 nie jest przesłanką N05.

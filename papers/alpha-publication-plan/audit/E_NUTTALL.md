@@ -45,3 +45,8 @@ Pierwsza kontrola odtworzyła argument analityczny dla r≥10¹¹ z bezpośredni
 Archiwum jest już dostępne koordynatorowi. Walidację logów wykonano; trwa ponowne wykonanie weryfikatora skończonych bloków, nieprzeliczonego jeszcze w tej kontroli. Status warunkowy pozostaje.
 
 Ponowne wykonanie siedmiu zadań zakończyło się powodzeniem; status całego N01 przechodzi do recenzji, bez akceptacji do czasu weryfikacji przesłanek matematycznych.
+
+
+### N05 · pierwsze odtworzenie, przed recenzją
+
+Dodatniość potrzebnych bloków wynika z $T_{p,m}(0)>0$ dla $2n+1-r+p\le m\le2n+2r-1$, $1\le p\le r$. Odwrócenie kolumn w macierzy rozszerzonych momentów daje dokładnie podpisany wyznacznik, a dwukrotne przejście od kolejnych do dowolnych minorów pozwala wybrać parzyste kolumny i parzyste wiersze. Warunek ścisły nie wynika z ciągłości; przejście do wyższego poziomu korzysta z całki ściśle podpisanego wyznacznika mieszanego, z brzegiem $t=0$ objętym już przez przesłankę. Dla $n\ge r$ wykorzystuje się $m\ge 2p+1$. Pozostaje niezależne odtworzenie i kontrola zakresu N01 przy małych rzędach. Na przekątnej $n=r-1$ sam N01 nie dostarcza znaku $T_{r,2r-1}(0)$; nie rozszerzamy na nią twierdzenia.

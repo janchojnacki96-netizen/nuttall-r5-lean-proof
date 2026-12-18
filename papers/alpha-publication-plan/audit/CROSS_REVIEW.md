@@ -31,3 +31,11 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - **H01 — GAP (poprawka lokalna).** Recenzent potwierdza, że poprawne rozdzielenie całki Cauchy’ego nie zmienia definicji prefaktora, okresu ani formuł XIX. Sprawdzana poprawiona wersja całości dla ustalonego θ_c<1; żadnego wspólnego progu dla θ→1.
 - **T01 — REVIEW.** Ślepa kontrola wyprowadziła oba kierunki. Zlecono wskazanie dokładnej osłony odwracalności odniesienia, pokrycia przy θ→1 i ustalenie zależności od H01.
 - **F02, Z01, N02 — REVIEW.** Pierwsze samodzielne wyprowadzenia są dostępne. Dwie pierwsze ślepe recenzje przekazano; N02 oczekuje na niezależną kontrolę, szczególnie wszystkich kofaktorów i brzegowego współczynnika w przesłankach porównania.
+
+## Trzecia fala recenzji
+
+- **F02, Z01:** ślepe nowo otrzymane odtworzenia zgadzają się co do wykładnika i odpowiednio ostrego progu; przekazano porównania końcowe z rachunkiem autora. Nie przyjęto jeszcze wniosków dla rosnącego r ani aplikacji ze znanym tylko symbolem asymptotycznym.
+- **F03:** niezależna recenzja w toku. Sprawdzić, czy dywergencja granicznego momentu wymaga f(t)>0. Nie utożsamiać braku reprezentacji z brakiem wpisu macierzy.
+- **N01:** zbieżna recenzja dla r≥10¹¹; odrębna kontrola odtwarzalności w REPRODUCIBILITY.md. Samo zapisane pokrycie nie rozstrzyga poprawności każdej osłony normy.
+- **N02, N05:** przekazano ślepą recenzję dwóch oszacowań transferu (w tym brzegowego) i obu zastosowań kryterium minorów.
+- **C02:** pierwszy argument rozdziela dolne świadectwo i górne pokrycie; bez efektywnego ogona i istnienia z H05 wniosek o zakończeniu pozostaje warunkowy.

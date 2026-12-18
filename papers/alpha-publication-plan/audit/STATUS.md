@@ -2,13 +2,13 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 15:14 CET: 1/42 zweryfikowanych.** F01 zaakceptowano z pełnymi hipotezami. W H01 recenzent potwierdził lokalną korektę fazy i prefaktora; pozostała kontrola autora całej ścieżki konturowej. T01 przeszedł ślepą recenzję, ale nie końcowe porównanie. C01: potwierdzono mechanizm progów; poza nim pozostaje kontrola odrębnych przypadków i certyfikatów. F02, Z01 i N02 mają pierwsze pełne wyprowadzenia w recenzji lub w kolejce do recenzji.
+**Stan 18 grudnia, 15:34 CET: 1/42 zweryfikowanych.** F02 i Z01 przeszły niezależne odtworzenie, trwa porównanie końcowe. N01: niezależnie sprawdzono dokładne wymierne pokrycie wszystkich zapisanych komórek dla małych rzędów, ale nie odtworzono jeszcze ich osłon normy. T02: rozdzielono stronę konieczną od otwartego oszacowania 65 I §4(5). N02, N05 oraz F03 przekazano do niezależnej recenzji.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
 | F01 · Definicja minimum | A | D | VERIFIED |
 | F02 · Normalizacja | A | D | REVIEW |
-| F03 · Momenty i Toda | A | D | IN PROGRESS |
+| F03 · Momenty i Toda | A | D | REVIEW |
 | D01 · Rewizje | A | D | IN PROGRESS |
 | D02 · Brakujące źródła | A | D | OPEN |
 | D03 · Porównanie treści | A | D | OPEN |
@@ -23,7 +23,7 @@
 | A01 · Pierwsza poprawka | B | E | OPEN |
 | B01 · Druga poprawka | B | E | OPEN |
 | T01 · $0<\alpha<1/2$ | C | B | REVIEW |
-| T02 · $\alpha=1/2$ | C | B | IN PROGRESS |
+| T02 · $\alpha=1/2$ | C | B | CONDITIONAL |
 | T03 · $1/2<\alpha<1$ | C | B | OPEN |
 | T04 · $\alpha=1$ | C | B | OPEN |
 | T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | OPEN |
@@ -31,15 +31,15 @@
 | G03 · Jedna waga i sumy | C | B | OPEN |
 | G04 · Przejście krytyczne | C | B | OPEN |
 | C01 · Twierdzenia 2 i 3 | D | A | REVIEW |
-| C02 · Twierdzenie 4 | D | A | IN PROGRESS |
+| C02 · Twierdzenie 4 | D | A | CONDITIONAL |
 | C03 · Redukcja C6 | D | A | OPEN |
 | Z01 · Zaokrąglanie z CCL | D | A | REVIEW |
 | G05 · Przyrosty i amplitudy | D | A | OPEN |
 | G06 · Zbieżność i oscylacje | D | A | OPEN |
 | N01 · Poziom $2r$ | E | C | REVIEW |
 | N02 · Granica 2 | E | C | REVIEW |
-| N05 · Dolny trójkąt | E | C | IN PROGRESS |
-| N03 · Deficyt I | E | C | OPEN |
+| N05 · Dolny trójkąt | E | C | REVIEW |
+| N03 · Deficyt I | E | C | IN PROGRESS |
 | N04 · Deficyt II | E | C | OPEN |
 | N06 · Pas asymptotyczny | E | C | OPEN |
 | S01 · Certyfikaty | E | C | OPEN |
