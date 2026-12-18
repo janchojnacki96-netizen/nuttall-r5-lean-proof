@@ -53,3 +53,6 @@ Przy ustalonych danych pojedynczej wagi rachunek przyrostów działa osobno na o
 R1–G05 potwierdza rozdzielenie częstości i momentów: rozkłady na obu parzystościach w części jednowagowej są konsekwencją wspólnej równomierności z kontrolą rezonansu, a nie samego faktu gęstości zero wyjątków. Do porównania pozostały (70.5), LXX §4, pełna dokładność modelu fazy i część wielowagowa.
 
 G05 wielu wag: niezależnie odtworzono rachunek (25.3)–(25.4), zliczanie XLIII i wykluczenie odstępu wyjątkowego przez XLVI. Zależność od H2 dla rzeczywistych minimów pozostaje, a rozkład pełnego błędu wymaga H3 w zakresie O(1/ε_r). Nie ma wniosku dla wag zależnych od r.
+
+### C03 · zakres redukcji
+Krok lokalny sprawdzony przy G04, znanym sukcesie poziomu m+1, dodatnim modelu odniesienia, globalnym progu zewnętrznym i jawnej reszcie z pięcioma pochodnymi. Do sprawdzenia z danych: (CCXXXIV, CCXXXVI) jedna efektywna granica X_ext i obie stałe błędu. W zerze m≥2r+4 usuwa potrzebę pochodnej wejściowej funkcji. Dla obliczalnych danych indeks pierwszej niezerowej potęgi jest dodatkowym wejściem, nie wynika z samych przybliżeń.

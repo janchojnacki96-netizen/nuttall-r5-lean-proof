@@ -19,3 +19,5 @@ Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.
 - T02: strona konieczna i strona wystarczająca mają inne wejścia; osłona 65 I §4(5) i pozostałe ograniczenia z 65 I–II są otwarte. Nie zastępować ich certyfikatem 91 współczynników z etapu 70.
 - N05: logiczna redukcja opiera się na ścisłym (T_{p,m}(0)>0); słaby (SR_r) i nierówność dla minimum nie wystarczą. N02 nie jest przesłanką N05.
 - G01: samodzielny dowód Cauchy’ego–Bineta i F01. Nie zależy od asymptotyk H1–H3; D02 pozostaje otwarte dla pozostałych źródeł.
+
+- G02: Cauchy–Binet, G01 (osłona Vandermonde’a i transfer na węzły), F01 (zachowanie znaków). Brak zależności od H1–H3 lub numeryki.

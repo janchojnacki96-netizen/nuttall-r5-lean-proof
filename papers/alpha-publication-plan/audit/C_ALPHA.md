@@ -54,3 +54,6 @@ Dla 65 I §4(5) przedstawiono osłonę po dokładnej zamianie zmiennej i sumowan
 ### T02 · kroki częściowe
 
 Otrzymano zamknięty weryfikator całkowitoliczbowy 65 I §4(5) i odrębne pokrycie dla §5(6). Nie przyjmujemy całego T02: dalsza nierówność fazowa I §7(8) poza małym kątem i propagacja przez rekurencję nadal otwarte. Odtworzenie kodu przez koordynatora śledzone osobno.
+
+### T02 · uzupełnienie części I
+Niezależne wyprowadzenie (8) i propagacja w §§10–15 zgłoszone z certyfikatem przedziałowym; nie utożsamiamy tego z audytem całości etapu 72. W trakcie są części II–III i osobna kontrola arytmetyki §7(8).

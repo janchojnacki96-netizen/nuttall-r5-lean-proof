@@ -80,3 +80,6 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 
 - H03: niezależne rachunki zgodne dla ścisłego rzeczywistego ogona i wspólnego C₀. Przy równości A=C₀r trzeba użyć pełnej transformaty (θ→1, ε nie dąży do zera). Przenosi się znak oryginalnego testu, a pomocnicze odniesienie tylko przy stałym indeksie. Rachunek lokalnych progów nadal do kontroli.
 - N04: dwa niezależne argumenty zgodne dla niezerowości dosłownego pierwszego składnika w pasie |a|≤Cε³. Osobna ślepa recenzja pełnej reszty i obu trafień dla jednego p nadal trwa; nie zaliczono N04.
+
+- **G02 — VERIFIED:** niezależna zgodność dla obu parzystości, pary wewnątrz pozycji i ścisłego świadka przy skoku. Samodzielny dowód w A_FOUNDATIONS.md, włącznie z poprawionym zakresem obcięcia.
+- N04: niezależnie sprawdzona pełna reszta, wyraz mieszany, możliwość uzyskania przeciwnych znaków ilorazu przy jednym p. Pozostało połączenie z ilościowym wejściem rzeczywistego modelu na całej rurce, nie tylko niezerowość.

@@ -2,7 +2,7 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 17:34 CET: 15/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04: zgłoszono kandydat na dowód niezerowości dokładnego mianownika także po lewej stronie osi; potrzebuje niezależnego audytu. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 jest w niezależnej recenzji.
+**Stan 18 grudnia, 17:54 CET: 16/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04: zgłoszono kandydat na dowód niezerowości dokładnego mianownika także po lewej stronie osi; potrzebuje niezależnego audytu. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
@@ -14,11 +14,11 @@
 | D03 · Porównanie treści | A | D | IN PROGRESS |
 | R01 · Dokładnie jedno całkowanie | A | D | VERIFIED |
 | G01 · G05-E1 i E4 | A | D | VERIFIED |
-| G02 · G05-E2 | A | D | REVIEW |
+| G02 · G05-E2 | A | D | VERIFIED |
 | H01 · Transformata i kontur | B | E | VERIFIED |
 | H02 · Problem macierzowy | B | E | VERIFIED |
 | H03 · Znak i progi | B | E | CONDITIONAL |
-| H04 · Twierdzenie 1 | B | E | OPEN |
+| H04 · Twierdzenie 1 | B | E | IN PROGRESS |
 | H05 · Niezależna droga | B | E | OPEN |
 | A01 · Pierwsza poprawka | B | E | OPEN |
 | B01 · Druga poprawka | B | E | OPEN |
@@ -32,7 +32,7 @@
 | G04 · Przejście krytyczne | C | B | OPEN |
 | C01 · Twierdzenia 2 i 3 | D | A | VERIFIED |
 | C02 · Twierdzenie 4 | D | A | CONDITIONAL |
-| C03 · Redukcja C6 | D | A | OPEN |
+| C03 · Redukcja C6 | D | A | CONDITIONAL |
 | Z01 · Zaokrąglanie z CCL | D | A | VERIFIED |
 | G05 · Przyrosty i amplitudy | D | A | CONDITIONAL |
 | G06 · Zbieżność i oscylacje | D | A | OPEN |
