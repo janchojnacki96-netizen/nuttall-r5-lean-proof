@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B436 GrowingAtlasWithMiddleBankReceipts
-            module: Nuttall.DeficitIIFirstModeGrowingAtlasWithMiddleBankReceipts
-            declarations: Nuttall.DeficitII.FirstModeWholeSourceBanks Nuttall.DeficitII.firstMode_actual_growing_atlas_with_middle_bank_receipts
-          - lane: B437 RayFullSourceSequenceReceipt
-            module: Nuttall.DeficitIIFirstModeRayFullSourceSequenceReceipt
-            declarations: Nuttall.DeficitII.firstMode_native_ray_full_source_sequence_receipt
+          - lane: B438 whole source family by literal native labels
+            module: Nuttall.DeficitIIFirstModeNativeSequenceBankFamilyCases
+            declarations: Nuttall.DeficitII.FirstModeNativeSequenceBankPair Nuttall.DeficitII.firstMode_native_sequence_bank_family_of_physical_cases
 
     steps:
       - uses: actions/checkout@v4
