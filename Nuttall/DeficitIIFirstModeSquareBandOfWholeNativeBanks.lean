@@ -89,7 +89,8 @@ theorem firstMode_square_band_receipts_of_whole_native_banks
       circle kind Hminus Δ hPole k (fun j => (hBanks j).2.1) hBound hMeas
   exact firstMode_square_band_receipts_from_actual_source_sequence κ hκ HH stop b C₁ χ D
     circle kind hCircle Hminus Hplus Δ Y T pole k P lb ub inv
-    hPole hWall hLoc hNatOrd hAux hFrag hEvt (fun j => (hBanks j).2.2) (hCover hI)
+    hPole hWall hLoc hNatOrd hAux hFrag hEvt (fun j => (hBanks j).2.2) (by
+      simpa only [D8StoppedSquareBandNativeCover] using hCover hI)
 
 end
 end Nuttall.DeficitII

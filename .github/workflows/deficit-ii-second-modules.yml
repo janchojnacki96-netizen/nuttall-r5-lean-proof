@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B444 shared actual circle sequence banks
-            module: Nuttall.DeficitIIFirstModeCircleSequenceBankPair
-            declarations: Nuttall.DeficitII.firstMode_native_circle_sequence_pair_of_coordinate_banks
+          - lane: B440 square assembly with absolute integrability
+            module: Nuttall.DeficitIIFirstModeSquareBandOfWholeNativeBanks
+            declarations: Nuttall.DeficitII.firstMode_square_band_receipts_of_whole_native_banks
 
     steps:
       - uses: actions/checkout@v4
