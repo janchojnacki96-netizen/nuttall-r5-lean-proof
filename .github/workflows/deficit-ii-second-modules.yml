@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B374 exact interior collar chart and radius
-            module: Nuttall.DeficitIIFirstModeActualCollarInteriorModelChart
-            declarations: Nuttall.DeficitII.firstMode_actual_collar_interior_model_chart
-          - lane: B375 exact first-mode signed collar jump
+          - lane: B375R exact first-mode signed collar jump
             module: Nuttall.DeficitIIFirstModeEndpointActualCollarSignedJump
             declarations: Nuttall.DeficitII.firstMode_actual_collar_signed_probe_jump
+          - lane: B376 literal refined collar normal probes
+            module: Nuttall.DeficitIIFirstModeExactNativeCollarChildProbe
+            declarations: Nuttall.DeficitII.firstMode_actual_native_collar_probes_eq_parent
 
     steps:
       - uses: actions/checkout@v4
