@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C209 logarithm error at the exact conjugate saddles
-            module: Nuttall.DeficitIICDActualSzegoPair
-            declarations: Nuttall.DeficitII.c209_actual_saddle_height_pair Nuttall.DeficitII.c209_actual_saddle_szego_pair
+          - lane: B496 endpoint on explicit physical frame
+            module: Nuttall.DeficitIIFirstModeNativeEndpointOfExplicitFrame
+            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_endpoint_from_geometry
 
     steps:
       - uses: actions/checkout@v4
