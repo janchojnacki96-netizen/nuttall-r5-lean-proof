@@ -62,7 +62,7 @@ theorem firstMode_actual_square_frame_endpoint_from_geometry
     cases tip
     · simpa only [G, sideSign, neg_one_mul, if_neg Bool.false_ne_true] using
         firstMode_actual_native_tip_eq J false
-    · simpa only [G, sideSign, one_mul, if_pos (rfl : true = true)] using
+    · simpa only [G, sideSign, one_mul, if_true, if_pos (rfl : true = true)] using
         firstMode_actual_native_tip_eq J true
   have hSep (tip : Bool) : 2*(par 1) ≤ ‖(G.E tip).chart.tip-(G.E (!tip)).chart.tip‖ := by
     have H₀ := Complex.im_le_norm ((G.E true).chart.tip-(G.E false).chart.tip)

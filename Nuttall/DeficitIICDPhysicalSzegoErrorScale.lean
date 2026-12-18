@@ -41,8 +41,13 @@ theorem eventually_c213_physical_szego_error_scale
   have hInv : 1/(q:ℝ) ≤ c13Scale (q:ℝ) := by
     apply (div_le_iff₀ hq').mpr
     have hId := c13_scale_identity hq'
-    have hPow : (c13Scale (q:ℝ))^5 ≤ c13Scale (q:ℝ) :=
-      pow_le_self_of_le_one hScale.le hScale₁ (by decide : 5 ≠ 0)
+    have hPow₄ : (c13Scale (q:ℝ))^4 ≤ 1 := by
+      simpa only [one_pow] using pow_le_pow_left₀ hScale.le hScale₁ 4
+    have hPow : (c13Scale (q:ℝ))^5 ≤ c13Scale (q:ℝ) := by
+      calc
+        _ = (c13Scale (q:ℝ))^4 * c13Scale (q:ℝ) := by ring
+        _ ≤ 1 * c13Scale (q:ℝ) := mul_le_mul_of_nonneg_right hPow₄ hScale.le
+        _ = _ := one_mul _
     rw [← hId, mul_comm (c13Scale (q:ℝ)) (q:ℝ)]
     exact mul_le_mul_of_nonneg_left hPow hq'.le
   have hDen : 0 < e^3*e₀^2 := by positivity

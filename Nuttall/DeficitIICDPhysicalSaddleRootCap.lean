@@ -60,15 +60,17 @@ theorem c214_physical_saddle_root_cap
   have hProd : ‖x-A‖*‖x-B‖ ≤ (K*e)^2*(2*B₀+K^2) := by
     rcases hx with hx|hx
     · rw [hx]
-      exact mul_le_mul hNear hFar (norm_nonneg _) hU
+      exact mul_le_mul hNear hFar (norm_nonneg _) (sq_nonneg _)
     · rw [hx,show conj w-A=conj (w-B) by rw [map_sub,hc'],
         show conj w-B=conj (w-A) by rw [map_sub,hc],
         Complex.norm_conj,Complex.norm_conj,mul_comm]
-      exact mul_le_mul hNear hFar (norm_nonneg _) hU
+      exact mul_le_mul hNear hFar (norm_nonneg _) (sq_nonneg _)
   have hSq := congrArg (fun v : ℂ => ‖v‖) (curvedRoot_square ha hbottom)
+  change ‖curvedRoot a b χ x ^ 2‖ = ‖(x-A)*(x-B)‖ at hSq
   rw [norm_pow,norm_mul] at hSq
   have hScale : 2*B₀+K^2 ≤ (2*B₀+K^2+1)^2 := by nlinarith only [sq_nonneg (2*B₀+K^2),hU]
-  apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
+  apply (sq_le_sq₀ (norm_nonneg _)
+    (mul_nonneg (mul_nonneg hK he) (by linarith only [hU]))).mp
   calc
     ‖curvedRoot a b χ x‖^2 = ‖x-A‖*‖x-B‖ := hSq
     _ ≤ (K*e)^2*(2*B₀+K^2) := hProd
