@@ -30,14 +30,14 @@ theorem firstMode_physical_square_frame_endpoint_ordinary
     (hLip : ∀ bank, Lip bank =
       ((d8StoppedCollarCarrier G.E false bank ∪ d8StoppedCollarCarrier G.E true bank) ∪
         ⋃ j, (G.N bank j).closedSource))
-    (hAxis : ∀ tip t ∈ Icc 0 G.Q.S, (G.E tip).chart.Z (-(t:ℂ)) ∈ CurvedRoot.curvedCut b χ)
+    (hAxis : ∀ tip, ∀ t ∈ Icc 0 G.Q.S, (G.E tip).chart.Z (-(t:ℂ)) ∈ CurvedRoot.curvedCut b χ)
     (stop : Bool → Bool → ℝ)
-    (hStop : ∀ tip right, let s := stop tip right
+    (hStop : ∀ tip right, let s := stop tip right;
       2*(G.Q.C₁*ρ) ≤ s ∧ s ≤ G.Q.S ∧
       ((D tip).Z (lensHorizontal (G.Q.c₁*ρ) (endpointLensUpper tip right) s)).im =
         d8ActualStoppedLensSeam G.E G.Q tip)
     (hCollar : ∀ t right, ((G.E t).collar (endpointLensUpper t right)).stop = G.Q.C₁*ρ)
-    (hEntrance : ∀ tip right, let s := ((G.E tip).collar (endpointLensUpper tip right)).start
+    (hEntrance : ∀ tip right, let s := ((G.E tip).collar (endpointLensUpper tip right)).start;
       0 ≤ s ∧ s ≤ G.Q.C₁*ρ ∧
       ‖(D tip).Z (lensRay (endpointLensUpper tip right) s)-(G.E tip).chart.tip‖ = ρ)
     (gL cMid gU : Bool → ℝ → ℝ) (lL rL u₀ u₁ : Bool → ℝ)

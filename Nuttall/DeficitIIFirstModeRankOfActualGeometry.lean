@@ -4,6 +4,7 @@ import Nuttall.DeficitID10ActualNativeGeometryContour
 
 namespace Nuttall.DeficitII
 open Complex Set MeasureTheory Nuttall.DeficitI TruncatedDeformation CurvedRoot LensCommonCollar
+open RightStripBoundary LensEndpointActualLift
 open SzegoLocalTubeBound SzegoRegularizedTrace LensHorizontalOverlap
 open scoped Topology Matrix
 noncomputable section
@@ -14,7 +15,7 @@ set_option maxHeartbeats 4200000 in
 Monomial integrability and transport are both computed by the literal
 first-mode contour theorem, on the same initial Mellin line. -/
 def firstMode_rank_of_actual_geometry
-    {Q : Scales} {dlo dhi X R₀ speed count ε : ℝ} {par : PhaseParameterVector}
+    {Q : Scales} {dlo dhi X R₀ speed count ε : ℝ} {par : RightStripBoundary.PhaseParameterVector}
     {circle : Bool → ℝ} (J : D10ActualNativeGeometry Q dlo dhi X (ε^8) R₀ speed count par circle)
     {q p : ℕ} (hq : 0 < q)
     {d x₀ u h R lam L Kmax : ℝ} (hu : 0 < u) (hh : 0 < h)
@@ -32,7 +33,7 @@ def firstMode_rank_of_actual_geometry
   have heA : ε*(|par 0|+1) ≤ 2 :=
     (mul_le_mul_of_nonneg_left (add_le_add_right (le_max_left _ _) 1) he.le).trans heM
   have hMom (j : ℕ) :=
-    firstModeMonomial_transport hq hd he graph.height_pos hdom heM hL
+    firstModeMonomial_transport (L := L) hq hd he graph.height_pos hdom heM hL
       graph.graph_cont ⟨graph.left_end,graph.right_end⟩ hder graph.graph_deriv_bound hCut j
   refine {
     G := J.contour
