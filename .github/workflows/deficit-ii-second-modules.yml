@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B477 normal probes from ae clearance
-            module: Nuttall.DeficitIIFirstModeAugmentedNormalProbes
-            declarations: Nuttall.DeficitII.firstMode_normal_probes_miss_larger_carrier_of_ae_clearance Nuttall.DeficitII.firstMode_normal_probes_miss_larger_carrier
-          - lane: B478 actual augmented probes without finite closure contacts
-            module: Nuttall.DeficitIIFirstModeAugmentedPhysicalProbes
-            declarations: Nuttall.DeficitII.firstMode_actual_augmented_normal_probes_of_ae_cut_clearance Nuttall.DeficitII.firstMode_actual_augmented_normal_probes
+          - lane: B479 fixed physical D7 and D9 window budgets
+            module: Nuttall.DeficitIIFirstModeFixedPhysicalWindowBudgets
+            declarations: Nuttall.DeficitII.firstMode_fixed_physical_d7_d9_budgets_on_window
 
     steps:
       - uses: actions/checkout@v4
