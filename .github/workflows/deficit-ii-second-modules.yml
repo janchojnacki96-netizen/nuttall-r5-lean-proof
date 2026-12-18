@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B412 physical ordinary callback
-            module: Nuttall.DeficitIIFirstModeSquareRayOrdinaryCallback
-            declarations: Nuttall.DeficitII.firstMode_actual_square_native_ray_ordinary_callback
-          - lane: B413 physical ordinary callback
-            module: Nuttall.DeficitIIFirstModeSquareMiddleOrdinaryCallback
-            declarations: Nuttall.DeficitII.firstMode_actual_square_native_middle_ordinary_callback
+          - lane: B414 closed endpoint support bounds
+            module: Nuttall.DeficitIIFirstModeEndpointClosedModelRawAnalytic
+            declarations: Nuttall.DeficitII.firstMode_endpoint_closed_model_both_raw_analytic
+          - lane: B415 closed endpoint support bounds
+            module: Nuttall.DeficitIIFirstModeEndpointClosedModelComponentBound
+            declarations: Nuttall.DeficitII.firstMode_endpoint_closed_model_component_norm_bound
 
     steps:
       - uses: actions/checkout@v4
