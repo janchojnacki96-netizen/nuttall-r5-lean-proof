@@ -2,7 +2,7 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 17:15 CET: 13/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04: zgłoszono kandydat na dowód niezerowości dokładnego mianownika także po lewej stronie osi; potrzebuje niezależnego audytu. H03 i G05 zachowują jawne otwarte przesłanki; dolny i górny certyfikat R01 odtworzono, ślepa recenzja nadal trwa.
+**Stan 18 grudnia, 17:16 CET: 14/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04: zgłoszono kandydat na dowód niezerowości dokładnego mianownika także po lewej stronie osi; potrzebuje niezależnego audytu. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
@@ -12,7 +12,7 @@
 | D01 · Rewizje | A | D | VERIFIED |
 | D02 · Brakujące źródła | A | D | IN PROGRESS |
 | D03 · Porównanie treści | A | D | OPEN |
-| R01 · Dokładnie jedno całkowanie | A | D | REVIEW |
+| R01 · Dokładnie jedno całkowanie | A | D | VERIFIED |
 | G01 · G05-E1 i E4 | A | D | REVIEW |
 | G02 · G05-E2 | A | D | IN PROGRESS |
 | H01 · Transformata i kontur | B | E | VERIFIED |
