@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B493 recover common full D9 bank pair
-            module: Nuttall.DeficitIIFirstModeD9OwnSequenceBankPair
-            declarations: Nuttall.DeficitII.FirstModeAugmentedD9Data.sequence_bank_pair
+          - lane: B494 explicit native ray frame and endpoint coordinates
+            module: Nuttall.DeficitIIFirstModeNativeRayOfExplicitFrame
+            declarations: Nuttall.DeficitII.firstMode_actual_native_tip_eq Nuttall.DeficitII.firstMode_actual_square_frame_ray_from_geometry
 
     steps:
       - uses: actions/checkout@v4
