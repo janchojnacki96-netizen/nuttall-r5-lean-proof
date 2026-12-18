@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B414 closed endpoint support bounds
-            module: Nuttall.DeficitIIFirstModeEndpointClosedModelRawAnalytic
-            declarations: Nuttall.DeficitII.firstMode_endpoint_closed_model_both_raw_analytic
-          - lane: B415 closed endpoint support bounds
-            module: Nuttall.DeficitIIFirstModeEndpointClosedModelComponentBound
-            declarations: Nuttall.DeficitII.firstMode_endpoint_closed_model_component_norm_bound
+          - lane: B416 closed endpoint compactness
+            module: Nuttall.DeficitIIFirstModeEndpointClosedModelCompact
+            declarations: Nuttall.DeficitII.firstMode_endpoint_closed_model_image_compact
 
     steps:
       - uses: actions/checkout@v4
