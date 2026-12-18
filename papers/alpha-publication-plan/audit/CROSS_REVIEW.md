@@ -108,3 +108,5 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - 21:34 CET: G06 — obie grupy łączników i zamknięcie X_c wymagają różnych osłon; koszt c₂ na regularnej karcie potwierdzony, osłony zewnętrzne i pełne (33) pozostają. T03 — macierz Airy’ego zorientowana na fizycznych wyjściach przy jawnej geometrii. S02 — VI §§7–8 odtworzone warunkowo, wejścia V-F1–F2 i V-R1–R3 nie są zaliczone. Rozpoczęto odrębną ślepą kontrolę T04 i G03.
 
 - T04: niezależnie odtworzono zgodność N03/N04 (jądro, minimum, brzeg i podpis), a także współczynnik 2 ze ścisłego obustronnego oszacowania; oba wejścia matematyczne już przyjęto oddzielnie. W G03 niezależna recenzja daje wprost ujemny podpisany minor na stałych węzłach 1,2 dla każdego m. Nie zmienia to statusu pozostałych części G03. W A01 rozpoczęto ślepą kontrolę trwałego styku.
+
+- A01: niezależna kontrola odtwarza trwały styk skalarny przy dodatnim koszcie — nie zalicza transferu macierzowego. T05: sprawdzono w źródle kolejność z XXI §6; ponowne dostrojenie po zaokrągleniu jest konieczne. B01 i G03: nowe jawne zależności i ograniczenia zakresu zebrane w dziennikach.

@@ -110,3 +110,13 @@ Dla dowolnego η>0 przyjęte N03 i N04 ograniczają Δ_r z obu stron przez 2r/(L
 ### T05 · osobne przesłanki przy α=3/2
 
 Pełna theta: z Poissona parzysta holomorficzna Φ(v)=(g″(v)−g(v))/16 ma wyłącznie potęgi v^(2j); podstawienie v=t^(3/2) daje zbieżny szereg potęg t^(3j). Dla pary Φ₁₂′(0)=−Σ_(n≥3)Φₙ′(0)>0: w każdej pominiętej pochodnej pojawia się wielomian −8x²+30x−15 przy x≥9π, ściśle ujemny. Para ma niezerowy składnik t^(3/2) i nie spełnia przesłanki analityczności XXV.1. Parametry B=log 4, B₃=log 9, c*=1+π/4 dają warunkową stałą (4+π)/3. Przy a<0 zachować wyraz od ujemnego a w XXIV (24.1); lokalny zapas fazowy ce³ nie jest osłoną całego nieskończonego ogona. H03/H1 (pochodne progu) i H2 (znak odniesienia i pełny test tej samej trójki m,p,t) pozostają otwarte; dodatkowego brzegowego H3 nie trzeba włączać do podstawowej asymptotyki.
+
+### G03 · skalarna redukcja pierwiastków i jej granica
+
+Dla k=1 odtworzono faktoryzację f=R(A)g i jednokrotne usunięcie przy prostym zerze 1/Γ. Dla V>0 i d=r−m równanie H=d(log(d/a)−1)+m log(V/d)=0 ma unikalny pierwiastek μ w sprawdzanym zakresie, gdyż H_m=−2log d+log(aV)+m/d<0 dla 0≤m≤0.55r i dużego r, a znaki na końcach są przeciwne. To monotoniczność lokalna, nie do m=r: testować wyłącznie zaokrąglone μ±C, dalej używać monotoniczności regularności znakowej po całkowaniu. Osłony wielokolumnowe (49.4), (49.10)–(49.12) pozostają wymagane. Górny kierunek granicy 1 dla jednej dodatniej wagi przy k≥2 używa jednostajności na fizycznej deformacji XXXI–XXXII; dolna redukcja tej przesłanki nie potrzebuje.
+
+### T05 · α=2: oddzielny rachunek i dokładne strojenie
+
+Pełna i skrócona theta po podstawieniu t² są analityczne i mają wspólne momenty odniesienia oraz prefaktory duetu dla tych samych m,p,t. Cała (25.7) kontroluje normalną zbieżność szeregu, lecz przy lewym brzegu Q może być rzędu ε², więc nie daje sama wykładniczo małego błędu. W krytycznej karcie zysk trzeciej wagi względem drugiej ma skalę ε³, koszt wyjścia O(ε⁴); brakuje niezależnej pełnej wariacji na Γ₃, C∞, B₁, B₂ oraz ścisłego zewnętrznego znaku (21.3) przy θ→1. Rachunek stałej daje warunkowo 1+π/2; (25.4) o różnicy ≤2 nie wynika z samej małości reszty.
+
+W skrócie argumentu trzeba poprawić kolejność wyboru fazy i zaokrąglenia. Literalny XXI §6 najpierw bierze wspólne liniowe trafienie y₀∈[Me,Y+Me), następnie m=floor(X−2y₀+1−C₆e), a dopiero dla tego całkowitego m dostraja rzeczywisty y w |y−y₀|≤C₅e korzystając z ∂_yΘ<−B. Tak skorygowany argument zachowuje dokładne trafienie i daje ujemny znak z (21.5), o ile przyjąć H1–H2. Nie zakładać zachowania dokładnej fazy wybranej przed zaokrągleniem.

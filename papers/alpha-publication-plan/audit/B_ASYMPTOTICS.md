@@ -86,3 +86,11 @@ Dla skończonej klasy XXXIV §1 i ustalonego 0<α<1 odtworzono ścisłe znaki dl
 ### A01 · norma momentów nie zastępuje rzeczywistego świadka
 
 Sprawdzono rachunek kosztu Hermite’a i odzyskanie momentu grupy testem o koszcie e^o(R), bez izolowania jej prawie równych składowych. CCVIII pokrywa przedziałami profil skalarny: jeżeli T−√T należy do odpowiedniego przedziału, koszt TD_i e^(−T)≤Te^(−√T)→0, a lokalizacja zmienia się o O(T^(−1/2)). Nie jest to osłona minimum. Pierwsze nieodtworzone przejście: od (176.4) do fizycznej (10) w tej samej normalizacji (LXXIX, CXXII, CXLVI), a następnie (15)–(16) i znak. Przy dodatnim trwałym styku lim M_bl=B_k>0 dolna nierówność nie wynika z CLXXVII; CCVI obsługuje profil zerowy, a CCVIII używa osobnego (188.1). A01 warunkowe, nie jako wynik o rzeczywistych minimach.
+
+### B01 · druga poprawka pozostaje warunkowa
+
+Literalna droga v w CCXLVIII §2 i kierunek zaniku na trzech odcinkach sprawdzone. Remis z brzegiem przy ℓ=1 rozstrzyga różnica krzywizn dla małego dodatniego czasu, w modelu skalarnym. Pierwszy niezaliczony krok: wspólna kontrola reszty, pochodnych po E, log ρ i θ, gałęzi, amplitudy i łączników na odcinku u wysokości H₀/δ, z błędem o(E+ρ^a); potrzebna do oddzielenia dowolnie bliskich dokładnych progów CCXLIX §2. Liczność wag (91.5) nie ogranicza kosztu kasowania (190.1): pary wag o A_j=2^j i różnicy exp(−A_j²) dają logarytmiczną liczność, lecz koszt rzędu A_j². Z E_r=Q_r+o(W⁻²) wolno wnioskować jedynie błąd o(r/(TW²)) w m, nie dokładny sufit, gdy ta skala rośnie. Nie zaliczono jeszcze tabeli CCL §2.
+
+### A01 · ślepa recenzja trwałego styku
+
+Dla małego k dodatni prosty pierwiastek powstaje ze skali v=kz, z z*=3P/(8−3P), P=π/2. Koszt przy θ=0 jest dodatni z rozwinięcia v tanh²v−P(1−k)(v−tanh v)=v³(1−P(1−k)/3)+O(v⁵). Ścisła wklęsłość w θ na lokalnym prostokącie umożliwia skalarne b(x)=D(x,θ(x)), które zapewnia remis z brzegiem na całym przedziale; pojedyncze ustalone dodatnie położenie nie wystarcza. Próbkowanie na rzadkich skalach pokazuje, że sama liczność i koszt interpolacji (176.1) nie wykluczają tej geometrii. Nie jest to kontrprzykład do (188.1). Wciąż potrzeba normy wewnętrznego funkcjonału na większych dyskach i pełnego mieszanego błędu o(β²), przy wspólnym p,m.
