@@ -94,3 +94,5 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 
 - H05: niezależna kontrola koordynatora na przypiętych CLXXX, CC, CCI odtwarza wariant B, w tym skrajne ogony całki koncentracyjnej, stałą w nieskończoności i normalizację wyznacznika przy t=0. H05 VERIFIED w skończonej klasie.
 - C02: ślepa recenzja A zgadza się z dowodem D, również w ułamkowym przypadku osobliwego brzegu. Po domknięciu wejścia H05 przyjęto Twierdzenie 4 dokładnie dla przedziału. Dokładne zero nie jest wymagane na pierwszym skutecznym poziomie.
+
+- D03: niezależna lektura deklaracji przez koordynatora potwierdza pięć zestawień, w tym konieczność użycia późniejszej rewizji Deficytu I i dosłowne hWitness w Deficycie II. Zamknięte bez ponownej kompilacji. T02 i górny G04 przyjęte do dalszej recenzji, nie jako wynik końcowy.

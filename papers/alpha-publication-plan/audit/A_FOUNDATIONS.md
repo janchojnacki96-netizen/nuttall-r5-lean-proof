@@ -121,3 +121,15 @@ Dla obcięcia do $N\ge1$ składników słabe minimum to $A_{\min(\lfloor r/2\rfl
 ### D02 · zlokalizowano źródła tabeli 1024
 
 Odczytano pakiet z generatorami i tekstem dowodu, nie tylko samą tabelę. Dotyczy wyłącznie pierwszego modu theta, bo po u=4t funkcja jest dodatnią wielokrotnością (−D−1/4)exp(5u/4−πe^u). Znaki w t=0 mają kontrolować całą półoś przez szczególny lemat G08.T3 i indukcję z zachowaniem ścisłości niższych rzędów; m=0 wymaga osobnego argumentu. Nie jest to zasada dla pełnej theta ani dowolnej skończonej sumy. Wymagane świeże przeliczenie, oddzielna kontrola G08.T3 oraz publiczna przypięta kopia programu.
+
+### D03 · zgodność przypiętych deklaracji z tezami publikacji
+
+| Zakres | Rewizja i deklaracja | Dokładny zakres |
+|---|---|---|
+| Rząd pięć | dfaede6d37bb019d97a223d500cbade407e0f994 · W5.nuttall_r5 | Pięć ścisłych znaków dla poziomu 1 i t≥0. Równość minimum wymaga ponadto ujemnego W5 na poziomie 0 z R01. |
+| Ograniczenia liniowe | 968c92cada4f54321ea7af586581c687d378d01f · eventually_strictReverseSignRegular_psi_two_mul, eventually_kernelIntegrationOrder_le_two_mul | Duże r na poziomie 2r; exists_reverseSignRegular_psi i kernelIntegrationOrder_attained dają istnienie dla każdego r, nie poziom 2r. Pełna teza matematyczna w N01. |
+| Granica 2 | 968c92cada4f54321ea7af586581c687d378d01f · Nuttall.kernelIntegrationOrder_tendsto_two | Dokładna granica 2; ilościowa stała 3 jest osobnym wynikiem matematycznym N02. |
+| Deficyt I | 65fb4a9b652ecf5000c61cc2c27257387487e2b3 · eventually_deficit_second_order_of_actual_stopped_geometry | Dla każdego η>0 ostatecznie Δ≥2r/(L+1+η); osobny DeficitISecondOrderSignBridge.lean dla ścisłych znaków. |
+| Deficyt II | c96d397ef026bc83e88001399d850544dbe74c41 · eventually_tempo_deficit_upper_of_negative_witness, tendsto_tempo_reciprocal_deficit_error_of_negative_witness | Nierówność, asymptotyka i wynikające granice z jawnym hWitness. N04 zamknięty w audycie matematycznym, ale bezwarunkowy typ nie został znaleziony w tych deklaracjach. |
+
+Plan publikacji, blob f8c70c9993d5aead0493ad252e6606f151a29ccd. Odczyt typów potwierdzony niezależnie; nie jest nową kompilacją ani audytem aksjomatów. Dolny trójkąt N05 i asymptotyczny pas N06 opisane w dzienniku E.

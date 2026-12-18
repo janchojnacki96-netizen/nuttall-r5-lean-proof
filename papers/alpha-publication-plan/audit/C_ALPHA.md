@@ -60,3 +60,7 @@ Niezależne wyprowadzenie (8) i propagacja w §§10–15 zgłoszone z certyfikat
 
 ### T02 · część II, mały koniec
 Odtworzono analityczną jednostajność przy Z=m/(πe^(4√t))→0 ze wspólnym progiem; na zwartym [Z_*,96] nadal trzeba powtórzyć osłony przedziałowe II §4(2) i dalsze. Dolna osłona deficytu z etapu 72 jest warunkowa i nie zastępuje przeciwnej nierówności.
+
+### T02 · replika części II do recenzji
+
+Zgłoszono odtworzenie na poszczególnych komórkach i z zaokrągleniem zewnętrznym. Dla D trzeba zachować wspólną komórkę parametru h w logarytmie i w ℓ(h): iloraz ma osłonę 280234031105424/2^48 < 0,997. Osłona pasa dla D to 441634237168783/2^48 < 1,569. Kontrola szeregów współrzędnych obejmuje 2001 komórek. Zgłoszone złożenie: z ujemnego świadka dla r−k′ wynika Δ(r)≤Δ(r−k′)+2k′, a z obu osłon Δ∼(√2π−4)r/(log r log log r). Do akceptacji nadal potrzebna niezależna kontrola relacji z wcześniej zapisanymi wejściami I §7(8), 91 współczynnikami i osłoną całego pasma Fouriera. Nie uznano samego raportu repliki za drugi przebieg.

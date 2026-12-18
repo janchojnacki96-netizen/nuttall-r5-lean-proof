@@ -11,7 +11,7 @@
 | F03 · Momenty i Toda | A | D | VERIFIED |
 | D01 · Rewizje | A | D | VERIFIED |
 | D02 · Brakujące źródła | A | D | IN PROGRESS |
-| D03 · Porównanie treści | A | D | IN PROGRESS |
+| D03 · Porównanie treści | A | D | VERIFIED |
 | R01 · Dokładnie jedno całkowanie | A | D | VERIFIED |
 | G01 · G05-E1 i E4 | A | D | VERIFIED |
 | G02 · G05-E2 | A | D | VERIFIED |
@@ -23,7 +23,7 @@
 | A01 · Pierwsza poprawka | B | E | OPEN |
 | B01 · Druga poprawka | B | E | OPEN |
 | T01 · $0<\alpha<1/2$ | C | B | REVIEW |
-| T02 · $\alpha=1/2$ | C | B | CONDITIONAL |
+| T02 · $\alpha=1/2$ | C | B | REVIEW |
 | T03 · $1/2<\alpha<1$ | C | B | OPEN |
 | T04 · $\alpha=1$ | C | B | OPEN |
 | T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | OPEN |
@@ -71,3 +71,5 @@
 18:54 CET: 17/42. C02: przedział co najwyżej r kandydatów po niezależnym sprawdzeniu wejść, nie algorytm dokładnego minimum. G04: odrębne pokrycie zewnętrzne, model trzech okien tylko przy ograniczonych amplitudach. D02: 13 kontrolnych znaków, nie pełny przebieg tabeli 1024.
 
 19:14 CET: H05 i C02 zweryfikowane. Dla skończonej klasy i 0<α≤1 istnieje skuteczny poziom przy każdym ustalonym r. Dla wymiernych danych algorytm zwraca co najwyżej r kandydatów, niekoniecznie dokładną wartość minimum. G04: dolny świadek przy styku odtworzony w swoim zakresie; G06: dla pełnego szeregu pozostaje osłona ważonej wariacji.
+
+19:31 CET: **20/42.** D03 ukończone przez lekturę pięciu przypiętych źródeł. T02: przekazano do niezależnej oceny replikę źródłowych osłon II §4(2) i złożenie obu stron. G04: uzyskano argument górny w zakresie XLVII, do porównania z dolnym świadkiem oraz rachunkiem przejścia. G06: osobne osłony ogonów, nadal bez pełnego sklejenia konturów.
