@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B377 exact signed jump on native indexed collar
-            module: Nuttall.DeficitIIFirstModeNativeCollarSignedJump
-            declarations: Nuttall.DeficitII.firstMode_native_collar_signed_probe_jump
-          - lane: B378 pointwise literal collar model support
-            module: Nuttall.DeficitIIFirstModeNativeCollarPointModelSupport
-            declarations: Nuttall.DeficitII.firstMode_actual_native_collar_point_mem_model_support
+          - lane: B379 exact native collar jump from common height atlas
+            module: Nuttall.DeficitIIFirstModeNativeCollarCalendarJump
+            declarations: Nuttall.DeficitII.firstMode_native_collar_signed_jump_of_calendar
+          - lane: B380 strict collar interior from marked endpoints
+            module: Nuttall.DeficitIIFirstModeNativeCollarInteriorOfCalendar
+            declarations: Nuttall.DeficitII.firstMode_actual_native_collar_interior_of_unmarked_height
 
     steps:
       - uses: actions/checkout@v4
