@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B379 exact native collar jump from common height atlas
-            module: Nuttall.DeficitIIFirstModeNativeCollarCalendarJump
-            declarations: Nuttall.DeficitII.firstMode_native_collar_signed_jump_of_calendar
-          - lane: B380 strict collar interior from marked endpoints
-            module: Nuttall.DeficitIIFirstModeNativeCollarInteriorOfCalendar
-            declarations: Nuttall.DeficitII.firstMode_actual_native_collar_interior_of_unmarked_height
+          - lane: B381 native collar square trim from common atlas
+            module: Nuttall.DeficitIIFirstModeNativeCollarCalendarSquareTrim
+            declarations: Nuttall.DeficitII.firstMode_native_collar_square_trim_of_calendar
+          - lane: B382 native endpoint height marks on final square
+            module: Nuttall.DeficitIIFirstModeNativeSquareEndpointMarks
+            declarations: Nuttall.DeficitII.firstMode_native_square_marks_preserve_endpoints
 
     steps:
       - uses: actions/checkout@v4
