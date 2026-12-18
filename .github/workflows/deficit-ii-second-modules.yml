@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B453 actual native lip jump measurable
-            module: Nuttall.DeficitIIFirstModePhysicalNativeLipJumpMeasurable
-            declarations: Nuttall.DeficitII.firstMode_physical_native_lip_jump_measurable_of_tube
+          - lane: B454 actual exterior flux from moments
+            module: Nuttall.DeficitIIFirstModePhysicalOuterFluxOfMoments
+            declarations: Nuttall.DeficitII.firstModeStoppedH_outer_flux_zero_of_literal_moments
+          - lane: B455 actual lip exceptional heights
+            module: Nuttall.DeficitIIFirstModePhysicalLipsAvoidMarkedCutAE
+            declarations: Nuttall.DeficitII.firstMode_actual_native_lips_ae_avoid_old_cut_and_real
 
     steps:
       - uses: actions/checkout@v4
