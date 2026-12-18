@@ -14,18 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B396R native support limits and exact square trace
-            module: Nuttall.DeficitIIFirstModeTurnWholeSourceSequenceBanks
-            declarations: Nuttall.DeficitII.firstMode_refined_turn_whole_source_sequence_banks
-          - lane: B397R native support limits and exact square trace
-            module: Nuttall.DeficitIIFirstModeParallelWholeSourceSequenceBanks
-            declarations: Nuttall.DeficitII.firstMode_refined_parallel_whole_source_sequence_banks
-          - lane: B398R native support limits and exact square trace
-            module: Nuttall.DeficitIIFirstModeCollarWholeSourceSequenceBanks
-            declarations: Nuttall.DeficitII.firstMode_native_collar_whole_source_sequence_banks
-          - lane: B399 native support limits and exact square trace
-            module: Nuttall.DeficitIIFirstModeSquareProbesFromSourceSequence
-            declarations: Nuttall.DeficitII.firstMode_square_local_native_probes_of_source_sequence
+          - lane: B400 whole endpoint profile ordinary banks on physical rows
+            module: Nuttall.DeficitIIFirstModeEndpointSortedOrdinaryExists
+            declarations: Nuttall.DeficitII.firstMode_endpoint_sorted_exists_ordinary_bank_of_chart_of_raw_analytic Nuttall.DeficitII.firstMode_endpoint_sorted_exists_ordinary_bank_of_chart
+          - lane: B401 whole endpoint profile ordinary banks on physical rows
+            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryBanksFromProfile
+            declarations: Nuttall.DeficitII.firstMode_endpoint_sorted_ordinary_banks_of_profile_of_raw_analytic Nuttall.DeficitII.firstMode_endpoint_sorted_ordinary_banks_of_profile
+          - lane: B402 whole endpoint profile ordinary banks on physical rows
+            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryOnExactSquare
+            declarations: Nuttall.DeficitII.firstMode_endpoint_ordinary_banks_on_square_from_log_domain
 
     steps:
       - uses: actions/checkout@v4
