@@ -33,3 +33,7 @@ CCIV, XLIX, XXVI–XXXII, LXIII–LXVI, XXXIV i XLI. Wykazać oddzielnie przypad
 ## G04 · Przejście krytyczne
 
 XLVII, L. Dla stałej sumy skończonej wyprowadzić jednostajny błąd (47.1) po obu stronach $1-2/\pi$, jednoznaczność przecięcia z (47.7) i szerokość okna. Sprawdzić remis i rozróżnić przecięcie progów od skoku minimum.
+
+### T01 · Jeden niezależny krok koordynatora, przed recenzją
+
+Niech N(v) będzie licznikiem w definicji 𝒞(α) z planu, a F(v)=N(v)/v. Mamy N(0)=0. Dla pierwszego składnika 2cosh(v)arctan(exp(−v)) pochodne w zerze wynoszą −1 oraz π/2, ponieważ pochodna arctan(exp(−v)) to −1/(2cosh v). Dla drugiego składnika (π/2)exp(−(1−α)v)cosh(v)^α są to odpowiednio −(π/2)(1−α) oraz (π/2)[(1−α)²+α]. Stąd F(0+)=(π/2)(1−α)−1 i F′(0+)=πα(1−α)/4>0. Z kolei dla v→∞ pierwszy składnik N(v) dąży do 1, drugi do 0, gdyż 2α−1<0. Zatem F(v)→0 od wartości dodatnich. Istnieje wartość większa równocześnie od F(0+) i od 0; przez oba limity i ciągłość maksimum jest dodatnie, skończone i osiągane dla v>0. To nie daje unikalności maksymalizatora ani żadnej z dwóch stron asymptotyki Δ. Status T01 nie zmienia się.
