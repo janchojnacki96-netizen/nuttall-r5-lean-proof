@@ -102,3 +102,5 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - S01: pełny odtworzony Arb IV–VI, ślepa recenzja Schura, ogona i plateau niezależna od odtwórcy; kontrolne znaki dla 70/71 zgodne. Rozbieżność 20/19 pochodzi z duplikatu, nie z niezgodności znaków. Przyjęto zakres do 81 i osiem przypadków trzeciego składnika, nie przejście asymptotyczne.
 
 - T02: niezależna replika obu dziedzin I §7(8) zakończona; w recenzji implementacja zaokrągleń i końców oraz osobna kontrola globalnego konturu dla (U). T03, G06 i S02 pozostają warunkowe z jawnymi wejściami opisanymi w dziennikach torów.
+
+- G06: ślepa recenzja potwierdza znaki całkowania przez części, lecz obala małość na nieruchomej drodze; do sprawdzenia połączony ruch U_± i X_c. T03: XXIII.1–2 odtworzono warunkowo przy dosłownej geometrii z XX. S02: IV §§2,8–9 odtworzono przy wejściach III; VI §§7–8 nie zastępować tym wynikiem.
