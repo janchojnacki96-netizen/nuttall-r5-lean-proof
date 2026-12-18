@@ -14,15 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B387 exact native endpoint family flux on the physical square
-            module: Nuttall.DeficitIIFirstModeTurnOnPhysicalSquare
-            declarations: Nuttall.DeficitII.firstMode_refined_turn_receipt_on_physical_square
-          - lane: B388 exact native endpoint family flux on the physical square
-            module: Nuttall.DeficitIIFirstModeParallelOnPhysicalSquare
-            declarations: Nuttall.DeficitII.firstMode_refined_parallel_receipt_on_physical_square
-          - lane: B389 exact native endpoint family flux on the physical square
-            module: Nuttall.DeficitIIFirstModeCollarOnPhysicalSquare
-            declarations: Nuttall.DeficitII.firstMode_native_collar_receipt_on_physical_square
+          - lane: B390 exact native bank identification on the shared square
+            module: Nuttall.DeficitIIFirstModeTrimSelectedSequenceTransfer
+            declarations: Nuttall.DeficitII.native_trim_receipt_of_common_right_limits_and_selected_sequence
+          - lane: B391 exact native bank identification on the shared square
+            module: Nuttall.DeficitIIFirstModeTurnOnPhysicalSquareSelectedBanks
+            declarations: Nuttall.DeficitII.firstMode_refined_turn_receipt_for_selected_banks_on_physical_square
+          - lane: B392 exact native bank identification on the shared square
+            module: Nuttall.DeficitIIFirstModeParallelOnPhysicalSquareSelectedBanks
+            declarations: Nuttall.DeficitII.firstMode_refined_parallel_receipt_for_selected_banks_on_physical_square
+          - lane: B393 exact native bank identification on the shared square
+            module: Nuttall.DeficitIIFirstModeCollarOnPhysicalSquareSelectedBanks
+            declarations: Nuttall.DeficitII.firstMode_native_collar_receipt_for_selected_banks_on_physical_square
 
     steps:
       - uses: actions/checkout@v4
