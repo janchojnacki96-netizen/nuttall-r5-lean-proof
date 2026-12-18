@@ -1,6 +1,6 @@
 # Tor B · dziennik
 
-Pierwsze zadanie: **H01**. Recenzent: **E**. Stan: oczekuje na faktyczne uruchomienie rozmowy. Nie przypisano autorstwa ani werdyktu modelowi.
+Pierwsze zadanie: **H01**. Recenzent: **E**. Stan: pierwsze zadanie dostarczone w zwykłym Chat Pro, najwyższy dostępny poziom. Wynik i recenzja nie są jeszcze zatwierdzone.
 
 ## H01 · Transformata i kontur
 

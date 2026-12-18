@@ -1,6 +1,6 @@
 # Tor A · dziennik
 
-Pierwsze zadanie: **F01**. Recenzent: **D**. Stan: oczekuje na faktyczne uruchomienie rozmowy. Nie przypisano autorstwa ani werdyktu modelowi.
+Pierwsze zadanie: **F01**. Recenzent: **D**. Stan: pierwsze zadanie dostarczone w zwykłym Chat Pro, najwyższy dostępny poziom. Wynik i recenzja nie są jeszcze zatwierdzone.
 
 ## F01 · Definicja minimum
 

@@ -1,6 +1,6 @@
 # Tor E · dziennik
 
-Pierwsze zadanie: **N01**. Recenzent: **C**. Stan: oczekuje na faktyczne uruchomienie rozmowy. Nie przypisano autorstwa ani werdyktu modelowi.
+Pierwsze zadanie: **N01**. Recenzent: **C**. Stan: pierwsze zadanie dostarczone w zwykłym Chat Pro, najwyższy dostępny poziom. Wynik i recenzja nie są jeszcze zatwierdzone.
 
 ## N01 · Poziom $2r$
 

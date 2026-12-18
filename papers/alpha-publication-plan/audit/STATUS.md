@@ -1,12 +1,12 @@
 # Audyt teorii alfa · rejestr
 
-18 grudnia 2026. Wpisy koordynatora są wstępne. Żadna rozmowa A–E ani recenzja krzyżowa nie jest potwierdzona; nie ma akceptacji żadnego z 42 zadań. Audyt bez Lean, bez CI i bez pisania artykułu.
+18 grudnia 2026. Wpisy koordynatora są wstępne. Potwierdzono pięć rozmów w najwyższym zwykłym Chat (6 Pro, 5/5). Brak zaakceptowanych zadań i zakończonych recenzji krzyżowych. Audyt bez Lean, bez CI i bez pisania artykułu.
 
-**Stan startowy:** autoryzacja w zwykłym ChatGPT blokuje uruchomienie pięciu rozmów. Pierwsza fala czeka: F01, H01, T01, C01, N01. Wykonano kontrolę organizacyjną źródeł oraz odnotowano dwie wstępne uwagi. 
+**Stan startowy:** pierwsza fala wysłana do oddzielnych rozmów: F01, H01, T01, C01, N01. Wykonano kontrolę organizacyjną źródeł oraz odnotowano dwie wstępne uwagi. 
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
-| F01 · Definicja minimum | A | D | OPEN |
+| F01 · Definicja minimum | A | D | IN PROGRESS |
 | F02 · Normalizacja | A | D | OPEN |
 | F03 · Momenty i Toda | A | D | OPEN |
 | D01 · Rewizje | A | D | IN PROGRESS |
@@ -15,14 +15,14 @@
 | R01 · Dokładnie jedno całkowanie | A | D | OPEN |
 | G01 · G05-E1 i E4 | A | D | OPEN |
 | G02 · G05-E2 | A | D | OPEN |
-| H01 · Transformata i kontur | B | E | OPEN |
+| H01 · Transformata i kontur | B | E | IN PROGRESS |
 | H02 · Problem macierzowy | B | E | OPEN |
 | H03 · Znak i progi | B | E | OPEN |
 | H04 · Twierdzenie 1 | B | E | OPEN |
 | H05 · Niezależna droga | B | E | OPEN |
 | A01 · Pierwsza poprawka | B | E | OPEN |
 | B01 · Druga poprawka | B | E | OPEN |
-| T01 · $0<\alpha<1/2$ | C | B | OPEN |
+| T01 · $0<\alpha<1/2$ | C | B | IN PROGRESS |
 | T02 · $\alpha=1/2$ | C | B | OPEN |
 | T03 · $1/2<\alpha<1$ | C | B | OPEN |
 | T04 · $\alpha=1$ | C | B | OPEN |
@@ -30,13 +30,13 @@
 | T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | B | OPEN |
 | G03 · Jedna waga i sumy | C | B | OPEN |
 | G04 · Przejście krytyczne | C | B | OPEN |
-| C01 · Twierdzenia 2 i 3 | D | A | OPEN |
+| C01 · Twierdzenia 2 i 3 | D | A | IN PROGRESS |
 | C02 · Twierdzenie 4 | D | A | OPEN |
 | C03 · Redukcja C6 | D | A | OPEN |
 | Z01 · Zaokrąglanie z CCL | D | A | OPEN |
 | G05 · Przyrosty i amplitudy | D | A | OPEN |
 | G06 · Zbieżność i oscylacje | D | A | OPEN |
-| N01 · Poziom $2r$ | E | C | OPEN |
+| N01 · Poziom $2r$ | E | C | IN PROGRESS |
 | N02 · Granica 2 | E | C | OPEN |
 | N05 · Dolny trójkąt | E | C | OPEN |
 | N03 · Deficyt I | E | C | OPEN |

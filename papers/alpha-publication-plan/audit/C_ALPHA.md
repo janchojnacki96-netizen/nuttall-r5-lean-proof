@@ -1,6 +1,6 @@
 # Tor C · dziennik
 
-Pierwsze zadanie: **T01**. Recenzent: **B**. Stan: oczekuje na faktyczne uruchomienie rozmowy. Nie przypisano autorstwa ani werdyktu modelowi.
+Pierwsze zadanie: **T01**. Recenzent: **B**. Stan: pierwsze zadanie dostarczone w zwykłym Chat Pro, najwyższy dostępny poziom. Wynik i recenzja nie są jeszcze zatwierdzone.
 
 ## T01 · $0<\alpha<1/2$
 
