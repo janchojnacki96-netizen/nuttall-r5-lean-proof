@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B456 actual simultaneous cap data
-            module: Nuttall.DeficitIIFirstModeSameChartsSquareCaps
-            declarations: Nuttall.DeficitII.firstMode_fixed_square_cap_data_of_same_signed_charts Nuttall.DeficitII.firstMode_fixed_square_caps_of_same_signed_charts
+          - lane: B457 actual growing atlas at unmarked pole
+            module: Nuttall.DeficitIIFirstModeActualGrowingAtlasAtUnmarkedPole
+            declarations: Nuttall.DeficitII.firstMode_actual_growing_atlas_at_unmarked_pole
 
     steps:
       - uses: actions/checkout@v4
