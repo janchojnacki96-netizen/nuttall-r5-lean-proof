@@ -23,6 +23,9 @@ jobs:
           - lane: C215 both actual Szego value errors little-o
             module: Nuttall.DeficitIICDPhysicalSzegoLittleO
             declarations: Nuttall.DeficitII.eventually_c215_physical_szego_pair_littleO
+          - lane: B499 actual endpoint circle height guards
+            module: Nuttall.DeficitIIFirstModeActualEndpointCircleGeometry
+            declarations: Nuttall.DeficitII.firstMode_actual_endpoint_circle_height_guards
 
     steps:
       - uses: actions/checkout@v4
