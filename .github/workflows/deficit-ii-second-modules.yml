@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B474 derive actual D7 matching from signed geometry
-            module: Nuttall.DeficitIIFirstModePhysicalCircleD9OfSignedChart
-            declarations: Nuttall.DeficitII.firstMode_physical_native_circle_d9_of_signed_chart
-          - lane: B475 finite contact exclusion on all native sources
-            module: Nuttall.DeficitIIFirstModeActualNativeAvoidMarkedCutAE
-            declarations: Nuttall.DeficitII.firstMode_actual_native_ae_avoid_old_cut_and_real
+          - lane: B476 D9 uses actual physical matrix
+            module: Nuttall.DeficitIIFirstModeD9DataOfActualGeometry
+            declarations: Nuttall.DeficitII.firstMode_d9_data_of_actual_geometry_and_banks
 
     steps:
       - uses: actions/checkout@v4
