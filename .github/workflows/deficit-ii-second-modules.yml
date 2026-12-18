@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B445 exact native rays from moments
-            module: Nuttall.DeficitIIFirstModePhysicalNativeRayBanksOfMoments
-            declarations: Nuttall.DeficitII.firstMode_physical_native_ray_bank_pair_of_moments
+          - lane: B446 exact native circle cases
+            module: Nuttall.DeficitIIFirstModePhysicalNativeCircleBanksOfGeometry
+            declarations: Nuttall.DeficitII.firstMode_physical_native_circle_bank_pair_of_actual_geometry
 
     steps:
       - uses: actions/checkout@v4
