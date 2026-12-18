@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B435 middle banks of same actual fragments
-            module: Nuttall.DeficitIIFirstModeSignedSaddleMiddleBanksOfFragments
-            declarations: Nuttall.DeficitII.firstMode_signed_saddle_middle_banks_of_same_fragments
+          - lane: B436 actual growing atlas with literal middle traces
+            module: Nuttall.DeficitIIFirstModeGrowingAtlasWithMiddleBankReceipts
+            declarations: Nuttall.DeficitII.firstMode_actual_growing_atlas_with_middle_bank_receipts
 
     steps:
       - uses: actions/checkout@v4
