@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B474 derive actual D7 matching from signed geometry
-            module: Nuttall.DeficitIIFirstModePhysicalCircleD9OfSignedChart
-            declarations: Nuttall.DeficitII.firstMode_physical_native_circle_d9_of_signed_chart
+          - lane: B472 actual physical square frames
+            module: Nuttall.DeficitIIFirstModeActualGrowingSquareFrames
+            declarations: Nuttall.DeficitII.firstMode_actual_growing_square_frames
 
     steps:
       - uses: actions/checkout@v4

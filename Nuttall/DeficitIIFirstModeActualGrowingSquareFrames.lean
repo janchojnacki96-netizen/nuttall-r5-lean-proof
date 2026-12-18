@@ -99,7 +99,7 @@ theorem firstMode_actual_growing_square_frames
     fragment := hFrag
     trim := hTrim
     regular := hRegular
-    nativeCover := hCover }⟩
+    nativeCover := fun circle kind Hminus Δ k => hCover circle kind Hminus Δ pole k }⟩
 
 end
 end Nuttall.DeficitII
