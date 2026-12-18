@@ -59,8 +59,11 @@ theorem firstMode_actual_square_frame_endpoint_from_geometry
   have hcU : (G.E true).chart.tip.im = par 1 := congrArg Complex.im (J.frame true).center
   have hcL : (G.E false).chart.tip.im = -(par 1) := congrArg Complex.im (J.frame false).center
   have hTip (tip : Bool) : (G.E tip).chart.tip = cartPoint (par 0) (sideSign tip*(par 1)) := by
-    cases tip <;>
-      simpa [G, sideSign] using firstMode_actual_native_tip_eq J _
+    cases tip
+    · simpa only [G, sideSign, neg_one_mul, if_neg Bool.false_ne_true] using
+        firstMode_actual_native_tip_eq J false
+    · simpa only [G, sideSign, one_mul, if_pos (rfl : true = true)] using
+        firstMode_actual_native_tip_eq J true
   have hSep (tip : Bool) : 2*(par 1) ≤ ‖(G.E tip).chart.tip-(G.E (!tip)).chart.tip‖ := by
     have H₀ := Complex.im_le_norm ((G.E true).chart.tip-(G.E false).chart.tip)
     rw [Complex.sub_im,hcU,hcL] at H₀

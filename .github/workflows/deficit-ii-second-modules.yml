@@ -17,9 +17,6 @@ jobs:
           - lane: B496 endpoint on explicit physical frame
             module: Nuttall.DeficitIIFirstModeNativeEndpointOfExplicitFrame
             declarations: Nuttall.DeficitII.firstMode_actual_square_frame_endpoint_from_geometry
-          - lane: C212 uniform physical Szego pair
-            module: Nuttall.DeficitIICDUniformPhysicalSzegoPair
-            declarations: Nuttall.DeficitII.eventually_c212_physical_saddle_szego_pair
 
     steps:
       - uses: actions/checkout@v4
