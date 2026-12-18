@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B454 actual exterior flux from moments
-            module: Nuttall.DeficitIIFirstModePhysicalOuterFluxOfMoments
-            declarations: Nuttall.DeficitII.firstModeStoppedH_outer_flux_zero_of_literal_moments
+          - lane: B458 exhaust actual fixed-square formulas
+            module: Nuttall.DeficitIIFirstModeGrowingSquaresOfWholeBanks
+            declarations: Nuttall.DeficitII.firstMode_hRep_of_growing_squares_with_whole_banks
 
     steps:
       - uses: actions/checkout@v4
