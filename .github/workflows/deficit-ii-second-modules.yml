@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B446 exact native circle cases
-            module: Nuttall.DeficitIIFirstModePhysicalNativeCircleBanksOfGeometry
-            declarations: Nuttall.DeficitII.firstMode_physical_native_circle_bank_pair_of_actual_geometry
+          - lane: B440 square assembly with absolute integrability
+            module: Nuttall.DeficitIIFirstModeSquareBandOfWholeNativeBanks
+            declarations: Nuttall.DeficitII.firstMode_square_band_receipts_of_whole_native_banks
 
     steps:
       - uses: actions/checkout@v4

@@ -1,7 +1,7 @@
 import Nuttall.DeficitIIFirstModeNativeSequenceBankFamilyCases
 import Nuttall.DeficitIIFirstModeNativeCauchyIntegrable
 import Nuttall.DeficitIActualStoppedSquareCoordinatesSameNativeCover
-import Nuttall.DeficitIIFirstModeSquareProbesFromSourceSequence
+import Nuttall.DeficitIIFirstModeSquareBandReceiptsFromSourceSequence
 
 namespace Nuttall.DeficitII
 open Nuttall.DeficitI
@@ -90,7 +90,15 @@ theorem firstMode_square_band_receipts_of_whole_native_banks
   exact firstMode_square_band_receipts_from_actual_source_sequence κ hκ HH stop b C₁ χ D
     circle kind hCircle Hminus Hplus Δ Y T pole k P lb ub inv
     hPole hWall hLoc hNatOrd hAux hFrag hEvt (fun j => (hBanks j).2.2) (by
-      simpa only [D8StoppedSquareBandNativeCover] using hCover hI)
+      have hc := hCover hI
+      unfold D8StoppedSquareBandNativeCover at hc
+      filter_upwards [hc] with δ hd
+      refine Eq.trans ?_ hd
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro e _
+      cases he : P.label i e <;> simp only [localNative,he] <;> rfl)
 
 end
 end Nuttall.DeficitII
