@@ -1,4 +1,3 @@
-import Nuttall.DeficitIICDActualSzegoPair
 import Nuttall.DeficitIISaddlePhysicalRadialEstimates
 
 namespace Nuttall.DeficitII
