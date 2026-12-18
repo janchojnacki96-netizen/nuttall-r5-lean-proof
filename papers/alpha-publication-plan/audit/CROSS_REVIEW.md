@@ -23,3 +23,11 @@ Dopiero po tych niezależnych wyprowadzeniach należy porównać z argumentami a
 - T01: oczekuje na zakończenie pierwszego wyprowadzenia recenzenta.
 
 Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń zależnych nie jest jeszcze zaakceptowana.
+
+## Zakończone porównania i kolejne kontrole
+
+- **F01 — VERIFIED.** Zgodność w obu kierunkach, włącznie z najniższym rzędem, znakiem permutacji, zlewaniem węzłów i argumentem bez dzielenia przez najwyższy wrońskian. Założenia ogona, CXLI i CXCVI są odrębne.
+- **C01 — REVIEW.** Porównanie mechanizmu prostego zera i asymptotyki progów dla ustalonego r zgodne. Nie zastępuje osobnej kontroli klasy CLXXXIII przy granicznym parametrze i dokładnego zakresu w CCXXXII.
+- **H01 — GAP (poprawka lokalna).** Recenzent potwierdza, że poprawne rozdzielenie całki Cauchy’ego nie zmienia definicji prefaktora, okresu ani formuł XIX. Sprawdzana poprawiona wersja całości dla ustalonego θ_c<1; żadnego wspólnego progu dla θ→1.
+- **T01 — REVIEW.** Ślepa kontrola wyprowadziła oba kierunki. Zlecono wskazanie dokładnej osłony odwracalności odniesienia, pokrycia przy θ→1 i ustalenie zależności od H01.
+- **F02, Z01, N02 — REVIEW.** Pierwsze samodzielne wyprowadzenia są dostępne. Dwie pierwsze ślepe recenzje przekazano; N02 oczekuje na niezależną kontrolę, szczególnie wszystkich kofaktorów i brzegowego współczynnika w przesłankach porównania.

@@ -29,3 +29,8 @@ CXXXIV–CXL. Przy (134.1)–(134.2) wykazać obie implikacje (134.4). Osobno pr
 ### C01 · pierwsze wyprowadzenie przekazane do recenzji
 
 Dla ustalonego r ważne są: ścisłe znaki niższych rzędów na całej osi, jedno proste przejście najwyższego rzędu i zanik ilorazu po prawej przed każdym zastosowaniem CXCVI. Dopiero wtedy zero poziomu r w t=0 pozwala domknąć lewy koniec [s_M,s_{M−1}). Dla a=0 degeneracja wykładnicza ma inne minimum i leży poza twierdzeniem. Odtworzenie 138 znaków jest obliczeniem skończonym, nie zastępuje globalnej implikacji. Recenzja obejmuje również próg c* i przypadek r=2.
+
+
+### Z01 · niezależny rachunek do recenzji
+
+Przy całkowitej niewiadomej $m$ i osłonie $|E_r-P|\le e$ po przeskalowaniu otrzymuje się $m\in[\lceil x-d\rceil,\lfloor x+d\rfloor]$, gdzie $d=2re/(\alpha\log r)$. Długość przedziału rzeczywistego mniejsza niż jeden gwarantuje co najwyżej jedną liczbę całkowitą, zatem potrzebny jest ostry próg $e<\alpha\log r/(4r)$; przy środku połówkowym i równości oba końce są całkowite. Ten rachunek nie dostarcza osłony rzeczywistego minimum ani efektywnego progu. 

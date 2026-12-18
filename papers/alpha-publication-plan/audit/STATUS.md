@@ -1,14 +1,14 @@
 # Audyt teorii alfa · rejestr
 
-18 grudnia 2026. Wpisy koordynatora są wstępne. Potwierdzono pięć rozmów w najwyższym zwykłym Chat (6 Pro, 5/5). Brak zaakceptowanych zadań i zakończonych recenzji krzyżowych. Audyt bez Lean, bez CI i bez pisania artykułu.
+18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, druga część recenzji:** w H01 potwierdzono błąd przypisania obszaru i zapisano lokalną poprawkę; jej wpływ na dowód nadal w kontroli. F01, C01 i N01 w porównaniu, T01 w pierwszej recenzji. F02, T02, Z01 i N02 rozpoczęte. 0/42 zaakceptowanych.
+**Stan 18 grudnia, 15:14 CET: 1/42 zweryfikowanych.** F01 zaakceptowano z pełnymi hipotezami. W H01 recenzent potwierdził lokalną korektę fazy i prefaktora; pozostała kontrola autora całej ścieżki konturowej. T01 przeszedł ślepą recenzję, ale nie końcowe porównanie. C01: potwierdzono mechanizm progów; poza nim pozostaje kontrola odrębnych przypadków i certyfikatów. F02, Z01 i N02 mają pierwsze pełne wyprowadzenia w recenzji lub w kolejce do recenzji.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
-| F01 · Definicja minimum | A | D | REVIEW |
-| F02 · Normalizacja | A | D | IN PROGRESS |
-| F03 · Momenty i Toda | A | D | OPEN |
+| F01 · Definicja minimum | A | D | VERIFIED |
+| F02 · Normalizacja | A | D | REVIEW |
+| F03 · Momenty i Toda | A | D | IN PROGRESS |
 | D01 · Rewizje | A | D | IN PROGRESS |
 | D02 · Brakujące źródła | A | D | OPEN |
 | D03 · Porównanie treści | A | D | OPEN |
@@ -31,14 +31,14 @@
 | G03 · Jedna waga i sumy | C | B | OPEN |
 | G04 · Przejście krytyczne | C | B | OPEN |
 | C01 · Twierdzenia 2 i 3 | D | A | REVIEW |
-| C02 · Twierdzenie 4 | D | A | OPEN |
+| C02 · Twierdzenie 4 | D | A | IN PROGRESS |
 | C03 · Redukcja C6 | D | A | OPEN |
-| Z01 · Zaokrąglanie z CCL | D | A | IN PROGRESS |
+| Z01 · Zaokrąglanie z CCL | D | A | REVIEW |
 | G05 · Przyrosty i amplitudy | D | A | OPEN |
 | G06 · Zbieżność i oscylacje | D | A | OPEN |
 | N01 · Poziom $2r$ | E | C | REVIEW |
-| N02 · Granica 2 | E | C | IN PROGRESS |
-| N05 · Dolny trójkąt | E | C | OPEN |
+| N02 · Granica 2 | E | C | REVIEW |
+| N05 · Dolny trójkąt | E | C | IN PROGRESS |
 | N03 · Deficyt I | E | C | OPEN |
 | N04 · Deficyt II | E | C | OPEN |
 | N06 · Pas asymptotyczny | E | C | OPEN |
