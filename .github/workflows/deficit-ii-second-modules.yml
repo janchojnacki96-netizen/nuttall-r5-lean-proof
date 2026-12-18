@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B481 actual framed cap limits and integrability
-            module: Nuttall.DeficitIIFirstModePhysicalSquareFrameCapData
-            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_cap_data
+          - lane: B482 D9 actual matrix with ae cut clearance
+            module: Nuttall.DeficitIIFirstModeD9DataOfActualGeometry
+            declarations: Nuttall.DeficitII.firstMode_d9_data_of_actual_geometry_and_banks
 
     steps:
       - uses: actions/checkout@v4

@@ -38,7 +38,7 @@ theorem firstMode_d9_data_of_actual_geometry_and_banks
     let A := firstModeNativeSource G
     let μ := fun i => (volume : Measure ℝ).restrict (A i).support
     let kind := fun (_:Bool) => d8StoppedLipParent_direction
-    (∀ i, ((A i).closedSource ∩ curvedCut (p 1) χ).Finite) →
+    (∀ i, ∀ᵐ s ∂(μ i), (A i).point s ∉ curvedCut (p 1) χ) →
     (∀ i, ((A i).support ∩ (fun s => ((A i).point s).im) ⁻¹' (marks : Set ℝ)).Finite) →
     (∀ i, ∀ᵐ s ∂(μ i), d9FourJumpBounds q ρ aL aV Ap Am BL BV ‖Δ i s‖) →
     (∀ i, FirstModeNativeSequenceBankPair G circle kind κ H i (Δ i) (Hp i) (Hm i)) →
@@ -51,7 +51,7 @@ theorem firstMode_d9_data_of_actual_geometry_and_banks
       ∀ᶠ h in 𝓝[>] (0:ℝ), d10StoppedProbe circle kind τ h i s ∉ G.Sasm := by
     intro i
     exact (J.normal i).mono (fun _ hs => hs.2)
-  have hAug := firstMode_actual_augmented_normal_probes G D hχ hFrames
+  have hAug := firstMode_actual_augmented_normal_probes_of_ae_cut_clearance G D hχ hFrames
     (fun _ => hdhi) (fun _ => hC) hCut hRadius hOld circle kind hMiss
   let B₉ := firstMode_augmented_d9_data_of_native_bank_pairs G circle kind hCircle T
     hMatrix budget κ hκ F marks H Hp Hm Δ hCases J.anchors hFinite hAug hBanks hMeas
