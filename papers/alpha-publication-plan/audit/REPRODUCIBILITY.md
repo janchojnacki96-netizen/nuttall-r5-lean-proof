@@ -29,3 +29,7 @@ Przypięte źródło: [check_alfa_c_228_232.js](https://github.com/janchojnacki9
 ```
 
 138 znaków i wykluczanie ułamków między końcami to obliczenia z arytmetyką całkowitą i przedziałami; wymagają odrębnej kontroli uzasadnienia osłon i redukcji do brzegu w C01. Kontrola Mellina i lokalnych siatek używa liczb zmiennoprzecinkowych i jest tylko diagnostyką. Wynik to odtworzenie tego samego skryptu, nie niezależna implementacja ani dowód asymptotyczny. E02 nadal IN PROGRESS.
+
+### N01 · odzyskano archiwum, odtworzenie obliczeń trwa
+
+Przypięte `certificates.zip` (rewizja `cc90e11642c088c7df70389228095200184a0dc6`), SHA-256 `e9122d0e922f07b3181da48825fa07596dd61f4ce44868ee516ab9bbd76a0cc3`. Sprawdzono wszystkie 105 sum wpisanych w manifeście i zgodność listy plików. Uruchomiono parser `check_archived_blocks` na `upper/fresh_replay.log`: zapisane pokrycia h≥1, h≥0, bloków dużych i czterech bloków Schura są ciągłe w zapisanym zakresie. To kontrola archiwalnych logów, nie przeliczenie nierówności. Rozpoczęto ponowne wykonanie `python -u sprawdz.py` z katalogu `upper` (Python 3.12.16, NumPy 2.3.5, mpmath 1.3.0). Skrypt sprawdza stare tabele i przelicza siedem zadań skończonych; nie uruchamia Lean. Zasięg analityczny i matematyczne założenia osłon nadal do kontroli krzyżowej.
