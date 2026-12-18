@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B458 exhaust actual fixed-square formulas
-            module: Nuttall.DeficitIIFirstModeGrowingSquaresOfWholeBanks
-            declarations: Nuttall.DeficitII.firstMode_hRep_of_growing_squares_with_whole_banks
+          - lane: B459 measurable common physical jump
+            module: Nuttall.DeficitIIFirstModeCommonNativeJumpMeasurable
+            declarations: Nuttall.DeficitII.firstMode_common_native_jump_measurable_of_actual_lips
 
     steps:
       - uses: actions/checkout@v4
