@@ -20,13 +20,13 @@
 | H03 · Znak i progi | B | E | CONDITIONAL |
 | H04 · Twierdzenie 1 | B | E | REVIEW |
 | H05 · Niezależna droga | B | E | VERIFIED |
-| A01 · Pierwsza poprawka | B | E | IN PROGRESS |
-| B01 · Druga poprawka | B | E | OPEN |
+| A01 · Pierwsza poprawka | B | E | CONDITIONAL |
+| B01 · Druga poprawka | B | E | IN PROGRESS |
 | T01 · $0<\alpha<1/2$ | C | B | REVIEW |
 | T02 · $\alpha=1/2$ | C | B | REVIEW |
 | T03 · $1/2<\alpha<1$ | C | B | CONDITIONAL |
-| T04 · $\alpha=1$ | C | B | IN PROGRESS |
-| T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | IN PROGRESS |
+| T04 · $\alpha=1$ | C | B | VERIFIED |
+| T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | CONDITIONAL |
 | T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | B | OPEN |
 | G03 · Jedna waga i sumy | C | B | IN PROGRESS |
 | G04 · Przejście krytyczne | C | B | IN PROGRESS |
@@ -85,3 +85,5 @@
 21:13 CET: **21/42.** T02: koszt globalnej odwrotności odtworzony, otwarte stare rozwiązanie na ruchomych dyskach. T03: kontrola XXIII.1–2 odtworzona przy geometrii XX.2. W G06 wykluczono osłonę na pierwotnym nieruchomym konturze i skorygowano rachunek kosztu dla c₂; potrzeba jeszcze rzeczywistej deformacji. S02: odtworzono argument zliczania różnic o dwa przy jawnych wejściach; silniejsza teza nadal w recenzji.
 
 21:34 CET: **21/42.** T02: odtworzono kontrolę ruchomych dysków i odwrotności przy bazowej osłonie części III. T03: odtworzono lokalne dopasowanie Airy’ego; pozostają globalne wejścia XIX/XXI i pełne pokrycie znakiem. G06: rozdzielono osłony łączników i różnicy po odjęciu brzegu. S02: zliczanie wszystkich niezerowych różnic pozostaje warunkowe. Uruchomiono niezależne kontrole G03, A01, T04, T05 i S03.
+
+21:56 CET: **22/42.** Zamknięto T04: obie części deficytu używają tego samego jądra i minimum, a ich osłony dają współczynnik 2 przy α=1. S03: odtworzono kontrolę (4,0) w zwykłej rozmowie; (201,120) nadal ma tylko zweryfikowane źródła i historyczny log. G03: niezależnie potwierdzono kontrprzykład dwóch wykładniczych. W A01 odróżniono profil skalarny od minimum i wskazano otwarty przypadek trwałego styku. Dla T05 suma i para zachowują się inaczej przy α=3/2; asymptotyka pozostaje warunkowa. Rozpoczęto B01 i oddzielne α=2.

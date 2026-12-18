@@ -82,3 +82,7 @@ Na m=ceil(max(X_b,X_J)+C) w zakresie XLVII: brzeg O(h⁶), model ostatniej wagi 
 ### H04-R · niezależna recenzja rzeczywistej redukcji
 
 Dla skończonej klasy XXXIV §1 i ustalonego 0<α<1 odtworzono ścisłe znaki dla p≤η_f m, jednostajnie po t≥0, oraz ogon. Na małym złożonym łuku przy dodatnim siodle oba łączniki zostają w osłonie, bez przesuwania końca v=0; osłona Gaussa na wspólnym dysku uzasadnia brak zer i estymaty Cauchy’ego. Dla b<1 zachodzi A(t)≥e^−2(m−1), więc działa ogon. Nie rozstrzyga to wnętrza (34.2), nieskończonych szeregów ani jednostajności po α.
+
+### A01 · norma momentów nie zastępuje rzeczywistego świadka
+
+Sprawdzono rachunek kosztu Hermite’a i odzyskanie momentu grupy testem o koszcie e^o(R), bez izolowania jej prawie równych składowych. CCVIII pokrywa przedziałami profil skalarny: jeżeli T−√T należy do odpowiedniego przedziału, koszt TD_i e^(−T)≤Te^(−√T)→0, a lokalizacja zmienia się o O(T^(−1/2)). Nie jest to osłona minimum. Pierwsze nieodtworzone przejście: od (176.4) do fizycznej (10) w tej samej normalizacji (LXXIX, CXXII, CXLVI), a następnie (15)–(16) i znak. Przy dodatnim trwałym styku lim M_bl=B_k>0 dolna nierówność nie wynika z CLXXVII; CCVI obsługuje profil zerowy, a CCVIII używa osobnego (188.1). A01 warunkowe, nie jako wynik o rzeczywistych minimach.

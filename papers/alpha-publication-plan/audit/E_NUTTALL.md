@@ -135,3 +135,9 @@ Przy danych III niezależnie odtworzono rosnące N≈(log r)^6 i zapas błędu (
 ### S02 · zakres mocniejszego zliczania
 
 VI §§7–8: odtworzono rachunek skali m=floor(L^(1/94)), dwóch relacji całkowitych i kontroli krotności. Istotne są b₃=floor(√(D₃/2)) i b₂=floor(D₂/2), bez wspólnego pierwiastka; m^88=o(L), a 93/94<95/96 daje zapas na sumowanie skal. Warunkowy rezultat liczy wszystkie niezerowe różnice jako ≤exp((log R)^(95/96)). Nie sprawdzono niezależnie V-F1–F2 (serie fazy z równania siodła i ilościowa wysokość/wspólny mianownik współczynników do stopnia rosnącego), ani V-R1–R3 (jednostajne pokrycie wszystkich dopuszczalnych ogonów wykresami z błędem e^(−L⁵), holomorficzne rozwinięcia i wspólne osłony). Twierdzenie nie oznacza skończonej liczby wyjątków ani dowodu silnej hipotezy.
+
+### S03 · pierwsze dwie pary
+
+Dla α=1/2, r=3: pełna theta bez całkowania przez twierdzenie Sry o ścisłym znaku do rzędu 4. Recenzja pary raportuje przedział T₂,₃(0)⊂(3.66159,3.66172)·10⁻⁹ z osłoną Simpsona i ogona. Z parzystości pełnej sumy i znaków pochodnych pominiętych wag wynika Φ₁₂′(0)>0; dla pary podpisany T₃,₃(t)=−P′(t)T₂,₃(0)+O(1) jest ujemny blisko zera. Dla m=4 raport pokrywa 0<√t≤1/5 przez Bernstein/Cauchy (497 i 489 dodatnich współczynników), [1/5,1] przez 400/400 zamkniętych komórek Taylora dla m=0 i ogon √t≥1 przez dokładny test wielomianowy przy m=0. Do niezależnej reprodukcji poza rozmową brakuje powtarzalnego zapisu uruchomienia; nie wpisywać jako pełne zamknięcie S03.
+
+Dla α=3/2, r=100: podpis najwyższego rzędu dodatni; świadki źródłowe to pełna theta m=119 przy t=7/128 i para m=200 w zerze. Raport historyczny obejmuje 582 komórki pełnej sumy i 688 komórek pary na górnych poziomach, z osobnymi testami ogona i brzegowej zmiennej √t dla pary. Odczytano 164 sumy SHA-256 archiwum, lecz nie odtworzono żadnego z czterech rozstrzygających przebiegów Arb; (201,120) nie zaliczono. To odrębne od testów przy α=1 i od dużorządowej silnej hipotezy.

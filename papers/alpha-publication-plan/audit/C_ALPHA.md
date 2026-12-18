@@ -100,3 +100,13 @@ T02: kontrakcja 1−δ_a/a jest blokowa, nie globalna. Liczba bloków O(a² log 
 T02: model na ruchomym dysku używa u=τh_i=i/m, nie h_i. Reszta podstawienia O(a^(−2)+m^(−1)) i ścisłe zawieranie dysków zachowują poprawkę pierwszego rzędu w odwrotności. Kluczowy element: dla |z|≤r≤π/2 mamy Re exp(−z)≥max(1−r,0). Dla r≤1 minimum na brzegu jest przy z=r: pochodna względem kąta ma znak sin(φ−r sin φ)≥0; dla 1≤r≤π/2 wystarcza cos(Im z)≥0. Kontrola (22) używa bazowego O(a^(−2)) z pomocniczej 100-blokowej kontrakcji III i etapu 70; (18) jest odrębną osłoną deformacji, nie wynika z (22).
 
 T03: tożsamość kolumn Airy’ego Y₀+Y₁+Y₂=0 daje cztery skoki, przy dopasowaniu czynnik (qρ²)^(−1) oraz ρ^(−1/2)exp(−cqχρ^(3/2)). Przy ρ=log^(−10)q i χ≥c/log q mamy qχρ^(3/2)≥cq/log^16q. Odtworzenie XX.2 pozostaje względem globalnej geometrii XIX/XXI, (36.8) i osłon transformaty XXXVI. Na wysokim pionie przy θ→1 wykładnik −cqε√v daje całkowalność przy qs→∞, ale znaku dla małych p i całego (34.2) nie zaliczono.
+
+### T04 · VERIFIED: przypadek α=1
+
+Na cc90e116 sprawdzono zgodność zapisu N03 i N04: przesunięcie aₙ=(log n)/2 zamienia X(t) w n²X(t), a czynnik n⁻¹ᐟ²e^(aₙ) jest równy 1. Ten sam operator ogonowy, ten sam maksymalny rozmiar r i ta sama konwencja słabego znaku. Z dodatnich węzłów do nieujemnych przechodzi się przez ciągłość; N03 dostarcza ścisłego znaku także na brzegu, N04 wystarczy jeden ujemny świadek w t>0. W normalizacji momentów znak potęg (−d) znika, ponieważ łączny wykładnik to rząd p(p−1), parzysty.
+
+Dla dowolnego η>0 przyjęte N03 i N04 ograniczają Δ_r z obu stron przez 2r/(L_r+1±η). Mianowniki są ostatecznie dodatnie, a N03 daje Δ_r>0. Po odwróceniu 2r/Δ_r=L_r+1+o(1); ponieważ (L_r+1)/log r→1, mamy Δ_r/(r/log r)→2. Samo m(r)/r→2 mówi jedynie Δ_r=o(r); np. Δ_r=floor(a r/log r) daje dowolne a>0 przy tej samej granicy. To zamknięcie T04, nie nowy audyt całej analizy siodeł ani formalizacja Lean.
+
+### T05 · osobne przesłanki przy α=3/2
+
+Pełna theta: z Poissona parzysta holomorficzna Φ(v)=(g″(v)−g(v))/16 ma wyłącznie potęgi v^(2j); podstawienie v=t^(3/2) daje zbieżny szereg potęg t^(3j). Dla pary Φ₁₂′(0)=−Σ_(n≥3)Φₙ′(0)>0: w każdej pominiętej pochodnej pojawia się wielomian −8x²+30x−15 przy x≥9π, ściśle ujemny. Para ma niezerowy składnik t^(3/2) i nie spełnia przesłanki analityczności XXV.1. Parametry B=log 4, B₃=log 9, c*=1+π/4 dają warunkową stałą (4+π)/3. Przy a<0 zachować wyraz od ujemnego a w XXIV (24.1); lokalny zapas fazowy ce³ nie jest osłoną całego nieskończonego ogona. H03/H1 (pochodne progu) i H2 (znak odniesienia i pełny test tej samej trójki m,p,t) pozostają otwarte; dodatkowego brzegowego H3 nie trzeba włączać do podstawowej asymptotyki.

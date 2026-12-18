@@ -106,3 +106,5 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - G06: ślepa recenzja potwierdza znaki całkowania przez części, lecz obala małość na nieruchomej drodze; do sprawdzenia połączony ruch U_± i X_c. T03: XXIII.1–2 odtworzono warunkowo przy dosłownej geometrii z XX. S02: IV §§2,8–9 odtworzono przy wejściach III; VI §§7–8 nie zastępować tym wynikiem.
 
 - 21:34 CET: G06 — obie grupy łączników i zamknięcie X_c wymagają różnych osłon; koszt c₂ na regularnej karcie potwierdzony, osłony zewnętrzne i pełne (33) pozostają. T03 — macierz Airy’ego zorientowana na fizycznych wyjściach przy jawnej geometrii. S02 — VI §§7–8 odtworzone warunkowo, wejścia V-F1–F2 i V-R1–R3 nie są zaliczone. Rozpoczęto odrębną ślepą kontrolę T04 i G03.
+
+- T04: niezależnie odtworzono zgodność N03/N04 (jądro, minimum, brzeg i podpis), a także współczynnik 2 ze ścisłego obustronnego oszacowania; oba wejścia matematyczne już przyjęto oddzielnie. W G03 niezależna recenzja daje wprost ujemny podpisany minor na stałych węzłach 1,2 dla każdego m. Nie zmienia to statusu pozostałych części G03. W A01 rozpoczęto ślepą kontrolę trwałego styku.
