@@ -94,3 +94,7 @@ G06: na r_j=floor(n_j(log n_j)^2) izolowana specjalna waga ma znormalizowany kos
 ### G06 · osłony rozdzielone
 
 Duże piony mają niezależną osłonę pełnej sumy; dla późniejszych specjalnych wag n≥n_j² strata ≥n/2 na skończonych drogach dominuje wspólną normalizację. Zwykłe i wcześniejsze specjalne wagi na zwartych kartach kontroluje koszt i lokalny Gauss. Nadal brak (12)–(13) w pełnym zakresie: dokładna deformacja i jednostajna strata −κR na łącznikach do podniesionej drogi przy małych położeniach logarytmicznych oraz globalna osłona jądra odniesienia z oboma połączeniami do pionów. Nie zakładamy znaku mianownika.
+
+### G06 · rzeczywista skala przy końcu łuku
+
+Na dwóch zwartych łącznikach i podniesionej części można utrzymać −κR po wydzieleniu skończenie wielu małych wag, nie deformując całego szeregu ponad płaszczyznę zbieżności. Osłonę odniesienia (19) odtworzono na skończonej drodze, z końcami i stykiem; niezerowość wynika z małej normy skoku, bez zakładania znaku mianownika. Przy h=1−X→0 zachodzi dokładnie v_X=atanh(h), α_X=π/2−arcsin(h); wyraz kontaktowy jest −[1+S−(π/2)(1−k)(1−θ)]h+O(h²). Dla ustalonej niskiej wagi h≈1/log q. Osłona na skali −κq/log q nie wynika więc z kontaktu: skala członu głównego to q/(log q)². Potrzeba błędu o(εh) albo osobnej osłony warstwy, bo nieuszczegółowiony O(ε²) może mieć ten sam rząd. Nie ma kontrprzykładu do zaniku pełnej wariacji; (12) jeszcze niezamknięta.

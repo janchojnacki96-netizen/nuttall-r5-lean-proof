@@ -96,3 +96,5 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - C02: ślepa recenzja A zgadza się z dowodem D, również w ułamkowym przypadku osobliwego brzegu. Po domknięciu wejścia H05 przyjęto Twierdzenie 4 dokładnie dla przedziału. Dokładne zero nie jest wymagane na pierwszym skutecznym poziomie.
 
 - D03: niezależna lektura deklaracji przez koordynatora potwierdza pięć zestawień, w tym konieczność użycia późniejszej rewizji Deficytu I i dosłowne hWitness w Deficycie II. Zamknięte bez ponownej kompilacji. T02 i górny G04 przyjęte do dalszej recenzji, nie jako wynik końcowy.
+
+- T02: niezależnie zgodne 91 współczynników i wspólna osłona II §4(2); pełny sygnał theta nie zastępuje transferu operatorowego F13. Ponowna ocena dotyczy dokładnie wskazanych przesłanek, nie ponawiania wykonanych testów. T03 i G06 mają zawężone otwarte kwestie; D02 pozostaje niepełne.

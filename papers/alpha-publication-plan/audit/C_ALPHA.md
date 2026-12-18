@@ -64,3 +64,11 @@ Odtworzono analityczną jednostajność przy Z=m/(πe^(4√t))→0 ze wspólnym 
 ### T02 · replika części II do recenzji
 
 Zgłoszono odtworzenie na poszczególnych komórkach i z zaokrągleniem zewnętrznym. Dla D trzeba zachować wspólną komórkę parametru h w logarytmie i w ℓ(h): iloraz ma osłonę 280234031105424/2^48 < 0,997. Osłona pasa dla D to 441634237168783/2^48 < 1,569. Kontrola szeregów współrzędnych obejmuje 2001 komórek. Zgłoszone złożenie: z ujemnego świadka dla r−k′ wynika Δ(r)≤Δ(r−k′)+2k′, a z obu osłon Δ∼(√2π−4)r/(log r log log r). Do akceptacji nadal potrzebna niezależna kontrola relacji z wcześniej zapisanymi wejściami I §7(8), 91 współczynnikami i osłoną całego pasma Fouriera. Nie uznano samego raportu repliki za drugi przebieg.
+
+### T02 · niezależna kontrola częściowa
+
+Drugi przebieg odtworzył wszystkie 91 wymiernych współczynników Bernsteina, a osobno sprawdził wspólną siatkę II §4(2), bez łączenia z niezależnymi ekstremami. Dolny sygnał pełnej thety w paśmie odtworzono z sumowalnym ogonem, dla wszystkich dużych rzędów, nie na podciągu. Nie odtworzono całego ciągłego certyfikatu F>10^−4 w I §7(8) ani operatorowo-transformatowego przejścia do F13. Status REVIEW, nie VERIFIED.
+
+### T03 · pierwszy świadek lokalny i próg
+
+Dla ustalonego 1/2<α<1 planowana skala Δ_α=−(2/α+o(1))r/(log r log log r). Ujemny T_{3,0}(t) blisko zera wynika z pierwszej ułamkowej potęgi t^{2α} z ujemnym współczynnikiem, po Φ′(0)=0 i Φ″(0)<0. Analiza znaku skoku i maksimum odtwarza skalę s≈ε/log(1/ε), ale nie wystarcza do kontroli wszystkich rozmiarów i całej półosi. Pierwsze konkretne wejście do domknięcia: (36.8) jednostajnie na konturze i rurce, także na pionach, potem odwracalność i pochodne jądra (36.9), transfer (37.1) i (38.6).

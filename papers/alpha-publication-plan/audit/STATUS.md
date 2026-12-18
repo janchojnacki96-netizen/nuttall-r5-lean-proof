@@ -24,7 +24,7 @@
 | B01 · Druga poprawka | B | E | OPEN |
 | T01 · $0<\alpha<1/2$ | C | B | REVIEW |
 | T02 · $\alpha=1/2$ | C | B | REVIEW |
-| T03 · $1/2<\alpha<1$ | C | B | OPEN |
+| T03 · $1/2<\alpha<1$ | C | B | CONDITIONAL |
 | T04 · $\alpha=1$ | C | B | OPEN |
 | T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | OPEN |
 | T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | B | OPEN |
@@ -73,3 +73,5 @@
 19:14 CET: H05 i C02 zweryfikowane. Dla skończonej klasy i 0<α≤1 istnieje skuteczny poziom przy każdym ustalonym r. Dla wymiernych danych algorytm zwraca co najwyżej r kandydatów, niekoniecznie dokładną wartość minimum. G04: dolny świadek przy styku odtworzony w swoim zakresie; G06: dla pełnego szeregu pozostaje osłona ważonej wariacji.
 
 19:31 CET: **20/42.** D03 ukończone przez lekturę pięciu przypiętych źródeł. T02: przekazano do niezależnej oceny replikę źródłowych osłon II §4(2) i złożenie obu stron. G04: uzyskano argument górny w zakresie XLVII, do porównania z dolnym świadkiem oraz rachunkiem przejścia. G06: osobne osłony ogonów, nadal bez pełnego sklejenia konturów.
+
+19:54 CET: **20/42.** W T02 niezależnie odtworzono 91 współczynników, osłonę II §4(2) i pełny sygnał theta; pozostają I §7(8) na całym kompakcie oraz transfer osłony operatorowej do transformaty. T03: wykazano ujemny znak lokalnie przy zerze, nie asymptotykę. G06: zawężono brak do warstwy końcowej. D02: wykonano niezależny certyfikat r=23, nie pełne 1024. S01: nadal trwa końcowa część VI.
