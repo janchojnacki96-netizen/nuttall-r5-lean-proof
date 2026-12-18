@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C201 actual kernel error budget
-            module: Nuttall.DeficitIIStoppedDiskKernelErrorBudget
-            declarations: Nuttall.DeficitII.c201_stopped_disk_kernel_error_budget
+          - lane: C202 differentiated literal to model Szego error
+            module: Nuttall.DeficitIISzegoDerivativeReplacement
+            declarations: Nuttall.DeficitII.c202_szegoExponent_derivative_error_on_shifted_disk
 
     steps:
       - uses: actions/checkout@v4
