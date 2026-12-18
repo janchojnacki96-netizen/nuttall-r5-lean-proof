@@ -14,6 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: B439 exact native jump family
+            module: Nuttall.DeficitIIFirstModePhysicalNativeJumpFamily
+            declarations: Nuttall.DeficitII.firstModePhysicalNativeJumpFamily Nuttall.DeficitII.firstMode_physical_native_jump_family_ray
+          - lane: B440 square assembly with absolute integrability
+            module: Nuttall.DeficitIIFirstModeSquareBandOfWholeNativeBanks
+            declarations: Nuttall.DeficitII.firstMode_square_band_receipts_of_whole_native_banks
           - lane: B441 literal moments supply both ray banks
             module: Nuttall.DeficitIIFirstModeRaySequenceReceiptOfMoments
             declarations: Nuttall.DeficitII.firstMode_native_ray_full_source_sequence_receipt_of_moments

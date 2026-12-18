@@ -4,6 +4,7 @@ import Nuttall.DeficitIIFirstModeEndpointWholeSourceBankReceipts
 
 namespace Nuttall.DeficitII
 open Complex Set Nuttall.DeficitI TruncatedDeformation CurvedRoot LowerEndpointGraph LensPhysicalOrientation
+open LensCommonCollar LensHorizontalOverlap SzegoLocalTubeBound RightStripBoundary LensEndpointActualLift
 open scoped Matrix
 noncomputable section
 set_option autoImplicit false

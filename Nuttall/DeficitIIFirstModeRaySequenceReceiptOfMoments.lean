@@ -116,7 +116,7 @@ theorem firstMode_native_ray_full_source_sequence_receipt_of_moments
   have hD7 := firstMode_source_D7_farField hq hdLarge he DGraph.height_pos heM hL
     DGraph.graph_cont ⟨DGraph.left_end,DGraph.right_end⟩ DGraph.graph_deriv_bound
     hCutSlit hCutBound c hMom
-  have hNorm := firstModeNormalizedRow_decay_signed hp hu hh hb₂ hDegree DGraph c
+  have hNorm := firstModeNormalizedRow_decay_signed (R:=R) hp hu hh hb₂ hDegree DGraph c
     (upperVerticalGConstant a u h R lam ε)
     (by simpa only [firstModeY₂,firstModeSourceDensity] using hD7.2)
   exact firstMode_native_ray_full_source_sequence_receipt G D C hZ hTip hRad hOut hρ

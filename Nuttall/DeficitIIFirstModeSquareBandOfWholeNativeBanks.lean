@@ -6,7 +6,7 @@ import Nuttall.DeficitIIFirstModeSquareProbesFromSourceSequence
 namespace Nuttall.DeficitII
 open Nuttall.DeficitI
 open Complex Set Filter Metric MeasureTheory LensCommonCollar TruncatedDeformation
-open scoped Topology Interval BigOperators
+open scoped Topology Interval BigOperators Matrix Matrix.Norms.Operator
 noncomputable section
 
 set_option maxHeartbeats 4500000 in
