@@ -27,9 +27,9 @@ theorem c205_cd_column_diagonal_gauge_scalar
     have d1 : deriv (fun v => α⁻¹*(s v*U v 1)) w =
         α⁻¹*(deriv s w*U w 1+s w*deriv (fun v => U v 1) w) := by
       exact (((hs rfl).hasDerivAt.mul (hU rfl 1).hasDerivAt).const_mul α⁻¹).deriv
-    simp only [cdColumnKernel,if_pos rfl,cdColumnDet,zero_ne_one,one_ne_zero,if_false,d0,d1]
+    simp only [cdColumnKernel,if_pos rfl,if_true,cdColumnDet,zero_ne_one,one_ne_zero,if_false,d0,d1]
     field_simp [hα] <;> ring
-  · simp only [cdColumnKernel,if_neg hwz,cdColumnDet,if_pos rfl,one_ne_zero,if_false]
+  · simp only [cdColumnKernel,if_neg hwz,cdColumnDet,if_pos rfl,if_true,one_ne_zero,if_false]
     field_simp [hα,sub_ne_zero.mpr (Ne.symm hwz)] <;> ring
 
 /-- Exact scalar dependence of the model CD kernel, including
@@ -47,7 +47,8 @@ theorem c205_outer_column_kernel
         else α⁻¹*((D v)⁻¹*outer0 (g v) i 0) := by
     funext v i
     fin_cases i <;>
-      simp [outerModel,gaugeInv,gauge,Matrix.mul_fin_two,mul_comm,mul_left_comm,mul_assoc]
+      simp [outerModel,JumpAlgebra.gaugeInv,JumpAlgebra.gauge,Matrix.mul_apply,
+        Fin.sum_univ_two,mul_comm,mul_left_comm,mul_assoc]
   rw [heq]
   exact c205_cd_column_diagonal_gauge_scalar _ _ α w z hα
     (fun h => (hD h).1.inv (hD h).2) hcore

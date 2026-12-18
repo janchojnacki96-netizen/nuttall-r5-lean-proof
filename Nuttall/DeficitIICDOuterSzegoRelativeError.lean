@@ -39,12 +39,13 @@ theorem c206_literal_outer_kernel_relative_error
     rw [norm_neg]
     exact (norm_add_le _ _).trans (add_le_add hw hz)
   have heq : cdColumnKernel N w z = exp t*cdColumnKernel N₀ w z := by
-    rw [ha,h₀,← mul_assoc,← Complex.exp_neg,← Complex.exp_neg,
-      ← Complex.exp_neg,← Complex.exp_neg,← Complex.exp_add,← Complex.exp_add,
-      ← Complex.exp_add]
-    congr 2
-    dsimp [t]
-    ring
+    rw [ha,h₀]
+    simp only [← Complex.exp_neg,← Complex.exp_add]
+    rw [← mul_assoc,← Complex.exp_add]
+    have hphase : -E w+ -E z = t+(-E₀ w+ -E₀ z) := by
+      dsimp [t]
+      ring
+    rw [hphase]
   rw [heq,← sub_one_mul,norm_mul]
   exact mul_le_mul_of_nonneg_right
     ((Complex.norm_exp_sub_one_le (ht.trans hη)).trans
