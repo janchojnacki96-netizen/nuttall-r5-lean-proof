@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B425 auxiliary limits from the same signed native geometry
-            module: Nuttall.DeficitIIFirstModeSquareAuxiliaryFromActualGeometry
-            declarations: Nuttall.DeficitII.firstMode_actual_geometry_square_auxiliary_ordinary
+          - lane: B426 exact native point on its own square edge
+            module: Nuttall.DeficitIIFirstModeSquareNativePointOwnEdgeInverse
+            declarations: Nuttall.DeficitII.firstMode_square_native_point_recovers_own_edge_and_inverse
 
     steps:
       - uses: actions/checkout@v4
