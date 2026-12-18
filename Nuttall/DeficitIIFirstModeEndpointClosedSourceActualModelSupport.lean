@@ -3,7 +3,7 @@ import Nuttall.DeficitIIFirstModeEndpointWholeModelTube
 
 namespace Nuttall.DeficitII
 open Complex Set Nuttall.DeficitI TruncatedDeformation LensCommonCollar
-open LensActualEndpointSupport LensEndpointAngles LensHorizontalOverlap
+open LensActualEndpointSupport LensEndpointAngles LensHorizontalOverlap LensPhysicalOrientation
 noncomputable section
 set_option autoImplicit false
 
