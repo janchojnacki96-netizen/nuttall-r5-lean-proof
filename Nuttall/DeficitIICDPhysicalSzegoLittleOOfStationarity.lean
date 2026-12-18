@@ -59,7 +59,7 @@ theorem eventually_c216_physical_szego_pair_littleO_of_stationarity
     have H : dist ((Real.sqrt (2*S.b):ℝ):ℂ) ((2:ℝ):ℂ) < 1 := hcoord
     rw [Complex.isometry_ofReal.dist_eq,Real.dist_eq] at H
     exact H
-  have hsq := Real.sq_sqrt (by positivity : 0 ≤ 2*S.b)
+  have hsq := Real.sq_sqrt (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) S.b_pos.le)
   have hb : S.b ≤ 5 := by
     have hu : Real.sqrt (2*S.b) ≤ 3 := by linarith only [(abs_lt.mp hsqrt).2]
     have hn := Real.sqrt_nonneg (2*S.b)

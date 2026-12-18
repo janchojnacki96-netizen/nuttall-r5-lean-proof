@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B500 both literal circle ordinary banks
-            module: Nuttall.DeficitIIFirstModeNativeCircleOfExplicitFrame
-            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_circle_from_geometry
+          - lane: B501 all four literal native ordinary banks
+            module: Nuttall.DeficitIIFirstModeNativeBanksOfExplicitFrame
+            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_all_native_ordinary
           - lane: C216 derive actual root cap in Szego replacement
             module: Nuttall.DeficitIICDPhysicalSzegoLittleOOfStationarity
             declarations: Nuttall.DeficitII.eventually_c216_physical_szego_pair_littleO_of_stationarity
