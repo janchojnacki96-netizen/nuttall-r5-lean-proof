@@ -11,6 +11,22 @@ set_option autoImplicit false
 set_option maxHeartbeats 6500000
 set_option maxRecDepth 8192
 
+/-- Whole-source L² and signed limits use named literal rows on the
+same source. Separating this predicate keeps atlas proof data out of its type. -/
+def FirstModeWholeSourceBanks {ν : Type*} (lProbe : Filter ν) (probe : Bool → ν → ℝ)
+    (G : D10ActualStoppedContour)
+    (circle : Bool → ℝ) (kind : Bool → D8StoppedLipParent → D8StoppedContinuationDirection)
+    (H : ℂ → D8Row) (src : D8StoppedArcIndex G.E G.N G.R)
+    (Hp Hm : ℝ → D8Row) (Δ : ℝ → D8JumpMatrix) : Prop :=
+  let A := d10StoppedSource G.E G.N G.R src
+  MemLp Hp 2 (volume.restrict A.support) ∧ MemLp Hm 2 (volume.restrict A.support) ∧
+  ∀ᵐ s ∂(volume : Measure ℝ).restrict A.support,
+    Hp s = d8RowMul (Hm s) (1+Δ s) ∧
+    Tendsto (fun v => H (d10StoppedProbe circle kind 1 (probe true v) src s))
+      lProbe (𝓝 (Hp s)) ∧
+    Tendsto (fun v => H (d10StoppedProbe circle kind (-1) (probe false v) src s))
+      lProbe (𝓝 (Hm s))
+
 /-- Construct the physical calendar and the actual sorted square atlas together
 with the whole-support middle receipts on exactly its native sources. -/
 theorem firstMode_actual_growing_atlas_with_middle_bank_receipts
@@ -122,24 +138,17 @@ theorem firstMode_actual_growing_atlas_with_middle_bank_receipts
         D8StoppedSquareBandNativeCover (n:=n) P circle kind Hminus Δ pole k) ∧
       ∀ (right : Bool) (splice : Option Bool)
         (child : Fin (J.contour.R right (Sum.inr splice)).cells.count),
-      let G := J.contour
       let src : D8StoppedArcIndex E M Rs := ⟨Sum.inr (right,Sum.inr splice),child⟩
-      let A := A src
+      let pt := (d10StoppedSource E M Rs src).point
       let ell := upperVerticalGConstant (par 0) u h R lam ε
-      let H := firstModeStoppedH G q p (par 0) (par 1) u h R lam d ε (ε^8) χ c ell
+      let H := firstModeStoppedH J.contour q p (par 0) (par 1) u h R lam d ε (ε^8) χ c ell
       let Raw := firstModeLipRawRow q p (par 0) (par 1) u h R lam d ε χ c ell
       let tagW := if right then some false else none
       let tagE := if right then none else some true
-      MemLp (fun s => Raw tagW (A.point s)) 2 (volume.restrict A.support) ∧
-      MemLp (fun s => Raw tagE (A.point s)) 2 (volume.restrict A.support) ∧
-      (∀ᵐ s ∂(volume : Measure ℝ).restrict A.support, let w := A.point s
-        let Δ := firstModeLensDelta (q:ℝ) (par 0) (par 1) d χ w
-          (phaseWithRoot (par 0) u h R lam ε w (curvedRoot (par 0) (par 1) χ w))
-        Raw tagW w = d8RowMul (Raw tagE w) (1+Δ) ∧
-        Tendsto (fun v => H (d10StoppedProbe circle (fun _ => d8StoppedLipParent_direction)
-          1 (probe true v) src s)) lProbe (𝓝 (Raw tagW w)) ∧
-        Tendsto (fun v => H (d10StoppedProbe circle (fun _ => d8StoppedLipParent_direction)
-          (-1) (probe false v) src s)) lProbe (𝓝 (Raw tagE w))) := by
+      FirstModeWholeSourceBanks lProbe probe J.contour circle (fun _ => d8StoppedLipParent_direction)
+        H src (fun s => Raw tagW (pt s)) (fun s => Raw tagE (pt s))
+        (fun s => firstModeLensDelta (q:ℝ) (par 0) (par 1) d χ (pt s)
+          (phaseWithRoot (par 0) u h R lam ε (pt s) (curvedRoot (par 0) (par 1) χ (pt s)))) := by
 
   intro E M Rs D b χ Native Par C carrier A y
   obtain ⟨marks,h0,hSeam,hEdges,hRay,hCircle,hContact,hOld,hAxis,hEnd,hProfile,hTail⟩ :=
@@ -152,7 +161,9 @@ theorem firstMode_actual_growing_atlas_with_middle_bank_receipts
     hDepth hρ' c hTube hRad hCont HS hd hu hh hR hS hCross ha hb₂ hDegree hCentralL hCentralU
     hI marks
   refine ⟨marks,h0,hSeam,hEdges,hRay,hCircle,hContact,hOld,hAxis,hEnd,hProfile,?_⟩
-  filter_upwards [hTail,hBanks] with T hT hB
+  refine (hTail.and hBanks).mono ?_
+  intro T hBoth
+  obtain ⟨hT,hB⟩ := hBoth
   intro n Y hLeft hRight hStrict hRange
   obtain ⟨band,hBand,rows,P,ord,hLabel,hCoord,lb,ub,inv,hFrag,hTrim,hRegular,hCover⟩ :=
     hT Y hLeft hRight hStrict hRange

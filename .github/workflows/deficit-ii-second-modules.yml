@@ -16,7 +16,7 @@ jobs:
         include:
           - lane: B436 actual growing atlas with literal middle traces
             module: Nuttall.DeficitIIFirstModeGrowingAtlasWithMiddleBankReceipts
-            declarations: Nuttall.DeficitII.firstMode_actual_growing_atlas_with_middle_bank_receipts
+            declarations: Nuttall.DeficitII.FirstModeWholeSourceBanks Nuttall.DeficitII.firstMode_actual_growing_atlas_with_middle_bank_receipts
 
     steps:
       - uses: actions/checkout@v4
