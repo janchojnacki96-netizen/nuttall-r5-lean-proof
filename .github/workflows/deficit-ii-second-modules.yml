@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B442 ray bank canonical source transport
-            module: Nuttall.DeficitIIFirstModeRaySequenceBankPairOfCanonical
-            declarations: Nuttall.DeficitII.firstMode_native_ray_bank_pair_of_canonical
-          - lane: B443 same full atlas lip jump
-            module: Nuttall.DeficitIIFirstModeNativeBankPairLipJump
-            declarations: Nuttall.DeficitII.firstMode_native_bank_pair_lip_jump
+          - lane: B444 shared actual circle sequence banks
+            module: Nuttall.DeficitIIFirstModeCircleSequenceBankPair
+            declarations: Nuttall.DeficitII.firstMode_native_circle_sequence_pair_of_coordinate_banks
 
     steps:
       - uses: actions/checkout@v4
