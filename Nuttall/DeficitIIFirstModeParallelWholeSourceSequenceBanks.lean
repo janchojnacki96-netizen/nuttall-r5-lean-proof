@@ -84,7 +84,8 @@ theorem firstMode_refined_parallel_whole_source_sequence_banks
     first | exact hFinite.measure_zero _ | exact hFinite.countable.measure_zero _
   have hAway₀ : ∀ᵐ s ∂(volume : Measure ℝ), s ∉ bad := by
     rw [ae_iff]
-    simpa only [not_not] using hZero
+    have heq : {a : ℝ | a ∈ bad} = bad := Set.ext (fun _ => Iff.rfl)
+    simpa only [not_not,heq] using hZero
   have hAway : ∀ᵐ s ∂μ, s ∉ bad :=
     (ae_restrict_iff' A.support_measurable).mpr (hAway₀.mono fun _ h _ => h)
   have hSupp : ∀ᵐ s ∂μ, s ∈ A.support := ae_restrict_mem A.support_measurable
