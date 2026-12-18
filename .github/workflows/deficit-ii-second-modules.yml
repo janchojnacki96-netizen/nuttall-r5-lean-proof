@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B438 whole source family by literal native labels
-            module: Nuttall.DeficitIIFirstModeNativeSequenceBankFamilyCases
-            declarations: Nuttall.DeficitII.FirstModeNativeSequenceBankPair Nuttall.DeficitII.firstMode_native_sequence_bank_family_of_physical_cases
+          - lane: B439 exact native jump family
+            module: Nuttall.DeficitIIFirstModePhysicalNativeJumpFamily
+            declarations: Nuttall.DeficitII.firstModePhysicalNativeJumpFamily Nuttall.DeficitII.firstMode_physical_native_jump_family_ray
+          - lane: B440 square assembly with absolute integrability
+            module: Nuttall.DeficitIIFirstModeSquareBandOfWholeNativeBanks
+            declarations: Nuttall.DeficitII.firstMode_square_band_receipts_of_whole_native_banks
 
     steps:
       - uses: actions/checkout@v4
