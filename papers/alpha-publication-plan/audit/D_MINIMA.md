@@ -98,3 +98,7 @@ Duże piony mają niezależną osłonę pełnej sumy; dla późniejszych specjal
 ### G06 · rzeczywista skala przy końcu łuku
 
 Na dwóch zwartych łącznikach i podniesionej części można utrzymać −κR po wydzieleniu skończenie wielu małych wag, nie deformując całego szeregu ponad płaszczyznę zbieżności. Osłonę odniesienia (19) odtworzono na skończonej drodze, z końcami i stykiem; niezerowość wynika z małej normy skoku, bez zakładania znaku mianownika. Przy h=1−X→0 zachodzi dokładnie v_X=atanh(h), α_X=π/2−arcsin(h); wyraz kontaktowy jest −[1+S−(π/2)(1−k)(1−θ)]h+O(h²). Dla ustalonej niskiej wagi h≈1/log q. Osłona na skali −κq/log q nie wynika więc z kontaktu: skala członu głównego to q/(log q)². Potrzeba błędu o(εh) albo osobnej osłony warstwy, bo nieuszczegółowiony O(ε²) może mieć ten sam rząd. Nie ma kontrprzykładu do zaniku pełnej wariacji; (12) jeszcze niezamknięta.
+
+### G06 · osłona końca wspólnej drogi
+
+Zgłoszono osłonę warstwy X→1 ze stratą exp(−cq/(log q)²) zamiast exp(−κq/log q), bez osobnych siodeł dla najmniejszych n. Dodatkowy wykładnik niskich wag kontrolowany na wspólnej drodze pierwszej wagi, z sumowalnymi e^−D_n i wielomianowymi prefaktorami. Przed przyjęciem G06 trzeba sprawdzić jednorazowe złożenie tej osłony z dokładną resztą odcięcia (17), wszystkimi innymi składnikami i pełną wariacją bez podwójnego liczenia.

@@ -78,3 +78,7 @@ Na 0≤t≤t₀, n=m−1, V(x)=a₁exp(b₀x^k)−ν₁b₀x^k. Normalizujemy mi
 ### G04 · górny poziom
 
 Na m=ceil(max(X_b,X_J)+C) w zakresie XLVII: brzeg O(h⁶), model ostatniej wagi ma zapas c h², reszta o(h²); znak odniesienia przenosi się z zewnętrznego dodatniego testu przez ciągłość i niezerowość przy stałym indeksie regularizacji. Pokrycie wszystkich p≤r i t≥0 korzysta poza osłoną wewnętrzną z małych rozmiarów i dalekiego ogona CCXXXIV, nie z ekstrapolacji CCXXXVII. Dopełnić porównanie z dolnym świadkiem oraz jednoznaczność punktu przejścia, remis i szerokość okna (47.1), (47.7). A01: algebraiczny znak poprawki ujemny; przeniesienie z profilu na minimum na dodatnim brzegu niezatwierdzone.
+
+### H04-R · niezależna recenzja rzeczywistej redukcji
+
+Dla skończonej klasy XXXIV §1 i ustalonego 0<α<1 odtworzono ścisłe znaki dla p≤η_f m, jednostajnie po t≥0, oraz ogon. Na małym złożonym łuku przy dodatnim siodle oba łączniki zostają w osłonie, bez przesuwania końca v=0; osłona Gaussa na wspólnym dysku uzasadnia brak zer i estymaty Cauchy’ego. Dla b<1 zachodzi A(t)≥e^−2(m−1), więc działa ogon. Nie rozstrzyga to wnętrza (34.2), nieskończonych szeregów ani jednostajności po α.

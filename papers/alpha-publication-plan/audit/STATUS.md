@@ -42,7 +42,7 @@
 | N03 · Deficyt I | E | C | VERIFIED |
 | N04 · Deficyt II | E | C | VERIFIED |
 | N06 · Pas asymptotyczny | E | C | VERIFIED |
-| S01 · Certyfikaty | E | C | REVIEW |
+| S01 · Certyfikaty | E | C | VERIFIED |
 | S02 · Duże rzędy | E | C | OPEN |
 | S03 · Inne wykładniki | E | C | OPEN |
 | E01 · Zgodność redakcyjna | Koordynator | – | IN PROGRESS |
@@ -75,3 +75,5 @@
 19:31 CET: **20/42.** D03 ukończone przez lekturę pięciu przypiętych źródeł. T02: przekazano do niezależnej oceny replikę źródłowych osłon II §4(2) i złożenie obu stron. G04: uzyskano argument górny w zakresie XLVII, do porównania z dolnym świadkiem oraz rachunkiem przejścia. G06: osobne osłony ogonów, nadal bez pełnego sklejenia konturów.
 
 19:54 CET: **20/42.** W T02 niezależnie odtworzono 91 współczynników, osłonę II §4(2) i pełny sygnał theta; pozostają I §7(8) na całym kompakcie oraz transfer osłony operatorowej do transformaty. T03: wykazano ujemny znak lokalnie przy zerze, nie asymptotykę. G06: zawężono brak do warstwy końcowej. D02: wykonano niezależny certyfikat r=23, nie pełne 1024. S01: nadal trwa końcowa część VI.
+
+20:11 CET: **21/42.** S01 zweryfikowane dla 1≤r≤81: 73 zgodne minima, trzy różnice +1 i pięć −1. Dodanie trzeciego składnika przywraca minimum pełnej sumy w każdym z ośmiu wyjątków. Nie jest to wynik asymptotyczny. H04-R sprawdzone niezależnie dla skończonej klasy 0<α<1, nie pełne (34.2). T02, T03 i G06 zachowują jawne analityczne zależności.

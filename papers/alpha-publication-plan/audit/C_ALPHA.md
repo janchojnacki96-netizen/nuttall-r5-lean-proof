@@ -72,3 +72,9 @@ Drugi przebieg odtworzył wszystkie 91 wymiernych współczynników Bernsteina, 
 ### T03 · pierwszy świadek lokalny i próg
 
 Dla ustalonego 1/2<α<1 planowana skala Δ_α=−(2/α+o(1))r/(log r log log r). Ujemny T_{3,0}(t) blisko zera wynika z pierwszej ułamkowej potęgi t^{2α} z ujemnym współczynnikiem, po Φ′(0)=0 i Φ″(0)<0. Analiza znaku skoku i maksimum odtwarza skalę s≈ε/log(1/ε), ale nie wystarcza do kontroli wszystkich rozmiarów i całej półosi. Pierwsze konkretne wejście do domknięcia: (36.8) jednostajnie na konturze i rurce, także na pionach, potem odwracalność i pochodne jądra (36.9), transfer (37.1) i (38.6).
+
+### T02–T03 · kolejne redukcje po recenzji
+
+T02: odtworzono algebraiczne normy → (T02.10) → F13 i zachowanie −h₀ log 2. Brakuje jednostajnego (U) dla współczynników B_i, D_i i pochodnych H+ na pełnym T=A^{1/5}, nie tylko T=64(log A)², oraz osłony wzrostu (7.1) na powiększonym prostokącie dla budowy aproksymanty. I §7(8) pozostaje oddzielną repliką.
+
+T03: (36.8) odtworzono w krytycznej skali z geometrią XIX §2, kontrolą pionów, rurki i zbieżności pełnej thety. Przy zastosowaniu XXIII.1–2, na tej samej macierzy i odcięciu otrzymano nieosobliwość odniesienia oraz K_q(u,u)=−(1+o(1))/u². Następny krok to dokładny transfer XXXVII (37.1), dwie deformacje i wariacja reszty, następnie znaki w (38.6).
