@@ -16,7 +16,8 @@ private theorem continuous_physical_row_mul_one_add :
   have hr (k : Fin 2) : Continuous (fun p : D8Row × D8JumpMatrix => p.1 k) :=
     ((continuous_apply k).comp (PiLp.continuous_ofLp 2 (fun _ : Fin 2 => ℂ))).comp continuous_fst
   have hm (k : Fin 2) : Continuous (fun p : D8Row × D8JumpMatrix => (1+p.2) k j) :=
-    ((continuous_apply j).comp (continuous_apply k)).comp (continuous_const.add continuous_snd)
+    (show Continuous (fun p : D8Row × D8JumpMatrix => (1:D8JumpMatrix)+p.2) from
+      continuous_const.add continuous_snd).matrix_elem k j
   exact ((hr 0).mul (hm 0)).add ((hr 1).mul (hm 1)) |>.congr (by
     intro x
     simp [d8RowMul,Matrix.vecMul_apply_eq_sum,Fin.sum_univ_two])
@@ -44,13 +45,13 @@ theorem sequence_bank_pair {G : D10ActualStoppedContour} {q ρ : ℝ} {A : Set �
   let b := max B 0
   let c := Real.sqrt 2*(‖(1:D8JumpMatrix)‖+b)
   have hMajor : MemLp (fun s => c*‖D.Hminus i s‖) 2 μ := by
-    simpa only [smul_eq_mul] using (D.hFin i).norm.const_smul c
+    simpa only [Pi.smul_apply,smul_eq_mul] using (D.hFin i).norm.const_smul c
   have hp : MemLp (D.Hplus i) 2 μ := by
     apply hMajor.mono' hM
     filter_upwards [hJ,hB i] with s hJs hBs
     rw [hJs]
     apply d8_row_mul_norm_le_of_bound
-    exact (norm_add_le _ _).trans (add_le_add_left (hBs.trans (le_max_left _ _)) _)
+    exact (norm_add_le _ _).trans (add_le_add le_rfl (hBs.trans (le_max_left _ _)))
   have hP := ae_all_iff.mpr (D.hPlus i)
   have hN := ae_all_iff.mpr (D.hMinus i)
   refine ⟨hp,D.hFin i,?_⟩
@@ -62,4 +63,5 @@ theorem sequence_bank_pair {G : D10ActualStoppedContour} {q ρ : ℝ} {A : Set �
       (tendsto_pi_nhds.mpr hn)
 
 end FirstModeAugmentedD9Data
+end
 end Nuttall.DeficitII

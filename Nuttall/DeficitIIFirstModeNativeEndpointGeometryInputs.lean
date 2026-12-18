@@ -3,7 +3,7 @@ import Nuttall.DeficitID10ActualNativeGeometryContour
 
 namespace Nuttall.DeficitII
 open Complex Set Nuttall.DeficitI TruncatedDeformation CurvedRoot LensCommonCollar
-open LensHorizontalOverlap LensEndpointActualLift RightStripBoundary LensPhysicalOrientation
+open LensHorizontalOverlap LensEndpointActualLift RightStripBoundary LensPhysicalOrientation LensEndpointAngles
 noncomputable section
 set_option autoImplicit false
 
