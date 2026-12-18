@@ -51,8 +51,8 @@ structure FirstModePhysicalSquareFrame
     ∀ j, ((A j).support ∩ (fun s => ((A j).point s).im) ⁻¹' Set.range Y).Finite
   fragment :
     let A := d10StoppedSource G.E G.N G.R
-    let y := fun j s => ((A j).point s).im
-      (∀ i e j, P.label i e = Sum.inl j →
+    let y := fun j s => ((A j).point s).im;
+    (∀ i e j, P.label i e = Sum.inl j →
         (StrictMonoOn (y j) (Icc (lb i e) (ub i e)) ∨ StrictAntiOn (y j) (Icc (lb i e) (ub i e))) ∧
         (∀ s ∈ Ioo (lb i e) (ub i e), HasDerivAt (A j).point ((A j).tangent s) s) ∧
         ContinuousOn (fun s => ((A j).tangent s).im) (Ioo (lb i e) (ub i e)) ∧

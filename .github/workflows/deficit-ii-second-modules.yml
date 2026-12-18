@@ -14,6 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - lane: B472 actual physical square frames
+            module: Nuttall.DeficitIIFirstModeActualGrowingSquareFrames
+            declarations: Nuttall.DeficitII.firstMode_actual_growing_square_frames
+          - lane: B473 native representation from physical frames
+            module: Nuttall.DeficitIIFirstModeRepresentationOfPhysicalFrames
+            declarations: Nuttall.DeficitII.firstMode_hRep_of_physical_square_frames
           - lane: B480 actual framed auxiliary edges
             module: Nuttall.DeficitIIFirstModePhysicalSquareFrameAuxiliary
             declarations: Nuttall.DeficitII.firstMode_actual_square_frame_auxiliary_ordinary
