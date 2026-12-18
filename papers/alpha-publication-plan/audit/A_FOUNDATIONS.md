@@ -155,3 +155,7 @@ Przy j≤m+D₀ uzyskano h≥ε na karcie siodłowej i sprawdzono warunek obcię
 ### G03 · kandydat na osłonę operatorową XL §3
 
 Dopasowanie na dyskach b¹² i spadek na wyjściu dają skalę (qb¹⁸)⁻¹; zaproponowana norma operatora Cauchy’ego to O(b⁻²⁴), co wystarczyłoby, bo qb⁴⁸→∞ w rozpatrywanym reżimie. Na odciętej drodze skok jest górnotrójkątny: po sprzężeniu przez N dokładnie anihiluje N(s)e₁. W równaniu Cauchy’ego pierwszej kolumny można więc zastąpić N(w)e₁ przez [N(w)−N(s)]e₁, lokalnie usuwając osobliwość przy obcięciu. Nie przenosi się tego na obie kolumny. Pełna osłona pozostaje otwarta do niezależnej kontroli operatorów między stykającymi się fragmentami na dwóch skalach, ze zgodnymi bankami i orientacją; sama odległość od K w odciętej części nie daje tej kontroli.
+
+### G03 · weryfikacja pierwszego styku
+
+W lokalnej karcie Airy’ego po przeskalowaniu fizycznego promienia (rzędu b^(35/3)) kąt okrąg–wyjście wynosi π/2+O(b^(32/3)). Odległość dwóch lokalnych punktów jest ≥c(s+t), gdzie s,t są odległościami wzdłuż ich gałęzi od styku. Po wspólnym skalowaniu zmiennej z czynnikami pierwiastkowymi dla norm L², blok krzyżowy jest ograniczony przez jądro 1/(s+t). Test Schura z wagą s^(−1/2) daje π i nie zależy od b; znak orientacji nie wpływa na normę. Brzeg soczewki i wyjście są także kątowo oddzielone w tej samej karcie. To nie dowodzi globalnej normy O(b⁻²⁴): trzeba oszacować pary niesąsiednie także po wyjściu ze wspólnej karty i w przejściu Mb≤|w−a|≤η.
