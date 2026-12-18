@@ -102,3 +102,11 @@ Na wysokiej lewej drodze amplituda jest rozdzielona przed deformacją; nieskońc
 ### A01 · które o(β²) jest niezbędne
 
 Przy wejściach (101.2), XCIII (93.4) i normie J rozwinięcie (188.2) rozdziela błąd aproksymacji o(β²) od wkładu mieszanego O(||J||·(β|1+Z|+β²)), bez odwracania potencjalnie osobliwego bloku końców. Para wpisów mieszanych kosztuje O(β), z dodatkowym kofaktorem rzędu |1+Z|+β; dwie pary kosztują O(β²). Dla ||J||=O(1) i |1+Z|≥Kβ względny błąd wobec |1+Z|² można zmniejszyć dużym K. Przy |1+Z|=o(β) potrzeba osobnej małości normy J; ||J||≤C exp(−cA) przy dużym ustalonym A daje dowolnie mały ułamek β², nie dosłowne o(β²). Pierwszy brak: jednostajna osłona normy na powiększonych dyskach po zamrożeniu rzeczywistych prostokątów (CLXXVII §3 / CLXXXVII §3) i jawne ilościowe użycie (101.2). Sam profil rzeczywisty nie ogranicza normy analitycznej.
+
+### B01 · rozdzielenie przy jawnym zapasie
+
+Na oknie θ∈[T⁻⁶,2T⁻⁶], z jednostajnej osłony wartości η oraz −P_E≥cU, każdy prosty rzeczywisty próg odchyla się od kandydata skalarnego z θ=0 o najwyżej C(η+T⁻⁴(log T)²)/U. Gdy różnica czołowych kandydatów jest większa niż czterokrotność maksymalnego błędu, zwycięzca pozostaje jednoznaczny przez całe okno. Dla η=T^(−1+o(1)) wystarcza odstęp T^(−β), 0<β<1; błąd zaokrąglenia q rzędu T/r jest wtedy mniejszy. To nie daje dokładnego minimum ani znaku minorów. Przy arbitralnie małych odstępach potrzebne osłony mieszanych pochodnych, liczone przy stałym fizycznym θ (∂logρ|θ = ∂logρ|z − 2z∂z) oraz dla ruchomego q(E). (190.1) o koszcie grupy pierwotnej nie przenosi się automatycznie na później wydzielone części.
+
+### A01 · doprecyzowanie wyboru promieni w CLXXXVII §3
+
+Do osłony o(Ra_j) nie wystarcza błąd o(R), gdy a_j→0. Dla ustalonego j wybieramy dodatni a_j poniżej ograniczenia geometrycznego, następnie dostatecznie wysokie odcięcie q, by E_(q,j)/(Ra_j)≤1/j, Ta_j≥j, i dopiero zwiększamy j. Składnik q/T² dzieli się przez Ra_j do 1/(Ta_j). Wspólne boki porównuje się po dokładnej homologii pod holomorficznymi funkcjonałami, nie za pomocą wariacji dwóch różnych podpór. Warunkowo na lokalnych osłonach CXXII/CLXXVII odzyskano normę wewnętrzną. Wciąż trzeba skontrolować (101.2) i XCIII na faktycznych większych dyskach końcowych i wszystkie miary zewnętrzne: błąd Cβ² o niekontrolowanej stałej może odwrócić znak główny −β² w przypadku małej normy J.
