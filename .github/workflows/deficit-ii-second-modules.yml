@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B451 fixed-square Cauchy formula
-            module: Nuttall.DeficitIIFirstModeFixedSquareCauchyOfWholeNativeBanks
-            declarations: Nuttall.DeficitII.firstMode_fixed_square_cauchy_of_whole_native_banks
-          - lane: B452 actual full square vertical lines
-            module: Nuttall.DeficitIIFirstModePhysicalSquareWallContinuity
-            declarations: Nuttall.DeficitII.firstModeStoppedH_eventually_continuous_on_square_vertical_lines Nuttall.DeficitII.firstModeStoppedH_eventually_continuous_on_square_walls
+          - lane: B453 actual native lip jump measurable
+            module: Nuttall.DeficitIIFirstModePhysicalNativeLipJumpMeasurable
+            declarations: Nuttall.DeficitII.firstMode_physical_native_lip_jump_measurable_of_tube
 
     steps:
       - uses: actions/checkout@v4
