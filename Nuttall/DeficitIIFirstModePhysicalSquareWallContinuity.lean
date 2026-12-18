@@ -20,10 +20,10 @@ noncomputable section
 
 set_option autoImplicit false
 
-/-- Both vertical walls of each sufficiently large physical square
+/-- Both entire vertical lines of each sufficiently large physical square
 are in the outer analytic row, including their real points. The
 original rays, located at re=a, are never used as target points. -/
-theorem firstModeStoppedH_eventually_continuous_on_square_walls
+theorem firstModeStoppedH_eventually_continuous_on_square_vertical_lines
     (G : D10ActualStoppedContour)
     {q p : ℕ}
     {a b u h R lam d ε Xr L η B K δ Kmax : ℝ}
@@ -57,7 +57,7 @@ theorem firstModeStoppedH_eventually_continuous_on_square_walls
           |d8ActualStoppedLensMiddleAbscissa
             G.E G.Q (ε^8) χ bank y-χ y| ≤
               (max (G.Q.c₁/G.Q.m) 1)*ε^8)
-    : ∀ᶠ T : ℝ in atTop, ∀ t ∈ Icc (-T) T, ∀ j : Fin 2,
+    : ∀ᶠ T : ℝ in atTop, ∀ (t : ℝ) (j : Fin 2),
       let H := fun z => (firstModeStoppedH G q p a b u h R lam d ε (ε^8) χ c ell z).ofLp j
       ContinuousAt H (cartPoint (-T) t) ∧ ContinuousAt H (cartPoint T t) := by
   let Λ := max 1 (max (G.Q.V*(2*G.Q.C₁)) (G.Q.c₁/G.Q.m))
@@ -86,7 +86,7 @@ theorem firstModeStoppedH_eventually_continuous_on_square_walls
   let M := max r₀ (max B₀ (max (B₁ false) (B₁ true)))
   filter_upwards [eventually_gt_atTop M,eventually_gt_atTop (Kmax+1),
     eventually_gt_atTop (|a|+1),eventually_ge_atTop (1:ℝ)] with T hT hCut hRay hPos
-  intro t ht j H
+  intro t j H
   have hWall (x : ℝ) (hx : |x|=T) : ContinuousAt H (cartPoint x t) := by
     let w := cartPoint x t
     have hn := Complex.abs_re_le_norm w
@@ -124,6 +124,49 @@ theorem firstModeStoppedH_eventually_continuous_on_square_walls
     exact (firstModeStoppedH_outer_none_analyticAt G HS c ell hI hoff hG hDisk hLabel j).continuousAt
   exact ⟨hWall (-T) (by rw [abs_neg,abs_of_nonneg (by linarith)]),
     hWall T (abs_of_nonneg (by linarith))⟩
+
+/-- Restrict the entire vertical lines to the two walls of the square. -/
+theorem firstModeStoppedH_eventually_continuous_on_square_walls
+    (G : D10ActualStoppedContour)
+    {q p : ℕ}
+    {a b u h R lam d ε Xr L η B K δ Kmax : ℝ}
+    {χ : ℝ → ℝ} {U V W : Set ℂ}
+    (c : Fin p → ℂ) (ell : ℂ)
+    (hu : 0 < u) (hh : 0 < h) (hb₂ : b^2=4*u*h) (hp : (q:ℝ)*lam = (p:ℝ))
+    (hI : Integrable (firstModeSourceDensity q p a b d ε χ c))
+    (F₁ F₂ Z₁ : Bool → ℂ → ℂ)
+    (C : ∀ tip : Bool,
+      Chart G.Q (G.E tip).chart.tip
+        (G.F tip) (F₁ tip) (F₂ tip)
+        (G.E tip).chart.Z (Z₁ tip)
+        (sideSign tip))
+    (hρ : 0 < ε^8)
+    (hSmall : 2*G.Q.c₁ ≤ G.Q.C₁)
+    (hAxis : ∀ (tip : Bool) t,
+      t ∈ Icc 0 G.Q.S →
+        (G.E tip).chart.Z (-(t:ℂ)) ∈
+          curvedCut b χ)
+    (HK : PhysicalCutGeometry
+      a δ Kmax (curvedCut b χ))
+    (HS : SzegoLocalTubeData
+      a b Xr L η B K χ (deriv χ)
+      (firstModeLog d) U V W)
+    (hMid :
+      ∀ y ∈ Icc
+        (d8ActualStoppedLensSeam G.E G.Q false)
+        (d8ActualStoppedLensSeam G.E G.Q true),
+        y ∈ Icc (-b) b ∧
+        ∀ bank : Bool,
+          |d8ActualStoppedLensMiddleAbscissa
+            G.E G.Q (ε^8) χ bank y-χ y| ≤
+              (max (G.Q.c₁/G.Q.m) 1)*ε^8)
+    : ∀ᶠ T : ℝ in atTop, ∀ t ∈ Icc (-T) T, ∀ j : Fin 2,
+      let H := fun z => (firstModeStoppedH G q p a b u h R lam d ε (ε^8) χ c ell z).ofLp j
+      ContinuousAt H (cartPoint (-T) t) ∧ ContinuousAt H (cartPoint T t) := by
+  filter_upwards [firstModeStoppedH_eventually_continuous_on_square_vertical_lines G c ell hu hh hb₂ hp hI F₁ F₂ Z₁ C hρ hSmall hAxis HK HS hMid]
+    with T hT
+  intro t _ j
+  exact hT t j
 
 end
 end Nuttall.DeficitII

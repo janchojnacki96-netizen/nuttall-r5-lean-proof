@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B450 finite lip forcing of actual jump
-            module: Nuttall.DeficitIIFirstModePhysicalNativeLipForcing
-            declarations: Nuttall.DeficitII.firstMode_physical_native_lip_forcing
+          - lane: B451 fixed-square Cauchy formula
+            module: Nuttall.DeficitIIFirstModeFixedSquareCauchyOfWholeNativeBanks
+            declarations: Nuttall.DeficitII.firstMode_fixed_square_cauchy_of_whole_native_banks
+          - lane: B452 actual full square vertical lines
+            module: Nuttall.DeficitIIFirstModePhysicalSquareWallContinuity
+            declarations: Nuttall.DeficitII.firstModeStoppedH_eventually_continuous_on_square_vertical_lines Nuttall.DeficitII.firstModeStoppedH_eventually_continuous_on_square_walls
 
     steps:
       - uses: actions/checkout@v4
