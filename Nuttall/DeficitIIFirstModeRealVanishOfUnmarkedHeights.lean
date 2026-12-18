@@ -30,14 +30,17 @@ theorem firstMode_real_vanish_of_off_marked_heights
   let M := (marks.erase 0 : Finset ℝ)
   have hO : IsOpen ((M : Set ℝ)ᶜ) := M.finite_toSet.isClosed.isOpen_compl
   have h0 : (0:ℝ) ∈ (M : Set ℝ)ᶜ := by simp [M]
+  have hN : ∀ᶠ t : ℝ in 𝓝 (0:ℝ), t ∈ (M : Set ℝ)ᶜ := hO.mem_nhds h0
   have hn : ∀ᶠ t : ℝ in 𝓝[>] (0:ℝ), t ∉ (M : Set ℝ) :=
-    (hO.mem_nhds h0).filter_mono nhdsWithin_le_nhds
+    hN.filter_mono nhdsWithin_le_nhds
   have hp : ∀ᶠ t : ℝ in 𝓝[>] (0:ℝ), 0 < t := self_mem_nhdsWithin
   have hZ : (fun t : ℝ => H (w t)) =ᶠ[𝓝[>] (0:ℝ)] (fun _ => (0:D8Row)) := by
     filter_upwards [hFavoid,hn,hp] with t ht htM ht0
     exact hZero (w t) ht (fun h => htM (by
       change t ∈ marks.erase 0
-      exact Finset.mem_erase.mpr ⟨ht0.ne',by simpa only [hwi] using h⟩))
+      have htM' : (w t).im ∈ marks := h
+      rw [hwi] at htM'
+      exact Finset.mem_erase.mpr ⟨ht0.ne',htM'⟩))
   exact tendsto_nhds_unique (hC.tendsto.comp hlim) (tendsto_const_nhds.congr' hZ.symm)
 
 end

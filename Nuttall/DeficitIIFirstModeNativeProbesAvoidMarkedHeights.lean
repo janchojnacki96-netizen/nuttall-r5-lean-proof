@@ -44,14 +44,13 @@ theorem firstMode_native_probes_avoid_marked_height_extension
   let g := fun v : ℝ => (d10StoppedProbe circle kind τ v i s).im
   have hg : Continuous g := by
     unfold g d10StoppedProbe
-    unfold openedLipPhysicalNormal
     fun_prop
   have hg₀ : g 0 = ((A i).point s).im := by
-    simp [g,d10StoppedProbe,openedLipPhysicalNormal,A]
+    simp [g,d10StoppedProbe,A]
   have hO : IsOpen ((marks : Set ℝ)ᶜ) := marks.finite_toSet.isClosed.isOpen_compl
   have hNear : ∀ᶠ v in 𝓝[>] (0:ℝ), g v ∉ (marks : Set ℝ) :=
     (hg.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).eventually
-      (hO.mem_nhds (by simpa only [hg₀] using hMark))
+      (hO.mem_nhds (by simpa only [hg₀,Set.mem_compl_iff] using hMark))
   filter_upwards [hNear,hP τ hτ] with v hv hF
   exact fun h => h.elim hF hv
 

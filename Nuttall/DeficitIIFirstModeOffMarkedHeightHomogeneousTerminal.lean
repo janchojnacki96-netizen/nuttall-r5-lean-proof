@@ -59,4 +59,5 @@ theorem det_ne_zero_of_vanish_off_marked_heights
   exact ⟨fun h => h hz,hrow.2⟩
 
 end FirstModeRankInput
+end
 end Nuttall.DeficitII

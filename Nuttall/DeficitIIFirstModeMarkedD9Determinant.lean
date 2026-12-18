@@ -50,4 +50,5 @@ theorem det_ne_zero_from_marked_d9_representation
       ((by norm_num : (0:ℝ) < 144).trans_le hd) hMid c hI
 
 end FirstModeRankInput
+end
 end Nuttall.DeficitII

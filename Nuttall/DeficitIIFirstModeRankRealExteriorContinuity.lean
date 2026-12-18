@@ -27,7 +27,7 @@ theorem stoppedH_eventually_continuous_on_real_exterior
     (c : Fin p → ℂ) (hI : Integrable (firstModeSourceDensity q p P.a P.b d ε P.χ c)) :
     ∀ᶠ x : ℝ in atTop, ContinuousAt (P.stoppedH c) (x:ℂ) := by
   have hA (j : Fin 2) := firstMode_stopped_far_analytic_real_off_source
-    (ρ:=ε^8) P.G HS P.hu P.hh hCross haPhys P.hb₂ P.hDegree c P.ell hI P.cutBound hMid j
+    (R:=P.R) (ρ:=ε^8) P.G HS P.hu P.hh hCross haPhys P.hb₂ P.hDegree c P.ell hI P.cutBound hMid j
   have hAll := Filter.eventually_all.mpr hA
   rw [← Metric.cobounded_eq_cocompact] at hAll
   obtain ⟨r,_,hFar⟩ := (Metric.hasBasis_cobounded_compl_ball (0:ℂ)).eventually_iff.mp hAll
@@ -49,4 +49,5 @@ theorem stoppedH_eventually_continuous_on_real_exterior
   exact (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℂ)).continuousAt.comp hc
 
 end FirstModeRankInput
+end
 end Nuttall.DeficitII

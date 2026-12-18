@@ -37,7 +37,7 @@ theorem firstMode_refined_augmented_carrier_closed
     exact isClosed_closure
   have hSrc := (physicalMomentPoint_isClosed_range hχ hEnds)
   have hL := (d8InternalAirySectorInterfaces_isCompact (D false) (hClip false)).isClosed
-  have hU := (d8InternalAirySectorInterfaces_isCompact (D true) (hClip true)).isClosed.measurableSet
+  have hU := (d8InternalAirySectorInterfaces_isCompact (D true) (hClip true)).isClosed
   exact (hNative.union hSrc).union (hL.union hU)
 
 
