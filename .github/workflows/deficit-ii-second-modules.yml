@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B486 actual framed endpoint edges
-            module: Nuttall.DeficitIIFirstModePhysicalSquareFrameEndpointOrdinary
-            declarations: Nuttall.DeficitII.firstMode_physical_square_frame_endpoint_ordinary
-          - lane: B488 actual rank via monomial transport
-            module: Nuttall.DeficitIIFirstModeRankOfActualGeometry
-            declarations: Nuttall.DeficitII.firstMode_rank_of_actual_geometry
+          - lane: C203 literal physical Szego first jet
+            module: Nuttall.DeficitIISzegoFactorJet
+            declarations: Nuttall.DeficitII.c203_exp_jet_error Nuttall.DeficitII.c203_literal_szego_factor_jet
 
     steps:
       - uses: actions/checkout@v4
