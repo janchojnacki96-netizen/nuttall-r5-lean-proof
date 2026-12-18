@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B495 physical native endpoint inputs on the same inverse
-            module: Nuttall.DeficitIIFirstModeNativeEndpointGeometryInputs
-            declarations: Nuttall.DeficitII.firstMode_actual_native_endpoint_geometry
+          - lane: C207 uniform physical CD comparison against log model
+            module: Nuttall.DeficitIICDLogModelError
+            declarations: Nuttall.DeficitII.c207_actual_cd_log_model_error
 
     steps:
       - uses: actions/checkout@v4
