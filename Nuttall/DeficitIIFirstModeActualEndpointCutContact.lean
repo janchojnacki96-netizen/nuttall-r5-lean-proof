@@ -35,8 +35,8 @@ theorem firstMode_actual_endpoint_cut_and_circle_contact
   intro tip
   obtain ⟨H₁,H₂⟩ := H tip
   constructor
-  · simpa only [hr] using H₁
-  · simpa only [hr, firstMode_actual_native_tip_eq J tip] using H₂
+  · simpa only [hr,G] using H₁
+  · simpa only [hr,G, firstMode_actual_native_tip_eq J tip] using H₂
 
 end
 end Nuttall.DeficitII

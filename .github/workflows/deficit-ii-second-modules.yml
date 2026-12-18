@@ -14,18 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B496 endpoint on explicit physical frame
-            module: Nuttall.DeficitIIFirstModeNativeEndpointOfExplicitFrame
-            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_endpoint_from_geometry
-          - lane: C213 physical Szego error scale
-            module: Nuttall.DeficitIICDPhysicalSzegoErrorScale
-            declarations: Nuttall.DeficitII.eventually_c213_physical_szego_error_scale
-          - lane: C214 physical saddle root cap
-            module: Nuttall.DeficitIICDPhysicalSaddleRootCap
-            declarations: Nuttall.DeficitII.c214_physical_saddle_root_cap
           - lane: B498 actual endpoint cut and circle contact
             module: Nuttall.DeficitIIFirstModeActualEndpointCutContact
             declarations: Nuttall.DeficitII.firstMode_actual_endpoint_cut_and_circle_contact
+          - lane: C214 physical saddle root cap
+            module: Nuttall.DeficitIICDPhysicalSaddleRootCap
+            declarations: Nuttall.DeficitII.c214_physical_saddle_root_cap
+          - lane: C215 both actual Szego value errors little-o
+            module: Nuttall.DeficitIICDPhysicalSzegoLittleO
+            declarations: Nuttall.DeficitII.eventually_c215_physical_szego_pair_littleO
 
     steps:
       - uses: actions/checkout@v4

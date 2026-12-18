@@ -65,7 +65,7 @@ theorem c214_physical_saddle_root_cap
         show conj w-B=conj (w-A) by rw [map_sub,hc],
         Complex.norm_conj,Complex.norm_conj,mul_comm]
       exact mul_le_mul hNear hFar (norm_nonneg _) (sq_nonneg _)
-  have hSq := congrArg (fun v : ℂ => ‖v‖) (curvedRoot_square ha hbottom)
+  have hSq := congrArg (fun v : ℂ => ‖v‖) (curvedRoot_square (χ := χ) ha hbottom)
   change ‖curvedRoot a b χ x ^ 2‖ = ‖(x-A)*(x-B)‖ at hSq
   rw [norm_pow,norm_mul] at hSq
   have hScale : 2*B₀+K^2 ≤ (2*B₀+K^2+1)^2 := by nlinarith only [sq_nonneg (2*B₀+K^2),hU]
