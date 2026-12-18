@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B476 D9 uses actual physical matrix
-            module: Nuttall.DeficitIIFirstModeD9DataOfActualGeometry
-            declarations: Nuttall.DeficitII.firstMode_d9_data_of_actual_geometry_and_banks
+          - lane: B477 normal probes from ae clearance
+            module: Nuttall.DeficitIIFirstModeAugmentedNormalProbes
+            declarations: Nuttall.DeficitII.firstMode_normal_probes_miss_larger_carrier_of_ae_clearance Nuttall.DeficitII.firstMode_normal_probes_miss_larger_carrier
+          - lane: B478 actual augmented probes without finite closure contacts
+            module: Nuttall.DeficitIIFirstModeAugmentedPhysicalProbes
+            declarations: Nuttall.DeficitII.firstMode_actual_augmented_normal_probes_of_ae_cut_clearance Nuttall.DeficitII.firstMode_actual_augmented_normal_probes
 
     steps:
       - uses: actions/checkout@v4
