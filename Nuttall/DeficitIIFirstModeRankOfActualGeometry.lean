@@ -65,7 +65,9 @@ def firstMode_rank_of_actual_geometry
   intro tip
   change (J.frame tip).E.chart.tip = _
   rw [(J.frame tip).center]
-  cases tip <;> simp [d8CircleCenter,cauchyD8CircleCenter,cartPoint,Complex.mul_re,Complex.mul_im]
+  cases tip <;> apply Complex.ext <;>
+    simp [d8CircleCenter,cauchyD8CircleCenter,cartPoint,Complex.add_re,
+      Complex.add_im,Complex.mul_re,Complex.mul_im]
 
 end
 end Nuttall.DeficitII

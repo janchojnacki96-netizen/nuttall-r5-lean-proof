@@ -17,6 +17,9 @@ jobs:
           - lane: B488 actual rank via monomial transport
             module: Nuttall.DeficitIIFirstModeRankOfActualGeometry
             declarations: Nuttall.DeficitII.firstMode_rank_of_actual_geometry
+          - lane: B490 exact physical endpoint ordinary callback
+            module: Nuttall.DeficitIIFirstModeActualSquareFrameEndpointOrdinary
+            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_endpoint_ordinary
 
     steps:
       - uses: actions/checkout@v4
