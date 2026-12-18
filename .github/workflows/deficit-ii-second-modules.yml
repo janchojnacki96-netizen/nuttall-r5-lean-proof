@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B497 literal representation on the unmarked physical set
-            module: Nuttall.DeficitIIFirstModeD9LiteralRepresentationOfFrames
-            declarations: Nuttall.DeficitII.firstMode_d9_literal_representation_of_physical_square_frames
+          - lane: C211 uniform half-gap on the physical tuning region
+            module: Nuttall.DeficitIICDUniformPhysicalSaddleGap
+            declarations: Nuttall.DeficitII.eventually_c211_physical_saddle_height_pair
 
     steps:
       - uses: actions/checkout@v4
