@@ -84,3 +84,9 @@ T03: (36.8) odtworzono w krytycznej skali z geometrią XIX §2, kontrolą pionó
 T02: zakończona niezależna replika I §7(8), patrz REPRODUCIBILITY. Na rosnącym czasie T=A^(1/5) potwierdzono rozmiar zmian parametrów, dopuszczalny zakres indeksów i pierwszorzędowe anulowanie w kontrakcji operatora (1−2δ_a/a+O(a⁻²)). Lokalna osłona krytycznego fragmentu aθ∈[1/10,π/(2√2)] nie daje globalnej (U). Do recenzji pozostaje ta sama nierówność fazowa G_θ≥(τ−1)f_θ(1/2)+κ/a² na pozostałych fragmentach III §§10–15 i etapu 70 §10, łącznie z legalnością pełnego theta i amplitudą na niezwartych drogach. (7.1) i F13 pozostają warunkowe.
 
 T03: na tym samym odcięciu XXXVI odtworzono orientację i rzeczywistą miarę skoku (37.1). W krytycznym zakresie Z≤(log q)^C, przy osłonach XXXVI i XXIII, dostajemy 1+(-1)^p Z_θ+O(q^(-1/12)), z górną osłoną Z_θ i zgodną wartością w zerze. Redukcja Fredholma kontroluje wyrazy ≥2 przez odejmowanie bliskich wierszy i wariację zewnętrzną. To nie ustala znaku mianownika: następne są XXXVIII §4 na całej półosi, θ→1 i obie strony całkowitego progu.
+
+### T02–T03 · osłony globalne i dokładny próg
+
+T02: w kontroli poza zakresem krytycznym aθ∈[1/10,y₀] odtworzono ścisłą fazę i legalność pełnej theta. Dla θ≥a^(-1/8) dostajemy wykładniczo duże Re X i silny zanik ogona; dla θ<a^(-1/8) wystarcza Re X≥c/a i osłona pełnej amplitudy O(a^(5/2)). Jej logarytm nie zużywa fazy rzędu m/a². Całe (U), F13 i (7.1) wymagają osobnej kontroli złączenia bloków w lemacie kontrakcji, nie tylko oszacowania na jednym bloku.
+
+T03: recenzja XXXVIII §4 odtwarza przeniesienie znaku od θ=1/2 do 0 przy nieosobliwości XX.2 oraz oba kierunki (38.7), w tym wybór nieparzystego p i kontrolę zaokrąglenia. Nadal nie traktować jako dowodu niezależnego od XXIII.1–2 na zbliżających się brzegach i wyjściach ani (34.2) na małych rozmiarach. Przy θ→1 rachunek s/ε→0 i qs→∞ nie zastępuje kontroli wysokich pionów.

@@ -106,3 +106,7 @@ Zgłoszono osłonę warstwy X→1 ze stratą exp(−cq/(log q)²) zamiast exp(�
 ### G06 · dokładny rozkład reszty i świadek warunkowy
 
 Przy tym samym interpolowanym odcięciu J_N, L[g]=A[g]+B[g]; A zawiera +J_N i B zawiera −J_N. Odniesienie to tylko A[h_1] na skończonej drodze; różnica z pierwotnym pionem jest osobnym ogonem, nie nowym J_N. Przy ustalonym θ_b>0 skok na krótkim brzegu koło zera znika dokładnie. Przeniesienie niskich A[h_n] poza K kosztuje O(qε⁵), do pochłonięcia przez stratę q/T² przy potwierdzonych osłonach końców. Brak: jawna homologia i ważona wariacja sumy B[h_n] dla log(4)/(3L)≤σ_n<σ₀ po odsunięciu od K. Warunkowo cały Fredholm daje przeciwny znak dla tych samych całkowitych p,m; jest to świadek dla krańca c₁, nie identyfikacja obu krańców lub wszystkich punktów skupienia.
+
+### G06 · osłona odcięcia niskich wag do kontroli krzyżowej
+
+Przy θ_b>0 i stałym X_c<1, dla każdego n osobno, deformacja całki z 0 do X_c przez x_c⁺ daje końcową całkę z x_c⁺ do X_c minus J_N. N-krotne całkowanie przez części kasuje dolne wyrazy dokładnie i pozostawia wyrazy w x_c⁺ oraz całkę z h_n^(N). Na dysku o promieniu εR_c, wewnątrz |Im z|<π/2, wspólna osłona |h_n|≤e^(-D_n). Zgłoszona osłona ważonej wariacji jest O(q^A exp(−κq/log q)) po sumie n. Pomocniczy ujemny odcinek daje zerowe momenty dla m−i−j≥2 na całym pierwotnym pionie, nie na jego połowach osobno. Nie włączać jeszcze jako bezwarunkowego świadectwa: sprawdzić fazę i łączenie pionów dla dosłownego mianownika, położenie względem K oraz cały Fredholm. Wynik dla c₁ nie daje c₂.
