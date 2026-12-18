@@ -20,15 +20,15 @@
 | H03 · Znak i progi | B | E | CONDITIONAL |
 | H04 · Twierdzenie 1 | B | E | REVIEW |
 | H05 · Niezależna droga | B | E | VERIFIED |
-| A01 · Pierwsza poprawka | B | E | OPEN |
+| A01 · Pierwsza poprawka | B | E | IN PROGRESS |
 | B01 · Druga poprawka | B | E | OPEN |
 | T01 · $0<\alpha<1/2$ | C | B | REVIEW |
 | T02 · $\alpha=1/2$ | C | B | REVIEW |
 | T03 · $1/2<\alpha<1$ | C | B | CONDITIONAL |
-| T04 · $\alpha=1$ | C | B | OPEN |
-| T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | OPEN |
+| T04 · $\alpha=1$ | C | B | IN PROGRESS |
+| T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | IN PROGRESS |
 | T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | B | OPEN |
-| G03 · Jedna waga i sumy | C | B | OPEN |
+| G03 · Jedna waga i sumy | C | B | IN PROGRESS |
 | G04 · Przejście krytyczne | C | B | IN PROGRESS |
 | C01 · Twierdzenia 2 i 3 | D | A | VERIFIED |
 | C02 · Twierdzenie 4 | D | A | VERIFIED |
@@ -44,7 +44,7 @@
 | N06 · Pas asymptotyczny | E | C | VERIFIED |
 | S01 · Certyfikaty | E | C | VERIFIED |
 | S02 · Duże rzędy | E | C | CONDITIONAL |
-| S03 · Inne wykładniki | E | C | OPEN |
+| S03 · Inne wykładniki | E | C | IN PROGRESS |
 | E01 · Zgodność redakcyjna | Koordynator | – | IN PROGRESS |
 | E02 · Odtwarzalność | Koordynator | – | IN PROGRESS |
 | E03 · Ostateczna decyzja | Koordynator | – | OPEN |
@@ -83,3 +83,5 @@
 20:53 CET: **21/42.** Sprawdzono kierunki oszacowań niezależnego certyfikatu T02; normowy lemat kontrakcji nadal w recenzji. T03: przeniesienie znaku i próg całkowity odtworzone przy wejściach z XXXIV i XX–XXIII. G06: uzyskano osłonę reszty odcięcia dla niskich wag, do niezależnej kontroli i złożenia z całym wyznacznikiem. S02: odtworzono wykładniczą osłonę różnicy jąder w pasie krytycznym; zliczanie wyjątków pozostaje w recenzji.
 
 21:13 CET: **21/42.** T02: koszt globalnej odwrotności odtworzony, otwarte stare rozwiązanie na ruchomych dyskach. T03: kontrola XXIII.1–2 odtworzona przy geometrii XX.2. W G06 wykluczono osłonę na pierwotnym nieruchomym konturze i skorygowano rachunek kosztu dla c₂; potrzeba jeszcze rzeczywistej deformacji. S02: odtworzono argument zliczania różnic o dwa przy jawnych wejściach; silniejsza teza nadal w recenzji.
+
+21:34 CET: **21/42.** T02: odtworzono kontrolę ruchomych dysków i odwrotności przy bazowej osłonie części III. T03: odtworzono lokalne dopasowanie Airy’ego; pozostają globalne wejścia XIX/XXI i pełne pokrycie znakiem. G06: rozdzielono osłony łączników i różnicy po odjęciu brzegu. S02: zliczanie wszystkich niezerowych różnic pozostaje warunkowe. Uruchomiono niezależne kontrole G03, A01, T04, T05 i S03.

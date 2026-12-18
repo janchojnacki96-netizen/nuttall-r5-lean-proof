@@ -104,3 +104,5 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - T02: niezależna replika obu dziedzin I §7(8) zakończona; w recenzji implementacja zaokrągleń i końców oraz osobna kontrola globalnego konturu dla (U). T03, G06 i S02 pozostają warunkowe z jawnymi wejściami opisanymi w dziennikach torów.
 
 - G06: ślepa recenzja potwierdza znaki całkowania przez części, lecz obala małość na nieruchomej drodze; do sprawdzenia połączony ruch U_± i X_c. T03: XXIII.1–2 odtworzono warunkowo przy dosłownej geometrii z XX. S02: IV §§2,8–9 odtworzono przy wejściach III; VI §§7–8 nie zastępować tym wynikiem.
+
+- 21:34 CET: G06 — obie grupy łączników i zamknięcie X_c wymagają różnych osłon; koszt c₂ na regularnej karcie potwierdzony, osłony zewnętrzne i pełne (33) pozostają. T03 — macierz Airy’ego zorientowana na fizycznych wyjściach przy jawnej geometrii. S02 — VI §§7–8 odtworzone warunkowo, wejścia V-F1–F2 i V-R1–R3 nie są zaliczone. Rozpoczęto odrębną ślepą kontrolę T04 i G03.

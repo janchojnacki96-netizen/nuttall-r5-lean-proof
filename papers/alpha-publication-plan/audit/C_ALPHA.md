@@ -94,3 +94,9 @@ T03: recenzja XXXVIII §4 odtwarza przeniesienie znaku od θ=1/2 do 0 przy nieos
 ### 18 grudnia · kontrakcja i operator Cauchy’ego
 
 T02: kontrakcja 1−δ_a/a jest blokowa, nie globalna. Liczba bloków O(a² log m), między blokami strata wielomianowa; składanie daje log normy odwrotności O(a² log²m). Do H+ i (U) nadal potrzebne są źródłowe (22) dla starego rozwiązania i 1/Z_i na ruchomych dyskach, rzeczywista geometria ich zawierania oraz mała pierwsza zmiana (18). (7.1) dodatkowo wymaga wejść widmowo-aproksymacyjnych. T03: przy konkretnych regularnych kartach i skoku z XX odtworzono jednolitą normę XXIII.1 przez rozdzielenie styku (operator Carlemana) i zbliżających się banków (oscylujące jądro + reszta Schura). Na wyjściach trójkątny skok anuluje pierwszą kolumnę; koszt jądra w XXIII.2 pozostaje d^(-3/2) przed pochodnymi. Pozostają rzeczywisty mały skok i dopasowanie Airy’ego w XX.2 oraz piony z XXXIV.
+
+### T02 i T03 · dwa oddzielne wejścia
+
+T02: model na ruchomym dysku używa u=τh_i=i/m, nie h_i. Reszta podstawienia O(a^(−2)+m^(−1)) i ścisłe zawieranie dysków zachowują poprawkę pierwszego rzędu w odwrotności. Kluczowy element: dla |z|≤r≤π/2 mamy Re exp(−z)≥max(1−r,0). Dla r≤1 minimum na brzegu jest przy z=r: pochodna względem kąta ma znak sin(φ−r sin φ)≥0; dla 1≤r≤π/2 wystarcza cos(Im z)≥0. Kontrola (22) używa bazowego O(a^(−2)) z pomocniczej 100-blokowej kontrakcji III i etapu 70; (18) jest odrębną osłoną deformacji, nie wynika z (22).
+
+T03: tożsamość kolumn Airy’ego Y₀+Y₁+Y₂=0 daje cztery skoki, przy dopasowaniu czynnik (qρ²)^(−1) oraz ρ^(−1/2)exp(−cqχρ^(3/2)). Przy ρ=log^(−10)q i χ≥c/log q mamy qχρ^(3/2)≥cq/log^16q. Odtworzenie XX.2 pozostaje względem globalnej geometrii XIX/XXI, (36.8) i osłon transformaty XXXVI. Na wysokim pionie przy θ→1 wykładnik −cqε√v daje całkowalność przy qs→∞, ale znaku dla małych p i całego (34.2) nie zaliczono.

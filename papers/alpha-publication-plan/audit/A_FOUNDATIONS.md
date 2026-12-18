@@ -133,3 +133,7 @@ Odczytano pakiet z generatorami i tekstem dowodu, nie tylko samą tabelę. Dotyc
 | Deficyt II | c96d397ef026bc83e88001399d850544dbe74c41 · eventually_tempo_deficit_upper_of_negative_witness, tendsto_tempo_reciprocal_deficit_error_of_negative_witness | Nierówność, asymptotyka i wynikające granice z jawnym hWitness. N04 zamknięty w audycie matematycznym, ale bezwarunkowy typ nie został znaleziony w tych deklaracjach. |
 
 Plan publikacji, blob f8c70c9993d5aead0493ad252e6606f151a29ccd. Odczyt typów potwierdzony niezależnie; nie jest nową kompilacją ani audytem aksjomatów. Dolny trójkąt N05 i asymptotyczny pas N06 opisane w dzienniku E.
+
+### G03 · kontrola braku minimum dla sumy
+
+Dla f_k(t)=exp(−kt), k=1,2, każde całkowanie ogonowe daje k^(−m)f_k. Każde jądro f_k(x+y) ma rząd jeden, więc spełnia słabą regularność znakową wszystkich rzędów już dla m=0. Natomiast dla sumy po m całkowaniach tego samego argumentu g, podpisany Wrońskian rzędu 2 wynosi g′²−gg″=−2^(−m)exp(−3t)<0: nie istnieje poziom m spełniający słabą regularność znakową rzędu 2. Równoważnie, dla rosnących x₁<x₂ i y₁<y₂ wyznacznik jest dodatnią stałą razy iloczyn dwóch niezerowych wyznaczników tych samych dwóch wykładniczych, obu o tym samym znaku; podpis rzędu 2 zmienia znak. Jest to tylko jedna z części G03.
