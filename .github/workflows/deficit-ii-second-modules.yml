@@ -20,6 +20,9 @@ jobs:
           - lane: C213 physical Szego error scale
             module: Nuttall.DeficitIICDPhysicalSzegoErrorScale
             declarations: Nuttall.DeficitII.eventually_c213_physical_szego_error_scale
+          - lane: C214 physical saddle root cap
+            module: Nuttall.DeficitIICDPhysicalSaddleRootCap
+            declarations: Nuttall.DeficitII.c214_physical_saddle_root_cap
 
     steps:
       - uses: actions/checkout@v4
