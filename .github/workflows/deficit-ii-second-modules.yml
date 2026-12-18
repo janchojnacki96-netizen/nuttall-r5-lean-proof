@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B420 both circle ordinary limits on one square
-            module: Nuttall.DeficitIIFirstModeSquareCircleOrdinaryCallbacks
-            declarations: Nuttall.DeficitII.firstMode_square_upper_circle_ordinary_callback Nuttall.DeficitII.firstMode_square_lower_circle_ordinary_callback
+          - lane: B417 exact endpoint whole-source L2 retry
+            module: Nuttall.DeficitIIFirstModeEndpointActualRawBankMemLp
+            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_raw_bank_memLp
 
     steps:
       - uses: actions/checkout@v4

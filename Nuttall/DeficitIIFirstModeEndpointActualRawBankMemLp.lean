@@ -44,6 +44,7 @@ theorem firstMode_refined_endpoint_raw_bank_memLp
     (volume : Measure ℝ) A.support < ⊤ →
     MemLp (fun s => firstModeLipRawRow q p a b u h R lam d ε χ c ell tag (A.point s))
       2 ((volume : Measure ℝ).restrict A.support) := by
+  classical
   intro A hVol
   let side := endpointLensUpper tip right
   let exit := ((G.E tip).collar side).start
@@ -75,8 +76,9 @@ theorem firstMode_refined_endpoint_raw_bank_memLp
       intro k
       exact (firstMode_endpoint_closed_model_both_raw_analytic tip D C HS
         hAxis side hρ hSmall he₀ he hEnd hTube hA hb hDepth hEnds hw c ell hd hu hI tag k).continuousAt
-    exact ((PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℂ)).continuousAt.tendsto.comp
-      hProd).continuousWithinAt
+    have hh : ContinuousAt F w :=
+      (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℂ)).continuousAt.tendsto.comp hProd
+    exact hh.continuousWithinAt
   have hF : Measurable (K₀.piecewise F (fun _ => 0)) :=
     hCont.measurable_piecewise continuousOn_const hComp.isClosed.measurableSet
   haveI : IsFiniteMeasure ((volume : Measure ℝ).restrict A.support) :=
