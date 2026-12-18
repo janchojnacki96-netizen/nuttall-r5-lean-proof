@@ -103,6 +103,7 @@ theorem firstMode_physical_native_lip_jump_measurable_of_tube
     ae_restrict_mem (c59_lip_support_receipt G i).1
   filter_upwards [hAvoid,hSupp] with s hG hs
   have hh : A.point s ∈ good := hG
+  change good.piecewise δ (fun _ => 0) (A.point s) = _
   simp only [Set.piecewise,if_pos hh]
   rcases i with ⟨parent,child⟩
   rcases parent with ⟨tip,piece⟩|⟨bank,lip⟩
