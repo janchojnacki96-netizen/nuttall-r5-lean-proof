@@ -67,3 +67,5 @@
 | 12 | Mapa D(n,r) | N01,N03,N05,N06 | OPEN |
 
 18:34 CET: H04 i H05 w niezależnej recenzji. Odnaleziono archiwum tabeli 1024 (D02); świeże przeliczenie i analiza G08.T3 przed akceptacją. Część skalarna G04 oraz lokalny krok C03 nie zastępują globalnego znaku. G06 rozdziela zbiór skupienia profilu od zbioru skupienia rzeczywistych minimów.
+
+18:54 CET: 17/42. C02: przedział co najwyżej r kandydatów po niezależnym sprawdzeniu wejść, nie algorytm dokładnego minimum. G04: odrębne pokrycie zewnętrzne, model trzech okien tylko przy ograniczonych amplitudach. D02: 13 kontrolnych znaków, nie pełny przebieg tabeli 1024.

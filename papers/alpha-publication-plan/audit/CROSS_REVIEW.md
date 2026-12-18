@@ -89,3 +89,5 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 
 - H04/H05: alternatywne argumenty przekazane do niezależnej recenzji. Sprawdzona kolejność osłon w przypadku wypukłym: rzeczywisty ogon, lokalna deformacja, niezerowość dysku, dopiero potem logarytm i Toda. Status (34.2) bez zmiany.
 - G04/C03: porównano skalarne gałęzie i trzy okna; potrzebny niezależny test globalnego wejścia. D02: znalezienie odtwarzalnego źródła nie jest wykonaniem certyfikacji. G06: samodzielny lemat przedziałowy sprawdzony; krańce dla rzadkich wag nadal warunkowe.
+
+- G04: dwa odczyty zgadzają się, że trzech okien używa się po osłonach amplitud; CCXXXIV odrębnie daje zewnętrzny zakres. Daleki poziom pod X_J pokazuje, dlaczego sama geometria nie wystarcza. Zlecono szczegółowy test świadka przy kompensacji. C02 ma kompletną propozycję dla przedziału r−1; skierowano ją do ślepego odtworzenia. D02 wciąż częściowy, bez pełnego uruchomienia Arb.
