@@ -40,7 +40,8 @@ theorem firstMode_square_eventual_trim_data_of_physical_endpoints_and_caps
     intro i
     have hh : lo i < hi i := hY (by change (i : ℕ) < i.val+1; omega)
     have hpos : 0 < (hi i-lo i)/2 := by linarith only [hh]
-    exact (Iio_mem_nhds hpos).filter_mono nhdsWithin_le_nhds
+    have he : ∀ᶠ δ : ℝ in 𝓝 (0:ℝ), δ < (hi i-lo i)/2 := Iio_mem_nhds hpos
+    exact he.filter_mono nhdsWithin_le_nhds
   have hPos : ∀ᶠ δ : ℝ in 𝓝[>] (0:ℝ), 0 < δ := self_mem_nhdsWithin
   filter_upwards [hSmall,hPos,hCap] with δ hs hp hc i
   have ha := hs i
