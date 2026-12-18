@@ -159,3 +159,7 @@ Dopasowanie na dyskach b¹² i spadek na wyjściu dają skalę (qb¹⁸)⁻¹; z
 ### G03 · weryfikacja pierwszego styku
 
 W lokalnej karcie Airy’ego po przeskalowaniu fizycznego promienia (rzędu b^(35/3)) kąt okrąg–wyjście wynosi π/2+O(b^(32/3)). Odległość dwóch lokalnych punktów jest ≥c(s+t), gdzie s,t są odległościami wzdłuż ich gałęzi od styku. Po wspólnym skalowaniu zmiennej z czynnikami pierwiastkowymi dla norm L², blok krzyżowy jest ograniczony przez jądro 1/(s+t). Test Schura z wagą s^(−1/2) daje π i nie zależy od b; znak orientacji nie wpływa na normę. Brzeg soczewki i wyjście są także kątowo oddzielone w tej samej karcie. To nie dowodzi globalnej normy O(b⁻²⁴): trzeba oszacować pary niesąsiednie także po wyjściu ze wspólnej karty i w przejściu Mb≤|w−a|≤η.
+
+### G03 · blok wyjście–łuk w pośrednim klinie
+
+Dla Mb≤t,s≤η górne wyjście i właściwa gałąź K leżą po przeciwnych stronach prostej Re(w−a)=0, z odległościami ≥ct i ≥cs; drugie wynika z kontroli fazy i pochodnej kątowej (39.5). Stąd |w_out−w_K|≥c(t+s). Dla brzegu soczewki osłona utrzymuje się po normalnym odsunięciu z kontrolą pochodnej interpolacji; same słowa o zrobieniu soczewki nie dają tej ostatniej osłony. Carleman daje O(1) dla konkretnego bloku. Do sprawdzenia przejście |w−a|≈b ↔ Mb i połączenie z częścią zewnętrzną przy η.

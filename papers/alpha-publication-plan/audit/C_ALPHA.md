@@ -140,3 +140,7 @@ Z XVIII §2 i skali z=4k t^(k−1)(v−t), k=5/4, mamy −(log f)''(0)≥A(t)/2 
 ### T06 · małe rozmiary przed progiem (34.2)
 
 Odtworzono z XVIII §2 dla α=5/4, pełnej theta, wielomian P(z)=∫_t^∞(v−t−uz)^(m−1)f(v)dv, którego pochodne do rzędu m−1 są dokładnie skalowanymi pochodnymi I^mf, także w t=0. Przy b<1 wypukłość sprowadza do ogona; przy b≥1 siodło i logarytm P na stałym dysku dają krzywiznę N porównywalną z m. Toda wtedy obejmuje wszystkie p≤ηm. Ten dowód nie przenosi znaku z małego p na duży p; dla znaku odniesienia działa oddzielny transport tylko na spójnej dziedzinie nieosobliwości. Brak w (34.2) zwężony do ηm<p≤q−C_f′q/log q, A(t)<C₀q. Osłona dla δ/ε→0 nie rozstrzyga tego samego L_A i reszty deformacji przy δ/ε→c>0 lub δ/ε→∞.
+
+### T06 · (34.2), 0<lim δ/ε<∞
+
+W ustalonym zwartym przedziale δ/ε⊂(0,∞) pełne równanie końców XXI §2 zastępuje rozwinięcie tylko dla ε→0. Odtworzono wejścia do dopasowania L_A: zapas kąta, wspólną rurę i osłonę amplitudy pełnej theta oraz kandydacką resztę Airy’ego O((log q)^20/q). Do wniosku det M/det M°=1+o(1) nadal wchodzą niezerowość M° i jądro XX.2/XXIII. Nie ekstrapolować stałych do δ/ε→∞, który wymaga oddzielnej kontroli, ani nie utożsamiać lokalnego wykluczenia zer z całym (34.2).

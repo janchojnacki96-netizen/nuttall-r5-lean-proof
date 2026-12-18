@@ -161,3 +161,7 @@ Raport świeżego przebiegu w arytmetyce przedziałowej rozróżnia dwie konstru
 ### S03 · lokalny górny certyfikat pełnej theta, α=5/2, r=5
 
 Raport świeżej reprodukcji dla m=2 i 0<u=t^(5/2)≤1/25: dla j≤4 bez transferu z m=0, przez szereg parzystej Φ oraz momenty I^jf(0), z resztą po stopniu 440; w j=4 dzieli się przez dokładny czynnik t. Dla j=5 po kongruencji (λt)^10 T₅,₂=A+BG₁+CG₁²+DG₂, λ=2/5. Przy fizycznych 0≤uG₁<0,33 i 0≤uG₂<0,13 wystarcza sześć wielomianów Bernsteina (kwadrat w pierwszym argumencie i liniowy drugi); raport obejmuje 2118 współczynników po uwzględnieniu reszty. Koordynator sprawdził algebraiczny współczynnik skali λ^(-10) po podzieleniu przez u⁴=t^10 i rachunki marginesów reszty, nie powtórzył jeszcze pełnego skryptu ani osłon momentów. Nie jest to przebieg oryginalnego rank/two.py. Dla m=2 pozostaje u>1/25, dla pary m=6 nadal górny certyfikat na całej półosi.
+
+### S03 · następny odcinek pełnej theta dla m=2
+
+Dla α=5/2 i u=t^(5/2)∈[1/25,1/10] zgłoszono świeży certyfikat 25 zamkniętych komórek i wszystkich pięciu rozmiarów z użyciem podpisanej kongruencji, nie ekstrapolacji poprzednich sześciu wielomianów. Podana dominacja po podpisach >0,9 daje dolną osłonę T_{j,2}>0,9^j/|det Q_j|², jeżeli wszystkie bloki Q_j są odwracalne i zweryfikowany jest właściwy podpis. Z raportowanych górnych ograniczeń |det Q_j| wynika arytmetycznie podana skala dolnych granic; koordynator nie powtórzył jeszcze wszystkich 125 przedziałów ani założeń o Q_j. Kolejny odcinek: u∈[1/10,1/4]. Nie zmieniono statusu całej pary (6,2).
