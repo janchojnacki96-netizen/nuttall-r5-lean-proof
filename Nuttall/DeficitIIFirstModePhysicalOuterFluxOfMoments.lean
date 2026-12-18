@@ -3,7 +3,7 @@ import Nuttall.DeficitIIFirstModeD7FarField
 
 namespace Nuttall.DeficitII
 open Complex Set Filter MeasureTheory Nuttall.DeficitI TruncatedDeformation CurvedRoot LensCommonCollar
-open LensHorizontalOverlap PhysicalCutClearance SzegoLocalTubeBound SzegoLocalInfinity SzegoRegularizedTrace
+open LensHorizontalOverlap PhysicalCutClearance SzegoLocalTubeBound SzegoLocalInfinity SzegoRegularizedTrace HomogeneousRow
 open scoped Topology Matrix Interval
 noncomputable section
 set_option autoImplicit false

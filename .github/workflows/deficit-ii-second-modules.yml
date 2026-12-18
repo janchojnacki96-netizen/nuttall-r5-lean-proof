@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B457 actual growing atlas at unmarked pole
-            module: Nuttall.DeficitIIFirstModeActualGrowingAtlasAtUnmarkedPole
-            declarations: Nuttall.DeficitII.firstMode_actual_growing_atlas_at_unmarked_pole
+          - lane: B454 actual exterior flux from moments
+            module: Nuttall.DeficitIIFirstModePhysicalOuterFluxOfMoments
+            declarations: Nuttall.DeficitII.firstModeStoppedH_outer_flux_zero_of_literal_moments
 
     steps:
       - uses: actions/checkout@v4
