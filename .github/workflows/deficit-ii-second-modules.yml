@@ -14,15 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B386R native bank support and physical trim
+          - lane: B386S native whole-source trace and square reuse
             module: Nuttall.DeficitIIFirstModeActualSignedSaddleEdgeFragments
             declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_with_edge_fragments
-          - lane: B394 native bank support and physical trim
-            module: Nuttall.DeficitIIFirstModeNativeSelectSignedBanksMemLp
-            declarations: Nuttall.DeficitII.firstMode_native_select_signed_banks_memLp_of_good_probes
-          - lane: B395 native bank support and physical trim
-            module: Nuttall.DeficitIIFirstModeNativeTrimAEFromSupport
-            declarations: Nuttall.DeficitII.native_trim_ae_of_supported_inverse
+          - lane: B396 native whole-source trace and square reuse
+            module: Nuttall.DeficitIIFirstModeTurnWholeSourceSequenceBanks
+            declarations: Nuttall.DeficitII.firstMode_refined_turn_whole_source_sequence_banks
+          - lane: B397 native whole-source trace and square reuse
+            module: Nuttall.DeficitIIFirstModeParallelWholeSourceSequenceBanks
+            declarations: Nuttall.DeficitII.firstMode_refined_parallel_whole_source_sequence_banks
+          - lane: B398 native whole-source trace and square reuse
+            module: Nuttall.DeficitIIFirstModeCollarWholeSourceSequenceBanks
+            declarations: Nuttall.DeficitII.firstMode_native_collar_whole_source_sequence_banks
 
     steps:
       - uses: actions/checkout@v4

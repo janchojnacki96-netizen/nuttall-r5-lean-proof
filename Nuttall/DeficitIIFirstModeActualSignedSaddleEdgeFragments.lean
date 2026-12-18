@@ -106,7 +106,10 @@ theorem firstMode_actual_native_growing_squares_with_edge_fragments
   obtain ⟨lb,ub,inv,hEnds₀,hFrag⟩ :=
     actual_stopped_square_native_fragments_on_same_P E M R D Q.C₁ b χ Y T P _ band hBand rows
       ord hLabel (fun i e t => ⟨(hCoord i e t).1,(hCoord i e t).2.1⟩)
-      l r v hTrim hInv
+      l r v (by
+        intro δ i e
+        cases ho : ord i e with
+        | mk par f => cases par <;> simpa only [ho] using hTrim δ i e) hInv
   refine ⟨P,lb,ub,inv,?_,hEnds₀,hRegular,hCover⟩
   intro i e j hj
   obtain ⟨hMono,hJet,hVel,hInverse,hSupp⟩ := hFrag i e j hj
