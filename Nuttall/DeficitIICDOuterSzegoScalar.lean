@@ -48,7 +48,7 @@ theorem c205_outer_column_kernel
     funext v i
     fin_cases i <;>
       simp [outerModel,JumpAlgebra.gaugeInv,JumpAlgebra.gauge,Matrix.mul_apply,
-        Fin.sum_univ_two,mul_comm,mul_left_comm,mul_assoc]
+        Matrix.vecMul_apply_eq_sum,Fin.sum_univ_two,mul_comm,mul_left_comm,mul_assoc]
   rw [heq]
   exact c205_cd_column_diagonal_gauge_scalar _ _ α w z hα
     (fun h => (hD h).1.inv (hD h).2) hcore
