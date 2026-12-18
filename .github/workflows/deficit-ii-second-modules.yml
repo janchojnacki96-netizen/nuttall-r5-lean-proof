@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B472 actual physical square frames
-            module: Nuttall.DeficitIIFirstModeActualGrowingSquareFrames
-            declarations: Nuttall.DeficitII.firstMode_actual_growing_square_frames
+          - lane: B484 actual framed exterior ray edge
+            module: Nuttall.DeficitIIFirstModePhysicalSquareFrameRayOrdinary
+            declarations: Nuttall.DeficitII.firstMode_physical_square_frame_ray_ordinary
+          - lane: B485 actual framed middle and splice edges
+            module: Nuttall.DeficitIIFirstModePhysicalSquareFrameMiddleOrdinary
+            declarations: Nuttall.DeficitII.firstMode_physical_square_frame_middle_ordinary
 
     steps:
       - uses: actions/checkout@v4
