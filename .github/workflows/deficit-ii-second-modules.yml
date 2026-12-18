@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B423 signed whole source endpoint traces and L2
-            module: Nuttall.DeficitIIFirstModeEndpointWholeSourceBankReceipts
-            declarations: Nuttall.DeficitII.firstMode_refined_turn_whole_source_bank_receipt Nuttall.DeficitII.firstMode_refined_parallel_whole_source_bank_receipt Nuttall.DeficitII.firstMode_native_collar_whole_source_bank_receipt
+          - lane: B424 auxiliary contact heights inherited from same calendar
+            module: Nuttall.DeficitIIFirstModeSquareAuxiliarySameCalendarContacts
+            declarations: Nuttall.DeficitII.firstMode_square_auxiliary_contacts_from_same_calendar
 
     steps:
       - uses: actions/checkout@v4
