@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C211 uniform half-gap on the physical tuning region
-            module: Nuttall.DeficitIICDUniformPhysicalSaddleGap
-            declarations: Nuttall.DeficitII.eventually_c211_physical_saddle_height_pair
+          - label: Audit Deficit II B496 endpoint on explicit physical frame
+            module: Nuttall.DeficitIIFirstModeNativeEndpointOfExplicitFrame
+            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_endpoint_from_geometry
+          - label: Audit Deficit II C212 uniform physical Szego pair
+            module: Nuttall.DeficitIICDUniformPhysicalSzegoPair
+            declarations: Nuttall.DeficitII.eventually_c212_physical_saddle_szego_pair
 
     steps:
       - uses: actions/checkout@v4

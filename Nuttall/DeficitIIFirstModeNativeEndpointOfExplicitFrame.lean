@@ -59,11 +59,8 @@ theorem firstMode_actual_square_frame_endpoint_from_geometry
   have hcU : (G.E true).chart.tip.im = par 1 := congrArg Complex.im (J.frame true).center
   have hcL : (G.E false).chart.tip.im = -(par 1) := congrArg Complex.im (J.frame false).center
   have hTip (tip : Bool) : (G.E tip).chart.tip = cartPoint (par 0) (sideSign tip*(par 1)) := by
-    cases tip
-    · change (J.contour.E false).chart.tip = cartPoint (par 0) (-(par 1))
-      simpa only [if_neg Bool.false_ne_true] using firstMode_actual_native_tip_eq J false
-    · change (J.contour.E true).chart.tip = cartPoint (par 0) (par 1)
-      simpa only [if_pos (rfl : true = true)] using firstMode_actual_native_tip_eq J true
+    cases tip <;>
+      simpa [G, sideSign] using firstMode_actual_native_tip_eq J _
   have hSep (tip : Bool) : 2*(par 1) ≤ ‖(G.E tip).chart.tip-(G.E (!tip)).chart.tip‖ := by
     have H₀ := Complex.im_le_norm ((G.E true).chart.tip-(G.E false).chart.tip)
     rw [Complex.sub_im,hcU,hcL] at H₀
@@ -89,7 +86,12 @@ theorem firstMode_actual_square_frame_endpoint_from_geometry
     (fun _ => d10NativeFixedStart Q Z false) (fun _ => d10NativeFixedEnd Q Z false)
     (fun _ => -d10NativeFixedEnd Q Z true) (fun _ => -d10NativeFixedStart Q Z true)
     (fun right => by
-      simpa [G,Z,(J.frame false).Z_eq,(J.frame true).Z_eq] using J.labels right)
+      have hZL : (G.E false).chart.Z = (J.frame false).D.Z :=
+        (J.frame false).Z_eq
+      have hZU : (G.E true).chart.Z = (J.frame true).D.Z :=
+        (J.frame true).Z_eq
+      rw [hZL,hZU]
+      exact J.labels right)
     (fun right => d8ActualFixedWindow_middleData (ρ := ε^8)
       (J.frame true).C (J.frame false).C hcU hcL hDepth χ right)
     hMarks h0 hClosed hContacts (fun _ => hC) hTiny hSep hDepth
