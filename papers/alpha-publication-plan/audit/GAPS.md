@@ -5,3 +5,5 @@
 - **N05/N06:** nie przenosić akceptacji z samego minimum w słabej konwencji na ścisłe znaki w zerze.
 
 To notatki startowe, nie decyzje matematyczne po recenzji.
+
+- **N01 · brak weryfikacji archiwum:** jeszcze nie potwierdzono obliczeń dla r poniżej 10¹¹. Potrzebne są rzeczywiste pliki z `certificates.zip`: dane komórek, pokrycie bloków i protokoły weryfikatorów, z uwzględnieniem t=0. To brak w audycie, nie kontrprzykład. Do czasu kontroli nie używać wersji bezwarunkowej dla całej mapy N05.

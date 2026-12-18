@@ -29,3 +29,7 @@ CLXXVI–CLXXVIII, CCVI–CCVIII, CCXIV–CCXVIII. Sprawdzić koszt interpolacji
 ## B01 · Druga poprawka
 
 CXC–CXCIII i CCXLVII–CCL. Priorytet mają kontur CCXLVIII §2 i wybór progu CCXLIX §2 przy remisie. Sprawdzić pełną fazę, koszt grupy, hipotezy (91.5), (190.1) i ich różne zakresy. Do każdego wiersza CCL §2 przypisać własny błąd, w tym warunki dla $o(W^{-2})$. Wykluczyć automatyczne utożsamienie asymptotyki z dokładną liczbą całkowitą.
+
+### H01 · pierwsze wyprowadzenie przekazane do recenzji
+
+Dwustronna transformata z wielomianem Taylora po lewej istnieje dla Re w>0; w lewo kontynuuje się wyrażenie meromorficzne, nie samą całkę. Potrzebne są jawne odcinki nad obcięciem, kontrola przesunięcia wyjścia bez przeskoku przez w=0 i normalna zbieżność pełnej sumy na każdej użytej części jej pasa. Pojedynczych składników nie wolno regularizować w zerze na podstawie parzystości pełnej sumy. Podano argument dla stałego θ_c<1, nie przy θ→1. Recenzja sprawdza niezależnie osłonę pionów i zamknięcia.

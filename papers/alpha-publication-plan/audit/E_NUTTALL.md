@@ -37,3 +37,7 @@ Alfa III, IV i VI. Oddzielić wspólną asymptotykę od dowodu różnicy najwyż
 ## S03 · Inne wykładniki
 
 Alfa VII–X. Zweryfikować w kolejności z §11.2 pary minimów $(4,0),(201,120),(6,2),(3,0)$ i konwencję znaku. Osobno po T03 i T06 sprawdzić (38.9), a przy całkowitym $\alpha\ge2$ założenia (25.4). Rozdzielić wyniki dla wszystkich rzędów i od pewnego rzędu.
+
+### N01 · zgłoszony zakres analityczny i niezamknięte pokrycie
+
+Pierwsza kontrola odtworzyła argument analityczny dla r≥10¹¹ z bezpośrednią ścisłością w t=0. Nadal wymaga recenzji. Dla całego r≥1 pierwszym konkretnym otwartym wejściem są dane skończonego pokrycia: końce zaakceptowanych bloków, obie parzystości, osłona ogona i nierówności Schura. Sama deklarowana tabela zasięgów nie jest weryfikacją. Do recenzji przekazano obie części osobno. Nie użyto RH ani Deficytu II.

@@ -37,3 +37,7 @@ Po D02 zweryfikować zbieżność szeregu i rozwinięcie wyznacznika. Udowodnić
 ## G02 · G05-E2
 
 W §§4.4–4.5 sprawdzić jedną konstrukcję dla całej sekwencji, zbieżność na zwartych zbiorach zespolonych, dodatniość i oba rzędy $2n,2n+1$. Z $A_{\lfloor r/2\rfloor}$ wyprowadzić wszystkie przykłady, w tym oba podciągi ilorazu bez granicy. Nie przypisywać tych przykładów klasie theta.
+
+### F01 · pierwsze wyprowadzenie przekazane do recenzji
+
+Dwukrotne zlewanie węzłów daje znak wyznacznika po podzieleniu przez dwa dodatnie czynniki Vandermonde’a. Przejście odwrotne wymaga analityczności i wykluczenia tożsamościowego zaniku, a we wnętrzu niższe rzędy muszą mieć ścisły znak. Dowód indukcyjny wykorzystuje całkowanie po kolejnych przedziałach różnic znormalizowanych funkcji. Węzły brzegowe przechodzą przez ciągłość jądra, nie przez założenie pochodnych w zerze. Zachowanie SR przy całkowaniu wynika z Andréiefa: macierz wskaźników 1_{s≥x} na węzłach uporządkowanych ma wyznacznik 0 albo 1. CXLI i CXCVI wymagają dodatkowej kontroli odpowiednio mianownika i granicy w nieskończoności. Przekazano do niezależnej kontroli m.in. parzystość rzędu zera i niezerowość końcowego wyznacznika.

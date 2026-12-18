@@ -25,3 +25,7 @@ LXV, LXIX–LXXIII. W (72.1)–(72.4) skontrolować rozkład faz osobno na obu p
 ## G06 · Zbieżność i oscylacje
 
 CXXXIV–CXL. Przy (134.1)–(134.2) wykazać obie implikacje (134.4). Osobno przypadek $C_*=B_\alpha$. Dla $\alpha=1/4$ odtworzyć (139.1), oba końce (140.1), wszystkie wartości pośrednie i normalizację częstości z wagą $1/(r\log r)$.
+
+### C01 · pierwsze wyprowadzenie przekazane do recenzji
+
+Dla ustalonego r ważne są: ścisłe znaki niższych rzędów na całej osi, jedno proste przejście najwyższego rzędu i zanik ilorazu po prawej przed każdym zastosowaniem CXCVI. Dopiero wtedy zero poziomu r w t=0 pozwala domknąć lewy koniec [s_M,s_{M−1}). Dla a=0 degeneracja wykładnicza ma inne minimum i leży poza twierdzeniem. Odtworzenie 138 znaków jest obliczeniem skończonym, nie zastępuje globalnej implikacji. Recenzja obejmuje również próg c* i przypadek r=2.
