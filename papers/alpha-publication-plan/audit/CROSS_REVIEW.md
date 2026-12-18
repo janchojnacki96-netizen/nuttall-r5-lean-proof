@@ -69,3 +69,9 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - **N02 — VERIFIED:** zgodne dwa transfery i każdy dostatecznie duży r.
 - **N05 — VERIFIED:** oba niezależne kryteria dają n≥r; niższa osłona z pełnego testu i wyższa osłona z testu parzystego nie są sprzeczne, bo testują inne bloki. Dodatkowe porównanie w toku w zakresie n=r−1.
 - R01 przechodzi do ślepej recenzji; G05 ma kontrolę warunkową; N06 nadal ma jawne wejście N03.
+
+- **N03 — VERIFIED:** ślepa kontrola objęła również rzeczywisty punkt odniesienia, oba zewnętrzne zakresy p, ścisłość przy t=0 i końcowe zaokrąglenie; poprawka argumentu czwartego pierwiastka uzgodniona.
+- **N06 — VERIFIED:** dowód dyskretny od zweryfikowanej ścisłej wersji N03, bez N04. Zakres tylko od pewnego n.
+- N05: niezależna kontrola węższej ścieżki potwierdziła dodatkowy pojedynczy znak przy n=r−1; pełny test kolejnych bloków ma inne przesłanki.
+- R01: skontrolowano niezależnym rachunkiem także wartość dolnego świadka; ślepa recenzja pełnego dowodu jeszcze w toku.
+- H03 i N04: rozdzielone odpowiedzialności za znak punktu odniesienia, dokładną odwracalność po lewej stronie osi oraz pełny szereg perturbacji.

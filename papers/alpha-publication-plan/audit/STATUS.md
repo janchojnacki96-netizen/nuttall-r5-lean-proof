@@ -2,7 +2,7 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 16:54 CET: 11/42 zweryfikowanych.** Zamknięto C01, H02, N02 i N05. Granica m(r)/r=2 oraz D(n,r)>0 dla n≥r nie wymagają Deficytu II. H02 ustala odwracalność, nie znak. R01 ma oba kierunki w pierwszym odtworzeniu i przeszedł do ślepej recenzji. Pas N06 pozostaje zależny od ścisłej wersji Deficytu I (N03).
+**Stan 18 grudnia, 17:15 CET: 13/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04: zgłoszono kandydat na dowód niezerowości dokładnego mianownika także po lewej stronie osi; potrzebuje niezależnego audytu. H03 i G05 zachowują jawne otwarte przesłanki; dolny i górny certyfikat R01 odtworzono, ślepa recenzja nadal trwa.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
@@ -13,11 +13,11 @@
 | D02 · Brakujące źródła | A | D | IN PROGRESS |
 | D03 · Porównanie treści | A | D | OPEN |
 | R01 · Dokładnie jedno całkowanie | A | D | REVIEW |
-| G01 · G05-E1 i E4 | A | D | IN PROGRESS |
-| G02 · G05-E2 | A | D | OPEN |
+| G01 · G05-E1 i E4 | A | D | REVIEW |
+| G02 · G05-E2 | A | D | IN PROGRESS |
 | H01 · Transformata i kontur | B | E | VERIFIED |
 | H02 · Problem macierzowy | B | E | VERIFIED |
-| H03 · Znak i progi | B | E | IN PROGRESS |
+| H03 · Znak i progi | B | E | CONDITIONAL |
 | H04 · Twierdzenie 1 | B | E | OPEN |
 | H05 · Niezależna droga | B | E | OPEN |
 | A01 · Pierwsza poprawka | B | E | OPEN |
@@ -39,9 +39,9 @@
 | N01 · Poziom $2r$ | E | C | VERIFIED |
 | N02 · Granica 2 | E | C | VERIFIED |
 | N05 · Dolny trójkąt | E | C | VERIFIED |
-| N03 · Deficyt I | E | C | REVIEW |
-| N04 · Deficyt II | E | C | IN PROGRESS |
-| N06 · Pas asymptotyczny | E | C | CONDITIONAL |
+| N03 · Deficyt I | E | C | VERIFIED |
+| N04 · Deficyt II | E | C | REVIEW |
+| N06 · Pas asymptotyczny | E | C | VERIFIED |
 | S01 · Certyfikaty | E | C | OPEN |
 | S02 · Duże rzędy | E | C | OPEN |
 | S03 · Inne wykładniki | E | C | OPEN |

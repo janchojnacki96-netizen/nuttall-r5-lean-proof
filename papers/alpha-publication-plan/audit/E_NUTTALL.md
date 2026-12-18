@@ -79,3 +79,19 @@ D(n,r)>0 dla wszystkich n≥r≥1. Pełny test kolejnych bloków w macierzy Toep
 ### N06 · CONDITIONAL: oba opisy granicy pasa
 
 Przy ścisłym N03 dowód z oszczędniejszego N05 obejmuje całkowite r≤F_δ(n), F_δ(x)=x+x/L_δ(x). Funkcja F_δ jest ostatecznie rosnąca, więc dokładny dolny indeks to ceil(F_δ⁻¹(r)). Jawny warunek wystarczający to n≥r−floor(r/(L_δ(r)+1)); wynika z monotoniczności L_δ i nie jest na ogół dokładną odwrotnością. Ani dowód, ani odwrócenie nie ustalają liczbowego początku zakresu. N04 i RH nie są przesłankami.
+
+### N03 · VERIFIED: rzeczywista kotwica, ścisły znak i deficyt
+
+Na [części I, rewizja cc90e116](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/deficit-asymptotics/Dowod_deficytu.tex) niezależnie odtworzono trzy rozłączne etapy. Rzeczywista redukcja Andréiefa wykorzystuje cztery identyczne czynniki podpisu, więc znak otrzymanej całki jest właściwy. Osłona wartości bezwzględnej ogona działa warunkowo po zamrożeniu pozostałych węzłów: jeden wspólny wielomian i całkowalne logarytmy odległości dają dolną osłonę referencyjną, a po sumowaniu po p=O(q) można usunąć obcięcie. Dla X≥A₀q i p≤4q/3, w zachowanym fragmencie jest tylko pierwsza waga i średnia iloczynu (1−u_i/Y) dla Y~Gamma(2q,1) ma ścisły zapas; to dostarcza dodatniego punktu X=A₀q. Dla p≤q/2 i X≥π osobny argument kongruencji ma lukę g=2q−p−j≥q i perturbację normy O(B/q)+O((1+B/q)e^{B−qa₂/B}), bez mnożnika wymiaru.
+
+W pozostałym zakresie: dokładna redukcja Mellina, poprawiony skok z §7, kontrola pełnej wagi w prawej półpłaszczyźnie, a≥c_δ/log²q, ρ=log⁻³q, dopasowanie Airy’ego i kontrakcja z normą Cauchy’ego O(ρ⁻²) dają niezerowość także na obu końcach przedziału [π,A₀q]. Transport znaku zaczyna się od niezależnego dodatniego punktu, a ścisłość przy t=0 nie wynika z samej ciągłości. Ostatecznie dla ustalonego δ>0 i wszystkich dostatecznie dużych q, T_{p,2q}(t)>0 dla każdego t≥0 i każdego p≤q+floor(q/L_δ(q)). Dla η>0 wybór δ<η pozostawia zapas rzędu r/log²r i absorbuje sufit, dając 2r−m(r)≥2r/(L₀(r)+1+η). Nie jest to druga nierówność ani dokładna asymptotyka.
+
+### N06 · VERIFIED: dodatkowy pas, bez Deficytu II
+
+Mocna postać N03 jest już sprawdzona, więc rachunek przesunięcia poziomu z poprzedniego wpisu daje D(n,r)>0 dla dowolnego ustalonego δ>0, wszystkich dostatecznie dużych n i r≤n+floor(n/L_δ(n)), łącznie z ostatnim całkowitym rzędem. W szczególności n=r−1 działa od pewnego r; dla małych r nie ustalono pełnego zakresu. Jawny próg odwrotny i dokładne odwrócenie pozostają różnymi rzeczami. Na wykresie pas powyżej przekątnej ma opis asymptotyczny bez jawnego początku.
+
+### N04 · REVIEW: proponowany dokładny mianownik przy ujemnym a
+
+W §3 Tempo.tex pierwszy problem to odwracalność rzeczywistej macierzy momentów z dokładnej pierwszej wagi F(w), nie z asymptotycznego modelu. Kandydat: zapisać F jako dodatnią stałą razy (w−1/d)w^(−2q)Γ(qεw+5/4)X^(−qεw). Bieguny są na niedodatniej osi rzeczywistej, więc wolno osobno deformować ten składnik w pasie |a|≤Cε³ z zachowaniem dodatniego przecięcia z osią. Pełny szereg J nie opuszcza d Re w>1. Na pionie w=a+iy ujemny wkład od a<0 jest O(|a|/y²), z dodatniej części całki M(w) pozostaje cε/(1+y); daje to ujemną fazę silniejszą niż sam znak a. Wiersz jednorodny i ρ=ε⁸ dają proponowaną kontrakcję O(1/(qε³²))+O(ε⁻²⁰e^(−c qε¹³)). Wniosek jeszcze nie przyjęty: trzeba niezależnie sprawdzić dane wszystkich gałęzi, skoki, wykładniki i dosłowną tożsamość konturu na całym łączącym przedziale przy tym samym całkowitym p.
+
+Pierwsza kontrola proponuje również pełny bilans perturbacji, β/ε→B=2 log 2 i o(ε₀²), oraz oba przeciwne znaki ilorazu dla tego samego p z pięciu kandydatów. Dwie niezależne kontrole dzielą niezerowość mianownika i rozwinięcie wszystkich stopni, zamiast zakładać wynik siebie nawzajem. Brak nowego wniosku o drugiej nierówności do czasu zgodnej recenzji.

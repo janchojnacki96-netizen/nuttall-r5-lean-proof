@@ -49,3 +49,5 @@ CLXXXIII: dla t>0 podpisany minor rzędu 2 jest dodatnim czynnikiem razy c−H(t
 ### G05 · pierwszy przebieg, warunkowy
 
 Przy ustalonych danych pojedynczej wagi rachunek przyrostów działa osobno na obu parzystościach r. Dla parzystego k dobre sąsiednie r mają przyrosty 0 i 2 po połowie; dla nieparzystego k przyrost 1 ma częstość 1. Rezonans dwa razy pierwsza częstotliwość plus druga równa zero w (72.4) wymaga pełnej osłony (nie wystarcza błąd o(ε)); rozkład różnic w (73.2) wymaga wspólnej równomierności na torusie, nie dwóch rozkładów brzegowych. Dla średniej i wariancji potrzebna jest osłona (65.3) także na wyjątkach, bo gęstość zero sama nie wystarcza: ciąg równy k przy r=k², zero poza kwadratami ma średnią dążącą do 1/2. Otwarte są osłony (70.5), zgodność globalna LXX §4, pełny błąd fazy oraz osobny przypadek wielu wag.
+
+R1–G05 potwierdza rozdzielenie częstości i momentów: rozkłady na obu parzystościach w części jednowagowej są konsekwencją wspólnej równomierności z kontrolą rezonansu, a nie samego faktu gęstości zero wyjątków. Do porównania pozostały (70.5), LXX §4, pełna dokładność modelu fazy i część wielowagowa.
