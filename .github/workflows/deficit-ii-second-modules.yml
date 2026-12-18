@@ -14,15 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B427 same square middle full source traces
-            module: Nuttall.DeficitIIFirstModeSquareUnmarkedHeightBand
-            declarations: Nuttall.DeficitII.firstMode_square_unmarked_height_in_some_band
-          - lane: B428 same square middle full source traces
-            module: Nuttall.DeficitIIFirstModeSquareMiddleFullSourceSignedTraces
-            declarations: Nuttall.DeficitII.firstMode_actual_middle_source_signed_probes_on_square
-          - lane: B430 physical whole middle support
-            module: Nuttall.DeficitIIFirstModeActualMiddleRawBankWholeSupport
-            declarations: Nuttall.DeficitII.firstMode_actual_native_middle_raw_bank_memLp_whole_support
+          - lane: B431 exact full source middle AE
+            module: Nuttall.DeficitIIFirstModeSquareMiddleFullSourceSignedTracesAE
+            declarations: Nuttall.DeficitII.firstMode_actual_middle_full_source_signed_probes_ae
+          - lane: B432 exact middle whole source L2 and signed limits
+            module: Nuttall.DeficitIIFirstModeActualMiddleWholeSourceBankReceipt
+            declarations: Nuttall.DeficitII.firstMode_actual_middle_whole_source_bank_receipt
 
     steps:
       - uses: actions/checkout@v4
