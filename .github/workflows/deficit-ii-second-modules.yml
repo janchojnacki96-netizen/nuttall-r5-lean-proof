@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B496 endpoint on explicit physical frame
-            module: Nuttall.DeficitIIFirstModeNativeEndpointOfExplicitFrame
-            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_endpoint_from_geometry
-          - lane: C210 quantitative literal stationary root on tuning window
-            module: Nuttall.DeficitIICDPhysicalStationaryRootQuadratic
-            declarations: Nuttall.DeficitII.c210_stationary_root_quadratic Nuttall.DeficitII.eventually_c210_physical_stationary_root_quadratic
+          - lane: B497 literal representation on the unmarked physical set
+            module: Nuttall.DeficitIIFirstModeD9LiteralRepresentationOfFrames
+            declarations: Nuttall.DeficitII.firstMode_d9_literal_representation_of_physical_square_frames
 
     steps:
       - uses: actions/checkout@v4
