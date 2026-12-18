@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B440 square assembly with absolute integrability
-            module: Nuttall.DeficitIIFirstModeSquareBandOfWholeNativeBanks
-            declarations: Nuttall.DeficitII.firstMode_square_band_receipts_of_whole_native_banks
+          - lane: B445 exact native rays from moments
+            module: Nuttall.DeficitIIFirstModePhysicalNativeRayBanksOfMoments
+            declarations: Nuttall.DeficitII.firstMode_physical_native_ray_bank_pair_of_moments
 
     steps:
       - uses: actions/checkout@v4
