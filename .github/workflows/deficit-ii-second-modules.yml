@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C210 quantitative literal stationary root on tuning window
-            module: Nuttall.DeficitIICDPhysicalStationaryRootQuadratic
-            declarations: Nuttall.DeficitII.c210_stationary_root_quadratic Nuttall.DeficitII.eventually_c210_physical_stationary_root_quadratic
+          - lane: B493 recover common full D9 bank pair
+            module: Nuttall.DeficitIIFirstModeD9OwnSequenceBankPair
+            declarations: Nuttall.DeficitII.FirstModeAugmentedD9Data.sequence_bank_pair
+          - lane: C209 logarithm error at the exact conjugate saddles
+            module: Nuttall.DeficitIICDActualSzegoPair
+            declarations: Nuttall.DeficitII.c209_actual_saddle_height_pair Nuttall.DeficitII.c209_actual_saddle_szego_pair
 
     steps:
       - uses: actions/checkout@v4

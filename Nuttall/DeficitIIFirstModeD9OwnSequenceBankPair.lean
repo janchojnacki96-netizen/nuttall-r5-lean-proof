@@ -45,7 +45,12 @@ theorem sequence_bank_pair {G : D10ActualStoppedContour} {q ρ : ℝ} {A : Set �
   let b := max B 0
   let c := Real.sqrt 2*(‖(1:D8JumpMatrix)‖+b)
   have hMajor : MemLp (fun s => c*‖D.Hminus i s‖) 2 μ := by
-    simpa only [Pi.smul_apply,smul_eq_mul] using (D.hFin i).norm.const_smul c
+    have heq : (c • (fun s : ℝ => ‖D.Hminus i s‖)) = (fun s => c*‖D.Hminus i s‖) := by
+      funext s
+      change c • ‖D.Hminus i s‖ = c*‖D.Hminus i s‖
+      exact smul_eq_mul _ _
+    rw [← heq]
+    exact (D.hFin i).norm.const_smul c
   have hp : MemLp (D.Hplus i) 2 μ := by
     apply hMajor.mono' hM
     filter_upwards [hJ,hB i] with s hJs hBs

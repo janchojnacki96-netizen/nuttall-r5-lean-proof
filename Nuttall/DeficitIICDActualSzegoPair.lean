@@ -5,6 +5,7 @@ import Nuttall.DeficitIIActualSaddleRoom
 namespace Nuttall.DeficitII
 open Complex Set Nuttall.DeficitI TruncatedDeformation CurvedRoot
 open SzegoLocalTubeBound SzegoRegularizedTrace
+open scoped ComplexConjugate
 noncomputable section
 set_option autoImplicit false
 
@@ -74,8 +75,15 @@ theorem c209_actual_saddle_szego_pair
       ‖E x-E₀ x‖ ≤ M*(55*(Lχ+1)/(d*δ*r)) := by
   intro w r E E₀ x hx hM
   obtain ⟨hr,hw,hcw⟩ := c209_actual_saddle_height_pair S z he he₁ hB hL hz hsmall
+  change 0 < r at hr
+  change S.b+2*r ≤ |w.im| at hw
+  change S.b+2*r ≤ |(conj w).im| at hcw
   have hg : S.b+r ≤ |x.im| := by
-    rcases hx with rfl|rfl <;> linarith
+    rcases hx with hx|hx
+    · rw [hx]
+      linarith only [hr,hw]
+    · rw [hx]
+      linarith only [hr,hcw]
   exact (c54_szegoExponent_error S.b_pos hd hδ hLχ hr hlarge hcont hχ hc hder hsource hg).trans
     (mul_le_mul_of_nonneg_right hM (by positivity))
 
