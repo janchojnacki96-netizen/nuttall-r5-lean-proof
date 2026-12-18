@@ -2,7 +2,7 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 18:14 CET: 17/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04 zamknięty matematycznie: rzeczywisty mianownik, pełna reszta i oba znaki dla tego samego rzędu, następnie obie strony asymptotyki. Nie jest to wynik Lean. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
+**Stan 18 grudnia, 18:34 CET: 17/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04 zamknięty matematycznie: rzeczywisty mianownik, pełna reszta i oba znaki dla tego samego rzędu, następnie obie strony asymptotyki. Nie jest to wynik Lean. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
@@ -18,8 +18,8 @@
 | H01 · Transformata i kontur | B | E | VERIFIED |
 | H02 · Problem macierzowy | B | E | VERIFIED |
 | H03 · Znak i progi | B | E | CONDITIONAL |
-| H04 · Twierdzenie 1 | B | E | IN PROGRESS |
-| H05 · Niezależna droga | B | E | OPEN |
+| H04 · Twierdzenie 1 | B | E | REVIEW |
+| H05 · Niezależna droga | B | E | REVIEW |
 | A01 · Pierwsza poprawka | B | E | OPEN |
 | B01 · Druga poprawka | B | E | OPEN |
 | T01 · $0<\alpha<1/2$ | C | B | REVIEW |
@@ -65,3 +65,5 @@
 | 10 | Granica i deficyt | N02–N04 | OPEN |
 | 11 | Obcięcie theta | D02,S01–S03 | OPEN |
 | 12 | Mapa D(n,r) | N01,N03,N05,N06 | OPEN |
+
+18:34 CET: H04 i H05 w niezależnej recenzji. Odnaleziono archiwum tabeli 1024 (D02); świeże przeliczenie i analiza G08.T3 przed akceptacją. Część skalarna G04 oraz lokalny krok C03 nie zastępują globalnego znaku. G06 rozdziela zbiór skupienia profilu od zbioru skupienia rzeczywistych minimów.

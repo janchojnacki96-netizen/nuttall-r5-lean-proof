@@ -8,7 +8,7 @@
 ## Pierwsza kolejność z planu
 
 - N05 ← D02, N01; potrzeba znaków ścisłych i lematu o minorach. N06 ← N03, N05; nie zależy od N04.
-- H04 ← H01, H02, H03, F01; H05 jest osobną ścieżką dla skończonych sum i nie zastępuje H04 w pełnym zakresie.
+- H04: ścieżka źródłowa (34.2) używa H01–H03 i F01. Alternatywny dowód samego istnienia, w recenzji, używa wielomianu momentowego, lokalnego siodła, kryterium XVIII §2 (Toda), ścisłego zachowania znaku i F01; nie korzysta z macierzowych H02/H03. H05 osobno dla sum skończonych i 0<α≤1.
 - T04 ← N03, N04; N01+N02 dają osobno granicę ilorazu. T03 i T06 wymagają powtórzenia kontroli dla właściwych wykładników.
 - C02 ← H05; C03 ← G04, a Z01 można sprawdzić bez B01 przy zadanym jawnym błędzie.
 

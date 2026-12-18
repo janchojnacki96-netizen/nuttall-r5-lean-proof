@@ -86,3 +86,6 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 
 - **N04 — VERIFIED:** krzyżowa zgodność na wspólnym konturze ze smukłą soczewką, cykl (A1) i (A2) domknięty. Sprawdzono niezależnie wszystkie stopnie wyznacznika, rzeczywiste znaki dla tego samego p, (22) oraz arytmetykę §10. Bez kompilacji.
 - S01: pierwszy pakiet dla r≤51 odtworzono; szerszy zakres i trzeci składnik nadal do powtórzenia.
+
+- H04/H05: alternatywne argumenty przekazane do niezależnej recenzji. Sprawdzona kolejność osłon w przypadku wypukłym: rzeczywisty ogon, lokalna deformacja, niezerowość dysku, dopiero potem logarytm i Toda. Status (34.2) bez zmiany.
+- G04/C03: porównano skalarne gałęzie i trzy okna; potrzebny niezależny test globalnego wejścia. D02: znalezienie odtwarzalnego źródła nie jest wykonaniem certyfikacji. G06: samodzielny lemat przedziałowy sprawdzony; krańce dla rzadkich wag nadal warunkowe.
