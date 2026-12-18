@@ -100,3 +100,5 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - T02: niezależnie zgodne 91 współczynników i wspólna osłona II §4(2); pełny sygnał theta nie zastępuje transferu operatorowego F13. Ponowna ocena dotyczy dokładnie wskazanych przesłanek, nie ponawiania wykonanych testów. T03 i G06 mają zawężone otwarte kwestie; D02 pozostaje niepełne.
 
 - S01: pełny odtworzony Arb IV–VI, ślepa recenzja Schura, ogona i plateau niezależna od odtwórcy; kontrolne znaki dla 70/71 zgodne. Rozbieżność 20/19 pochodzi z duplikatu, nie z niezgodności znaków. Przyjęto zakres do 81 i osiem przypadków trzeciego składnika, nie przejście asymptotyczne.
+
+- T02: niezależna replika obu dziedzin I §7(8) zakończona; w recenzji implementacja zaokrągleń i końców oraz osobna kontrola globalnego konturu dla (U). T03, G06 i S02 pozostają warunkowe z jawnymi wejściami opisanymi w dziennikach torów.

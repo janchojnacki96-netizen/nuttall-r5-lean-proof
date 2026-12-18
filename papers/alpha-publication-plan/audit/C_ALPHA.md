@@ -78,3 +78,9 @@ Dla ustalonego 1/2<α<1 planowana skala Δ_α=−(2/α+o(1))r/(log r log log r).
 T02: odtworzono algebraiczne normy → (T02.10) → F13 i zachowanie −h₀ log 2. Brakuje jednostajnego (U) dla współczynników B_i, D_i i pochodnych H+ na pełnym T=A^{1/5}, nie tylko T=64(log A)², oraz osłony wzrostu (7.1) na powiększonym prostokącie dla budowy aproksymanty. I §7(8) pozostaje oddzielną repliką.
 
 T03: (36.8) odtworzono w krytycznej skali z geometrią XIX §2, kontrolą pionów, rurki i zbieżności pełnej thety. Przy zastosowaniu XXIII.1–2, na tej samej macierzy i odcięciu otrzymano nieosobliwość odniesienia oraz K_q(u,u)=−(1+o(1))/u². Następny krok to dokładny transfer XXXVII (37.1), dwie deformacje i wariacja reszty, następnie znaki w (38.6).
+
+### T02–T03 · 18 grudnia, dalsza recenzja
+
+T02: zakończona niezależna replika I §7(8), patrz REPRODUCIBILITY. Na rosnącym czasie T=A^(1/5) potwierdzono rozmiar zmian parametrów, dopuszczalny zakres indeksów i pierwszorzędowe anulowanie w kontrakcji operatora (1−2δ_a/a+O(a⁻²)). Lokalna osłona krytycznego fragmentu aθ∈[1/10,π/(2√2)] nie daje globalnej (U). Do recenzji pozostaje ta sama nierówność fazowa G_θ≥(τ−1)f_θ(1/2)+κ/a² na pozostałych fragmentach III §§10–15 i etapu 70 §10, łącznie z legalnością pełnego theta i amplitudą na niezwartych drogach. (7.1) i F13 pozostają warunkowe.
+
+T03: na tym samym odcięciu XXXVI odtworzono orientację i rzeczywistą miarę skoku (37.1). W krytycznym zakresie Z≤(log q)^C, przy osłonach XXXVI i XXIII, dostajemy 1+(-1)^p Z_θ+O(q^(-1/12)), z górną osłoną Z_θ i zgodną wartością w zerze. Redukcja Fredholma kontroluje wyrazy ≥2 przez odejmowanie bliskich wierszy i wariację zewnętrzną. To nie ustala znaku mianownika: następne są XXXVIII §4 na całej półosi, θ→1 i obie strony całkowitego progu.

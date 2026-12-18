@@ -102,3 +102,7 @@ Na dwóch zwartych łącznikach i podniesionej części można utrzymać −κR 
 ### G06 · osłona końca wspólnej drogi
 
 Zgłoszono osłonę warstwy X→1 ze stratą exp(−cq/(log q)²) zamiast exp(−κq/log q), bez osobnych siodeł dla najmniejszych n. Dodatkowy wykładnik niskich wag kontrolowany na wspólnej drodze pierwszej wagi, z sumowalnymi e^−D_n i wielomianowymi prefaktorami. Przed przyjęciem G06 trzeba sprawdzić jednorazowe złożenie tej osłony z dokładną resztą odcięcia (17), wszystkimi innymi składnikami i pełną wariacją bez podwójnego liczenia.
+
+### G06 · dokładny rozkład reszty i świadek warunkowy
+
+Przy tym samym interpolowanym odcięciu J_N, L[g]=A[g]+B[g]; A zawiera +J_N i B zawiera −J_N. Odniesienie to tylko A[h_1] na skończonej drodze; różnica z pierwotnym pionem jest osobnym ogonem, nie nowym J_N. Przy ustalonym θ_b>0 skok na krótkim brzegu koło zera znika dokładnie. Przeniesienie niskich A[h_n] poza K kosztuje O(qε⁵), do pochłonięcia przez stratę q/T² przy potwierdzonych osłonach końców. Brak: jawna homologia i ważona wariacja sumy B[h_n] dla log(4)/(3L)≤σ_n<σ₀ po odsunięciu od K. Warunkowo cały Fredholm daje przeciwny znak dla tych samych całkowitych p,m; jest to świadek dla krańca c₁, nie identyfikacja obu krańców lub wszystkich punktów skupienia.
