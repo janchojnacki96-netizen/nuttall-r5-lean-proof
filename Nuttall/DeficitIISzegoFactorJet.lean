@@ -24,6 +24,7 @@ theorem c203_exp_jet_error {E E₀ : ℂ → ℂ} {w : ℂ} {η ν M : ℝ}
     rw [heq,norm_mul]
     exact mul_le_mul_of_nonneg_left ((Complex.norm_exp_sub_one_le (hval.trans hη)).trans
       (mul_le_mul_of_nonneg_left hval (by norm_num))) (norm_nonneg _)
+  have hη₀ : 0 ≤ η := (norm_nonneg _).trans hval
   have hM₀ : 0 ≤ M := (norm_nonneg _).trans hM
   refine ⟨hv,?_⟩
   rw [hE.hasDerivAt.cexp.deriv,hE₀.hasDerivAt.cexp.deriv]
