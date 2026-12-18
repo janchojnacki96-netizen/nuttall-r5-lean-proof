@@ -144,3 +144,7 @@ Odtworzono z XVIII §2 dla α=5/4, pełnej theta, wielomian P(z)=∫_t^∞(v−t
 ### T06 · (34.2), 0<lim δ/ε<∞
 
 W ustalonym zwartym przedziale δ/ε⊂(0,∞) pełne równanie końców XXI §2 zastępuje rozwinięcie tylko dla ε→0. Odtworzono wejścia do dopasowania L_A: zapas kąta, wspólną rurę i osłonę amplitudy pełnej theta oraz kandydacką resztę Airy’ego O((log q)^20/q). Do wniosku det M/det M°=1+o(1) nadal wchodzą niezerowość M° i jądro XX.2/XXIII. Nie ekstrapolować stałych do δ/ε→∞, który wymaga oddzielnej kontroli, ani nie utożsamiać lokalnego wykluczenia zer z całym (34.2).
+
+### T06 · ostatni reżim δ/ε→∞
+
+Przy A(t)<C₀q i δ/ε→∞ zakończenia mają a=2δ+O(ε), b oddzielone od zera w rozpatrywanym zakresie p. Wystarcza fizyczne x₀=0; pełną transformatę deformuje się bez wielomianu przesuniętego początku. Odtworzono osłony amplitudy, kąt ≥cδ, i resztę pionów exp(−cqδ). Na powrocie do pełnego wyznacznika przy wejściach XX.2/XXIII użyto sumy majorant Hadamarda, co daje det M/det M°=1+o(1), nie samą kontrolę pojedynczego momentu. Nie oznacza niezależnego zatwierdzenia wspólnej nieosobliwości M° i globalnego łuku XXI §2. Do tego potrzebna jest kontrola dokładnie tego samego p,q,t w trzech reżimach, przed przejściem do znaku całej (34.2).

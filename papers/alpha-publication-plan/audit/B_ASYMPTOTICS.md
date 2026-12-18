@@ -142,3 +142,11 @@ Bezpośrednia osłona wariacyjna kosztowałaby potęgi T i nie usprawiedliwia te
 ### A01 · wybór dobrego czasu i korekta recenzji
 
 Wybór rzeczywistego czasu XCII można wykonać w środkowej części szerszego okna CLXXXVII, przy zapasie na krótkie ruchy. Rozszerzenie przedziału stabilnego zwycięzcy poza odcinek maksymalizacji chroni również przed maksimum przy brzegu. W wariancie I nie wolno skreślić końca tylko z wyboru czasu; nie ma automatycznie P₂≤p_e−q^γ/2. Potrzebny jest mieszany rachunek z CLXXXVIII (188.2). W wariancie II trzeba utrzymać zapas A−C₁ przy tym samym p,m. Koordynator sprawdził literalne CLXXXVII §4: y=√q(θ−θ_*), nie q(θ−θ_*), a pochodna w wykładniczym działaniu to (2/k+o(1))x, nie (2k+o(1))x z recenzji. Właściwa skala daje q^γ y²=O(q^(γ−1)(T²+β⁻²))=o(1) dla ruchów O(T/q+1/(qβ)). Nie jest to usterka manuskryptu. Nadal sprawdzany jest pełny budżet dwóch znaków oraz użycie (186.5) po zaokrągleniu.
+
+### B01 · pierwszy zewnętrzny pierścień (EXT)
+
+Po wyborze całkowitych p,q poza oknem o promieniu r^(-7/20), lecz w małej karcie siodła, lokalny spadek r^(3/10−o(1)) pochłania koszt amplitudy r^(1/8+o(1)) i ruch parametrów r^(1/100+o(1)). Użyto momentowych (191.1)–(191.2) bez dzielenia przez podpisaną amplitudę poza dobrym punktem. Osłona dla dwóch sprzężonych pierścieni nie obejmuje ani prawego obszaru |y|>Kr, ani innych grup i pełnego skoku.
+
+### A01 · zapas w dwóch czasach, brak porównania dróg
+
+Dla y=√q(θ−θ_*) na dwóch dostrojonych czasach przy tym samym p,m mamy θ_±−θ_*=O(T/q), więc kara q^γ y²=O(q^(γ−1)T²)=o(1), a ruch p_e jest O(1). W drugim wariancie zostaje zapas A−C₁−o(1). Z (186.5) wynika ścisła osłona normy tylko na tej samej zamrożonej drodze. Aby przenieść osłonę na dokładny funkcjonał, trzeba wykazać ||J_phys−I_fr||_D≤exp(−cR+o(R)) dla obu czasów z CXXII §3 i CLXXVII §3, w normie holomorficznych testów, nie w wariacji miar o różnych nośnikach.

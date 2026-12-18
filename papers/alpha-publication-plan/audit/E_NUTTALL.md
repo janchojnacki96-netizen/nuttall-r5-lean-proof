@@ -165,3 +165,7 @@ Raport świeżej reprodukcji dla m=2 i 0<u=t^(5/2)≤1/25: dla j≤4 bez transfe
 ### S03 · następny odcinek pełnej theta dla m=2
 
 Dla α=5/2 i u=t^(5/2)∈[1/25,1/10] zgłoszono świeży certyfikat 25 zamkniętych komórek i wszystkich pięciu rozmiarów z użyciem podpisanej kongruencji, nie ekstrapolacji poprzednich sześciu wielomianów. Podana dominacja po podpisach >0,9 daje dolną osłonę T_{j,2}>0,9^j/|det Q_j|², jeżeli wszystkie bloki Q_j są odwracalne i zweryfikowany jest właściwy podpis. Z raportowanych górnych ograniczeń |det Q_j| wynika arytmetycznie podana skala dolnych granic; koordynator nie powtórzył jeszcze wszystkich 125 przedziałów ani założeń o Q_j. Kolejny odcinek: u∈[1/10,1/4]. Nie zmieniono statusu całej pary (6,2).
+
+### S03 · certyfikat przedziałowy [1/10,1/4] dla pełnej theta
+
+Dla α=5/2, m=2 zgłoszono 38 zamkniętych komórek pokrywających wymierne [39/100,29/50] w t i 190 testów w pięciu rzędach. Każda dolnotrójkątna Q ma dokładne współczynniki dwójkowe i niezerowe przekątne. J_j Q_j H_j Q_j^T ma dodatnie przekątne i dominację z zapasem >0,72 po doliczeniu obu reszt, stąd wszystkie jego wartości własne mają część rzeczywistą >0,72, wyznacznik jest dodatni przez pary sprzężone, a jego moduł przekracza 0,72^j. Dodatni kwadrat det Q_j nie zmienia podpisu. Koordynator sprawdził implikację i arytmetykę podanych marginesów, nie przeliczał jeszcze 190 testów. Kolejny odcinek [1/4,1/2] wymaga osłon lokalnych ważnych poza dyskiem szeregu w u. Górna granica m=6 dla pary pozostaje odrębna.

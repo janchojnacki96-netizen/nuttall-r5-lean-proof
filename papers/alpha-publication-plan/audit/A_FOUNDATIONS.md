@@ -163,3 +163,7 @@ W lokalnej karcie Airy’ego po przeskalowaniu fizycznego promienia (rzędu b^(3
 ### G03 · blok wyjście–łuk w pośrednim klinie
 
 Dla Mb≤t,s≤η górne wyjście i właściwa gałąź K leżą po przeciwnych stronach prostej Re(w−a)=0, z odległościami ≥ct i ≥cs; drugie wynika z kontroli fazy i pochodnej kątowej (39.5). Stąd |w_out−w_K|≥c(t+s). Dla brzegu soczewki osłona utrzymuje się po normalnym odsunięciu z kontrolą pochodnej interpolacji; same słowa o zrobieniu soczewki nie dają tej ostatniej osłony. Carleman daje O(1) dla konkretnego bloku. Do sprawdzenia przejście |w−a|≈b ↔ Mb i połączenie z częścią zewnętrzną przy η.
+
+### G03 · połączenie skali b z pośrednim klinem
+
+W nakładce koło Mb rozdzielone gałęzie kosztują jądro O((r+s)^(-1)). Kawałków jednej gałęzi nie rozdziela się sztucznym dodatnim odstępem: używa się jednego miejscowego operatora Hilberta lub Carlemana. Dla bliskich brzegów soczewki trzeba sprawdzić porównanie z przesuniętym jądrem Cauchy’ego przy wspólnej, regularnej interpolacji; sam moduł 1/|s−t+iε| dawałby sztuczną stratę. Zaproponowana konstrukcja daje lokalną normę O_M(1), nie normę na odcinkach przy zewnętrznym η.
