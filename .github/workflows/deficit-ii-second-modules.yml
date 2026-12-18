@@ -14,9 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B386 physical square edge fragments and exact trim endpoints
-            module: Nuttall.DeficitIIFirstModeActualSignedSaddleEdgeFragments
-            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_with_edge_fragments
+          - lane: B387 exact native endpoint family flux on the physical square
+            module: Nuttall.DeficitIIFirstModeTurnOnPhysicalSquare
+            declarations: Nuttall.DeficitII.firstMode_refined_turn_receipt_on_physical_square
+          - lane: B388 exact native endpoint family flux on the physical square
+            module: Nuttall.DeficitIIFirstModeParallelOnPhysicalSquare
+            declarations: Nuttall.DeficitII.firstMode_refined_parallel_receipt_on_physical_square
+          - lane: B389 exact native endpoint family flux on the physical square
+            module: Nuttall.DeficitIIFirstModeCollarOnPhysicalSquare
+            declarations: Nuttall.DeficitII.firstMode_native_collar_receipt_on_physical_square
 
     steps:
       - uses: actions/checkout@v4
