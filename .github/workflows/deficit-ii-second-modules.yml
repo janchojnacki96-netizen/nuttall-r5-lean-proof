@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B454 actual exterior flux from moments
-            module: Nuttall.DeficitIIFirstModePhysicalOuterFluxOfMoments
-            declarations: Nuttall.DeficitII.firstModeStoppedH_outer_flux_zero_of_literal_moments
-          - lane: B455 actual lip exceptional heights
-            module: Nuttall.DeficitIIFirstModePhysicalLipsAvoidMarkedCutAE
-            declarations: Nuttall.DeficitII.firstMode_actual_native_lips_ae_avoid_old_cut_and_real
+          - lane: B456 actual simultaneous cap data
+            module: Nuttall.DeficitIIFirstModeSameChartsSquareCaps
+            declarations: Nuttall.DeficitII.firstMode_fixed_square_cap_data_of_same_signed_charts Nuttall.DeficitII.firstMode_fixed_square_caps_of_same_signed_charts
 
     steps:
       - uses: actions/checkout@v4
