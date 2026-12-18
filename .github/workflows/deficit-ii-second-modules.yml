@@ -14,7 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B437 actual whole ray signs and L2
+          - lane: B436 GrowingAtlasWithMiddleBankReceipts
+            module: Nuttall.DeficitIIFirstModeGrowingAtlasWithMiddleBankReceipts
+            declarations: Nuttall.DeficitII.FirstModeWholeSourceBanks Nuttall.DeficitII.firstMode_actual_growing_atlas_with_middle_bank_receipts
+          - lane: B437 RayFullSourceSequenceReceipt
             module: Nuttall.DeficitIIFirstModeRayFullSourceSequenceReceipt
             declarations: Nuttall.DeficitII.firstMode_native_ray_full_source_sequence_receipt
 

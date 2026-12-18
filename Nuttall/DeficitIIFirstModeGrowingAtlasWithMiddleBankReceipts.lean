@@ -53,8 +53,7 @@ theorem firstMode_actual_growing_atlas_with_middle_bank_receipts
     (hχ : ∀ y∈Ioo (-(par 1)) (par 1),
       HasDerivAt (supportCut par X) (χ₁ y) y ∧ HasDerivAt χ₁ (χ₂ y) y)
     (hχC : ContinuousOn (supportCut par X) (Icc (-(par 1)) (par 1)))
-    {ν : Type*} {lProbe : Filter ν}
-    (probe : Bool→ν→ℝ) (hProbe : ∀ t, Tendsto (probe t) lProbe (𝓝[>] (0:ℝ)))
+    (κ : ℕ → ℝ) (hκ : Tendsto κ atTop (𝓝[>] (0:ℝ)))
     {q p : ℕ} {u h R lam d Xr L η B₀ K S : ℝ} {W : Set ℂ}
     (c : Fin p → ℂ)
     (hTube : (max (Q.c₁/Q.m) 1)*(ε^8) < S)
@@ -145,7 +144,7 @@ theorem firstMode_actual_growing_atlas_with_middle_bank_receipts
       let Raw := firstModeLipRawRow q p (par 0) (par 1) u h R lam d ε χ c ell
       let tagW := if right then some false else none
       let tagE := if right then none else some true
-      FirstModeWholeSourceBanks lProbe probe J.contour circle (fun _ => d8StoppedLipParent_direction)
+      FirstModeWholeSourceBanks atTop (fun _ => κ) J.contour circle (fun _ => d8StoppedLipParent_direction)
         H src (fun s => Raw tagW (pt s)) (fun s => Raw tagE (pt s))
         (fun s => firstModeLensDelta (q:ℝ) (par 0) (par 1) d χ (pt s)
           (phaseWithRoot (par 0) u h R lam ε (pt s) (curvedRoot (par 0) (par 1) χ (pt s)))) := by
@@ -157,13 +156,12 @@ theorem firstMode_actual_growing_atlas_with_middle_bank_receipts
       hDepth hb hMargin hGeometryR hGeometryS hCut hCurv hEnds χ₁ χ₂ hχ hχC
   have hρ' : ε^8 ∈ Ioc 0 Q.ρmax := ⟨hρ.1,hBandρ.2.trans (min_le_left _ _)⟩
   have hBanks := firstMode_signed_saddle_middle_banks_of_same_fragments
-    probe hProbe J Sad U Lw he heSmall hbudget hTip hsu hsl hrl hU hL hSmall hdlo hdhi
+    (fun _ => κ) (fun _ => hκ) J Sad U Lw he heSmall hbudget hTip hsu hsl hrl hU hL hSmall hdlo hdhi
     hDepth hρ' c hTube hRad hCont HS hd hu hh hR hS hCross ha hb₂ hDegree hCentralL hCentralU
     hI marks
   refine ⟨marks,h0,hSeam,hEdges,hRay,hCircle,hContact,hOld,hAxis,hEnd,hProfile,?_⟩
-  refine (hTail.and hBanks).mono ?_
-  intro T hBoth
-  obtain ⟨hT,hB⟩ := hBoth
+  refine Filter.Eventually.mono (fun T hT => ?_) (hTail.and hBanks)
+  obtain ⟨hT,hB⟩ := hT
   intro n Y hLeft hRight hStrict hRange
   obtain ⟨band,hBand,rows,P,ord,hLabel,hCoord,lb,ub,inv,hFrag,hTrim,hRegular,hCover⟩ :=
     hT Y hLeft hRight hStrict hRange

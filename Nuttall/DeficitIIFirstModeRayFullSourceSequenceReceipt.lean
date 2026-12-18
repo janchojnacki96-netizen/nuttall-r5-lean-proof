@@ -25,7 +25,7 @@ set_option autoImplicit false
 
 
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 4200000
 
 /-- Both globally square-integrable ray banks supply the a.e. signed
 source-sequence input to the square assembly, without cutting the ray. -/
@@ -71,7 +71,6 @@ theorem firstMode_native_ray_full_source_sequence_receipt
     (hI : Integrable
       (firstModeSourceDensity q p a b d ε χ c))
     (tip : Bool)
-    (child : Fin (d8StoppedArcParents G.E G.N G.R (Sum.inl (tip,Sum.inr none))).count)
     (circle : Bool → ℝ)
     (κ : ℕ → ℝ) (hκ : Tendsto κ atTop (𝓝[>] (0:ℝ)))
     (hAxis : ∀ (tip : Bool) t,
@@ -99,7 +98,7 @@ theorem firstMode_native_ray_full_source_sequence_receipt
           ‖(firstModeNormalizedRow
             q p a b u h R lam d ε χ c (upperVerticalGConstant a u h R lam ε) z).2‖
               ≤ C₀/‖z‖) :
-    let j : D8StoppedArcIndex G.E G.N G.R := ⟨Sum.inl (tip,Sum.inr none),child⟩
+    let j := c61RayIndex G tip
     let A := firstModeNativeSource G j
     let μ := (volume : Measure ℝ).restrict A.support
     let ell := upperVerticalGConstant a u h R lam ε
@@ -111,10 +110,8 @@ theorem firstMode_native_ray_full_source_sequence_receipt
       ∀ᵐ s ∂μ, Bp s=d8RowMul (Bm s) (1+Δ s) ∧
         Tendsto (fun n => H (d10StoppedProbe circle (fun _ => d8StoppedLipParent_direction)
           1 (κ n) j s)) atTop (𝓝 (Bp s)) ∧
-        Tendsto (fun v => H (d10StoppedProbe circle (fun _ => d8StoppedLipParent_direction)
+        Tendsto (fun n => H (d10StoppedProbe circle (fun _ => d8StoppedLipParent_direction)
           (-1) (κ n) j s)) atTop (𝓝 (Bm s)) := by
-  have hChild : child = (c61RayIndex G tip).2 := Subsingleton.elim _ _
-  subst child
   intro j A μ ell H Δ
   obtain ⟨hΔ,Bp,Bm,hBp,hBm,hWhole⟩ :=
     firstMode_native_ray_L2_whole_banks_of_normalized_row_decay
