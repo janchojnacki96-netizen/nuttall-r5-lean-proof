@@ -97,3 +97,5 @@ Oryginał: [checks/phase.py na 0b2d7fbe](https://github.com/janchojnacki96-netiz
 ### T02 · kontrola zapisu pełnego przebiegu
 
 Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak float w ścieżce obliczeniowej, test wykluczania rho.b < 2*e.a i monotoniczne osłony na końcach E. Sprawdzono dokładne binarne końce przykładowych rekordów checkpoint. Pusta kolejka potwierdza koniec przebiegu, lecz nie stanowi niezależnego archiwum nierówności każdego liścia. Wersja checkpoint wymaga modułu phase_iv_replay; nie oznaczać jeszcze repliki jako przypiętej publicznie.
+
+- S03 / Alfa VIII / α=4, r=4: archiwum SHA-256 fc481b4fc14d987c9458245643cdc171a0ad10a39865a25043bbe103fed199cf. Po rozpakowaniu: sha256sum -c SHA256SUMS, środowisko python-flint==0.9.0, skrypty endpoint/quarter/{bounds,checkextra,pfar,pmiddle,param}.py; uruchomić bez -O. Alternatywa: endpoint/quarter/run.py (również testy spoza górnego dowodu). W powtórce odróżnić raport archiwalny od nowych logów. Podstawowa brakująca kontrola niezależna to pmiddle.py na [1/5,1] dla obu jąder i wszystkich j≤4.

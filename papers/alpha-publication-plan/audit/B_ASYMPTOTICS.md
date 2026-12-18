@@ -110,3 +110,11 @@ Na oknie θ∈[T⁻⁶,2T⁻⁶], z jednostajnej osłony wartości η oraz −P_
 ### A01 · doprecyzowanie wyboru promieni w CLXXXVII §3
 
 Do osłony o(Ra_j) nie wystarcza błąd o(R), gdy a_j→0. Dla ustalonego j wybieramy dodatni a_j poniżej ograniczenia geometrycznego, następnie dostatecznie wysokie odcięcie q, by E_(q,j)/(Ra_j)≤1/j, Ta_j≥j, i dopiero zwiększamy j. Składnik q/T² dzieli się przez Ra_j do 1/(Ta_j). Wspólne boki porównuje się po dokładnej homologii pod holomorficznymi funkcjonałami, nie za pomocą wariacji dwóch różnych podpór. Warunkowo na lokalnych osłonach CXXII/CLXXVII odzyskano normę wewnętrzną. Wciąż trzeba skontrolować (101.2) i XCIII na faktycznych większych dyskach końcowych i wszystkie miary zewnętrzne: błąd Cβ² o niekontrolowanej stałej może odwrócić znak główny −β² w przypadku małej normy J.
+
+### B01 · korekta normalizacji (77.1)
+
+Sprawdzono literalny model w ALFA_LXXVII (77.1) na b14e321b: G*=l(X)(α−(π/2)ρ^(2−2k))/(1−ρ²z)−EV(X). Model G_old z wstępnej kontroli równa się (1−ρ²z)G*. Wartości dla θ=0 się zgadzają, ale ∂E∂z(G*−G_old)=−ρ²(V+zV_z). Już dla ρ=(log T)^−1 koszt jest rzędu ρ² log(1/ρ), większy od T^(−1+o(1)); to błąd modelu pomocniczego audytu, nie wykazany błąd źródła. Operatory przy stałym θ spełniają [∂logρ|θ, ∂z]=2∂z. Geometria poprawionego modelu z q(E) mieści się w budżecie; warunkiem do ścisłej wersji (C2) pozostaje osłona ∂²_h regularizowanego działania dla h=1/L na wspólnym zespolonym polidysku o promieniach odwrotnie wielomianowych w ρ^(−1) i 1+U.
+
+### A01 · jawna reszta aproksymacji na dyskach końcowych
+
+Przy lokalnej znormalizowanej wariacji O(1) i zewnętrznej wariacji ρ_ext=O_N(q^(−N)) zaproponowany budżet reszty ma postać C(q^(−1/2)T^(B+2)+q^(−1/5)T^13+q^(−1)T^40+T^(2D)ρ_ext), z dalszym q^(−1/11)T^B₁ wyłącznie przy zastąpieniu dokładnej masy przez (90.4). Z Tβ→∞ mamy β^(−2)=o(T²), więc taki budżet jest o(β²). Rachunek znaku nie zgubił jawnego składnika mieszanego; w drugim przypadku składnik mieszany i resztę można ograniczyć osobno przez po β²/8 przy małej ||J||, pozostawiając znak ujemny. Otwarte są literalne osłony wariacji (XC §5, XCIII §3) z tymi samymi stałymi po zaokrągleniu i dla obu okien czasu.

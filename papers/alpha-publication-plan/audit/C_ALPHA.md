@@ -128,3 +128,7 @@ Parzystość pełnego jądra prowadzi w (35.2) do pierwszego niezerowego skoku z
 ### T06 · środkowa droga i odrębny warunek dla θ→1
 
 Na zwartym X∈[X_m,X_c] odtworzono fazę XXXVI (36.2),(36.4): dla l≥l_X funkcja (U(l)+X)/l maleje (pochodna (2X_l−1−X)/l²<0); w l_X obowiązuje ścisły zapas. Dla 1≤l≤l_X przesunięcie u w prawo o H₁ε wykorzystuje nachylenie X−X_l<0 poza już osłoniętym końcem. Łącznik do wyższej paraboli zachowuje nierówność fazową, ponieważ zwiększa Y przy v≥0. Wariacja wszystkich miar nadal wymaga rzeczywistych ogonów (36.7)–(36.8). Dla θ→1 punkt startu −M₀ jest w dziedzinie pełnej funkcji, a skok znika; nie wystarcza jednak całkowalność v^(−2qs). Trzeba dodatkowo e^(−cqε) na obu wysokich pionach i właściwą osłonę łączników pełnej transformaty oraz odrębny dodatni znak dalekiego ogona. Dla małych p pozostało wejście (34.2) dla pełnej sumy. Nie uznano (38.6) ani klasyfikacji za bezwarunkowe.
+
+### T06 · zewnętrzny pion w odciętej domenie
+
+Dla ustalonego α=5/4 i A(t)<C₀q, przy wejściu geometrycznym XXI §2, zachowano normalną zbieżność na z=σ±iω. Łączny zanik pochodzi z v/(1+σ_+)^(1/5)+exp(σ)≥c√v: albo exp(σ)≥√v, albo σ≤½log v i wystarcza pierwszy wyraz. Uzyskano osłonę v^(−2qδ)exp(−cqε√v) na wysokiej drodze oraz exp(−cqε) na fizycznych łącznikach po wyborze V przed M₀, następnie θ₁ i q. Poziome odcinki służące homologii można usunąć dla ustalonego q przed granicą asymptotyczną. Wniosek nie dotyczy A(t)≥C₀q, więc nie zamyka dodatniego znaku odniesienia. Do odtworzenia odrębny daleki ogon i zgodność C₀, oraz małe p.
