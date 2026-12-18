@@ -14,15 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B400 whole endpoint profile ordinary banks on physical rows
-            module: Nuttall.DeficitIIFirstModeEndpointSortedOrdinaryExists
-            declarations: Nuttall.DeficitII.firstMode_endpoint_sorted_exists_ordinary_bank_of_chart_of_raw_analytic Nuttall.DeficitII.firstMode_endpoint_sorted_exists_ordinary_bank_of_chart
-          - lane: B401 whole endpoint profile ordinary banks on physical rows
-            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryBanksFromProfile
-            declarations: Nuttall.DeficitII.firstMode_endpoint_sorted_ordinary_banks_of_profile_of_raw_analytic Nuttall.DeficitII.firstMode_endpoint_sorted_ordinary_banks_of_profile
-          - lane: B402 whole endpoint profile ordinary banks on physical rows
+          - lane: B402R exact calendar ordinary endpoint square banks
             module: Nuttall.DeficitIIFirstModeEndpointOrdinaryOnExactSquare
             declarations: Nuttall.DeficitII.firstMode_endpoint_ordinary_banks_on_square_from_log_domain
+          - lane: B403 exact calendar ordinary endpoint square banks
+            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryOnCalendarSquare
+            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_ordinary_banks_of_same_square_calendar
 
     steps:
       - uses: actions/checkout@v4

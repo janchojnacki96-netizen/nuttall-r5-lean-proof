@@ -2,7 +2,7 @@ import Nuttall.DeficitIIFirstModeEndpointOrdinaryBanksFromProfile
 import Nuttall.DeficitIActualStoppedHGrowingPhysicalHeightAtlases
 
 namespace Nuttall.DeficitII
-open Complex Set Filter Metric MeasureTheory Nuttall.DeficitI CurvedRoot
+open Complex Set Filter Metric MeasureTheory Nuttall.DeficitI CurvedRoot TruncatedDeformation
 open LensCommonCollar LensEndpointAngles LensPhysicalOrientation LensHorizontalOverlap
 open PhysicalCutClearance SzegoLocalTubeBound
 open scoped Topology
