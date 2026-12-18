@@ -2,7 +2,7 @@
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
-**Stan 18 grudnia, 18:13 CET: 17/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04 zamknięty matematycznie: rzeczywisty mianownik, pełna reszta i oba znaki dla tego samego rzędu, następnie obie strony asymptotyki. Nie jest to wynik Lean. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
+**Stan 18 grudnia, 18:14 CET: 17/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04 zamknięty matematycznie: rzeczywisty mianownik, pełna reszta i oba znaki dla tego samego rzędu, następnie obie strony asymptotyki. Nie jest to wynik Lean. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
@@ -35,7 +35,7 @@
 | C03 · Redukcja C6 | D | A | CONDITIONAL |
 | Z01 · Zaokrąglanie z CCL | D | A | VERIFIED |
 | G05 · Przyrosty i amplitudy | D | A | CONDITIONAL |
-| G06 · Zbieżność i oscylacje | D | A | OPEN |
+| G06 · Zbieżność i oscylacje | D | A | CONDITIONAL |
 | N01 · Poziom $2r$ | E | C | VERIFIED |
 | N02 · Granica 2 | E | C | VERIFIED |
 | N05 · Dolny trójkąt | E | C | VERIFIED |

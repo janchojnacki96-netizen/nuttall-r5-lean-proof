@@ -56,3 +56,9 @@ G05 wielu wag: niezależnie odtworzono rachunek (25.3)–(25.4), zliczanie XLIII
 
 ### C03 · zakres redukcji
 Krok lokalny sprawdzony przy G04, znanym sukcesie poziomu m+1, dodatnim modelu odniesienia, globalnym progu zewnętrznym i jawnej reszcie z pięcioma pochodnymi. Do sprawdzenia z danych: (CCXXXIV, CCXXXVI) jedna efektywna granica X_ext i obie stałe błędu. W zerze m≥2r+4 usuwa potrzebę pochodnej wejściowej funkcji. Dla obliczalnych danych indeks pierwszej niezerowej potęgi jest dodatkowym wejściem, nie wynika z samych przybliżeń.
+
+### C03 i G06 · kolejne niezależne rachunki
+
+C03: zewnętrzny znak sprawdzony dla ustalonej obliczalnej sumy skończonej przy s≥h/(4 log(1/h)) i θ≥θ₁ lub s>C_s h, z jedną regułą wyznaczenia efektywnego X_ext. Zachowano dosłowną macierz transformaty i osobne kroki: odwracalność na skończonej drodze, kontrola pełnego powrotu z pionów, znak od rzeczywistego ogona przy stałych p,m,k. To nie pokrywa środka blisko krytycznego rozmiaru przy t=0. Nadal do zweryfikowania prawdziwy model trzech okien ze wspólną macierzą i resztą C⁵.
+
+G06: profil skalarny, punkty skupienia i ważony rozkład dla przykładu k=1/4 odtworzone; przejście do rzeczywistych minimów wymaga dwustronnego (139.1), szczególnie dolnego świadka mimo możliwej kompensacji grup. Ograniczone zaokrąglenie znika po skali log r/r i nie generuje nowego przedziału. Jeśli końce liminf i limsup są ustalone, monotoniczność m(r) oraz ograniczoność znormalizowanego E_r dają jednostronne skoki w dół o(1), więc wszystkie wartości pośrednie są punktami skupienia. Nie wyznacza to końców.
