@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B460 representation from actual growing atlas
-            module: Nuttall.DeficitIIFirstModeRepresentationOfActualGrowingAtlas
-            declarations: Nuttall.DeficitII.firstMode_hRep_of_actual_signed_atlas_and_local_edges
+          - lane: B464 normal probes avoid extended exceptional heights
+            module: Nuttall.DeficitIIFirstModeNativeProbesAvoidMarkedHeights
+            declarations: Nuttall.DeficitII.firstMode_native_probes_avoid_marked_height_extension
+          - lane: B465 real vanishing from unmarked heights
+            module: Nuttall.DeficitIIFirstModeRealVanishOfUnmarkedHeights
+            declarations: Nuttall.DeficitII.firstMode_real_vanish_of_off_marked_heights
 
     steps:
       - uses: actions/checkout@v4
