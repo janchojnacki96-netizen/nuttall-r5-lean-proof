@@ -1,0 +1,39 @@
+# Tor E · dziennik
+
+Pierwsze zadanie: **N01**. Recenzent: **C**. Stan: oczekuje na faktyczne uruchomienie rozmowy. Nie przypisano autorstwa ani werdyktu modelowi.
+
+## N01 · Poziom $2r$
+
+Z twierdzenia 4.1 o ograniczeniach liniowych uzyskać $T_{p,2r}(t)>0$ dla wszystkich $1\le p\le r$, $t\ge0$. Sprawdzić przesunięcia, Andréiefa, dopełnienie Schura przy $p=r$, zakres certyfikatów i brak luki między małymi a dużymi rzędami. D03 służy wyłącznie do porównania zakresów. W połączeniu z F01 wynika stąd $m_\Phi(r)\le2r$.
+
+## N02 · Granica 2
+
+Zweryfikować w LimitTwo dolną osłonę $2-\frac{3}{\sqrt{\log\log r}}$ dla wszystkich dostatecznie dużych rzędów. Sprawdzić konwencję minimum i stałe, a dostępną deklarację porównać w D03. Dołączyć N01. Ta ścieżka nie wymaga N04.
+
+## N05 · Dolny trójkąt
+
+Z D02 i N01 wyprowadzić tożsamość bloku z $T_{p,m}(0)$ po odwróceniu kolumn. Zweryfikować parzystość indeksów ujemnych, obydwa użycia lematu o minorach i dziedziczenie ścisłych znaków. Odzyskać zakres $2n+1-r+p\le m\le2n+2r-1$. Dla $n\ge r$ dolny koniec wynosi co najmniej $2p+1$. Sprawdzić ręcznie $r=1$, $n=r=5$ i brakujący znak przy $n=r-1$. Wynik docelowy obejmuje całą przekątną.
+
+## N03 · Deficyt I
+
+Dla $L_r=\log r-\log\log r-\log\pi$ wykazać $\Delta_r\ge2r/(L_r+1+\eta)$ dla każdego ustalonego $\eta>0$ od pewnego rzędu. Sprawdzić §10 części I, zaokrąglenia i mocniejszy wniosek o ścisłych znakach potrzebny w N06. Samo oszacowanie deficytu nie wystarcza do N06.
+
+## N04 · Deficyt II
+
+Sprawdzić warunki na rzeczywistym konturze, niezerowość mianownika, pełną resztę rozwinięcia wyznacznika oraz przeciwne znaki dla tego samego rzędu w (22) z Tempo.tex. Kryterium końcowe to $\Delta_r\le2r/(L_r+1-\eta)$ przy dodatnim mianowniku. Oceniać dowód analityczny. Porównanie z wcześniejszymi deklaracjami należy do D03.
+
+## N06 · Pas asymptotyczny
+
+Po N03 i kontroli mechanizmu N05 dla $q=n-\lfloor(r-p)/2\rfloor$ wykazać jednocześnie $2q\le2n+1-r+p$ oraz wystarczający rozmiar dla każdego $p\le r$ w pasie z §12.2. Sprawdzić obie parzystości, jednolity próg w $p$ i zależność od $\delta$. Na rysunku zachować oznaczenie asymptotyczne. N04 nie jest potrzebny.
+
+## S01 · Certyfikaty
+
+Po D02 odtworzyć obie kolumny minimów dla $1\le r\le81$ na całej półosi. Dla $d=m_\Phi-m_{12}$ uzyskać 73 zera, trzy wartości $+1$ przy 48–50 i pięć wartości $-1$ przy 75–79. Niezależnie potwierdzić trzeci składnik w ośmiu wyjątkach. W każdym dodatnim minimum potrzebne jest wykluczenie poziomu niższego.
+
+## S02 · Duże rzędy
+
+Alfa III, IV i VI. Oddzielić wspólną asymptotykę od dowodu różnicy najwyżej dwa. Sprawdzić pary sąsiednich rzędów i cztery warunki w zerze, a następnie oszacowania dla $d\ne0$ i $|d|=2$ z §11.2. Po podzieleniu przez $R$ uzyskać gęstość zero, bez wniosku o skończoności wyjątków. Silna hipoteza pozostaje otwarta.
+
+## S03 · Inne wykładniki
+
+Alfa VII–X. Zweryfikować w kolejności z §11.2 pary minimów $(4,0),(201,120),(6,2),(3,0)$ i konwencję znaku. Osobno po T03 i T06 sprawdzić (38.9), a przy całkowitym $\alpha\ge2$ założenia (25.4). Rozdzielić wyniki dla wszystkich rzędów i od pewnego rzędu.

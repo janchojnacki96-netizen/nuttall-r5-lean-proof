@@ -1,0 +1,27 @@
+# Tor D · dziennik
+
+Pierwsze zadanie: **C01**. Recenzent: **A**. Stan: oczekuje na faktyczne uruchomienie rozmowy. Nie przypisano autorstwa ani werdyktu modelowi.
+
+## C01 · Twierdzenia 2 i 3
+
+CXCVII, CCXXX. Sprawdzić dowolne $M$ dla ustalonego $r$, zerowe minima niższych rzędów, wybór wymiernego $a$, końce $[s_M,s_{M-1})$, $M=0$ i granicę ilorazu progów $e^{-2/3}$. Powiązać testy z lematami na całej półosi. Dla CCXXXII rozliczyć 67 par i 4 pojedyncze znaki, wykluczenie ułamków pomiędzy progami i skok przy 979026. W CLXXXIII sprawdzić oba końce przedziału dla $c_*$.
+
+## C02 · Twierdzenie 4
+
+Po H05 z CCII i CCIX odtworzyć algorytm i jego zakończenie dla skończonych sum dodatnich o danych wymiernych, $0<\alpha\le1$. Udowodnić zawieranie minimum, $U-L\le r-1$ oraz liczbę kandydatów $U-L+1$. Nie przenosić tej gwarancji na szeregi.
+
+## C03 · Redukcja C6
+
+Po G04 sprawdzić [CCXXXVII §4](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/ALFA_CCXXXVII.md) od danych CCXXXIII do (237.4). Rozpisać obliczenie wszystkich stałych bez zależności kołowej. Użyć znanego sukcesu na $m+1$ i obu pasów błędu. Sprawdzić automatyczne małe rozmiary, rząd graniczny $r-L_0$, pochodne 0–5, dwa punkty i najwyżej cztery końcowe porównania po kontroli modelu. Dla $K=A_0=1$ sprawdzić $L_0=30$, $D=60$. To nie wyznacza liczbowo $r_0$.
+
+## Z01 · Zaokrąglanie z CCL
+
+Dla znanego błędu $e$ zweryfikować sufit i podłogę obu końców. Sprawdzić, że próg jednoznaczności $e<\alpha\log r/(4r)$ ma nierówność ostrą. Dla każdej aplikacji podać liczbowy błąd lub pozostawić jedynie wynik asymptotyczny. Tę kontrolę można zamknąć niezależnie od B01 dla danych wejściowych z udowodnioną osłoną.
+
+## G05 · Przyrosty i amplitudy
+
+LXV, LXIX–LXXIII. W (72.1)–(72.4) skontrolować rozkład faz osobno na obu parzystościach i zbiór odrzuconych rzędów. Wyprowadzić częstości 0, 1 i 2, średnią różnic z (73.1)–(73.2) i wymagane ograniczenie błędu. Dla wielu wag osobno sprawdzić XXV (25.3)–(25.4), XLIII i XLVI wraz z zakresem H3.
+
+## G06 · Zbieżność i oscylacje
+
+CXXXIV–CXL. Przy (134.1)–(134.2) wykazać obie implikacje (134.4). Osobno przypadek $C_*=B_\alpha$. Dla $\alpha=1/4$ odtworzyć (139.1), oba końce (140.1), wszystkie wartości pośrednie i normalizację częstości z wagą $1/(r\log r)$.

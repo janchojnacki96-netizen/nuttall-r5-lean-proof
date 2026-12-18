@@ -1,0 +1,39 @@
+# Tor A · dziennik
+
+Pierwsze zadanie: **F01**. Recenzent: **D**. Stan: oczekuje na faktyczne uruchomienie rozmowy. Nie przypisano autorstwa ani werdyktu modelowi.
+
+## F01 · Definicja minimum
+
+Z G00, LXVII i tożsamości CXLI, CXCVI wyprowadzić zgodność konwencji znaków na węzłach i dla wrońskianów. Sprawdzić ciągłość przy zerze, wykluczenie identycznie zerowych wyznaczników, dopuszczalne zera najwyższego rzędu, zachowanie znaku po całkowaniu i kierunek nierówności dla minimum. Oddzielić słaby znak od ścisłego w zerze.
+
+## F02 · Normalizacja
+
+Z G02 odtworzyć przekątną $h^i/i!$, potęgę $h^{r(r-1)}$ i znak wyznacznika. Rozwinąć skończony zestaw pochodnych do $2r-2$ i wykazać zbieżność do współczynników $e^{-uv}$. Podać osłonę normy gwarantującą znak dla ustalonego $r$. Nie przenosić jej na rosnący rząd bez osobnej kontroli.
+
+## F03 · Momenty i Toda
+
+Wyprowadzić gęstość, iloczyny opadające i oba warianty nierówności wariancyjnej dla $m\ge3$. Sprawdzić $m=2r-1$ oraz pierwszy brakujący moment przy $2r-2$. Tożsamość Tody wyprowadzić bez dzielenia przez wyznacznik, który może zniknąć. Porównać dla $p=1,2,3$.
+
+## D01 · Rewizje
+
+Zastąpić w wykazie źródeł sześć odsyłaczy do ruchomej gałęzi main wersjami przypiętymi po sprawdzeniu treści. Punktem odniesienia dla [ograniczeń liniowych](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/linear-bounds/PL/main.tex) jest cc90e11. Wynik kontroli ma przypisać każdemu twierdzeniu konkretny plik, numer i SHA.
+
+## D02 · Brakujące źródła
+
+Ustalić wersje Regularizacja_G00-G08.pdf, Alfa III, IV, VI–X i noty o przekątnej. Dla każdej pozycji podać publiczne źródło lub samodzielny dowód w dodatku, z numerami stron i sumą kontrolną. Bez tego oznaczyć odpowiednie G01–G03, S01–S03 lub N05–N06 jako zależne od materiału roboczego.
+
+## D03 · Porównanie treści
+
+Dla W5, ograniczenia liniowego, LimitTwo i obu części deficytu porównać opublikowane deklaracje z tezami artykułu. Zapisać wersję źródła, nazwę, hipotezy, zakres i ewentualne różnice. Korzystać wyłącznie z istniejących plików i raportów. Gdy brak deklaracji, odnotować to i ocenić argument matematyczny w odpowiednim zadaniu. Nie uruchamiać Lean, kompilacji, importów ani CI.
+
+## R01 · Dokładnie jedno całkowanie
+
+Z F01 i uzasadnienia matematycznego znaków opisanych w MainClaim przejść do $m_\Phi(5)\le1$. Osobno odtworzyć $W_5(\Phi;0)<0$ z kontrolą ogona i ciągłością na prawo od zera. Potwierdzić pokrycie 51 przedziałów wraz ze stykami. Zamknąć po otrzymaniu obu nierówności dla tej samej definicji.
+
+## G01 · G05-E1 i E4
+
+Po D02 zweryfikować zbieżność szeregu i rozwinięcie wyznacznika. Udowodnić dominację właściwego składnika przy $m=M_r$ i świadka złego znaku przy każdym skoku na $M_r-1$. Obsłużyć $M_r=0$ i odcinki stałości. Osobno sprawdzić skrajne ilorazy w E4 i dokładne $2r-2$.
+
+## G02 · G05-E2
+
+W §§4.4–4.5 sprawdzić jedną konstrukcję dla całej sekwencji, zbieżność na zwartych zbiorach zespolonych, dodatniość i oba rzędy $2n,2n+1$. Z $A_{\lfloor r/2\rfloor}$ wyprowadzić wszystkie przykłady, w tym oba podciągi ilorazu bez granicy. Nie przypisywać tych przykładów klasie theta.

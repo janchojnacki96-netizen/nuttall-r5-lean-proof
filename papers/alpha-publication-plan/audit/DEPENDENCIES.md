@@ -1,0 +1,15 @@
+# Zależności i wersje źródeł
+
+- Baza organizacji #243: `41334ed394b0a0d96bbcae285998b12590e9ceb9`; plan publikacji v6 `ca471ca3c16e06b274e0c71e2c909273931eda22`.
+- #241: `b14e321b874c944c2235fdbcf717af505e1e47cd`; przypięte STATUS.md (`dd556075…`), AUDYT_1_8.md (`a8aa3207…`), README.md, PLAN_ABC_PO_CXCVIII.md. Notatki i wcześniejszy audyt wewnętrzny nie zastępują niezależnej akceptacji.
+- #238: `968c92cada4f54321ea7af586581c687d378d01f`. #239: zachować przypiętą rewizję porównawczą `c96d397ef026bc83e88001399d850544dbe74c41`; nie wznawiać formalizacji. #240: `0b2d7fbec7609c367e77b9ad69b953a3d91742ff`; etap 72 podlega osobnej kontroli T02.
+- D01: ponownie potwierdzone cztery obiekty Git z końcowej tabeli planu na `cc90e11642c088c7df70389228095200184a0dc6`. Nie zmieniono odsyłaczy w obu wersjach planu ani nie zatwierdzono treści dowodów.
+
+## Pierwsza kolejność z planu
+
+- N05 ← D02, N01; potrzeba znaków ścisłych i lematu o minorach. N06 ← N03, N05; nie zależy od N04.
+- H04 ← H01, H02, H03, F01; H05 jest osobną ścieżką dla skończonych sum i nie zastępuje H04 w pełnym zakresie.
+- T04 ← N03, N04; N01+N02 dają osobno granicę ilorazu. T03 i T06 wymagają powtórzenia kontroli dla właściwych wykładników.
+- C02 ← H05; C03 ← G04, a Z01 można sprawdzić bez B01 przy zadanym jawnym błędzie.
+
+Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.

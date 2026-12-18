@@ -120,3 +120,7 @@ Sprawdzono dostępność czterech plików wskazanych przez sześć linków do ma
 | [papers/limit-two/README.md](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/limit-two/README.md) | 4ecb8915f4317d99131fb2780893cad81fd87414 |
 | [papers/deficit-asymptotics/Dowod_deficytu.tex](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/deficit-asymptotics/Dowod_deficytu.tex) | 0d481f13b4b1986a67c89aa8430321993928d4aa |
 | [papers/deficit-asymptotics/Tempo.tex](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/deficit-asymptotics/Tempo.tex) | 752ffa34480be4ba03a9492e15384b012b9b1bff |
+
+### Bieżący rejestr niezależnego audytu
+
+[Stan 42 zadań](audit/STATUS.md) · [Rewizje i zależności](audit/DEPENDENCIES.md) · [Recenzje](audit/CROSS_REVIEW.md) · [Luki i uwagi](audit/GAPS.md). Żadne pola akceptacji nie zostały zaznaczone na etapie organizacyjnym.
