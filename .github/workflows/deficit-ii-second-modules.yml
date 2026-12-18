@@ -14,12 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B408 exact endpoint or full square event fields
-            module: Nuttall.DeficitIIFirstModeEndpointOrdinaryOnWholeSquareBand
-            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_ordinary_banks_on_square_band
-          - lane: B409 exact endpoint or full square event fields
-            module: Nuttall.DeficitIIFirstModeSquareEventualTrimData
-            declarations: Nuttall.DeficitII.firstMode_square_eventual_trim_data_of_physical_endpoints_and_caps
+          - lane: B410 same physical square row identity
+            module: Nuttall.DeficitIIFirstModeSquareRowsAndEdgeFragments
+            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_with_rows_and_edge_fragments
+          - lane: B411 same physical square row identity
+            module: Nuttall.DeficitIIFirstModeSquareRowsExactHeights
+            declarations: Nuttall.DeficitII.firstMode_square_rows_reindex_exact_heights
 
     steps:
       - uses: actions/checkout@v4
