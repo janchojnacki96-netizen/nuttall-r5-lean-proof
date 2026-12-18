@@ -65,7 +65,8 @@ theorem firstMode_actual_square_frame_circle_from_geometry
   obtain ⟨hLower,hUpper,hSep⟩ := firstMode_actual_endpoint_circle_height_guards J hOpp
   exact firstMode_physical_square_frame_circle_ordinary (h:=h) (R:=R) (lam:=lam)
     J.contour (fun t => (J.frame t).D)
-    (fun t => by simpa only [sideSign] using (J.frame t).C)
+    (fun t => by
+      simpa only [sideSign, D10ActualNativeGeometry.contour] using (J.frame t).C)
     (fun t => (J.frame t).Z_eq) (fun _ => rfl)
     (firstMode_actual_native_tip_eq J) (fun t => (J.frame t).orientation)
     (fun t => (J.frame t).radius) hq hd hρ (fun _ => hdhi) (fun _ => hC) hM HS c hI

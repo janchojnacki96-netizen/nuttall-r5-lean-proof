@@ -14,15 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B498 actual endpoint cut and circle contact
-            module: Nuttall.DeficitIIFirstModeActualEndpointCutContact
-            declarations: Nuttall.DeficitII.firstMode_actual_endpoint_cut_and_circle_contact
-          - lane: C214 physical saddle root cap
-            module: Nuttall.DeficitIICDPhysicalSaddleRootCap
-            declarations: Nuttall.DeficitII.c214_physical_saddle_root_cap
           - lane: B500 both literal circle ordinary banks
             module: Nuttall.DeficitIIFirstModeNativeCircleOfExplicitFrame
             declarations: Nuttall.DeficitII.firstMode_actual_square_frame_circle_from_geometry
+          - lane: C216 derive actual root cap in Szego replacement
+            module: Nuttall.DeficitIICDPhysicalSzegoLittleOOfStationarity
+            declarations: Nuttall.DeficitII.eventually_c216_physical_szego_pair_littleO_of_stationarity
 
     steps:
       - uses: actions/checkout@v4
