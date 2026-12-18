@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: C205 exact Szego factors of the physical CD kernel
-            module: Nuttall.DeficitIICDOuterSzegoScalar
-            declarations: Nuttall.DeficitII.c205_cd_column_diagonal_gauge_scalar Nuttall.DeficitII.c205_outer_column_kernel
-          - lane: C206 relative physical outer CD error at both nodes
-            module: Nuttall.DeficitIICDOuterSzegoRelativeError
-            declarations: Nuttall.DeficitII.c206_literal_outer_kernel_relative_error
+          - lane: B493 recover common full D9 bank pair
+            module: Nuttall.DeficitIIFirstModeD9OwnSequenceBankPair
+            declarations: Nuttall.DeficitII.FirstModeAugmentedD9Data.sequence_bank_pair
 
     steps:
       - uses: actions/checkout@v4
