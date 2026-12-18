@@ -21,3 +21,5 @@ Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.
 - G01: samodzielny dowód Cauchy’ego–Bineta i F01. Nie zależy od asymptotyk H1–H3; D02 pozostaje otwarte dla pozostałych źródeł.
 
 - G02: Cauchy–Binet, G01 (osłona Vandermonde’a i transfer na węzły), F01 (zachowanie znaków). Brak zależności od H1–H3 lub numeryki.
+
+- D03 (porównanie treści, nie kompilacja): przypięcie 968c92c dotyczy etapu organizacyjnego #238. Końcowy typ Deficytu I znajduje się na 65fb4a9b652ecf5000c61cc2c27257387487e2b3, w DeficitIComplexWindowActualStoppedAssemblySecondOrder.lean; osobny most do ścisłych znaków jest w DeficitISecondOrderSignBridge.lean. Granica 2 ma odrębną końcową deklarację. W odczytanym zakresie Deficytu II typy przyjmują TempoNegativeHankelWitness. Nie uruchomiono Lean.
