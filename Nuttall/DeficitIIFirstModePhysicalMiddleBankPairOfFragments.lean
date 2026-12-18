@@ -54,7 +54,6 @@ theorem firstMode_physical_middle_bank_pair_of_same_fragments
     let χ := supportCut par X
     let D := fun tip => (J.frame tip).D
     let src : D8StoppedArcIndex G.E G.N G.R := ⟨Sum.inr (right,Sum.inr splice),child⟩
-    let A := d10StoppedSource G.E G.N G.R src
     let C := d8AugmentedHeightParentCarrier G.E G.N G.R D G.Q.C₁ (par 1) χ
     let B := (d8ActualTrimmedSquareHeightGaps (insert (-T) (insert T marks)) (-T) T : Set (ℝ×ℝ))
     ∀ (P : D8StoppedSquareBandCoordinates G.E G.N G.R Y T (⋃ j, C j))
@@ -89,17 +88,18 @@ theorem firstMode_physical_middle_bank_pair_of_same_fragments
           (d8StoppedNativeHeightEndpoint G.E G.N G.R j)).im ∈ marks) →
       let ell := upperVerticalGConstant (par 0) u h R lam ε
       let H := firstModeStoppedH G q p (par 0) (par 1) u h R lam d ε (ε^8) χ c ell
-      let Raw := firstModeLipRawRow q p (par 0) (par 1) u h R lam d ε χ c ell
-      let tagW := if right then some false else none
-      let tagE := if right then none else some true
       ∃ Hp Hm, FirstModeNativeSequenceBankPair G circle (fun _ => d8StoppedLipParent_direction)
         κ H src (firstModePhysicalNativeJumpFamily G q (par 0) (par 1) u h R lam d ε χ circle src) Hp Hm := by
   filter_upwards [firstMode_signed_saddle_middle_banks_of_same_fragments
     (fun (_ : Bool) => κ) (fun _ => hκ) J Sad U Lw he heSmall hbudget hTip hsu hsl hrl hU hL
     hSmall hdlo hdhi hDepth hρ c hTube hRad hCont HS hd hu hh hR hS hCross ha hb₂
     hDegree hCentralL hCentralU hI marks] with T ht
-  intro right splice child n Y hSort h0 hlo hhi G χ D src A C B P bandOf hBand rows ord
-    hLabels hCoords inv hContact lb ub hFrag hEnd ell H Raw tagW tagE
+  intro right splice child n Y hSort h0 hlo hhi G χ D src C B P bandOf hBand rows ord
+    hLabels hCoords inv hContact lb ub hFrag hEnd ell H
+  let A := d10StoppedSource G.E G.N G.R src
+  let Raw := firstModeLipRawRow q p (par 0) (par 1) u h R lam d ε χ c ell
+  let tagW := if right then some false else none
+  let tagE := if right then none else some true
   let Hp := fun s => Raw tagW (A.point s)
   let Hm := fun s => Raw tagE (A.point s)
   refine ⟨Hp,Hm,firstMode_native_bank_pair_lip_jump G q (par 0) (par 1) u h R lam d ε χ

@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B453 actual native lip jump measurable
-            module: Nuttall.DeficitIIFirstModePhysicalNativeLipJumpMeasurable
-            declarations: Nuttall.DeficitII.firstMode_physical_native_lip_jump_measurable_of_tube
+          - lane: B448 common exact middle banks
+            module: Nuttall.DeficitIIFirstModePhysicalMiddleBankPairOfFragments
+            declarations: Nuttall.DeficitII.firstMode_physical_middle_bank_pair_of_same_fragments
 
     steps:
       - uses: actions/checkout@v4
