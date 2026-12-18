@@ -37,7 +37,7 @@ theorem firstMode_fixed_physical_d7_d9_budgets_on_window
     unfold firstModeCircleModelCap
     positivity
   have hA : 0 ≤ A := by
-    unfold A firstModeCircleJumpConstant d7CircleConstant
+    unfold A firstModeCircleJumpConstant d7CircleConstant d7AuxConstant
     positivity
   have hBL : 0 ≤ BL := by
     unfold BL firstModeLensJumpConstant lensJumpPrefactor

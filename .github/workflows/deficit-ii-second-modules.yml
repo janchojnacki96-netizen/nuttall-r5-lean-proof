@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B482 D9 actual matrix with ae cut clearance
-            module: Nuttall.DeficitIIFirstModeD9DataOfActualGeometry
-            declarations: Nuttall.DeficitII.firstMode_d9_data_of_actual_geometry_and_banks
+          - lane: B479 fixed physical D7 and D9 window budgets
+            module: Nuttall.DeficitIIFirstModeFixedPhysicalWindowBudgets
+            declarations: Nuttall.DeficitII.firstMode_fixed_physical_d7_d9_budgets_on_window
 
     steps:
       - uses: actions/checkout@v4
