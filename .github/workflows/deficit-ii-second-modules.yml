@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B431 exact full source middle AE
-            module: Nuttall.DeficitIIFirstModeSquareMiddleFullSourceSignedTracesAE
-            declarations: Nuttall.DeficitII.firstMode_actual_middle_full_source_signed_probes_ae
-          - lane: B432 exact middle whole source L2 and signed limits
-            module: Nuttall.DeficitIIFirstModeActualMiddleWholeSourceBankReceipt
-            declarations: Nuttall.DeficitII.firstMode_actual_middle_whole_source_bank_receipt
+          - lane: B433 exact square lip finite calendar inputs
+            module: Nuttall.DeficitIIFirstModeSquareLipFiniteCalendarInputs
+            declarations: Nuttall.DeficitII.firstMode_signed_saddle_fixed_calendar_lip_inputs
 
     steps:
       - uses: actions/checkout@v4
