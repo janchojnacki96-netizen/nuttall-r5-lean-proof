@@ -29,3 +29,5 @@ Lokalna korekta obowiązuje w audytowanej wersji XVIII–XIX; autor toru i recen
 ### N03-a · trasa czwartego pierwiastka (§7)
 
 Pierwsze odtworzenie znalazło nieprecyzyjny opis wartości argumentów na bankach. Wystarczy i należy wykazać skok **o** 2π na właściwej zorientowanej gałęzi pierwiastka, nie twierdzić, że przy zespolonym łuku argumenty bezwzględnie wynoszą −π i π. Sprawdzana niezależnie poprawna macierz skoku i jej użycie w kontrakcji §10. Poprawki nie przyjęto jeszcze jako pełnego zatwierdzenia N03.
+
+- **Rozdzielone zamiast uznane za luki:** fizyczne wyjścia w H02 nie zbliżają się do brzegów soczewki na skali χρ mimo malejącego zapasu fazy χ. N05 używa innego, mniejszego zestawu bloków niż pełny test kolejnych minorów; wniosek n≥r jest niezależnie domknięty. Warunkowy dodatkowy pas nadal nie jest zatwierdzony bez N03.

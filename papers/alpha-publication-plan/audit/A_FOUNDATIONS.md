@@ -69,3 +69,7 @@ Tożsamość Desnanota–Jacobiego dla bloku Hankela rzędu $p+1$, po zróżnicz
 ### D01 · zatwierdzone
 
 Dwie niezależne kontrole potwierdziły mapowanie sześciu odsyłaczy. Wszystkie przepisano na rewizję `cc90e11642c088c7df70389228095200184a0dc6`: ograniczenia liniowe §2, Tw. 4.1 i Lemat 1.1 z §6.1; Limit Two §1 i §13; Deficyt I §10, Wniosek 2; Deficyt II §1, wzór (1). Numer wewnętrznego odsyłacza planu zmieniono z 6.2 na 10.2; numer cytowanego Tw. 6.2 w artykule bez zmian. Identyfikacja rewizji nie zatwierdza pozostałych dowodów.
+
+### R01 · pierwszy dowód przekazany do niezależnej recenzji
+
+Na poziomie 0 znak W5 pełnej thety w zerze leży pomiędzy −3993243730834984210 a −3993243730834984209. Pierwsze 24 składniki z rekurencji P_{k+1}=(1−4y)P_k+4yP_k' i osłona Cauchy’ego reszty do k=8. Ciągłość daje ujemność również w punkcie dodatnim; dla równomiernych węzłów konfluencja po podzieleniu przez h²⁰ daje ten sam znak. Na poziomie 1 wykorzystano 255 ścisłych znaków pivotów na 51 stykających się komórkach z przypiętego certyfikatu dfaede6d37bb019d97a223d500cbade407e0f994, wraz z osłoną pełnego szeregu i granicą przy x=0 (t→∞, nie t=0). Oba kierunki dają m_Φ(5)=1 w pierwszym odtworzeniu; status REVIEW do niezależnego przejścia obu kierunków.

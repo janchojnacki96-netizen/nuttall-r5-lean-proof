@@ -67,3 +67,15 @@ Dla cięcia K od sprzężonego końca do górnego końca A, oznaczając stronę 
 ### N06 · niezależny rachunek dyskretny
 
 Niech F(q)=q+floor(q/L_δ(q)). Dla dużych q, 0<(x/L_δ(x))′<1, więc F(q+1)−F(q)∈{1,2}. Przy r≤F(n) i q=n−floor((r−p)/2), mamy q≥n/2−o(n) jednostajnie po p≤r. Od końców p=r lub p=r−1 (w obu q=n) schodzimy o dwa w p, obniżając q o jeden: F(q) nie zmniejsza się o więcej niż dwa. Stąd p≤F(q) dla wszystkich p. Ponadto 2q=2n−(r−p)+((r−p) mod 2)≤2n+1−r+p. Zatem po ścisłym twierdzeniu analitycznym N03 wystarczą jego znaki na poziomie 2q, przeniesione do poziomów z N05. Jest to rachunek warunkowy względem N03, bez potrzeby N04; nie daje jawnego progu n.
+
+### N02 · VERIFIED: granica 2 bez N03 i N04
+
+Na cc90e116 obie kontrole potwierdziły transfer wszystkich potrzebnych cof_{0j} dla A_q i A_{q+1} w tej samej normalizacji, z czynnikiem ograniczonym, nie 1+o(1). Ekstrapolacje poziomów o 1 i 2 są odrębne, odpowiednio dla wyrazu Geronimusa i brzegowego λ_q; poprawka gamma dla drugiej jest ograniczona i dąży do 3 log 2. Nie twierdzimy nic o wszystkich q² kofaktorach. Z r_q=q+floor(q/√loglog q)+2 i porażki na poziomie 2q mamy m(r_q)≥2q+1. Odstęp kolejnych r_q jest najwyżej 2 dla dużych q. Dla r_q≤r<r_{q+1} zatem 2r−m(r)≤2 floor(q/√loglog q)+5≤3r/√loglog r od pewnego r, co z N01 daje m(r)/r→2. Brak jawnego progu z części oscylacyjnej; nie jest to ścisła asymptotyka deficytu.
+
+### N05 · VERIFIED: dwie ścieżki, ten sam dolny trójkąt
+
+D(n,r)>0 dla wszystkich n≥r≥1. Pełny test kolejnych bloków w macierzy Toeplitza zużywa m≥2n−2r+2h+1 dla bloków h×h. Test wybrany w nocie jest oszczędniejszy i wystarczy do parzystych wierszy i kolumn: najpierw wybieramy parzyste kolumny, wymagamy ostatnich p spośród nich na kolejnych p wierszach zaczynających się od a≤2r−1−p. Aby pokazać ich znak, bierzemy prostokąt tych p wierszy i wszystkich kolejnych kolumn od 2(r−p) do 2r−2, transponujemy i stosujemy kryterium pierwszych h kolumn na kolejnych h wierszach. W oryginale są to bloki zaczynające się od (a,b), b≥2(r−p), h≤p; odwrócenie kolumn daje dokładnie T_{h,2n+b−a+h}(0). Stąd m≥2n+1−p+h≥2n+1−r+h i m≤2n+2r−1. Dla n≥r ten dolny próg jest ≥2h+1. N01 i ścisła trwałość przez całkowanie dają wejście, również t=0. Przy n=r−1 pełny test wymaga po jednym znaku na h, ale oszczędniejszy tylko T_{r,2r−1}(0); nie wyprowadzamy go z N01 ani nie uznajemy go za konieczny dla samej tezy.
+
+### N06 · CONDITIONAL: oba opisy granicy pasa
+
+Przy ścisłym N03 dowód z oszczędniejszego N05 obejmuje całkowite r≤F_δ(n), F_δ(x)=x+x/L_δ(x). Funkcja F_δ jest ostatecznie rosnąca, więc dokładny dolny indeks to ceil(F_δ⁻¹(r)). Jawny warunek wystarczający to n≥r−floor(r/(L_δ(r)+1)); wynika z monotoniczności L_δ i nie jest na ogół dokładną odwrotnością. Ani dowód, ani odwrócenie nie ustalają liczbowego początku zakresu. N04 i RH nie są przesłankami.

@@ -61,3 +61,11 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - C01: odtworzono oba rachunki skończone; recenzent dostał końcowe porównanie dokładnego zakresu, poziomu 1 i globalnej przesłanki CXCVII. Prace nad R01 i G05 prowadzone niezależnie.
 - N03: niezależne rachunki zgodne co do naprawy argumentu na łuku oraz jednostajnej skali a i iloczynu norm. Otwarte jest przypięcie wszystkich przesłanek geometrycznych i przeniesienia znaku, nie rachunek wykładników.
 - D02: zlokalizowano kopie źródłowe zeszytu G00–G08, Alfy III, IV, VI–X oraz noty o przekątnej. Numery wersji tych kopii nie są ani publiczną rewizją Git, ani sumą kontrolną. D02 pozostaje otwarte do wskazania publicznego źródła lub pełnego samodzielnego dowodu; nie opublikowano prywatnych odsyłaczy.
+
+## Porównanie końcowe drugiej fali
+
+- **C01 — VERIFIED:** domknięte minimalność, wszystkie niższe rzędy, warunek lewego ogona, certyfikaty wymiernych klas i osobno całka CLXXXIII.
+- **H02 — VERIFIED:** niezależna geometria obu rodzin i wspólny bilans O(ρ⁻²); znak nadal osobny.
+- **N02 — VERIFIED:** zgodne dwa transfery i każdy dostatecznie duży r.
+- **N05 — VERIFIED:** oba niezależne kryteria dają n≥r; niższa osłona z pełnego testu i wyższa osłona z testu parzystego nie są sprzeczne, bo testują inne bloki. Dodatkowe porównanie w toku w zakresie n=r−1.
+- R01 przechodzi do ślepej recenzji; G05 ma kontrolę warunkową; N06 nadal ma jawne wejście N03.
