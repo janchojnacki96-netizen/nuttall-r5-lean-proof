@@ -151,3 +151,7 @@ Odtworzenie lokalne (49.7) używa koncentracji logarytmów i osobnej porównywal
 ### G03 · mały pas rzędu: skalarna kontrola a osłona operatorowa
 
 Przy j≤m+D₀ uzyskano h≥ε na karcie siodłowej i sprawdzono warunek obcięcia N>2j−2−m. Dla k=1 odtworzono skalarny potencjał i spadek fazy w pobliżu w=−2. Osobna przesłanka to jednostajna odwracalność macierzy odniesienia oraz kontrola znormalizowanego jądra (odwrotność w parze z wektorami momentowymi) na wszystkich ruchomych wyjściach, także przy końcach obcięcia. Dopasowanie Airy’ego z ρ_A=b¹² daje skalę (qb¹⁸)⁻¹, ale nie ogranicza samo przez się normy Cauchy’ego. Pod warunkiem osłony q^o(1) i zaniku miar z aktualizacji Fredholma wynika iloraz 1+o(1) i brak zmiany znaku do dodatniego ogona. Bez tej osłony nie zaliczono pasa ani G03.
+
+### G03 · kandydat na osłonę operatorową XL §3
+
+Dopasowanie na dyskach b¹² i spadek na wyjściu dają skalę (qb¹⁸)⁻¹; zaproponowana norma operatora Cauchy’ego to O(b⁻²⁴), co wystarczyłoby, bo qb⁴⁸→∞ w rozpatrywanym reżimie. Na odciętej drodze skok jest górnotrójkątny: po sprzężeniu przez N dokładnie anihiluje N(s)e₁. W równaniu Cauchy’ego pierwszej kolumny można więc zastąpić N(w)e₁ przez [N(w)−N(s)]e₁, lokalnie usuwając osobliwość przy obcięciu. Nie przenosi się tego na obie kolumny. Pełna osłona pozostaje otwarta do niezależnej kontroli operatorów między stykającymi się fragmentami na dwóch skalach, ze zgodnymi bankami i orientacją; sama odległość od K w odciętej części nie daje tej kontroli.

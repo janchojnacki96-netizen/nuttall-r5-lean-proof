@@ -118,3 +118,11 @@ Sprawdzono literalny model w ALFA_LXXVII (77.1) na b14e321b: G*=l(X)(α−(π/2)
 ### A01 · jawna reszta aproksymacji na dyskach końcowych
 
 Przy lokalnej znormalizowanej wariacji O(1) i zewnętrznej wariacji ρ_ext=O_N(q^(−N)) zaproponowany budżet reszty ma postać C(q^(−1/2)T^(B+2)+q^(−1/5)T^13+q^(−1)T^40+T^(2D)ρ_ext), z dalszym q^(−1/11)T^B₁ wyłącznie przy zastąpieniu dokładnej masy przez (90.4). Z Tβ→∞ mamy β^(−2)=o(T²), więc taki budżet jest o(β²). Rachunek znaku nie zgubił jawnego składnika mieszanego; w drugim przypadku składnik mieszany i resztę można ograniczyć osobno przez po β²/8 przy małej ||J||, pozostawiając znak ujemny. Otwarte są literalne osłony wariacji (XC §5, XCIII §3) z tymi samymi stałymi po zaokrągleniu i dla obu okien czasu.
+
+### B01 · ilościowy krok H3 na wspólnym polidysku
+
+W reżimie ρ=T^(-o(1)) znormalizowane równania siodła mają perturbację C¹ ograniczoną przez C|h|(1/ρ+(1+U)/ρ^(2k)). Dla h_* = cρ/(1+U), U=log(√2/ρ), i 0<k<1/2 jest ona mała na stałej kuli, dzięki czemu argument kontrakcji jest ilościowy. Przy wspólnej analitycznej konstrukcji G, ℓ i reszty potencjału, osłona całego działania O(1) i wzór Cauchy’ego dają |∂²_h F|≤C(1+U)²/ρ². Fizyczne h=1/L mieści się wewnątrz dysku; po podzieleniu rozwinięcia przez h koszt jest T^(-1+o(1)). Nie zastępuje to kontroli sąsiedniego remisu progów, przejścia na rząd całkowity ani pełnego wyznacznika.
+
+### A01 · dokładne kontury i kolejna zależność
+
+Dla literalnych osłon XC–XCIII spadek na początku dalekiego pionu ma skalę qβ³/T, a qβ³/T²=q(Tβ)³/T⁵→∞. W pierścieniu od q^(-1/2)T² do q^(-2/5) spadek o co najmniej cT³ pochłania czynniki wielomianowe. Zależność pozostała: stosunek amplitud w (92.5) ma w źródle promień względny |z−z_*|/(q/T)≤q^(-1/3) wokół z_* dobranego w maksimum rzeczywistego profilu, więc trzeba sprawdzić odwzorowanie na pierścień rzeczywistej karty po strojeniu i zaokrągleniu, oraz niezerowy mianownik. Bez tego ograniczona podpisana masa nie kontroluje wariacji. Przy tych wejściach rachunek Gaussa daje lokalnie O(1), a wybór schodkowy i ubytki fazy dają zewnętrznie O_N(q^(-N)).
