@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B486 actual framed endpoint edges
-            module: Nuttall.DeficitIIFirstModePhysicalSquareFrameEndpointOrdinary
-            declarations: Nuttall.DeficitII.firstMode_physical_square_frame_endpoint_ordinary
-          - lane: B487 actual framed circle edges
-            module: Nuttall.DeficitIIFirstModePhysicalSquareFrameCircleOrdinary
-            declarations: Nuttall.DeficitII.firstMode_physical_square_frame_circle_ordinary
+          - lane: B488 actual rank via monomial transport
+            module: Nuttall.DeficitIIFirstModeRankOfActualGeometry
+            declarations: Nuttall.DeficitII.firstMode_rank_of_actual_geometry
 
     steps:
       - uses: actions/checkout@v4
