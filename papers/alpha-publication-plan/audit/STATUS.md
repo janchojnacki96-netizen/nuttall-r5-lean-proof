@@ -2,7 +2,7 @@
 
 18 grudnia 2026. Wpisy koordynatora są wstępne. Potwierdzono pięć rozmów w najwyższym zwykłym Chat (6 Pro, 5/5). Brak zaakceptowanych zadań i zakończonych recenzji krzyżowych. Audyt bez Lean, bez CI i bez pisania artykułu.
 
-**Stan 18 grudnia, pierwsza fala:** odebrano pięć pierwszych wyprowadzeń i wysłano pięć ślepych recenzji krzyżowych. N01 pozostaje warunkowe dla pełnego zakresu w związku z kontrolą certyfikatów. 0/42 zaakceptowanych.
+**Stan 18 grudnia, pierwsza fala:** odebrano pięć pierwszych wyprowadzeń i wysłano pięć ślepych recenzji krzyżowych. W N01 odtworzono siedem certyfikatów i sprawdzono zapisane tabele; trwa niezależna kontrola argumentu. 0/42 zaakceptowanych.
 
 | Zadanie | Tor | Recenzent | Status |
 |---|---|---|---|
@@ -36,7 +36,7 @@
 | Z01 · Zaokrąglanie z CCL | D | A | OPEN |
 | G05 · Przyrosty i amplitudy | D | A | OPEN |
 | G06 · Zbieżność i oscylacje | D | A | OPEN |
-| N01 · Poziom $2r$ | E | C | CONDITIONAL |
+| N01 · Poziom $2r$ | E | C | REVIEW |
 | N02 · Granica 2 | E | C | OPEN |
 | N05 · Dolny trójkąt | E | C | OPEN |
 | N03 · Deficyt I | E | C | OPEN |

@@ -43,3 +43,5 @@ Alfa VII–X. Zweryfikować w kolejności z §11.2 pary minimów $(4,0),(201,120
 Pierwsza kontrola odtworzyła argument analityczny dla r≥10¹¹ z bezpośrednią ścisłością w t=0. Nadal wymaga recenzji. Dla całego r≥1 pierwszym konkretnym otwartym wejściem są dane skończonego pokrycia: końce zaakceptowanych bloków, obie parzystości, osłona ogona i nierówności Schura. Sama deklarowana tabela zasięgów nie jest weryfikacją. Do recenzji przekazano obie części osobno. Nie użyto RH ani Deficytu II.
 
 Archiwum jest już dostępne koordynatorowi. Walidację logów wykonano; trwa ponowne wykonanie weryfikatora skończonych bloków, nieprzeliczonego jeszcze w tej kontroli. Status warunkowy pozostaje.
+
+Ponowne wykonanie siedmiu zadań zakończyło się powodzeniem; status całego N01 przechodzi do recenzji, bez akceptacji do czasu weryfikacji przesłanek matematycznych.
