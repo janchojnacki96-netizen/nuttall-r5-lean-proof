@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B466 D9 data from common physical banks
-            module: Nuttall.DeficitIIFirstModeAugmentedD9DataOfBankPairs
-            declarations: Nuttall.DeficitII.firstMode_augmented_d9_data_of_native_bank_pairs
+          - lane: B467 closed actual augmented carrier
+            module: Nuttall.DeficitIIFirstModeRefinedAugmentedCarrierMeasurable
+            declarations: Nuttall.DeficitII.firstMode_refined_augmented_carrier_closed Nuttall.DeficitII.firstMode_refined_augmented_carrier_measurable
+          - lane: B468 determinant terminal off marked heights
+            module: Nuttall.DeficitIIFirstModeOffMarkedHeightHomogeneousTerminal
+            declarations: Nuttall.DeficitII.FirstModeRankInput.det_ne_zero_of_vanish_off_marked_heights
 
     steps:
       - uses: actions/checkout@v4
