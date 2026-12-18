@@ -77,3 +77,6 @@ Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń za
 - H03 i N04: rozdzielone odpowiedzialności za znak punktu odniesienia, dokładną odwracalność po lewej stronie osi oraz pełny szereg perturbacji.
 - **R01 — VERIFIED:** niezależne odtworzenie zgodne co do dolnego świadka, dokładnej kongruencji, 51 komórek/255 znaków i całego ogona. Rachunek z danych powtórzony przez koordynatora, bez Lean.
 - **G01 — VERIFIED:** dwa niezależne rachunki potwierdzają E1 i E4. Dolna osłona czynnika Vandermonde’a dotyczy tylko jednego przesunięcia; właściwy jet w zerze uzyskano na górnym poziomie. Samodzielny dowód w A_FOUNDATIONS.md. G02 skierowano do ślepej recenzji.
+
+- H03: niezależne rachunki zgodne dla ścisłego rzeczywistego ogona i wspólnego C₀. Przy równości A=C₀r trzeba użyć pełnej transformaty (θ→1, ε nie dąży do zera). Przenosi się znak oryginalnego testu, a pomocnicze odniesienie tylko przy stałym indeksie. Rachunek lokalnych progów nadal do kontroli.
+- N04: dwa niezależne argumenty zgodne dla niezerowości dosłownego pierwszego składnika w pasie |a|≤Cε³. Osobna ślepa recenzja pełnej reszty i obu trafień dla jednego p nadal trwa; nie zaliczono N04.

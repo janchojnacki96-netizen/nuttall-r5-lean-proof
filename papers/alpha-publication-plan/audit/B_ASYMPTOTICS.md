@@ -56,3 +56,7 @@ Rozwinięcie Fredholma wymaga pary K_q i dμ=e^{q(2G−ℓ)}dν, nie K_q z pierw
 ### H03 · CONDITIONAL: punkt dodatni wymaga wspólnego progu
 
 Pierwsza kontrola wydziela dodatni oryginalny test w ogonie, następnie dokładne porównanie przez pełną transformatę, transport znaku odniesienia przy stałym indeksie n i przeniesienie przez iloraz. Nie wolno utożsamiać tego z kontynuacją otwartego odcinka zmieniającego liczbę jetów J. Z pozostającego zakresu wydzielono małe p/q, kontrolę pełnego szeregu przy θ→1 i krytyczny obszar z małym |Z|. Przesłanka do ostatecznej recenzji: wspólny wybór C₀ zapewniający ścisły znak dla A(t)≥C₀r i jednostajną osłonę porównania od strony A(t)<C₀r aż do równości. Odrębnie należy sprawdzić świadek H3 z tym samym czasem i czterema węzłami. Samo H02 tych wejść nie daje.
+
+### H03 · wspólny próg ogona
+
+Najpierw ustalamy próg ścisłej dodatniości rzeczywistego ogona z kryterium Tody, potem C₀ większe od niego i osłonę konturową na A≤2C₀r. Nie ma koła w wyborze stałych. Dla q∼r i A=C₀r, D=1/ε spełnia D exp(D)→1/C₀, więc ε ma dodatnią granicę, θ→1. Nie wolno w tym miejscu cytować osłon dla ustalonego θ_c<1. W reżimie pełnej transformaty kontrolujemy całe minory, nie tylko masę obciętych pionów. Dodatni znak oryginału na styku dostarcza niezależny ogon; znak pomocniczej rodziny odniesienia przenosimy dopiero w obszarze stałego indeksu regularizacji. Pozostają rzeczywiste lokalne progi (21.5) oraz zakres czterech węzłów oczekiwany w (22.5)–(22.7); nierówność H≤−ce przy e→0 nie daje sama Z=o(1).
