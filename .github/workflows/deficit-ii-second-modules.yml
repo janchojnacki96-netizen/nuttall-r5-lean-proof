@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B433 exact square lip finite calendar inputs
-            module: Nuttall.DeficitIIFirstModeSquareLipFiniteCalendarInputs
-            declarations: Nuttall.DeficitII.firstMode_signed_saddle_fixed_calendar_lip_inputs
+          - lane: B434 eventual exact middle source receipts
+            module: Nuttall.DeficitIIFirstModeSignedSaddleMiddleBankReceiptsEventually
+            declarations: Nuttall.DeficitII.firstMode_signed_saddle_middle_bank_receipts_eventually
 
     steps:
       - uses: actions/checkout@v4
