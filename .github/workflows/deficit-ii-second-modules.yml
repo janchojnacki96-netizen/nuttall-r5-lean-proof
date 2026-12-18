@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B488 actual rank via monomial transport
-            module: Nuttall.DeficitIIFirstModeRankOfActualGeometry
-            declarations: Nuttall.DeficitII.firstMode_rank_of_actual_geometry
-          - lane: B490 exact physical endpoint ordinary callback
-            module: Nuttall.DeficitIIFirstModeActualSquareFrameEndpointOrdinary
-            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_endpoint_ordinary
-          - lane: B491 actual fixed ray edge callbacks
-            module: Nuttall.DeficitIIFirstModeActualSquareFrameRayOrdinary
-            declarations: Nuttall.DeficitII.firstMode_actual_square_frame_ray_ordinary
+          - lane: C205 exact Szego factors of the physical CD kernel
+            module: Nuttall.DeficitIICDOuterSzegoScalar
+            declarations: Nuttall.DeficitII.c205_cd_column_diagonal_gauge_scalar Nuttall.DeficitII.c205_outer_column_kernel
 
     steps:
       - uses: actions/checkout@v4
