@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B488 actual rank via monomial transport
-            module: Nuttall.DeficitIIFirstModeRankOfActualGeometry
-            declarations: Nuttall.DeficitII.firstMode_rank_of_actual_geometry
+          - lane: C201 actual kernel error budget
+            module: Nuttall.DeficitIIStoppedDiskKernelErrorBudget
+            declarations: Nuttall.DeficitII.c201_stopped_disk_kernel_error_budget
 
     steps:
       - uses: actions/checkout@v4
