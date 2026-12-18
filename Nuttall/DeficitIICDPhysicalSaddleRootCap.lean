@@ -75,8 +75,7 @@ theorem c214_physical_saddle_root_cap
     ‖curvedRoot a b χ x‖^2 = ‖x-A‖*‖x-B‖ := hSq
     _ ≤ (K*e)^2*(2*B₀+K^2) := hProd
     _ ≤ (K*e*(2*B₀+K^2+1))^2 := by
-      rw [mul_pow]
-      exact mul_le_mul_of_nonneg_left hScale (sq_nonneg _)
+      exact (mul_le_mul_of_nonneg_left hScale (sq_nonneg (K*e))).trans_eq (by ring)
 
 end
 end Nuttall.DeficitII
