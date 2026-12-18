@@ -14,18 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B390 exact native bank identification on the shared square
-            module: Nuttall.DeficitIIFirstModeTrimSelectedSequenceTransfer
-            declarations: Nuttall.DeficitII.native_trim_receipt_of_common_right_limits_and_selected_sequence
-          - lane: B391 exact native bank identification on the shared square
-            module: Nuttall.DeficitIIFirstModeTurnOnPhysicalSquareSelectedBanks
-            declarations: Nuttall.DeficitII.firstMode_refined_turn_receipt_for_selected_banks_on_physical_square
-          - lane: B392 exact native bank identification on the shared square
-            module: Nuttall.DeficitIIFirstModeParallelOnPhysicalSquareSelectedBanks
-            declarations: Nuttall.DeficitII.firstMode_refined_parallel_receipt_for_selected_banks_on_physical_square
-          - lane: B393 exact native bank identification on the shared square
-            module: Nuttall.DeficitIIFirstModeCollarOnPhysicalSquareSelectedBanks
-            declarations: Nuttall.DeficitII.firstMode_native_collar_receipt_for_selected_banks_on_physical_square
+          - lane: B386R native bank support and physical trim
+            module: Nuttall.DeficitIIFirstModeActualSignedSaddleEdgeFragments
+            declarations: Nuttall.DeficitII.firstMode_actual_native_growing_squares_with_edge_fragments
+          - lane: B394 native bank support and physical trim
+            module: Nuttall.DeficitIIFirstModeNativeSelectSignedBanksMemLp
+            declarations: Nuttall.DeficitII.firstMode_native_select_signed_banks_memLp_of_good_probes
+          - lane: B395 native bank support and physical trim
+            module: Nuttall.DeficitIIFirstModeNativeTrimAEFromSupport
+            declarations: Nuttall.DeficitII.native_trim_ae_of_supported_inverse
 
     steps:
       - uses: actions/checkout@v4

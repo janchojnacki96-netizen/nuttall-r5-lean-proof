@@ -1,5 +1,6 @@
 import Nuttall.DeficitIIFirstModeActualSignedSaddleCalendar
 import Nuttall.DeficitIIFirstModeActualSignedSaddleRegularNativeTrims
+import Nuttall.DeficitIActualStoppedSquareNativeFragmentsOnSameP
 
 namespace Nuttall.DeficitII
 open Complex Set Filter MeasureTheory Metric Nuttall.DeficitI TruncatedDeformation CurvedRoot LensCommonCollar
@@ -102,47 +103,22 @@ theorem firstMode_actual_native_growing_squares_with_edge_fragments
   intro n Y hLeft hRight hStrict hRange
   obtain ⟨band,hBand,rows,l,r,v,hInv,P,ord,hLabel,hCoord,hTrim,hRegular,hSame,hCover⟩ :=
     hT Y hLeft hRight hStrict hRange
-  let lb (i : Fin (n+1)) (e : Fin (P.m i)) : ℝ :=
-    match ord i e with
-    | ⟨Sum.inl j,f⟩ => l (band i) j f
-    | ⟨Sum.inr _,_⟩ => 0
-  let ub (i : Fin (n+1)) (e : Fin (P.m i)) : ℝ :=
-    match ord i e with
-    | ⟨Sum.inl j,f⟩ => r (band i) j f
-    | ⟨Sum.inr _,_⟩ => 0
-  let inv (i : Fin (n+1)) (e : Fin (P.m i)) : ℝ → ℝ :=
-    match ord i e with
-    | ⟨Sum.inl j,f⟩ => v (band i) j f
-    | ⟨Sum.inr _,_⟩ => fun _ => 0
-  have hIndex (i : Fin (n+1)) (e : Fin (P.m i)) (j : Native) (hj : P.label i e = Sum.inl j) :
-      ∃ f : Fin (rows (band i) (Sum.inl j)).count, ord i e = ⟨Sum.inl j,f⟩ := by
-    rcases hOrd : ord i e with ⟨x,f⟩
-    have hh := (hLabel i e).symm.trans hj
-    try rw [hOrd] at hh
-    change x = Sum.inl j at hh
-    subst x
-    exact ⟨f,by first | rfl | exact hOrd⟩
-  refine ⟨P,lb,ub,inv,?_,?_,hRegular,hCover⟩
-  · intro i e j hj
-    obtain ⟨f,hf⟩ := hIndex i e j hj
-    have hl : lb i e = l (band i) j f := by simp only [lb,hf]
-    have hr : ub i e = r (band i) j f := by simp only [ub,hf]
-    have hv : inv i e = v (band i) j f := by simp only [inv,hf]
-    rw [hl,hr,hv]
-    obtain ⟨hMono,hDiff,hCont,hV,_⟩ := hInv (band i) j f
-    obtain ⟨_,hPoint⟩ := hSame i e j f hf
-    refine ⟨hMono,hDiff,hCont,?_,fun t ht => ⟨(hPoint t ht).2.2.2.1,(hPoint t ht).2.2.2.2⟩⟩
-    intro t ht
-    have ht' : t ∈ Ioo (band i).1.1 (band i).1.2 := by rw [hBand i]; exact ht
-    obtain ⟨hOpen,hY,_,hDX,hNZ⟩ := hV t ht'
-    have hX₁ : P.X₁ i e.castSucc.succ t = (rows (band i) (Sum.inl j)).X₁ f t :=
-      (hCoord i e t).2.1.trans (congrArg (fun z : Sigma (fun v₀ : Par => Fin (rows (band i) v₀).count) =>
-        (rows (band i) z.1).X₁ z.2 t) hf)
-    exact ⟨hOpen,hY,(hPoint t ht).2.2.1,hX₁.trans hDX,hNZ⟩
-  · intro δ i e j hj
-    obtain ⟨f,hf⟩ := hIndex i e j hj
-    have hh := hTrim δ i e
-    simpa only [hf,hBand i,inv, Prod.mk.injEq] using hh
+  obtain ⟨lb,ub,inv,hEnds₀,hFrag⟩ :=
+    actual_stopped_square_native_fragments_on_same_P E M R D Q.C₁ b χ Y T P _ band hBand rows
+      ord hLabel (fun i e t => ⟨(hCoord i e t).1,(hCoord i e t).2.1⟩)
+      l r v hTrim hInv
+  refine ⟨P,lb,ub,inv,?_,hEnds₀,hRegular,hCover⟩
+  intro i e j hj
+  obtain ⟨hMono,hJet,hVel,hInverse,hSupp⟩ := hFrag i e j hj
+  refine ⟨hMono,hJet,hVel,hInverse,?_⟩
+  intro t ht
+  have hs := hSupp t ht
+  refine ⟨hs,?_⟩
+  intro hcut
+  have hz : (A j).point (inv i e t) ∈ (A j).closedSource :=
+    subset_closure ⟨inv i e t,hs,rfl⟩
+  have hh : ((A j).point (inv i e t)).im = t := (hInverse t ht).2.1
+  exact hRegular i t ht (hh ▸ hOld j _ hz hcut)
 
 end
 end Nuttall.DeficitII
