@@ -107,7 +107,7 @@ theorem firstMode_hRep_of_actual_signed_atlas_and_local_edges
         P.X i e.castSucc.succ t=(rows (band i) (ord i e).1).X (ord i e).2 t ∧
         P.X₁ i e.castSucc.succ t=(rows (band i) (ord i e).1).X₁ (ord i e).2 t ∧
         P.X₂ i e.castSucc.succ t=(rows (band i) (ord i e).1).X₂ (ord i e).2 t) →
-    ∀ (lb ub : ∀ i : Fin (marks₀.card+1), Fin (P.m i) → ℝ),
+    ∀ (lb ub : ∀ i : Fin (marks₀.card+1), Fin (P.m i) → ℝ)
     (inv : ∀ i : Fin (marks₀.card+1), Fin (P.m i) → ℝ → ℝ),
       (∀ i e j, P.label i e = Sum.inl j →
         (StrictMonoOn (y j) (Icc (lb i e) (ub i e)) ∨ StrictAntiOn (y j) (Icc (lb i e) (ub i e))) ∧
