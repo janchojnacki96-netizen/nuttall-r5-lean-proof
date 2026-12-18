@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B479 fixed physical D7 and D9 window budgets
-            module: Nuttall.DeficitIIFirstModeFixedPhysicalWindowBudgets
-            declarations: Nuttall.DeficitII.firstMode_fixed_physical_d7_d9_budgets_on_window
+          - lane: B483 assembled physical D9 cases
+            module: Nuttall.DeficitIIFirstModeCommonPhysicalD9Cases
+            declarations: Nuttall.DeficitII.firstMode_common_physical_d9_cases
 
     steps:
       - uses: actions/checkout@v4
