@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B421 literal endpoint bank pair in L2
-            module: Nuttall.DeficitIIFirstModeEndpointNamedRawBankMemLp
-            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_named_raw_banks_memLp
+          - lane: B422 actual common banks on the nine auxiliary square edges
+            module: Nuttall.DeficitIIFirstModeSquareAuxiliaryOrdinaryCallbacks
+            declarations: Nuttall.DeficitII.firstMode_actual_square_auxiliary_ordinary_callbacks
 
     steps:
       - uses: actions/checkout@v4
