@@ -14,12 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B417 physical endpoint whole-source L2
-            module: Nuttall.DeficitIIFirstModeEndpointActualRawBankMemLp
-            declarations: Nuttall.DeficitII.firstMode_refined_endpoint_raw_bank_memLp
-          - lane: B418 physical endpoint whole-source L2
-            module: Nuttall.DeficitIIFirstModeEndpointNativeFiniteMeasure
-            declarations: Nuttall.DeficitII.firstMode_refined_radial_source_measure_lt_top Nuttall.DeficitII.firstMode_refined_collar_source_measure_lt_top
+          - lane: B419 exact endpoint raw names on the whole source
+            module: Nuttall.DeficitIIFirstModeEndpointNamedRawSequenceBanks
+            declarations: Nuttall.DeficitII.firstMode_refined_turn_named_raw_sequence_banks Nuttall.DeficitII.firstMode_refined_parallel_named_raw_sequence_banks Nuttall.DeficitII.firstMode_native_collar_named_raw_sequence_banks
 
     steps:
       - uses: actions/checkout@v4
