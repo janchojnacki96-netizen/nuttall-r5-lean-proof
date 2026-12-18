@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - lane: B434 eventual exact middle source receipts
-            module: Nuttall.DeficitIIFirstModeSignedSaddleMiddleBankReceiptsEventually
-            declarations: Nuttall.DeficitII.firstMode_signed_saddle_middle_bank_receipts_eventually
+          - lane: B435 middle banks of same actual fragments
+            module: Nuttall.DeficitIIFirstModeSignedSaddleMiddleBanksOfFragments
+            declarations: Nuttall.DeficitII.firstMode_signed_saddle_middle_banks_of_same_fragments
 
     steps:
       - uses: actions/checkout@v4
