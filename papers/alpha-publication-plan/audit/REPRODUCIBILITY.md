@@ -143,3 +143,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 - S03 / α=4, r=4 / para od u=1/5: w raporcie `verify_alpha4_pmiddle_exact.py` i oba testy niezależne odtworzone z czystego archiwum `S03_R_alpha4_pmiddle_20261219.zip`, SHA zgodne. Źródłowego `rank/pmiddle.py` nie uruchomiono z powodu braku python-flint; zamiennik wymierny sprawdza konkretną parę przy α=4, a nie historyczny test parametryczny.
 
 - S03 / α=4, r=4 / para m=3 na 0≤u≤1/5: raport zgłasza uruchomienie niezależnego `verify_pair_alpha4_near.py` (kod 0, 27,75 s, 134/134 komórek, 536/536 podpisów). Pakiet `S03_R_alpha4_near_m3_cert_20261219.zip` ma skrypt, log, kontroler logu i SHA; `bash REPRODUCE.sh` z mpmath 1.3.0. Wpis nie oznacza dołączenia ZIP do PR ani uruchomienia historycznego FLINT.
+
+- S03 / α=4, r=4 / para m=2: zgłoszony PASS `verify_lower_alpha4_pair_m2.py` (11,11 s, bez dodatkowych bibliotek), pakiet `S03_R_alpha4_pair_lower_m2_20261219.zip`. Niezależna kontrola koordynatora w wymiernej arytmetyce ze skalą 10³⁴, zaokrągleniem na zewnątrz, 50 wyrazami arctan i 160 wyrazami wykładniczej także daje a₀>0, a₁>0. Pakiet źródłowy odnotowany, nie opublikowany tutaj.

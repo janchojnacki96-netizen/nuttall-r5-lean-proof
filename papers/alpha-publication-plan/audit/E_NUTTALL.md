@@ -257,3 +257,7 @@ Raport uzyskuje ścisły znak wszystkich j≤4 dla pary przy m=0 na całym u=t�
 ### S03 · α=4, r=4: górna osłona przy zerze
 
 Raport odtwarzający certyfikat dla pary m=3 na 0≤u=t⁴≤1/5 zgłasza 134 zamknięte komórki i 536 ścisłych podpisów wszystkich j≤4 (również przy t=0). Trzy momenty liczono z symetryczną osłoną błędu paneli i jednostronną dodatnią osłoną ogona. Styk t=5^(−1/4) znajduje się ściśle w komórce [66/100,67/100], a oba certyfikaty zachowują tam ścisłości. Razem z poprzednim półnieskończonym zakresem daje pokrycie dla górnego świadka m≤3 pary; nie rozstrzyga minimalności ani wartości pełnej theta.
+
+### S03 · dokładne minimum pary przy α=4, r=4
+
+Dla P(t)=Φ₁₂(t⁴)=a₀+a₁t⁴+O(t⁸) podpisany Hankel z I²P w zerze ma wyznacznik czwartego rzędu −24a₀³a₁. Oba momenty znikają z wyznacznika przez rozwinięcie po ostatnim wierszu. Sprawdzenie wymierne przez wzór Machina i szereg wykładniczy potwierdza a₀>0, a₁>0 (a₁ ok. 8,265·10⁻⁸); błędny znak pozostaje dla małych dodatnich rozdzielonych węzłów. F01 wyklucza także m=0,1, bo z nich doszlibyśmy do m=2 zachowując znak. Dwa górne certyfikaty m=3 dają z tym dokładnie m=3 dla pary. Pełna theta w tym przykładzie nadal niezaliczona.

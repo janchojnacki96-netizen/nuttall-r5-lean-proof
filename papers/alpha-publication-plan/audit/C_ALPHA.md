@@ -236,3 +236,7 @@ Dla pełnej theta k=5/4 raport buduje jeden dysk, na którym pierwszy składnik 
 ### T06 · sprawdzenie dwóch przesunięć majoranty
 
 Przy wejściach N_s≥A_s/2 i współczynnikowej osłonie a₁−1 przez P₀=Kz/(R−z), dodatnia gałąź P=P₀(z+σ/(1−P)) ma nieujemne współczynniki; monotoniczna iteracja jest ograniczona przez 1/2 na mniejszym wspólnym obszarze. Tożsamość P_σ=P_z/(1−P) pozwala ograniczyć b_(j+1) po d_j, a a_(j+1)−1 po dodatkowym d_j; znak następnego τ następuje przed użyciem jego logarytmu. Suma przesunięć <4√(p/N_s), więc C₀>512(1+2K)²/R² wystarcza w p≤q obejmującym (34.2). Odrębnie sprawdzamy dokładny dysk wejściowy dla pełnej theta i przyłączenie do (34.2); nie ma zmiany statusu całego T06.
+
+### T06 · literalny dysk i krzywizna wejściowa dla pełnej theta
+
+Dla s≥1 i z=5s^(1/4)(t−s) główna gałąź potęgi jest legalna w |z|≤1/4; dla Z_s=πexp(4t^(5/4)) zachodzi Re Z_s≥A_s/2. Po wyłączeniu pierwszej wagi osłona obejmuje czynnik −3/(2Z_s) i cały ogon n≥2, więc pozostały czynnik ma logarytm na wspólnym dysku. Nierówność Cauchy’ego daje N_s≥A_s/2 oraz K=4, R=1/8 w majorancie. W połączeniu z indukcją daje kotwicę dla początkowego jądra. Odrębnie trzeba zidentyfikować tę samą rzeczywistą macierz po 2q całkowaniach i przeniesienie do (34.2).

@@ -326,3 +326,11 @@ Dla łącznie holomorficznego dokładnego jądra i zakresu norm z raportu, rozwi
 ### B01 · lokalny spadek wspólnego siodła
 
 Modelowy środek V=i jest przesunięty względem dokładnego o O(ρ²), większe od szerokości pasa; po wycentrowaniu w dokładnym siodle słabnięcie w dwóch kierunkach ma osłonę −cqρξ²−cqερ^(1−2k)t². Na brzegu okna r^(−7/20) pierwszy składnik daje stratę r^(3/10−o(1)), większą od raportowanego kosztu amplitudy i jądra, przy dostrojonej wysokości i jednorazowym D_*. To rachunek lokalny: brakuje włączenia ramion do rzeczywistego konturu, zwłaszcza lewego powrotu do X=δ, a pełne EXT nadal otwarte.
+
+### B01 · lewe ramię do X=δ przy dostrojonej wysokości
+
+Raport z dokładną orientacją X=δ → lokalne okno, podpisaną amplitudą, tym samym K_q i pojedynczym D_* rozdziela niskie ramię, podniesienie, wysokie ramię i zejście. Przy dostrojeniu H_* zgłoszona strata co najmniej cQρ^(1−2k) wystarcza do wielomianowych prefaktorów na tej karcie. Nie obejmuje to dopasowania ścieżek w przy X=δ do rodziny 0≤X≤2δ ani pełnego EXT.
+
+### A01 · otoczenie wspólne dla starej i nowej drogi U_R
+
+Obie drogi wraz z dozwoloną deformacją są w jednym otoczeniu poza łukiem głównym K; nie trzeba unikać wszystkich wyjść odniesienia. Osłona CT¹² dzięki (23.3) dotyczy dziedziny pozostającej po dokładnym odjęciu karty Σ∩K. Surowe osobne składniki na K, w szczególności karta z interpolacją i pionem przy X_c, nie są objęte normą H∞. Następna kontrola śledzi dokładne odjęcie przed dowolnym testowaniem; (188.2) nadal warunkowe.
