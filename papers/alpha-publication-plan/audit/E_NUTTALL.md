@@ -293,3 +293,7 @@ Otwarta próba górnego świadectwa pełnej theta α=3/2,r=100,m=120: nie odebra
 ## 19 grudnia, 10:50 CET — S03, górny m=120 bez kompletnych danych
 
 Przebieg zgłosił początek raportu o wszystkich 100 znakach w t=0 oraz na krótkim pierwszym odcinku, ale nie ma jeszcze kompletnej odpowiedzi z końcem tego odcinka ani pliku/logu pozwalającego niezależnie sprawdzić przedziały. Wysłano prośbę o odzyskanie krótkiego, dokładnego raportu; rozmowa przyjęła prośbę i rozpoczęła generowanie. Nie zaliczono ani punktu, ani żadnej komórki.
+
+## 19 grudnia, 11:10 CET — S03, kontynuacja po limicie
+
+Poprzednia rozmowa pokazała komunikat o maksymalnej długości i nie zachowała kompletnego raportu górnego. W tym samym projekcie uruchomiono pojedynczą kontynuację toru E z przekazaniem dwóch już sprawdzonych dolnych świadków, przypiętego źródła i otwartych certyfikatów. Pierwsze zadanie zawężono do literalnego punktu t=0 dla pełnej theta m=120, bez przypisywania znaku pozostałym komórkom ani grodzenia całej półosi. Poprzednią rozmowę pozostawiono jako archiwum.

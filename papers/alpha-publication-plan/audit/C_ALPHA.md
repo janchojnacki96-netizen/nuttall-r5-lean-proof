@@ -272,3 +272,7 @@ Kotwica i punkt badany należą do jednej fizycznej rodziny pełnej theta dla st
 ## 19 grudnia, 10:50 CET — T06, strefa porównywalnych parametrów
 
 Dla δ/2≤ε≤2δ źródłowy algorytm J₀,J₁→A→K→Σ daje wspólny kontur i zapas χ w skali a. Przy jednym M₀ można legalnie deformować pełną theta z x₀=−M₀, uzyskując η_q=o(h_q) na wspólnej rurze. Przy osłonach XX.2 i XXIII.2/34.4 norma małego skoku i zewnętrzna TV e^(−cqδ) dają niesingularność rzeczywistej macierzy. Nie rozciągać na δ/ε→0 bez jego osobnego argumentu.
+
+## 19 grudnia, 11:10 CET — T06, reżim δ/ε→0
+
+Przy δL→∞ literalna deformacja pełnej theta z tym samym x₀=−M₀ zachowuje gałąź 5/4. Na pionie początkowym pracuje −qaM₀, a na odcinku poziomym −cqε√v; wspólna TV zewnętrzna jest ≤exp(−cqε), mimo zaniku δ/ε. Na części skończonej η_q=o(h_q) wynika z wejścia siodłowego i a≈ε≳1/L. Stąd warunkowo względem XX.2, XXIII i (34.4) niezerowość dokładnej macierzy w tej klasie. Do osobnej kontroli pełne zestawienie klas, w tym δL ograniczone i skończone granice stosunku poza [1/2,2].

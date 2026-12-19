@@ -291,3 +291,7 @@ Przy ustalonych γ,d>0 podział w x_c=1/2, osłona Cauchy’ego z r_c=1/4 i n=�
 ## 19 grudnia, 10:50 CET — G03, aktualizacja macierzy w narożniku
 
 XXVI §4: podział w x_c=1/2 zachowuje tożsamość momentów i normalizację G_q,ℓ_q. Skok zeruje na miejscu właściwą pierwszą kolumnę; zastąpienie licznika przy obcięciu przez iloraz różnicowy pozwala uzyskać ograniczenie na obu wyjściach, również w punkcie styku i na przekątnej. Przy hipotezach XXIII.2 oraz odwracalności skończonej M° z osłoną ogona O(exp(−cq)) wszystkie rzędy aktualizacji dają iloraz 1+O(exp(−cq)). Wykazano zastosowanie, nie pełny niezależny lemat XXIII.1 dla literalnej M°.
+
+## 19 grudnia, 11:10 CET — G03, jednorodna kontrakcja
+
+Dla narożnika (λ,ε)→(1,0) hipotetyczny wektor z jądra literalnej M° daje wiersz wielomianu i transformaty Cauchy’ego z zanikiem po wykorzystaniu momentów. Modele buduje się bez niejednorodnego rozwiązania; przy osłonie danych skalarnych i geometrii skok daje kontrakcję na L². Logarytmy na sztucznych obcięciach są w L² i nie zostawiają residuów. Jednorodny wiersz znika, co wyklucza osobliwość M° bez założenia niezerowości pełnej macierzy. Pozostaje kompletność przypadków w XL.1.

@@ -388,3 +388,9 @@ A01: w pierwszym rodzaju grupy odpowiadającej drugiemu maksimum CLXXXVII §4 re
 B01: dla ograniczonych ℓ>1/5 luka progowa przy wyborze czasu z CCXLIX pochłania dozwoloną liczność grup, lecz potrzebna jest wspólna osłona amplitudy (15) przy θ/b²→0. Nie wystarcza osobna osłona gaussowska obok obu siodeł; przy μ→1/2 wymagane kwartowe CCXX i legalny szew CLXIII–CLXVI. EXT pozostaje otwarte.
 
 A01: nie można przenieść dawnego przedziału czasu XCII na CLXXXVII §4. Lokalny wybór powinien użyć (89.6) we właściwym oknie przy j ustalonym; następnie wybór schodkowy Q_j może zachować wspólny czas, wagę i zwycięzcę również po korekcie b_*, przy ilościowej liczności XXXV i transwersalności (80.4). Warunek (2) musi być podany i sprawdzony przed użyciem notacji q^{o(1)}. Jest to konkretna poprawka warunkowa, nie zamknięcie A01.
+
+## 19 grudnia, 11:10 CET — B01 i A01
+
+B01: w karcie przy μ→1/2, θ/b²→0, kwartowa wycena z CCXIX–CCXX zachowuje podpisaną amplitudę i liczy D_i raz. Szew homologiczny CLXIV–CCXX–CLXVI oraz łączniki przesunięcia X pozwalają zachować fizyczny punkt X=0. Użyto ograniczonego h, dla dużego dodatniego h działa osobny pion CLXIII; wejścia analityczności i dokładnego K_q pozostają jawne. Nie rozliczono nieskończonego zakresu u_i>T.
+
+A01: przy rzeczywistej wielomianowej liczności XXV/XXXV i pełnej transwersalności (80.4) suma długości wykluczeń po parach na przedziale długości rzędu 1/T jest o(1/T) przy ustalonym j i małym ρ_j. Rachunek dla pełnej theta pozwala wziąć ρ_j<min(1/(80m),1/400), gdzie m jest rzędem podpoziomicowej osłony. Po zmniejszeniu okna można utrzymać odstęp pod małymi zmianami czasu bez przedwczesnego q^{o(1)}. Brak efektywnych stałych, a wynik ma jawne przesłanki. Mechanizmu nie przeniesiono na inne klasy bez weryfikacji.
