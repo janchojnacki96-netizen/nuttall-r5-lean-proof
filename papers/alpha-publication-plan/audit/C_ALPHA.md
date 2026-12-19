@@ -346,3 +346,6 @@ T06/R: odcinek rzeczywisty przy θ=0 zachowuje normalną zbieżność, ale końc
 19 XII: T06, oddzielnie odtworzono szew `x_-↔z_b` i wysokie piony przy ustalonej `Im z=ω`; ta część nie stosuje (34.5) ponad skończoną tubą. Łańcuch (34.2) pozostaje do niezależnego odbioru jako całość, zwłaszcza kotwica XVIII §2 i dokładne wejście do XX.2.
 
 19 XII: karta T06 dla (34.2) ma warunkowo domkniętą algebrę i klasyfikację. Kotwica XVIII §2 przy α=5/4 potrzebuje XXXIV §1; zastosowanie XX.2 wymaga analitycznej normy dokładnej amplitudy. Pierwsza kontrola zewnętrzna: `sup |A_full−f_{9/4}|=o(a)` na literalnej tubie, z dokładnym x₀ dla każdego reżimu.
+
+### G03/R i T06/R: rozdzielenie pozostałych reżimów (19 XII 20:10)
+G03: dla 0<λ∞<1, ε∞=0 sklejenie tej samej wagi i obcięcia z małą wariacją daje brak zera warunkowo na dokładnej domenie XXIII.2 i poprzedniej odwracalności. Należy odseparować węzły poza domeną tego oszacowania; znak dopiero przez kotwicę i ciągłość w pełnym zakresie. T06: test literalnej amplitudy w t=0, p/q→1, δ/ε→∞ dowolnie wolno nie obalił wymaganego o(a). Nie jest to weryfikacja całej jednostajności; rodzina z x₀=−M₀ wymaga własnego budżetu.

@@ -233,3 +233,6 @@ S03/R (19 XII, 17:30 UTC): zweryfikowany jawny próg dalekiej dodatniości popra
 **Kontrola 19 XII 19:30: 22/42.** S03: pełna theta `α=3/2,m=120,j≤100` ma ścisłe znaki na `[0,9621/65536]∪[43/16,∞)`. Sama dodatniość na środku i dokładne minimum pozostają otwarte. T06 przechodzi do zestawienia pełnej karty do niezależnej recenzji; 42-licznik bez zmiany.
 
 **Kontrola 19 XII 19:50: 22/42.** Dla S03 pełnej theta `α=3/2,m=120,j≤100` odtworzono wszystkie znaki także w `t=1`; to pojedynczy punkt pomiędzy `[0,9621/65536]` i `[43/16,∞)`, nie certyfikat całej półosi. Minimum pozostaje otwarte.
+
+
+**Aktualizacja 19 XII 20:10 CET (22/42):** S03 nadal w toku. Dla pełnej theta, α=3/2, m=120 domknięto dodatkowo ciągły odcinek `[3799/3800, 3801/3800]` jednocześnie dla wszystkich j≤100; pozostają dwa odcinki między nim a wcześniej sprawdzonym początkiem i ogonem. G03, B01, T06 i A01 nadal mają jawne przesłanki.

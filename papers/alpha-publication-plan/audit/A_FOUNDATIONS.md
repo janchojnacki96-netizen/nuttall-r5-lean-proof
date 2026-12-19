@@ -341,3 +341,6 @@ G03/R: w gałęzi λ→1, ε→0, Δ/ε→∞ niezależny zwarty rachunek Gaussa
 19 XII: G03, gałąź `0<λ∞<1, ε∞=0` ma całkowalną osłonę wysokich pionów `O(exp(−cq))` przy dokładnej wadze i obcięciu `J`; pozostają skończony kontur i jego jądro. A01: lokalny Cauchy zachowuje `−D_B` z kosztem `o(R)` lokalnie, ale nie przedłuża dowolnego testu H∞. Fizyczną wersję należy sprawdzić dla konkretnego globalnego minoru.
 
 19 XII: dla G03, `0<λ∞<1, ε∞=0`, dokładny skończony kontur spełnia wejścia XXI i XX.2 dla tej samej wagi i literalnego J. Nadal trzeba połączyć małą wariację ze ścisłą osłoną dokładnego jądra na częściach dołączanych. A01: dla wskazanego fizycznego minoru powrót do wielomianu pozwala przejść przez sztuczne wyjścia normalizacji; warunkiem pozostaje zakres źródłowej osłony XXIII na całej drodze.
+
+### A01/R: domena osłony XXIII.2 (19 XII 20:10)
+Oszacowanie na zewnętrznych drogach obejmuje węzeł tylko po sprawdzeniu, że oba argumenty oddalone są od głównego łuku o co najmniej T^−8. Węzły na skali ρ=T^−10 nie łapią się pod samo (23.3); potrzebna lokalna zszywka, wspólna amplituda i norma Cauchy'ego dla faktycznego konturu. Nie kwalifikujemy pełnego A01 jako zamkniętego.
