@@ -44,3 +44,7 @@ Niech H(a,b) będzie całką wagi a po uciętej drodze zależnej od parametru b.
 ### 2026-12-19 15:50 CET — doprecyzowanie luk
 
 A01: przesunąć ciężar z komutatora na bezwzględne oszacowanie kompletnych dalekich odcinków w jednym dysku zespolonych wag. B01: nie postulować gładkości liniowo interpolowanego rzędu; ustalić, czy potrzeba pochodnej macierzy. G03: wspólny dysk i brak zer literalnego P_{m,t} dla B≥1. T06: osłona regularnej części fazy na dokładnych pionach i uzgodnienie odcięcia z fizyczną transformatą.
+
+## 19 XII, 22:50 UTC — A01/R: zakres przejścia do pełnego ilorazu
+
+Dla warunkowo odwracalnej tej samej macierzy fizycznej M° dokładne skończone rozwinięcie Fredholma ma w rzędzie 2 badany minor jądra. Liniowy funkcjonał Hermite’a zachowuje −D_B, jeżeli błąd jest holomorficzny na dysku i obowiązuje wspólna osłona całej fizycznej homotopii; osłona na jednej rzeczywistej drodze ani dokładność (122.4) na lokalnych prostokątach nie zapewniają tego dla łączników. Przejście od małości normy zewnętrznej do pełnej sumy jest warunkowe; przypadek krytyczny potrzebuje też dwumasowej osłony lokalnego funkcjonału.

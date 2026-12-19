@@ -261,3 +261,7 @@ Stan 22/42. Dokładny test dyadyczny obala osłonę normową <1 dla proponowaneg
 ### Odczyt 23:30, 19 XII
 
 Stan 22/42. Małe rangi T06 mają osobny łańcuch argumentu i pokrycie przy przejściu między ogonem a siodłem; globalne rangi konturowe pozostają otwarte. W S03 certyfikat obala również dodatnią określoność bloku parzystego w dotychczasowym modelu, bez zmiany prawdziwych znaków i pokrycia.
+
+### 19 XII, 22:50 UTC
+
+22/42 VERIFIED. S03: na t≥2 ścisły znak rzędu 2 dla całej theta i 119 nierówności przesuniętych; bez nowego przedziału ze wszystkimi j≤100. B01, T06, A01 pozostają warunkowe.
