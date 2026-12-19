@@ -146,3 +146,5 @@ A01/R (19 XII, 15:50 UTC): na dolnym lewym pionie przesunięcie zespolonej wagi 
 A01/R (19 XII, 16:10 UTC): na rozpatrywanym dolnym pionie wraz z krótkimi łącznikami jawny liniowy człon wysokości daje stratę c_j R na wspólnym dysku; q/T²+T+N_B log T=o_j(R). Podpisany Hermite odejmuje D_B tylko raz. Jest to lokalna kontrola na uprzednio ustalonej drodze i budżecie, nie kontrola pozostałych odcinków (146.2).
 
 A01/R (19 XII, 16:30 UTC): zrekonstruowano lokalną podpisaną stratę na lewym ramieniu do nieruchomego szwu, z kosztem O_j(q/T²) dla krótkich uzupełnień i jednym odjęciem D_B. Pierwszy nieobjęty fragment to prawe ramię i szew: sam warunek e^t₀ sin δ>δ nie certyfikuje fizycznych uzupełnień. Nie zaliczono (146.2).
+
+A01/R (19 XII, 16:50 UTC): prawe lokalne ramię i fizyczny szew przy t₀ zrekonstruowane z warunkiem e^t₀ sin δ>δ i ścisłą podpisaną stratą c_j R na wspólnym dysku; −D_B odjęte raz. Jeszcze nie sprawdzono fizycznego przejścia przy prawym t=M do dalekiego ogona i jego zewnętrznych łączników. (146.2) pozostaje otwarte.
