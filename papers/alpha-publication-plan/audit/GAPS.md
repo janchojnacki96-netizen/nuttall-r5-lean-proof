@@ -56,3 +56,7 @@ Po (122.4) obraz starego narożnika to (σq w₀/q′,−τ/σ), a nowy narożni
 ## 20 XII, 00:30 CET — A01/R: rzeczywista aktualizacja narożników
 
 Dla warunkowo kontrolowanego tego samego fizycznego jądra można przenieść osłonę nieznormalizowanego wielomianowego licznika z prawego odcinka na krótki łącznik przecinający sztuczne K. Dla stopnia ≤2q i przesunięcia O(1/T), rachunek Chebysheva/Bernsteina–Walsha kosztuje exp(O(q/√T)), co nie psuje wykładniczej straty exp(−cq) na nogach w. Rzeczywisty bok Y nie powoduje wzrostu wzdłuż nieograniczonego pionu. Teleskopowy rozkład obejmuje narożnik podwójny dokładnie raz i zachowuje dwie orientacje bez założenia ich wzajemnego znoszenia. Przy istniejącej całkowalnej osłonie fizycznego minoru daje to e^(−cR+o(R)) dla narożników, a po funkcjonale dodatkowo −D_B. Nie rozstrzyga pozostałej homotopii i nie usprawiedliwia zespolenia rzeczywistego czasu.
+
+## 20 XII, 00:50 CET — A01/R: lewy powrót
+
+Po narożnikach warunkowo sprawdzono powrót i przełączenie przy X_m na tych samych fizycznych łańcuchach. Przy ustalonych rzeczywistych parametrach i znanej osłonie tego samego fizycznego minoru, dysk położenia bloku nie psuje ujemnej fazy, bo składnik theta pozostaje O(exp(−γT)) na lewym fragmencie. Po funkcjonale koszt ≤exp(−D_B−cR+o(R)) jest absolutny. Nie wolno go utożsamiać z błędem względem centralnego działania na innych łącznikach; pełny iloraz pozostaje otwarty.

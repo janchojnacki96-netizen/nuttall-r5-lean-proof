@@ -547,3 +547,9 @@ A01: przy tej samej fizycznej drodze i założonej osłonie gęstości Cauchy’
 **T06, wyjścia.** Kandydat na osłonę prefaktora: f_q(a_q+iv)=(a_q+iv)^(7/4)+O_V(L⁻¹+q^(−1/5)) w jednej wybranej skali aż do A_q; strata a_q^(−1/2) trafia do reszty Gaussa, a nie modelu. Wariacja O((qa_q)^(−2/3)) wymaga niezależnej kontroli legalności i kosztu dosłownej deformacji przez z₀, także w otoczeniu szerokości ca_q, nie tylko kontroli wyrazu lokalnego.
 
 **B01, pierwszy mieszany minor.** Na dwóch zlokalizowanych oknach czynnik κ_b wraca zarówno z iloczynu diagonalnego, jak i z iloczynu pozadiagonalnego dokładnego jądra z mianownikiem u−w. Warunkowo na osłonie obu ogonów pierwszy mieszany minor jest O(B_q A_+), nie O(B_q A_+/κ_b). To nie pozwala pominąć wyrazu O(β_i B_q), jeśli B_q≈1; trzeba go rozliczyć w reżimie dokładności o(β_i²). Nadal potrzebna osłona co najmniej dwóch punktów z realnego brzegu.
+
+## 20 XII, 00:50 CET — wyjścia T06 i minor bb,+ w B01
+
+T06: w wybranej karcie oba lewe łączniki literalnej deformacji transformaty mają osłonę e^(−cQ) po unormowaniu na tubie ca_q; prawy brzeg w nieskończoności tłumi e^(−Q e^R cos ψ). Rachunek W″≤−e^s cos ψ wykorzystuje znaki obu składowych H″ i daje jedno globalne maksimum na tej poziomej drodze. Wzór Cauchy’ego wolno stosować do różnicy pełnej transformaty i holomorficznego modelu, a nie osobno do ruchomych łączników z ψ=Im z₀. Nadal potrzeba kontroli dokładnego skoku przy dopasowaniu Airy’ego; weryfikacja dotyczy jednej karty.
+
+B01: na oknach i przy względnych osłonach pochodnych dokładnego jądra, zważenie dwóch rzeczywistych punktów czynnikiem √κ_b w obu argumentach i odjęcie wiersza oraz kolumny daje czynnik |u₁−u₂|²/u_b⁴. Przy oknach q^(−2/5), u_b≈1/s, po zważeniu wkład bb,+ jest O(B_q² A_+ s⁴ q^(−4/5)), z dokładnym współczynnikiem 1/2. Małość po całym konturze zakłada odrębną lokalizację ogonów oraz B_q co najwyżej polilogarytmiczne; pełny wielomian trzech mas nie jest jeszcze rozliczony.

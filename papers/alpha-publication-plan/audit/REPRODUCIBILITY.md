@@ -235,3 +235,7 @@ Po `REPLAY_PASS` z bazowego pakietu `S03_R_t2_replay.zip` umieścić skrypt `cer
 ### Kontrola parzystego bloku S03/R
 
 Po `REPLAY_PASS` z bazowego pakietu `S03_R_t2_replay.zip` uruchomić `certificates/verify_t2_even_block.py` obok odtworzonego `h_0_358.txt`. Oczekiwane: `EXACT_EVEN_BLOCK_INDEFINITE: det < -0.29, t=2, indices 82/84`. SHA256: `8d990f41c2d25982727a0ce1c8df0100b3b0becfba773e01719bc9eb2a4a7724`.
+
+## 20 XII, 00:50 CET — rachunek wymierny dla rzędu 3 S03
+
+Uruchom `python papers/alpha-publication-plan/audit/certificates/verify_s03_rank3.py`. Wynik `S03_J3_RATIONAL_PASS`, kod wyjścia 0. SHA256 `28772ac53a6b943afe5340c0c27bd8f3f18e354e40f7c94ddcc4e3b5fc664940`. Liczby sprawdzano w ułamkach dokładnych; argument analityczny (kongruencja, pochodne i legalność całkowań przez części) jest w E_NUTTALL. To kod koordynatora, nie powtórne uruchomienie pliku załączonego do rozmowy.
