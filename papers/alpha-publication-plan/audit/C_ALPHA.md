@@ -252,3 +252,7 @@ Pokrycie przez podciągi i budżet operatorowy dają niezerowość modelu oraz f
 ### T06 · wspólna skalarna zakładka w ostatnim reżimie
 
 Dla k=5/4, θ→1 i δ/ε→∞ raport odtwarza jedną gałąź dokładnego siodła i jedną rurę h_q=κa_q przy połączeniu łuku i skończonego wyjścia; uwzględnia pełną theta, składnik korekcyjny −3x_n oraz rzeczywisty początek i łącznik. Błąd f_q−f_(9/4)=o(h_q) i ograniczoność modelu oraz odwrotności przenoszą się przez sprzężenie. Nie zastępuje to niezależnego operatorowego wejścia XXIII.2 z osłoną pierwszej kolumny przy obcięciach.
+
+## 19 grudnia, 09:30 CET — T06, warunkowa kolumna przy obcięciach
+
+Na obu lokalnych dyskach dokładny skok E(s)n(s)=0 pozwala podstawić [n(w)−n(s)]/(s−w) pod całkę z R_- E. Przedłużenie tego ilorazu i jego pochodnej przez przekątną daje wspólną osłonę kolumny i pochodnej na obu pionach, jeśli ||R_- E||₁≤C E_q i pozostała część drogi jest oddzielona; sprzężenie i różnicowanie wyznacznika kolumn nie wprowadzają kosztu na przekątnej. Przesłanki małego skoku, geometrii i odwracalności nie wynikają z tego argumentu; konieczna niezależna kontrola bez powoływania się na (34.2).

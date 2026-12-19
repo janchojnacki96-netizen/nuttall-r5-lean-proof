@@ -273,3 +273,7 @@ Dla α=4, r=4 i u=t⁴≥1/5 pełne podpisane wyznaczniki przy m=0 rozłożono p
 ### S03 · mapa świadectw dla α=3/2, r=100
 
 Alfa X, równanie hundred10, deklaruje (201,120) dla I^m po podstawieniu t^(3/2), nie przed podstawieniem. Wymagane są: ujemny T_(100,119) pełnej theta przy t=7/128, górne pokrycie dla pełnej theta przy m=120, ujemny T_(100,200) pary przy t=0, górne pokrycie dla pary przy m=201. Górne pokrycia wymagają wszystkich rang j≤100 na całej półosi. Zidentyfikowano historyczne half/high.py, h100.txt, pair.py, lp3h.txt, runpair100.py, pp100.txt. Liczby zaakceptowanych komórek w starym logu nie rozliczają nieograniczonego ogona. Nie przypisano żadnemu z czterech świadectw świeżego zaliczenia; dolny pełnej jest w toku.
+
+## 19 grudnia, 09:30 CET — S03, pierwszy dolny świadek α=3/2,r=100
+
+Sprawdzano T₁₀₀,₁₁₉[pełna theta](7/128)<0. Rachunek w 200 i 320 cyfrach na środkach źródłowych przedziałów daje ujemny setny podpisany iloraz, ale bez ścisłego certyfikatu. W oddzielnej próbie z bezpośrednimi momentami i pochodnymi pierwszych 14 ilorazów rozstrzyga znak; 15. ma osłonę [−3,626884·10⁻¹⁸³, 5,592170·10⁻¹⁸³]. Zawiera zero, zatem nie dowodzi żadnego znaku tego ilorazu ani setnego. Następna próba: stała kongruencja / zmiana skali i walidacja całej reszty. Nie zaliczono dolnego świadka ani żadnego z pozostałych trzech.

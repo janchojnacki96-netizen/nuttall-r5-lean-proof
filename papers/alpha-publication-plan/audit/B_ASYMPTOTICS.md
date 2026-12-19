@@ -358,3 +358,9 @@ Raport zachowuje dokładny kontur x,w i podpisaną miarę. Do |A_*Y|=Kr kontrola
 ### A01 · niecentralna część T[h_F]
 
 Przesunięty łuk przed siodłem przy wejściach daje stratę co najmniej cq y_B³; pierścień q^(−1/2)T² do q^(−7/20) korzysta z osobnej względnej osłony, a dalszy fragment z osłon poza oknem. Przegrywające grupy wymagają osobnej separacji, a −D_B liczy się raz. Przy XCII (92.3)–(92.5) i wyborze czasów XCIII–CLXXXVII raport uzyskuje normę podpisanego niecentralnego fragmentu i zachowuje Z poza J_other. Nie rozstrzyga mieszanego składnika dwóch zachowanych miar w (188.2).
+
+## 19 grudnia, 09:30 CET — B01, zwycięski ogon; A01, para mieszana
+
+B01: na fizycznym X>2 pozostaje wspólny pion z powrotem przy X=2. A(x)/x rośnie na tym ogonie, więc czynnik e^(qw₀x) zużywa najwyżej 1/8 A(x), a pełna podpisana amplituda przed wzięciem modułu ma osłonę e^(−D_*−A(x)/2) po połączeniu czynników. Całkowanie w w zachowuje |w|^(−2(q−p)), a koszt dokładnego K_q jest algebraiczny przy wcześniejszej osłonie (217.1). D_* występuje raz. Wniosek nie obejmuje EXT i pierwszej przegrywającej grupy.
+
+A01: względny wpis mieszany dokładnego K_q jest O(√β) na obu dyskach po normalizacji, z błędem βδ_q. Dwie osłony mas nie osłaniają normy funkcjonału. Przy dodatkowej osłonie stosunku wariacji do modułu masy z XC §5/XCIII para wpisów daje O(Mβ); sumowanie wszystkich minorów (188.2) pozostaje, m.in. cykl przez oba końce z jednym bezpośrednim połączeniem koniec–koniec.

@@ -271,3 +271,7 @@ Raport odtwarza znak na ogonie przy A(t)≥8192p dla dużego t, stąd A(t)≥819
 ### G03 · rozbicie zakresu λ∞≤1 w XXVI
 
 Raport rozdziela dodatni limit ε, λ∞<1 przy zanikającym ε i narożnik (1,0), z właściwymi progami liczby momentów. Standardowe J=⌊qε⌋ działa poza narożnikiem; w nim wybór n=⌊γq⌋ daje potrzebny zapas zakresu momentów, nie dowodzi jednak małości pełnych członów brzegowych. Przed dalszym złożeniem brak niezależnej, jednostajnej (21.4) dla dokładnej pojedynczej wagi, szczególnie wraz z lewym przedłużeniem przy θ→1. Osobno pozostają osłony przekształconych całek i pierwszej kolumny w narożniku.
+
+## 19 grudnia, 09:30 CET — G03, amplituda w ustalonym reżimie
+
+Dla ustalonego całkowitego k≥2, ε→e>0 i λ∞≤1 otrzymano w stałych zwartych otoczeniach siodeł w prawej półpłaszczyźnie wspólną normę O((qε)^(−1/5)) względnej dokładnej pojedynczej amplitudy, również gdy θ→1. Lewy szew i człony brzegowe mają koszt O(exp(−cq)) po wyborze M₀ przy zapasie w Re w; po prawej Re(wH″)≤0, a −e^s cos ψ daje wklęsłość, z gaussowską stratą rzędu (qε)^(1/5) poza oknem (qε)^(−2/5). Dolną część kontroluje dokładne sprzężenie. Nie jest to norma jednostajna przy e→0 ani dowód globalnego warunku dla dokładnej macierzy.
