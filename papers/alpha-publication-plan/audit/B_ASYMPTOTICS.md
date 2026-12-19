@@ -502,3 +502,10 @@ Na obu końcach fizycznego łącznika uzyskuje się warunkowo bezwzględny zapas
 
 Dwa odsunięcia normalne można sklejać funkcjami odcięcia w nakładających się kartach, zachowując ich znak, jednostajną kontrolę rozmiaru i odstęp \(c\rho\). W karcie Airy’ego na \(\zeta=-x\pm i\sqrt3\rho/2\), \(x\ge\rho/2\), na odpowiednich gałęziach \(\Re[-4\zeta^{3/2}/3]\) jest dodatnia i ograniczona od dołu przez \(c\rho\sqrt{x+\rho}\). Na środku przejście do zapasu \(c\rho\) wymaga dolnej osłony pochodnej normalnej *dokładnej* fazy na obu bankach; nie wynika z interpolacji. Pełne badanie tej przesłanki i wszystkich reżimów (34.2) pozostaje otwarte. Fizyczna aktualizacja nie zawiera brzegów pomocniczej soczewki; zachowuje tę samą transformatę i identyfikację momentów poprzez odwrotną całkę Laplace’a. Wniosek o ilorazie wciąż zależy od jądra i małej wariacji.
 
+### Rozdzielenie dalszych kontroli konturowych, 19 XII
+
+B01: literalne LIII wymaga X₀<Xc=1−h₀ przy stałym h₀, lecz fizyczny minimalny indeks daje X₀→1, więc nie wolno sklejać gotowych asymptotyk. Przed normalizacją pełna transformata nie ma cięcia K (jedyną skończoną osobliwością czynnika momentowego jest 0); realny odcinek między podstawami kasuje się pomiędzy górą i dołem wyłącznie dla złożonej transformaty. Dopiero ponowny podział XC pozwala użyć osłon wariacji. Ich wspólna osłona dla R_i^α+H_i^α nadal jest otwarta.
+
+T06: ścisły znak po obu stronach wnętrza łuku wynika z orientacji przy dodatnim rzeczywistym przecięciu i ciągłości niezerowego T_qM_q. Osłona jednostajna na środku nadal wymaga osobnego uzasadnienia porównania dokładnego i modelowego J_in i dziedziny znaku. Dla p/q→0 przy t=0 wypukłość daje rzeczywistą separację siodła skalarnego pełnej theta; zespolona karta bez zer i ilościowy krok Tody nadal otwarte.
+
+A01: użycie poziomej drogi bez kontroli Re(wH′(z₀)) jest niedopuszczalne dla części zakresu k. Pochylona droga omija ten warunek lokalnie pod osłoną odcięcia (I-loc). Nie utożsamiać argumentu skalarnego z wejściem macierzowym XX.2.

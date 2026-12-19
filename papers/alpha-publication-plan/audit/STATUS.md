@@ -250,3 +250,6 @@ S03/R (19 XII, 17:30 UTC): zweryfikowany jawny próg dalekiej dodatniości popra
 
 Przy pełnej theta, \(\alpha=3/2,m=120\), wszystkie podpisane wyznaczniki do rzędu 100 mają prawidłowy ścisły znak również na \([2-10^{-8},2+10^{-8}]\). Jest to oddzielny odcinek, bez domknięcia luk pomiędzy dotychczas certyfikowanymi częściami. Stan zadań bez zmiany: **22/42**.
 
+### Kontrola późnowieczorna, 19 XII
+
+Stan nadal 22/42. S03: replikowany przedział wokół 2 został rozszerzony do promienia 45/10⁹; nadal brak pełnego górnego dowodu m=120. Dalsza próba celuje w zmianę zmiennej i wagi, nie w kolejne mikropromienie.
