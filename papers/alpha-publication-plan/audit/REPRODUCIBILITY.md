@@ -153,3 +153,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 ## 19 grudnia, 09:50 CET — S03, pełna theta α=3/2,r=100,m=119
 
 Archiwum `S03_R_alpha15_r100_m119_strict_witness.zip` (20 plików; SHA256 `fb693e5a1d9918cf34c9b32240a016ecaa44bc8f70cf2792da18887774fed3b4`). W niezależnym przebiegu koordynatora sprawdzono sumy z manifestu, `python verify_analytic_bounds.py` i `python validate_exact_congruence.py` z ograniczonym odczytem zapisanych dyadycznych przedziałów, mpmath 1.3.0. Wynik `STRICT_NEGATIVE_WITNESS_PROVED`, minimalny margines po kongruencji 0,99758923416, ścisły dolny moduł 10^(−4943). `REPRODUCE.sh --full` przelicza 32 panele i 1200 próbek zamiast odczytu gotowych wejść; wariant ten uruchomiono w odrębnym katalogu. Nie dotyczy trzech pozostałych świadectw.
+
+**Pełny przebieg koordynatora:** w czystym katalogu ponownie obliczono wszystkie 32 panele i cztery segmenty Cauchy’ego, sprawdzono osłony oraz dokładną kongruencję. Proces zakończył się kodem 0 i tym samym certyfikatem; SHA256 przeliczonego Q: `0aafd7b41125b9e4f0b9984f6c855ce44ab3b30f9a1c25a1b6a714028af4a747`.
