@@ -221,3 +221,7 @@ Raport ponownego wykonania dwóch świadków z nowo obliczonymi momentami oraz o
 ### S03 · pełna suma α=5/2, m=2, lokalny certyfikat przy zerze
 
 Zgłoszone odtworzenie rang 1–5 na [0,1/25], po naprawie przedziału momentów w teście j≤4: z 0≤ogon≤U trzeba dodać [0,U], nie sam punkt U. Poprawiony przebieg zachował dodatni margines j=2 >0,00111960. Rozwinięcie g=M₂−M₁t+a₀t²/2+a₂t⁷/42+O(t¹²), a₀>0>a₂, daje T₄(0)=0 i T₄(t)/t→−120a₀³a₂>0. Dwa zgłoszone budżety Cauchy’ego mają podane rzędy wielkości (około 1,025·10⁻³⁷ i 1,495·10⁻¹³). To jest tylko lokalny górny certyfikat pełnej sumy; pozostałe przedziały oraz para m=6 wymagają osobnego odtworzenia.
+
+### S03 · trzy środkowe przedziały pełnej sumy α=5/2
+
+Raport ponownego uruchomienia 25+38+76=139 komórek, po 5 podpisów na komórkę (695 testów), dla pełnej sumy m=2. Zgodność podpisów (+,−,−,+,+) wymaga oprócz dominacji zachowania znaków przekątnych w kongruencji względem części odniesienia. Nakładki podano w zmiennej t; przeliczenie na u=t^(5/2) nie zmienia porządku. W pierwszym teście osłona 2⁻⁸⁰ wymaga ostrzejszego ograniczenia |g|<2¹⁴ zamiast przytoczonego |g|<2²²; zgłoszono ponowne sprawdzenie wszystkich pochodnych do 8. W dwóch kopiach testowych ogony dodano jako [0,U_j]; obie ponownie przeszły. Pozostał górny odcinek u≥1/2 i niezależna kontrola górnego certyfikatu pary.

@@ -254,3 +254,11 @@ Przy progu analizowanym w B01 promień T⁻¹⁰ dysków Airy’ego mieści się
 ### A01 · próg utraty osłony i kandydackie nowe zejście
 
 Dla bloków z siodłem na prawo od U_R skalarna wysokość starego łącznika może przekroczyć budżet po uwzględnieniu −D_B. Kandydat: zachować wysokość P+H dla skończonego rozdzielonego bloku do punktu e^(t_B)=2a_θ, następnie zejść do P−δ₀. Przy e^(t_B)=2a_θ pochodna głównej wysokości po y wynosi −2a_θ(1−sin y); koszt zejścia przy dolnym końcu jest O(δ₀³), do opłacenia z luki bloku. Analityczna dopuszczalność dla skończonej wagi nie wystarcza do homologii i zamrożenia na stykach, przy tym samym rzędzie i we wspólnym budżecie obu czasów. Nie jest to kontrprzykład dla tezy A01.
+
+### B01 · kandydackie domknięcie lewego brzegu dla pierwszej wagi
+
+Raport rozlicza mostek, dokładnie te same J_n i J_(n+1), drogę siodłową i powrót do osi. Wybór dalszego końca wymaga uwzględnienia kosztu wH(R_z) rzędu W, a nie O(1). Kandydacki względny błąd po lewej to Cq^(-1/5)T²S⁻²+exp(−cqεS²), również w lewych połowach dysków. Nie zakłada naturalnie niedostępnego przedłużenia pełnej sumy. Następna kontrola: pełny skok dokładnej M° przy tym samym interpolancie i styk z wyjściami, następnie otwarte EXT.
+
+### A01 · homologia skończonego bloku
+
+Wymiana brzegów prostokąta jest dokładna przy identycznych końcach, bez osobliwości wewnątrz i z właściwą orientacją. Liniowy funkcjonał Hermite’a zachowuje koszt −D_B dokładnie raz, przy zamrożeniu nowej drogi dla całego bloku. Gdy faktyczny stary koniec przy U_R nie ma wysokości P+H, pozostaje pionowy człon resztowy; nie można go skreślić. Potrzebna wspólna osłona również na całym dysku indeksowym w obu czasach; homologia nie dowodzi małej wariacji J_other.

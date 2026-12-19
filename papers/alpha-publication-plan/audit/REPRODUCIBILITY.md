@@ -125,3 +125,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 - S03 / dwa dolne świadki α=5/2 r=5: zgłoszono ponowne obliczenie `s03_pair_m6_moments_hi.py`, przebieg `s03_S03_lower_witnesses.py` i kontrolę `independent_lower_recheck.py`, pakiet `S03_R_two_lower_witnesses_independent.zip`. Raport trzech wykonań i ośmiu sum plików; górne certyfikaty nie były w tym kroku uruchamiane.
 
 - S03 / pełna suma α=5/2, m=2 / [0,1/25]: raport wykonania pakietu `S03_R_full_m2_origin_audit.zip`; kluczowa korekta `a25_two_direct_j1to4_tail_corrected.py`, osobne `independent_analytic_boundary_check.py` i `verify_rank5_structure.py`; `REPRODUCE.sh`. Podano pozytywne logi po korekcie ogona momentów. Weryfikacja całej półosi ani obu górnych certyfikatów nie wynika z tego przebiegu.
+
+- S03 / pełna suma α=5/2 m=2 / [1/25,1/2]: zgłoszone `S03_R_m2_middle_complete.zip`, 3 skrypty oryginalne, 2 kopie z przedziałami ogonów, 5 logów, `independent_middle_verifier.py`, `REPRODUCE.sh`. Raport 139 komórek i 695 podpisów; ostre oszacowanie Cauchy’ego wymaga udokumentowania razem z reprodukcją. Nie dotyczy części nieskończonej.

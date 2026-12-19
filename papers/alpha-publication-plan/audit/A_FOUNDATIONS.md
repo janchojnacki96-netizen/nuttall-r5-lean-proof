@@ -219,3 +219,7 @@ Przy obu kartach Airy’ego osłony to K_q/(qb²⁴) na okręgach oraz K_q exp(�
 ### G03 · poszerzona rura dla k=1
 
 Z (39.9) i deformacji XL §2 raport otrzymuje względny błąd O((qε)^(-1/5)) na rurze o szerokości porównywalnej z b⁶ dla obu sprzężonych końców. Przy tej przesłance niezerowość wynika z błędu <1/2, a Cauchy na dysku promienia cb⁶ daje błąd pochodnej logarytmicznej O(b⁻⁶(qε)^(-1/5))=o(1). Wniosek nie uogólnia automatycznie odcinka łączącego na k≥2 i nie zastępuje kontroli pełnej miary resztowej z dokładnym jądrem.
+
+### G03 · skala ogona przy kurczących się kartach XL
+
+Przy radialnym obcięciu t_c∼b⁴ lokalna faza ma skalę b^(1/2)t_c^(3/2)∼b^(13/2). Dla k=1, na krótkim odcinku długości cb⁶ w rurze z niezerową amplitudą, daje to dolną osłonę wariacji c b⁶ exp(−Cqb^(13/2)). To wyklucza użycie stałego c_*>0 z (31.3) jednostajnie przy b→0, nie przeczy słabszemu zapisowi XL §2. Z osłonami (39.6), (40.4) i deformacją dalekiego ogona otrzymuje się górny rząd exp(−cqb^(13/2)); reszta radialna zawiera całkowalną potęgę (|w|/|A|)^(-qε²). Dokładne jądro z XXIII.3 ma koszt q^{o(1)}, a Hadamard i j^{j/2}/j!≤e^j dają błąd o(1) bez kosztu wykładniczego w p. To dotyczy mechanizmu k=1 i wymaga odwracalności macierzy odniesienia. Dosłowne XL.1 dla k≥2 pozostaje do odtworzenia z nieliniową H_L.

@@ -200,3 +200,7 @@ Dla ustalonych całkowitych p,q znak wzorcowy jest w t_c(q) z A(t_c)=C₀q. Do k
 ### T06 · analityczne wejście przy θ→1 i δ/ε→0
 
 Raport odtwarza amplitudę z błędem O(q^(-1/5)(log q)^B) i znormalizowaną wariację obu pełnych pionów ≤exp(−cqε). Na poziomej deformacji pozostawia w wykładniku dwa tłumiki: v/(1+s₊) i e^s. Z podziału s₊≥(log v)/2 albo mniej wynika ich dolna osłona c√v+ce^s. Po dodaniu pionowego łącznika, pełnej normalizacji |w|^(−2q) i osłonie fazy z (34.4) zostaje czynnik v^(−2qδ); jego całka jest skończona i pokrywa pełną resztę, gdy qδ→∞. Wymaga dokładnych danych geometrycznych K, G_q i XXIII, a stałe wybiera się w kolejności V, M₀, q. Nie zalicza pozostałych reżimów, w szczególności θ→0.
+
+### T06 · θ→0, δ/ε→∞, włącznie z t=0
+
+Raport zachowuje jeden początek fizyczny x₀=0 i jeden zespolony łącznik, po odcięciu rzeczywistego początku. Na nieograniczonych pionach dodatniość rzeczywistej pełnej theta daje |ℒ_F(a±iv)|≤ℒ_F(a)≤Cq^B exp(C₁qδ). Z (34.4) po pełnej normalizacji otrzymuje się dla v≥V stałego zanik exp(−cqδ)v^(−qδ). To daje pełną wariację obu pionów ≤exp(−c′qδ), także w granicznym t=0; nie potrzeba różniczkowania po t na początku. Dopasowanie amplitudy nadal zależy od wejścia siodłowego i geometrii dokładnego łuku.
