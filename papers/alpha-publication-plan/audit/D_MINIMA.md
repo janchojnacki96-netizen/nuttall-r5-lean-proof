@@ -150,3 +150,5 @@ A01/R (19 XII, 16:30 UTC): zrekonstruowano lokalną podpisaną stratę na lewym 
 A01/R (19 XII, 16:50 UTC): prawe lokalne ramię i fizyczny szew przy t₀ zrekonstruowane z warunkiem e^t₀ sin δ>δ i ścisłą podpisaną stratą c_j R na wspólnym dysku; −D_B odjęte raz. Jeszcze nie sprawdzono fizycznego przejścia przy prawym t=M do dalekiego ogona i jego zewnętrznych łączników. (146.2) pozostaje otwarte.
 
 A01/R (19 XII, 17:10 UTC): przejście od prawego ramienia do dalekiego ogona łącznie z zewnętrznym pionem ma osłonę absolutną exp(−D_B−c_out,j R+o_j(R)), jeśli próg M wybiera się od początku z dodatkowym zapasem. Wspólna fizyczna homologia na tej części nie wymaga osobnego przesuwania bocznej drogi w. Nadal kontrola kompletnego podziału i pozostałych szwów (146.2).
+
+A01/R: miejscowy prostokąt i dwa centralne szwy dają jeden zorientowany brzeg i zgodny podpisany budżet przy danych LII–LIII. Nie są zaliczone dołączenie bocznych krawędzi v=±h₂ do fizycznych ramion w, globalne połączenia X_m,U_- i identyczność z pierwotną drogą momentową.

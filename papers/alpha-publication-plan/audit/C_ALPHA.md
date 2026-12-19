@@ -336,3 +336,5 @@ T06/R (19 XII, 16:30 UTC): dodatkowy audyt geometrii poza narożnikiem wykorzyst
 T06/R (19 XII, 16:50 UTC): z tej samej literalnej transformaty i tych samych t,p,q,m powstają dokładne M^full i M°; znormalizowane miara oraz jądro dają Q_q=O((log q)^12)·exp(−c q/log q)=o(1) na przyjętym podciągu. Hadamard i silnia ograniczają cały wyznacznik, bez brakującego czynnika p. Rozliczenie ilościowe jest warunkowe względem osłony dokładnej amplitudy na całej tubie, w tym dróg dojścia.
 
 T06/R (19 XII, 17:10 UTC): odtworzono kandydata ścisłej osłony amplitudy pełnej theta na tubie: rzeczywiste odcinki dojścia, normalna zbieżność na łączniku pionowym, krzywizna Re κ≥ca i okno q^−2/5=o(a). Pozostaje wspólna dziedzina oraz wybór x_- dla poziomego i pionowego dojścia we wszystkich reżimach. Nie przenosimy bezwarunkowo (34.2).
+
+T06/R: odcinek rzeczywisty przy θ=0 zachowuje normalną zbieżność, ale końca x=0 nie wolno deformować w zespolonym otoczeniu rozgałęzienia. Skończony pion zaczyna się w x_-, wysokopionowy obrót w z_b=z(x₀); trzeba zachować cały odcinek od z_b. Nie utożsamiać dwóch konturów. Globalna implikacja (34.2) nadal w recenzji.

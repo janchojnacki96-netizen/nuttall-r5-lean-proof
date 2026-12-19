@@ -197,3 +197,5 @@ S03 dodatek 145/1024–9541/65536: `certificates/S03_R_alpha15_m120_extension_14
 S03 dodatek 9541–9621: `certificates/S03_R_alpha15_m120_extension_9541_to_9621_replay.tgz`, SHA256 `a2d858a0818dde7f93e92f81b702b36beda4b027b20cdfdcc50f44e75048c6f8`. Uruchomić `bash RUN_REPLAY.sh <inputs.json.gz-odtworzone-w-pakiecie-Q38-Q39> [--touchard]`. Zweryfikowano identyczny kanoniczny ładunek, majorantę, trzy komórki i styki. Opcjonalna niezależna kontrola wysokich pochodnych używa mpmath.iv.
 
 S03 daleki ogon: `certificates/S03_R_alpha15_m120_tail_t1000_independent_proof.zip`, SHA256 `d4f7fdf1aa720bc120fd6bf9dd6874ea04ddf4e3d07a3fd9c8435f1bc8ce2985`. Po rozpakowaniu `sha256sum -c SHA256SUMS; python3 verify_exact.py` odtwarza log bajt w bajt. Plik PROOF_PL.md zawiera osłonę analityczną i dokładne przekształcenie macierzy; walidator sprawdza rachunek wykładników i tożsamości Hermite’a.
+
+S03 próg 39: `certificates/S03_R_alpha15_m120_tail_t39_analytic_certificate.zip`, SHA256 `bed8935e5fd8d3c98946bbd88128669b28c6bddefe9d46c28da0e3db7802c001`. Rozpakować i `sha256sum -c SHA256SUMS; python3 verify_exact.py`; odtwarza log dokładnie. Dowód analityczny w PROOF_PL.md.

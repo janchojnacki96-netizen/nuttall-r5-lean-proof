@@ -331,3 +331,5 @@ G03/R (19 XII, 16:30 UTC): w λ→1, ε→e>0 wysokie piony przy jednej fizyczne
 G03/R (19 XII, 16:50 UTC): sklejenie dla λ→1, ε→e>0 korzysta z XXIII.2 także w punktach obcięcia i na nieskończonym przedłużeniu. Po rzeczywistym ilorazie bliskim 1 znak testu zadaje kotwica XVIII §2/XXV §3 na literalnej randze i tym samym, niekoniecznie parzystym m_r. Jest to wykluczenie zer w jednej gałęzi, pod podanymi wejściami analitycznymi. Nie obejmuje całej alternatywy XL.1.
 
 G03/R (19 XII, 17:10 UTC): w dodatkowej gałęzi ε→0 i Δ/ε→∞ odtworzono dokładne przedłużenie Taylora i wykładniczo małą resztę w transportowanej końcówce przez n=⌊γq⌋ całkowań przez części. Do niezależnej certyfikacji pozostaje dokładny Gauss XXVI §2 i osłona ukośnych nieskończonych wyjść; pełnego XL.1 nie zaliczono.
+
+G03/R: w gałęzi λ→1, ε→0, Δ/ε→∞ niezależny zwarty rachunek Gaussa zachowuje ν=1−i/10, Re(Dν²)≥c i błąd O_log(q^−1/5). Nie jest to wynik dla nieograniczonych ukośnych wyjść XXVI §3 ani pełne XL.1.
