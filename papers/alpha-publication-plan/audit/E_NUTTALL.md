@@ -213,3 +213,7 @@ Nowy raport bierze y=πe^(4u), E=e^(−3y). Rekurencja wynika z 2t∂t=5u∂u i 
 ### S03 · manifest (6,2) dla α=5/2 i r=5
 
 Raport statycznej kontroli: 50 plików, 287 komórek dla pary, 139 dla pełnej sumy, oba ogony od u=1/2 i oba dolne świadki. Zgłoszono poprawienie dolnego świadka pełnej sumy przy u=1/50 poprzez kontrolę rzeczywistego G₁, a dla pary nowy konkretny punkt t=10⁻²⁰ na m=5. F01 jest już zweryfikowanym lematem projektu; dla tego zastosowania trzeba osobno potwierdzić odpowiedni wariant ścisły, regularność i całkowalność oraz niezależnie odtworzyć certyfikaty. Statyczny manifest nie jest takim przebiegiem. Nie zmienia statusu całego S03.
+
+### S03 · ponowne obliczenie dolnych świadków
+
+Raport ponownego wykonania dwóch świadków z nowo obliczonymi momentami oraz osobnym skryptem kontrolnym. Dla pary m=5 t=10⁻²⁰ otrzymano T_(5,5)≈−1,95924·10⁻⁵; niezależny mechanizm graniczny używa g^(8)=−P''' i dodatniego kofaktora rzędu 4. Dla pełnej sumy m=1 u=1/50 bezpośrednia osłona całki daje G₁∈(1,2155;1,2455) i B+C G₁<0. Czynnik w⁻¹⁵ jest dodatni: suma indeksów wierszy i kolumn to 20, minus pięć wspólnych czynników w. F01 wyklucza wcześniejsze poziomy przez zachowanie słabego znaku; nie jest niezbędny do rachunku samych znaków. Pozostają niezależne kontrole certyfikatów górnych.

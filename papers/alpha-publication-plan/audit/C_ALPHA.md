@@ -192,3 +192,7 @@ Niezerowy wektor jądra daje wielomian stopnia <p; zanik jego transformaty Cauch
 ### T06 · niekołowe jądro dokładnej macierzy
 
 Stopień p: wektor współczynników monicznego P_p wyznacza odwracalna dokładna M°. Stopień ≤p−1: pomocniczy wielomian otrzymuje się z ostatniego wektora jednostkowego przez tę samą odwrotność, bez przyjmowania niezerowości bloku p−1. Wzór jądra jest zgodny z tożsamością reprodukcji. Warunkowo wobec XXIII.2 i ważonej wariacji reszty aktualizacja daje det(M^phys)/det(M°)=1+o(1). To nie wyznacza podpisu samej M°: trzeba ustalić legalne połączenie ze znakiem wzorcowym oraz kompletność reżimów (34.2).
+
+### T06 · podpis fizycznego wyznacznika
+
+Dla ustalonych całkowitych p,q znak wzorcowy jest w t_c(q) z A(t_c)=C₀q. Do każdego badanego t prowadzi droga ciągłości tego samego T_{p,2q}(t), również do t=0. Jeśli wcześniejsze osłony wykluczają zero w całym odcinku, znak nie może się zmienić. Nie potrzeba ciągłej rodziny pomocniczych M° ani osobnego podpisu dla modeli z różnymi początkami transformaty. Przesłanka niezerowości nadal zależy od analitycznej osłony wszystkich reżimów.

@@ -211,3 +211,7 @@ Wspólna parametryzacja długością łuku zachowuje orientację i normalną prz
 ### G03 · złożony operator geometryczny XL
 
 Rozłączny podział na stałą liczbę rodzin, z podkartami I potraktowanymi łącznie, prowadzi do normy O(b⁻²), a z b²≳1/log q do O(log q) w rozpatrywanym reżimie XL. Największy koszt daje blok ogony–zwarta część; radialne ogony między sobą mają koszt O(1+|log b|). Sztuczne końce nie tworzą mas punktowych, lecz druga kolumna może mieć logarytm. Usuwalność dla jądra korzysta osobno z anulowania E(s)n(s)=0 dla pierwszej kolumny. Wynik geometryczny nie zastępuje kontroli małego skoku.
+
+### G03 · rachunek małego skoku
+
+Przy obu kartach Airy’ego osłony to K_q/(qb²⁴) na okręgach oraz K_q exp(−cqχ_q b¹⁸) na soczewce i krótkich wyjściach. Iloczyn z O(b⁻²) jest o(1) przy źródłowych skalach b,χ i K_q=q^{o(1)}. Pierwsza niezweryfikowana przesłanka to holomorficzne (31.2) na poszerzonej rurze z niezerową dokładną amplitudą i kontrolą jej pochodnej logarytmicznej. Dla ogonów (31.3) daje L¹, nie L∞ skoku; odcięte momenty aktualizuje się osobno.

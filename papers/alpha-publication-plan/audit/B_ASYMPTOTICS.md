@@ -238,3 +238,11 @@ Zmiana reprezentacji na wyjściu pozostawia tę samą M° i jej dokładny skok. 
 ### A01 · daleki prawy ogon osobnych wag
 
 Dla ustalonej karty i ρ>0, na zejściu przy U_+ i osi x≥U_+ mamy warunkowo dodatni rzeczywisty tłumik co najmniej cqεq^(ρ/2) dla wag z u_n>ρ log q. Można więc sumować moduły, zachowując algebraiczny plus w M−M°. Z osłoną (23.3), całkowalnością pionów i ograniczonymi normami zachowanych funkcjonałów wpływ na pełny szereg jest o(β²); przy przejściu schodkowym trzeba zachować ρ log q≫log log q. Inne łączniki nie wynikają z tej osłony.
+
+### B01 · znormalizowane dłuższe wyjście
+
+Przy zachowaniu pełnej fazy i osłonie całki z modułu na drodze przy A raport odtwarza exp(−cqεS^(3/2)) dla κS≤τ≤η₁, z pochłonięciem kosztu T^M S^(−M), bo qεS^(3/2)≫log T+log(1/S). Nie obejmuje nieograniczonego pionu ani warunku (A), tj. dwustronnego dopasowania względnego w rurze K i obu dyskach. Bez (A) nie ma odwracalności dokładnej M°.
+
+### A01 · prawy łącznik U_R
+
+Dokładna normalizacja i podpis zachowują własny koszt −D_B z (176.4). Duże dodatnie t_B przy wysokości poniżej P dają tłumienie tylko na części łącznika. Brakuje nierówności (12), tj. ścisłego zapasu wysokości całego łącznika po odjęciu kosztu bloku we wspólnym oknie obu czasów. Luka na siodle nie zastępuje tej osłony; cały J_other nadal niezaliczony.
