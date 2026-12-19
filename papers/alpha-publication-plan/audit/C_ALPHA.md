@@ -188,3 +188,7 @@ Przy H=log q, χ,h≳H⁻¹, ρ=H⁻¹⁰, d=H⁻⁸ mamy qχρ^(3/2)≳q/H¹⁶
 ### T06 · jednorodny problem brzegowy dokładnej macierzy
 
 Niezerowy wektor jądra daje wielomian stopnia <p; zanik jego transformaty Cauchy’ego wynika z ortogonalności do 1,w,…,w^(p−1). Po normalizacji i wstawieniu modeli Airy’ego raport dostaje jednorodną równoważną postać R_−=C_−(R_− E), więc ‖C_−‖‖E‖∞<1 eliminuje rozwiązanie bez wcześniejszego istnienia wielomianów monicznych. Pozostają do zastosowania na dokładnej reszcie jądro dla p,p−1 oraz końcowy znak (34.2).
+
+### T06 · niekołowe jądro dokładnej macierzy
+
+Stopień p: wektor współczynników monicznego P_p wyznacza odwracalna dokładna M°. Stopień ≤p−1: pomocniczy wielomian otrzymuje się z ostatniego wektora jednostkowego przez tę samą odwrotność, bez przyjmowania niezerowości bloku p−1. Wzór jądra jest zgodny z tożsamością reprodukcji. Warunkowo wobec XXIII.2 i ważonej wariacji reszty aktualizacja daje det(M^phys)/det(M°)=1+o(1). To nie wyznacza podpisu samej M°: trzeba ustalić legalne połączenie ze znakiem wzorcowym oraz kompletność reżimów (34.2).

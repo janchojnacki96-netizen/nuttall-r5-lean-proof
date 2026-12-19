@@ -119,3 +119,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 - S03 / para α=5/2 m=6 / [1/4,1/2]: zgłoszone `s03_pair_m6_u025_050_cert.py`, `s03_pair_m6_moments_hi.py` i `verify_pair_m6_u025_050.py`; SHA-256 pakietu `a4b5a0d73526a55fa1a0bf836cc935abe2de49705940a234f940af81605f5d32`. Sprawdzono arytmetykę pokrycia, nie niezależne wykonanie załączonych plików.
 
 - S03 / para α=5/2, r=5, m=6 / u≥1/2: zgłoszone `s03_pair_m6_ge_u05_exact.py` i log o tej samej nazwie bazowej; SHA-256 skryptu `b38525911301ba398aec5c021b73601d7cd5e688b71c742be0517bb5df4fa4bb`. Dokładna rekurencja pochodnych i transfer F01 zgodne; współczynniki i pełny skrypt nadal do niezależnego odtworzenia.
+
+- S03 / manifest α=5/2, r=5: raport `s03_validate_complete_manifest.py` i log statyczny: zgodność SHA-256 i rozmiarów 50 plików, 287 komórek pary i 139 pełnego jądra, oba logi ogonów i świadków. Bez ponownego uruchomienia samych certyfikatów. Następne: oddzielne potwierdzenie dolnych świadków i pełnego łańcucha osłon.

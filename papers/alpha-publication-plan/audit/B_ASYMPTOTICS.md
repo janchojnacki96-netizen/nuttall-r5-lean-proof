@@ -230,3 +230,11 @@ Odtworzono względny koszt exp(−cqεS²) z (36.7), (101.1) i kontroli modułu 
 ### A01 · pierwszy konkurencyjny blok i pełny Fredholm
 
 Na zwartej prawej karcie użyto kosztu podpisanego przez (176.4) i luki ≥c_j R przy ustalonym j. Rozwinięcie wieloliniowe wymaga skali c_j R≫T²⁸+jT przed zmianą j, a nie samego oszacowania jądra pary argumentów. Wtedy ten blok daje o(β²) w obu czasach przy wejściach XC/LXXIX i CLXXVI–CLXXVII. Nie obejmuje dalekiego prawego ogona J_other.
+
+### B01 · dwustronna amplituda i korekta normalizacji
+
+Zmiana reprezentacji na wyjściu pozostawia tę samą M° i jej dokładny skok. Względna osłona jest wymagana dwustronnie w rurze K, soczewce i dyskach Airy’ego; dostępny rachunek jednostronny nie przechodzi automatycznie przez analityczność. Na dłuższych wyjściach wystarczy osłona bezwzględna po rzeczywistej normalizacji. Wcześniejszego zaniku nie można przenieść bez sprawdzenia, gdyż pominięty moduł |w|^(2q) potrafi pochłonąć budżet. Odwracalność dokładnej M° pozostaje otwarta.
+
+### A01 · daleki prawy ogon osobnych wag
+
+Dla ustalonej karty i ρ>0, na zejściu przy U_+ i osi x≥U_+ mamy warunkowo dodatni rzeczywisty tłumik co najmniej cqεq^(ρ/2) dla wag z u_n>ρ log q. Można więc sumować moduły, zachowując algebraiczny plus w M−M°. Z osłoną (23.3), całkowalnością pionów i ograniczonymi normami zachowanych funkcjonałów wpływ na pełny szereg jest o(β²); przy przejściu schodkowym trzeba zachować ρ log q≫log log q. Inne łączniki nie wynikają z tej osłony.

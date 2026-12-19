@@ -209,3 +209,7 @@ Raport 76/76 nowych komórek i 380 testów na [57/100,19/25] w t; dokładnie 57/
 ### S03 · para m=6 na nieograniczonym ogonie
 
 Nowy raport bierze y=πe^(4u), E=e^(−3y). Rekurencja wynika z 2t∂t=5u∂u i ∂u y=4y; delegowane sprawdzenie wielomianów rozdziela część E=0 i wszystkie wyrazy E^h, h≥1 dla j≤5, na u≥1/2, y≥23. Zgłoszony najgorszy błąd względny <2·10⁻¹⁴. Transfer F01 jest legalny dla rzędu do pięciu, bo wszystkie przednie wrońskiany są ścisłe na całej półosi od styku, a potrzebne funkcje są całkowalne po kolejnych całkowaniach. Ze zwartym atlasem kandydacko pokrywa całą półoś dla pary; to nie oznacza niezależnego odtworzenia wszystkich artefaktów ani zaliczenia S03.
+
+### S03 · manifest (6,2) dla α=5/2 i r=5
+
+Raport statycznej kontroli: 50 plików, 287 komórek dla pary, 139 dla pełnej sumy, oba ogony od u=1/2 i oba dolne świadki. Zgłoszono poprawienie dolnego świadka pełnej sumy przy u=1/50 poprzez kontrolę rzeczywistego G₁, a dla pary nowy konkretny punkt t=10⁻²⁰ na m=5. F01 jest już zweryfikowanym lematem projektu; dla tego zastosowania trzeba osobno potwierdzić odpowiedni wariant ścisły, regularność i całkowalność oraz niezależnie odtworzyć certyfikaty. Statyczny manifest nie jest takim przebiegiem. Nie zmienia statusu całego S03.

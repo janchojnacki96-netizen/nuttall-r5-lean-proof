@@ -207,3 +207,7 @@ Dla niesąsiednich skal dokładna separacja rzędu max(r_j,r_k) i długości O(r
 ### G03 · obie strony tej samej karty O
 
 Wspólna parametryzacja długością łuku zachowuje orientację i normalną przy I–O oraz O–C. Konstrukcja dodatniej gładkiej szerokości i osłona jej pochodnych w skali δ_b dają kandydackie O(1) w obu kierunkach poprzez przesunięte jądro i ograniczoną resztę; brak składnika Plemelja pomiędzy rozłącznymi brzegami. To uzupełnia lokalny zapis XL, ale nie stanowi jeszcze globalnego złożenia (w tym radialne ogony i cięcia).
+
+### G03 · złożony operator geometryczny XL
+
+Rozłączny podział na stałą liczbę rodzin, z podkartami I potraktowanymi łącznie, prowadzi do normy O(b⁻²), a z b²≳1/log q do O(log q) w rozpatrywanym reżimie XL. Największy koszt daje blok ogony–zwarta część; radialne ogony między sobą mają koszt O(1+|log b|). Sztuczne końce nie tworzą mas punktowych, lecz druga kolumna może mieć logarytm. Usuwalność dla jądra korzysta osobno z anulowania E(s)n(s)=0 dla pierwszej kolumny. Wynik geometryczny nie zastępuje kontroli małego skoku.
