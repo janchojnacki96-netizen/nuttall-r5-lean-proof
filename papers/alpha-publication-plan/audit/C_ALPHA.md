@@ -355,3 +355,6 @@ G03: dla 0<λ∞<1, e>0 odtworzono pierwszy mechanizm na konkretnej wadze exp(�
 
 ### G03/R i T06/R: dokładna amplituda i geometria
 G03: w gałęzi 0<λ∞<1, e>0 odtworzono argument dla jednej transformaty zachowującej węzeł s₀=−M₀ i J=⌊qε_q⌋; wynik lokalny typu (21.4) nie oznacza jeszcze sprawdzenia XX.2/XXIII.2 na tym samym dokładnym jądrze i pionach. T06: samokontakt modelowego łuku wyklucza reprezentacja Cauchy'ego, a przeniesienie do literalnej fazy kontroluje perturbację w otoczeniu łuku, nie fałszywie aż do w=0. Nie zastępuje to kontroli pozostałych przesłanek analitycznych (34.2).
+
+### G03/R i T06/R: weryfikacja łańcuchów bez nowych statusów
+G03: dla 0<λ∞<1, e>0 przejście z (21.4) do XX.2/XXIII.2 zachowuje fizyczną wagę, obcięcie J, węzeł i rozmiar pod odpowiednimi wejściami tych lematów. Nie oznacza to ukończenia innych gałęzi XL.1. T06: przy dokładnej pełnej theta kasowanie w jądrze na sztucznych końcach nie wymaga odwracalności macierzy fizycznej w badanym reżimie. Pełny wynik (34.2) pozostaje otwarty do odtworzenia wejścia Airy'ego (20.4), klasy L² i pozostałych lematów.

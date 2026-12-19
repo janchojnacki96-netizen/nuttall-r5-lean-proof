@@ -477,3 +477,6 @@ Przełączenie jest dokładną tożsamością algebraiczną. Po ustaleniu t₀>0
 
 ### B01/R: fizyczny łącznik i prawe ramię nie są tą samą drogą
 Orientacja fizycznego łącznika XC §3 jest zgodna z opisem łamanej, ale rzeczywisty koniec różni się już na skali O(h_*²+u_i/L), nie O(ε). Osobny bezwzględny zapas jest potrzebny zamiast przenoszenia (17) na ten łącznik. Następna kontrola dotyczy styków obu końców z pozostałymi budżetami.
+
+### B01/R: osobne koszty i różne kierunki dojścia
+Na obu końcach fizycznego łącznika uzyskuje się warunkowo bezwzględny zapas rzędu h_* w fazie, czyli exp(−c q h_*), bez −Dᵢ. Łamana XXXI i prawa droga LIII różnią się jednak kierunkiem przy siodle, więc to nie jest jeszcze dowód sklejenia. Należy rozliczyć dokładną fazę w klinie między nimi.

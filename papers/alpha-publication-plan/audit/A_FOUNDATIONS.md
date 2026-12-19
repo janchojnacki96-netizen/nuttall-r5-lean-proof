@@ -350,3 +350,6 @@ Zszycie na literalnej amplitudzie usuwa sztuczny skok, lecz samo przejście od L
 
 ### A01/R: lokalna osłona węzła poza głównym łukiem
 Dla przecięcia sztucznego okręgu Airy'ego z wyjściem lub brzegiem soczewki poza K, rozważono zszywkę na dokładnym f_q i przeniesienie skoków na odległość r_ν=c₀χρ ≳ (log q)^−11. Z osłony L² gęstości dostajemy punktowo koszt O(E_q/√r_ν) tylko przy jednostajnej kontroli przesuniętych skoków i operatora Cauchy'ego; nie rozciągamy tej konstrukcji na przecięcie z K.
+
+### A01/R: kontakt z K nie jest przesłanką dla fizycznego minoru
+Dokładne zszycie przy styku sztucznych krawędzi z K nie wymaga wspólnej osłony punktowej na samym K dla tego wyniku. Fizyczny minor idzie poza kartą węzłową. Następny etap to kontrola wejść koniecznych na literalnym konturze, zamiast silniejszego twierdzenia na całej karcie.
