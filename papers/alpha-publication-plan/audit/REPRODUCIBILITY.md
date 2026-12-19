@@ -231,3 +231,7 @@ Najpierw uruchomić `REPLAY.sh` z `S03_R_t2_replay.zip` (oczekiwane `REPLAY_PASS
 ### Kontrcertyfikat S03/R dla modelu kwadratowego
 
 Po `REPLAY_PASS` z bazowego pakietu `S03_R_t2_replay.zip` umieścić skrypt `certificates/verify_t2_gaussian_obstruction.py` obok zregenerowanego `h_0_358.txt`, uruchomić Pythonem 3. Oczekiwane: `GAUSSIAN_NORM_TEST_FAIL: norm > 1.48 at t=2 (not a sign failure)`. SHA256 skryptu `d1c2d638668ee0e0ebfdf0878ff8b8c2bdc27cce7831a7d1cc628b72d6330be2`.
+
+### Kontrola parzystego bloku S03/R
+
+Po `REPLAY_PASS` z bazowego pakietu `S03_R_t2_replay.zip` uruchomić `certificates/verify_t2_even_block.py` obok odtworzonego `h_0_358.txt`. Oczekiwane: `EXACT_EVEN_BLOCK_INDEFINITE: det < -0.29, t=2, indices 82/84`. SHA256: `8d990f41c2d25982727a0ce1c8df0100b3b0becfba773e01719bc9eb2a4a7724`.

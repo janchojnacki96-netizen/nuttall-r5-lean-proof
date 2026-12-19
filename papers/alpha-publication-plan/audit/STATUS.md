@@ -257,3 +257,7 @@ Stan nadal 22/42. S03: replikowany przedział wokół 2 został rozszerzony do p
 ### Dalsza próba S03/R bez kolejnych mikrokomórek
 
 Stan 22/42. Dokładny test dyadyczny obala osłonę normową <1 dla proponowanego modelu kwadratowego już przy t=2, gdzie rzeczywiste podpisy są potwierdzone. Nie zmienia dolnego świadka ani dotychczasowych przedziałów.
+
+### Odczyt 23:30, 19 XII
+
+Stan 22/42. Małe rangi T06 mają osobny łańcuch argumentu i pokrycie przy przejściu między ogonem a siodłem; globalne rangi konturowe pozostają otwarte. W S03 certyfikat obala również dodatnią określoność bloku parzystego w dotychczasowym modelu, bez zmiany prawdziwych znaków i pokrycia.
