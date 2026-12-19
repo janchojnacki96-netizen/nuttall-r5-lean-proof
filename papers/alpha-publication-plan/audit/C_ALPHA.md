@@ -358,3 +358,9 @@ G03: w gałęzi 0<λ∞<1, e>0 odtworzono argument dla jednej transformaty zacho
 
 ### G03/R i T06/R: weryfikacja łańcuchów bez nowych statusów
 G03: dla 0<λ∞<1, e>0 przejście z (21.4) do XX.2/XXIII.2 zachowuje fizyczną wagę, obcięcie J, węzeł i rozmiar pod odpowiednimi wejściami tych lematów. Nie oznacza to ukończenia innych gałęzi XL.1. T06: przy dokładnej pełnej theta kasowanie w jądrze na sztucznych końcach nie wymaga odwracalności macierzy fizycznej w badanym reżimie. Pełny wynik (34.2) pozostaje otwarty do odtworzenia wejścia Airy'ego (20.4), klasy L² i pozostałych lematów.
+
+
+### Kontrola B01 — 19 XII, 20:30 UTC
+
+Klin XXXI–LIII przy tym samym siodle można badać przez dokładną krzywiznę \(\Re[\Omega_i(1-i\alpha)^2]\), gdzie \(\Omega_i=e^{z_i+u_i}-wH''(z_i)\). Dla stałego dolnego kąta \(\kappa>0\) i \(\Omega_i\) bliskiego dodatniej półosi urojonej, na \(\kappa\le\alpha\le\tan(\arg w/2)\) krzywizna ma zapas \(c\kappa\): przy \(\Omega_i=i b\) równa się \(2b\alpha\). Daje to spadek względem siodła \(-c\kappa t^2\) dla małego \(t\); nie daje znaku bezwzględnego w samym siodle. Na pionowym łączniku \(t=t_0>0\) stały spadek może pochłonąć osłonę wartości w siodle z XC. Nadal trzeba niezależnie sprawdzić, czy pełna dziedzina odkształcenia i normalizacja amplitudy są dopuszczalne dla wszystkich faktycznie użytych składników.
+

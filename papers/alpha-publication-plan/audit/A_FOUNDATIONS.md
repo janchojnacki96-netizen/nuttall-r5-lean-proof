@@ -353,3 +353,9 @@ Dla przecięcia sztucznego okręgu Airy'ego z wyjściem lub brzegiem soczewki po
 
 ### A01/R: kontakt z K nie jest przesłanką dla fizycznego minoru
 Dokładne zszycie przy styku sztucznych krawędzi z K nie wymaga wspólnej osłony punktowej na samym K dla tego wyniku. Fizyczny minor idzie poza kartą węzłową. Następny etap to kontrola wejść koniecznych na literalnym konturze, zamiast silniejszego twierdzenia na całej karcie.
+
+
+### Kontrola A01 — 19 XII, 20:30 UTC
+
+Najwęższy cel dla konkretnego fizycznego minoru to osłona \(e^{o(q/\log q)}\) znormalizowanego jądra na zwartym fragmencie drogi i na okręgu obejmującym cięcia. Jeżeli \(w^2g_{e,q}(w)\) jest jednowartościowy i holomorficzny na zewnętrzu wraz z nieskończonością, zasada maksimum przenosi osłonę z okręgu z czynnikiem \(V^2/|w|^2\). Odwracalność i sam stopień wielomianu nie dają żądanej osłony: dla \(M=\operatorname{diag}(1,\eta)\) surowy minor równy jest \((w-e)^2/\eta\). Otwarta jest weryfikacja dosłownej pierwszej transformaty z pionem, łącznikiem oraz obiema obciętymi całkami interpolacji XLI (41.2), w tej samej zespolonej domenie.
+

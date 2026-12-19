@@ -480,3 +480,10 @@ Orientacja fizycznego łącznika XC §3 jest zgodna z opisem łamanej, ale rzecz
 
 ### B01/R: osobne koszty i różne kierunki dojścia
 Na obu końcach fizycznego łącznika uzyskuje się warunkowo bezwzględny zapas rzędu h_* w fazie, czyli exp(−c q h_*), bez −Dᵢ. Łamana XXXI i prawa droga LIII różnią się jednak kierunkiem przy siodle, więc to nie jest jeszcze dowód sklejenia. Należy rozliczyć dokładną fazę w klinie między nimi.
+
+
+### Kontrola G03/T06 — 19 XII, 20:30 UTC
+
+- G03 (XXVI §2–3, gałąź \(p/q\to1\), \((p/q-1)/\varepsilon\to c\in\mathbb R\)): na ustalonym skończonym ukośnym wyjściu \(w=A_q+(-\kappa+i)s\) kontrola dokładnie znormalizowanej fazy \(\varphi_q(w)/s^{3/2}\) jest właściwa również przy \(s=0\). Z rozkładu \(\varphi'_q=\sqrt{(w-A_q)(w-\bar A_q)}M_q\) wynika po skalowaniu całka z czynnikiem \(u^{1/2}\), więc przy wspólnej domenie i jednostajnej zbieżności \(M_q\) można przenieść ścisłe oszacowanie \(-c_V\kappa s^{3/2}\) z modelu na dokładne wyjście. Nie dowodzi to (20.2) dla dosłownej amplitudy ani dopasowania pionów.
+- T06 (XX–XXIII, \(\delta L\asymp\log\log L\)): z błędu modelu Airy’ego \(|\zeta|^{-3/2}\), \(\zeta=q^{2/3}L_A(w)\), i dwóch sprzęgających macierzy po \(O(\rho^{-1/4})\) wynika \(O((q\rho^2)^{-1})\) przy \(|L_A|=\rho\); osobno pozostaje koszt przesuniętego promienia \(O(\rho^{-1/2}e^{-cq\chi_q\rho^{3/2}})\) przy zgodnym znaku dokładnej fazy. Dla jednorodnego wiersza z hipotetycznego jądra matrycy logarytmy kończących się i wychodzących odcinków kasują się przy prawdziwym końcu, o ile użyto tej samej analitycznej gęstości i orientacji. Przy sztucznym wolnym końcu pojedynczy logarytm jest lokalnie w \(L^2\). Nie zastępuje to globalnej normy operatora Cauchy’ego na ruchomym konturze ani kompletu przesłanek (34.2).
+
