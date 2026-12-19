@@ -203,3 +203,7 @@ Rozdzielenie zakresów promieniowych i długości O_M(b), O(η), O(√κ) daje k
 ### G03 · suma podkart dyadycznych I
 
 Dla niesąsiednich skal dokładna separacja rzędu max(r_j,r_k) i długości O(r_j), O(r_k) dają normę Hilberta–Schmidta O(2^(−|j−k|/2)). Dla bloku głównego i dwóch sąsiednich używa się regularnych parametrów obu normalnych brzegów oraz Hilberta, Carlemana i przesuniętego Cauchy’ego. Test Schura na macierzy norm bloków daje O(1) niezależnie od liczby pierścieni, a sztuczne cięcia nie powodują dodatkowych wyrazów Plemelja. Wniosek wymaga wspólnych regularnych odsunięć; nie obejmuje złożenia dwóch brzegów zewnętrznej karty O.
+
+### G03 · obie strony tej samej karty O
+
+Wspólna parametryzacja długością łuku zachowuje orientację i normalną przy I–O oraz O–C. Konstrukcja dodatniej gładkiej szerokości i osłona jej pochodnych w skali δ_b dają kandydackie O(1) w obu kierunkach poprzez przesunięte jądro i ograniczoną resztę; brak składnika Plemelja pomiędzy rozłącznymi brzegami. To uzupełnia lokalny zapis XL, ale nie stanowi jeszcze globalnego złożenia (w tym radialne ogony i cięcia).

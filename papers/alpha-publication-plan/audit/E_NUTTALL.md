@@ -205,3 +205,7 @@ Raport 58/58 komórek na [43/100,23/40] w t, po 1/400, i 290/290 podpisów. Dok�
 ### S03 · para m=6, [1/4,1/2]
 
 Raport 76/76 nowych komórek i 380 testów na [57/100,19/25] w t; dokładnie 57/100+76/400=19/25, (57/100)^5<(1/4)^2 i (19/25)^5>(1/2)^2. Poprzednie pokrycie do 23/40 nachodzi na początek. Poprzednia niepewność momentów nie wystarczała; nowy przebieg deklaruje błąd <6,69·10⁻⁵² i jawny transport z g^(6)=P. Pełny niezależny rerun i u>1/2 pozostają otwarte.
+
+### S03 · para m=6 na nieograniczonym ogonie
+
+Nowy raport bierze y=πe^(4u), E=e^(−3y). Rekurencja wynika z 2t∂t=5u∂u i ∂u y=4y; delegowane sprawdzenie wielomianów rozdziela część E=0 i wszystkie wyrazy E^h, h≥1 dla j≤5, na u≥1/2, y≥23. Zgłoszony najgorszy błąd względny <2·10⁻¹⁴. Transfer F01 jest legalny dla rzędu do pięciu, bo wszystkie przednie wrońskiany są ścisłe na całej półosi od styku, a potrzebne funkcje są całkowalne po kolejnych całkowaniach. Ze zwartym atlasem kandydacko pokrywa całą półoś dla pary; to nie oznacza niezależnego odtworzenia wszystkich artefaktów ani zaliczenia S03.

@@ -222,3 +222,11 @@ Przy Re B_w≳εS i S≳1/log log r raport uzyskuje względny lokalny błąd O(q
 ### A01 · wysoki pion XC
 
 Przy wejściach XX–XXIII, XC zaproponowano osłonę dokładnej miary q^B exp(−cqε√v) v^(−2qs), v≥V_*. Całkowanie r=√v daje exp(−c′q/log q) dla obu czasów. Warunkowe (23.3) wnosi koszt O((log q)^12) i kontrolę przy przecięciu wyjścia dzięki anulowaniu E(s)n(s)=0 w pierwszej kolumnie; nie należy tego utożsamiać z pełną resztą wszystkich bloków Fredholma ani z niezależnym dowodem deformacji wysokiego pionu.
+
+### B01 · łącznik na krytycznej zwężonej dziedzinie
+
+Odtworzono względny koszt exp(−cqεS²) z (36.7), (101.1) i kontroli modułu przy A. Skrócenie oznacza zmianę reprezentacji na zewnętrznej części tej samej drogi, nie wyrzucenie punktów z M°; nie powstaje wtedy nowy łącznik w w. Niewykazana pozostaje odwracalność M° i osłona jądra po tej zmianie oraz całe (EXT).
+
+### A01 · pierwszy konkurencyjny blok i pełny Fredholm
+
+Na zwartej prawej karcie użyto kosztu podpisanego przez (176.4) i luki ≥c_j R przy ustalonym j. Rozwinięcie wieloliniowe wymaga skali c_j R≫T²⁸+jT przed zmianą j, a nie samego oszacowania jądra pary argumentów. Wtedy ten blok daje o(β²) w obu czasach przy wejściach XC/LXXIX i CLXXVI–CLXXVII. Nie obejmuje dalekiego prawego ogona J_other.

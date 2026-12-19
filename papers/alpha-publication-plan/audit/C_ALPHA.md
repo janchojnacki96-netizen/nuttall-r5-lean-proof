@@ -184,3 +184,7 @@ Z równań modelowych a₀∼2(ε+δ), b₀→2, gdy ε,δ=1−λ→0. Graniczna
 ### T06 · bilans małego skoku po degeneracji
 
 Przy H=log q, χ,h≳H⁻¹, ρ=H⁻¹⁰, d=H⁻⁸ mamy qχρ^(3/2)≳q/H¹⁶. Wobec tego E_q≲H²⁰/q+H⁵exp(−cq/H¹⁶), a nawet z osłoną operatora O(ρ⁻²) iloczyn jest o(1). Podzielenie przez d kosztuje tylko H⁸. To sprawdza budżet na danych geometrycznych, nie samo przejście od dokładnej macierzy do jednorodnego problemu brzegowego ani dopasowanie obu modeli Airy’ego.
+
+### T06 · jednorodny problem brzegowy dokładnej macierzy
+
+Niezerowy wektor jądra daje wielomian stopnia <p; zanik jego transformaty Cauchy’ego wynika z ortogonalności do 1,w,…,w^(p−1). Po normalizacji i wstawieniu modeli Airy’ego raport dostaje jednorodną równoważną postać R_−=C_−(R_− E), więc ‖C_−‖‖E‖∞<1 eliminuje rozwiązanie bez wcześniejszego istnienia wielomianów monicznych. Pozostają do zastosowania na dokładnej reszcie jądro dla p,p−1 oraz końcowy znak (34.2).
