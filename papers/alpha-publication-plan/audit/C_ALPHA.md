@@ -322,3 +322,7 @@ Jeżeli na literalnych pionach obowiązuje D_q(a±iv)≤−2δ log v+C(δ+ε), c
 ### 2026-12-19 16:10 CET — T06, jednostajność pionu aż do nieskończoności
 
 Dla regularnej fazy R=G−λ Log w argument przez zwartą miarę skoku ma postać R(w)=∫log(1−s/w)dν(s). Przy rzeczywiście zrealizowanej reprezentacji bez dodatkowych reszt i zgodności kart końcowych, osłony C¹ łuku oraz gęstości z czynnikiem √(1−u²) dają |R_q(w)−R₀(w)|≤C(δ+ε)/|w| na całym pionie. W modelu R₀(iv) ma zerową część rzeczywistą dla |v|>2; przy końcu rozłożenie log(A−s(u))=log(1−u)+log J(u) ujawnia całkowalny czynnik. Wniosek (34.4) daje nieobciętą osłonę pionową przy jawnych wejściach źródłowych. Nadal należy skleić x₀=−M₀ z literalną fizyczną aktualizacją i sprawdzić osłony pozostałej dokładnej perturbacji.
+
+### 2026-12-19 16:33 CET — T06: odcięcie ujemne i macierz fizyczna
+
+Dla q,p całkowitych i p≤q mamy d=2q−i−j≥2. Na pionie c>0 odwrotna transformata w^(−d)e^(qwx) jest (qx)^(d−1)/(d−1)! dla x>0, a 0 dla x≤0, z bezwzględną zbieżnością i legalnym Fubinim. Odcinek [−M₀,0) daje więc dokładne zero we wszystkich pełnych momentach. Nie daje zera na podkonturze: w macierzy M° i w aktualizacji zewnętrznej konieczne jest to samo x₀=−M₀. Skok sztucznie przedłużonej funkcji nie jest dodatkową fizyczną masą. Dla ustalonego q przesunięcie na dopuszczalną drogę w Re w>0 nie tworzy residuów; margines nad zerem i jednorodne osłony są wymagane w osobnej kontroli odwracalności. T06 nadal CONDITIONAL.

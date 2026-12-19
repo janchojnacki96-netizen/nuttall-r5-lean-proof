@@ -317,3 +317,7 @@ Na wspólnym dysku w logarytmicznej współrzędnej wagi x=log(a/a₁)/T, |x−�
 ### 2026-12-19 16:10 CET — A01, osobna część przejściowa
 
 Na wspólnym dysku w logarytmicznej wadze rotacja a/a_B jest ≤4/T. Proponowana kontrola odległych końców XC–LXXIX wykorzystuje dodatni cosinus na dalekim prawym końcu i osobne tłumienie na lewym początku/wysokim pionie; odzyskany −D_B jest jednokrotny przez (176.4). Nie można jednak traktować całego lewego pionu jako części bezwzględnej: ograniczony dolny odcinek przejściowy wymaga dokładnej względnej straty od Re P_B na wspólnym dysku i jednego prawidłowo sklejonego szwu. Nie wpisujemy (146.2) jako zaliczonego. Wcześniejsze ujmowanie J_n jako obowiązkowego dla każdego prawego bloku było zbyt szerokie; zakres odcięcia trzeba zidentyfikować z literalną reprezentacją.
+
+### 2026-12-19 16:33 CET — A01: dolny pion przejściowy
+
+Część skalarna na nieruchomym dolnym odcinku ma zapas na pełnym logarytmicznym dysku po odseparowaniu od siodła; dodatnie minimum przy ustalonym etapie j pochłania rotację a/a_B rzędu O(1/T). Zachowany jest warunek wejściowy: rzeczywista droga w na odcinku i łącznikach, z budżetem B(X)+O_j(T⁻²) oraz stratą poza siodłem. To właśnie deklaruje LXXIX §2; wyprowadzenie dla literalnego konturu nadal oczekuje na niezależną kontrolę. Nie zamyka całego (146.2).

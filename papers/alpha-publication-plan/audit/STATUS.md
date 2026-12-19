@@ -209,3 +209,7 @@ Nie zmieniać statusu całej tezy. W S03 nadal niezależnie odtworzono [0,1/32];
 ### 2026-12-19 16:30 CET — S03, certyfikat do 25/256
 
 Niezależne odtworzenie pakietu przedziałowego: rzeczywiste znaki wszystkich 100 początkowych wyznaczników pełnej theta, α=3/2 i m=120, na 17 nowych domkniętych komórkach [1/32,25/256]. Po sklejeniu z poprzednimi certyfikatami pokrycie wynosi [0,25/256]. Nie jest to certyfikat całej półosi ani równanie m(100)=120. S03 nadal IN PROGRESS i licznik pozostaje 22/42.
+
+### 2026-12-19 16:33 CET — kolejne kontrole analityczne
+
+22/42 VERIFIED. G03: znormalizowana krzywizna i dopasowanie małych rang na tych samych p,m sprawdzone po wejściu dysku; reszta XL.1 nadal audytowana. B01: kontrakcja wspólna dla całej interpolacji, pod warunkiem wspólnej osłony amplitud i normy Cauchy’ego. T06: ujemny odcinek znika dokładnie po odwróceniu pionu; zachować ten sam x₀ w odwracalnej macierzy odniesienia. A01: skalarny dolny pion przy źródłowej osłonie nieruchomej drogi w. W E odebrano kolejne 12 komórek po 25/256 i rozpoczęto odtworzenie; nie są jeszcze zaliczone.
