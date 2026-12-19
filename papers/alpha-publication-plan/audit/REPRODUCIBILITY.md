@@ -227,3 +227,7 @@ Pakiet [`certificates/S03_R_half_moving_basis_verified_overlay.zip`](certificate
 ### Ponowne sprawdzenie rozszerzenia S03/R wokół t=2
 
 Najpierw uruchomić `REPLAY.sh` z `S03_R_t2_replay.zip` (oczekiwane `REPLAY_PASS`), następnie skopiować `certificates/verify_t2_expanded.py` do katalogu rozpakowanego pakietu z odtworzonymi normami i uruchomić Pythonem 3. Oczekiwane: `EXPANDED_REPLAY_PASS: t=2 +/- 45/10^9; all 100 signed minors`. SHA256 nowego skryptu: `c31cc4b8929f5ffd2ac8b4095e3b25773b0eb24a8971e5e4f61c29a98cc36636`. Analityczne wejścia podano w dzienniku E.
+
+### Kontrcertyfikat S03/R dla modelu kwadratowego
+
+Po `REPLAY_PASS` z bazowego pakietu `S03_R_t2_replay.zip` umieścić skrypt `certificates/verify_t2_gaussian_obstruction.py` obok zregenerowanego `h_0_358.txt`, uruchomić Pythonem 3. Oczekiwane: `GAUSSIAN_NORM_TEST_FAIL: norm > 1.48 at t=2 (not a sign failure)`. SHA256 skryptu `d1c2d638668ee0e0ebfdf0878ff8b8c2bdc27cce7831a7d1cc628b72d6330be2`.

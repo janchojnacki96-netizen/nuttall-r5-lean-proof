@@ -253,3 +253,7 @@ Przy pełnej theta, \(\alpha=3/2,m=120\), wszystkie podpisane wyznaczniki do rz�
 ### Kontrola późnowieczorna, 19 XII
 
 Stan nadal 22/42. S03: replikowany przedział wokół 2 został rozszerzony do promienia 45/10⁹; nadal brak pełnego górnego dowodu m=120. Dalsza próba celuje w zmianę zmiennej i wagi, nie w kolejne mikropromienie.
+
+### Dalsza próba S03/R bez kolejnych mikrokomórek
+
+Stan 22/42. Dokładny test dyadyczny obala osłonę normową <1 dla proponowanego modelu kwadratowego już przy t=2, gdzie rzeczywiste podpisy są potwierdzone. Nie zmienia dolnego świadka ani dotychczasowych przedziałów.

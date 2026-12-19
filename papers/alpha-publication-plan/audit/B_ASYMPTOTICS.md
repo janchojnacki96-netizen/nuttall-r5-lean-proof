@@ -509,3 +509,11 @@ B01: literalne LIII wymaga X₀<Xc=1−h₀ przy stałym h₀, lecz fizyczny min
 T06: ścisły znak po obu stronach wnętrza łuku wynika z orientacji przy dodatnim rzeczywistym przecięciu i ciągłości niezerowego T_qM_q. Osłona jednostajna na środku nadal wymaga osobnego uzasadnienia porównania dokładnego i modelowego J_in i dziedziny znaku. Dla p/q→0 przy t=0 wypukłość daje rzeczywistą separację siodła skalarnego pełnej theta; zespolona karta bez zer i ilościowy krok Tody nadal otwarte.
 
 A01: użycie poziomej drogi bez kontroli Re(wH′(z₀)) jest niedopuszczalne dla części zakresu k. Pochylona droga omija ten warunek lokalnie pod osłoną odcięcia (I-loc). Nie utożsamiać argumentu skalarnego z wejściem macierzowym XX.2.
+
+### T06, B01, A01 — kontrola kolejnych przesłanek
+
+T06: różnice dokładnego i modelowego J_in przy tych samych końcach mają osłonę O(ε/L) na wspólnym obwodzie oddalonym od zera i cięcia, bez kosztu 1/a_q. Wymaga to niezależnej weryfikacji regularności rodziny łuków i modelowej formuły przy nieruchomych dokładnych końcach. Dla małych p/q przedstawiono jednostajny dysk bez zer wielomianu P_n i normy pochodnych w zakresie b≥1; dokładne użycie kryterium i przejście do b<1 jeszcze sprawdzane.
+
+B01: skasowanie interpolacji zachowuje fizyczny brzeg x=0, gdzie D(w)>cε dla C→0 przy w bliskim A; więc punktowa osłona bezwzględnej fazy z ujemnym wykładnikiem tu nie zachodzi. Wniosek o dolnej osłonie modułu całej oscylującej całki nadal wymaga globalnego uzasadnienia deformacji. Następny test dotyczy właściwego rozdzielenia i wariacji TV-2, nie surowego przedziału.
+
+A01: osłony małego skoku i normy Cauchy’ego na tym samym konturze dają kontrakcję; implikacja do nieosobliwości M° przez jednorodny problem wielomianu wymaga zgodności klasy L² i dokładnych transformacji. Nawet po niej nadal brakuje punktowego oszacowania jądra przy fizycznym brzegu.
