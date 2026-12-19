@@ -245,3 +245,8 @@ S03/R (19 XII, 17:30 UTC): zweryfikowany jawny próg dalekiej dodatniości popra
 
 
 **Aktualizacja 19 XII, kontrola 21:10 CET (22/42):** S03: ruchoma dolnotrójkątna baza certyfikuje znaki pełnej theta dla α=3/2, m=120, j≤100 na `[239/480,241/480]`. Poza sprawdzonymi odcinkami luki pozostają. Żadnego zadania asymptotycznego nie przeniesiono do zweryfikowanych na podstawie przyjętych wejść.
+
+### 2026-12-19, 21:10 UTC — S03: dalszy potwierdzony fragment
+
+Przy pełnej theta, \(\alpha=3/2,m=120\), wszystkie podpisane wyznaczniki do rzędu 100 mają prawidłowy ścisły znak również na \([2-10^{-8},2+10^{-8}]\). Jest to oddzielny odcinek, bez domknięcia luk pomiędzy dotychczas certyfikowanymi częściami. Stan zadań bez zmiany: **22/42**.
+

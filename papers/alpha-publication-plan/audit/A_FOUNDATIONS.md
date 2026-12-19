@@ -364,3 +364,7 @@ Najwęższy cel dla konkretnego fizycznego minoru to osłona \(e^{o(q/\log q)}\)
 
 Rozwinięcie Taylora pod pionem kasuje dokładnie dolny koniec osobno dla \(N=n,n+1\), więc także dla wypukłej interpolacji. W reżimie \(0<k<1-2/\pi\) osłona na dysku odcięcia \(\exp(O(\log q)+O(q^{1-\xi}))=e^{o(q\varepsilon)}\) jest dostateczna; nie trzeba zastępować jej nieudowodnionym \(q^C\). Na górnym końcu po normalizacji główna suma kosztów pionu \(-u(1-X_c)+2\varepsilon(\pi/2-Y_c)\) pozostaje ścisła przy źródłowym zapasie karty \(d_1<1\). Na pełnym okręgu \(|w|=V\) nie wolno używać tego samego odcięcia: przy ujemnej osi \(\tan(\arg w/2)\) przestaje być ograniczona, a znak \(-u(1-X_c)\) się odwraca. Wymagana osobna kontrola jądra na okręgu, nie rozszerzenie lokalnej osłony amplitudy.
 
+### A01 — 19 XII, 21:10 UTC
+
+Odtworzono zależne przejście dla zewnętrza: przy małym dokładnym skoku, osłonie operatora i dodatniej odległości pełnego okręgu od konturu błędu reprezentacja Cauchy’ego kontroluje \(R-I\) oraz \(R'\); ograniczona kolumna \(RN_qe_1\) i jej pochodna kontrolują jądro i przekątną na okręgu. Zewnętrzne \(|w|^{-2}\) nie wymaga już osobnego modelu siodłowego. Identyfikacja z \((M^\circ)^{-1}\) jest dopuszczalna dopiero po niezależnym wykluczeniu osobliwości macierzy odniesienia; małość skoku dla dokładnej pierwszej wagi pozostaje wymaganym wejściem.
+

@@ -369,3 +369,7 @@ Klin XXXI–LIII przy tym samym siodle można badać przez dokładną krzywiznę
 
 Przy ustalonym \(w\) i analitycznej amplitudzie wspólną lokalną deformację można liczyć wzorem Cauchy’ego, bez doliczania pionu drugi raz po deformacji całej drogi. Pozostają jednak różne środki: w LIII stałe \(z_i(w_{*,i})\), w rachunku gaussowskim ruchome \(z_i(w)\). Różniczkowanie równania siodłowego daje \(z_i'(w)=H'(z_i)/\Omega_i\), więc przesunięcie jest \(O(|w-w_{*,i}|)\), nie automatycznie małe w zmiennej Gaussa. Osłona \(O(y_i^2)\) nie wystarcza do pominięcia przesunięcia w wykładniku, ponieważ już \(q\varepsilon y_i^4\asymp q/L^5\) przy \(y_i\asymp L^{-1}\) nie dąży do zera. Potrzebna osobna zgodna deformacja lub rachunek na ruchomej drodze; kontrola nie obejmuje lewej gałęzi.
 
+### B01 — 19 XII, 21:10 UTC
+
+Lokalny skutek przesunięcia kotwicy we włóknie wewnętrznym można próbować pochłonąć większą stratą zewnętrzną. Tożsamość przez dopełnienie Schura hesjanu rozlicza wynik wiodący po całkowaniu, lecz nie daje deformacji całego dwuwymiarowego konturu. Przy \(X_i\to1\) odległość siodła od cięcia \(K\) kurczy się jak \(y_i^2\). Odcinek LIII o stałej szerokości może więc wejść na niedozwoloną kartę; potrzebna kontrola fizycznych włókien \(w\), łączników i pełnego skoku na szerokości \(O(y_i^2)\).
+
