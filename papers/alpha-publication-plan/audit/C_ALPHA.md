@@ -156,3 +156,7 @@ W dowodzie przez sprzeczność jednego C_f′ nie trzeba budować jednego kontur
 ### T06 · literalna amplituda w granicy δ/ε→∞, θ=0
 
 Odtworzono dopasowanie (11) dla nieuzupełnionej pełnej transformaty z początkiem w x=0 bez pochodnych brzegowych. Rura h=c_h a i kandydackie ‖f_q−f₀‖/h=O(q^(−1/5) L^(C+1))=o(1) względem geometrii XXI §2. To nie obejmuje θ>0 i nie dowodzi lematu XX.2.
+
+### T06 · małe θ, aktualna faza
+
+Odpowiedź rozszerza dopasowanie do ciągów θ→0 przy δ/ε→∞, pod warunkiem literalnej regularności kart XXI §2. Trzyma x=0 w niedeformowanej części i liczy fazę i prefaktor przy aktualnym θ; L(θ)−L(0)=O(θ) samo nie wystarcza po przemnożeniu wykładnika przez qε. Nie zmienia to warunkowego statusu globalnego znaku.

@@ -166,3 +166,11 @@ Dla k_c≤k<1/2 zapis ujemnego cięcia x=−θ/(1−θ)−s daje Y=exp(L(1−θ)
 ### A01 · końcówka nie jest błędem
 
 W obu czasach zachowano część końcową i jej mieszany wkład (188.2). Po zadeklarowanych kontrolach kart budżet (12) redukuje się do literalnego pokrycia wszystkich dodatkowych łączników z (37.1)/XC przy tych samych całkowitych p,m; nie zastępują go lokalne osłony.
+
+### B01 · legalne skrócenie zamiast przedłużenia
+
+Zaproponowano s_r=(1−1/log log r)s_bar, wraz z łukiem w domenie Re Y>0. Na ujemnym łuku |x+ϱ|=s_r argument wykładnika jest maksymalny przy arg(x+ϱ)=π, bo k<1/2; po prawej wykres y=γε(x+ϱ)^(1−k) kontroluje argument przez wklęsłość potęgi. Zachowano zgodność dla całkowitych p,q. Osłona nowego kontrolnego pionu nie oznacza usunięcia drogi na osi rzeczywistej: pozostała dokładna całka (22) i dopasowanie do siodeł; przy remisie ze skokiem bez zapasu nie wolno też odrzucić krótkiego skoku.
+
+### A01 · pierwszy pion XC
+
+Pion przy X_m ma zanik exp(−cq/log q) dla skończonego początku i obu czasów przy (44.5)–(44.6). Podstawienie tam pełnego szeregu byłoby niedozwolone (argument może przekroczyć π/2). Następny odrębny pion przy X_c należy zestawić z interpolowanym J_n, nie szacować bez kasowania.

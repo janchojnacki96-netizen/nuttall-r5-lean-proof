@@ -177,3 +177,7 @@ Raport świeżego rachunku lokalnego dla α=5/2 obejmuje 76 komórek w pięciu s
 ### S03 · nowa osłona dla u≥1/2
 
 Raport s03_a25_m2_u050_100_polytransfer.py (SHA-256 59644a8c3f6e77993f645d9c2ad2abc8fc141748ba258defa9a17fe26dc9721b) używa wielomianów pochodnych pierwszej składowej oraz pełnej reszty względnej <10⁻¹³ dla m=0, j≤5, u≥1/2, następnie przenosi znak na m=2. Przebieg zgłoszono jako CERTIFIED; niezależna kontrola nieukończona. Dodatniość globalna poziomu m=2 wymaga F01 lub dokładnej tożsamości całkowej z kontrolą znaku poza krótkim zakresem Taylora; w osłonie liczbowej sprawdzić czynnik j! lub jawny zapas. Nie utożsamiać odcinkowych marginesów z globalną dodatnią stałą.
+
+### S03 · skorygowany transfer F01
+
+Nieujemność wkładu spoza lokalnego przedziału wymaga F01. Przy ścisłym znaku wszystkich początkowych wrońskianów m=0 na półosi i lokalnej ścisłości w każdym punkcie, dwa transfery dają ścisły znak m=2 na tej samej półosi. Uzupełniono koszt reszty do j! M^j: raport skryptu s03_F01_transfer_correction.py podaje PASS dla poprzednich granic na zwartym u∈[1/2,1]; nie obowiązują one na nieskończoności. Przesłanką pozostaje faktyczny certyfikat wielomianowy m=0; cała S03 niezaliczona.

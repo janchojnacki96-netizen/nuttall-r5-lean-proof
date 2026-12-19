@@ -175,3 +175,7 @@ Na η/2≤|w−a|≤2η wykorzystano jedną dokładną poziomicę oraz wspólne 
 ### G03 · radialne wyjścia
 
 Recenzja rozdziela warunkowe normy ogon–ogon O(1+|log b|), ogon–zwarta część O(b^−2) i własne współliniowe części przez Hilberta. Anulowanie punktów obcięcia dotyczy pierwszej kolumny i zakłada mały skok. Brak wspólnej normy dla niesąsiednich par zwartych; sama rozłączność nie daje potęgowej separacji.
+
+### G03 · centralne brzegi w części zwartej
+
+Dwa normalne brzegi środkowej karty mają deklarowaną separację rzędu δ_b=b^(35/3) i normę O(1) przez przesunięte jądro Cauchy’ego z ograniczoną różnicą przy regularnej parametryzacji; qδ_b→∞. To jedna para, nie kontrola wszystkich pozostałych oddziaływań.
