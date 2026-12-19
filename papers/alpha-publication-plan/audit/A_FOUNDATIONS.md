@@ -283,3 +283,7 @@ XXVI: przy n=⌊γq⌋ znoszą się człony w x=0; jeden krąg Cauchy’ego osł
 ## 19 grudnia, 10:10 CET — G03, główna całka w narożniku
 
 Dla (λ,ε)→(1,0) w skończonej drodze dokładne siodło fazy H_L, osłona lewego ramienia i prawa deformacja dają w oknie (qε)^(−2/5) mnożnik Gaussa oraz wspólną względną osłonę O((qε)^(−1/5)) dla górnej i dolnej drogi. Poza oknem strata rzędu exp(−c(qε)^(1/5)). Przy ε≥1/(kL) jest to O(q^(−1/5)(log q)^(1/5)); nie trzeba warunku na stosunek δ/ε. Nie obejmuje (26.4) na wyjściach ani całej niezerowości.
+
+## 19 grudnia, 10:30 CET — G03, odchylone wyjścia XXVI
+
+Przy ustalonych γ,d>0 podział w x_c=1/2, osłona Cauchy’ego z r_c=1/4 i n=⌊γq⌋ dają (26.4) w całym v≥V. Po zachowaniu tego samego G_q i ℓ_q znormalizowana gęstość ma wspólną osłonę 2exp(−cq)(v/V)^(−cq); obie wariacje są O(exp(−c′q)). Nie należy rozszerzać jej na γ,d malejące z q. Osobno potrzebna zgodność dokładnego jądra (23.3) i aktualizacja macierzy.

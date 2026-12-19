@@ -376,3 +376,9 @@ A01: z dokładnego rozkładu minorów po punktowej redukcji dwóch końców: zam
 B01: pierwsza ustalona niegłówna podstawa a₁>1 leży poza CCXLVIII, we właściwej zatrzymanej karcie XLI/XC. Przy jej własnym konturze i wcześniejszej osłonie K_q uzyskano stratę c r/(T²U_*) z D₁ raz. Nie jest to najsilniejszy konkurent w dopełnieniu, a koszt jednej ustalonej grupy nie jest majorantą sumy przy zmiennych a_i,d_i. Kolejny test: jednostajna osłona pierwszej rodziny, która pozostaje poza kartą.
 
 A01: przy (90.4), rzeczywistym doborze z XCII (92.5) i osłonie wariacji, reszta po zastąpieniu obu skupień punktami ma w dokładnej normie funkcjonałowej osłonę C[q^(−1/11)+q^(−1/2)T²/β²]=o(β²); przez Cauchy’ego i teleskopowanie stosuje się też do wielopunktowych testów dokładnego K_q. To nie jest mała wariacja różnicy miar. Same osłony mas nie dowodzą zgodności masy z Z; trzeba niezależnie odtworzyć (92.5) dla drugiego maksimum CLXXXVII §4.
+
+## 19 grudnia, 10:30 CET — B01 oraz A01
+
+B01: dla wiązki 0<ℓ_i=Z_i/b²≤1/5 przy dobranym poziomie CCXLIX wspólny legalny pion 4/b z CLVI kosztuje −cqb, a rozkład sumy i osłona liczności XCI pozwalają zachować wykładniczą stratę −c r/(TW), jeśli obowiązuje wejście o dokładnym K_q. Nie liczy się drugi raz D_i ani D_*. Następne: wiązka ograniczonych skal ℓ>1/5 na własnych konturach i nieskończony ogon u_i>T z XXXV.
+
+A01: w pierwszym rodzaju grupy odpowiadającej drugiemu maksimum CLXXXVII §4 rekonstrukcja (92.5) używa danych pochodnych XCI, holomorficznej odwrotności i wyboru czasu; Markow na rzeczywistym przedziale daje maksimum, w którym można kontrolować względne zmiany mimo kasowań. Korekta q^{o(1)} nie zużywa straty q^{1/16}. Zakres warunkowy: (89.1), (89.6), (91.1)–(91.2), wspólne przedłużenie holomorficzne oraz dozwolona diagonalizacja j(q). Nie przenoszono na grupy drugiego rodzaju.

@@ -264,3 +264,7 @@ W skończonym problemie przy przyjętych osłonach geometrii i skoku (20.4), wys
 ## 19 grudnia, 10:10 CET — T06, literalna aktualizacja
 
 Dla θ→1, δ/ε→∞ zachowano dokładną identyfikację fizycznego Hankla z pełną macierzą momentów po diagonalnej kongruencji, na tym samym początku x₀=0. Dodanie dwóch odciętych pionów do M° prowadzi do dokładnego szeregu minory × miara. Przy (34.4), osłonie XXIII.2 i niesingularności M°, Hadamard daje iloraz det M_full / det M° =1+O(exp(−cqδ)) jednostajnie w p. To przenosi niezerowość na prawdziwą macierz w tym reżimie. Tym samym nie ustala znaku bez przeniesienia od kotwicy po rzeczywistej ciągłej rodzinie p,q.
+
+## 19 grudnia, 10:30 CET — T06, przeniesienie znaku
+
+Kotwica i punkt badany należą do jednej fizycznej rodziny pełnej theta dla stałych całkowitych p,q. Zmiana legalnego x₀ nie zmienia momentów. Przeniesienie znaku przez ciągłość działa po wykluczeniu zer; samo δ/ε→∞ nie obejmuje ε porównywalnego z δ, ani reżimu δ/ε→0. Pokrycie podciągami nie wymaga zszycia pomocniczych macierzy, ale każda klasa graniczna musi mieć własne jednostajne wykluczenie zer. W kolejnym kroku sprawdzana literalna strefa przejściowa ε~δ.

@@ -285,3 +285,7 @@ Dla α=3/2,r=100: T₁₀₀,₁₁₉[Φ(t^(3/2))](7/128)<−10^(−4943). Przy
 ## 19 grudnia, 10:10 CET — S03, dolny świadek pary
 
 Dla α=3/2,r=100,m=200,t=0: T₁₀₀,₂₀₀[Φ₁₂(t^(3/2))](0)<−10^(−22689). Podstawienie t=s² daje 199 potrzebnych momentów M₂,…,M₂₀₀, z osobnymi całkami obu składników i dwoma kierunkowymi ogonami. W 10 pierwszych panelach pierwotnie brakowało M₂₀₀, co uzupełnia niezależny rachunek tych samych paneli. Dokładna kongruencja i dominacja >999/1000 we wszystkich 100 wierszach zostały ponownie sprawdzone na zapisanych przedziałach; z F01 wynika m_para≥201. Brak górnych świadectw dla m_para=201 i m_pełna=120.
+
+## 19 grudnia, 10:30 CET — S03, początek górnego świadectwa
+
+Otwarta próba górnego świadectwa pełnej theta α=3/2,r=100,m=120: nie odebrano jeszcze kompletnego wyniku z niezależnym odtworzonym zakresem komórek. W momencie sprawdzenia rozmowa nadal generowała. Żadnego pokrycia górnego nie zaliczono; dwa dolne progi pozostają odtworzone.
