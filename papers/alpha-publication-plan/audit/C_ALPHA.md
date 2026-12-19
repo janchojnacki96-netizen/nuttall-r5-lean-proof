@@ -349,3 +349,6 @@ T06/R: odcinek rzeczywisty przy θ=0 zachowuje normalną zbieżność, ale końc
 
 ### G03/R i T06/R: rozdzielenie pozostałych reżimów (19 XII 20:10)
 G03: dla 0<λ∞<1, ε∞=0 sklejenie tej samej wagi i obcięcia z małą wariacją daje brak zera warunkowo na dokładnej domenie XXIII.2 i poprzedniej odwracalności. Należy odseparować węzły poza domeną tego oszacowania; znak dopiero przez kotwicę i ciągłość w pełnym zakresie. T06: test literalnej amplitudy w t=0, p/q→1, δ/ε→∞ dowolnie wolno nie obalił wymaganego o(a). Nie jest to weryfikacja całej jednostajności; rodzina z x₀=−M₀ wymaga własnego budżetu.
+
+### G03/R i T06/R (19 XII 20:30)
+G03: dla 0<λ∞<1, e>0 odtworzono pierwszy mechanizm na konkretnej wadze exp(−exp(t²)) przy λ∞=e=1/2. Nie zamyka to gałęzi: pozostaje jednostajny Gauss na skończonym konturze XXI §3 i zgodność tego samego J z XX.2/XXIII.2. T06: w reżimie 0≤δ/ε≤R, δ log q→∞, przy jednym ustalonym x₀=−M₀ i geometrii (2)–(3) osłona η_q=o(h) nadal działa także przy δ/ε→0. Jednostajna geometria literalnej ruchomej tuby pozostaje jawnym wejściem, nie wynikiem tego lokalnego sprawdzenia.

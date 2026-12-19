@@ -236,3 +236,6 @@ S03/R (19 XII, 17:30 UTC): zweryfikowany jawny próg dalekiej dodatniości popra
 
 
 **Aktualizacja 19 XII 20:10 CET (22/42):** S03 nadal w toku. Dla pełnej theta, α=3/2, m=120 domknięto dodatkowo ciągły odcinek `[3799/3800, 3801/3800]` jednocześnie dla wszystkich j≤100; pozostają dwa odcinki między nim a wcześniej sprawdzonym początkiem i ogonem. G03, B01, T06 i A01 nadal mają jawne przesłanki.
+
+
+**Aktualizacja 19 XII, kontrola 20:30 CET (22/42):** S03 w toku. Dla pełnej theta, α=3/2, m=120 i j≤100 połączono pięć ścisłych komórek w `[4091/4096,4101/4096]`. Nie zamknięto pozostałych przedziałów. A01, B01, G03 i T06 nadal warunkowe.

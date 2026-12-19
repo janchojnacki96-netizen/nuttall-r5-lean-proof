@@ -471,3 +471,6 @@ B01/R: na nieograniczonym pionie przy k_c dokładne kasowanie J_n rozdziela znik
 
 ### B01/R: jeden zwycięzca, dwa czasy (19 XII 20:10)
 W karcie k=k_c, Γ=∞ kontrola względnej niezerowości tej samej zwycięskiej fizycznej grupy jest zgodna z wyborem obu dobrych czasów, o ile całkowite p,m zostaną zamrożone przed strojeniem i zachowane są wejścia XC/CIV oraz orientacja. Przełączenie po prawej na pierwotną składową nadal wymaga osobnego kosztu; nie przenosimy −Dᵢ przez przełączenie.
+
+### B01/R: koszt po przełączeniu na surowe składniki (19 XII 20:30)
+Przełączenie jest dokładną tożsamością algebraiczną. Po ustaleniu t₀>0 i dostatecznie małego zakresu zatrzymanych grup ρ₀, warunkowy koszt dalszego prawego ramienia jest q^C exp(−cqεκt₀²), bez odziedziczonego kosztu −Dᵢ. Nadal osobno sprawdzamy fizyczny łącznik i orientację dokładnie przy przełączeniu.

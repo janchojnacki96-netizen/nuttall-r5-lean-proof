@@ -344,3 +344,6 @@ G03/R: w gałęzi λ→1, ε→0, Δ/ε→∞ niezależny zwarty rachunek Gaussa
 
 ### A01/R: domena osłony XXIII.2 (19 XII 20:10)
 Oszacowanie na zewnętrznych drogach obejmuje węzeł tylko po sprawdzeniu, że oba argumenty oddalone są od głównego łuku o co najmniej T^−8. Węzły na skali ρ=T^−10 nie łapią się pod samo (23.3); potrzebna lokalna zszywka, wspólna amplituda i norma Cauchy'ego dla faktycznego konturu. Nie kwalifikujemy pełnego A01 jako zamkniętego.
+
+### A01/R: sztuczne węzły a fizyczna droga (19 XII 20:30)
+Zszycie na literalnej amplitudzie usuwa sztuczny skok, lecz samo przejście od L² do osłony punktowej przy węźle ρ=T^−10 pozostaje otwarte. Na rozpatrywanej drodze odsuniętej o ε⁵∼T^−5 od K taki węzeł nie jest jednak potrzebny do osłony XXIII przy d=T^−8. Jeżeli potrzebna będzie osłona w samym węźle, wystarczy (oprócz rzeczywistej analitycznej zszywki) jednostajna długość lokalna konturu, skończenie wiele poprzecznych przecięć okręgu rzędu ρ i wielomianowo osłonięte mnożniki sektorowe. Wtedy całkowanie po okręgu przenosi osłonę Cauchy'ego E/√dist do wnętrza z kosztem O(E/√ρ), gdyż kątowa osobliwość 1/√|θ−θ₀| jest całkowalna. Konkretne przesłanki geometryczne pozostają do sprawdzenia.
