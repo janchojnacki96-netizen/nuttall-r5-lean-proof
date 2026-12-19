@@ -347,3 +347,6 @@ Oszacowanie na zewnętrznych drogach obejmuje węzeł tylko po sprawdzeniu, że 
 
 ### A01/R: sztuczne węzły a fizyczna droga (19 XII 20:30)
 Zszycie na literalnej amplitudzie usuwa sztuczny skok, lecz samo przejście od L² do osłony punktowej przy węźle ρ=T^−10 pozostaje otwarte. Na rozpatrywanej drodze odsuniętej o ε⁵∼T^−5 od K taki węzeł nie jest jednak potrzebny do osłony XXIII przy d=T^−8. Jeżeli potrzebna będzie osłona w samym węźle, wystarczy (oprócz rzeczywistej analitycznej zszywki) jednostajna długość lokalna konturu, skończenie wiele poprzecznych przecięć okręgu rzędu ρ i wielomianowo osłonięte mnożniki sektorowe. Wtedy całkowanie po okręgu przenosi osłonę Cauchy'ego E/√dist do wnętrza z kosztem O(E/√ρ), gdyż kątowa osobliwość 1/√|θ−θ₀| jest całkowalna. Konkretne przesłanki geometryczne pozostają do sprawdzenia.
+
+### A01/R: lokalna osłona węzła poza głównym łukiem
+Dla przecięcia sztucznego okręgu Airy'ego z wyjściem lub brzegiem soczewki poza K, rozważono zszywkę na dokładnym f_q i przeniesienie skoków na odległość r_ν=c₀χρ ≳ (log q)^−11. Z osłony L² gęstości dostajemy punktowo koszt O(E_q/√r_ν) tylko przy jednostajnej kontroli przesuniętych skoków i operatora Cauchy'ego; nie rozciągamy tej konstrukcji na przecięcie z K.

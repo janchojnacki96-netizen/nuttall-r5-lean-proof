@@ -474,3 +474,6 @@ W karcie k=k_c, Γ=∞ kontrola względnej niezerowości tej samej zwycięskiej 
 
 ### B01/R: koszt po przełączeniu na surowe składniki (19 XII 20:30)
 Przełączenie jest dokładną tożsamością algebraiczną. Po ustaleniu t₀>0 i dostatecznie małego zakresu zatrzymanych grup ρ₀, warunkowy koszt dalszego prawego ramienia jest q^C exp(−cqεκt₀²), bez odziedziczonego kosztu −Dᵢ. Nadal osobno sprawdzamy fizyczny łącznik i orientację dokładnie przy przełączeniu.
+
+### B01/R: fizyczny łącznik i prawe ramię nie są tą samą drogą
+Orientacja fizycznego łącznika XC §3 jest zgodna z opisem łamanej, ale rzeczywisty koniec różni się już na skali O(h_*²+u_i/L), nie O(ε). Osobny bezwzględny zapas jest potrzebny zamiast przenoszenia (17) na ten łącznik. Następna kontrola dotyczy styków obu końców z pozostałymi budżetami.
