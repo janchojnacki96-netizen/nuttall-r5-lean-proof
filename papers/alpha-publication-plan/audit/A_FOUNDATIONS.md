@@ -359,3 +359,8 @@ Dokładne zszycie przy styku sztucznych krawędzi z K nie wymaga wspólnej osło
 
 Najwęższy cel dla konkretnego fizycznego minoru to osłona \(e^{o(q/\log q)}\) znormalizowanego jądra na zwartym fragmencie drogi i na okręgu obejmującym cięcia. Jeżeli \(w^2g_{e,q}(w)\) jest jednowartościowy i holomorficzny na zewnętrzu wraz z nieskończonością, zasada maksimum przenosi osłonę z okręgu z czynnikiem \(V^2/|w|^2\). Odwracalność i sam stopień wielomianu nie dają żądanej osłony: dla \(M=\operatorname{diag}(1,\eta)\) surowy minor równy jest \((w-e)^2/\eta\). Otwarta jest weryfikacja dosłownej pierwszej transformaty z pionem, łącznikiem oraz obiema obciętymi całkami interpolacji XLI (41.2), w tej samej zespolonej domenie.
 
+
+### A01 — 19 XII, 20:50 UTC: interpolowane odcięcie a jądro na okręgu
+
+Rozwinięcie Taylora pod pionem kasuje dokładnie dolny koniec osobno dla \(N=n,n+1\), więc także dla wypukłej interpolacji. W reżimie \(0<k<1-2/\pi\) osłona na dysku odcięcia \(\exp(O(\log q)+O(q^{1-\xi}))=e^{o(q\varepsilon)}\) jest dostateczna; nie trzeba zastępować jej nieudowodnionym \(q^C\). Na górnym końcu po normalizacji główna suma kosztów pionu \(-u(1-X_c)+2\varepsilon(\pi/2-Y_c)\) pozostaje ścisła przy źródłowym zapasie karty \(d_1<1\). Na pełnym okręgu \(|w|=V\) nie wolno używać tego samego odcięcia: przy ujemnej osi \(\tan(\arg w/2)\) przestaje być ograniczona, a znak \(-u(1-X_c)\) się odwraca. Wymagana osobna kontrola jądra na okręgu, nie rozszerzenie lokalnej osłony amplitudy.
+

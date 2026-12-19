@@ -364,3 +364,8 @@ G03: dla 0<λ∞<1, e>0 przejście z (21.4) do XX.2/XXIII.2 zachowuje fizyczną 
 
 Klin XXXI–LIII przy tym samym siodle można badać przez dokładną krzywiznę \(\Re[\Omega_i(1-i\alpha)^2]\), gdzie \(\Omega_i=e^{z_i+u_i}-wH''(z_i)\). Dla stałego dolnego kąta \(\kappa>0\) i \(\Omega_i\) bliskiego dodatniej półosi urojonej, na \(\kappa\le\alpha\le\tan(\arg w/2)\) krzywizna ma zapas \(c\kappa\): przy \(\Omega_i=i b\) równa się \(2b\alpha\). Daje to spadek względem siodła \(-c\kappa t^2\) dla małego \(t\); nie daje znaku bezwzględnego w samym siodle. Na pionowym łączniku \(t=t_0>0\) stały spadek może pochłonąć osłonę wartości w siodle z XC. Nadal trzeba niezależnie sprawdzić, czy pełna dziedzina odkształcenia i normalizacja amplitudy są dopuszczalne dla wszystkich faktycznie użytych składników.
 
+
+### B01 — 19 XII, 20:50 UTC: stała i ruchoma kotwica
+
+Przy ustalonym \(w\) i analitycznej amplitudzie wspólną lokalną deformację można liczyć wzorem Cauchy’ego, bez doliczania pionu drugi raz po deformacji całej drogi. Pozostają jednak różne środki: w LIII stałe \(z_i(w_{*,i})\), w rachunku gaussowskim ruchome \(z_i(w)\). Różniczkowanie równania siodłowego daje \(z_i'(w)=H'(z_i)/\Omega_i\), więc przesunięcie jest \(O(|w-w_{*,i}|)\), nie automatycznie małe w zmiennej Gaussa. Osłona \(O(y_i^2)\) nie wystarcza do pominięcia przesunięcia w wykładniku, ponieważ już \(q\varepsilon y_i^4\asymp q/L^5\) przy \(y_i\asymp L^{-1}\) nie dąży do zera. Potrzebna osobna zgodna deformacja lub rachunek na ruchomej drodze; kontrola nie obejmuje lewej gałęzi.
+
