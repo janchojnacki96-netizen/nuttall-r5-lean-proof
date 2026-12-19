@@ -128,3 +128,5 @@ Dla c₂ skorygowany koszt na regularnej karcie daje ubytek cq log T/T². Widać
 **A01/R, 19 XII, 11:50.** CLXXXVI (186.4) dotyczy całej podpisanej sumy J, nie osobnych bloków CLXXVI. Po osiągnięciu normy M pożądana lokalna koncentracja na tej samej skali fizycznej 1/q ma błąd o(1), odrębny od o(β²) z części końcowej. Nie jest bezwarunkowa: wymaga zespolonej osłony na skali √q, tej samej gałęzi p_e i zachowania reprezentacji CXXII (122.4).
 
 **A01/R, 19 XII, 12:10.** CXXII (122.4) daje wspólny mnożnik, a podniesienie rzędu kosztuje O(q^(1/50))=o(√q). Nie wystarcza to bez zespolonej, jednostajnej osłony faktycznej podpisanej sumy na malejących promieniach a_j w CLXXVII §3 (kontrole (10)–(11)). To pierwsze dokładne otwarte wejście do globalnego J z (186.4).
+
+**A01/R, 19 XII, 12:30.** Przejście o_j(R)→o(Ra_j) nie jest jednostajne wprost. Ustala się a_j dla stałego j, następnie rosnące progi Q_j tak, by γ_(j,q)+E_(j,q)/R≤a_j/j, po czym diagonalizuje j(q). Zmiana skali i koszt tego samego podniesienia są wtedy poprawne przy źródłowej osłonie konturowej i granicznym zapasie CLXXXVII §1–3, który nadal podlega niezależnej kontroli.
