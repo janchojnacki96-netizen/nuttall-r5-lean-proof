@@ -269,3 +269,7 @@ Parzystość Φ daje Φ(t⁴)=a₀+a₂t⁸+…, więc T₂,T₃,T₄ są dokła
 ### S03 · pełna theta na nieograniczonym odcinku i dokładna para (3,0)
 
 Dla α=4, r=4 i u=t⁴≥1/5 pełne podpisane wyznaczniki przy m=0 rozłożono przez dokładną rekurencję Pᵢ=(t^i f^(i))/A składnika. Osłona głównego wyznacznika w przesuniętych zmiennych u−1/5, y−699/100 ma nieujemne współczynniki; rzeczywisty punkt styku spełnia y=πe^(4/5)>699/100, ale y<7. Wielomianowe rozwinięcie mieszane n=2,3 oraz analityczna kontrola całego n≥4, z zachowaniem czynnika 5^[j(j−1)], dają łączny koszt <1/10 głównej osłony dla wszystkich j≤4. Styk jest ścisły i pokrywa się z certyfikatem przy zerze. Minimalna liczba całkowań wynosi **3 dla pary, 0 dla pełnej theta**; para używa poprzedniego ścisłego dolnego świadka przy m=2. Przykład α=4, r=4 jest zamknięty; twierdzenia dla α=1, asymptotyka oraz inne przykłady nie wynikają z niego.
+
+### S03 · mapa świadectw dla α=3/2, r=100
+
+Alfa X, równanie hundred10, deklaruje (201,120) dla I^m po podstawieniu t^(3/2), nie przed podstawieniem. Wymagane są: ujemny T_(100,119) pełnej theta przy t=7/128, górne pokrycie dla pełnej theta przy m=120, ujemny T_(100,200) pary przy t=0, górne pokrycie dla pary przy m=201. Górne pokrycia wymagają wszystkich rang j≤100 na całej półosi. Zidentyfikowano historyczne half/high.py, h100.txt, pair.py, lp3h.txt, runpair100.py, pp100.txt. Liczby zaakceptowanych komórek w starym logu nie rozliczają nieograniczonego ogona. Nie przypisano żadnemu z czterech świadectw świeżego zaliczenia; dolny pełnej jest w toku.

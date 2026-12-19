@@ -267,3 +267,7 @@ Przy dokładnych końcach i (32.5) raport rozdziela lokalne dojście do końca A
 ### G03 · kotwica rzeczywista i małe rangi dla ustalonej rodziny
 
 Raport odtwarza znak na ogonie przy A(t)≥8192p dla dużego t, stąd A(t)≥8192r dla p≤r, oraz niezależną kontrolę małych rang p≤ηm na całej półosi przy dużym m. Zależności od ustalonej rodziny, w szczególności od ustalonego całkowitego k≥2, nie dają jednostajności w k→∞. Pozostaje zakres p>ηm_r, A(t)<8192p, w którym niezerowość wymaga innych kart XXVI/XXXI/XXXII/XXXIX–XL.
+
+### G03 · rozbicie zakresu λ∞≤1 w XXVI
+
+Raport rozdziela dodatni limit ε, λ∞<1 przy zanikającym ε i narożnik (1,0), z właściwymi progami liczby momentów. Standardowe J=⌊qε⌋ działa poza narożnikiem; w nim wybór n=⌊γq⌋ daje potrzebny zapas zakresu momentów, nie dowodzi jednak małości pełnych członów brzegowych. Przed dalszym złożeniem brak niezależnej, jednostajnej (21.4) dla dokładnej pojedynczej wagi, szczególnie wraz z lewym przedłużeniem przy θ→1. Osobno pozostają osłony przekształconych całek i pierwszej kolumny w narożniku.

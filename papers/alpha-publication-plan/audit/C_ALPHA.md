@@ -248,3 +248,7 @@ Skalowanie lokalnego argumentu jest dodatnie i nie zmienia podpisu. Wyznacznik m
 ### T06 · złożenie niezerowości i pierwsze wejście XXIII
 
 Pokrycie przez podciągi i budżet operatorowy dają niezerowość modelu oraz fizycznej macierzy warunkowo na wcześniejszych dwóch wejściach. Pierwsze to holomorficzna osłona dokładnej nieuzupełnionej transformaty f_q−f₀=o(h_q) na jednej wspólnej rurze dla łuku, obu skończonych wyjść i ich połączeń (XXIII §1 pkt 2), a drugie to kontrola pierwszej kolumny i obcięć w XXIII.2. Nie wynikają z samej klasyfikacji podciągów. Cel następnego audytu: pierwsza niedostatecznie wyjaśniona zakładka przy θ→1, δ/ε→∞.
+
+### T06 · wspólna skalarna zakładka w ostatnim reżimie
+
+Dla k=5/4, θ→1 i δ/ε→∞ raport odtwarza jedną gałąź dokładnego siodła i jedną rurę h_q=κa_q przy połączeniu łuku i skończonego wyjścia; uwzględnia pełną theta, składnik korekcyjny −3x_n oraz rzeczywisty początek i łącznik. Błąd f_q−f_(9/4)=o(h_q) i ograniczoność modelu oraz odwrotności przenoszą się przez sprzężenie. Nie zastępuje to niezależnego operatorowego wejścia XXIII.2 z osłoną pierwszej kolumny przy obcięciach.

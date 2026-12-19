@@ -350,3 +350,11 @@ Na [0,δ] raport zachowuje wspólny prawy łuk i pion, pełny podpisany czynnik 
 ### A01 · podpisany podział w X_c
 
 Kartę obejmuje pełna interpolacja na pierwotnej drodze; poza K wolno przesunąć tylko część od x_natural do ∞, a nie cały L_c. Raport podaje podpisaną tożsamość pionu z J_ω i małą pozostałość w tej samej normie dla obu czasów przy zachowaniu tego rozdzielenia. Przeniesienie pełnego L_c pozostawiłoby nieuwzględnioną pozostałość (9). Zachowane siodło końcowe Z należy wyłączyć z J_other; pozostałe osłony XC/XCIII nadal są odrębne.
+
+### B01 · dalsze prawe ramię do rzeczywistego X=2
+
+Raport zachowuje dokładny kontur x,w i podpisaną miarę. Do |A_*Y|=Kr kontrola kosztowa z jednym D_* daje stratę cQρ^(1−2k); potem wykorzystuje pierwotny zanik rzędu r bez zmiany integrandu. Osłona przy wejściach CCXLVIII i K_q obejmuje powrót do rzeczywistego X=2. Nie obejmuje fizycznego X>2 ani pełnego EXT.
+
+### A01 · niecentralna część T[h_F]
+
+Przesunięty łuk przed siodłem przy wejściach daje stratę co najmniej cq y_B³; pierścień q^(−1/2)T² do q^(−7/20) korzysta z osobnej względnej osłony, a dalszy fragment z osłon poza oknem. Przegrywające grupy wymagają osobnej separacji, a −D_B liczy się raz. Przy XCII (92.3)–(92.5) i wyborze czasów XCIII–CLXXXVII raport uzyskuje normę podpisanego niecentralnego fragmentu i zachowuje Z poza J_other. Nie rozstrzyga mieszanego składnika dwóch zachowanych miar w (188.2).
