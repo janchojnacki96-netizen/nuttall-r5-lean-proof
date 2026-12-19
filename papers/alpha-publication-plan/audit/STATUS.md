@@ -213,3 +213,5 @@ Niezależne odtworzenie pakietu przedziałowego: rzeczywiste znaki wszystkich 10
 ### 2026-12-19 16:33 CET — kolejne kontrole analityczne
 
 22/42 VERIFIED. G03: znormalizowana krzywizna i dopasowanie małych rang na tych samych p,m sprawdzone po wejściu dysku; reszta XL.1 nadal audytowana. B01: kontrakcja wspólna dla całej interpolacji, pod warunkiem wspólnej osłony amplitud i normy Cauchy’ego. T06: ujemny odcinek znika dokładnie po odwróceniu pionu; zachować ten sam x₀ w odwracalnej macierzy odniesienia. A01: skalarny dolny pion przy źródłowej osłonie nieruchomej drogi w. W E odebrano kolejne 12 komórek po 25/256 i rozpoczęto odtworzenie; nie są jeszcze zaliczone.
+
+S03/R (19 XII, 16:10 UTC): niezależnie odtworzono 12 dalszych komórek od 25/256 do 71/512. Razem z poprzednim certyfikatem daje to dodatniość wszystkich podpisanych wyznaczników j≤100 dla pełnej theta, α=3/2, m=120, na [0,71/512]. S03 pozostaje otwarte: nie ma pokrycia całej półosi ani ustalonego minimum.
