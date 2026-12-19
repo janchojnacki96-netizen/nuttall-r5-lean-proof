@@ -235,3 +235,7 @@ Przy danych (39.2)–(39.3) raport rozlicza skasowanie składników rzędu ε, u
 ### G03 · sklejenie amplitudy dla ustalonego k≥2
 
 Dolna karta jest sprzężeniem górnej; orientacje gaussowskie i znak pierwiastka zgadzają się przez kontynuację od w>0. Zmiana skończonej drogi przy tych samych końcach daje dokładnie zero. Na nakładce cb≤π−arg(w)≤2δ względny budżet jest C(qε)^(-1/5)+q^M exp(−cqh) przy poprzednich wejściach skalarnych i małym δ. Bufor cb⁶ daje czynnik b⁻⁶ w oszacowaniu pochodnej. Nie zaliczono pełnej macierzy ani nieskończonego ogona dla k≥2.
+
+### G03 · pełna macierz przy jawnych wejściach
+
+Raport wiąże dokładne momenty, rzeczywistą parametryzację i rozkład M=M°+ΔM. Przy wejściach fazowych i kontroli pierwszej kolumny z XXIII (23.3) wariacja jest O(exp(−cqb^(13/2))), jądro q^{o(1)}, a pełne rozwinięcie przez Hadamarda ma majorantę geometryczną (j^{j/2}/j!≤e^j), bez dodatkowego kosztu wymiaru p. Daje to det M/det M°=1+o(1) przy odwracalnej M°. Pozostaje pełny zakres i przeniesienie podpisu, a nie kolejny rachunek Fredholma.

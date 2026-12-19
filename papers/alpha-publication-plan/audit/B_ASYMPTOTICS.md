@@ -286,3 +286,11 @@ Przy (A), krótkim (14) i (B) stosuje się wspólne κ, dokładny interpolant i 
 ### A01 · lokalny zamiennik XC
 
 Na zamrożonym prawym łączniku jednego odrzuconego bloku raport uzyskuje ujemny zapas także na dysku Hermite’a i dla obu czasów. Na niskiej części t_B′≈1/ε i cos(P−δ₀+Im η)≥sin(δ₀/2)>0. Wniosek zależy od jednostajnych gładkich osłon fazy, geometrii w, luki poza kartą i normy Hermite’a. D_B dochodzi raz do podpisanego bloku. Wciąż trzeba rozliczyć U_R i różnice między zamrożonymi a fizycznymi reprezentacjami w normie funkcjonałowej.
+
+### B01 · ograniczenie bezwzględnej osłony ogona zwycięzcy
+
+Na pierwotnym pionie, z pełną potęgą |w|^(2q), raport uzyskuje całkowalność i budżet wykładniczy exp((2+o(1))Q−D_*), niekoniecznie zanikający. Dokładne jądro daje na dwóch dalekich argumentach algebraiczny zysk O(T^C/(|wz|)), który nie pochłania dodatniego wykładnika. To nie jest dolna granica rzeczywistego ogona. Następny krok to legalna deformacja podpisanej wagi do właściwego siodła i oddzielenie głównego wkładu od reszty, z tym samym jądrem.
+
+### A01 · co daje zamrożenie drogi
+
+Z uwzględnieniem starego U_R różnica pełnych podpisanych momentów znika przez homologię. Dla lokalnych boków wyciętych reprezentacji otrzymano −γ_jR+o(R) w dualnej normie testów holomorficznych, pod warunkiem osłony całej powierzchni; koszt D_B wchodzi raz. Pullback dwóch bliskich czasów kosztuje O_j(T) na ustalonej karcie i nie obejmuje szerokiego okna. Nie jest to kontrola różnicy TV; pozostaje sprawdzenie wszystkich boków literalnej deformacji w.

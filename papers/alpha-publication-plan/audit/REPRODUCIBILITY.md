@@ -133,3 +133,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 - S03 / para α=5/2 m=6 / start do t=1/200: zgłoszono `S03_R_pair_m6_origin_audit_20261219.zip` i `verify_origin_independent.py`. Oryginał, kopia z kierunkową osłoną ogona, niezależny weryfikator i obliczenie momentów stopnia 180 zgłoszone jako ukończone oddzielnie kodem 0. Przebieg zbiorczy przerwany limitem podczas obliczeń wysokiej dokładności; nie jest dodatkowym pełnym odtworzeniem. Kontrola SHA zgłoszona poprawna.
 
 - S03 / para α=5/2, m=6 / [1/200,7/25]: zgłoszono `python -u s03_a25_pair_m6_eta_004_direct.py --quiet-origin` (kod 0; `PASS 83 OF 83 CELLS; SIGNED J=1..5`) i niezależny `verify_next_independent.py` (PASS). Raport wymienia pakiet `S03_R_pair_m6_eta_004_audit.zip` z logami i kontrolą SHA; odnotowanie nie oznacza publikacji pliku.
+
+- S03 / para α=5/2, m=6 / [11/40,2/5] oraz [39/100,11/25]: 50 i 20 komórek w nowych przebiegach; zgłoszone dwa lokalne i wspólny `verify_both_independent.py`, z logami i SHA w `S03_R_pair_m6_two_segments_20261219.zip`. Archiwum odnotowane, nie opublikowane w PR.

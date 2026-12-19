@@ -216,3 +216,7 @@ W pośrednim reżimie δ/ε∈[c_−,c_+] przy θ→1 raport zachowuje jeden poc
 ### T06 · zwarty środek θ i δ/ε→∞
 
 Przy θ w zwartym podprzedziale (0,1) raport otrzymuje η_q/h→0 z jednym początkiem konturu i kosztem a⁻¹ᐟ² w osłonie Gaussa. Na pionach |ℒ_F(a+iv)|≤ℒ_F(a); z zewnętrzną fazą D_q≤−2δ log v+O(δ+ε) daje to TV≤exp(−cqδ). Są to wejścia skalarne przy dokładnej geometrii i jednostajnej regularności zewnętrznej fazy, nie cały dowód (34.2).
+
+### T06 · ruchomy początek w ostatnim reżimie
+
+Dla θ→1 i δ/ε→∞ raport odtwarza legalność deformacji pełnej theta i dokładną lokalną amplitudę od z_-=-h_*/ε. Przy dokładnej geometrii Σ zachowano człony 2x_j² i −3x_j, z pierwszym prefaktorem f_(9/4) i korektą −3 f_(5/4)/(2qε); reszta wraz z korektą daje f_q−f₀=o(h) na wspólnej rurze. Nie obejmuje wysokich pionów w tym reżimie ani końcowego podpisu (34.2).

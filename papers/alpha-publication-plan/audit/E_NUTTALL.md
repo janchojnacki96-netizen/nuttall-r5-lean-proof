@@ -237,3 +237,7 @@ Raport odtwarza wszystkie rzędy j≤5 dla 0≤t≤1/200, również brzeg i kier
 ### S03 · drugi certyfikat pary α=5/2, m=6
 
 Na [1/200,7/25] raportuje się 83/83 komórek, 415 znaków i niezależną kontrolę osłon oraz obu styków. Inkluzja M_panel+[-2⁻⁶⁰,2⁻⁶⁰]+[0,2⁻¹⁰⁴] mieści się w szerszych przedziałach skryptu, a osłona ogona daje 2exp(−70)/59<2⁻¹⁰⁴. Podpisy wszystkich j≤5 przeszły; następny zakres zaczyna się w 11/40<7/25. Sam jego styk nie zalicza dalszych komórek; para jako całość jeszcze nie jest zamknięta.
+
+### S03 · dwa kolejne odcinki pary α=5/2, m=6
+
+Zgłoszono ponowne wykonanie 50/50 komórek na [11/40,2/5] i 20/20 na [39/100,11/25], łącznie 350/350 znaków. Zakładka tych odcinków to [39/100,2/5]; poprzednia [11/40,7/25], następna [43/100,11/25]. Uwzględniono dodatni ogon sześciu momentów jako przedział, reszty pochodnych do 8 oraz wyznaczniki kongruencji. Nie uruchomiono w tej recenzji dwóch ostatnich zwartych odcinków ani nieskończonego ogona pary.
