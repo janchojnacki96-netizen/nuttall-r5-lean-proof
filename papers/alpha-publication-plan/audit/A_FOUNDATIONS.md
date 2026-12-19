@@ -321,3 +321,5 @@ Na wspólnym dysku w logarytmicznej wadze rotacja a/a_B jest ≤4/T. Proponowana
 ### 2026-12-19 16:33 CET — A01: dolny pion przejściowy
 
 Część skalarna na nieruchomym dolnym odcinku ma zapas na pełnym logarytmicznym dysku po odseparowaniu od siodła; dodatnie minimum przy ustalonym etapie j pochłania rotację a/a_B rzędu O(1/T). Zachowany jest warunek wejściowy: rzeczywista droga w na odcinku i łącznikach, z budżetem B(X)+O_j(T⁻²) oraz stratą poza siodłem. To właśnie deklaruje LXXIX §2; wyprowadzenie dla literalnego konturu nadal oczekuje na niezależną kontrolę. Nie zamyka całego (146.2).
+
+G03/R (19 XII, 15:50 UTC): przy p/q→1 i ε→e>0 suma brzegowa z XXI §3 ma jednostajny wykładniczy zanik względem siodła na ustalonej zwartej drodze po prawej od osi. Dla J=⌊qε⌋ dysk przy −M₀ daje |h^(j)|≤C_M j!/(cε)^j; j!≤(qε)^j. Po ustaleniu drogi wybór stałego M₀ pokonuje geometryczną sumę i wkład fazy; J−2p+2+m≥qε/2. Dotyczy jednowagowej karty; pozostaje reszta (21.4) i przejście do pełnego konturu.
