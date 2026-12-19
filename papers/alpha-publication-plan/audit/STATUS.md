@@ -201,3 +201,7 @@ Nie zmieniać statusu całej tezy. W S03 nadal niezależnie odtworzono [0,1/32];
 ### 2026-12-19 15:50 CET — kolejna runda recenzji
 
 22/42 VERIFIED, bez zmian. A01: dokładny wspólny rozkład usuwa komutator, otwarta jednorodna osłona kompletnego dalekiego uzupełnienia. B01: ścisłe kasowanie przy ustalonym czasie, nieudowodniona potrzeba ani kontrola różniczkowania części interpolowanych. T06: skalarna osłona wariacji przy wejściu fazowym i zgodności odcięcia z fizyczną transformatą. G03: wymagany wspólny dysk analityczny dla małych rang. S03: odebrano rozszerzenie do 25/256; trwa niezależne odtworzenie, dotychczas zaakceptowany zakres pozostaje [0,1/32].
+
+### 2026-12-19 16:10 CET — zakresy częściowe
+
+22/42 VERIFIED. G03: wspólny dysk małych rang B≥1 oraz normalizacja osłony krzywizny. B01: argument znakowy nie różniczkuje interpolacji, lecz potrzebuje jednej odwracalnej rodziny. A01: oddzielono dalekie końce od lewego odcinka przejścia. T06: regularna faza na pełnym pionie przy regularności rzeczywistego łuku, nadal otwarte fizyczne odcięcie. S03: kolejne komórki pozostają w odtwarzaniu; pojedyncze zaliczenia nie zastępują całej półosi.

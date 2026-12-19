@@ -318,3 +318,7 @@ T06: tożsamość E_q(s)n(s)=0 zastępuje groźny iloraz Cauchy’ego ograniczon
 ### 2026-12-19 15:50 CET — T06, skalarna wariacja na pionach
 
 Jeżeli na literalnych pionach obowiązuje D_q(a±iv)≤−2δ log v+C(δ+ε), całka ∫_V^∞ v^(−2qδ)dv=V^(1−2qδ)/(2qδ−1) daje zanik przy qδ→∞. Dla δ/ε→∞ rzeczywista dodatnia waga daje |ℒ(a+iv)|≤ℒ(a). Dla ograniczonego δ/ε proponowana deformacja całej theta na z=s±iω daje koszt −c qε√v z e^s+v/(1+s₊)^(1/5)≳√v; ogon po n≥2 jest zbieżny jednostajnie tam, gdzie U=Qe^s cosω≥1, i daje ≤Ce^(−3U) względnie wobec osłony pierwszej wagi. Jest to sprawdzenie warunkowe: trzeba niezależnie odtworzyć osłonę regularnej części fazy na całym pionie i w reżimie x₀=−M₀ rozliczyć zgodność tego odcięcia z pełną fizyczną transformatą na tych samych t,m,p. Z samej scalarnej kontroli nie wynika jeszcze aktualizacja pełnego wyznacznika. T06 pozostaje CONDITIONAL.
+
+### 2026-12-19 16:10 CET — T06, jednostajność pionu aż do nieskończoności
+
+Dla regularnej fazy R=G−λ Log w argument przez zwartą miarę skoku ma postać R(w)=∫log(1−s/w)dν(s). Przy rzeczywiście zrealizowanej reprezentacji bez dodatkowych reszt i zgodności kart końcowych, osłony C¹ łuku oraz gęstości z czynnikiem √(1−u²) dają |R_q(w)−R₀(w)|≤C(δ+ε)/|w| na całym pionie. W modelu R₀(iv) ma zerową część rzeczywistą dla |v|>2; przy końcu rozłożenie log(A−s(u))=log(1−u)+log J(u) ujawnia całkowalny czynnik. Wniosek (34.4) daje nieobciętą osłonę pionową przy jawnych wejściach źródłowych. Nadal należy skleić x₀=−M₀ z literalną fizyczną aktualizacją i sprawdzić osłony pozostałej dokładnej perturbacji.

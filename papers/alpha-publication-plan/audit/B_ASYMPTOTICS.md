@@ -432,3 +432,13 @@ Dla ustalonego czasu dokładny rozkład odciętej transformaty i reszty zawiera 
 ### 2026-12-19 15:50 CET — G03, zakres małych rang
 
 Dla ustalonego całkowitego k≥2 największy wspólny problem nie jest już arytmetycznym pokryciem reżimów XL.1, lecz źródłowym wejściem XVIII §2 dla p/q→0. Przy B≥1 rachunek krzywizny daje skalę N_{m,t}≍m; konieczne pozostają brak zer dokładnego P_{m,t} i jednostajna osłona współczynników jego znormalizowanej krzywizny logarytmicznej na wspólnym zespolonym dysku niezależnym od m,t. Nie wynika to z dodatniej krzywizny na osi. Szczególnie trzeba objąć t=0 oraz B→∞, bez zamiany dokładnych p,m na wspólny wyższy poziom. G03 pozostaje CONDITIONAL.
+
+### 2026-12-19 16:10 CET — B01, pominięcie pochodnej interpolacji
+
+Końcowe przenoszenie dwóch znaków na tych samych p,q może wykorzystać wyłącznie pochodne fazy skalarnej do wyboru czasów, punktowe kasowanie, ciągłość literalnych momentów i stały znak det M° na drodze. Nie potrzeba pochodnej interpolowanej M° ani K_q. Zbędny obowiązek zastępuje precyzyjne wejście: jednostajna odwracalność i osłona dokładnego K_q dla tej samej ciągłej rodziny, również przez styki rzędów interpolacji. Nie wynika z osobnej odwracalności obu końców odcinka. Pełny EXT i błąd wyznacznikowy pozostają niezależnymi przesłankami.
+
+### 2026-12-19 16:10 CET — G03, jednostajny dysk w XVIII §2
+
+Dla dokładnej pojedynczej wagi i k≥2 przy B=κ(s−t)≥1 przeskalowanie y=κ(v−s) daje duży parametr M=n/B; ponieważ B≤k log(M/a₁), jednostajnie M≳n/log n także przy t=0. Dla rzeczywistego y≥−B i |z| małego zachodzi B log|1+y/(B(1−z))|≤y+2|z||y|, również przy ujemnym y dzięki |1−v/(1−z)|≤1−v+|z|v/(1−|z|) dla 0≤v≤1. Wypukłość ψ(y)≥y daje kontrolę całych rzeczywistych ogonów; nie trzeba przesuwać ich przez punkt logarytmiczny. Ograniczoną część przesuwa się przez analityczne siodło na jednym dysku; okno M^(−2/5) daje O(M^(−1/5)) w nawiasie Gaussa, a wiodący czynnik jest oddzielony od zera.
+
+Dodatkowa kontrola koordynatora: log P=const+n log(1−z)+M S(z)+log A(z) z S=F(y*(z),z), A oddzielonym od zera i o jednostajnych pochodnych na mniejszym dysku. F(0,z)=0, F_yz(0,0)=1 i −F_yy(0,0)=D≥1+1/B dają S″(0)=1/D; zatem −(log P)″(0)=n−M/D+O(1)≥n/2−O(1). Na mniejszym dysku ||(log P)″||=O(n+M+1)=O(n); Cauchy daje jeden wykładniczy majorant dla wszystkich współczynników znormalizowanej krzywizny. To lokalne wejście dla B≥1; poprawność zastosowania kryterium Tody poza nim i wszystkie inne zakresy XL.1 nadal mają osobne przesłanki. G03 pozostaje CONDITIONAL.
