@@ -265,3 +265,7 @@ Stan 22/42. Małe rangi T06 mają osobny łańcuch argumentu i pokrycie przy prz
 ### 19 XII, 22:50 UTC
 
 22/42 VERIFIED. S03: na t≥2 ścisły znak rzędu 2 dla całej theta i 119 nierówności przesuniętych; bez nowego przedziału ze wszystkimi j≤100. B01, T06, A01 pozostają warunkowe.
+
+### 20 XII, 00:10 CET
+
+22/42 VERIFIED. Odtworzono jednostajny dysk bez zer dla dokładnego wielomianu w części T06 (małe rangi, b≥1). T06 nadal otwarte dla całej geometrii. S03: nowe osłony transportu rzędu 2 nie poszerzają pokrycia wszystkich 100 rang.

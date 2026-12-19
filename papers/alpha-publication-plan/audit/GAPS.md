@@ -48,3 +48,7 @@ A01: przesunąć ciężar z komutatora na bezwzględne oszacowanie kompletnych d
 ## 19 XII, 22:50 UTC — A01/R: zakres przejścia do pełnego ilorazu
 
 Dla warunkowo odwracalnej tej samej macierzy fizycznej M° dokładne skończone rozwinięcie Fredholma ma w rzędzie 2 badany minor jądra. Liniowy funkcjonał Hermite’a zachowuje −D_B, jeżeli błąd jest holomorficzny na dysku i obowiązuje wspólna osłona całej fizycznej homotopii; osłona na jednej rzeczywistej drodze ani dokładność (122.4) na lokalnych prostokątach nie zapewniają tego dla łączników. Przejście od małości normy zewnętrznej do pełnej sumy jest warunkowe; przypadek krytyczny potrzebuje też dwumasowej osłony lokalnego funkcjonału.
+
+## 20 XII, 00:10 CET — A01/R: mapa fizyczna nie przenosi początku drogi
+
+Po (122.4) obraz starego narożnika to (σq w₀/q′,−τ/σ), a nowy narożnik to (w₀′,0). Różnica rzeczywistej aktualizacji może przesunąć obraz w lewo od K′ o rząd 1/T mimo bazowego odsunięcia tylko ε⁵. Trzeba dołożyć łącznik i cofnąć normalizację przy potencjalnym przecięciu K; stała holomorficzność dla położenia wagi nie zapewnia holomorficzności zmiany czasu na nieograniczonym pionie, gdzie czynnik exp(−qτw) może rosnąć. Otwarta ścisła osłona łącznika na wspólnym odsunięciu H₀/T przy ustalonym rzeczywistym czasie; nie przyjmujemy globalnej osłony homotopii.
