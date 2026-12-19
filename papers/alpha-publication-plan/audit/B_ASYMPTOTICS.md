@@ -410,3 +410,5 @@ A01: przy rzeczywistej wielomianowej liczności XXV/XXXV i pełnej transwersalno
 **B01/R, 19 XII, 13:30.** W klasie ρ_i=T^(−o(1)) wcześniejszy warunek D_i^sc τ_i→∞ może nie zachodzić. Dla rzeczywistego X tor odtworzył stratę na ruchomym konturze v=t_X V. Pierwsza niepokryta kontrola to lewa część pełnej zespolonej drogi X przy wysokości H₀/δ_i oraz podtrzymanie argumentu rzeczywistego A_iY. Nie jest to pełne EXT.
 
 **B01/R, 19 XII, 13:50.** Lewa gałąź ρ_i=T^(−o(1)) na wysokości H₀/δ_i: przy dokładnym v_s(X) odzyskano stratę co najmniej c rρ_i^a δ_i^(−1+a/2)/T również przy Re(A_iY)<0. Zostaje przeniesienie tego wyniku na pełny ruchomy kontur v, z kontrolą łączników i wariacji. Nie jest to EXT.
+
+**B01/R, 19 XII, 14:10.** Dla ρ_i=T^(−o(1)) tor odtworzył wariację po pełnej ruchomej drodze v przy ustalonym X=Re X+iH₀/δ_i, z całkowalną potęgą na wyjściu i dokładnym K_q na dopuszczalnych argumentach. Czynnik 1/√(N√(Re X)) nie niszczy wykładniczego zapasu; koszt D_i pozostaje tylko raz. Pozostaje złożenie z globalną lewą drogą X i połączenie kart.

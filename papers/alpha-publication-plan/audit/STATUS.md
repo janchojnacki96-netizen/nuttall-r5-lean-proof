@@ -183,3 +183,5 @@
 **19 XII, 13:30:** 22/42. S03: pełna theta α=3/2 po 120 całkowaniach, komplet znaków j=1…100 w t=0 niezależnie odtworzony. Nie jest to górne świadectwo na półosi; dodatnie t nadal otwarte. T06 i G03 zawężają pozostałe warunki konturowe; B01 i A01 warunkowe.
 
 **19 XII, 13:50:** 22/42. S03: odtworzono pierwszy dodatni przedział [0,2^−1375] dla pełnej theta α=3/2, m=120, j≤100. Skala jest zbyt mała do praktycznego pokrycia półosi; dalsza kontrola wymaga ostrzejszej osłony. Pozostałe tory nadal w audycie.
+
+**19 XII, 14:10:** 22/42. S03: istotnie rozszerzono certyfikowany odcinek dla pełnej theta α=3/2 po 120 całkowaniach do [0,1/512], wszystkie j≤100. Półoś i para pozostają otwarte. G03 ma pełną klasyfikację warunkową, T06 sprawdzony rdzeń K_q.

@@ -138,3 +138,5 @@ Dla c₂ skorygowany koszt na regularnej karcie daje ubytek cq log T/T². Widać
 **A01/R, 19 XII, 13:30.** W CLXXIX §1 wystarcza C_*>C_e(θ), nie silniejsze C_*>B_k; z C_e(θ)>B_k−η wynika potrzebny zakres rozmiaru. Pierwszym niedomkniętym analitycznie krokiem jest przeniesienie lokalnego przedziału wysokości na znak przy dwóch maksymalizatorach (CXLVIII–CXLIX i Alfa CL). Nie wymaga zakładania gałęzi trwałego styku.
 
 **A01/R, 19 XII, 13:50.** Dla literalnego podprzypadku I z dwiema różnymi lokalizacjami, model czteropunktowy daje dwa przeciwne znaki przy tych samych całkowitych p′,m′, po warunkowym dopasowaniu podpisanych wag i teleskopowaniu Fredholma. Nie zamyka innych podprzypadków I ani gałęzi II, która wymaga niezależnego testu (93.4).
+
+**A01/R, 19 XII, 14:10.** W CLXXIX II odtworzono dwa znaki modelu przy tych samych całkowitych rozmiarach z (93.4), bez trwałego styku. Nadal trzeba przenieść małą normę H∞* wszystkich prawych bloków na dokładny pełny iloraz Fredholma przy tej samej M° i skali o(β²), bez dzielenia przez 1+Z.
