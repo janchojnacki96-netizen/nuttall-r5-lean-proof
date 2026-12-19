@@ -217,3 +217,5 @@ Niezależne odtworzenie pakietu przedziałowego: rzeczywiste znaki wszystkich 10
 S03/R (19 XII, 16:10 UTC): niezależnie odtworzono 12 dalszych komórek od 25/256 do 71/512. Razem z poprzednim certyfikatem daje to dodatniość wszystkich podpisanych wyznaczników j≤100 dla pełnej theta, α=3/2, m=120, na [0,71/512]. S03 pozostaje otwarte: nie ma pokrycia całej półosi ani ustalonego minimum.
 
 S03/R (19 XII, 16:30 UTC): trzy dalsze komórki [71/512,145/1024] odtworzone; 25/25 norm i centralny margines zgodne w ponownym GMP, 181 norm źródłowych oraz cały plik momentów i pochodnych identyczne z poprzednim sprawdzonym wejściem. Cały sprawdzony zakres [0,145/1024] dla j≤100, lecz górny świadek na półosi nadal otwarty.
+
+S03/R (19 XII 16:35 UTC): po pełnym odtworzeniu 50 współczynników GMP i dwóch marginesów centralnych trzy dalsze komórki wydłużają sprawdzone pokrycie do [0,9541/65536], nadal nie cała półoś. Licznik pozostaje 22/42.
