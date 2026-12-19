@@ -302,3 +302,11 @@ Na aktywnym zakresie x homologia zachowuje dokładną wagę i jądro poza cięci
 ### A01 · boki dokładnej drogi dla jednego bloku
 
 Raport rozlicza poziome dojście, przesunięte łuki, piony ±Mε, krótkie łączniki, część siodłową i górne zamknięcie. Osłona na całym dysku Hermite’a i obu czasach opiera się na przyjętym lokalnym (17), kartach LII–LIII i (176.4). Stary pion pozostaje w podpisanej tożsamości, bez szacowania odrębnej TV. Następny brak: wspólna norma testów z K_q i sumowanie po wszystkich blokach z jednostajnym zapasem; nie zaliczono (188.2).
+
+### B01 · waga na skończonej części i ogon
+
+Na tym samym zakresie x oraz przy tej samej wadze C_e można usunąć homologicznie tylko po dodaniu rzeczywistej części zwycięzcy na Σ. W tożsamości samego ogona pozostaje dokładny ujemny składnik odpowiadający temu wkładowi na Σ. Nie jest to mała wariacja i nie zamyka EXT ani grup przegrywających.
+
+### A01 · sumowanie i testowanie bloków
+
+O(T²) bloków na ustalonej karcie, wspólny zapas przy ustalonym j i dokładne holomorficzne testy z K_q pozwalają kontrolować Fredholma w normie testowej, nie przez zakładaną małość TV. Pozostaje jedna kompletna podpisana dekompozycja J_other z jednolitym budżetem, a następnie interakcja dwóch zachowanych miar.

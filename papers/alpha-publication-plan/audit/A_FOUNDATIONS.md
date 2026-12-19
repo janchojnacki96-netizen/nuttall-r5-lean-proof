@@ -243,3 +243,7 @@ Raport wiąże dokładne momenty, rzeczywistą parametryzację i rozkład M=M°+
 ### G03 · pokrycie parametrów i punkt kotwiczący
 
 Raport uzasadnia przejście od niezerowości w poszczególnych zakresach do podpisu po jednej ciągłej fizycznej macierzy, bez żądania ciągłości M°. Pokrycie granicy λ=2, ε→0 korzysta z poprzedniego G03/R; dla λ→2, ε→e>0 sprawdzono margines geometrii i obcięcia, ale jednostajne osłony dokładnego przedłużenia z XXXII §§1–3 nie zostały odtworzone niezależnie. XXXII.2 źródłowo ma λ∞<2. Oddzielnie pozostają odziedziczone XVIII–XXV (ścisły znak ogona) i XXVI (λ∞≤1). Całe XL.1 niezaliczone.
+
+### G03 · dodatnia granica ε w XXXII
+
+Literalny warunek 2(λ−1)<2 nie pokrywa λ→2. Raport zastępuje go 2(λ−1)≤3 i zwiększa stopień obcięcia (B_*≥12), bez powiększania stałej C₁ z osłony przedłużenia. Dla ustalonego dodatniego limitu e pozostają zależności od ścisłej geometrii (c₂,c₄>0); nie twierdzi się jednostajności przy e↓0.

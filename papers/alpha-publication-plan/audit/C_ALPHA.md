@@ -224,3 +224,7 @@ Dla θ→1 i δ/ε→∞ raport odtwarza legalność deformacji pełnej theta i 
 ### T06 · wysokie piony w ostatnim reżimie
 
 Przy θ→1, δ/ε→∞ raport zachowuje fizyczny x₀=0, dokładną wagę w⁻²ᑫ i regularną konstrukcję G_q. Przy jednej dużej stałej wysokości V ważona całka na obu pionach ma budżet e^(−cqδ); całkowalność wykorzystuje qδ>1, a zaniedbywalność prefaktora qδ≫log q. Nie deformuje się ponownie przez x=0. Wniosek dla tego wejścia, nie automatycznie dla końcowego (34.2).
+
+### T06 · złożenie przez podciągi i kotwica
+
+Dla k=5/4 raport pokrywa wszystkie reżimy i przenosi znak ciągłością tej samej rzeczywistej macierzy z punktem πe^(4t^(5/4))=C₀q, przy wcześniejszych wejściach XX.2/XXIII. Pierwsza zależność do osobnego audytu to jednostajny ścisły znak ogona dla rosnącego p,q w XVIII §2. Złożenie pozostaje warunkowe i nie jest klasyfikacją dowolnego k.

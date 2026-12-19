@@ -245,3 +245,7 @@ Zgłoszono ponowne wykonanie 50/50 komórek na [11/40,2/5] i 20/20 na [39/100,11
 ### S03 · ostatnie dwa zwarte odcinki pary α=5/2, m=6
 
 Zgłoszono odtworzenie 58 i 76 komórek na [43/100,23/40] i [57/100,19/25], wszystkich 670 podpisów rang 1–5. Zakładka [57/100,23/40] zawiera t dla u=1/4; dokładne (303/400)^5<(1/2)^2<(19/25)^5 umieszcza styk u=1/2 wewnątrz ostatniej komórki. Z poprzednimi przedziałami daje to zwarte pokrycie od zera do styku. Sam styk nie rozstrzyga nieograniczonego ogona; minimalność 6 dla pary jeszcze niezaliczona w tym odtworzeniu.
+
+### S03 · nieograniczony ogon pary i dokładne minima (6,2)
+
+Dla u≥1/2 i y=πe^(4u)>23 niezależny raport odtwarza dokładne testy wielomianowe dla wszystkich j≤5 przy m=0. Rekurencja do k=8 zachowuje zarówno P_k(u,y), jak i 4e^(−3y)P_k(u,4y); kontrola mieszanych wyrazów przy e^(−69)<2⁻⁹⁹ daje koszt względny <10⁻¹³. Sześć kolejnych zastosowań F01 zachowuje ścisłość na półosi od t₀=2^(−2/5). Dokładne 4·303⁵<400⁵ i 4·19⁵>25⁵ potwierdzają styk wewnątrz ostatniej komórki. Razem ze zwartymi certyfikatami i dolnymi świadkami porażki pary przy m=5 i pełnej sumy przy m=1 daje to minima 6 i 2 dla α=5/2, r=5. Różnica wynosi cztery dla tego przykładu; nie jest to twierdzenie dla α=1 ani dla wszystkich rzędów. Pozostałe przykłady S03 nadal otwarte.

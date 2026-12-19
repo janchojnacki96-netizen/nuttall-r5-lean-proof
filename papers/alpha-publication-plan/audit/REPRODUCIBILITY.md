@@ -137,3 +137,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 - S03 / para α=5/2, m=6 / [11/40,2/5] oraz [39/100,11/25]: 50 i 20 komórek w nowych przebiegach; zgłoszone dwa lokalne i wspólny `verify_both_independent.py`, z logami i SHA w `S03_R_pair_m6_two_segments_20261219.zip`. Archiwum odnotowane, nie opublikowane w PR.
 
 - S03 / para α=5/2, m=6 / ostatnie dwa zwarte odcinki: 134 komórki i zgłoszone oba uruchomienia oraz `verify_last_two_independent.py`; pakiet `S03_R_pair_m6_final_two_audit_20261219.zip` (15 plików, logi, sumy SHA), `bash REPRODUCE.sh` z mpmath 1.3.0. Rejestr nie zastępuje publikacji pakietu i nie obejmuje nieskończonego odcinka.
+
+- S03 / para α=5/2, m=6 / u≥1/2: zgłoszone ponowne wykonanie `s03_pair_m6_ge_u05_exact.py` z kodem 0 (wszystkie pięć dokładnych testów), `verify_algebra_seam.py` i kontrola SHA. Raport wymienia pakiet `S03_R_pair_m6_far_20261219.zip` z logami, weryfikatorem i `REPRODUCE.sh`. Jest to ostatni odcinek w audycie tego przykładu; wpis nie jest publikacją archiwum.
