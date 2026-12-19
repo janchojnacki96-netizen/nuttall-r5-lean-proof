@@ -406,3 +406,5 @@ A01: przy rzeczywistej wielomianowej liczności XXV/XXXV i pełnej transwersalno
 **B01/R, 19 XII, 12:50.** Dla ρ_i≤T^(−ε) liczność grup i już kontrolowane łączniki nie zjadają luki r^(1/16), przy jawnej przesłance (5) i odtworzonym normalizowaniu z CCXII. Pierwszym nadal otwartym wejściem pozostaje pełna środkowa droga CLXXIV przy h_i^ex nieograniczonym; klasa ρ_i=T^(−o(1)) nie jest objęta.
 
 **B01/R, 19 XII, 13:10.** Na pełnej drodze CLXXIV z h_i^ex w rozliczanej grupie zanik jest kwadratowy wyłącznie lokalnie, stały na zwartym odcinku poza siodłem i logarytmiczny na pionowym końcu; nie wolno żądać globalnej straty kwadratowej. Do progu rT^4 użyto (212.2) i D_i raz, po przekroczeniu potrzebna pierwotna osłona przez dodatnią część rzeczywistą A_iY. Pozostaje niezależne uzgodnienie z pełnym EXT i osobna klasa ρ_i=T^(−o(1)).
+
+**B01/R, 19 XII, 13:30.** W klasie ρ_i=T^(−o(1)) wcześniejszy warunek D_i^sc τ_i→∞ może nie zachodzić. Dla rzeczywistego X tor odtworzył stratę na ruchomym konturze v=t_X V. Pierwsza niepokryta kontrola to lewa część pełnej zespolonej drogi X przy wysokości H₀/δ_i oraz podtrzymanie argumentu rzeczywistego A_iY. Nie jest to pełne EXT.
