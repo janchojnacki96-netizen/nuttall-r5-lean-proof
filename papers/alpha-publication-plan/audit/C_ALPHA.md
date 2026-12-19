@@ -314,3 +314,7 @@ T06: mała norma skoku wraz z właściwą klasą L² wiersza i brakiem residuów
 G03: z przesunięcia siodła i końców łącznika o O(b^6), zapasu fazy (40.5) i ponownego centrowania wynika kandydat na jednostajną normę H∞ na rurze; Cauchy na mniejszej rurze daje błąd pochodnej O(b^−6(qε)^−1/5)=o(1) przy stosowanych ograniczeniach. To pozostaje lokalną implikacją, nie samodzielnym domknięciem XL.1.
 
 T06: tożsamość E_q(s)n(s)=0 zastępuje groźny iloraz Cauchy’ego ograniczonym ilorazem różnicowym i pozwala kontrolować pochodną, przekątną oraz pary końców odcięcia w tej samej aktualizacji. Odtworzenie zależy od normy skoku i dokładnego modelu Szegő. Całe przejście do pełnej macierzy nadal wymaga małej wariacji na zewnętrznych pionach (XXXIV).
+
+### 2026-12-19 15:50 CET — T06, skalarna wariacja na pionach
+
+Jeżeli na literalnych pionach obowiązuje D_q(a±iv)≤−2δ log v+C(δ+ε), całka ∫_V^∞ v^(−2qδ)dv=V^(1−2qδ)/(2qδ−1) daje zanik przy qδ→∞. Dla δ/ε→∞ rzeczywista dodatnia waga daje |ℒ(a+iv)|≤ℒ(a). Dla ograniczonego δ/ε proponowana deformacja całej theta na z=s±iω daje koszt −c qε√v z e^s+v/(1+s₊)^(1/5)≳√v; ogon po n≥2 jest zbieżny jednostajnie tam, gdzie U=Qe^s cosω≥1, i daje ≤Ce^(−3U) względnie wobec osłony pierwszej wagi. Jest to sprawdzenie warunkowe: trzeba niezależnie odtworzyć osłonę regularnej części fazy na całym pionie i w reżimie x₀=−M₀ rozliczyć zgodność tego odcięcia z pełną fizyczną transformatą na tych samych t,m,p. Z samej scalarnej kontroli nie wynika jeszcze aktualizacja pełnego wyznacznika. T06 pozostaje CONDITIONAL.

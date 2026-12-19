@@ -424,3 +424,11 @@ Po zaakceptowaniu literalnych osłon (217.1) oraz XXXV (35.3) pierwotny rzeczywi
 
 ### 19 XII 15:30 CET — B01/R, prawy transfer
 Przy dotychczasowych przesłankach konturowych (i ścisłym cosinusie aż do punktu przełączenia) na |A_iY|=rT^4 można przejść z (212.2) na pierwotną podpisaną sumę bez nowego odcinka. Prawy koszt zaniku jest sumowalny, D_i występuje tylko raz. Nie obejmuje to grup zatrzymanych ani poprawki od interpolacji rzeczywistej perturbacji M−M°. W kolejnym kroku niezależnie sprawdzamy możliwy komutator na ruchomym obcięciu.
+
+### 2026-12-19 15:50 CET — transport B01
+
+Dla ustalonego czasu dokładny rozkład odciętej transformaty i reszty zawiera identyczne ±interpolowane J i kasuje je algebraicznie. Pochodne oryginalnej podpisanej wagi oblicza się przed odcięciem. Przy różniczkowaniu czasowym oddzielnych części, jeśli w ogóle jest potrzebne, pozostają zarówno ruchome końce, jak i λ′(J_{n+1}−J_n) od zmiany współczynnika interpolacji; interpolacja jest ciągła przy całkowitych wartościach rzędu, lecz nie musi być C¹. Łączenie sąsiednich wyrazów brzegowych wymaga tego samego dokładnego integrandu albo homologii śladów. Nie przypisuje się tym wyrazom −D_i automatycznie. Następna kontrola: czy końcowy wybór czasu wymaga wyłącznie pochodnych fazy skalarnej i ciągłości wyznacznika fizycznego, co omija potrzebę takiego różniczkowania macierzy. B01 pozostaje CONDITIONAL.
+
+### 2026-12-19 15:50 CET — G03, zakres małych rang
+
+Dla ustalonego całkowitego k≥2 największy wspólny problem nie jest już arytmetycznym pokryciem reżimów XL.1, lecz źródłowym wejściem XVIII §2 dla p/q→0. Przy B≥1 rachunek krzywizny daje skalę N_{m,t}≍m; konieczne pozostają brak zer dokładnego P_{m,t} i jednostajna osłona współczynników jego znormalizowanej krzywizny logarytmicznej na wspólnym zespolonym dysku niezależnym od m,t. Nie wynika to z dodatniej krzywizny na osi. Szczególnie trzeba objąć t=0 oraz B→∞, bez zamiany dokładnych p,m na wspólny wyższy poziom. G03 pozostaje CONDITIONAL.

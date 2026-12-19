@@ -197,3 +197,7 @@ Niezależnie odtworzono siedem kolejnych domkniętych komórek [1/256,1/32]. Raz
 
 ### 19 XII 15:30 CET — 22/42 VERIFIED; A01: konkretna luka w identyfikacji błędu (146.2)
 Nie zmieniać statusu całej tezy. W S03 nadal niezależnie odtworzono [0,1/32]; następne komórki pozostają w toku i bez zaliczenia. W T06 rozliczono lokalne końce odcięcia przy przyjętych wcześniejszych normach, w B01 prawy transfer zależy od dokładnej homologii, a w G03 norma na rurze od źródłowego zapasu fazy.
+
+### 2026-12-19 15:50 CET — kolejna runda recenzji
+
+22/42 VERIFIED, bez zmian. A01: dokładny wspólny rozkład usuwa komutator, otwarta jednorodna osłona kompletnego dalekiego uzupełnienia. B01: ścisłe kasowanie przy ustalonym czasie, nieudowodniona potrzeba ani kontrola różniczkowania części interpolowanych. T06: skalarna osłona wariacji przy wejściu fazowym i zgodności odcięcia z fizyczną transformatą. G03: wymagany wspólny dysk analityczny dla małych rang. S03: odebrano rozszerzenie do 25/256; trwa niezależne odtworzenie, dotychczas zaakceptowany zakres pozostaje [0,1/32].
