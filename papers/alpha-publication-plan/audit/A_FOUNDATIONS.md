@@ -335,3 +335,5 @@ G03/R (19 XII, 17:10 UTC): w dodatkowej gałęzi ε→0 i Δ/ε→∞ odtworzono
 G03/R: w gałęzi λ→1, ε→0, Δ/ε→∞ niezależny zwarty rachunek Gaussa zachowuje ν=1−i/10, Re(Dν²)≥c i błąd O_log(q^−1/5). Nie jest to wynik dla nieograniczonych ukośnych wyjść XXVI §3 ani pełne XL.1.
 
 19 XII (G03 i A01): skośne wyjścia XXVI §3 po skasowaniu przy zerze dają całkowalny `exp(−c q)(v/V)^(−c q)` dla tej samej wagi i zachowują wszystkie momenty przy `n=⌊γq⌋`. Pozostaje kontrola XX.2/XXIII.2 na dokładnej macierzy odniesienia. W A01 dopasowano zewnętrzne ramiona `w` do obu krawędzi `v=±h₂` z tym samym kosztem podpisanym; globalne wstawienie `X_m,U_-` nadal nieprzyjęte.
+
+19 XII: G03 w gałęzi `Δ/ε→∞` domyka użycie XX.2/XXIII.2 dla tych samych momentów, warunkowo względem osłon skalarnych. Nie jest to całe XL.1. A01: bilans `X_m,U_-` dla globalnie zdefiniowanego minoru z jawnym marginesem nie uzasadnia (146.2) dla dowolnych lokalnych testów H∞; ich holomorficzne przedłużenie na drogę zewnętrzną nie jest dane.

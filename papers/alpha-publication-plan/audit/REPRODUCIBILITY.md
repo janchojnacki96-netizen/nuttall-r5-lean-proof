@@ -201,3 +201,5 @@ S03 daleki ogon: `certificates/S03_R_alpha15_m120_tail_t1000_independent_proof.z
 S03 próg 39: `certificates/S03_R_alpha15_m120_tail_t39_analytic_certificate.zip`, SHA256 `bed8935e5fd8d3c98946bbd88128669b28c6bddefe9d46c28da0e3db7802c001`. Rozpakować i `sha256sum -c SHA256SUMS; python3 verify_exact.py`; odtwarza log dokładnie. Dowód analityczny w PROOF_PL.md.
 
 S03/R: `certificates/S03_R_tail_generating_27_4.zip`, SHA256 `6975e36a2379454006115df27e9e3fb56330f37f3367792017cc7eea61a9d14c`. Po rozpakowaniu `sha256sum -c SHA256SUMS` i `python3 verify_exact.py` dały zgodny bitowo log. Skończone nierówności sprawdza program, analityczna ciągła część jest w `PROOF_PL.md`.
+
+S03/R: `certificates/S03_R_tail_phase_15_4_corrected.zip`, SHA256 `1b60865d7d0ea45c7736d310a956febdb087c8b2989c64c71646fd3e9e75539d`. Względem otrzymanego `69f58d067258664b535fa7c5934584a5e783ef9ffac76193cc304ff06caae4dd` zmieniono tylko nieścisłe zaokrąglenie w `PROOF_PL.md` i sumy. `sha256sum -c SHA256SUMS` oraz `python3 verify.py | diff -u verify.log -` zgodne; dowód analityczny przeczytany i skontrolowany.

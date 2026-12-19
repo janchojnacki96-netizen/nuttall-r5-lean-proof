@@ -340,3 +340,5 @@ T06/R (19 XII, 17:10 UTC): odtworzono kandydata ścisłej osłony amplitudy peł
 T06/R: odcinek rzeczywisty przy θ=0 zachowuje normalną zbieżność, ale końca x=0 nie wolno deformować w zespolonym otoczeniu rozgałęzienia. Skończony pion zaczyna się w x_-, wysokopionowy obrót w z_b=z(x₀); trzeba zachować cały odcinek od z_b. Nie utożsamiać dwóch konturów. Globalna implikacja (34.2) nadal w recenzji.
 
 19 XII (T06): złożenie (34.2) i klasyfikacja podciągów są warunkowe względem lematów ilościowych. Najwęższy ponowny niezależny sprawdzian to (34.5) i dopasowanie amplitudy literalnej pełnej theta na całej ruchomej tubie, także dla `p/q→1`, na tych samych parametrach co norma i `K_q`.
+
+19 XII: kontrola (34.5) pełnej theta i błędu amplitudy w skończonej ruchomej tubie objęła `p/q→1`; nie można przenosić tej osłony na nieograniczony pion. Osobno sprawdzane są wysokie piony na stałym poziomie `Im z=ω`. Status T06 bez zmian.

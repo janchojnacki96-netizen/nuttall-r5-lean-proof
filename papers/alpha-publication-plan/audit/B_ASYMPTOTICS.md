@@ -462,3 +462,5 @@ B01/R (19 XII, 17:10 UTC): na karcie k_c pierwsza zewnętrzna skończona częś�
 B01/R: na nieograniczonym pionie przy k_c dokładne kasowanie J_n rozdziela znikający wkład zdeformowany i resztę pierwszego nieodjętego rzędu. Oba n i n+1 mają wspólną całkowalną osłonę O(e^−cqε) z przyjętymi wejściami XLI/XXXVI; pozostają wszystkie fizyczne składniki EXT poza referencyjną pierwszą wagą.
 
 19 XII (B01): kasowanie i złożenie aktualizacji z tym samym `K_q` nie daje jeszcze pełnego EXT. Przy Γ=∞ pozostaje przejście przez `x_natural=1−h_*+ih_*` i wspólny budżet zatrzymanych grup; na skośnej części z `Re w<0` nie wolno zastosować (36.7) dla początkowego odcinka. Poza tą podkartą samo położenie grupy nie uzasadnia jej usunięcia.
+
+19 XII: rozdział przy `x_natural` odtworzono. Jednolita strata `cq/L⁴` na całym dopełnieniu okien Gaussa jest za silna przy ich brzegu; potrzebny wspólny budżet dwuskalowy (12) obejmujący koszty poszczególnych `η_i`, przełączenie i rzeczywiste masy. EXT pozostaje niezamknięte.

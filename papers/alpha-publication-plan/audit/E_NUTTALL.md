@@ -334,3 +334,6 @@ S03/R: dla t≥39 względny koszt amplitudy <2^8 na tym samym dysku zespolonym, 
 
 ### S03/R: `t≥27/4` dla pełnej theta, `α=3/2,m=120,j≤100`
 Zamiast osobnej kontroli 199 pochodnych: dokładna funkcja tworząca `e^(−su) H(s+u)` po kongruencji Hermite’a, gdzie `H=A exp(−D)` i `D` ma zera współczynników rzędów 0–2. Wiersz błędu ≤ `100 ||H−1||₂₀ < 3/4`. Dla zespolonego dysku zachowana pełna theta; `Σ n^(−236)<2`, względna amplituda <256; przejście od iloczynów silni do wagi 20 i zachowanie znaku przez odwracalną homotopię sprawdzone niezależnie. Wszystkie wymierne porównania i log odtworzone. Nie ma wniosku dla `(9621/65536,27/4)`, nie ustala to minimum.
+
+### S03/R: ścisła dodatniość od `t=15/4`
+Dokładny ogon fazy stopni ≥3 z rozwinięcia `exp(4((t+h)^(3/2)−t^(3/2)))` zastępuje osłonę Cauchy'ego `2x`. Na dysku promienia `1/(100b)` pełna względna amplituda <13 dzięki pełnej sumie `Σ n^(−236)<236/235` oraz dolnemu odcięciu gamma z Chernoffem. `sqrt(x)>3490000` i dokładny wierszowy budżet <4/5. Kowariancja i homotopia znaku jak przy `27/4`. Poprawiono nieścisłe zaokrąglenie osłony amplitudy na `<0.007454129`; próg wynika z dokładnych ułamków, bez zmiany. Otwarte `(9621/65536,15/4)`.
