@@ -189,3 +189,7 @@ Zgłoszono odtworzenie momentów M₁,…,M₆, podpisów wszystkich j≤5 łąc
 ### S03 · para m=6, od 10⁻⁷ do 1/25
 
 Zgłoszono niezależną bezpośrednią procedurę (bez transferu m=2 i bez uruchomienia historycznego rank/two.py): wszystkie podpisy j≤5 w 83 z 83 komórek, bez utraty styku z certyfikatem od zera, z deklarowaną resztą pochodnych rzędów 0–8 <10⁻³³. Skrypt s03_a25_pair_m6_eta_004_direct.py, SHA-256 a45f30f5be336859734315ce2e622a9d893fa7cca8a25f0558222c7e5ccfa6fe. Potrzebne niezależne sprawdzenie plików oraz osobny zakres u>1/25.
+
+### S03 · para m=6, [1/25,1/10]
+
+Raport odrębnego przebiegu: 50 zamkniętych komórek po 1/400 na [11/40,2/5] w t, 250/250 testów podpisu, reszty pochodnych 0–8 <10⁻³³ (błędy momentów osobno). Przeliczone dokładnie: (11/40)^5<(1/25)^2, (2/5)^5>(1/10)^2, a [11/40,2/5] nachodzi na poprzednie [1/200,7/25]; styk t=7/25 nie wymaga wspólnej kongruencji. Nie jest to niezależny rerun nowego skryptu ani pokrycie u>1/10.

@@ -190,3 +190,11 @@ Przy s/16 łączniki z identycznymi końcami znoszą się po zsumowaniu orientac
 ### A01 · rzeczywisty początek XC
 
 Odcinek 0→X_m dla skończonego początku ma kandydacką osłonę wariacji exp(−cq/log q) w obu czasach przy (44.5)–(44.6) i (36.4). Następny nieobjęty fragment to wykres X+iεc_*√X, X_m≤X≤X_c; osobne drogi wag są odrębnym obowiązkiem.
+
+### B01 · lewa karta ze współczynnikiem kasowania
+
+Na s/16≤x≤δρ² kandydacka osłona połączonej zwycięskiej rodziny zachowuje e^(−y−D_*+r^(1/8+o(1))) z (191.1)/(212.2). Sprawdzony rachunek lokalny: r^(−7/8)·r=r^(1/8), więc ten koszt jest niższego rzędu niż r/log r; wstawienie sumy modułów surowych wag utraciłoby −D_* właśnie w skali r/log r. Osłona jądra zależy od wejść CCXLVIII i CCXVII. Nie obejmuje pierwszej wagi odniesienia ani innych grup; wymagają osobnych kosztów i dróg.
+
+### A01 · podniesiony wykres skończonego początku
+
+Dla ustalonych X_m>0, X_c=1−h₀ obliczenie α_X/√X=α_X/(√2 sin(α_X/2)) daje monotoniczność i ścisły zapas c_*√X−α_X, gdy d₁<1. Przy osłonach (44.5)–(44.6), (36.4) daje wariację exp(−cq/log q) w obu czasach przy tym samym p,m. Nie obejmuje pełnej sumy ani osobnych transformat od X_c w prawo; zachowana karta końcowa nie jest resztą.

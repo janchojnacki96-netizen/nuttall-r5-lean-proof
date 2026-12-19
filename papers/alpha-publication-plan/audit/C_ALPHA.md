@@ -168,3 +168,7 @@ Lokalne dopasowanie dokładnej transformaty odtworzono przy θ→θ_*∈(0,1), w
 ### T06 · ruchomy początek przy θ→1
 
 Dla δ/ε→∞, przy regularności K z XXI §2, wybór z_- = −h_*/ε daje x_-→1−h_*. Odtworzono zaniki odcinka fizycznego i łącznika, zachowano pełną thetę i prefaktor, uzyskano kandydackie ‖f_q−f₀‖/h+E_q/d=o(1) na wspólnej rurze. Pozostaje złożenie na dokładnej macierzy i wszystkie globalne osłony, nie sam lokalny model.
+
+### T06 · dokładna macierz i pierwszy globalny brak
+
+Bromwich dla n=m−i−j≥2 eliminuje sztuczny odcinek x<0 i daje tę samą macierz do dodatniego wspólnego czynnika i diagonalnej kongruencji. W rozwinięciu aktualizacji każdy czynnik e^(q(2G−ℓ)) w mierze znosi dwa czynniki normalizujące jego wiersza i kolumny; Hadamard i j! dają zbieżną osłonę j^(j/2) (C‖μ‖)^j/j! bez dodatkowego czynnika p. Deformacja korzysta z całego W_F na obu częściach. Warunkowe pozostają odwracalność, jednostajna geometria XXIII dla całego dokładnego łuku i jego przedłużeń oraz normy jądra/reszty. Lokalna karta przy p/q→1 nie rozstrzyga dopuszczalnych podciągów z granicą p/q<1.

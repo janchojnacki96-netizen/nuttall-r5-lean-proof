@@ -187,3 +187,7 @@ Z (39.3) dla wszystkich par brzegu E+–E− przy skali b uzyskano odległość 
 ### G03 · bloki O±–C
 
 Na jednej poziomicy i przy wspólnej normalnej interpolacji audyt uzyskuje O(1) dla O±–C: jedna gałąź korzysta z norm singularnych przy sztucznym cięciu, rozłączne przeciwległe karty ze stałego odstępu. Brak globalnego zestawienia wszystkich par oraz użycia pełnej normy przy obcięciach.
+
+### G03 · przeciwne bloki okrąg–soczewka
+
+Przy separacji ≥b z lokalnej geometrii i długościach O(b^(35/3)), O_M(b), kwadrat normy Hilberta–Schmidta jest O_M(b^(32/3)), a norma O_M(b^(16/3)); rachunek dotyczy obu kierunków i odbicia. Dokładne wejście separacji wymaga zakresu skalowanej karty E_∓ i normalnego przesunięcia; nie wnioskuje się z samej rozłączności. Do rozliczenia m.in. D–D, D–I/O/C oraz E–O/C i I–C.
