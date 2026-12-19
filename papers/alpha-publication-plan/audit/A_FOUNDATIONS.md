@@ -298,3 +298,6 @@ Dla narożnika (λ,ε)→(1,0) hipotetyczny wektor z jądra literalnej M° daje 
 
 ### 19 XII 14:30 CET — A01/R, przypadek II: z normy transportu do pełnego ilorazu
 Przy wspólnej, już odwracalnej M° i mieszanych osłonach na wspólnych powiększonych domenach fizycznych teleskopujemy po prawych zmiennych Fredholma. Dla stopnia n wzrost Hadamarda n^(n/2) z dodatkowym n od teleskopowania przegrywa z n!. Suma daje C_A T^(2D) ε_q, bez dzielenia przez 1+Z ani odwracania zachowanego bloku; β²≳T⁻² i ε_q≤exp(−c_jR+o_j(R)) dają o(β²) przy schodkowym wyborze progów. Warunkowe na jednostajnych (146.2), (23.3), CI(101.2) po normalizacji i ograniczonej normie bloku końcowego. Dalekie ogony nie są częścią wykładniczego transportu: pozostają wspólne i są usuwane osobno. Nie zamyka A01.
+
+### 19 XII 14:50 CET — A01/R, jedna mieszana para przy wyjściu
+Przy jednej zmiennej końcowej i jednej prawej pierwsza kolumna trójkątnego skoku jest niezmieniona; postać wielomianowa testu usuwa pozorną przeszkodę holomorficzności na wyjściu, w ustalonym etapie j i poza głównym łukiem. Zachowano fizyczny mnożnik (122.4). Nadal potrzebna osobna jednostajna osłona wzrostu na brzegu używanym w (146.2), nie wynika ona z samego anulowania.

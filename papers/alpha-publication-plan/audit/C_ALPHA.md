@@ -299,3 +299,8 @@ Przy δL→∞ literalna deformacja pełnej theta z tym samym x₀=−M₀ zacho
 G03: dla pojedynczej wagi, ustalonego całkowitego k≥2, XXV §3 daje znak dla t z A(t)≥C₀r, łącznie z progiem, w każdym rozmiarze p≤r. Pierwotny znak korzysta z jednostajnej krzywizny i kryterium Tody; po każdym całkowaniu zachowuje go ścisły znak confluentnego wyznacznika układu Czebyszewa pod całką. Próg nie zależy od m, więc pokrywa literalny poziom m_r z XL.1. Nie jest to wykluczenie zer poniżej progu ani zamknięcie G03.
 
 T06: w dokładnej karcie Airy’ego (ζ) brzegi ζ=−x±i√3ρ_q/2 łączą się z |ζ|=ρ_q pod z góry ustalonymi kątami. Fazowy zysk ma skalę cρ_q√(x+ρ_q), nie stałą pochodną do samego końca. To daje lokalną geometrię i tłumienie na brzegach przy kontroli karty; dopasowanie P_A N⁻¹ i jego prefaktory oraz dodatkowy górny skok w pełnym złożeniu pozostają w niezależnej kontroli.
+
+### 19 XII 14:50 CET — G03/R (XL §2) i T06/R (20.4)
+G03: kontrola łącznika w reżimie ρ=π−arg w→0 daje znormalizowany wkład O(exp(−cqh)) po zachowaniu dokładnego Q_L oraz Gaussowskiego prefaktora. Jest warunkowa na (39.9) i lokalnej geometrii XXXIX; osłony Szegő na sąsiednich kartach XL §3 pozostają do osobnej kontroli.
+
+T06: na |L_{A,q}|=ρ_q Airy ma względną resztę O((qρ_q^{3/2})⁻¹), a złożona koniugacja kosztuje O(ρ_q⁻¹ᐟ²) po dokładnym skasowaniu potęg q przed normowaniem. Drugi skok daje O(ρ_q⁻¹ᐟ² exp(−cqχ_qρ_q^{3/2})) pod warunkiem osłony całego ruchomego klina, nie tylko kierunku stycznego. Badamy przeniesienie na literalny wyznacznik (34.2); nie awansuje całej tezy.

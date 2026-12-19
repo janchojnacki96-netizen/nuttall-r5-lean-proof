@@ -415,3 +415,6 @@ A01: przy rzeczywistej wielomianowej liczności XXV/XXXV i pełnej transwersalno
 
 ### 19 XII 14:30 CET — B01/R, szew lewej i środkowej karty
 Dla powoli malejącej ρ_i=T^−o(1), na proponowanym łączniku i wysokiej części lewej drogi dostajemy warunkowo stratę c rρ_i^a/T względem dokładnego siodła, z pełną całkowalną wariacją v i literalnym K_q. W zewnętrznym iloczynie koszt D_i pojawia się raz; składnik v_u znosi się w dx∧dw. Wymagane są wspólne obszary holomorficzności dla skończonych podpisanych grup i (212.2) na ich rzeczywistych argumentach. Nie wnioskować z tego o domknięciu przy X₀=δ ani o rozliczeniu całej rodziny: trzeba potwierdzić dalszą homologię i zachować jedną M°.
+
+### 19 XII 14:50 CET — B01/R, zewnętrzny szew przy X₀=δ_i
+Użycie jednego zewnętrznego konturu A=1/(2δ_i) na całym powrocie, włącznie z odwróconym odcinkiem [2δ_i,δ_i], daje warunkową stratę ≳(r/T)(E+ρ_i^{1−2k}) względem własnej podpisanej wysokości. To wymaga literalnej homologii i mieszanych osłon K_q; koszt D_i wchodzi raz, ogon pionu pozostaje całkowalny z czynnikiem |w|⁻²ᵠˢ. Nie uwzględnia jeszcze pełnego zewnętrznego ogona po wszystkich grupach.

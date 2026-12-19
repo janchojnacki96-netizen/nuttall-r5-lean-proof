@@ -188,3 +188,6 @@
 
 ### 19 XII 14:30 CET — 22/42 VERIFIED, bez zmiany statusów całych zadań
 Częściowe: G03 zakotwiczono na ogonie (ten sam poziom całkowania), T06 rozliczono fazę na szwie soczewki z dyskiem Airy’ego, B01 warunkowy szew lewej karty, A01 warunkowe sumowanie mieszanych minorów Fredholma. S03: dla pełnej theta α=3/2, m=120, wszystkie 100 prefiksów ściśle dodatnie na sąsiedniej komórce [1/512,1/256]; łącznie [0,1/256]. Reszta półosi i górny próg dla pary jeszcze otwarte.
+
+### 19 XII 14:50 CET — nadal 22/42 VERIFIED
+G03: izolowana osłona poziomego łącznika rozliczona na źródłowych wejściach. T06: audyt dopasowania Airy’ego na pełnym okręgu pod jawnymi przesłankami. B01: warunkowy zewnętrzny szew, nie cały EXT. A01: dokładne anulowanie skoku w mieszanym teście na jednym wyjściu, nie cała jednostajność transportu. S03: niezależnie odtworzony zakres do 1/256; w toku odbiór i odtworzenie nowych komórek, bez awansu statusu.
