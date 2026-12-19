@@ -193,3 +193,7 @@ Zgłoszono niezależną bezpośrednią procedurę (bez transferu m=2 i bez uruch
 ### S03 · para m=6, [1/25,1/10]
 
 Raport odrębnego przebiegu: 50 zamkniętych komórek po 1/400 na [11/40,2/5] w t, 250/250 testów podpisu, reszty pochodnych 0–8 <10⁻³³ (błędy momentów osobno). Przeliczone dokładnie: (11/40)^5<(1/25)^2, (2/5)^5>(1/10)^2, a [11/40,2/5] nachodzi na poprzednie [1/200,7/25]; styk t=7/25 nie wymaga wspólnej kongruencji. Nie jest to niezależny rerun nowego skryptu ani pokrycie u>1/10.
+
+### S03 · para m=6, [1/10,1/8]
+
+Zgłoszono bezpośredni nowy przebieg na t∈[39/100,11/25]: 20 komórek, 100 testów j≤5, nowe kongruencje, 400 współczynników i reszty pochodnych 0–8 deklarowane <10⁻³³ poza osobno ujętą niepewnością momentów. Sprawdzone dokładnie: (39/100)^5<(1/10)^2, (11/25)^5>(1/8)^2 i 16(77/150)^5<(19/25)^2. Zakres odtwarza styk z poprzednim [11/40,2/5]. Nie uruchomiono tu niezależnie skryptu ani nie zweryfikowano dalszego u.

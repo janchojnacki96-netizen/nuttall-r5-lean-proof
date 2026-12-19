@@ -172,3 +172,7 @@ Dla δ/ε→∞, przy regularności K z XXI §2, wybór z_- = −h_*/ε daje x_-
 ### T06 · dokładna macierz i pierwszy globalny brak
 
 Bromwich dla n=m−i−j≥2 eliminuje sztuczny odcinek x<0 i daje tę samą macierz do dodatniego wspólnego czynnika i diagonalnej kongruencji. W rozwinięciu aktualizacji każdy czynnik e^(q(2G−ℓ)) w mierze znosi dwa czynniki normalizujące jego wiersza i kolumny; Hadamard i j! dają zbieżną osłonę j^(j/2) (C‖μ‖)^j/j! bez dodatkowego czynnika p. Deformacja korzysta z całego W_F na obu częściach. Warunkowe pozostają odwracalność, jednostajna geometria XXIII dla całego dokładnego łuku i jego przedłużeń oraz normy jądra/reszty. Lokalna karta przy p/q→1 nie rozstrzyga dopuszczalnych podciągów z granicą p/q<1.
+
+### T06 · geometria na zwartych zakresach λ<1
+
+Z literalnego XIX (19.2) dla x≥a₀>0, 0≤y<b₀ mamy Re M₀≥2x/(R|w|²), Im M₀≤0, podczas gdy Re T₀≥√(b₀²−y²), Im T₀≥0 (prawa gałąź pierwiastka). Wobec tego Re(T₀M₀)≥2x√(b₀²−y²)/(R|w|²), bez odejmowania konkurencyjnych oszacowań. Brzeg pionu ma Re φ<0 przed końcem, na prawo faza rośnie do +∞; stąd jeden wykres, dodatni zapas normalny w środku i kontrola cięciwy. Przy λ w zwartym podzbiorze (0,1) a₀,b₀ są od dołu ograniczone, więc recenzja przenosi geometrię na dokładny model przez kontrolowaną perturbację V_q i końców z XXI. Nie rozciąga tej kontroli do λ→1 i nie rozstrzyga małego skoku ani całego wniosku.

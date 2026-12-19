@@ -198,3 +198,11 @@ Na s/16≤x≤δρ² kandydacka osłona połączonej zwycięskiej rodziny zachow
 ### A01 · podniesiony wykres skończonego początku
 
 Dla ustalonych X_m>0, X_c=1−h₀ obliczenie α_X/√X=α_X/(√2 sin(α_X/2)) daje monotoniczność i ścisły zapas c_*√X−α_X, gdy d₁<1. Przy osłonach (44.5)–(44.6), (36.4) daje wariację exp(−cq/log q) w obu czasach przy tym samym p,m. Nie obejmuje pełnej sumy ani osobnych transformat od X_c w prawo; zachowana karta końcowa nie jest resztą.
+
+### B01 · pierwsza waga i próg k_c
+
+Zachowanie tej samej interpolacji znosi wkład pierwszej wagi w części odniesienia przed oszacowaniem. Na własnej drodze tej wagi koszt D₁=0, bez pożyczania D_*; dla stałego k_c<k<1/2 osłona skoku i jądra działa przy wejściach XXXVII/CCXVII i odstępie od progu skoku. Przy k=k_c znika stały zapas π(1−k)/2−1; celem jest osłona z ruchomym h_r rzędu s/ε i wykładnikiem −cqε(s/ε)². Wystarczalność budżetu nie daje jego dowodu. Pozostałe grupy i (EXT) pozostają otwarte.
+
+### A01 · wejście do drogi końcowej XC
+
+Na pierwotnej drodze pozostają interpolacja J oraz całka X_c→x_◊; tylko dokładna całka x_◊→∞ przechodzi na skośną drogę. Krótki łącznik x_◊→x_- ma kandydacką osłonę exp(−cq) przy ubytku ch_* i kosztach O(ε+β³) w fazie; wejście razem O(exp(−cq/log q)) w obu czasach. Dalsze siodło zachowanej grupy nie jest resztą. Do sprawdzenia pozostają skos i powrót na pion poza oknem siodła.

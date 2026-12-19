@@ -191,3 +191,7 @@ Na jednej poziomicy i przy wspólnej normalnej interpolacji audyt uzyskuje O(1) 
 ### G03 · przeciwne bloki okrąg–soczewka
 
 Przy separacji ≥b z lokalnej geometrii i długościach O(b^(35/3)), O_M(b), kwadrat normy Hilberta–Schmidta jest O_M(b^(32/3)), a norma O_M(b^(16/3)); rachunek dotyczy obu kierunków i odbicia. Dokładne wejście separacji wymaga zakresu skalowanej karty E_∓ i normalnego przesunięcia; nie wnioskuje się z samej rozłączności. Do rozliczenia m.in. D–D, D–I/O/C oraz E–O/C i I–C.
+
+### G03 · D–D, D–I, D–O, D–C
+
+Przy fizycznym promieniu δ_b=b^(35/3) i odstępie 2b+O(δ_b) między przeciwnymi okręgami norma bloku wynosi O(δ_b/b)=O(b^(32/3)). Dla D–I odległość od okręgu na pierścieniu r=2^jMb wynosi ≥c_M r, a długość O(r), więc suma wkładów do ∫|dz|/|z−a|² wynosi O(1/b) z szeregu geometrycznego, nie O(log(1/b)/b). Norma O(b^(16/3)); dotyczy obu znaków. D–O, D–C: stała dodatnia separacja i ograniczona długość drugiej karty dają O(b^(35/6)). Osobno pozostają bloki niezwiązane z okręgami i weryfikacja globalnego złożenia.
