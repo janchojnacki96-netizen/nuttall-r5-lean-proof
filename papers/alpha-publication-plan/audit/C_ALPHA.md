@@ -208,3 +208,7 @@ Raport zachowuje jeden początek fizyczny x₀=0 i jeden zespolony łącznik, po
 ### T06 · pośrednia relacja δ/ε w zwartym przedziale
 
 W reżimie θ→1, δ/ε∈[c_−,c_+]⊂(0,∞) raport trzyma ten sam wiersz i fazę przy obu końcach. Otrzymuje dla obu pionów znormalizowane tłumienie exp(−2qε)v^(−qδ) przy jednej wysokości V niezależnej od późniejszego M₀, a więc wariację ≤exp(−qε). To nie wymaga normy odwrotności M°. Pozostaje udowodnienie lokalnego (7) dla dokładnej nieuzupełnionej transformaty na całym skończonym konturze i rurze z tym samym ustalonym M₀.
+
+### T06 · zamknięcie pośredniego lokalnego wejścia (7)
+
+W pośrednim reżimie δ/ε∈[c_−,c_+] przy θ→1 raport zachowuje jeden początek i M₀, sprawdza domenę zbieżności pełnej theta oraz η_q/h→0 dla wspólnej rury. Na nakładkach górna i dolna formuła reprezentują tę samą holomorficzną amplitudę; nie dochodzi osobny wkład. Wraz z poprzednim budżetem pionów zamyka to wejście analityczne tego reżimu przy dokładnej geometrii XXIII, nie pełne (34.2).

@@ -229,3 +229,7 @@ Raport ponownego uruchomienia 25+38+76=139 komórek, po 5 podpisów na komórkę
 ### S03 · nieograniczony ogon pełnej sumy α=5/2 i wniosek o minimum
 
 Oryginalny test i oddzielny weryfikator zgłosiły pomyślny przebieg dla j≤5, m=0, u≥1/2. Normalizacja zachowuje znak; względny błąd od drugiego składnika i całego ogona n≥3 jest <10⁻¹³. Sprawdzono rekurencję używając 2t∂t=5u∂u; majoranta dla n≥3 to szereg geometryczny po n (iloraz ≤(4/3)^20e^(−7·23)<1/2 dla wszystkich użytych stopni), a teleskopowanie kolumn uwzględnia wpisy mieszane. Dwa zastosowania F01 dla t≥2^(−2/5) przenoszą ścisły znak z m=0 do m=2; odcinek styku należy do obu zakresów. Po złożeniu z [0,1/25], [1/25,1/2] i wcześniej odtworzonym dolnym świadkiem m=1, pełna suma ma minimalną wartość m=2 dla α=5/2 i r=5. Nie oznacza to zaliczenia całej pary (6,2) ani całego zadania S03. Dane obliczeniowe trzeba zachować z logami do audytu publikacyjnego.
+
+### S03 · początkowy certyfikat pary α=5/2, r=5, m=6
+
+Raport odtwarza wszystkie rzędy j≤5 dla 0≤t≤1/200, również brzeg i kierunkowe przedziały ogonów momentów. Lokalne rozwinięcie w F01 przy t=0 wymaga tylko reszty o(h^(j−1)); silniejsza O(h^j) nie została tu wykazana. Lokalny certyfikat jest bezpośredni i nie potrzebuje F01 do swego dowodu. Następny przedział zaczyna się dokładnie w t=1/200; jeszcze go nie uruchomiono w tej recenzji.

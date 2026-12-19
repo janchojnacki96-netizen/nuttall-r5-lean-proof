@@ -270,3 +270,11 @@ Przy zachowaniu jednego interpolanta rachunek odtwarza oba modele Airy’ego, w 
 ### A01 · podpisane kasowanie przy rzeczywistym U_R
 
 Właściwy stary koniec leży na P−δ₀. Nowy pion osobno nie musi być wykładniczo mały. Po złożeniu go ze starym pionem końcowym dla odległych bloków występuje dokładne kasowanie. Dla bliskich raport wskazuje osłonę e^(−c_jR) z kosztem −D_B i błędami O(t₀+δ₀³)+o(1) na całym dysku indeksowym obu czasów. Jest to osłona podpisanego funkcjonału na testach holomorficznych, nie wariacja różnicy miar na różnych konturach w. Warunek do sprawdzenia: dopuszczalność wspólnego zmniejszenia t₀,δ₀=κt₀ w pozostałej geometrii LXXIX.
+
+### B01 · krótkie wyjście (14)
+
+Na h≤τ≤κS, dla dostatecznie małego ustalonego κ, raport zachowuje tę samą interpolację i pełną normalizację. Otrzymano ograniczone f_q z błędem względem f₀ rzędu q^(-1/5)T²S⁻²+exp(−cqεS²), po sprawdzeniu lokalnych przesłanek siodłowych poza rurą. Dolny odcinek przez sprzężenie. Brakuje dosłownego złożenia wszystkich osłon przy jednym κ, bez automatycznego uznania nieograniczonego EXT.
+
+### A01 · parametry lokalne i utrata globalnego zapasu
+
+Wybór małych t₀ i δ₀=κt₀ jest zgodny lokalnie, bo e^(t₀)sin(κt₀)>κt₀, z różnicą rzędu κt₀². Po rozdzieleniu bloków i wspólnych marginesach obu czasów nie jest to zasadnicza sprzeczność. Nie można jednak równocześnie przyjąć ścisłego globalnego (44.2) z LXXIX i przejść do C=C_e. Potrzebny zamiennik z geometrii XC na tym dokładnym nowym łączniku oraz funkcjonałowy budżet całej drogi.

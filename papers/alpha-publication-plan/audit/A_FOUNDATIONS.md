@@ -227,3 +227,7 @@ Przy radialnym obcięciu t_c∼b⁴ lokalna faza ma skalę b^(1/2)t_c^(3/2)∼b^
 ### G03 · nieliniowy łącznik przy górnym końcu
 
 Dla ustalonego k≥2 raport oblicza dokładny prefaktor e^(νz₀)H_L′(z₀)/sqrt(w(H_L′−H_L″)(z₀)). Prawy koniec długiego łącznika zachowuje stratę cqb² w pełnym wykładniku, a błąd lokalny ma rząd (qε)^(-1/5). Osłona analogiczna dla lewego końca i ucięcia Taylora pozostaje zależna od jednostajnych (39.9),(40.4); nie zaliczono całej powiększonej rury ani dolnego końca.
+
+### G03 · kontrola lewego końca dla k≥2
+
+Przy danych (39.2)–(39.3) raport rozlicza skasowanie składników rzędu ε, uzyskując w A wartość −2h+O(h^(3/2)+h²log²(1/h)) i koszt O(b⁴+b⁶)=o(h) na powiększonej rurze. Zaokrąglony stopień obcięcia N=2p−m+⌊qε²⌋ zachowuje dodatkową potęgę na radialnym wyjściu, co pozwala przejść do (40.4); dla całkowalności trzeba zachować rzeczywisty, zaokrąglony wykładnik. To uzupełnia osłonę lewego końca łącznika, nie całą amplitudę na środkowych kartach i obu nakładkach.
