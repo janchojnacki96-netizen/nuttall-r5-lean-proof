@@ -183,3 +183,7 @@ Dwa normalne brzegi środkowej karty mają deklarowaną separację rzędu δ_b=b
 ### G03 · przeciwne soczewki końcowe
 
 Z (39.3) dla wszystkich par brzegu E+–E− przy skali b uzyskano odległość ≥b i długości O_M(b). Bez przekątnej Plemelja daje to przez Hilberta–Schmidta O_M(1). Pozostają niesąsiednie karty zewnętrzne O± względem centralnej C.
+
+### G03 · bloki O±–C
+
+Na jednej poziomicy i przy wspólnej normalnej interpolacji audyt uzyskuje O(1) dla O±–C: jedna gałąź korzysta z norm singularnych przy sztucznym cięciu, rozłączne przeciwległe karty ze stałego odstępu. Brak globalnego zestawienia wszystkich par oraz użycia pełnej normy przy obcięciach.

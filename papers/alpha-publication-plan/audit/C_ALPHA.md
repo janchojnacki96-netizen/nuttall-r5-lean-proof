@@ -164,3 +164,7 @@ Odpowiedź rozszerza dopasowanie do ciągów θ→0 przy δ/ε→∞, pod warunk
 ### T06 · granica θ_* wewnątrz (0,1)
 
 Lokalne dopasowanie dokładnej transformaty odtworzono przy θ→θ_*∈(0,1), warunkowo względem geometrii XXI i lematu XX.2/XXIII. Nie przenosi się ono do θ→1, bo x_-=[(1−ξ)^(4/5)−θ]/(1−θ) opuszcza fizyczny przedział. Dla θ→1 oraz δ/ε→∞ trzeba oddzielnie skontrolować początek z_- = −h_*/ε i x(z_-)=1−h_*+o(1).
+
+### T06 · ruchomy początek przy θ→1
+
+Dla δ/ε→∞, przy regularności K z XXI §2, wybór z_- = −h_*/ε daje x_-→1−h_*. Odtworzono zaniki odcinka fizycznego i łącznika, zachowano pełną thetę i prefaktor, uzyskano kandydackie ‖f_q−f₀‖/h+E_q/d=o(1) na wspólnej rurze. Pozostaje złożenie na dokładnej macierzy i wszystkie globalne osłony, nie sam lokalny model.

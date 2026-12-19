@@ -185,3 +185,7 @@ Nieujemność wkładu spoza lokalnego przedziału wymaga F01. Przy ścisłym zna
 ### S03 · para m=6, początek półosi
 
 Zgłoszono odtworzenie momentów M₁,…,M₆, podpisów wszystkich j≤5 łącznie z 0 i osłony reszt po kongruencji dla 0<t≤1/200. Zakres u≤(1/200)^(5/2) pokrywa początek starego rank/two.py przy u=10⁻⁷ bez zaokrąglenia. Dawnego przebiegu do 1/25 nie wykonano w tej kontroli. Potrzebna kontynuacja dla pary i niezależna reprodukcja; S03 pozostaje otwarte.
+
+### S03 · para m=6, od 10⁻⁷ do 1/25
+
+Zgłoszono niezależną bezpośrednią procedurę (bez transferu m=2 i bez uruchomienia historycznego rank/two.py): wszystkie podpisy j≤5 w 83 z 83 komórek, bez utraty styku z certyfikatem od zera, z deklarowaną resztą pochodnych rzędów 0–8 <10⁻³³. Skrypt s03_a25_pair_m6_eta_004_direct.py, SHA-256 a45f30f5be336859734315ce2e622a9d893fa7cca8a25f0558222c7e5ccfa6fe. Potrzebne niezależne sprawdzenie plików oraz osobny zakres u>1/25.

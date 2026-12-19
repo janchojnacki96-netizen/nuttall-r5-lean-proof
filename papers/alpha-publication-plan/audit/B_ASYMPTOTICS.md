@@ -182,3 +182,11 @@ Odtworzono kandydacką wykładniczą osłonę momentów na dodatnim początkowym
 ### A01 · pion X_c i interpolacja
 
 Raport odtwarza dokładne kasowanie dolnego końca przy identycznej interpolacji J_n i J_{n+1} w obu transformatách. Osłona reszty exp(−cq/T) używa S=(1−p/q)/ε>0, styku dla obu czasów, wyłącznie skończonego początku i niewynoszenia interpolacji na Re w<a. To nie pokrywa jeszcze całego rozkładu.
+
+### B01 · styk po skróceniu
+
+Przy s/16 łączniki z identycznymi końcami znoszą się po zsumowaniu orientacji przed modułem, w tym na poziomie holomorficznych testów Fredholma. Krótki narożnik w skali ρ⁻¹ ma osłonę po doliczeniu kosztu jądra. Nie przedłużać wysokiego pionu bez dodatkowego oszacowania: pozostaje całe przejście od s/16 do δρ² z jądrem.
+
+### A01 · rzeczywisty początek XC
+
+Odcinek 0→X_m dla skończonego początku ma kandydacką osłonę wariacji exp(−cq/log q) w obu czasach przy (44.5)–(44.6) i (36.4). Następny nieobjęty fragment to wykres X+iεc_*√X, X_m≤X≤X_c; osobne drogi wag są odrębnym obowiązkiem.
