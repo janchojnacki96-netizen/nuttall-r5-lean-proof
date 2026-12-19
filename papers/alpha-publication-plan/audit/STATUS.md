@@ -175,3 +175,5 @@
 **19 XII, 12:10:** 22/42. S03: w niezależnym odtworzeniu pełna theta po 120 całkowaniach ma właściwe znaki w zerze do j=12 (α=3/2). T06: pięć reżimów po redukcji do większych rang; bez niezależnego domknięcia małych rang na całej półosi. A01, B01 i G03 pozostają warunkowe.
 
 **19 XII, 12:30:** 22/42. S03: pełna theta α=3/2 po 120 całkowaniach ma odtworzone właściwe znaki w zerze do j=40. Nie jest to certyfikat całego r=100 ani dodatnich t. T06: odtworzono redukcję małych rzędów poprzez dokładny wielomian całkowy; pozostają wspólne wejścia geometryczno-operatorowe. G03, B01 i A01 dalej otwarte.
+
+**19 XII, 12:50:** 22/42. W S03 odtworzono poprawne znaki pełnej theta dla α=3/2 po 120 całkowaniach w t=0 do j=61. Pozostałe j oraz dodatnie t nadal otwarte. T06: odtworzono wspólny budżet operatorowy przy wcześniej kontrolowanych osłonach skalarnych; trwa końcowe sprawdzenie całego (34.2).

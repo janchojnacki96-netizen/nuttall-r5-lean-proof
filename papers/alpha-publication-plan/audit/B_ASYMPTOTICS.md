@@ -402,3 +402,5 @@ A01: przy rzeczywistej wielomianowej liczności XXV/XXXV i pełnej transwersalno
 **B01/R, 19 XII, 12:10.** Dla rosnącego ℓ_i przy ρ_i≤T^(−ε) nie wolno stosować CLXXIV na poziomie zwycięzcy: τ_i może uciekać do nieskończoności. Dla dużego τ_i wskazano osobny pion. W małym 0<τ_i≤τ_0, przy D_i^sc τ_i→∞, θ/ρ_i²→0 i potencjalnie nieograniczonym h_i^ex, pozostała jednostajna suma kosztów wszystkich łączników na własnym konturze, nie kolejny lemat mixed.
 
 **B01/R, 19 XII, 12:30.** Dla małego τ_i na własnym CLXXIV odtworzono ujemny zapas na łuku oraz wiązanie dwóch innych łączników. Poprawkę O(ρ_i²) należy zostawić we współczynniku ujemnego składnika, a nie dzielić jako niezależny błąd przez τ_i. Dopuszczalność mieszanego jądra wymaga m.in. odległości drugiego argumentu od K. Połączenie z sumą przegranych i odrębna klasa ρ_i=T^(−o(1)) pozostają otwarte.
+
+**B01/R, 19 XII, 12:50.** Dla ρ_i≤T^(−ε) liczność grup i już kontrolowane łączniki nie zjadają luki r^(1/16), przy jawnej przesłance (5) i odtworzonym normalizowaniu z CCXII. Pierwszym nadal otwartym wejściem pozostaje pełna środkowa droga CLXXIV przy h_i^ex nieograniczonym; klasa ρ_i=T^(−o(1)) nie jest objęta.
