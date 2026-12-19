@@ -340,3 +340,6 @@ Dokładny ogon fazy stopni ≥3 z rozwinięcia `exp(4((t+h)^(3/2)−t^(3/2)))` z
 
 ### S03/R: od `43/16` bez czynnika 100
 Dla ustalonych `i,k` podstawienie `a=i−n`, `j=i+k−2a` wyznacza różne składniki dwumianu. Suma jest ≤`99^(k/2) 2^k`, więc norma wiersza ≤`||B_t−1||₂₀`, zamiast `100 ||B_t−1||₂₀`. Dla `t≥43/16` dokładna osłona amplitudy `<3/4` w ważonej normie, reszty fazy `<3/25`; łączny błąd `<87/88`. Pełny nieskończony ogon zachowany. Niezależna kontrola tożsamości, dysku, osłon gamma, monotoniczności majorant i rzeczywistego logu. Porażka testu przy `21/8` dotyczy tylko tej konkretnej majoranty. Środek nadal otwarty.
+
+### S03/R: punkt `t=1` w luce środkowej
+Utrzymano pełną theta (`α=3/2,m=120,j≤100`). Po dodatnim skalowaniu `λ=6πe⁴` i pierwszą wagą: 120 momentów (40 paneli, dokładność Gaussa-Legendre'a do stopnia 575, osobno węzły osłonięte nawiasami), 79 pochodnych (przedziałowy formalny szereg wykładniczy). Każdy ogon theta, całki i kwadratury dodany jawnie. Przedziałowo odtworzono 199 wejść, a odrębna całkowitoliczbowa kongruencja daje ścisłą dominację dla wszystkich 100 prefiksów z marginesem >`1−10⁻¹²` w przeskalowanej macierzy. Zły znak z wcześniejszego pilota nie jest świadkiem; nie potwierdził się w ścisłym rachunku. Punkt nie rozstrzyga znaków na innych częściach luki.

@@ -339,3 +339,5 @@ G03/R: w gałęzi λ→1, ε→0, Δ/ε→∞ niezależny zwarty rachunek Gaussa
 19 XII: G03 w gałęzi `Δ/ε→∞` domyka użycie XX.2/XXIII.2 dla tych samych momentów, warunkowo względem osłon skalarnych. Nie jest to całe XL.1. A01: bilans `X_m,U_-` dla globalnie zdefiniowanego minoru z jawnym marginesem nie uzasadnia (146.2) dla dowolnych lokalnych testów H∞; ich holomorficzne przedłużenie na drogę zewnętrzną nie jest dane.
 
 19 XII: G03, gałąź `0<λ∞<1, ε∞=0` ma całkowalną osłonę wysokich pionów `O(exp(−cq))` przy dokładnej wadze i obcięciu `J`; pozostają skończony kontur i jego jądro. A01: lokalny Cauchy zachowuje `−D_B` z kosztem `o(R)` lokalnie, ale nie przedłuża dowolnego testu H∞. Fizyczną wersję należy sprawdzić dla konkretnego globalnego minoru.
+
+19 XII: dla G03, `0<λ∞<1, ε∞=0`, dokładny skończony kontur spełnia wejścia XXI i XX.2 dla tej samej wagi i literalnego J. Nadal trzeba połączyć małą wariację ze ścisłą osłoną dokładnego jądra na częściach dołączanych. A01: dla wskazanego fizycznego minoru powrót do wielomianu pozwala przejść przez sztuczne wyjścia normalizacji; warunkiem pozostaje zakres źródłowej osłony XXIII na całej drodze.

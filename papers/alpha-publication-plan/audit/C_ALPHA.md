@@ -344,3 +344,5 @@ T06/R: odcinek rzeczywisty przy θ=0 zachowuje normalną zbieżność, ale końc
 19 XII: kontrola (34.5) pełnej theta i błędu amplitudy w skończonej ruchomej tubie objęła `p/q→1`; nie można przenosić tej osłony na nieograniczony pion. Osobno sprawdzane są wysokie piony na stałym poziomie `Im z=ω`. Status T06 bez zmian.
 
 19 XII: T06, oddzielnie odtworzono szew `x_-↔z_b` i wysokie piony przy ustalonej `Im z=ω`; ta część nie stosuje (34.5) ponad skończoną tubą. Łańcuch (34.2) pozostaje do niezależnego odbioru jako całość, zwłaszcza kotwica XVIII §2 i dokładne wejście do XX.2.
+
+19 XII: karta T06 dla (34.2) ma warunkowo domkniętą algebrę i klasyfikację. Kotwica XVIII §2 przy α=5/4 potrzebuje XXXIV §1; zastosowanie XX.2 wymaga analitycznej normy dokładnej amplitudy. Pierwsza kontrola zewnętrzna: `sup |A_full−f_{9/4}|=o(a)` na literalnej tubie, z dokładnym x₀ dla każdego reżimu.

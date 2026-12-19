@@ -466,3 +466,5 @@ B01/R: na nieograniczonym pionie przy k_c dokładne kasowanie J_n rozdziela znik
 19 XII: rozdział przy `x_natural` odtworzono. Jednolita strata `cq/L⁴` na całym dopełnieniu okien Gaussa jest za silna przy ich brzegu; potrzebny wspólny budżet dwuskalowy (12) obejmujący koszty poszczególnych `η_i`, przełączenie i rzeczywiste masy. EXT pozostaje niezamknięte.
 
 19 XII: warunkowy dwuskalowy budżet grup pozalokalnych: `cH⁴` bezpośrednio za oknami, `cq/L⁴` dalej. Na prawym przełączeniu z podpisanej grupy do oryginalnych składników nie zachowuje się odjęcia `−D_i`. Pierwszą dalszą kontrolą jest względna niezerowość lokalnej masy zwycięskiej grupy; zanik nie jest globalny dla dowolnych parametrów.
+
+19 XII: względna niezerowość masy zwycięskiej grupy, w wybranym dobrym czasie i przy wejściach geometrycznych. Dla rodzaju wielomianowego na kurczącym się przedziale koszt `(ω/2)J log q`, nie `J o(log q)` bez dodatkowego dowodu. Nie utożsamiać z gotowym EXT ani z uniwersalną kontrolą wszystkich czasów.

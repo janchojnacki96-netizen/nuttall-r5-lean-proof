@@ -231,3 +231,5 @@ S03/R (19 XII, 17:30 UTC): zweryfikowany jawny próg dalekiej dodatniości popra
 **Kontrola 19 XII 19:10: 22/42.** Dla S03 `α=3/2,m=120,j≤100` ścisła dodatniość pełnej theta od `15/4`, oraz jak wcześniej na `[0,9621/65536]`. Nie ustalono minimum. B01: jednolita strata `q/L⁴` nie działa na całym dopełnieniu ścisłych okien Gaussa. A01 nadal nie przechodzi od globalnego minoru do dowolnego lokalnego testu.
 
 **Kontrola 19 XII 19:30: 22/42.** S03: pełna theta `α=3/2,m=120,j≤100` ma ścisłe znaki na `[0,9621/65536]∪[43/16,∞)`. Sama dodatniość na środku i dokładne minimum pozostają otwarte. T06 przechodzi do zestawienia pełnej karty do niezależnej recenzji; 42-licznik bez zmiany.
+
+**Kontrola 19 XII 19:50: 22/42.** Dla S03 pełnej theta `α=3/2,m=120,j≤100` odtworzono wszystkie znaki także w `t=1`; to pojedynczy punkt pomiędzy `[0,9621/65536]` i `[43/16,∞)`, nie certyfikat całej półosi. Minimum pozostaje otwarte.
