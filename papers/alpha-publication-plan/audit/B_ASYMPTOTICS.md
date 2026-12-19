@@ -464,3 +464,5 @@ B01/R: na nieograniczonym pionie przy k_c dokładne kasowanie J_n rozdziela znik
 19 XII (B01): kasowanie i złożenie aktualizacji z tym samym `K_q` nie daje jeszcze pełnego EXT. Przy Γ=∞ pozostaje przejście przez `x_natural=1−h_*+ih_*` i wspólny budżet zatrzymanych grup; na skośnej części z `Re w<0` nie wolno zastosować (36.7) dla początkowego odcinka. Poza tą podkartą samo położenie grupy nie uzasadnia jej usunięcia.
 
 19 XII: rozdział przy `x_natural` odtworzono. Jednolita strata `cq/L⁴` na całym dopełnieniu okien Gaussa jest za silna przy ich brzegu; potrzebny wspólny budżet dwuskalowy (12) obejmujący koszty poszczególnych `η_i`, przełączenie i rzeczywiste masy. EXT pozostaje niezamknięte.
+
+19 XII: warunkowy dwuskalowy budżet grup pozalokalnych: `cH⁴` bezpośrednio za oknami, `cq/L⁴` dalej. Na prawym przełączeniu z podpisanej grupy do oryginalnych składników nie zachowuje się odjęcia `−D_i`. Pierwszą dalszą kontrolą jest względna niezerowość lokalnej masy zwycięskiej grupy; zanik nie jest globalny dla dowolnych parametrów.

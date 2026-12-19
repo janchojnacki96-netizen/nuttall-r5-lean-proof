@@ -337,3 +337,6 @@ Zamiast osobnej kontroli 199 pochodnych: dokładna funkcja tworząca `e^(−su) 
 
 ### S03/R: ścisła dodatniość od `t=15/4`
 Dokładny ogon fazy stopni ≥3 z rozwinięcia `exp(4((t+h)^(3/2)−t^(3/2)))` zastępuje osłonę Cauchy'ego `2x`. Na dysku promienia `1/(100b)` pełna względna amplituda <13 dzięki pełnej sumie `Σ n^(−236)<236/235` oraz dolnemu odcięciu gamma z Chernoffem. `sqrt(x)>3490000` i dokładny wierszowy budżet <4/5. Kowariancja i homotopia znaku jak przy `27/4`. Poprawiono nieścisłe zaokrąglenie osłony amplitudy na `<0.007454129`; próg wynika z dokładnych ułamków, bez zmiany. Otwarte `(9621/65536,15/4)`.
+
+### S03/R: od `43/16` bez czynnika 100
+Dla ustalonych `i,k` podstawienie `a=i−n`, `j=i+k−2a` wyznacza różne składniki dwumianu. Suma jest ≤`99^(k/2) 2^k`, więc norma wiersza ≤`||B_t−1||₂₀`, zamiast `100 ||B_t−1||₂₀`. Dla `t≥43/16` dokładna osłona amplitudy `<3/4` w ważonej normie, reszty fazy `<3/25`; łączny błąd `<87/88`. Pełny nieskończony ogon zachowany. Niezależna kontrola tożsamości, dysku, osłon gamma, monotoniczności majorant i rzeczywistego logu. Porażka testu przy `21/8` dotyczy tylko tej konkretnej majoranty. Środek nadal otwarty.
