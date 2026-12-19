@@ -412,3 +412,6 @@ A01: przy rzeczywistej wielomianowej liczności XXV/XXXV i pełnej transwersalno
 **B01/R, 19 XII, 13:50.** Lewa gałąź ρ_i=T^(−o(1)) na wysokości H₀/δ_i: przy dokładnym v_s(X) odzyskano stratę co najmniej c rρ_i^a δ_i^(−1+a/2)/T również przy Re(A_iY)<0. Zostaje przeniesienie tego wyniku na pełny ruchomy kontur v, z kontrolą łączników i wariacji. Nie jest to EXT.
 
 **B01/R, 19 XII, 14:10.** Dla ρ_i=T^(−o(1)) tor odtworzył wariację po pełnej ruchomej drodze v przy ustalonym X=Re X+iH₀/δ_i, z całkowalną potęgą na wyjściu i dokładnym K_q na dopuszczalnych argumentach. Czynnik 1/√(N√(Re X)) nie niszczy wykładniczego zapasu; koszt D_i pozostaje tylko raz. Pozostaje złożenie z globalną lewą drogą X i połączenie kart.
+
+### 19 XII 14:30 CET — B01/R, szew lewej i środkowej karty
+Dla powoli malejącej ρ_i=T^−o(1), na proponowanym łączniku i wysokiej części lewej drogi dostajemy warunkowo stratę c rρ_i^a/T względem dokładnego siodła, z pełną całkowalną wariacją v i literalnym K_q. W zewnętrznym iloczynie koszt D_i pojawia się raz; składnik v_u znosi się w dx∧dw. Wymagane są wspólne obszary holomorficzności dla skończonych podpisanych grup i (212.2) na ich rzeczywistych argumentach. Nie wnioskować z tego o domknięciu przy X₀=δ ani o rozliczeniu całej rodziny: trzeba potwierdzić dalszą homologię i zachować jedną M°.

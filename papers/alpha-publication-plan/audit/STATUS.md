@@ -185,3 +185,6 @@
 **19 XII, 13:50:** 22/42. S03: odtworzono pierwszy dodatni przedział [0,2^−1375] dla pełnej theta α=3/2, m=120, j≤100. Skala jest zbyt mała do praktycznego pokrycia półosi; dalsza kontrola wymaga ostrzejszej osłony. Pozostałe tory nadal w audycie.
 
 **19 XII, 14:10:** 22/42. S03: istotnie rozszerzono certyfikowany odcinek dla pełnej theta α=3/2 po 120 całkowaniach do [0,1/512], wszystkie j≤100. Półoś i para pozostają otwarte. G03 ma pełną klasyfikację warunkową, T06 sprawdzony rdzeń K_q.
+
+### 19 XII 14:30 CET — 22/42 VERIFIED, bez zmiany statusów całych zadań
+Częściowe: G03 zakotwiczono na ogonie (ten sam poziom całkowania), T06 rozliczono fazę na szwie soczewki z dyskiem Airy’ego, B01 warunkowy szew lewej karty, A01 warunkowe sumowanie mieszanych minorów Fredholma. S03: dla pełnej theta α=3/2, m=120, wszystkie 100 prefiksów ściśle dodatnie na sąsiedniej komórce [1/512,1/256]; łącznie [0,1/256]. Reszta półosi i górny próg dla pary jeszcze otwarte.

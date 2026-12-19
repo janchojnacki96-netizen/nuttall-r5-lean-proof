@@ -295,3 +295,6 @@ XXVI §4: podział w x_c=1/2 zachowuje tożsamość momentów i normalizację G_
 ## 19 grudnia, 11:10 CET — G03, jednorodna kontrakcja
 
 Dla narożnika (λ,ε)→(1,0) hipotetyczny wektor z jądra literalnej M° daje wiersz wielomianu i transformaty Cauchy’ego z zanikiem po wykorzystaniu momentów. Modele buduje się bez niejednorodnego rozwiązania; przy osłonie danych skalarnych i geometrii skok daje kontrakcję na L². Logarytmy na sztucznych obcięciach są w L² i nie zostawiają residuów. Jednorodny wiersz znika, co wyklucza osobliwość M° bez założenia niezerowości pełnej macierzy. Pozostaje kompletność przypadków w XL.1.
+
+### 19 XII 14:30 CET — A01/R, przypadek II: z normy transportu do pełnego ilorazu
+Przy wspólnej, już odwracalnej M° i mieszanych osłonach na wspólnych powiększonych domenach fizycznych teleskopujemy po prawych zmiennych Fredholma. Dla stopnia n wzrost Hadamarda n^(n/2) z dodatkowym n od teleskopowania przegrywa z n!. Suma daje C_A T^(2D) ε_q, bez dzielenia przez 1+Z ani odwracania zachowanego bloku; β²≳T⁻² i ε_q≤exp(−c_jR+o_j(R)) dają o(β²) przy schodkowym wyborze progów. Warunkowe na jednostajnych (146.2), (23.3), CI(101.2) po normalizacji i ograniczonej normie bloku końcowego. Dalekie ogony nie są częścią wykładniczego transportu: pozostają wspólne i są usuwane osobno. Nie zamyka A01.
