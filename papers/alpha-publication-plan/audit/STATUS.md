@@ -169,3 +169,5 @@
 **19 grudnia, 11:10 CET: 22/42 zweryfikowanych.** S03: stara rozmowa osiągnęła limit długości; kontynuacja dostała najpierw ścisły test t=0 dla pełnej theta m=120. T06: w ostatniej przeanalizowanej klasie δ/ε→0 osłonięto deformację i zewnętrzną miarę, warunkowo na operatorze; sprawdzane jest pełne pokrycie parametrów. G03: wykluczono kołowość problemu jednorodnego w narożniku przy danych skalarnych. A01: dopisano ilościowy lokalny wybór czasu przy jawnych hipotezach. B01: osłoniono szew kwartowy warunkowo; pozostaje nieskończona pula wag.
 
 **19 XII, 11:30:** 22/42. G03 i T06 mają pełniejsze rozbicie podciągów, nie komplet wszystkich oszacowań. B01: sumowalna osłona dalekiego ogona przy założonej kontroli dokładnego jądra. S03: pierwsza niezależna kontrola w zerze potwierdza j=1 analitycznie; zgłoszony dodatni znak j=2 wymaga replayu, j=3 nadal nierozstrzygnięty w tej próbie.
+
+**19 XII, 11:50:** 22/42. Odtworzono ścisłe znaki j=1–5 w t=0 dla pełnej theta po 120 całkowaniach przy α=3/2. Nie jest to pokrycie j≤100 ani dodatniego t. T06 zawęża pozostałą kontrolę po rozszerzeniu pasma ilorazów; B01 i A01 nadal warunkowe.
