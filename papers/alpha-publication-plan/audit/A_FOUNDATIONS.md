@@ -259,3 +259,7 @@ Dla ustalonego e>0 i λ→2 użyto dokładnych równań końców J₀=0, J₁=2�
 ### G03 · tłumienie dalekiego odchylonego wyjścia
 
 Dla λ→2, ε→1, a=0 raport uzyskuje od ustalonej wysokości V osłonę ważonej transformaty e^(−q/4)v^(−q/4). Odchylenie daje Re w≤−cv, lewy promień x omija biegun x=1, a gałąź logarytmu jest ustalona. Po uwzględnieniu v^(3q) wystarcza B_*/2>3 w tym rachunku dalekiego ogona; wybór B_*=8 nie zastępuje większego obcięcia, jeśli będzie potrzebne na części zwartej. Daje całkę O(e^(−cq)); nie dowodzi zgodności odcinka A_q–V ani całego XL.1.
+
+### G03 · odcinek zwarty przy a=0
+
+Przy dokładnych końcach i (32.5) raport rozdziela lokalne dojście do końca A_q (bez stałej ujemnej straty aż do końca) od odchylonej części zwartej z wykładniczym zanikiem. Zachowuje dokładną amplitudę i tę samą transformatę na sztucznym podziale w V, również dla a_q zmieniającego znak. Nie oznacza niezależnego dowodu (32.5). Następne wejście G03 to jedna rzeczywista kotwica XVIII §2/XXV §3 przy rosnących rangach i w literalnym zakresie XL.1.

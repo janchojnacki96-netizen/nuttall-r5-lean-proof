@@ -261,3 +261,7 @@ Raport odtwarzający certyfikat dla pary m=3 na 0≤u=t⁴≤1/5 zgłasza 134 za
 ### S03 · dokładne minimum pary przy α=4, r=4
 
 Dla P(t)=Φ₁₂(t⁴)=a₀+a₁t⁴+O(t⁸) podpisany Hankel z I²P w zerze ma wyznacznik czwartego rzędu −24a₀³a₁. Oba momenty znikają z wyznacznika przez rozwinięcie po ostatnim wierszu. Sprawdzenie wymierne przez wzór Machina i szereg wykładniczy potwierdza a₀>0, a₁>0 (a₁ ok. 8,265·10⁻⁸); błędny znak pozostaje dla małych dodatnich rozdzielonych węzłów. F01 wyklucza także m=0,1, bo z nich doszlibyśmy do m=2 zachowując znak. Dwa górne certyfikaty m=3 dają z tym dokładnie m=3 dla pary. Pełna theta w tym przykładzie nadal niezaliczona.
+
+### S03 · pełna theta przy α=4, r=4 bez całkowania na 0≤u≤1/5
+
+Parzystość Φ daje Φ(t⁴)=a₀+a₂t⁸+…, więc T₂,T₃,T₄ są dokładnie zerowe przy t=0. Sprawdzono wiodące współczynniki podpisanych determinantów: −56a₀a₂, 18816a₀a₂², −63221760a₀a₂³ przy potęgach t⁶,t¹⁰,t¹². Raport wyłącza te potęgi, a znak reszty na z=t⁸∈[0,1/25] kontroluje przedziałowym certyfikatem Bernsteina, zachowując pełny ogon n≥25 przez osobną osłonę Cauchy’ego. Dodatniość jest ścisła dla t>0, również na styku u=1/5; przy zerze wystarcza słaby warunek brzegowy. To nie jest jeszcze minimum 0 na całej półosi; pozostaje niezależna kontrola u≥1/5.

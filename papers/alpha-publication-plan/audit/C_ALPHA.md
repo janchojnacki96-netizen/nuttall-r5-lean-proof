@@ -240,3 +240,7 @@ Przy wejściach N_s≥A_s/2 i współczynnikowej osłonie a₁−1 przez P₀=Kz
 ### T06 · literalny dysk i krzywizna wejściowa dla pełnej theta
 
 Dla s≥1 i z=5s^(1/4)(t−s) główna gałąź potęgi jest legalna w |z|≤1/4; dla Z_s=πexp(4t^(5/4)) zachodzi Re Z_s≥A_s/2. Po wyłączeniu pierwszej wagi osłona obejmuje czynnik −3/(2Z_s) i cały ogon n≥2, więc pozostały czynnik ma logarytm na wspólnym dysku. Nierówność Cauchy’ego daje N_s≥A_s/2 oraz K=4, R=1/8 w majorancie. W połączeniu z indukcją daje kotwicę dla początkowego jądra. Odrębnie trzeba zidentyfikować tę samą rzeczywistą macierz po 2q całkowaniach i przeniesienie do (34.2).
+
+### T06 · ścisła kotwica tej samej macierzy
+
+Skalowanie lokalnego argumentu jest dodatnie i nie zmienia podpisu. Wyznacznik mieszany z j−1 wierszami pochodnych w u i wierszem wartości w v>u ma ścisły podpis z własności Czebyszewa. Po scałkowaniu ostatniego wiersza jego przesunięcie na początek i zmiana znaków pozostałych wierszy wzajemnie się znoszą. Indukcja przez 2q całkowań daje ścisły znak wszystkich j≤p≤q bez nowej stałej. Zapis fizycznych wpisów jako momentów z (2q−i−j−1)! zachowuje znak: czynniki (−1)^(i+j) w wierszach i kolumnach mają iloczyn 1. Dodatniość w kotwicy A(s_q)=C₀q dotyczy zatem tej samej macierzy (34.2), nie jej modelu. Niezerowość poza ogonem pozostaje odrębna.

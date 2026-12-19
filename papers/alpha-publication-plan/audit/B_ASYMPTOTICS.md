@@ -334,3 +334,11 @@ Raport z dokładną orientacją X=δ → lokalne okno, podpisaną amplitudą, ty
 ### A01 · otoczenie wspólne dla starej i nowej drogi U_R
 
 Obie drogi wraz z dozwoloną deformacją są w jednym otoczeniu poza łukiem głównym K; nie trzeba unikać wszystkich wyjść odniesienia. Osłona CT¹² dzięki (23.3) dotyczy dziedziny pozostającej po dokładnym odjęciu karty Σ∩K. Surowe osobne składniki na K, w szczególności karta z interpolacją i pionem przy X_c, nie są objęte normą H∞. Następna kontrola śledzi dokładne odjęcie przed dowolnym testowaniem; (188.2) nadal warunkowe.
+
+### B01 · szew X=δ
+
+Obie drogi w w CCXLVIII od wspólnego początku v₀/ρ są homologiczne poza K i zerem. Zanik zamknięcia na końcu i wspólna orientacja dają dokładną równość momentów i całek z K_q; jest to równość działania dwóch krzywych na analityczne testy, nie równość samych miar ani osłona TV. Należy zachować wspólny początek i nie dublować zakresu [δ,2δ]. Odcinek rzeczywisty 0≤X≤δ i pełne EXT nadal poza tą kontrolą.
+
+### A01 · odjęcie pierwszej wagi na Σ∩K
+
+Przy tej samej interpolacji dla każdego czasu podpisany pion w dół przy X_c daje −Q_τ. Po dokładnej deformacji pierwsza transformata na Σ∩K odejmuje się przed użyciem G i K_q. Pełna pionowa transformata w nieskończoności występuje raz; pozostałe transformaty wymagają własnych deformacji poza K. Ewentualny skok μ_b z (37.1) znika przy θ_τ/(1−θ_τ)≥B ε_τ², inaczej trzeba go liczyć osobno. Nie zaliczono jeszcze norm przeniesionych składników.
