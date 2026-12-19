@@ -382,3 +382,9 @@ A01: przy (90.4), rzeczywistym doborze z XCII (92.5) i osłonie wariacji, reszta
 B01: dla wiązki 0<ℓ_i=Z_i/b²≤1/5 przy dobranym poziomie CCXLIX wspólny legalny pion 4/b z CLVI kosztuje −cqb, a rozkład sumy i osłona liczności XCI pozwalają zachować wykładniczą stratę −c r/(TW), jeśli obowiązuje wejście o dokładnym K_q. Nie liczy się drugi raz D_i ani D_*. Następne: wiązka ograniczonych skal ℓ>1/5 na własnych konturach i nieskończony ogon u_i>T z XXXV.
 
 A01: w pierwszym rodzaju grupy odpowiadającej drugiemu maksimum CLXXXVII §4 rekonstrukcja (92.5) używa danych pochodnych XCI, holomorficznej odwrotności i wyboru czasu; Markow na rzeczywistym przedziale daje maksimum, w którym można kontrolować względne zmiany mimo kasowań. Korekta q^{o(1)} nie zużywa straty q^{1/16}. Zakres warunkowy: (89.1), (89.6), (91.1)–(91.2), wspólne przedłużenie holomorficzne oraz dozwolona diagonalizacja j(q). Nie przenoszono na grupy drugiego rodzaju.
+
+## 19 grudnia, 10:50 CET — B01 oraz A01
+
+B01: dla ograniczonych ℓ>1/5 luka progowa przy wyborze czasu z CCXLIX pochłania dozwoloną liczność grup, lecz potrzebna jest wspólna osłona amplitudy (15) przy θ/b²→0. Nie wystarcza osobna osłona gaussowska obok obu siodeł; przy μ→1/2 wymagane kwartowe CCXX i legalny szew CLXIII–CLXVI. EXT pozostaje otwarte.
+
+A01: nie można przenieść dawnego przedziału czasu XCII na CLXXXVII §4. Lokalny wybór powinien użyć (89.6) we właściwym oknie przy j ustalonym; następnie wybór schodkowy Q_j może zachować wspólny czas, wagę i zwycięzcę również po korekcie b_*, przy ilościowej liczności XXXV i transwersalności (80.4). Warunek (2) musi być podany i sprawdzony przed użyciem notacji q^{o(1)}. Jest to konkretna poprawka warunkowa, nie zamknięcie A01.

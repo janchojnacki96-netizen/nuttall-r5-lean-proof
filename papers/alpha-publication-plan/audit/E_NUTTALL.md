@@ -289,3 +289,7 @@ Dla α=3/2,r=100,m=200,t=0: T₁₀₀,₂₀₀[Φ₁₂(t^(3/2))](0)<−10^(�
 ## 19 grudnia, 10:30 CET — S03, początek górnego świadectwa
 
 Otwarta próba górnego świadectwa pełnej theta α=3/2,r=100,m=120: nie odebrano jeszcze kompletnego wyniku z niezależnym odtworzonym zakresem komórek. W momencie sprawdzenia rozmowa nadal generowała. Żadnego pokrycia górnego nie zaliczono; dwa dolne progi pozostają odtworzone.
+
+## 19 grudnia, 10:50 CET — S03, górny m=120 bez kompletnych danych
+
+Przebieg zgłosił początek raportu o wszystkich 100 znakach w t=0 oraz na krótkim pierwszym odcinku, ale nie ma jeszcze kompletnej odpowiedzi z końcem tego odcinka ani pliku/logu pozwalającego niezależnie sprawdzić przedziały. Wysłano prośbę o odzyskanie krótkiego, dokładnego raportu; rozmowa przyjęła prośbę i rozpoczęła generowanie. Nie zaliczono ani punktu, ani żadnej komórki.

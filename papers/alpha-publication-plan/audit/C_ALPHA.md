@@ -268,3 +268,7 @@ Dla θ→1, δ/ε→∞ zachowano dokładną identyfikację fizycznego Hankla z 
 ## 19 grudnia, 10:30 CET — T06, przeniesienie znaku
 
 Kotwica i punkt badany należą do jednej fizycznej rodziny pełnej theta dla stałych całkowitych p,q. Zmiana legalnego x₀ nie zmienia momentów. Przeniesienie znaku przez ciągłość działa po wykluczeniu zer; samo δ/ε→∞ nie obejmuje ε porównywalnego z δ, ani reżimu δ/ε→0. Pokrycie podciągami nie wymaga zszycia pomocniczych macierzy, ale każda klasa graniczna musi mieć własne jednostajne wykluczenie zer. W kolejnym kroku sprawdzana literalna strefa przejściowa ε~δ.
+
+## 19 grudnia, 10:50 CET — T06, strefa porównywalnych parametrów
+
+Dla δ/2≤ε≤2δ źródłowy algorytm J₀,J₁→A→K→Σ daje wspólny kontur i zapas χ w skali a. Przy jednym M₀ można legalnie deformować pełną theta z x₀=−M₀, uzyskując η_q=o(h_q) na wspólnej rurze. Przy osłonach XX.2 i XXIII.2/34.4 norma małego skoku i zewnętrzna TV e^(−cqδ) dają niesingularność rzeczywistej macierzy. Nie rozciągać na δ/ε→0 bez jego osobnego argumentu.

@@ -287,3 +287,7 @@ Dla (λ,ε)→(1,0) w skończonej drodze dokładne siodło fazy H_L, osłona lew
 ## 19 grudnia, 10:30 CET — G03, odchylone wyjścia XXVI
 
 Przy ustalonych γ,d>0 podział w x_c=1/2, osłona Cauchy’ego z r_c=1/4 i n=⌊γq⌋ dają (26.4) w całym v≥V. Po zachowaniu tego samego G_q i ℓ_q znormalizowana gęstość ma wspólną osłonę 2exp(−cq)(v/V)^(−cq); obie wariacje są O(exp(−c′q)). Nie należy rozszerzać jej na γ,d malejące z q. Osobno potrzebna zgodność dokładnego jądra (23.3) i aktualizacja macierzy.
+
+## 19 grudnia, 10:50 CET — G03, aktualizacja macierzy w narożniku
+
+XXVI §4: podział w x_c=1/2 zachowuje tożsamość momentów i normalizację G_q,ℓ_q. Skok zeruje na miejscu właściwą pierwszą kolumnę; zastąpienie licznika przy obcięciu przez iloraz różnicowy pozwala uzyskać ograniczenie na obu wyjściach, również w punkcie styku i na przekątnej. Przy hipotezach XXIII.2 oraz odwracalności skończonej M° z osłoną ogona O(exp(−cq)) wszystkie rzędy aktualizacji dają iloraz 1+O(exp(−cq)). Wykazano zastosowanie, nie pełny niezależny lemat XXIII.1 dla literalnej M°.
