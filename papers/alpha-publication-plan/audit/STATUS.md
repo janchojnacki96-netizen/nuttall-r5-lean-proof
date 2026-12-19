@@ -221,3 +221,5 @@ S03/R (19 XII, 16:30 UTC): trzy dalsze komórki [71/512,145/1024] odtworzone; 25
 S03/R (19 XII 16:35 UTC): po pełnym odtworzeniu 50 współczynników GMP i dwóch marginesów centralnych trzy dalsze komórki wydłużają sprawdzone pokrycie do [0,9541/65536], nadal nie cała półoś. Licznik pozostaje 22/42.
 
 S03/R (19 XII, cykl 16:50 UTC): potwierdzone trzy dalsze komórki dla pełnej theta α=3/2, m=120, j≤100. Pokrycie [0,9621/65536], nie cała półoś. 22/42 zadań.
+
+S03/R (19 XII, 17:10 UTC): analitycznie zweryfikowano dodatniość wszystkich j≤100 dla pełnej theta α=3/2, m=120 na [1000,∞), niezależnie od certyfikatów przy zerze. Razem sprawdzone [0,9621/65536] i [1000,∞); otwarta pozostaje rozległa luka pośrednia, nie ma globalnego minimum. 22/42.

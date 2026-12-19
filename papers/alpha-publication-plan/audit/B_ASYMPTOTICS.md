@@ -456,3 +456,5 @@ B01/R (19 XII, 16:10 UTC): na karcie k>k_c skalarna osłona faktycznej amplitudy
 B01/R (19 XII, 16:30 UTC): na granicy k_c dla pierwszej wagi rekonstrukcja łącznika lewego i powrotu prawego dla dokładnej łamanej XXXI/XLI nie wytwarza dodatkowego wyrazu brzegowego; górna i dolna droga dają tę samą analityczną całkę. Niezależne oszacowanie zaniku i Gaussa na całej łamanej nadal potrzebne dla (41.2).
 
 B01/R (19 XII, 16:50 UTC): na karcie k_c pierwszej wagi rozwiązanie siodłowe (41.2) wykorzystuje obrót na łamanej, nie poziomą krzywiznę. Otrzymano lokalne gaussowskie Q^−1/5 i odcięcie e^−cQ^(1/5) poza oknem przy wspólnym obcięciu, Q=qε. Następna kontrola ma połączyć tę amplitudę z dokładnym zewnętrznym jądrem i brakującym odcinkiem EXT, nie z modelem zastępczym.
+
+B01/R (19 XII, 17:10 UTC): na karcie k_c pierwsza zewnętrzna skończona część i dokładne K_q rozliczone przez XXIII.3, w tym przekątna i punkty obcięcia. Wciąż potrzebna całkowalna kontrola kompletnej transformaty z J_n dla v≥V*; nie wolno szacować J_n i oryginalnej całki osobno, gubiąc kasowanie.
