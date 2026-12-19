@@ -197,3 +197,7 @@ Raport odrębnego przebiegu: 50 zamkniętych komórek po 1/400 na [11/40,2/5] w 
 ### S03 · para m=6, [1/10,1/8]
 
 Zgłoszono bezpośredni nowy przebieg na t∈[39/100,11/25]: 20 komórek, 100 testów j≤5, nowe kongruencje, 400 współczynników i reszty pochodnych 0–8 deklarowane <10⁻³³ poza osobno ujętą niepewnością momentów. Sprawdzone dokładnie: (39/100)^5<(1/10)^2, (11/25)^5>(1/8)^2 i 16(77/150)^5<(19/25)^2. Zakres odtwarza styk z poprzednim [11/40,2/5]. Nie uruchomiono tu niezależnie skryptu ani nie zweryfikowano dalszego u.
+
+### S03 · para m=6, [1/8,1/4]
+
+Raport 58/58 komórek na [43/100,23/40] w t, po 1/400, i 290/290 podpisów. Dokładne końce sprawdzone: 64·43^5<100^5 i 16·23^5>40^5; 43/100+58/400=23/40 i styk z poprzednim t≤11/25 jest przykryty. Nowa metoda: lokalne rozwinięcia z dwóch dokładnych składników i przedziałowy transport g,…,g^(5), a szereg u tylko dla inicjalizacji. Deklarowane reszty pochodnych <10⁻⁷⁰, transportu <10⁻⁶⁰. Niezależny rerun i zakres u>1/4 nadal otwarte.

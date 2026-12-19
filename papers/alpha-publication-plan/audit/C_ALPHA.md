@@ -176,3 +176,7 @@ Bromwich dla n=m−i−j≥2 eliminuje sztuczny odcinek x<0 i daje tę samą mac
 ### T06 · geometria na zwartych zakresach λ<1
 
 Z literalnego XIX (19.2) dla x≥a₀>0, 0≤y<b₀ mamy Re M₀≥2x/(R|w|²), Im M₀≤0, podczas gdy Re T₀≥√(b₀²−y²), Im T₀≥0 (prawa gałąź pierwiastka). Wobec tego Re(T₀M₀)≥2x√(b₀²−y²)/(R|w|²), bez odejmowania konkurencyjnych oszacowań. Brzeg pionu ma Re φ<0 przed końcem, na prawo faza rośnie do +∞; stąd jeden wykres, dodatni zapas normalny w środku i kontrola cięciwy. Przy λ w zwartym podzbiorze (0,1) a₀,b₀ są od dołu ograniczone, więc recenzja przenosi geometrię na dokładny model przez kontrolowaną perturbację V_q i końców z XXI. Nie rozciąga tej kontroli do λ→1 i nie rozstrzyga małego skoku ani całego wniosku.
+
+### T06 · reżim λ→1
+
+Z równań modelowych a₀∼2(ε+δ), b₀→2, gdy ε,δ=1−λ→0. Graniczna faza na prawym brzegu pionowego cięcia ma ujemną część rzeczywistą przed końcem, co pozwala oddzielić środkową kartę od w=0 i zachować stały zapas normalny i cięciwę mimo a→0. Dla dodatniej granicy ε końce nie degenerują. Nie należy utożsamiać tego zapasu z zapasem wyjść χ≳a, który może maleć. Wniosek korzysta z analitycznego przeniesienia dokładnego potencjału i właściwej gałęzi z XIX/XXI. Następny obowiązek: jednostajna norma w dokładnym konturze i bilans XX.2/XXIII, z jawnie malejącym χ.

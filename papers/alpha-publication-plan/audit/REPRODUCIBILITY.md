@@ -113,3 +113,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 - S03 / α=5/2 / para m=6 / [1/25,1/10]: zgłoszony `s03_a25_pair_m6_u004_010_direct.py` (mpmath 1.3.0), SHA-256 `35ceaff9b4b1d6354e4ed945f590a865336513620fc34a09aa48e57938b8d38f`, oraz `verify_s03_pair_m6_u004_010.py`; raport 50/50 i dodatnie marginesy nie zastępują przypięcia i niezależnego odtworzenia dokładnych plików. Dokładne wymierne pokrycie i nakładanie przedziałów sprawdzone osobno.
 
 - S03 / α=5/2 / para m=6 / [1/10,1/8]: zgłoszony pakiet `s03_pair_m6_u010_0125_certificate.zip`, skrypt `s03_a25_pair_m6_u010_0125_direct.py`, log i `verify_s03_pair_m6_u010_0125.py`. Raport 20/20 komórek i dodatnie osłony; niezależnie sprawdzono dokładną arytmetykę końców, nie pełne uruchomienie. Manifest i log do przypięcia przy reprodukcji.
+
+- S03 / para α=5/2, r=5, m=6 / [1/8,1/4]: `s03_pair_m6_u0125_025_local.py`, SHA-256 `8abc565a19b86475c2a9a7b5795aec13a586f4dbd19f9e037d5d9ed0029a41b0`, weryfikator `verify_s03_pair_m6_u0125_025.py`. Raport wykonania 58/58; niezależna weryfikacja pliku, łańcucha transportu i wykonania nieprzeprowadzona w tej kontroli.

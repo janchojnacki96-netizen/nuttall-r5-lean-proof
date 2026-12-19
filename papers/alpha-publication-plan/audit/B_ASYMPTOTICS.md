@@ -206,3 +206,11 @@ Zachowanie tej samej interpolacji znosi wkład pierwszej wagi w części odniesi
 ### A01 · wejście do drogi końcowej XC
 
 Na pierwotnej drodze pozostają interpolacja J oraz całka X_c→x_◊; tylko dokładna całka x_◊→∞ przechodzi na skośną drogę. Krótki łącznik x_◊→x_- ma kandydacką osłonę exp(−cq) przy ubytku ch_* i kosztach O(ε+β³) w fazie; wejście razem O(exp(−cq/log q)) w obu czasach. Dalsze siodło zachowanej grupy nie jest resztą. Do sprawdzenia pozostają skos i powrót na pion poza oknem siodła.
+
+### B01 · ruchome odcięcie na progu k_c
+
+Własny ruchomy X_c=1−S/4 (S=s/ε) daje kandydacki zapas ≥S²/16 na fragmencie interpolacji, przy zachowaniu dokładnego przejścia n,n+1. Tymczasem przy A=a+ib rozwinięcie daje Re(wH′(z₀))=2εS+O(ε²+εθ), a Re A∼2ε(1+S); dotychczasowa stała dodatnia w ilorazie zanika w analizowanym reżimie. Wymagana osłona jest rzędu εS na całej drodze, nie tylko przy punkcie odcięcia. Z niej dopiero trzeba odtworzyć względny błąd siodłowy i normę jądra dokładnej macierzy. Nie zaliczać pełnej osłony (15) ani (EXT).
+
+### A01 · skośne wyjście i powrót
+
+Poza zachowanym siodłem odtworzono ubytek kwadratowy na drodze skośnej; na powrocie maksimum przypada na prawy koniec. Literalna (90.3) działa na pionie tylko do V_*, z kandydackim zapasem qεη³≳q/(log q)^4 przy wejściach (89.1). Wariacja z jądrem jest warunkowa względem osłon amplitudy, wspólnych dla dwóch czasów i tego samego zaokrąglenia. Wciąż brakuje nieograniczonego pionu i przejścia przez wyjście odniesienia z (23.3).

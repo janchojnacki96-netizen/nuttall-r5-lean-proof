@@ -195,3 +195,7 @@ Przy separacji ≥b z lokalnej geometrii i długościach O(b^(35/3)), O_M(b), kw
 ### G03 · D–D, D–I, D–O, D–C
 
 Przy fizycznym promieniu δ_b=b^(35/3) i odstępie 2b+O(δ_b) między przeciwnymi okręgami norma bloku wynosi O(δ_b/b)=O(b^(32/3)). Dla D–I odległość od okręgu na pierścieniu r=2^jMb wynosi ≥c_M r, a długość O(r), więc suma wkładów do ∫|dz|/|z−a|² wynosi O(1/b) z szeregu geometrycznego, nie O(log(1/b)/b). Norma O(b^(16/3)); dotyczy obu znaków. D–O, D–C: stała dodatnia separacja i ograniczona długość drugiej karty dają O(b^(35/6)). Osobno pozostają bloki niezwiązane z okręgami i weryfikacja globalnego złożenia.
+
+### G03 · pozostałe główne typy bloków
+
+Rozdzielenie zakresów promieniowych i długości O_M(b), O(η), O(√κ) daje kandydackie osłony E–O, E–C i I–C; przeciwległe O mają stałą separację dla ustalonych η,κ. Pięć typów D,E,I,O,C daje 15 par nieuporządkowanych, wszystkie wpisane do tabeli. Nie jest to złożenie operatora: pozostają wszystkie niesąsiednie podkarty dyadyczne I i wspólne odsunięcie obu brzegów tej samej połowy O, także przy zmianie parametryzacji.
