@@ -231,3 +231,7 @@ Dla ustalonego k≥2 raport oblicza dokładny prefaktor e^(νz₀)H_L′(z₀)/s
 ### G03 · kontrola lewego końca dla k≥2
 
 Przy danych (39.2)–(39.3) raport rozlicza skasowanie składników rzędu ε, uzyskując w A wartość −2h+O(h^(3/2)+h²log²(1/h)) i koszt O(b⁴+b⁶)=o(h) na powiększonej rurze. Zaokrąglony stopień obcięcia N=2p−m+⌊qε²⌋ zachowuje dodatkową potęgę na radialnym wyjściu, co pozwala przejść do (40.4); dla całkowalności trzeba zachować rzeczywisty, zaokrąglony wykładnik. To uzupełnia osłonę lewego końca łącznika, nie całą amplitudę na środkowych kartach i obu nakładkach.
+
+### G03 · sklejenie amplitudy dla ustalonego k≥2
+
+Dolna karta jest sprzężeniem górnej; orientacje gaussowskie i znak pierwiastka zgadzają się przez kontynuację od w>0. Zmiana skończonej drogi przy tych samych końcach daje dokładnie zero. Na nakładce cb≤π−arg(w)≤2δ względny budżet jest C(qε)^(-1/5)+q^M exp(−cqh) przy poprzednich wejściach skalarnych i małym δ. Bufor cb⁶ daje czynnik b⁻⁶ w oszacowaniu pochodnej. Nie zaliczono pełnej macierzy ani nieskończonego ogona dla k≥2.

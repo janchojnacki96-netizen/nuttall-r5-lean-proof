@@ -278,3 +278,11 @@ Na h≤τ≤κS, dla dostatecznie małego ustalonego κ, raport zachowuje tę sa
 ### A01 · parametry lokalne i utrata globalnego zapasu
 
 Wybór małych t₀ i δ₀=κt₀ jest zgodny lokalnie, bo e^(t₀)sin(κt₀)>κt₀, z różnicą rzędu κt₀². Po rozdzieleniu bloków i wspólnych marginesach obu czasów nie jest to zasadnicza sprzeczność. Nie można jednak równocześnie przyjąć ścisłego globalnego (44.2) z LXXIX i przejść do C=C_e. Potrzebny zamiennik z geometrii XC na tym dokładnym nowym łączniku oraz funkcjonałowy budżet całej drogi.
+
+### B01 · kontrakcja dla skończonej M°
+
+Przy (A), krótkim (14) i (B) stosuje się wspólne κ, dokładny interpolant i pełne |w|^(2q). Wariant dowodu XX.2 potrzebuje na dalszym wyjściu małości trójkątnego skoku, nie ograniczoności samego f_q. Jednorodny wiersz pochodzi z ewentualnego jądra dosłownej M°, więc kontrakcja nie zakłada jej odwracalności. Wynik warunkowy; EXT i przegrywające grupy nieobjęte.
+
+### A01 · lokalny zamiennik XC
+
+Na zamrożonym prawym łączniku jednego odrzuconego bloku raport uzyskuje ujemny zapas także na dysku Hermite’a i dla obu czasów. Na niskiej części t_B′≈1/ε i cos(P−δ₀+Im η)≥sin(δ₀/2)>0. Wniosek zależy od jednostajnych gładkich osłon fazy, geometrii w, luki poza kartą i normy Hermite’a. D_B dochodzi raz do podpisanego bloku. Wciąż trzeba rozliczyć U_R i różnice między zamrożonymi a fizycznymi reprezentacjami w normie funkcjonałowej.

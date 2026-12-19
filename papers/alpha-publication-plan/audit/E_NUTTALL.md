@@ -233,3 +233,7 @@ Oryginalny test i oddzielny weryfikator zgłosiły pomyślny przebieg dla j≤5,
 ### S03 · początkowy certyfikat pary α=5/2, r=5, m=6
 
 Raport odtwarza wszystkie rzędy j≤5 dla 0≤t≤1/200, również brzeg i kierunkowe przedziały ogonów momentów. Lokalne rozwinięcie w F01 przy t=0 wymaga tylko reszty o(h^(j−1)); silniejsza O(h^j) nie została tu wykazana. Lokalny certyfikat jest bezpośredni i nie potrzebuje F01 do swego dowodu. Następny przedział zaczyna się dokładnie w t=1/200; jeszcze go nie uruchomiono w tej recenzji.
+
+### S03 · drugi certyfikat pary α=5/2, m=6
+
+Na [1/200,7/25] raportuje się 83/83 komórek, 415 znaków i niezależną kontrolę osłon oraz obu styków. Inkluzja M_panel+[-2⁻⁶⁰,2⁻⁶⁰]+[0,2⁻¹⁰⁴] mieści się w szerszych przedziałach skryptu, a osłona ogona daje 2exp(−70)/59<2⁻¹⁰⁴. Podpisy wszystkich j≤5 przeszły; następny zakres zaczyna się w 11/40<7/25. Sam jego styk nie zalicza dalszych komórek; para jako całość jeszcze nie jest zamknięta.

@@ -212,3 +212,7 @@ W reżimie θ→1, δ/ε∈[c_−,c_+]⊂(0,∞) raport trzyma ten sam wiersz i 
 ### T06 · zamknięcie pośredniego lokalnego wejścia (7)
 
 W pośrednim reżimie δ/ε∈[c_−,c_+] przy θ→1 raport zachowuje jeden początek i M₀, sprawdza domenę zbieżności pełnej theta oraz η_q/h→0 dla wspólnej rury. Na nakładkach górna i dolna formuła reprezentują tę samą holomorficzną amplitudę; nie dochodzi osobny wkład. Wraz z poprzednim budżetem pionów zamyka to wejście analityczne tego reżimu przy dokładnej geometrii XXIII, nie pełne (34.2).
+
+### T06 · zwarty środek θ i δ/ε→∞
+
+Przy θ w zwartym podprzedziale (0,1) raport otrzymuje η_q/h→0 z jednym początkiem konturu i kosztem a⁻¹ᐟ² w osłonie Gaussa. Na pionach |ℒ_F(a+iv)|≤ℒ_F(a); z zewnętrzną fazą D_q≤−2δ log v+O(δ+ε) daje to TV≤exp(−cqδ). Są to wejścia skalarne przy dokładnej geometrii i jednostajnej regularności zewnętrznej fazy, nie cały dowód (34.2).
