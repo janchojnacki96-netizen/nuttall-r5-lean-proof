@@ -256,3 +256,7 @@ Dla k=5/4, θ→1 i δ/ε→∞ raport odtwarza jedną gałąź dokładnego siod
 ## 19 grudnia, 09:30 CET — T06, warunkowa kolumna przy obcięciach
 
 Na obu lokalnych dyskach dokładny skok E(s)n(s)=0 pozwala podstawić [n(w)−n(s)]/(s−w) pod całkę z R_- E. Przedłużenie tego ilorazu i jego pochodnej przez przekątną daje wspólną osłonę kolumny i pochodnej na obu pionach, jeśli ||R_- E||₁≤C E_q i pozostała część drogi jest oddzielona; sprzężenie i różnicowanie wyznacznika kolumn nie wprowadzają kosztu na przekątnej. Przesłanki małego skoku, geometrii i odwracalności nie wynikają z tego argumentu; konieczna niezależna kontrola bez powoływania się na (34.2).
+
+## 19 grudnia, 09:50 CET — T06, norma małego skoku
+
+W skończonym problemie przy przyjętych osłonach geometrii i skoku (20.4), wystarcza ||C₋||≤Cρ^(−2), ponieważ ρ^(−2)E_q→0. Problem jednorodny z hipotetycznego wektora zerowego macierzy sprowadza się do kontrakcji w L²; logarytmy przy otwartych końcach są tam dopuszczalne. Dopiero po wykluczeniu wektora zerowego rozwiązanie znormalizowane daje ||R₋−I||₂=O(ρ^(−2)E_q), a Hölder ||R₋E||₁≤C(E_q+ρ^(−2)E_q²). Nie stosowano (34.2) jako założenia. Trwa kontrola dokładnej identyczności macierzy i aktualizacji o zewnętrzną miarę.

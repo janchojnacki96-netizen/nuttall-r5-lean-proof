@@ -364,3 +364,9 @@ Przesunięty łuk przed siodłem przy wejściach daje stratę co najmniej cq y_B
 B01: na fizycznym X>2 pozostaje wspólny pion z powrotem przy X=2. A(x)/x rośnie na tym ogonie, więc czynnik e^(qw₀x) zużywa najwyżej 1/8 A(x), a pełna podpisana amplituda przed wzięciem modułu ma osłonę e^(−D_*−A(x)/2) po połączeniu czynników. Całkowanie w w zachowuje |w|^(−2(q−p)), a koszt dokładnego K_q jest algebraiczny przy wcześniejszej osłonie (217.1). D_* występuje raz. Wniosek nie obejmuje EXT i pierwszej przegrywającej grupy.
 
 A01: względny wpis mieszany dokładnego K_q jest O(√β) na obu dyskach po normalizacji, z błędem βδ_q. Dwie osłony mas nie osłaniają normy funkcjonału. Przy dodatkowej osłonie stosunku wariacji do modułu masy z XC §5/XCIII para wpisów daje O(Mβ); sumowanie wszystkich minorów (188.2) pozostaje, m.in. cykl przez oba końce z jednym bezpośrednim połączeniem koniec–koniec.
+
+## 19 grudnia, 09:50 CET — B01 oraz A01
+
+B01: regularna separacja czasów daje stratę c r^(1/16) dla pierwszego aktywnego przegrywającego w tej samej karcie, z jego własnym kosztem D jednokrotnie. Wniosek w dokładnym K_q wymaga domknięcia jego własnej drogi. Nie wolno stosować drogi zwycięzcy ani przenosić karty na pierwszego przegranego w innej skali.
+
+A01: z dokładnego rozkładu minorów po punktowej redukcji dwóch końców: zamknięcie jednego końca daje β|1+Z|, ustawienie obu przez jedną krawędź między końcami daje β² (dwa wpisy O(√β) i jeden O(β)); bez niej potrzeba czterech wpisów O(√β). Rozwinięcie według wyróżnionych wierszy lub kolumn daje jedynie wielomianowy koszt wyboru przy ustalonym rzędzie rozwinięcia, zaś pozostałe bloki ogranicza Hadamard; n^(n/2)/n! jest summowalne z czynnikiem C^n. Tak powstaje ||J||[β|1+Z|+β²], również dla 1+Z=0, bez dzielenia przez blok końcowy. Przeniesienie na ciągłe miary wymaga źródłowego o(β²) dla testów wielopunktowych.

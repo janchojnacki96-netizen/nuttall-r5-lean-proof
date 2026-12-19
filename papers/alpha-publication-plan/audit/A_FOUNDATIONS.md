@@ -275,3 +275,7 @@ Raport rozdziela dodatni limit ε, λ∞<1 przy zanikającym ε i narożnik (1,0
 ## 19 grudnia, 09:30 CET — G03, amplituda w ustalonym reżimie
 
 Dla ustalonego całkowitego k≥2, ε→e>0 i λ∞≤1 otrzymano w stałych zwartych otoczeniach siodeł w prawej półpłaszczyźnie wspólną normę O((qε)^(−1/5)) względnej dokładnej pojedynczej amplitudy, również gdy θ→1. Lewy szew i człony brzegowe mają koszt O(exp(−cq)) po wyborze M₀ przy zapasie w Re w; po prawej Re(wH″)≤0, a −e^s cos ψ daje wklęsłość, z gaussowską stratą rzędu (qε)^(1/5) poza oknem (qε)^(−2/5). Dolną część kontroluje dokładne sprzężenie. Nie jest to norma jednostajna przy e→0 ani dowód globalnego warunku dla dokładnej macierzy.
+
+## 19 grudnia, 09:50 CET — G03, człony brzegowe w narożniku
+
+XXVI: przy n=⌊γq⌋ znoszą się człony w x=0; jeden krąg Cauchy’ego osłania pochodne do n. Na skończonej drodze, przy γ<r_*c₀/10 i u_*<γ log(10)/2, po normalizacji całkowita suma brzegowa i reszta są O(e^(−cq)), niezależnie od δ/ε. Przesłanki zależne od zwartej drogi nie obejmują wyjścia v≥V. Oddzielne prace: główna amplituda (21), a potem (26.4) na wyjściach.
