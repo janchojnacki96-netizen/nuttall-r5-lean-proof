@@ -247,3 +247,7 @@ Raport uzasadnia przejście od niezerowości w poszczególnych zakresach do podp
 ### G03 · dodatnia granica ε w XXXII
 
 Literalny warunek 2(λ−1)<2 nie pokrywa λ→2. Raport zastępuje go 2(λ−1)≤3 i zwiększa stopień obcięcia (B_*≥12), bez powiększania stałej C₁ z osłony przedłużenia. Dla ustalonego dodatniego limitu e pozostają zależności od ścisłej geometrii (c₂,c₄>0); nie twierdzi się jednostajności przy e↓0.
+
+### G03 · ścisły kąt konturu przy dodatnim e
+
+Dla λ→2, ε→e>0 raport uzyskuje c₂,c₄ na właściwych drogach. Przy a=0 wyjście radialne ma zerowy zapas i trzeba odchylić je w lewo, co pozwala zachować ścisłość na odpowiedniej karcie. (30.6) przenosi się tylko na ustalone zwarte fragmenty; daleki ogon wymaga niezależnego rachunku dokładnego (30.7).

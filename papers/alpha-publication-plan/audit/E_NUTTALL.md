@@ -249,3 +249,7 @@ Zgłoszono odtworzenie 58 i 76 komórek na [43/100,23/40] i [57/100,19/25], wszy
 ### S03 · nieograniczony ogon pary i dokładne minima (6,2)
 
 Dla u≥1/2 i y=πe^(4u)>23 niezależny raport odtwarza dokładne testy wielomianowe dla wszystkich j≤5 przy m=0. Rekurencja do k=8 zachowuje zarówno P_k(u,y), jak i 4e^(−3y)P_k(u,4y); kontrola mieszanych wyrazów przy e^(−69)<2⁻⁹⁹ daje koszt względny <10⁻¹³. Sześć kolejnych zastosowań F01 zachowuje ścisłość na półosi od t₀=2^(−2/5). Dokładne 4·303⁵<400⁵ i 4·19⁵>25⁵ potwierdzają styk wewnątrz ostatniej komórki. Razem ze zwartymi certyfikatami i dolnymi świadkami porażki pary przy m=5 i pełnej sumy przy m=1 daje to minima 6 i 2 dla α=5/2, r=5. Różnica wynosi cztery dla tego przykładu; nie jest to twierdzenie dla α=1 ani dla wszystkich rzędów. Pozostałe przykłady S03 nadal otwarte.
+
+### S03 · α=4, r=4: własny certyfikat zamiast pmiddle
+
+Raport uzyskuje ścisły znak wszystkich j≤4 dla pary przy m=0 na całym u=t⁴≥1/5. Dokładna osłona wyrazów mieszanych jest <1/90 osłony pierwszego składnika; elementarne u≤y/32 ma zapas, bo minimum πe^(4u)/u to 4πe>32. Cała półprosta pozwala trzykrotnie zastosować F01 i uzyskać m=3 od t=5^(−1/4), z oboma badanymi stykami. Źródłowy pmiddle.py nie uzyskał nowego PASS (brak python-flint). Nie zaliczono u<1/5 ani całego przykładu (3,0).

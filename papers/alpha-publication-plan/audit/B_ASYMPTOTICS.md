@@ -310,3 +310,11 @@ Na tym samym zakresie x oraz przy tej samej wadze C_e można usunąć homologicz
 ### A01 · sumowanie i testowanie bloków
 
 O(T²) bloków na ustalonej karcie, wspólny zapas przy ustalonym j i dokładne holomorficzne testy z K_q pozwalają kontrolować Fredholma w normie testowej, nie przez zakładaną małość TV. Pozostaje jedna kompletna podpisana dekompozycja J_other z jednolitym budżetem, a następnie interakcja dwóch zachowanych miar.
+
+### B01 · pas przed oknem siodłowym
+
+Po dokładnym kasowaniu odcinka rzeczywistego z tym samym wkładem zwycięzcy raport osłania ukośne dojście do bezpiecznej odległości ω_safe≈T^(−1/2+o(1)). Budżet fazy pochłania koszt miary i dokładnego K_q poza tym pasem. Na ω_r≤1−y<ω_safe nie wolno przyjąć małej wariacji dla rzeczywistego x. Pozostaje wspólna deformacja x,w i sprawdzenie jej brzegów.
+
+### A01 · kompletność J_other przy wejściach
+
+Raport przypisuje wszystkie fragmenty do podpisanego rozkładu, nie licząc starego U_R samodzielnie ani dwukrotnie części zachowanych. Przy osłonach XC–XCIII i wspólnej klasie testów daje T²⁴‖J_other‖_(H∞)*=o(β²), nie małą TV. Wciąż trzeba przeprowadzić teleskop we wszystkich minorach na wspólnej dziedzinie iloczynowej oraz osobno oszacować interakcje dwóch zachowanych miar.

@@ -228,3 +228,7 @@ Przy θ→1, δ/ε→∞ raport zachowuje fizyczny x₀=0, dokładną wagę w⁻
 ### T06 · złożenie przez podciągi i kotwica
 
 Dla k=5/4 raport pokrywa wszystkie reżimy i przenosi znak ciągłością tej samej rzeczywistej macierzy z punktem πe^(4t^(5/4))=C₀q, przy wcześniejszych wejściach XX.2/XXIII. Pierwsza zależność do osobnego audytu to jednostajny ścisły znak ogona dla rosnącego p,q w XVIII §2. Złożenie pozostaje warunkowe i nie jest klasyfikacją dowolnego k.
+
+### T06 · jednostajna kotwica ogonowa
+
+Dla pełnej theta k=5/4 raport buduje jeden dysk, na którym pierwszy składnik wyodrębnia się z niezerowym czynnikiem pozostałej sumy, a lokalna krzywizna spełnia N_s≈πexp(4s^(5/4)). Następnie stosuje indukcję Tody z majorantą dwóch szeregów i zachowanie ścisłych znaków przez całkowanie. Wskazany zakres to p≤q. Do kontroli pozostaje literalna indukcja współczynnikowa (dwa przesunięcia, dodatnia gałąź) oraz porównanie zakresu p/q z (34.2).
