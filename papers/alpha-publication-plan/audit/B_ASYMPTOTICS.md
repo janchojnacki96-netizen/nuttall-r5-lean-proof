@@ -294,3 +294,11 @@ Na pierwotnym pionie, z pełną potęgą |w|^(2q), raport uzyskuje całkowalnoś
 ### A01 · co daje zamrożenie drogi
 
 Z uwzględnieniem starego U_R różnica pełnych podpisanych momentów znika przez homologię. Dla lokalnych boków wyciętych reprezentacji otrzymano −γ_jR+o(R) w dualnej normie testów holomorficznych, pod warunkiem osłony całej powierzchni; koszt D_B wchodzi raz. Pullback dwóch bliskich czasów kosztuje O_j(T) na ustalonej karcie i nie obejmuje szerokiego okna. Nie jest to kontrola różnicy TV; pozostaje sprawdzenie wszystkich boków literalnej deformacji w.
+
+### B01 · łącznik po deformacji zwycięzcy
+
+Na aktywnym zakresie x homologia zachowuje dokładną wagę i jądro poza cięciem i zerem. Łącznik C_e wychodzący z końca skończonego Σ nie znika automatycznie: uzyskany wykładnik qD(e_+)−D_*−H_J+o(Q) może nie dawać zapasu. Potrzeba podpisanego kasowania z sąsiednim odcinkiem przy tej samej wadze i zakresie x albo osobnego oszacowania. Nie uznano małości całej wygrywającej wagi ani EXT.
+
+### A01 · boki dokładnej drogi dla jednego bloku
+
+Raport rozlicza poziome dojście, przesunięte łuki, piony ±Mε, krótkie łączniki, część siodłową i górne zamknięcie. Osłona na całym dysku Hermite’a i obu czasach opiera się na przyjętym lokalnym (17), kartach LII–LIII i (176.4). Stary pion pozostaje w podpisanej tożsamości, bez szacowania odrębnej TV. Następny brak: wspólna norma testów z K_q i sumowanie po wszystkich blokach z jednostajnym zapasem; nie zaliczono (188.2).

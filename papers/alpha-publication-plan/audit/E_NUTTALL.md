@@ -241,3 +241,7 @@ Na [1/200,7/25] raportuje się 83/83 komórek, 415 znaków i niezależną kontro
 ### S03 · dwa kolejne odcinki pary α=5/2, m=6
 
 Zgłoszono ponowne wykonanie 50/50 komórek na [11/40,2/5] i 20/20 na [39/100,11/25], łącznie 350/350 znaków. Zakładka tych odcinków to [39/100,2/5]; poprzednia [11/40,7/25], następna [43/100,11/25]. Uwzględniono dodatni ogon sześciu momentów jako przedział, reszty pochodnych do 8 oraz wyznaczniki kongruencji. Nie uruchomiono w tej recenzji dwóch ostatnich zwartych odcinków ani nieskończonego ogona pary.
+
+### S03 · ostatnie dwa zwarte odcinki pary α=5/2, m=6
+
+Zgłoszono odtworzenie 58 i 76 komórek na [43/100,23/40] i [57/100,19/25], wszystkich 670 podpisów rang 1–5. Zakładka [57/100,23/40] zawiera t dla u=1/4; dokładne (303/400)^5<(1/2)^2<(19/25)^5 umieszcza styk u=1/2 wewnątrz ostatniej komórki. Z poprzednimi przedziałami daje to zwarte pokrycie od zera do styku. Sam styk nie rozstrzyga nieograniczonego ogona; minimalność 6 dla pary jeszcze niezaliczona w tym odtworzeniu.

@@ -239,3 +239,7 @@ Dolna karta jest sprzężeniem górnej; orientacje gaussowskie i znak pierwiastk
 ### G03 · pełna macierz przy jawnych wejściach
 
 Raport wiąże dokładne momenty, rzeczywistą parametryzację i rozkład M=M°+ΔM. Przy wejściach fazowych i kontroli pierwszej kolumny z XXIII (23.3) wariacja jest O(exp(−cqb^(13/2))), jądro q^{o(1)}, a pełne rozwinięcie przez Hadamarda ma majorantę geometryczną (j^{j/2}/j!≤e^j), bez dodatkowego kosztu wymiaru p. Daje to det M/det M°=1+o(1) przy odwracalnej M°. Pozostaje pełny zakres i przeniesienie podpisu, a nie kolejny rachunek Fredholma.
+
+### G03 · pokrycie parametrów i punkt kotwiczący
+
+Raport uzasadnia przejście od niezerowości w poszczególnych zakresach do podpisu po jednej ciągłej fizycznej macierzy, bez żądania ciągłości M°. Pokrycie granicy λ=2, ε→0 korzysta z poprzedniego G03/R; dla λ→2, ε→e>0 sprawdzono margines geometrii i obcięcia, ale jednostajne osłony dokładnego przedłużenia z XXXII §§1–3 nie zostały odtworzone niezależnie. XXXII.2 źródłowo ma λ∞<2. Oddzielnie pozostają odziedziczone XVIII–XXV (ścisły znak ogona) i XXVI (λ∞≤1). Całe XL.1 niezaliczone.

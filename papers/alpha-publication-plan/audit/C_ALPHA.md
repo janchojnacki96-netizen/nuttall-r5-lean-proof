@@ -220,3 +220,7 @@ Przy θ w zwartym podprzedziale (0,1) raport otrzymuje η_q/h→0 z jednym pocz�
 ### T06 · ruchomy początek w ostatnim reżimie
 
 Dla θ→1 i δ/ε→∞ raport odtwarza legalność deformacji pełnej theta i dokładną lokalną amplitudę od z_-=-h_*/ε. Przy dokładnej geometrii Σ zachowano człony 2x_j² i −3x_j, z pierwszym prefaktorem f_(9/4) i korektą −3 f_(5/4)/(2qε); reszta wraz z korektą daje f_q−f₀=o(h) na wspólnej rurze. Nie obejmuje wysokich pionów w tym reżimie ani końcowego podpisu (34.2).
+
+### T06 · wysokie piony w ostatnim reżimie
+
+Przy θ→1, δ/ε→∞ raport zachowuje fizyczny x₀=0, dokładną wagę w⁻²ᑫ i regularną konstrukcję G_q. Przy jednej dużej stałej wysokości V ważona całka na obu pionach ma budżet e^(−cqδ); całkowalność wykorzystuje qδ>1, a zaniedbywalność prefaktora qδ≫log q. Nie deformuje się ponownie przez x=0. Wniosek dla tego wejścia, nie automatycznie dla końcowego (34.2).
