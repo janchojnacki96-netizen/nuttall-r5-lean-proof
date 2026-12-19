@@ -171,3 +171,5 @@
 **19 XII, 11:30:** 22/42. G03 i T06 mają pełniejsze rozbicie podciągów, nie komplet wszystkich oszacowań. B01: sumowalna osłona dalekiego ogona przy założonej kontroli dokładnego jądra. S03: pierwsza niezależna kontrola w zerze potwierdza j=1 analitycznie; zgłoszony dodatni znak j=2 wymaga replayu, j=3 nadal nierozstrzygnięty w tej próbie.
 
 **19 XII, 11:50:** 22/42. Odtworzono ścisłe znaki j=1–5 w t=0 dla pełnej theta po 120 całkowaniach przy α=3/2. Nie jest to pokrycie j≤100 ani dodatniego t. T06 zawęża pozostałą kontrolę po rozszerzeniu pasma ilorazów; B01 i A01 nadal warunkowe.
+
+**19 XII, 12:10:** 22/42. S03: w niezależnym odtworzeniu pełna theta po 120 całkowaniach ma właściwe znaki w zerze do j=12 (α=3/2). T06: pięć reżimów po redukcji do większych rang; bez niezależnego domknięcia małych rang na całej półosi. A01, B01 i G03 pozostają warunkowe.
