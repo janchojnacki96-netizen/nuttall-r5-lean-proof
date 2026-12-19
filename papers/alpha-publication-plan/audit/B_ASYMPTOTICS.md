@@ -158,3 +158,11 @@ Dla |ζ|>Kr odtworzono osłonę (EXT-right) przy wejściach geometrycznych CCXLV
 ### A01 · dokładne porównanie lokalnych funkcjonałów
 
 Zmiana CXXII (122.4) zachowuje fizyczny argument, ale zamrożony test musi być g(σ_s q_b w/q_s), razem z pełnym mnożnikiem; zastąpienie przez g(w) wnosi błąd algebraiczny większy niż e^(−cR). Porównanie lokalne przez homologię prostokątów obciąża tylko cztery przesuwane boki. Po zastosowaniu (176.4) do całego podpisanego bloku strata cR pochłania O(q/T²)+o(R), jednolicie w dwóch czasach. Rozkład globalny zawiera niezależnie globalne łączniki i inne karty, w tym niedopuszczalną do odrzucenia grupę końcową. Nie utożsamiać pełnej różnicy z wykładniczą resztą lokalną; następny krok to włączenie tej grupy do (188.2) i kontrola pozostałych kart.
+
+### B01 · bariera pełnego skoku
+
+Dla k_c≤k<1/2 zapis ujemnego cięcia x=−θ/(1−θ)−s daje Y=exp(L(1−θ)^k s^k e^{iπk}). Pierwsze Re Y=0 przypada przy s_bar=[π/(2L(1−θ)^k sin πk)]^{1/k}, a q^(−1/2)≪s_bar≪ε². Pełnej sumy nie wolno przenosić dalej na podstawie osłony XXXVII dla sum skończonych. Istotna przeszkoda: a_j=2^(2^(2^j)), d_j=1 spełniają (91.5) (liczba wag do log a_j≤U ma wzrost O(log log U)); w zmiennej ζ=e^(−Y) suma ζ+Σζ^{a_j} rozbiega się radialnie w każdym dwójkowym pierwiastku jedności, bo późne wyrazy są dodatnie i ich suma rośnie do nieskończoności. Gęstość tych punktów oraz lokalna odwracalność mapowania dają naturalną granicę, nie tylko utratę majoranty. To kontrprzykład dla wymaganego ogólnego przedłużenia, nie dla (249.1). Do ustalonej części (1−η)s_bar skok zachowuje znak orientacji (−1)^(p+1) i kandydacką osłonę przy zapasie nad progiem; dalej brak legalnej tożsamości momentów z kontrolą nowego łącznika.
+
+### A01 · końcówka nie jest błędem
+
+W obu czasach zachowano część końcową i jej mieszany wkład (188.2). Po zadeklarowanych kontrolach kart budżet (12) redukuje się do literalnego pokrycia wszystkich dodatkowych łączników z (37.1)/XC przy tych samych całkowitych p,m; nie zastępują go lokalne osłony.

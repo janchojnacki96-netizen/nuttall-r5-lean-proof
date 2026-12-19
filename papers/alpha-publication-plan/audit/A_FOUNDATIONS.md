@@ -171,3 +171,7 @@ W nakładce koło Mb rozdzielone gałęzie kosztują jądro O((r+s)^(-1)). Kawa�
 ### G03 · styk z zewnętrzną poziomicą przy η
 
 Na η/2≤|w−a|≤2η wykorzystano jedną dokładną poziomicę oraz wspólne normalne odsunięcia. Dolna połowa wynika ze sprzężenia i odwrócenia orientacji. Lokalny ubytek fazy przy brzegu ma osłonę cηb^(35/3); bliskie łuki obsługuje operator przesuniętego jądra Cauchy’ego, rozdzielone przez osłonę odległości i test Schura. Norma bloku jest O_η(1); kolejny audyt musi objąć pary z nieograniczonym radialnym wyjściem i dokładne przycięcia.
+
+### G03 · radialne wyjścia
+
+Recenzja rozdziela warunkowe normy ogon–ogon O(1+|log b|), ogon–zwarta część O(b^−2) i własne współliniowe części przez Hilberta. Anulowanie punktów obcięcia dotyczy pierwszej kolumny i zakłada mały skok. Brak wspólnej normy dla niesąsiednich par zwartych; sama rozłączność nie daje potęgowej separacji.

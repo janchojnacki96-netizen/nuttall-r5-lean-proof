@@ -152,3 +152,7 @@ Przy A(t)<C₀q i δ/ε→∞ zakończenia mają a=2δ+O(ε), b oddzielone od ze
 ### T06 · zastosowanie XX.2/XXIII i dokładny brak przy θ=0
 
 W dowodzie przez sprzeczność jednego C_f′ nie trzeba budować jednego konturu dla wszystkich limitów δ/ε; wolno wybrać kartę po wydzieleniu podciągu, ale wszystkie części jednego rozkładu momentów muszą używać identycznego p,q,t i normalizacji. XX.2 z XXIII.2 wystarcza przy literalnych wejściach do skoku i początku pionu, bez absolutnej dolnej osłony det M°. Kluczowy test pozostały w (11): przy θ=0 oraz δ/ε→∞ trzeba dopasować nieuzupełnioną pełną transformatę XXXIV. Nie można powołać XXI (21.4) z pochodnymi brzegowymi przy α=5/4. Dopiero niezależna kontrola tego przypadku pozwala zaliczyć złożenie (34.2).
+
+### T06 · literalna amplituda w granicy δ/ε→∞, θ=0
+
+Odtworzono dopasowanie (11) dla nieuzupełnionej pełnej transformaty z początkiem w x=0 bez pochodnych brzegowych. Rura h=c_h a i kandydackie ‖f_q−f₀‖/h=O(q^(−1/5) L^(C+1))=o(1) względem geometrii XXI §2. To nie obejmuje θ>0 i nie dowodzi lematu XX.2.

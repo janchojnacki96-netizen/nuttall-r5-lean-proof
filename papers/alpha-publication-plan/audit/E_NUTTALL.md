@@ -173,3 +173,7 @@ Dla α=5/2, m=2 zgłoszono 38 zamkniętych komórek pokrywających wymierne [39/
 ### S03 · pełna theta m=2, odcinek [1/4,1/2]
 
 Raport świeżego rachunku lokalnego dla α=5/2 obejmuje 76 komórek w pięciu segmentach oraz wszystkie j≤5, bez rozwinięcia globalnego poza dyskiem w u. Dla znaku wystarcza ścisła dominacja każdego wiersza po przemnożeniu przez J. Korekta ilościowa: δ_j z raportu to minimum dla wiersza j, nie dla całego bloku. W j=5 nie wolno użyć 0,74^5 jako wspólnego marginesu. Po dodatnim skalowaniu wierszy przez (0,72,0,66,0,64,0,63,0,74) odwrotnościami macierz ma margines >1 na każdym wierszu, stąd poprawna dolna osłona podpisanego wyznacznika przekracza 0,72·0,66·0,64·0,63·0,74/(2,5·10¹¹)² > 2,26·10⁻²⁴. Ta korekta nie zmienia znaku. Do niezależnego odtworzenia pozostaje skrypt i jego osłony analityczne; odcinek >1/2 i górna granica dla pary nie są objęte.
+
+### S03 · nowa osłona dla u≥1/2
+
+Raport s03_a25_m2_u050_100_polytransfer.py (SHA-256 59644a8c3f6e77993f645d9c2ad2abc8fc141748ba258defa9a17fe26dc9721b) używa wielomianów pochodnych pierwszej składowej oraz pełnej reszty względnej <10⁻¹³ dla m=0, j≤5, u≥1/2, następnie przenosi znak na m=2. Przebieg zgłoszono jako CERTIFIED; niezależna kontrola nieukończona. Dodatniość globalna poziomu m=2 wymaga F01 lub dokładnej tożsamości całkowej z kontrolą znaku poza krótkim zakresem Taylora; w osłonie liczbowej sprawdzić czynnik j! lub jawny zapas. Nie utożsamiać odcinkowych marginesów z globalną dodatnią stałą.
