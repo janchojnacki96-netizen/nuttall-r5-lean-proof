@@ -318,3 +318,11 @@ Po dokładnym kasowaniu odcinka rzeczywistego z tym samym wkładem zwycięzcy ra
 ### A01 · kompletność J_other przy wejściach
 
 Raport przypisuje wszystkie fragmenty do podpisanego rozkładu, nie licząc starego U_R samodzielnie ani dwukrotnie części zachowanych. Przy osłonach XC–XCIII i wspólnej klasie testów daje T²⁴‖J_other‖_(H∞)*=o(β²), nie małą TV. Wciąż trzeba przeprowadzić teleskop we wszystkich minorach na wspólnej dziedzinie iloczynowej oraz osobno oszacować interakcje dwóch zachowanych miar.
+
+### A01 · teleskop wszystkich rzędów, warunkowo na wspólnych otoczeniach
+
+Dla łącznie holomorficznego dokładnego jądra i zakresu norm z raportu, rozwinięcie różnicy funkcjonałów tensorowych ma n składników, każdy z co najmniej jednym zachowanym podpisanym J_other. Użycie Hadamarda i n!≥(n/e)^n daje jednostajną sumowalność n(C/√n)^n oraz błąd O(T²⁴η_q), η_q=‖J_other‖_(H∞)*, bez małej TV i bez osobliwości na przekątnej. Nie udowodniono jeszcze pokrycia wszystkich podpisanych homotopii jedną klasą testów i granicy CT¹² dokładnego jądra na ich produktach; pozostaje także interakcja dwóch zachowanych miar.
+
+### B01 · lokalny spadek wspólnego siodła
+
+Modelowy środek V=i jest przesunięty względem dokładnego o O(ρ²), większe od szerokości pasa; po wycentrowaniu w dokładnym siodle słabnięcie w dwóch kierunkach ma osłonę −cqρξ²−cqερ^(1−2k)t². Na brzegu okna r^(−7/20) pierwszy składnik daje stratę r^(3/10−o(1)), większą od raportowanego kosztu amplitudy i jądra, przy dostrojonej wysokości i jednorazowym D_*. To rachunek lokalny: brakuje włączenia ramion do rzeczywistego konturu, zwłaszcza lewego powrotu do X=δ, a pełne EXT nadal otwarte.

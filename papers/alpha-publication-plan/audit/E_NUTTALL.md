@@ -253,3 +253,7 @@ Dla u≥1/2 i y=πe^(4u)>23 niezależny raport odtwarza dokładne testy wielomia
 ### S03 · α=4, r=4: własny certyfikat zamiast pmiddle
 
 Raport uzyskuje ścisły znak wszystkich j≤4 dla pary przy m=0 na całym u=t⁴≥1/5. Dokładna osłona wyrazów mieszanych jest <1/90 osłony pierwszego składnika; elementarne u≤y/32 ma zapas, bo minimum πe^(4u)/u to 4πe>32. Cała półprosta pozwala trzykrotnie zastosować F01 i uzyskać m=3 od t=5^(−1/4), z oboma badanymi stykami. Źródłowy pmiddle.py nie uzyskał nowego PASS (brak python-flint). Nie zaliczono u<1/5 ani całego przykładu (3,0).
+
+### S03 · α=4, r=4: górna osłona przy zerze
+
+Raport odtwarzający certyfikat dla pary m=3 na 0≤u=t⁴≤1/5 zgłasza 134 zamknięte komórki i 536 ścisłych podpisów wszystkich j≤4 (również przy t=0). Trzy momenty liczono z symetryczną osłoną błędu paneli i jednostronną dodatnią osłoną ogona. Styk t=5^(−1/4) znajduje się ściśle w komórce [66/100,67/100], a oba certyfikaty zachowują tam ścisłości. Razem z poprzednim półnieskończonym zakresem daje pokrycie dla górnego świadka m≤3 pary; nie rozstrzyga minimalności ani wartości pełnej theta.

@@ -251,3 +251,7 @@ Literalny warunek 2(λ−1)<2 nie pokrywa λ→2. Raport zastępuje go 2(λ−1)
 ### G03 · ścisły kąt konturu przy dodatnim e
 
 Dla λ→2, ε→e>0 raport uzyskuje c₂,c₄ na właściwych drogach. Przy a=0 wyjście radialne ma zerowy zapas i trzeba odchylić je w lewo, co pozwala zachować ścisłość na odpowiedniej karcie. (30.6) przenosi się tylko na ustalone zwarte fragmenty; daleki ogon wymaga niezależnego rachunku dokładnego (30.7).
+
+### G03 · dokładne (30.7), także na odchylonym wyjściu
+
+Dla ustalonego e>0 i λ→2 użyto dokładnych równań końców J₀=0, J₁=2λ, a nie ich wartości granicznych. Jednostajne rozwinięcie G′=λ/w+O(w⁻²) z ustalonego obwodu, normalizacja w nieskończoności i ograniczoność Re ℓ dają D_q=2(λ−1)log|w|−Re ℓ+O(1/|w|). Przy a=0 graniczny koniec 2i ma M(2i)=1/2−i; na odchylonym wyjściu D_q≤3 log v+C także przy przechodzeniu a_q przez zero. Nie jest to jeszcze zanik ważonej transformaty, który wymaga literalnej osłony XXXII §2 po odchyleniu.

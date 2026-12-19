@@ -232,3 +232,7 @@ Dla k=5/4 raport pokrywa wszystkie reżimy i przenosi znak ciągłością tej sa
 ### T06 · jednostajna kotwica ogonowa
 
 Dla pełnej theta k=5/4 raport buduje jeden dysk, na którym pierwszy składnik wyodrębnia się z niezerowym czynnikiem pozostałej sumy, a lokalna krzywizna spełnia N_s≈πexp(4s^(5/4)). Następnie stosuje indukcję Tody z majorantą dwóch szeregów i zachowanie ścisłych znaków przez całkowanie. Wskazany zakres to p≤q. Do kontroli pozostaje literalna indukcja współczynnikowa (dwa przesunięcia, dodatnia gałąź) oraz porównanie zakresu p/q z (34.2).
+
+### T06 · sprawdzenie dwóch przesunięć majoranty
+
+Przy wejściach N_s≥A_s/2 i współczynnikowej osłonie a₁−1 przez P₀=Kz/(R−z), dodatnia gałąź P=P₀(z+σ/(1−P)) ma nieujemne współczynniki; monotoniczna iteracja jest ograniczona przez 1/2 na mniejszym wspólnym obszarze. Tożsamość P_σ=P_z/(1−P) pozwala ograniczyć b_(j+1) po d_j, a a_(j+1)−1 po dodatkowym d_j; znak następnego τ następuje przed użyciem jego logarytmu. Suma przesunięć <4√(p/N_s), więc C₀>512(1+2K)²/R² wystarcza w p≤q obejmującym (34.2). Odrębnie sprawdzamy dokładny dysk wejściowy dla pełnej theta i przyłączenie do (34.2); nie ma zmiany statusu całego T06.

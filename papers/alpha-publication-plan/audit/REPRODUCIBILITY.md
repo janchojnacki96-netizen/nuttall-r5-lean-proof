@@ -141,3 +141,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 - S03 / para α=5/2, m=6 / u≥1/2: zgłoszone ponowne wykonanie `s03_pair_m6_ge_u05_exact.py` z kodem 0 (wszystkie pięć dokładnych testów), `verify_algebra_seam.py` i kontrola SHA. Raport wymienia pakiet `S03_R_pair_m6_far_20261219.zip` z logami, weryfikatorem i `REPRODUCE.sh`. Jest to ostatni odcinek w audycie tego przykładu; wpis nie jest publikacją archiwum.
 
 - S03 / α=4, r=4 / para od u=1/5: w raporcie `verify_alpha4_pmiddle_exact.py` i oba testy niezależne odtworzone z czystego archiwum `S03_R_alpha4_pmiddle_20261219.zip`, SHA zgodne. Źródłowego `rank/pmiddle.py` nie uruchomiono z powodu braku python-flint; zamiennik wymierny sprawdza konkretną parę przy α=4, a nie historyczny test parametryczny.
+
+- S03 / α=4, r=4 / para m=3 na 0≤u≤1/5: raport zgłasza uruchomienie niezależnego `verify_pair_alpha4_near.py` (kod 0, 27,75 s, 134/134 komórek, 536/536 podpisów). Pakiet `S03_R_alpha4_near_m3_cert_20261219.zip` ma skrypt, log, kontroler logu i SHA; `bash REPRODUCE.sh` z mpmath 1.3.0. Wpis nie oznacza dołączenia ZIP do PR ani uruchomienia historycznego FLINT.
