@@ -281,3 +281,7 @@ Sprawdzano T₁₀₀,₁₁₉[pełna theta](7/128)<0. Rachunek w 200 i 320 cyf
 ## 19 grudnia, 09:50 CET — S03, ścisły dolny świadek pełnej theta
 
 Dla α=3/2,r=100: T₁₀₀,₁₁₉[Φ(t^(3/2))](7/128)<−10^(−4943). Przy F01 jest to m_pełna(100)≥120. W niezależnej od archiwalnych momentów reprodukcji uzyskano 119 momentów i 80 pochodnych; użyto 32 paneli Clenshawa–Curtisa, analitycznej i kierunkowej kontroli obu rzeczywistych ogonów oraz 1200 próbek Cauchy’ego z kontrolą aliasingu dla pochodnych. Po stałej dolnotrójkątnej kongruencji walidator sprawdził całkowitoliczbowo margines każdego wiersza >399/400. Wtedy Gershgorin na wszystkich początkowych blokach po przemnożeniu wierszy przez docelowe znaki daje żądane znaki 1…99 i przeciwny znak przy 100. Sprawdzono również dolną osłonę modułu samego wyznacznika. Koordynator niezależnie uruchomił kontrolę osłon i dokładny walidator na zapisanych przedziałach. Otwarty górny świadek m=120 pełnej oraz dolny/górny pary m=200/201.
+
+## 19 grudnia, 10:10 CET — S03, dolny świadek pary
+
+Dla α=3/2,r=100,m=200,t=0: T₁₀₀,₂₀₀[Φ₁₂(t^(3/2))](0)<−10^(−22689). Podstawienie t=s² daje 199 potrzebnych momentów M₂,…,M₂₀₀, z osobnymi całkami obu składników i dwoma kierunkowymi ogonami. W 10 pierwszych panelach pierwotnie brakowało M₂₀₀, co uzupełnia niezależny rachunek tych samych paneli. Dokładna kongruencja i dominacja >999/1000 we wszystkich 100 wierszach zostały ponownie sprawdzone na zapisanych przedziałach; z F01 wynika m_para≥201. Brak górnych świadectw dla m_para=201 i m_pełna=120.

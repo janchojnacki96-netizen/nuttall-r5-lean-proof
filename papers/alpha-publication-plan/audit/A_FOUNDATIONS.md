@@ -279,3 +279,7 @@ Dla ustalonego całkowitego k≥2, ε→e>0 i λ∞≤1 otrzymano w stałych zwa
 ## 19 grudnia, 09:50 CET — G03, człony brzegowe w narożniku
 
 XXVI: przy n=⌊γq⌋ znoszą się człony w x=0; jeden krąg Cauchy’ego osłania pochodne do n. Na skończonej drodze, przy γ<r_*c₀/10 i u_*<γ log(10)/2, po normalizacji całkowita suma brzegowa i reszta są O(e^(−cq)), niezależnie od δ/ε. Przesłanki zależne od zwartej drogi nie obejmują wyjścia v≥V. Oddzielne prace: główna amplituda (21), a potem (26.4) na wyjściach.
+
+## 19 grudnia, 10:10 CET — G03, główna całka w narożniku
+
+Dla (λ,ε)→(1,0) w skończonej drodze dokładne siodło fazy H_L, osłona lewego ramienia i prawa deformacja dają w oknie (qε)^(−2/5) mnożnik Gaussa oraz wspólną względną osłonę O((qε)^(−1/5)) dla górnej i dolnej drogi. Poza oknem strata rzędu exp(−c(qε)^(1/5)). Przy ε≥1/(kL) jest to O(q^(−1/5)(log q)^(1/5)); nie trzeba warunku na stosunek δ/ε. Nie obejmuje (26.4) na wyjściach ani całej niezerowości.

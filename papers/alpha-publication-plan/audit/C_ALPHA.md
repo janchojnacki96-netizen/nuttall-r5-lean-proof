@@ -260,3 +260,7 @@ Na obu lokalnych dyskach dokładny skok E(s)n(s)=0 pozwala podstawić [n(w)−n(
 ## 19 grudnia, 09:50 CET — T06, norma małego skoku
 
 W skończonym problemie przy przyjętych osłonach geometrii i skoku (20.4), wystarcza ||C₋||≤Cρ^(−2), ponieważ ρ^(−2)E_q→0. Problem jednorodny z hipotetycznego wektora zerowego macierzy sprowadza się do kontrakcji w L²; logarytmy przy otwartych końcach są tam dopuszczalne. Dopiero po wykluczeniu wektora zerowego rozwiązanie znormalizowane daje ||R₋−I||₂=O(ρ^(−2)E_q), a Hölder ||R₋E||₁≤C(E_q+ρ^(−2)E_q²). Nie stosowano (34.2) jako założenia. Trwa kontrola dokładnej identyczności macierzy i aktualizacji o zewnętrzną miarę.
+
+## 19 grudnia, 10:10 CET — T06, literalna aktualizacja
+
+Dla θ→1, δ/ε→∞ zachowano dokładną identyfikację fizycznego Hankla z pełną macierzą momentów po diagonalnej kongruencji, na tym samym początku x₀=0. Dodanie dwóch odciętych pionów do M° prowadzi do dokładnego szeregu minory × miara. Przy (34.4), osłonie XXIII.2 i niesingularności M°, Hadamard daje iloraz det M_full / det M° =1+O(exp(−cqδ)) jednostajnie w p. To przenosi niezerowość na prawdziwą macierz w tym reżimie. Tym samym nie ustala znaku bez przeniesienia od kotwicy po rzeczywistej ciągłej rodzinie p,q.

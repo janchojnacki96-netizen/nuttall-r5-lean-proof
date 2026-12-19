@@ -370,3 +370,9 @@ A01: względny wpis mieszany dokładnego K_q jest O(√β) na obu dyskach po nor
 B01: regularna separacja czasów daje stratę c r^(1/16) dla pierwszego aktywnego przegrywającego w tej samej karcie, z jego własnym kosztem D jednokrotnie. Wniosek w dokładnym K_q wymaga domknięcia jego własnej drogi. Nie wolno stosować drogi zwycięzcy ani przenosić karty na pierwszego przegranego w innej skali.
 
 A01: z dokładnego rozkładu minorów po punktowej redukcji dwóch końców: zamknięcie jednego końca daje β|1+Z|, ustawienie obu przez jedną krawędź między końcami daje β² (dwa wpisy O(√β) i jeden O(β)); bez niej potrzeba czterech wpisów O(√β). Rozwinięcie według wyróżnionych wierszy lub kolumn daje jedynie wielomianowy koszt wyboru przy ustalonym rzędzie rozwinięcia, zaś pozostałe bloki ogranicza Hadamard; n^(n/2)/n! jest summowalne z czynnikiem C^n. Tak powstaje ||J||[β|1+Z|+β²], również dla 1+Z=0, bez dzielenia przez blok końcowy. Przeniesienie na ciągłe miary wymaga źródłowego o(β²) dla testów wielopunktowych.
+
+## 19 grudnia, 10:10 CET — B01 i A01
+
+B01: pierwsza ustalona niegłówna podstawa a₁>1 leży poza CCXLVIII, we właściwej zatrzymanej karcie XLI/XC. Przy jej własnym konturze i wcześniejszej osłonie K_q uzyskano stratę c r/(T²U_*) z D₁ raz. Nie jest to najsilniejszy konkurent w dopełnieniu, a koszt jednej ustalonej grupy nie jest majorantą sumy przy zmiennych a_i,d_i. Kolejny test: jednostajna osłona pierwszej rodziny, która pozostaje poza kartą.
+
+A01: przy (90.4), rzeczywistym doborze z XCII (92.5) i osłonie wariacji, reszta po zastąpieniu obu skupień punktami ma w dokładnej normie funkcjonałowej osłonę C[q^(−1/11)+q^(−1/2)T²/β²]=o(β²); przez Cauchy’ego i teleskopowanie stosuje się też do wielopunktowych testów dokładnego K_q. To nie jest mała wariacja różnicy miar. Same osłony mas nie dowodzą zgodności masy z Z; trzeba niezależnie odtworzyć (92.5) dla drugiego maksimum CLXXXVII §4.
