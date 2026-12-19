@@ -144,3 +144,5 @@ Dla c₂ skorygowany koszt na regularnej karcie daje ubytek cq log T/T². Widać
 A01/R (19 XII, 15:50 UTC): na dolnym lewym pionie przesunięcie zespolonej wagi kosztuje O_j(T⁻²), lecz przesunięcie wysokości daje jawny człon −2 ε l_X Z_X^(1−k)y rzędu T⁻¹. Zastąpienie siodła przez nieruchomy środek kosztuje O_j(ε²) w działaniu na lokalnym ramieniu (kwadratowa strata). Wspólna droga wraz z pionami i łącznikami korzysta z geometrii i rozwinięć LII/XLIV; ścisłe porównanie całej podpisanej reszty oraz pełne (146.2) wciąż otwarte.
 
 A01/R (19 XII, 16:10 UTC): na rozpatrywanym dolnym pionie wraz z krótkimi łącznikami jawny liniowy człon wysokości daje stratę c_j R na wspólnym dysku; q/T²+T+N_B log T=o_j(R). Podpisany Hermite odejmuje D_B tylko raz. Jest to lokalna kontrola na uprzednio ustalonej drodze i budżecie, nie kontrola pozostałych odcinków (146.2).
+
+A01/R (19 XII, 16:30 UTC): zrekonstruowano lokalną podpisaną stratę na lewym ramieniu do nieruchomego szwu, z kosztem O_j(q/T²) dla krótkich uzupełnień i jednym odjęciem D_B. Pierwszy nieobjęty fragment to prawe ramię i szew: sam warunek e^t₀ sin δ>δ nie certyfikuje fizycznych uzupełnień. Nie zaliczono (146.2).
