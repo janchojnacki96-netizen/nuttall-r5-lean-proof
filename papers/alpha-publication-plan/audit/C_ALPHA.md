@@ -196,3 +196,7 @@ Stopień p: wektor współczynników monicznego P_p wyznacza odwracalna dokładn
 ### T06 · podpis fizycznego wyznacznika
 
 Dla ustalonych całkowitych p,q znak wzorcowy jest w t_c(q) z A(t_c)=C₀q. Do każdego badanego t prowadzi droga ciągłości tego samego T_{p,2q}(t), również do t=0. Jeśli wcześniejsze osłony wykluczają zero w całym odcinku, znak nie może się zmienić. Nie potrzeba ciągłej rodziny pomocniczych M° ani osobnego podpisu dla modeli z różnymi początkami transformaty. Przesłanka niezerowości nadal zależy od analitycznej osłony wszystkich reżimów.
+
+### T06 · analityczne wejście przy θ→1 i δ/ε→0
+
+Raport odtwarza amplitudę z błędem O(q^(-1/5)(log q)^B) i znormalizowaną wariację obu pełnych pionów ≤exp(−cqε). Na poziomej deformacji pozostawia w wykładniku dwa tłumiki: v/(1+s₊) i e^s. Z podziału s₊≥(log v)/2 albo mniej wynika ich dolna osłona c√v+ce^s. Po dodaniu pionowego łącznika, pełnej normalizacji |w|^(−2q) i osłonie fazy z (34.4) zostaje czynnik v^(−2qδ); jego całka jest skończona i pokrywa pełną resztę, gdy qδ→∞. Wymaga dokładnych danych geometrycznych K, G_q i XXIII, a stałe wybiera się w kolejności V, M₀, q. Nie zalicza pozostałych reżimów, w szczególności θ→0.

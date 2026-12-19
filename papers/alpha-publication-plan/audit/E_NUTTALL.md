@@ -217,3 +217,7 @@ Raport statycznej kontroli: 50 plików, 287 komórek dla pary, 139 dla pełnej s
 ### S03 · ponowne obliczenie dolnych świadków
 
 Raport ponownego wykonania dwóch świadków z nowo obliczonymi momentami oraz osobnym skryptem kontrolnym. Dla pary m=5 t=10⁻²⁰ otrzymano T_(5,5)≈−1,95924·10⁻⁵; niezależny mechanizm graniczny używa g^(8)=−P''' i dodatniego kofaktora rzędu 4. Dla pełnej sumy m=1 u=1/50 bezpośrednia osłona całki daje G₁∈(1,2155;1,2455) i B+C G₁<0. Czynnik w⁻¹⁵ jest dodatni: suma indeksów wierszy i kolumn to 20, minus pięć wspólnych czynników w. F01 wyklucza wcześniejsze poziomy przez zachowanie słabego znaku; nie jest niezbędny do rachunku samych znaków. Pozostają niezależne kontrole certyfikatów górnych.
+
+### S03 · pełna suma α=5/2, m=2, lokalny certyfikat przy zerze
+
+Zgłoszone odtworzenie rang 1–5 na [0,1/25], po naprawie przedziału momentów w teście j≤4: z 0≤ogon≤U trzeba dodać [0,U], nie sam punkt U. Poprawiony przebieg zachował dodatni margines j=2 >0,00111960. Rozwinięcie g=M₂−M₁t+a₀t²/2+a₂t⁷/42+O(t¹²), a₀>0>a₂, daje T₄(0)=0 i T₄(t)/t→−120a₀³a₂>0. Dwa zgłoszone budżety Cauchy’ego mają podane rzędy wielkości (około 1,025·10⁻³⁷ i 1,495·10⁻¹³). To jest tylko lokalny górny certyfikat pełnej sumy; pozostałe przedziały oraz para m=6 wymagają osobnego odtworzenia.

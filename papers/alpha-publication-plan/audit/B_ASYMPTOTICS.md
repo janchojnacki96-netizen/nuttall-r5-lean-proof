@@ -246,3 +246,11 @@ Przy zachowaniu pełnej fazy i osłonie całki z modułu na drodze przy A raport
 ### A01 · prawy łącznik U_R
 
 Dokładna normalizacja i podpis zachowują własny koszt −D_B z (176.4). Duże dodatnie t_B przy wysokości poniżej P dają tłumienie tylko na części łącznika. Brakuje nierówności (12), tj. ścisłego zapasu wysokości całego łącznika po odjęciu kosztu bloku we wspólnym oknie obu czasów. Luka na siodle nie zastępuje tej osłony; cały J_other nadal niezaliczony.
+
+### B01 · rozdzielenie geometrii i dokładnej osłony lewej strony
+
+Przy progu analizowanym w B01 promień T⁻¹⁰ dysków Airy’ego mieści się w dwustronnej rurze h∼εS, podobnie brzegi soczewki. Dokładna amplituda dla pierwszej wagi jest holomorficzna koło K, bez interferencji cięcia pomocniczego G; nie przenosi to jednak normy z prawej strony. Brakującą przesłanką jest względny błąd Cq^(-1/5)T²S⁻²+exp(−cqεS²) z tym samym składnikiem interpolacyjnym na całej rurze. Taka osłona podzielona przez h nadal dąży do zera.
+
+### A01 · próg utraty osłony i kandydackie nowe zejście
+
+Dla bloków z siodłem na prawo od U_R skalarna wysokość starego łącznika może przekroczyć budżet po uwzględnieniu −D_B. Kandydat: zachować wysokość P+H dla skończonego rozdzielonego bloku do punktu e^(t_B)=2a_θ, następnie zejść do P−δ₀. Przy e^(t_B)=2a_θ pochodna głównej wysokości po y wynosi −2a_θ(1−sin y); koszt zejścia przy dolnym końcu jest O(δ₀³), do opłacenia z luki bloku. Analityczna dopuszczalność dla skończonej wagi nie wystarcza do homologii i zamrożenia na stykach, przy tym samym rzędzie i we wspólnym budżecie obu czasów. Nie jest to kontrprzykład dla tezy A01.

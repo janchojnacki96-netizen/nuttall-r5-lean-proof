@@ -215,3 +215,7 @@ Rozłączny podział na stałą liczbę rodzin, z podkartami I potraktowanymi ł
 ### G03 · rachunek małego skoku
 
 Przy obu kartach Airy’ego osłony to K_q/(qb²⁴) na okręgach oraz K_q exp(−cqχ_q b¹⁸) na soczewce i krótkich wyjściach. Iloczyn z O(b⁻²) jest o(1) przy źródłowych skalach b,χ i K_q=q^{o(1)}. Pierwsza niezweryfikowana przesłanka to holomorficzne (31.2) na poszerzonej rurze z niezerową dokładną amplitudą i kontrolą jej pochodnej logarytmicznej. Dla ogonów (31.3) daje L¹, nie L∞ skoku; odcięte momenty aktualizuje się osobno.
+
+### G03 · poszerzona rura dla k=1
+
+Z (39.9) i deformacji XL §2 raport otrzymuje względny błąd O((qε)^(-1/5)) na rurze o szerokości porównywalnej z b⁶ dla obu sprzężonych końców. Przy tej przesłance niezerowość wynika z błędu <1/2, a Cauchy na dysku promienia cb⁶ daje błąd pochodnej logarytmicznej O(b⁻⁶(qε)^(-1/5))=o(1). Wniosek nie uogólnia automatycznie odcinka łączącego na k≥2 i nie zastępuje kontroli pełnej miary resztowej z dokładnym jądrem.

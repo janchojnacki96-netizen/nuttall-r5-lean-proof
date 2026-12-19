@@ -123,3 +123,5 @@ Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak f
 - S03 / manifest α=5/2, r=5: raport `s03_validate_complete_manifest.py` i log statyczny: zgodność SHA-256 i rozmiarów 50 plików, 287 komórek pary i 139 pełnego jądra, oba logi ogonów i świadków. Bez ponownego uruchomienia samych certyfikatów. Następne: oddzielne potwierdzenie dolnych świadków i pełnego łańcucha osłon.
 
 - S03 / dwa dolne świadki α=5/2 r=5: zgłoszono ponowne obliczenie `s03_pair_m6_moments_hi.py`, przebieg `s03_S03_lower_witnesses.py` i kontrolę `independent_lower_recheck.py`, pakiet `S03_R_two_lower_witnesses_independent.zip`. Raport trzech wykonań i ośmiu sum plików; górne certyfikaty nie były w tym kroku uruchamiane.
+
+- S03 / pełna suma α=5/2, m=2 / [0,1/25]: raport wykonania pakietu `S03_R_full_m2_origin_audit.zip`; kluczowa korekta `a25_two_direct_j1to4_tail_corrected.py`, osobne `independent_analytic_boundary_check.py` i `verify_rank5_structure.py`; `REPRODUCE.sh`. Podano pozytywne logi po korekcie ogona momentów. Weryfikacja całej półosi ani obu górnych certyfikatów nie wynika z tego przebiegu.
