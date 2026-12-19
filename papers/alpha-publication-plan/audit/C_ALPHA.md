@@ -276,3 +276,5 @@ Dla δ/2≤ε≤2δ źródłowy algorytm J₀,J₁→A→K→Σ daje wspólny ko
 ## 19 grudnia, 11:10 CET — T06, reżim δ/ε→0
 
 Przy δL→∞ literalna deformacja pełnej theta z tym samym x₀=−M₀ zachowuje gałąź 5/4. Na pionie początkowym pracuje −qaM₀, a na odcinku poziomym −cqε√v; wspólna TV zewnętrzna jest ≤exp(−cqε), mimo zaniku δ/ε. Na części skończonej η_q=o(h_q) wynika z wejścia siodłowego i a≈ε≳1/L. Stąd warunkowo względem XX.2, XXIII i (34.4) niezerowość dokładnej macierzy w tej klasie. Do osobnej kontroli pełne zestawienie klas, w tym δL ograniczone i skończone granice stosunku poza [1/2,2].
+
+**G03/T06/R, 19 XII, 11:30.** Dla G03 pierwszy dodatkowy podciąg wymagający niezależnej kontroli to 2η<p/q≤1−σ i ε→0 (XXI (21.4), XXI §4 i obcięcie XXIV). W T06 zaprzeczenie egzystencjalnej (34.2) pozwala wybrać δ log q→∞; nie trzeba pokrywać ograniczonego δ log q dla z góry narzuconej stałej. Nadal należy odtworzyć jednoczesną osłonę w tubie i zewnętrzną normę wariacji dla δ/ε w dowolnym ustalonym zwartym podprzedziale (0,∞), bez zmiany fizycznych p,q.

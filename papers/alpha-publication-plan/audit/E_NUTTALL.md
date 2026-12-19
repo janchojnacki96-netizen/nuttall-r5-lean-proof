@@ -297,3 +297,5 @@ Przebieg zgłosił początek raportu o wszystkich 100 znakach w t=0 oraz na kró
 ## 19 grudnia, 11:10 CET — S03, kontynuacja po limicie
 
 Poprzednia rozmowa pokazała komunikat o maksymalnej długości i nie zachowała kompletnego raportu górnego. W tym samym projekcie uruchomiono pojedynczą kontynuację toru E z przekazaniem dwóch już sprawdzonych dolnych świadków, przypiętego źródła i otwartych certyfikatów. Pierwsze zadanie zawężono do literalnego punktu t=0 dla pełnej theta m=120, bez przypisywania znaku pozostałym komórkom ani grodzenia całej półosi. Poprzednią rozmowę pozostawiono jako archiwum.
+
+**S03/R, 19 XII, 11:30.** W t=0, α=3/2, pełna theta m=120: parzystość Φ daje dokładne zera pochodnych f, gdy rząd nie jest wielokrotnością 3. Znak j=1 wynika z dodatniości składników. Dla j=2 kryterium to 119 J_119²>118 J_118 J_120. Próba przedziałowa toru E zgłosiła iloraz [1.00333313,1.01039703], lecz nie rozstrzygnęła j=3; log nie był jeszcze odtworzony przez koordynatora. To nie jest górny certyfikat.
