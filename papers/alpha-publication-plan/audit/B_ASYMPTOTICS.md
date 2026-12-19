@@ -418,3 +418,6 @@ Dla powoli malejącej ρ_i=T^−o(1), na proponowanym łączniku i wysokiej czę
 
 ### 19 XII 14:50 CET — B01/R, zewnętrzny szew przy X₀=δ_i
 Użycie jednego zewnętrznego konturu A=1/(2δ_i) na całym powrocie, włącznie z odwróconym odcinkiem [2δ_i,δ_i], daje warunkową stratę ≳(r/T)(E+ρ_i^{1−2k}) względem własnej podpisanej wysokości. To wymaga literalnej homologii i mieszanych osłon K_q; koszt D_i wchodzi raz, ogon pionu pozostaje całkowalny z czynnikiem |w|⁻²ᵠˢ. Nie uwzględnia jeszcze pełnego zewnętrznego ogona po wszystkich grupach.
+
+### 19 XII 15:10 CET — B01/R: rzeczywisty ogon i prawy transfer
+Po zaakceptowaniu literalnych osłon (217.1) oraz XXXV (35.3) pierwotny rzeczywisty ogon sumuje się z osłoną exp(−cr) bez osobnego ponownego odjęcia D_i. Ten krok nie deformuje nieskończonej sumy. Niepokryty pozostaje prawy zespolony styk: zachowanie znaku cosinusa i wspólnej homologii dokładnego jądra przy zastąpieniu (212.2) pierwotną sumą.

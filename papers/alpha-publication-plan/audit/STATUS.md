@@ -191,3 +191,6 @@ Częściowe: G03 zakotwiczono na ogonie (ten sam poziom całkowania), T06 rozlic
 
 ### 19 XII 14:50 CET — nadal 22/42 VERIFIED
 G03: izolowana osłona poziomego łącznika rozliczona na źródłowych wejściach. T06: audyt dopasowania Airy’ego na pełnym okręgu pod jawnymi przesłankami. B01: warunkowy zewnętrzny szew, nie cały EXT. A01: dokładne anulowanie skoku w mieszanym teście na jednym wyjściu, nie cała jednostajność transportu. S03: niezależnie odtworzony zakres do 1/256; w toku odbiór i odtworzenie nowych komórek, bez awansu statusu.
+
+### 19 XII 15:10 CET — 22/42 VERIFIED, przedział S03 znacząco wydłużony
+Niezależnie odtworzono siedem kolejnych domkniętych komórek [1/256,1/32]. Razem z poprzednimi świadectwami dodatniość wszystkich 100 podpisanych wyznaczników pełnej theta α=3/2 po 120 całkowaniach jest potwierdzona na [0,1/32]. Bez twierdzenia o całej półosi. G03, B01, A01 i T06 zachowują dotychczasowe statusy; przybyły kontrole lokalne, nie całe dowody.

@@ -304,3 +304,8 @@ T06: w dokładnej karcie Airy’ego (ζ) brzegi ζ=−x±i√3ρ_q/2 łączą si
 G03: kontrola łącznika w reżimie ρ=π−arg w→0 daje znormalizowany wkład O(exp(−cqh)) po zachowaniu dokładnego Q_L oraz Gaussowskiego prefaktora. Jest warunkowa na (39.9) i lokalnej geometrii XXXIX; osłony Szegő na sąsiednich kartach XL §3 pozostają do osobnej kontroli.
 
 T06: na |L_{A,q}|=ρ_q Airy ma względną resztę O((qρ_q^{3/2})⁻¹), a złożona koniugacja kosztuje O(ρ_q⁻¹ᐟ²) po dokładnym skasowaniu potęg q przed normowaniem. Drugi skok daje O(ρ_q⁻¹ᐟ² exp(−cqχ_qρ_q^{3/2})) pod warunkiem osłony całego ruchomego klina, nie tylko kierunku stycznego. Badamy przeniesienie na literalny wyznacznik (34.2); nie awansuje całej tezy.
+
+### 19 XII 15:10 CET — G03/R i T06/R
+G03: zakładki jednego ramienia korzystają z tego samego czynnika Szegő; porównanie gałęzi górnej i dolnej nie wymaga logarytmu przez ujemną oś. Osłona wielomianowa b^−C jest warunkowa na normie dokładnej amplitudy na pełnej rurze b^6. Sama norma na łuku nie daje jednostajnej pochodnej Cauchy’ego; weryfikujemy źródło tej przesłanki.
+
+T06: mała norma skoku wraz z właściwą klasą L² wiersza i brakiem residuów daje nieosobliwość M°, a nie od razu M_full. Algebra tożsamości aktualizacji i identyfikacja fizycznego wyznacznika na tym samym m,p są rozliczone bez odwołania do (34.2). Dalsza implikacja potrzebuje mieszanego oszacowania K_q na całych zewnętrznych drogach, zwłaszcza na końcach odcięcia, ścisłej reprezentacji zdeformowanych momentów i małej wariacji. Ciągłość i kotwica dodatnia są potrzebne dopiero do znaku.

@@ -301,3 +301,6 @@ Przy wspólnej, już odwracalnej M° i mieszanych osłonach na wspólnych powię
 
 ### 19 XII 14:50 CET — A01/R, jedna mieszana para przy wyjściu
 Przy jednej zmiennej końcowej i jednej prawej pierwsza kolumna trójkątnego skoku jest niezmieniona; postać wielomianowa testu usuwa pozorną przeszkodę holomorficzności na wyjściu, w ustalonym etapie j i poza głównym łukiem. Zachowano fizyczny mnożnik (122.4). Nadal potrzebna osobna jednostajna osłona wzrostu na brzegu używanym w (146.2), nie wynika ona z samego anulowania.
+
+### 19 XII 15:10 CET — A01/R: obwiednia testu na brzegu, ustalony j
+Dla jednej zmiennej końcowej i jednej prawej wzrost testu to co najwyżej O_j(log T) w logarytmie; po uwzględnieniu zapasów ścisłej przewagi i deformacji dostajemy po podzieleniu przez β² osłonę exp(−(δ_j+c_side,j)R+o_j(R)). Wniosek jest warunkowy na (23.3) na obu powiększonych domenach i na źródłowym (146.2). Nie stwierdzono dodatniego zapasu wspólnego dla wszystkich j; potrzebny jest porządek schodkowy progów.
