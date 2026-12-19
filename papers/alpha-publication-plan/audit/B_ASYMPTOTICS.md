@@ -421,3 +421,6 @@ Użycie jednego zewnętrznego konturu A=1/(2δ_i) na całym powrocie, włącznie
 
 ### 19 XII 15:10 CET — B01/R: rzeczywisty ogon i prawy transfer
 Po zaakceptowaniu literalnych osłon (217.1) oraz XXXV (35.3) pierwotny rzeczywisty ogon sumuje się z osłoną exp(−cr) bez osobnego ponownego odjęcia D_i. Ten krok nie deformuje nieskończonej sumy. Niepokryty pozostaje prawy zespolony styk: zachowanie znaku cosinusa i wspólnej homologii dokładnego jądra przy zastąpieniu (212.2) pierwotną sumą.
+
+### 19 XII 15:30 CET — B01/R, prawy transfer
+Przy dotychczasowych przesłankach konturowych (i ścisłym cosinusie aż do punktu przełączenia) na |A_iY|=rT^4 można przejść z (212.2) na pierwotną podpisaną sumę bez nowego odcinka. Prawy koszt zaniku jest sumowalny, D_i występuje tylko raz. Nie obejmuje to grup zatrzymanych ani poprawki od interpolacji rzeczywistej perturbacji M−M°. W kolejnym kroku niezależnie sprawdzamy możliwy komutator na ruchomym obcięciu.

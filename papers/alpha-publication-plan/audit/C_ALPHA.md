@@ -309,3 +309,8 @@ T06: na |L_{A,q}|=ρ_q Airy ma względną resztę O((qρ_q^{3/2})⁻¹), a zło�
 G03: zakładki jednego ramienia korzystają z tego samego czynnika Szegő; porównanie gałęzi górnej i dolnej nie wymaga logarytmu przez ujemną oś. Osłona wielomianowa b^−C jest warunkowa na normie dokładnej amplitudy na pełnej rurze b^6. Sama norma na łuku nie daje jednostajnej pochodnej Cauchy’ego; weryfikujemy źródło tej przesłanki.
 
 T06: mała norma skoku wraz z właściwą klasą L² wiersza i brakiem residuów daje nieosobliwość M°, a nie od razu M_full. Algebra tożsamości aktualizacji i identyfikacja fizycznego wyznacznika na tym samym m,p są rozliczone bez odwołania do (34.2). Dalsza implikacja potrzebuje mieszanego oszacowania K_q na całych zewnętrznych drogach, zwłaszcza na końcach odcięcia, ścisłej reprezentacji zdeformowanych momentów i małej wariacji. Ciągłość i kotwica dodatnia są potrzebne dopiero do znaku.
+
+### 19 XII 15:30 CET — G03/R i T06/R
+G03: z przesunięcia siodła i końców łącznika o O(b^6), zapasu fazy (40.5) i ponownego centrowania wynika kandydat na jednostajną normę H∞ na rurze; Cauchy na mniejszej rurze daje błąd pochodnej O(b^−6(qε)^−1/5)=o(1) przy stosowanych ograniczeniach. To pozostaje lokalną implikacją, nie samodzielnym domknięciem XL.1.
+
+T06: tożsamość E_q(s)n(s)=0 zastępuje groźny iloraz Cauchy’ego ograniczonym ilorazem różnicowym i pozwala kontrolować pochodną, przekątną oraz pary końców odcięcia w tej samej aktualizacji. Odtworzenie zależy od normy skoku i dokładnego modelu Szegő. Całe przejście do pełnej macierzy nadal wymaga małej wariacji na zewnętrznych pionach (XXXIV).

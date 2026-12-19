@@ -194,3 +194,6 @@ G03: izolowana osłona poziomego łącznika rozliczona na źródłowych wejścia
 
 ### 19 XII 15:10 CET — 22/42 VERIFIED, przedział S03 znacząco wydłużony
 Niezależnie odtworzono siedem kolejnych domkniętych komórek [1/256,1/32]. Razem z poprzednimi świadectwami dodatniość wszystkich 100 podpisanych wyznaczników pełnej theta α=3/2 po 120 całkowaniach jest potwierdzona na [0,1/32]. Bez twierdzenia o całej półosi. G03, B01, A01 i T06 zachowują dotychczasowe statusy; przybyły kontrole lokalne, nie całe dowody.
+
+### 19 XII 15:30 CET — 22/42 VERIFIED; A01: konkretna luka w identyfikacji błędu (146.2)
+Nie zmieniać statusu całej tezy. W S03 nadal niezależnie odtworzono [0,1/32]; następne komórki pozostają w toku i bez zaliczenia. W T06 rozliczono lokalne końce odcięcia przy przyjętych wcześniejszych normach, w B01 prawy transfer zależy od dokładnej homologii, a w G03 norma na rurze od źródłowego zapasu fazy.

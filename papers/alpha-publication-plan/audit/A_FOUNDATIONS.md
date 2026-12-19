@@ -304,3 +304,6 @@ Przy jednej zmiennej końcowej i jednej prawej pierwsza kolumna trójkątnego sk
 
 ### 19 XII 15:10 CET — A01/R: obwiednia testu na brzegu, ustalony j
 Dla jednej zmiennej końcowej i jednej prawej wzrost testu to co najwyżej O_j(log T) w logarytmie; po uwzględnieniu zapasów ścisłej przewagi i deformacji dostajemy po podzieleniu przez β² osłonę exp(−(δ_j+c_side,j)R+o_j(R)). Wniosek jest warunkowy na (23.3) na obu powiększonych domenach i na źródłowym (146.2). Nie stwierdzono dodatniego zapasu wspólnego dla wszystkich j; potrzebny jest porządek schodkowy progów.
+
+### 19 XII 15:30 CET — A01/R, zakres (146.2) po kontroli źródła
+Stały etap i holomorficzność testu nie gwarantują identyfikacji fizycznych pochodnych po rozcięciu drogi. (176.4) szacuje całą podpisaną dyferencję holomorficzną; wypisany w GAPS komutator bez dodatkowej homologii pozostawia otwarty przypadek d≥1. W modelu d=0 konkretny komutator znika. Nie używać wyników warunkowych z tego toru jako domknięcia A01.
