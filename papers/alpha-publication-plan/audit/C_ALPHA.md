@@ -244,3 +244,7 @@ Dla s≥1 i z=5s^(1/4)(t−s) główna gałąź potęgi jest legalna w |z|≤1/4
 ### T06 · ścisła kotwica tej samej macierzy
 
 Skalowanie lokalnego argumentu jest dodatnie i nie zmienia podpisu. Wyznacznik mieszany z j−1 wierszami pochodnych w u i wierszem wartości w v>u ma ścisły podpis z własności Czebyszewa. Po scałkowaniu ostatniego wiersza jego przesunięcie na początek i zmiana znaków pozostałych wierszy wzajemnie się znoszą. Indukcja przez 2q całkowań daje ścisły znak wszystkich j≤p≤q bez nowej stałej. Zapis fizycznych wpisów jako momentów z (2q−i−j−1)! zachowuje znak: czynniki (−1)^(i+j) w wierszach i kolumnach mają iloczyn 1. Dodatniość w kotwicy A(s_q)=C₀q dotyczy zatem tej samej macierzy (34.2), nie jej modelu. Niezerowość poza ogonem pozostaje odrębna.
+
+### T06 · złożenie niezerowości i pierwsze wejście XXIII
+
+Pokrycie przez podciągi i budżet operatorowy dają niezerowość modelu oraz fizycznej macierzy warunkowo na wcześniejszych dwóch wejściach. Pierwsze to holomorficzna osłona dokładnej nieuzupełnionej transformaty f_q−f₀=o(h_q) na jednej wspólnej rurze dla łuku, obu skończonych wyjść i ich połączeń (XXIII §1 pkt 2), a drugie to kontrola pierwszej kolumny i obcięć w XXIII.2. Nie wynikają z samej klasyfikacji podciągów. Cel następnego audytu: pierwsza niedostatecznie wyjaśniona zakładka przy θ→1, δ/ε→∞.

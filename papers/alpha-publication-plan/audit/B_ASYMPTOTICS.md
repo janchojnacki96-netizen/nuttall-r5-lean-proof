@@ -342,3 +342,11 @@ Obie drogi w w CCXLVIII od wspólnego początku v₀/ρ są homologiczne poza K 
 ### A01 · odjęcie pierwszej wagi na Σ∩K
 
 Przy tej samej interpolacji dla każdego czasu podpisany pion w dół przy X_c daje −Q_τ. Po dokładnej deformacji pierwsza transformata na Σ∩K odejmuje się przed użyciem G i K_q. Pełna pionowa transformata w nieskończoności występuje raz; pozostałe transformaty wymagają własnych deformacji poza K. Ewentualny skok μ_b z (37.1) znika przy θ_τ/(1−θ_τ)≥B ε_τ², inaczej trzeba go liczyć osobno. Nie zaliczono jeszcze norm przeniesionych składników.
+
+### B01 · odcinek rzeczywisty od 0 do δ
+
+Na [0,δ] raport zachowuje wspólny prawy łuk i pion, pełny podpisany czynnik i K_q. Przy dostrojonej wysokości i założeniach analitycznych podaje ujemną stratę względem siodła i wykazuje brak atomu/brzegu przy X=0 (dodatkowo całka po kierunku w znika przez domknięcie z prawej przy q>p). Nie obejmuje prawej strony siodła ani pełnego EXT.
+
+### A01 · podpisany podział w X_c
+
+Kartę obejmuje pełna interpolacja na pierwotnej drodze; poza K wolno przesunąć tylko część od x_natural do ∞, a nie cały L_c. Raport podaje podpisaną tożsamość pionu z J_ω i małą pozostałość w tej samej normie dla obu czasów przy zachowaniu tego rozdzielenia. Przeniesienie pełnego L_c pozostawiłoby nieuwzględnioną pozostałość (9). Zachowane siodło końcowe Z należy wyłączyć z J_other; pozostałe osłony XC/XCIII nadal są odrębne.

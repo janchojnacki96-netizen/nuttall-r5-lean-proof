@@ -265,3 +265,7 @@ Dla P(t)=Φ₁₂(t⁴)=a₀+a₁t⁴+O(t⁸) podpisany Hankel z I²P w zerze ma
 ### S03 · pełna theta przy α=4, r=4 bez całkowania na 0≤u≤1/5
 
 Parzystość Φ daje Φ(t⁴)=a₀+a₂t⁸+…, więc T₂,T₃,T₄ są dokładnie zerowe przy t=0. Sprawdzono wiodące współczynniki podpisanych determinantów: −56a₀a₂, 18816a₀a₂², −63221760a₀a₂³ przy potęgach t⁶,t¹⁰,t¹². Raport wyłącza te potęgi, a znak reszty na z=t⁸∈[0,1/25] kontroluje przedziałowym certyfikatem Bernsteina, zachowując pełny ogon n≥25 przez osobną osłonę Cauchy’ego. Dodatniość jest ścisła dla t>0, również na styku u=1/5; przy zerze wystarcza słaby warunek brzegowy. To nie jest jeszcze minimum 0 na całej półosi; pozostaje niezależna kontrola u≥1/5.
+
+### S03 · pełna theta na nieograniczonym odcinku i dokładna para (3,0)
+
+Dla α=4, r=4 i u=t⁴≥1/5 pełne podpisane wyznaczniki przy m=0 rozłożono przez dokładną rekurencję Pᵢ=(t^i f^(i))/A składnika. Osłona głównego wyznacznika w przesuniętych zmiennych u−1/5, y−699/100 ma nieujemne współczynniki; rzeczywisty punkt styku spełnia y=πe^(4/5)>699/100, ale y<7. Wielomianowe rozwinięcie mieszane n=2,3 oraz analityczna kontrola całego n≥4, z zachowaniem czynnika 5^[j(j−1)], dają łączny koszt <1/10 głównej osłony dla wszystkich j≤4. Styk jest ścisły i pokrywa się z certyfikatem przy zerze. Minimalna liczba całkowań wynosi **3 dla pary, 0 dla pełnej theta**; para używa poprzedniego ścisłego dolnego świadka przy m=2. Przykład α=4, r=4 jest zamknięty; twierdzenia dla α=1, asymptotyka oraz inne przykłady nie wynikają z niego.

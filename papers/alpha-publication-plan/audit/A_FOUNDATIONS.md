@@ -263,3 +263,7 @@ Dla λ→2, ε→1, a=0 raport uzyskuje od ustalonej wysokości V osłonę ważo
 ### G03 · odcinek zwarty przy a=0
 
 Przy dokładnych końcach i (32.5) raport rozdziela lokalne dojście do końca A_q (bez stałej ujemnej straty aż do końca) od odchylonej części zwartej z wykładniczym zanikiem. Zachowuje dokładną amplitudę i tę samą transformatę na sztucznym podziale w V, również dla a_q zmieniającego znak. Nie oznacza niezależnego dowodu (32.5). Następne wejście G03 to jedna rzeczywista kotwica XVIII §2/XXV §3 przy rosnących rangach i w literalnym zakresie XL.1.
+
+### G03 · kotwica rzeczywista i małe rangi dla ustalonej rodziny
+
+Raport odtwarza znak na ogonie przy A(t)≥8192p dla dużego t, stąd A(t)≥8192r dla p≤r, oraz niezależną kontrolę małych rang p≤ηm na całej półosi przy dużym m. Zależności od ustalonej rodziny, w szczególności od ustalonego całkowitego k≥2, nie dają jednostajności w k→∞. Pozostaje zakres p>ηm_r, A(t)<8192p, w którym niezerowość wymaga innych kart XXVI/XXXI/XXXII/XXXIX–XL.
