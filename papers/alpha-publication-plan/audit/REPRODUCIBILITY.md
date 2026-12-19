@@ -159,3 +159,5 @@ Archiwum `S03_R_alpha15_r100_m119_strict_witness.zip` (20 plików; SHA256 `fb693
 ## 19 grudnia, 10:10 CET — S03, para α=3/2,r=100,m=200
 
 Archiwum `S03_R_alpha15_r100_pair_m200_strict_witness.zip` (53 pliki, SHA256 `6e50c12b7cf1fb5336b1b4775cfbca40fb8b36360597711498e6d5ecd61be2a4`). Koordynator uruchomił sprawdzenie manifestu, rzeczywistego pokrycia 32 paneli, osłon analitycznych i dokładnej walidacji kongruencji na zapisanych przedziałach, z wynikiem `STRICT_NEGATIVE_PAIR_WITNESS_PROVED`. W osobnym katalogu uruchomiono niezależne przeliczenie wszystkich paneli od zera.
+
+**Pełny przebieg koordynatora:** przeliczono od zera wszystkie 32 panele, tym razem bezpośrednio do M₂₀₀ również na panelach 0–9, bez plików uzupełniających. Sprawdzono osłony analityczne, ponownie dobrano kongruencję i uzyskano `STRICT_NEGATIVE_PAIR_WITNESS_PROVED`, osłonę >999/1000 i dolny moduł 10^(−22689).
