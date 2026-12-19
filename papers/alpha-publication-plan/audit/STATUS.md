@@ -219,3 +219,5 @@ S03/R (19 XII, 16:10 UTC): niezależnie odtworzono 12 dalszych komórek od 25/25
 S03/R (19 XII, 16:30 UTC): trzy dalsze komórki [71/512,145/1024] odtworzone; 25/25 norm i centralny margines zgodne w ponownym GMP, 181 norm źródłowych oraz cały plik momentów i pochodnych identyczne z poprzednim sprawdzonym wejściem. Cały sprawdzony zakres [0,145/1024] dla j≤100, lecz górny świadek na półosi nadal otwarty.
 
 S03/R (19 XII 16:35 UTC): po pełnym odtworzeniu 50 współczynników GMP i dwóch marginesów centralnych trzy dalsze komórki wydłużają sprawdzone pokrycie do [0,9541/65536], nadal nie cała półoś. Licznik pozostaje 22/42.
+
+S03/R (19 XII, cykl 16:50 UTC): potwierdzone trzy dalsze komórki dla pełnej theta α=3/2, m=120, j≤100. Pokrycie [0,9621/65536], nie cała półoś. 22/42 zadań.
