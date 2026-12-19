@@ -223,3 +223,7 @@ Z (39.9) i deformacji XL §2 raport otrzymuje względny błąd O((qε)^(-1/5)) n
 ### G03 · skala ogona przy kurczących się kartach XL
 
 Przy radialnym obcięciu t_c∼b⁴ lokalna faza ma skalę b^(1/2)t_c^(3/2)∼b^(13/2). Dla k=1, na krótkim odcinku długości cb⁶ w rurze z niezerową amplitudą, daje to dolną osłonę wariacji c b⁶ exp(−Cqb^(13/2)). To wyklucza użycie stałego c_*>0 z (31.3) jednostajnie przy b→0, nie przeczy słabszemu zapisowi XL §2. Z osłonami (39.6), (40.4) i deformacją dalekiego ogona otrzymuje się górny rząd exp(−cqb^(13/2)); reszta radialna zawiera całkowalną potęgę (|w|/|A|)^(-qε²). Dokładne jądro z XXIII.3 ma koszt q^{o(1)}, a Hadamard i j^{j/2}/j!≤e^j dają błąd o(1) bez kosztu wykładniczego w p. To dotyczy mechanizmu k=1 i wymaga odwracalności macierzy odniesienia. Dosłowne XL.1 dla k≥2 pozostaje do odtworzenia z nieliniową H_L.
+
+### G03 · nieliniowy łącznik przy górnym końcu
+
+Dla ustalonego k≥2 raport oblicza dokładny prefaktor e^(νz₀)H_L′(z₀)/sqrt(w(H_L′−H_L″)(z₀)). Prawy koniec długiego łącznika zachowuje stratę cqb² w pełnym wykładniku, a błąd lokalny ma rząd (qε)^(-1/5). Osłona analogiczna dla lewego końca i ucięcia Taylora pozostaje zależna od jednostajnych (39.9),(40.4); nie zaliczono całej powiększonej rury ani dolnego końca.

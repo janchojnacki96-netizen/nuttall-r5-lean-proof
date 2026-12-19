@@ -204,3 +204,7 @@ Raport odtwarza amplitudę z błędem O(q^(-1/5)(log q)^B) i znormalizowaną war
 ### T06 · θ→0, δ/ε→∞, włącznie z t=0
 
 Raport zachowuje jeden początek fizyczny x₀=0 i jeden zespolony łącznik, po odcięciu rzeczywistego początku. Na nieograniczonych pionach dodatniość rzeczywistej pełnej theta daje |ℒ_F(a±iv)|≤ℒ_F(a)≤Cq^B exp(C₁qδ). Z (34.4) po pełnej normalizacji otrzymuje się dla v≥V stałego zanik exp(−cqδ)v^(−qδ). To daje pełną wariację obu pionów ≤exp(−c′qδ), także w granicznym t=0; nie potrzeba różniczkowania po t na początku. Dopasowanie amplitudy nadal zależy od wejścia siodłowego i geometrii dokładnego łuku.
+
+### T06 · pośrednia relacja δ/ε w zwartym przedziale
+
+W reżimie θ→1, δ/ε∈[c_−,c_+]⊂(0,∞) raport trzyma ten sam wiersz i fazę przy obu końcach. Otrzymuje dla obu pionów znormalizowane tłumienie exp(−2qε)v^(−qδ) przy jednej wysokości V niezależnej od późniejszego M₀, a więc wariację ≤exp(−qε). To nie wymaga normy odwrotności M°. Pozostaje udowodnienie lokalnego (7) dla dokładnej nieuzupełnionej transformaty na całym skończonym konturze i rurze z tym samym ustalonym M₀.

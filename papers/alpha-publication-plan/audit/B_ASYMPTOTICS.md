@@ -262,3 +262,11 @@ Raport rozlicza mostek, dokładnie te same J_n i J_(n+1), drogę siodłową i po
 ### A01 · homologia skończonego bloku
 
 Wymiana brzegów prostokąta jest dokładna przy identycznych końcach, bez osobliwości wewnątrz i z właściwą orientacją. Liniowy funkcjonał Hermite’a zachowuje koszt −D_B dokładnie raz, przy zamrożeniu nowej drogi dla całego bloku. Gdy faktyczny stary koniec przy U_R nie ma wysokości P+H, pozostaje pionowy człon resztowy; nie można go skreślić. Potrzebna wspólna osłona również na całym dysku indeksowym w obu czasach; homologia nie dowodzi małej wariacji J_other.
+
+### B01 · cztery skoki i krótki odcinek wyjścia
+
+Przy zachowaniu jednego interpolanta rachunek odtwarza oba modele Airy’ego, w tym okres (−1)^p u dołu. Dwustronna osłona w rurze i dalsze wyjścia (B) nie pokrywają automatycznie odcinka od h do κS. Jest to pierwsza brakująca przesłanka do małego skoku dla rzeczywistej M°; nawet po jej spełnieniu odwracalność musi wynikać przez jawny argument z ważoną osłoną, a nie przez użycie dosłownego XX.2 z innymi przesłankami. EXT nadal otwarte.
+
+### A01 · podpisane kasowanie przy rzeczywistym U_R
+
+Właściwy stary koniec leży na P−δ₀. Nowy pion osobno nie musi być wykładniczo mały. Po złożeniu go ze starym pionem końcowym dla odległych bloków występuje dokładne kasowanie. Dla bliskich raport wskazuje osłonę e^(−c_jR) z kosztem −D_B i błędami O(t₀+δ₀³)+o(1) na całym dysku indeksowym obu czasów. Jest to osłona podpisanego funkcjonału na testach holomorficznych, nie wariacja różnicy miar na różnych konturach w. Warunek do sprawdzenia: dopuszczalność wspólnego zmniejszenia t₀,δ₀=κt₀ w pozostałej geometrii LXXIX.
