@@ -160,3 +160,7 @@ Odtworzono dopasowanie (11) dla nieuzupełnionej pełnej transformaty z początk
 ### T06 · małe θ, aktualna faza
 
 Odpowiedź rozszerza dopasowanie do ciągów θ→0 przy δ/ε→∞, pod warunkiem literalnej regularności kart XXI §2. Trzyma x=0 w niedeformowanej części i liczy fazę i prefaktor przy aktualnym θ; L(θ)−L(0)=O(θ) samo nie wystarcza po przemnożeniu wykładnika przez qε. Nie zmienia to warunkowego statusu globalnego znaku.
+
+### T06 · granica θ_* wewnątrz (0,1)
+
+Lokalne dopasowanie dokładnej transformaty odtworzono przy θ→θ_*∈(0,1), warunkowo względem geometrii XXI i lematu XX.2/XXIII. Nie przenosi się ono do θ→1, bo x_-=[(1−ξ)^(4/5)−θ]/(1−θ) opuszcza fizyczny przedział. Dla θ→1 oraz δ/ε→∞ trzeba oddzielnie skontrolować początek z_- = −h_*/ε i x(z_-)=1−h_*+o(1).

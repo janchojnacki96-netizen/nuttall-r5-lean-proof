@@ -181,3 +181,7 @@ Raport s03_a25_m2_u050_100_polytransfer.py (SHA-256 59644a8c3f6e77993f645d9c2ad2
 ### S03 · skorygowany transfer F01
 
 Nieujemność wkładu spoza lokalnego przedziału wymaga F01. Przy ścisłym znaku wszystkich początkowych wrońskianów m=0 na półosi i lokalnej ścisłości w każdym punkcie, dwa transfery dają ścisły znak m=2 na tej samej półosi. Uzupełniono koszt reszty do j! M^j: raport skryptu s03_F01_transfer_correction.py podaje PASS dla poprzednich granic na zwartym u∈[1/2,1]; nie obowiązują one na nieskończoności. Przesłanką pozostaje faktyczny certyfikat wielomianowy m=0; cała S03 niezaliczona.
+
+### S03 · para m=6, początek półosi
+
+Zgłoszono odtworzenie momentów M₁,…,M₆, podpisów wszystkich j≤5 łącznie z 0 i osłony reszt po kongruencji dla 0<t≤1/200. Zakres u≤(1/200)^(5/2) pokrywa początek starego rank/two.py przy u=10⁻⁷ bez zaokrąglenia. Dawnego przebiegu do 1/25 nie wykonano w tej kontroli. Potrzebna kontynuacja dla pary i niezależna reprodukcja; S03 pozostaje otwarte.

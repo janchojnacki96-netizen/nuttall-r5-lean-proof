@@ -179,3 +179,7 @@ Recenzja rozdziela warunkowe normy ogon–ogon O(1+|log b|), ogon–zwarta czę�
 ### G03 · centralne brzegi w części zwartej
 
 Dwa normalne brzegi środkowej karty mają deklarowaną separację rzędu δ_b=b^(35/3) i normę O(1) przez przesunięte jądro Cauchy’ego z ograniczoną różnicą przy regularnej parametryzacji; qδ_b→∞. To jedna para, nie kontrola wszystkich pozostałych oddziaływań.
+
+### G03 · przeciwne soczewki końcowe
+
+Z (39.3) dla wszystkich par brzegu E+–E− przy skali b uzyskano odległość ≥b i długości O_M(b). Bez przekątnej Plemelja daje to przez Hilberta–Schmidta O_M(1). Pozostają niesąsiednie karty zewnętrzne O± względem centralnej C.

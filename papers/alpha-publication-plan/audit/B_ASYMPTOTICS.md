@@ -174,3 +174,11 @@ Zaproponowano s_r=(1−1/log log r)s_bar, wraz z łukiem w domenie Re Y>0. Na uj
 ### A01 · pierwszy pion XC
 
 Pion przy X_m ma zanik exp(−cq/log q) dla skończonego początku i obu czasów przy (44.5)–(44.6). Podstawienie tam pełnego szeregu byłoby niedozwolone (argument może przekroczyć π/2). Następny odrębny pion przy X_c należy zestawić z interpolowanym J_n, nie szacować bez kasowania.
+
+### B01 · rzeczywista reszta po skróceniu
+
+Odtworzono kandydacką wykładniczą osłonę momentów na dodatnim początkowym odcinku do s/16 (dla aktualnych całkowitych parametrów); zachowany pozostaje rzeczywisty łącznik w od w₀ do R_w i środkowe siodła. Zanik prawego ogona zwycięskiej grupy nie obejmuje pozostałych grup. Do ustalenia dokładne dopasowanie na s/16 i osłona z uwzględnieniem jądra, nie tylko składowych momentów.
+
+### A01 · pion X_c i interpolacja
+
+Raport odtwarza dokładne kasowanie dolnego końca przy identycznej interpolacji J_n i J_{n+1} w obu transformatách. Osłona reszty exp(−cq/T) używa S=(1−p/q)/ε>0, styku dla obu czasów, wyłącznie skończonego początku i niewynoszenia interpolacji na Re w<a. To nie pokrywa jeszcze całego rozkładu.
