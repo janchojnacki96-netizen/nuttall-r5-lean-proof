@@ -181,3 +181,5 @@
 **19 XII, 13:10:** 22/42. W S03 rzędy j≤80 mają odtworzone właściwe znaki w zerze dla pełnej theta α=3/2 po 120 całkowaniach. Brak j=81…100 oraz dodatnich t. T06 ma niesprzeczny łańcuch warunkowy; pozostaje niezależna kontrola zgodności amplitudy i geometrii w tej samej tubie.
 
 **19 XII, 13:30:** 22/42. S03: pełna theta α=3/2 po 120 całkowaniach, komplet znaków j=1…100 w t=0 niezależnie odtworzony. Nie jest to górne świadectwo na półosi; dodatnie t nadal otwarte. T06 i G03 zawężają pozostałe warunki konturowe; B01 i A01 warunkowe.
+
+**19 XII, 13:50:** 22/42. S03: odtworzono pierwszy dodatni przedział [0,2^−1375] dla pełnej theta α=3/2, m=120, j≤100. Skala jest zbyt mała do praktycznego pokrycia półosi; dalsza kontrola wymaga ostrzejszej osłony. Pozostałe tory nadal w audycie.
