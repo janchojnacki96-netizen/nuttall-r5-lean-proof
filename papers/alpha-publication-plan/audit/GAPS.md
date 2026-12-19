@@ -52,3 +52,7 @@ Dla warunkowo odwracalnej tej samej macierzy fizycznej M° dokładne skończone 
 ## 20 XII, 00:10 CET — A01/R: mapa fizyczna nie przenosi początku drogi
 
 Po (122.4) obraz starego narożnika to (σq w₀/q′,−τ/σ), a nowy narożnik to (w₀′,0). Różnica rzeczywistej aktualizacji może przesunąć obraz w lewo od K′ o rząd 1/T mimo bazowego odsunięcia tylko ε⁵. Trzeba dołożyć łącznik i cofnąć normalizację przy potencjalnym przecięciu K; stała holomorficzność dla położenia wagi nie zapewnia holomorficzności zmiany czasu na nieograniczonym pionie, gdzie czynnik exp(−qτw) może rosnąć. Otwarta ścisła osłona łącznika na wspólnym odsunięciu H₀/T przy ustalonym rzeczywistym czasie; nie przyjmujemy globalnej osłony homotopii.
+
+## 20 XII, 00:30 CET — A01/R: rzeczywista aktualizacja narożników
+
+Dla warunkowo kontrolowanego tego samego fizycznego jądra można przenieść osłonę nieznormalizowanego wielomianowego licznika z prawego odcinka na krótki łącznik przecinający sztuczne K. Dla stopnia ≤2q i przesunięcia O(1/T), rachunek Chebysheva/Bernsteina–Walsha kosztuje exp(O(q/√T)), co nie psuje wykładniczej straty exp(−cq) na nogach w. Rzeczywisty bok Y nie powoduje wzrostu wzdłuż nieograniczonego pionu. Teleskopowy rozkład obejmuje narożnik podwójny dokładnie raz i zachowuje dwie orientacje bez założenia ich wzajemnego znoszenia. Przy istniejącej całkowalnej osłonie fizycznego minoru daje to e^(−cR+o(R)) dla narożników, a po funkcjonale dodatkowo −D_B. Nie rozstrzyga pozostałej homotopii i nie usprawiedliwia zespolenia rzeczywistego czasu.

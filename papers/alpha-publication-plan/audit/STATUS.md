@@ -269,3 +269,7 @@ Stan 22/42. Małe rangi T06 mają osobny łańcuch argumentu i pokrycie przy prz
 ### 20 XII, 00:10 CET
 
 22/42 VERIFIED. Odtworzono jednostajny dysk bez zer dla dokładnego wielomianu w części T06 (małe rangi, b≥1). T06 nadal otwarte dla całej geometrii. S03: nowe osłony transportu rzędu 2 nie poszerzają pokrycia wszystkich 100 rang.
+
+### 20 XII, 00:30 CET
+
+22/42 VERIFIED. T06: pełna theta przy k=5/4 ma sprawdzony dowód dla p≤ηm na całej półosi, lecz to nie cały zakres (34.2). S03: kandydat na znak rzędu 3 na całej prawej luce, stałe w niezależnej recenzji; pokrycie wszystkich 100 rang bez zmian.

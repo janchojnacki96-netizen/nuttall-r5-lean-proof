@@ -395,3 +395,7 @@ Dokładny generator: M_x=−M⁺+cM−b(NM+MN), b=(1+1/(12t^(3/2)))/x, c=1−5/(
 ## 20 XII, 00:10 CET — S03/R: pierwszy współczynnik Jacobi
 
 Dokładnie a₁/λ=(h₀h₃−h₁h₂)/(h₀h₂−h₁²)−h₁/h₀. Dla h_(120−q)=E_{Γ(q,1)}W tożsamość przez części E_{Γ(q+1,1)}W−E_{Γ(q,1)}W=E[Y W′]/q, a druga różnica jest średnią całki W″ między dwiema niezależnymi inkrementacjami Exp(1). To sprawdza strukturę różnic, bez kontroli wyższego pivota. Proponowane ostre stałe dla 2≤t≤43/16 (J7–J8, 700λ) zależą od liczbowych osłon pochodnych wagi i odpowiadającego im ogona Gamma; stałe odnotowane do ślepej kontroli. W równaniu Toda osłona a₁ kontroluje wyłącznie β₁, nie β₂. Bez nowego pokrycia dla j≥3.
+
+## 20 XII, 00:30 CET — S03/R: kandydat na dowód dla rzędu 3
+
+Dla H₃ z momentów h_k kongruencja trójkątna z wierszami (1,0,0), (1,−1,0), (1,−2,1) zachowuje det i daje momenty A_j=E_{Γ(120,1)} W^(j), gdzie W=e^y f(t+y/λ)/f₁(t). Tożsamość pochodzi z całkowania przez części przeciw y^119 exp(−y), którego kolejne pochodne generują różnice dokładnych gęstości Gamma. Schur daje A₀(DE−F²), D=A₂−A₁²/A₀, E=A₄−A₂²/A₀, F=A₃−A₁A₂/A₀. Wystarczy A₂<0, A₄>A₂²/A₀; nie trzeba oszacować F dla samego znaku. Proponowane osłony 0.96<A₀, −1.07<x A₂<−.75, 1.8<x²A₄ dają −det H₃>.432/x³ poprawnym rachunkiem wymiernym. Jeszcze nie zatwierdzamy liczb: do sprawdzenia (R3.4)–(R3.5), w tym człony brzegowe dalekiego ogona po całkowaniu przez części i pochodne n≥2. Z przyjętymi stałymi propozycja a₂/λ∈(.9,1.1) wymaga osobno A₁,A₃,A₅. Ślepa kontrola uruchomiona, nie zwiększamy zweryfikowanego zakresu wszystkich rang.
