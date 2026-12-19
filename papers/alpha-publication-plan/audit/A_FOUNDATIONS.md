@@ -199,3 +199,7 @@ Przy fizycznym promieniu δ_b=b^(35/3) i odstępie 2b+O(δ_b) między przeciwnym
 ### G03 · pozostałe główne typy bloków
 
 Rozdzielenie zakresów promieniowych i długości O_M(b), O(η), O(√κ) daje kandydackie osłony E–O, E–C i I–C; przeciwległe O mają stałą separację dla ustalonych η,κ. Pięć typów D,E,I,O,C daje 15 par nieuporządkowanych, wszystkie wpisane do tabeli. Nie jest to złożenie operatora: pozostają wszystkie niesąsiednie podkarty dyadyczne I i wspólne odsunięcie obu brzegów tej samej połowy O, także przy zmianie parametryzacji.
+
+### G03 · suma podkart dyadycznych I
+
+Dla niesąsiednich skal dokładna separacja rzędu max(r_j,r_k) i długości O(r_j), O(r_k) dają normę Hilberta–Schmidta O(2^(−|j−k|/2)). Dla bloku głównego i dwóch sąsiednich używa się regularnych parametrów obu normalnych brzegów oraz Hilberta, Carlemana i przesuniętego Cauchy’ego. Test Schura na macierzy norm bloków daje O(1) niezależnie od liczby pierścieni, a sztuczne cięcia nie powodują dodatkowych wyrazów Plemelja. Wniosek wymaga wspólnych regularnych odsunięć; nie obejmuje złożenia dwóch brzegów zewnętrznej karty O.

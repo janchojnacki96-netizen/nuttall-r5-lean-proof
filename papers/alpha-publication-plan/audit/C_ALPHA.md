@@ -180,3 +180,7 @@ Z literalnego XIX (19.2) dla x≥a₀>0, 0≤y<b₀ mamy Re M₀≥2x/(R|w|²), 
 ### T06 · reżim λ→1
 
 Z równań modelowych a₀∼2(ε+δ), b₀→2, gdy ε,δ=1−λ→0. Graniczna faza na prawym brzegu pionowego cięcia ma ujemną część rzeczywistą przed końcem, co pozwala oddzielić środkową kartę od w=0 i zachować stały zapas normalny i cięciwę mimo a→0. Dla dodatniej granicy ε końce nie degenerują. Nie należy utożsamiać tego zapasu z zapasem wyjść χ≳a, który może maleć. Wniosek korzysta z analitycznego przeniesienia dokładnego potencjału i właściwej gałęzi z XIX/XXI. Następny obowiązek: jednostajna norma w dokładnym konturze i bilans XX.2/XXIII, z jawnie malejącym χ.
+
+### T06 · bilans małego skoku po degeneracji
+
+Przy H=log q, χ,h≳H⁻¹, ρ=H⁻¹⁰, d=H⁻⁸ mamy qχρ^(3/2)≳q/H¹⁶. Wobec tego E_q≲H²⁰/q+H⁵exp(−cq/H¹⁶), a nawet z osłoną operatora O(ρ⁻²) iloczyn jest o(1). Podzielenie przez d kosztuje tylko H⁸. To sprawdza budżet na danych geometrycznych, nie samo przejście od dokładnej macierzy do jednorodnego problemu brzegowego ani dopasowanie obu modeli Airy’ego.

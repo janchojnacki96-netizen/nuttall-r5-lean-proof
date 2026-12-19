@@ -214,3 +214,11 @@ Własny ruchomy X_c=1−S/4 (S=s/ε) daje kandydacki zapas ≥S²/16 na fragmenc
 ### A01 · skośne wyjście i powrót
 
 Poza zachowanym siodłem odtworzono ubytek kwadratowy na drodze skośnej; na powrocie maksimum przypada na prawy koniec. Literalna (90.3) działa na pionie tylko do V_*, z kandydackim zapasem qεη³≳q/(log q)^4 przy wejściach (89.1). Wariacja z jądrem jest warunkowa względem osłon amplitudy, wspólnych dla dwóch czasów i tego samego zaokrąglenia. Wciąż brakuje nieograniczonego pionu i przejścia przez wyjście odniesienia z (23.3).
+
+### B01 · lokalne siodło na zwężonej dziedzinie
+
+Przy Re B_w≳εS i S≳1/log log r raport uzyskuje względny lokalny błąd O(q^(−1/5) (log r)^2 S^(−2)) na zwężonej rurze U_S, nie na dawnych wyjściach stałej długości. Pierwszy brak to (20): znormalizowana różnica dokładnej transformaty po odcięciu i całki siodłowej ma być ≤exp(−cqεS²) na tej samej U_S. Dopiero wtedy badać jądro; (EXT) niezaliczone.
+
+### A01 · wysoki pion XC
+
+Przy wejściach XX–XXIII, XC zaproponowano osłonę dokładnej miary q^B exp(−cqε√v) v^(−2qs), v≥V_*. Całkowanie r=√v daje exp(−c′q/log q) dla obu czasów. Warunkowe (23.3) wnosi koszt O((log q)^12) i kontrolę przy przecięciu wyjścia dzięki anulowaniu E(s)n(s)=0 w pierwszej kolumnie; nie należy tego utożsamiać z pełną resztą wszystkich bloków Fredholma ani z niezależnym dowodem deformacji wysokiego pionu.

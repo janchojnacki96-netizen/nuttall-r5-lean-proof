@@ -201,3 +201,7 @@ Zgłoszono bezpośredni nowy przebieg na t∈[39/100,11/25]: 20 komórek, 100 te
 ### S03 · para m=6, [1/8,1/4]
 
 Raport 58/58 komórek na [43/100,23/40] w t, po 1/400, i 290/290 podpisów. Dokładne końce sprawdzone: 64·43^5<100^5 i 16·23^5>40^5; 43/100+58/400=23/40 i styk z poprzednim t≤11/25 jest przykryty. Nowa metoda: lokalne rozwinięcia z dwóch dokładnych składników i przedziałowy transport g,…,g^(5), a szereg u tylko dla inicjalizacji. Deklarowane reszty pochodnych <10⁻⁷⁰, transportu <10⁻⁶⁰. Niezależny rerun i zakres u>1/4 nadal otwarte.
+
+### S03 · para m=6, [1/4,1/2]
+
+Raport 76/76 nowych komórek i 380 testów na [57/100,19/25] w t; dokładnie 57/100+76/400=19/25, (57/100)^5<(1/4)^2 i (19/25)^5>(1/2)^2. Poprzednie pokrycie do 23/40 nachodzi na początek. Poprzednia niepewność momentów nie wystarczała; nowy przebieg deklaruje błąd <6,69·10⁻⁵² i jawny transport z g^(6)=P. Pełny niezależny rerun i u>1/2 pozostają otwarte.
