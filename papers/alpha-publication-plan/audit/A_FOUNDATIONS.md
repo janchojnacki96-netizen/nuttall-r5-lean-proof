@@ -368,3 +368,7 @@ Rozwinięcie Taylora pod pionem kasuje dokładnie dolny koniec osobno dla \(N=n,
 
 Odtworzono zależne przejście dla zewnętrza: przy małym dokładnym skoku, osłonie operatora i dodatniej odległości pełnego okręgu od konturu błędu reprezentacja Cauchy’ego kontroluje \(R-I\) oraz \(R'\); ograniczona kolumna \(RN_qe_1\) i jej pochodna kontrolują jądro i przekątną na okręgu. Zewnętrzne \(|w|^{-2}\) nie wymaga już osobnego modelu siodłowego. Identyfikacja z \((M^\circ)^{-1}\) jest dopuszczalna dopiero po niezależnym wykluczeniu osobliwości macierzy odniesienia; małość skoku dla dokładnej pierwszej wagi pozostaje wymaganym wejściem.
 
+### A01 — małość skoku a ewaluacja jądra przy ruchomej kotwicy
+
+Jeżeli kotwica zmienia wyłącznie argument minoru, jej podejście do \(K\) samo w sobie nie zmienia skoku pomocniczego problemu. Nie daje to jednak osłony wartości jądra przy kotwicy. Jeżeli ruch kotwicy wymusza również przesunięcie brzegu soczewki na odległość \(b_q\ll\rho\), nie wolno zachować starego zapasu \(q\rho^{3/2}\) bez nowego dowodu. Budżet Airy’ego dla niezmienionej soczewki nadal wymaga zespolonej wersji (41.2) dla jednej literalnej pierwszej wagi na całej rurze.
+

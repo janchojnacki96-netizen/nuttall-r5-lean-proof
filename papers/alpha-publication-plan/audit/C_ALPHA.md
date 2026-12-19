@@ -373,3 +373,7 @@ Przy ustalonym \(w\) i analitycznej amplitudzie wspólną lokalną deformację m
 
 Lokalny skutek przesunięcia kotwicy we włóknie wewnętrznym można próbować pochłonąć większą stratą zewnętrzną. Tożsamość przez dopełnienie Schura hesjanu rozlicza wynik wiodący po całkowaniu, lecz nie daje deformacji całego dwuwymiarowego konturu. Przy \(X_i\to1\) odległość siodła od cięcia \(K\) kurczy się jak \(y_i^2\). Odcinek LIII o stałej szerokości może więc wejść na niedozwoloną kartę; potrzebna kontrola fizycznych włókien \(w\), łączników i pełnego skoku na szerokości \(O(y_i^2)\).
 
+### B01 — pierwsza dokładna skala włókien zewnętrznych
+
+Dla minimalnego fizycznego indeksu krótkie włókna szerokości \(\eta y_0^2\) dają lokalny budżet \(q^B\exp(q U_0-cq\kappa\eta^2 y_0^3)\) przy zgodnej karcie i obu osłonach łączników. Nie można ogłosić bezwzględnego zaniku przy samym \(C\ge0\): jeśli także \(\theta\to0\), wartość \(U_0\) ma nierozliczony składnik skali \(L^{-3}\), porównywalny do straty łącznika. Z kolei literalna, stałej szerokości droga LIII wychodzi poza tę kartę i może przecinać \(K\); potrzebny dowód deformacji nienormalizowanego integrandu z kontrolą nowych końców. Budżet lokalny nie zamyka B01.
+
