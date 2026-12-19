@@ -1,0 +1,295 @@
+# Tor E · dziennik
+
+Pierwsze zadanie: **N01**. Recenzent: **C**. Stan: pierwsze zadanie dostarczone w zwykłym Chat Pro, najwyższy dostępny poziom. Wynik i recenzja nie są jeszcze zatwierdzone.
+
+## N01 · Poziom $2r$
+
+Z twierdzenia 4.1 o ograniczeniach liniowych uzyskać $T_{p,2r}(t)>0$ dla wszystkich $1\le p\le r$, $t\ge0$. Sprawdzić przesunięcia, Andréiefa, dopełnienie Schura przy $p=r$, zakres certyfikatów i brak luki między małymi a dużymi rzędami. D03 służy wyłącznie do porównania zakresów. W połączeniu z F01 wynika stąd $m_\Phi(r)\le2r$.
+
+## N02 · Granica 2
+
+Zweryfikować w LimitTwo dolną osłonę $2-\frac{3}{\sqrt{\log\log r}}$ dla wszystkich dostatecznie dużych rzędów. Sprawdzić konwencję minimum i stałe, a dostępną deklarację porównać w D03. Dołączyć N01. Ta ścieżka nie wymaga N04.
+
+## N05 · Dolny trójkąt
+
+Z D02 i N01 wyprowadzić tożsamość bloku z $T_{p,m}(0)$ po odwróceniu kolumn. Zweryfikować parzystość indeksów ujemnych, obydwa użycia lematu o minorach i dziedziczenie ścisłych znaków. Odzyskać zakres $2n+1-r+p\le m\le2n+2r-1$. Dla $n\ge r$ dolny koniec wynosi co najmniej $2p+1$. Sprawdzić ręcznie $r=1$, $n=r=5$ i brakujący znak przy $n=r-1$. Wynik docelowy obejmuje całą przekątną.
+
+## N03 · Deficyt I
+
+Dla $L_r=\log r-\log\log r-\log\pi$ wykazać $\Delta_r\ge2r/(L_r+1+\eta)$ dla każdego ustalonego $\eta>0$ od pewnego rzędu. Sprawdzić §10 części I, zaokrąglenia i mocniejszy wniosek o ścisłych znakach potrzebny w N06. Samo oszacowanie deficytu nie wystarcza do N06.
+
+## N04 · Deficyt II
+
+Sprawdzić warunki na rzeczywistym konturze, niezerowość mianownika, pełną resztę rozwinięcia wyznacznika oraz przeciwne znaki dla tego samego rzędu w (22) z Tempo.tex. Kryterium końcowe to $\Delta_r\le2r/(L_r+1-\eta)$ przy dodatnim mianowniku. Oceniać dowód analityczny. Porównanie z wcześniejszymi deklaracjami należy do D03.
+
+## N06 · Pas asymptotyczny
+
+Po N03 i kontroli mechanizmu N05 dla $q=n-\lfloor(r-p)/2\rfloor$ wykazać jednocześnie $2q\le2n+1-r+p$ oraz wystarczający rozmiar dla każdego $p\le r$ w pasie z §12.2. Sprawdzić obie parzystości, jednolity próg w $p$ i zależność od $\delta$. Na rysunku zachować oznaczenie asymptotyczne. N04 nie jest potrzebny.
+
+## S01 · Certyfikaty
+
+Po D02 odtworzyć obie kolumny minimów dla $1\le r\le81$ na całej półosi. Dla $d=m_\Phi-m_{12}$ uzyskać 73 zera, trzy wartości $+1$ przy 48–50 i pięć wartości $-1$ przy 75–79. Niezależnie potwierdzić trzeci składnik w ośmiu wyjątkach. W każdym dodatnim minimum potrzebne jest wykluczenie poziomu niższego.
+
+## S02 · Duże rzędy
+
+Alfa III, IV i VI. Oddzielić wspólną asymptotykę od dowodu różnicy najwyżej dwa. Sprawdzić pary sąsiednich rzędów i cztery warunki w zerze, a następnie oszacowania dla $d\ne0$ i $|d|=2$ z §11.2. Po podzieleniu przez $R$ uzyskać gęstość zero, bez wniosku o skończoności wyjątków. Silna hipoteza pozostaje otwarta.
+
+## S03 · Inne wykładniki
+
+Alfa VII–X. Zweryfikować w kolejności z §11.2 pary minimów $(4,0),(201,120),(6,2),(3,0)$ i konwencję znaku. Osobno po T03 i T06 sprawdzić (38.9), a przy całkowitym $\alpha\ge2$ założenia (25.4). Rozdzielić wyniki dla wszystkich rzędów i od pewnego rzędu.
+
+### N01 · zgłoszony zakres analityczny i niezamknięte pokrycie
+
+Pierwsza kontrola odtworzyła argument analityczny dla r≥10¹¹ z bezpośrednią ścisłością w t=0. Nadal wymaga recenzji. Dla całego r≥1 pierwszym konkretnym otwartym wejściem są dane skończonego pokrycia: końce zaakceptowanych bloków, obie parzystości, osłona ogona i nierówności Schura. Sama deklarowana tabela zasięgów nie jest weryfikacją. Do recenzji przekazano obie części osobno. Nie użyto RH ani Deficytu II.
+
+Archiwum jest już dostępne koordynatorowi. Walidację logów wykonano; trwa ponowne wykonanie weryfikatora skończonych bloków, nieprzeliczonego jeszcze w tej kontroli. Status warunkowy pozostaje.
+
+Ponowne wykonanie siedmiu zadań zakończyło się powodzeniem; status całego N01 przechodzi do recenzji, bez akceptacji do czasu weryfikacji przesłanek matematycznych.
+
+
+### N05 · pierwsze odtworzenie, przed recenzją
+
+Dodatniość potrzebnych bloków wynika z $T_{p,m}(0)>0$ dla $2n+1-r+p\le m\le2n+2r-1$, $1\le p\le r$. Odwrócenie kolumn w macierzy rozszerzonych momentów daje dokładnie podpisany wyznacznik, a dwukrotne przejście od kolejnych do dowolnych minorów pozwala wybrać parzyste kolumny i parzyste wiersze. Warunek ścisły nie wynika z ciągłości; przejście do wyższego poziomu korzysta z całki ściśle podpisanego wyznacznika mieszanego, z brzegiem $t=0$ objętym już przez przesłankę. Dla $n\ge r$ wykorzystuje się $m\ge 2p+1$. Pozostaje niezależne odtworzenie i kontrola zakresu N01 przy małych rzędach. Na przekątnej $n=r-1$ sam N01 nie dostarcza znaku $T_{r,2r-1}(0)$; nie rozszerzamy na nią twierdzenia.
+
+
+### N01 · zatwierdzony ścisły poziom $2r$
+
+Dla pełnej $\Phi$, każdy całkowity $r\ge1$, $1\le p\le r$ oraz $t\ge0$:
+$$T_{p,2r}(t)>0.$$
+Przesunięcie to $\Phi_j(t)=j^{-1/2}\Phi_1(t+\tfrac12\log j)$. Po odwróceniu wierszy znak podpisanego wyznacznika pochodzi z całki Andréiefa z uporządkowanymi argumentami i dodatnim Vandermonde’em w $e^{4u}$. W gałęzi krytycznej $p=r$ trzeba kontrolować dopełnienie Schura z członem $-S_\ell$ i odróżniać warunki parzystości na progach; nie wystarcza osłona dla $p<r$. Dwie niezależne kontrole odtworzyły rachunek analityczny dla $r\ge10^{11}$, także przy $t=0$. Zakres od 33 do $10^{11}-1$ pokrywa siedem świeżo odtworzonych zestawów, w tym osobne bloki Schura. Dolny zakres do 32 pokrywają trzy świeżo odtworzone tabele i osobny analityczny ogon; dla $r=1$ bezpośrednio wszystkie składniki theta są dodatnie. Połączenia są domknięte; początki w $t=0$ mają ścisły margines normowy. Szczegóły odtworzenia i sumy kontrolne: [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+Źródło: [ograniczenia liniowe, Twierdzenie 4.1, §4.2 i dodatki](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/linear-bounds/PL/main.tex). Z F01 wynika $m_\Phi(r)\le2r$. To nie dowodzi równości, silnej hipotezy ani Deficytu II.
+
+### N03 · poprawka §7 i sprawdzone fragmenty §10
+
+Dla cięcia K od sprzężonego końca do górnego końca A, oznaczając stronę lewą plusem, można wziąć L_K(w)=∫_K ds/(s−w). Wtedy exp L_K=(w−A)/(w−conj(A)), L_K(∞)=0, a skok L_{K,+}−L_{K,−}=2πi daje γ_+=iγ_−. Argumenty po obu stronach zakrzywionego K nie są bezwzględnie równe ±π. Jest to lokalna poprawka uzasadnienia gałęzi; nie zmienia modułu γ ani osłon macierzy. Argument §10 dla ustalonego δ>0 daje a≥c_δ/(log q)^2: z zaniku a w twierdzeniu przeciwnym wynika ε→0, λ→1, R→2, u→1; wtedy ekstremum W przy X=π i tożsamość εR/2=1/(W+log u+1−C) dają dolną osłonę różnicy odwrotności (δ+o(1))/(log q)^2. Przy ρ=(log q)^−3 iloczyn osłony skoku i normy Cauchy’ego daje O(log^12(q)/q)+O(log^(15/2)(q) exp(−c q/log^(11/2)(q))). Ten bilans korzysta z geometrii konturu i dodatniego punktu odniesienia jako osobnych przesłanek; nie uznajemy całego N03 na podstawie samej poprawki ani nie wnioskujemy o drugim kierunku deficytu.
+
+### N06 · niezależny rachunek dyskretny
+
+Niech F(q)=q+floor(q/L_δ(q)). Dla dużych q, 0<(x/L_δ(x))′<1, więc F(q+1)−F(q)∈{1,2}. Przy r≤F(n) i q=n−floor((r−p)/2), mamy q≥n/2−o(n) jednostajnie po p≤r. Od końców p=r lub p=r−1 (w obu q=n) schodzimy o dwa w p, obniżając q o jeden: F(q) nie zmniejsza się o więcej niż dwa. Stąd p≤F(q) dla wszystkich p. Ponadto 2q=2n−(r−p)+((r−p) mod 2)≤2n+1−r+p. Zatem po ścisłym twierdzeniu analitycznym N03 wystarczą jego znaki na poziomie 2q, przeniesione do poziomów z N05. Jest to rachunek warunkowy względem N03, bez potrzeby N04; nie daje jawnego progu n.
+
+### N02 · VERIFIED: granica 2 bez N03 i N04
+
+Na cc90e116 obie kontrole potwierdziły transfer wszystkich potrzebnych cof_{0j} dla A_q i A_{q+1} w tej samej normalizacji, z czynnikiem ograniczonym, nie 1+o(1). Ekstrapolacje poziomów o 1 i 2 są odrębne, odpowiednio dla wyrazu Geronimusa i brzegowego λ_q; poprawka gamma dla drugiej jest ograniczona i dąży do 3 log 2. Nie twierdzimy nic o wszystkich q² kofaktorach. Z r_q=q+floor(q/√loglog q)+2 i porażki na poziomie 2q mamy m(r_q)≥2q+1. Odstęp kolejnych r_q jest najwyżej 2 dla dużych q. Dla r_q≤r<r_{q+1} zatem 2r−m(r)≤2 floor(q/√loglog q)+5≤3r/√loglog r od pewnego r, co z N01 daje m(r)/r→2. Brak jawnego progu z części oscylacyjnej; nie jest to ścisła asymptotyka deficytu.
+
+### N05 · VERIFIED: dwie ścieżki, ten sam dolny trójkąt
+
+D(n,r)>0 dla wszystkich n≥r≥1. Pełny test kolejnych bloków w macierzy Toeplitza zużywa m≥2n−2r+2h+1 dla bloków h×h. Test wybrany w nocie jest oszczędniejszy i wystarczy do parzystych wierszy i kolumn: najpierw wybieramy parzyste kolumny, wymagamy ostatnich p spośród nich na kolejnych p wierszach zaczynających się od a≤2r−1−p. Aby pokazać ich znak, bierzemy prostokąt tych p wierszy i wszystkich kolejnych kolumn od 2(r−p) do 2r−2, transponujemy i stosujemy kryterium pierwszych h kolumn na kolejnych h wierszach. W oryginale są to bloki zaczynające się od (a,b), b≥2(r−p), h≤p; odwrócenie kolumn daje dokładnie T_{h,2n+b−a+h}(0). Stąd m≥2n+1−p+h≥2n+1−r+h i m≤2n+2r−1. Dla n≥r ten dolny próg jest ≥2h+1. N01 i ścisła trwałość przez całkowanie dają wejście, również t=0. Przy n=r−1 pełny test wymaga po jednym znaku na h, ale oszczędniejszy tylko T_{r,2r−1}(0); nie wyprowadzamy go z N01 ani nie uznajemy go za konieczny dla samej tezy.
+
+### N06 · CONDITIONAL: oba opisy granicy pasa
+
+Przy ścisłym N03 dowód z oszczędniejszego N05 obejmuje całkowite r≤F_δ(n), F_δ(x)=x+x/L_δ(x). Funkcja F_δ jest ostatecznie rosnąca, więc dokładny dolny indeks to ceil(F_δ⁻¹(r)). Jawny warunek wystarczający to n≥r−floor(r/(L_δ(r)+1)); wynika z monotoniczności L_δ i nie jest na ogół dokładną odwrotnością. Ani dowód, ani odwrócenie nie ustalają liczbowego początku zakresu. N04 i RH nie są przesłankami.
+
+### N03 · VERIFIED: rzeczywista kotwica, ścisły znak i deficyt
+
+Na [części I, rewizja cc90e116](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/cc90e11642c088c7df70389228095200184a0dc6/papers/deficit-asymptotics/Dowod_deficytu.tex) niezależnie odtworzono trzy rozłączne etapy. Rzeczywista redukcja Andréiefa wykorzystuje cztery identyczne czynniki podpisu, więc znak otrzymanej całki jest właściwy. Osłona wartości bezwzględnej ogona działa warunkowo po zamrożeniu pozostałych węzłów: jeden wspólny wielomian i całkowalne logarytmy odległości dają dolną osłonę referencyjną, a po sumowaniu po p=O(q) można usunąć obcięcie. Dla X≥A₀q i p≤4q/3, w zachowanym fragmencie jest tylko pierwsza waga i średnia iloczynu (1−u_i/Y) dla Y~Gamma(2q,1) ma ścisły zapas; to dostarcza dodatniego punktu X=A₀q. Dla p≤q/2 i X≥π osobny argument kongruencji ma lukę g=2q−p−j≥q i perturbację normy O(B/q)+O((1+B/q)e^{B−qa₂/B}), bez mnożnika wymiaru.
+
+W pozostałym zakresie: dokładna redukcja Mellina, poprawiony skok z §7, kontrola pełnej wagi w prawej półpłaszczyźnie, a≥c_δ/log²q, ρ=log⁻³q, dopasowanie Airy’ego i kontrakcja z normą Cauchy’ego O(ρ⁻²) dają niezerowość także na obu końcach przedziału [π,A₀q]. Transport znaku zaczyna się od niezależnego dodatniego punktu, a ścisłość przy t=0 nie wynika z samej ciągłości. Ostatecznie dla ustalonego δ>0 i wszystkich dostatecznie dużych q, T_{p,2q}(t)>0 dla każdego t≥0 i każdego p≤q+floor(q/L_δ(q)). Dla η>0 wybór δ<η pozostawia zapas rzędu r/log²r i absorbuje sufit, dając 2r−m(r)≥2r/(L₀(r)+1+η). Nie jest to druga nierówność ani dokładna asymptotyka.
+
+### N06 · VERIFIED: dodatkowy pas, bez Deficytu II
+
+Mocna postać N03 jest już sprawdzona, więc rachunek przesunięcia poziomu z poprzedniego wpisu daje D(n,r)>0 dla dowolnego ustalonego δ>0, wszystkich dostatecznie dużych n i r≤n+floor(n/L_δ(n)), łącznie z ostatnim całkowitym rzędem. W szczególności n=r−1 działa od pewnego r; dla małych r nie ustalono pełnego zakresu. Jawny próg odwrotny i dokładne odwrócenie pozostają różnymi rzeczami. Na wykresie pas powyżej przekątnej ma opis asymptotyczny bez jawnego początku.
+
+### N04 · REVIEW: proponowany dokładny mianownik przy ujemnym a
+
+W §3 Tempo.tex pierwszy problem to odwracalność rzeczywistej macierzy momentów z dokładnej pierwszej wagi F(w), nie z asymptotycznego modelu. Kandydat: zapisać F jako dodatnią stałą razy (w−1/d)w^(−2q)Γ(qεw+5/4)X^(−qεw). Bieguny są na niedodatniej osi rzeczywistej, więc wolno osobno deformować ten składnik w pasie |a|≤Cε³ z zachowaniem dodatniego przecięcia z osią. Pełny szereg J nie opuszcza d Re w>1. Na pionie w=a+iy ujemny wkład od a<0 jest O(|a|/y²), z dodatniej części całki M(w) pozostaje cε/(1+y); daje to ujemną fazę silniejszą niż sam znak a. Wiersz jednorodny i ρ=ε⁸ dają proponowaną kontrakcję O(1/(qε³²))+O(ε⁻²⁰e^(−c qε¹³)). Wniosek jeszcze nie przyjęty: trzeba niezależnie sprawdzić dane wszystkich gałęzi, skoki, wykładniki i dosłowną tożsamość konturu na całym łączącym przedziale przy tym samym całkowitym p.
+
+Pierwsza kontrola proponuje również pełny bilans perturbacji, β/ε→B=2 log 2 i o(ε₀²), oraz oba przeciwne znaki ilorazu dla tego samego p z pięciu kandydatów. Dwie niezależne kontrole dzielą niezerowość mianownika i rozwinięcie wszystkich stopni, zamiast zakładać wynik siebie nawzajem. Brak nowego wniosku o drugiej nierówności do czasu zgodnej recenzji.
+
+### N04 · jawna osłona potrzebna do złożenia
+Niezależna recenzja reszty rozdziela (A1) niezerowość pierwszego wyznacznika dla ustalonego p na całym odcinku oraz (A2) błąd C² pierwszej kolumny z dokładnego modelu rzędu O(q⁻¹ε⁻ᴹ) w rurce szerokości cε⁶. A1 nie implikuje A2. Przy tych wejściach osłona obejmuje stopnie j≥3, wyraz mieszany, β/ε→2 log 2 i oba czasy dla tego samego p. Bez końcowego sprawdzenia (A2) na nośniku i w tej samej normalizacji zadanie nie jest zamknięte.
+
+### N04 · rachunek normy poza skokami do końcowej recenzji
+Jeśli kontur z §3 ma część zwartą o ograniczonej długości i dwa piony z osłonami skoków z (5), przy ρ=ε⁸ otrzymuje się oprócz kontroli supremum także ‖Δ‖₂=O(q⁻¹ε⁻ᴹ): na części zwartej używa się długości, na dalekim pionie całkowalności kwadratu wielomianu razy exp(−cqετ). Kontrakcja z osłoną O(ρ⁻²) daje ‖E₋−I‖₂=O(q⁻¹ε⁻ᴹ′). Stąd ‖E₋Δ‖₂≤‖Δ‖₂+‖E₋−I‖₂‖Δ‖∞. Dla punktu w odległości d≥cε⁶ pochodna rzędu k jądra całki Cauchy’ego ma normę L² najwyżej Cₖd^(−k−1) na części zwartej i Cₖd^(−k−1/2) na pionach. Zatem E−I i pochodne do rzędu 2 są O(q⁻¹ε⁻ᴹ″). Dla N na tej samej stronie różnica logarytmów wag jest O(1/(qε)) na K, zaś całka z |dz/T₊| jest ograniczona; po włączeniu T(w) otrzymujemy co najwyżej stratę potęgową od d i brak wzrostu na nieskończoności. Model dla f₀ jest jawny. Do końcowej recenzji: potwierdzić separację rurki nie tylko od K, ale od każdej rzeczywistej gałęzi błędu, i zgodność tej samej kolumny z jądrem perturbacji. Rozróżnienie skali mas: |ν|(I₊∪I₋)=O(ε^(3/2)), a wzór dla m₊ ma dodatkowy czynnik ε^(1/2), ponieważ |S″|≍1/ε mimo Re S″→1/B.
+
+### N04 · końcowe złożenie matematyczne, VERIFIED
+
+Źródła: Tempo §§2–10 oraz Deficyt I §§7–9 na cc90e11642c088c7df70389228095200184a0dc6. Jawnie używamy promienia $\rho=\varepsilon^8$ w §3 Tempo. Konstrukcja I §8 ma brzegi na $O(\rho)$ od łuku również w kartach i na interpolacjach. Dla $\Gamma$ odległość od $K$ jest co najmniej $c\varepsilon^6$: przy tej samej wysokości różnica wynosi co najmniej $\varepsilon^6$, a nachylenie wykresu jest ograniczone. Poza dyskami i wzmocnionej rurce zachowujemy zatem ten sam rząd odstępu od brzegów, bo $\rho=o(\varepsilon^6)$. Do okręgów stosujemy to samo oszacowanie; do pełnych pionów mamy mocniejszą poziomą różnicę $x_*-a=2B^2\varepsilon^3+O(\varepsilon^4)$. Przywrócenie wyjścia do pionu odbywa się wewnątrz lokalnego modelu, nie wprowadza dodatkowego zewnętrznego brzegu po prawej. Wniosek dotyczy tej konkretnej drogi, nie dowolnej deformacji.
+
+Przesuwamy tylko wagę pierwszego składnika, z biegunami na niedodatniej osi, nie szereg Dirichleta. Łączniki zanikają przez Stirlinga. Położenie $a=O(\varepsilon^3)$ umożliwia na pełnych pionach osłonę $\Re M(a+iy)\ge c\varepsilon/(1+y)$, więc tłumienie jest $e^{-cq\varepsilon\min(\tau^{3/2},\tau)}$. Osobno sprzężenie dodaje potęgowy koszt przy końcach, a całkowanie od $\tau=1$ do nieskończoności daje wykładniczo małą normę, bez mnożenia normy maksimum przez nieskończoną długość. Dla $\Delta=J_E-I$ otrzymujemy $\|\Delta\|_2+\|\Delta\|_\infty=O(q^{-1}\varepsilon^{-16})$. Norma $C_-$ to $O(\varepsilon^{-16})$; iloczyn dąży do zera. Jednorodny wiersz odpowiadający znikającym momentom znika przez kontrakcję, zatem rzeczywisty dosłowny mianownik nie zeruje się ani na żadnym z dwóch końców, ani wewnątrz okna, przy tym samym całkowitym $p$.
+
+Dla niejednorodnego błędu $E$ gęstość $E_-\Delta$ ma normę $O(q^{-1}\varepsilon^{-16})$: druga część $(E_--I)\Delta$ jest $O(q^{-2}\varepsilon^{-48})$. Pochodne do rzędu 2 jądra Cauchy'ego kosztują na części zwartej $O(\varepsilon^{-6j-6})$, na pionie $O(\varepsilon^{-3j-3/2})$. Po przemnożeniu przez model $N$ i zastosowaniu Cauchy'ego do jego pochodnych mamy błąd pierwszej kolumny $O(q^{-1}\varepsilon^{-36})$ w normie $C^2$. To ta sama kolumna na zewnątrz soczewki, która występuje w dokładnym skończonym rozwinięciu Fredholma. Zamiana dokładnej wagi w funkcji Szegő na $w^{7/4}$ kosztuje tylko $O(q^{-1}\varepsilon^{-M})$: na łuku odejmujemy wartość różnicy logarytmów w najbliższym punkcie, więc przez iloraz różnicowy pod całką pozostaje całkowalny czynnik $1/T_+$. Nie wyprowadzamy normy $C^2$ z samej niezerowości.
+
+Dla tej osłony przechodzi pełna kontrola reszty: odejmujemy powtarzające się wiersze w obydwu oknach, poza nimi korzystamy z wykładniczo małej wariacji. Hadamard i $1/j!$ dają sumowalne ograniczenie geometryczne stopni $j\ge3$, niezależnie od rosnącego $p$. Osłona $O_{\log}(q^{-1/5})=o(\varepsilon^2)$ zachowuje rzeczywisty znak wyrazu mieszanego. Moduły mas zespolonych mają dodatkowy czynnik $\varepsilon^{1/2}$ (z $|S''|\asymp\varepsilon^{-1}$) względem normy wariacji. Z dokładnego ilorazu elementów jądra $\beta/\varepsilon\to B=2\log2$, nie $2B$. Pięć faz modulo $2\pi$ w granicy ma promień pokrycia $3B-\pi$, który leży ściśle pomiędzy 0 i $B$. Po wyborze jednego całkowitego $p$ zmienia się tylko rzeczywisty czas w oknie; faza zmienia się monotonicznie, $d\log |Z_*|/d\arg Z_*=\varepsilon_0(1+O(\varepsilon_0))$. Nieparzyste trafienie ma ujemny iloraz z zapasem $(B^2-(3B-\pi)^2+o(1))\varepsilon_0^2$, parzyste ma dodatni iloraz $4+o(1)$. Mianownik ma stały niezerowy znak na tej drodze, więc jeden z oryginalnych testów jest ujemny niezależnie od znaku mianownika. To daje (22); nie ma założenia RH.
+
+Dla małego, ustalonego $0<4t_0<\eta/2$ i $q=\lfloor r-r/(L_r+1-\eta/2)\rfloor$ mamy $L_q=L_r+o(1)$ i $p=q+q/(L_q-4t_0+o(1))$. Warunek $p\le r$ sprowadza się do $r-q\ge r/(L_q+1-4t_0+o(1))$; zachodzi ze stałym zapasem w mianowniku. Zachowanie znaków po całkowaniu daje $m(r)>2q$, więc $\Delta_r<2(r-q)\le 2r/(L_r+1-\eta/2)+2\le2r/(L_r+1-\eta)$ dla dużych $r$. Z N03 mamy $\Delta_r\ge2r/(L_r+1+\eta)>0$ i wolno odwrócić osłony. Wynika $2r/\Delta_r=L_r+1+o(1)$, a stąd $(2-m(r)/r)\log r\to2$ i $m(r)/r\to2$. Nie otrzymujemy liczbowego rzędu startowego ani dokładnej tabeli minimów. To audyt matematyczny, nie wznowienie ani zamknięcie formalizacji.
+
+### S01 · pełna reprodukcja IV–VI i ślepa kontrola
+
+We wszystkich 81 rzędach minima pary i pełnej sumy potwierdzają ścisły sukces na całej półosi oraz, poza poziomem 0, ujemny świadek poziomu poprzedniego. Dla plateau użyto świadka od jego początku i ścisłego pokrycia wszystkich rozmiarów do końca. Odtworzono 73 zera różnicy m_Φ−m_12, +1 dla 48–50 i −1 dla 75–79. Pięć niezależnie uruchomionych testów trójskładnikowych pokrywa wszystkie osiem wyjątków i dodatkowo rząd 74: minima odpowiednio 57 (48–50), 94 (74–76), 95 (77), 97 (78), 99 (79). Wszystkie rzędy pozostają skończonym sprawdzeniem, bez wniosku poza 81.
+
+W strefie zwartej Schur daje dodatnią określoność części symetrycznej znormalizowanych bloków; homotopia do I przenosi znak na wyznaczniki wszystkich rozmiarów. W ogonie wymagane x=π exp(s)≥r+2 (s=4t). Sprawdzono przejście przy obu krańcach: s=26/8 daje x>81, ale x<82; dla r=80 i 81 stosuje się s=27/8. Niezależna recenzja mechanizmu, archiwów i punktowych znaków po obu stronach 70/71 nie jest drugim wykonaniem całego Arb. Reprodukcja wszystkich pokryć pochodzi z pełnego przebiegu oryginalnych programów. Osobna kwestia D02: przypięcie źródeł publicznie.
+
+### S02 · granica lokalnego argumentu
+
+W lokalnych współrzędnych przy A=U=0 dokładna tożsamość Desnanota–Jacobiego daje V=0 bez dzielenia. Przy zachowaniu osłon pochodnych i obszaru 0≤w≤ψ(a)=(2+o(1))a², A_drugie=a−G+O(ρa); G≤0 wyklucza ujemny znak, także dla a=G=0. G>0 wymaga jeszcze zbadania położenia fizycznego punktu. Dla słabszej tezy o różnicy ≤2 oraz ilościowego zliczania pozostają jawne przesłanki: III §§11–14 (wspólna lokalizacja na przesuniętych poziomach i wykładnicza osłona ogona na zespolonej rurze), IV §2 (jednostajna kontrola rosnącego rzędu rozwinięcia), a dla silniejszego zliczania VI §§7–8. Nie przenosić skończonego S01 na duże rzędy. Silna hipoteza otwarta.
+
+### S02 · porównanie pełnego ogona w pasie krytycznym
+
+Dla q≈r i ε≈(log q)^(-1), przy dozwolonych przesunięciach całkowitych poziomu o O(1), odtworzono oddzielny kontur Γ₃ z Re w≥cε³, odstęp od konturu błędu rzędu ε⁶ i zapas fazy cqε⁴. Algebra Fredholma na rozłącznej oznakowanej sumie dróg: odejmowanie pary usuwa wszystkie wyrazy bez ν₃, a przy |K|≤P=(log q)^M pozostałe mają sumę ≤C||ν₃|| exp(C'P²) przez Hadamarda i Stirlinga. Zanik exp(−cqε⁴) pochłania ten koszt, także po ograniczonych przesunięciach. Odtworzono przedłużenie na ustalony zespolony dysk dla x=4qεt przez f_x(w)=f(w)e^(-xw), a pochodne z Cauchy’ego na mniejszym dysku. Nie rozszerzać osłony ilorazu na małe p: tam stosuje się bezpośredni znak. Pozostają IV §2 i §8 dla ilościowej rachuby i VI §§7–8 dla silniejszego zliczania. Nie jest to rozstrzygnięcie silnej hipotezy.
+
+### S02 · zliczanie przypadków |d|=2
+
+Przy danych III niezależnie odtworzono rosnące N≈(log r)^6 i zapas błędu (Stirling, Airy i mały skok), normalizację przesuniętych testów oraz holomorficzne rozwiązanie (A,V−U)=(0,0) blisko (h,z)=(0,−1/2). Z tego potencjalne wyjątki leżą w e^(-(log r)^5) od krzywej dla całkowitych (n,p). Lemat arytmetyczny: zaokrąglony wyznacznik całkowity znika, a przesunięcia 2πi zachowują e^v i rozdzielają f(v), co przy interpolacji wyklucza więcej niż O(L²) punktów na przedziale logarytmicznym. Geometryczne sumowanie L² daje O((log R)²); każda para odpowiada najwyżej dwóm rzędom. Wynik zachowuje jawne wejścia III. Mocniejsze zliczanie wszystkich d≠0 wymaga oddzielnie minora fazy, eliminacji i kontroli wspólnych zer z VI; nie rozwiązuje silnej hipotezy.
+
+### S02 · zakres mocniejszego zliczania
+
+VI §§7–8: odtworzono rachunek skali m=floor(L^(1/94)), dwóch relacji całkowitych i kontroli krotności. Istotne są b₃=floor(√(D₃/2)) i b₂=floor(D₂/2), bez wspólnego pierwiastka; m^88=o(L), a 93/94<95/96 daje zapas na sumowanie skal. Warunkowy rezultat liczy wszystkie niezerowe różnice jako ≤exp((log R)^(95/96)). Nie sprawdzono niezależnie V-F1–F2 (serie fazy z równania siodła i ilościowa wysokość/wspólny mianownik współczynników do stopnia rosnącego), ani V-R1–R3 (jednostajne pokrycie wszystkich dopuszczalnych ogonów wykresami z błędem e^(−L⁵), holomorficzne rozwinięcia i wspólne osłony). Twierdzenie nie oznacza skończonej liczby wyjątków ani dowodu silnej hipotezy.
+
+### S03 · pierwsze dwie pary
+
+Dla α=1/2, r=3: pełna theta bez całkowania przez twierdzenie Sry o ścisłym znaku do rzędu 4. Recenzja pary raportuje przedział T₂,₃(0)⊂(3.66159,3.66172)·10⁻⁹ z osłoną Simpsona i ogona. Z parzystości pełnej sumy i znaków pochodnych pominiętych wag wynika Φ₁₂′(0)>0; dla pary podpisany T₃,₃(t)=−P′(t)T₂,₃(0)+O(1) jest ujemny blisko zera. Dla m=4 raport pokrywa 0<√t≤1/5 przez Bernstein/Cauchy (497 i 489 dodatnich współczynników), [1/5,1] przez 400/400 zamkniętych komórek Taylora dla m=0 i ogon √t≥1 przez dokładny test wielomianowy przy m=0. Do niezależnej reprodukcji poza rozmową brakuje powtarzalnego zapisu uruchomienia; nie wpisywać jako pełne zamknięcie S03.
+
+Dla α=3/2, r=100: podpis najwyższego rzędu dodatni; świadki źródłowe to pełna theta m=119 przy t=7/128 i para m=200 w zerze. Raport historyczny obejmuje 582 komórki pełnej sumy i 688 komórek pary na górnych poziomach, z osobnymi testami ogona i brzegowej zmiennej √t dla pary. Odczytano 164 sumy SHA-256 archiwum, lecz nie odtworzono żadnego z czterech rozstrzygających przebiegów Arb; (201,120) nie zaliczono. To odrębne od testów przy α=1 i od dużorządowej silnej hipotezy.
+
+### S03 · α=4, r=4: ścisły dolny świadek pary
+
+Dla P(t)=Φ₁₂(t⁴), H=I²P, mamy H″=P, P′(0)=P″(0)=P‴(0)=0 i P⁽⁴⁾(0)=24Φ₁₂′(0). W rogu macierzy 4×4 jedyny niezerowy wpis w ostatnim wierszu to P⁽⁴⁾(0); komplementarny minor 3×3 ma wyznacznik −P(0)³. Podpis rzędu 4 jest dodatni. Zatem T₄,₂(0)=−24 Φ₁₂′(0) Φ₁₂(0)³<0, a znak utrzymuje się po prawej od zera. Z zachowania regularności przy całkowaniu wynika m₁₂,₄(4)≥3. Zgłoszono też górne osłony Bernsteina, kontrolę ogona oraz argument antyprzekątnej na krótkim odcinku, ale do niezależnej weryfikacji potrzebne są kod lub wersjonowany artefakt, marginesy po odjęciu reszt i jawny transfer znaków z m=0 na m=3 na przesuniętej półosi. Tego odtworzenia nie zaliczono. (6,2), α=5/2, r=5, nadal w toku.
+
+- S03, dalszy krok: technicznie przerwany dwuprzypadkowy przebieg nie dał podstaw do zaliczenia (6,2). Dla (3,0) najpierw odtwarzamy górne certyfikaty osobno. Dolny świadek nie zależy od działania skryptu. Jeżeli dolne ograniczenie antyprzekątnej 0,44ʲ i całkowity koszt 23·0,0014 zostaną odtworzone na wymaganym odcinku i dla każdego j≤4, sam zapas liczbowy jest dodatni, bo 0,44⁴>23·0,0014. Nie zastępuje to potwierdzenia obu osłon.
+
+### S03 · (3,0): przeniesienie indeks po indeksie, bez fałszywej przesłanki
+
+Ścisły lemat całkowania oparty na układzie Czebyszewa wymaga na danej półosi **wszystkich** początkowych podpisanych Wrońskianów do rzędu j, nie tylko j-tego. Pośrednie minima T_(j,j−1)>0 na całej otwartej półosi (argument antyprzekątnej przy zerze, przesunięty lemat poza nim) wystarczają przez indukcję po j: dla j=1 dodatni jest sam P i wszystkie jego całki; na poziomie m=j−1 wszystkie niższe rzędy są ścisłe z indukcji, a rząd j z odrębnego testu. Dopiero wtedy stosuje się pełny lemat do rzędu j, aby otrzymać wszystkie m≥j−1. Zatem na m=3 otrzymuje się wszystkie cztery ścisłe znaki. Zapas antyprzekątnej dla j=4 po odjęciu wszystkich pozostałych wyrazów wynosi dokładnie 0,00528096 przy podanych osłonach źródłowych.
+
+Pakiet źródłowy Alfy VIII z 16 grudnia, SHA-256 fc481b4fc14d987c9458245643cdc171a0ad10a39865a25043bbe103fed199cf; raport kontroli manifestu 108 plików. Oryginalny pakiet python-flint 0.9.0: endpoint/quarter/{bounds,checkextra,pfar,pmiddle,param}.py, asercje włączone. Raport dołącza pomocnicze dodatnie marginesy dla u≤0,201 i dokładne testy wielomianowe dalekiego ogona, ale nie nowy przebieg oryginalnego pmiddle.py na [1/5,1]. Archiwalny run.txt pozostaje dowodem historycznego wykonania, nie świeżą reprodukcją. Nie zaliczono całego S03; osobno rozpoczęto świadki dla (6,2).
+
+### S03 · Alfa IX, α=5/2, r=5: dolne świadki (6,2)
+
+Raport świeżego przebiegu w arytmetyce przedziałowej rozróżnia dwie konstrukcje. Dla pełnej theta przy u=1/50 i m=1, po dodatniej normalizacji, wyznacznik jest B+CG₁; C>0, 0<G₁<13 i osłona B+13C<−1,167343·10⁻⁷ daje znak ujemny. Dla pary przy m=5: T₄,₅(0)>1,3444778122·10⁻⁸ oraz Φ₁₂′(0)>0, a P'''(t)~(15/8)Φ₁₂′(0)t^(-1/2)→+∞. W rozwinięciu po narożniku T₅,₅(t)=−P'''(t)T₄,₅(t)+O(1), gdzie kofaktor dąży do dodatniej wartości w 0. Wystarczy ciągłość kofaktora do znaku, bez potrzeby argumentu że wolno go zastąpić wartością w 0 z błędem O(1). Otrzymano odpowiednio ścisłe świadki dla m_Φ≥2 i m₁₂≥6 przy zaakceptowaniu osłon przedziałowych. Koordynator sprawdził implikację znaku; skrypty wymagają przypięcia i niezależnego przebiegu. Górne znaki all j≤5 na całej półosi pozostają oddzielnymi zobowiązaniami, a historyczny rank/run.txt ich nie zastępuje.
+
+### S03 · lokalny górny certyfikat pełnej theta, α=5/2, r=5
+
+Raport świeżej reprodukcji dla m=2 i 0<u=t^(5/2)≤1/25: dla j≤4 bez transferu z m=0, przez szereg parzystej Φ oraz momenty I^jf(0), z resztą po stopniu 440; w j=4 dzieli się przez dokładny czynnik t. Dla j=5 po kongruencji (λt)^10 T₅,₂=A+BG₁+CG₁²+DG₂, λ=2/5. Przy fizycznych 0≤uG₁<0,33 i 0≤uG₂<0,13 wystarcza sześć wielomianów Bernsteina (kwadrat w pierwszym argumencie i liniowy drugi); raport obejmuje 2118 współczynników po uwzględnieniu reszty. Koordynator sprawdził algebraiczny współczynnik skali λ^(-10) po podzieleniu przez u⁴=t^10 i rachunki marginesów reszty, nie powtórzył jeszcze pełnego skryptu ani osłon momentów. Nie jest to przebieg oryginalnego rank/two.py. Dla m=2 pozostaje u>1/25, dla pary m=6 nadal górny certyfikat na całej półosi.
+
+### S03 · następny odcinek pełnej theta dla m=2
+
+Dla α=5/2 i u=t^(5/2)∈[1/25,1/10] zgłoszono świeży certyfikat 25 zamkniętych komórek i wszystkich pięciu rozmiarów z użyciem podpisanej kongruencji, nie ekstrapolacji poprzednich sześciu wielomianów. Podana dominacja po podpisach >0,9 daje dolną osłonę T_{j,2}>0,9^j/|det Q_j|², jeżeli wszystkie bloki Q_j są odwracalne i zweryfikowany jest właściwy podpis. Z raportowanych górnych ograniczeń |det Q_j| wynika arytmetycznie podana skala dolnych granic; koordynator nie powtórzył jeszcze wszystkich 125 przedziałów ani założeń o Q_j. Kolejny odcinek: u∈[1/10,1/4]. Nie zmieniono statusu całej pary (6,2).
+
+### S03 · certyfikat przedziałowy [1/10,1/4] dla pełnej theta
+
+Dla α=5/2, m=2 zgłoszono 38 zamkniętych komórek pokrywających wymierne [39/100,29/50] w t i 190 testów w pięciu rzędach. Każda dolnotrójkątna Q ma dokładne współczynniki dwójkowe i niezerowe przekątne. J_j Q_j H_j Q_j^T ma dodatnie przekątne i dominację z zapasem >0,72 po doliczeniu obu reszt, stąd wszystkie jego wartości własne mają część rzeczywistą >0,72, wyznacznik jest dodatni przez pary sprzężone, a jego moduł przekracza 0,72^j. Dodatni kwadrat det Q_j nie zmienia podpisu. Koordynator sprawdził implikację i arytmetykę podanych marginesów, nie przeliczał jeszcze 190 testów. Kolejny odcinek [1/4,1/2] wymaga osłon lokalnych ważnych poza dyskiem szeregu w u. Górna granica m=6 dla pary pozostaje odrębna.
+
+### S03 · pełna theta m=2, odcinek [1/4,1/2]
+
+Raport świeżego rachunku lokalnego dla α=5/2 obejmuje 76 komórek w pięciu segmentach oraz wszystkie j≤5, bez rozwinięcia globalnego poza dyskiem w u. Dla znaku wystarcza ścisła dominacja każdego wiersza po przemnożeniu przez J. Korekta ilościowa: δ_j z raportu to minimum dla wiersza j, nie dla całego bloku. W j=5 nie wolno użyć 0,74^5 jako wspólnego marginesu. Po dodatnim skalowaniu wierszy przez (0,72,0,66,0,64,0,63,0,74) odwrotnościami macierz ma margines >1 na każdym wierszu, stąd poprawna dolna osłona podpisanego wyznacznika przekracza 0,72·0,66·0,64·0,63·0,74/(2,5·10¹¹)² > 2,26·10⁻²⁴. Ta korekta nie zmienia znaku. Do niezależnego odtworzenia pozostaje skrypt i jego osłony analityczne; odcinek >1/2 i górna granica dla pary nie są objęte.
+
+### S03 · nowa osłona dla u≥1/2
+
+Raport s03_a25_m2_u050_100_polytransfer.py (SHA-256 59644a8c3f6e77993f645d9c2ad2abc8fc141748ba258defa9a17fe26dc9721b) używa wielomianów pochodnych pierwszej składowej oraz pełnej reszty względnej <10⁻¹³ dla m=0, j≤5, u≥1/2, następnie przenosi znak na m=2. Przebieg zgłoszono jako CERTIFIED; niezależna kontrola nieukończona. Dodatniość globalna poziomu m=2 wymaga F01 lub dokładnej tożsamości całkowej z kontrolą znaku poza krótkim zakresem Taylora; w osłonie liczbowej sprawdzić czynnik j! lub jawny zapas. Nie utożsamiać odcinkowych marginesów z globalną dodatnią stałą.
+
+### S03 · skorygowany transfer F01
+
+Nieujemność wkładu spoza lokalnego przedziału wymaga F01. Przy ścisłym znaku wszystkich początkowych wrońskianów m=0 na półosi i lokalnej ścisłości w każdym punkcie, dwa transfery dają ścisły znak m=2 na tej samej półosi. Uzupełniono koszt reszty do j! M^j: raport skryptu s03_F01_transfer_correction.py podaje PASS dla poprzednich granic na zwartym u∈[1/2,1]; nie obowiązują one na nieskończoności. Przesłanką pozostaje faktyczny certyfikat wielomianowy m=0; cała S03 niezaliczona.
+
+### S03 · para m=6, początek półosi
+
+Zgłoszono odtworzenie momentów M₁,…,M₆, podpisów wszystkich j≤5 łącznie z 0 i osłony reszt po kongruencji dla 0<t≤1/200. Zakres u≤(1/200)^(5/2) pokrywa początek starego rank/two.py przy u=10⁻⁷ bez zaokrąglenia. Dawnego przebiegu do 1/25 nie wykonano w tej kontroli. Potrzebna kontynuacja dla pary i niezależna reprodukcja; S03 pozostaje otwarte.
+
+### S03 · para m=6, od 10⁻⁷ do 1/25
+
+Zgłoszono niezależną bezpośrednią procedurę (bez transferu m=2 i bez uruchomienia historycznego rank/two.py): wszystkie podpisy j≤5 w 83 z 83 komórek, bez utraty styku z certyfikatem od zera, z deklarowaną resztą pochodnych rzędów 0–8 <10⁻³³. Skrypt s03_a25_pair_m6_eta_004_direct.py, SHA-256 a45f30f5be336859734315ce2e622a9d893fa7cca8a25f0558222c7e5ccfa6fe. Potrzebne niezależne sprawdzenie plików oraz osobny zakres u>1/25.
+
+### S03 · para m=6, [1/25,1/10]
+
+Raport odrębnego przebiegu: 50 zamkniętych komórek po 1/400 na [11/40,2/5] w t, 250/250 testów podpisu, reszty pochodnych 0–8 <10⁻³³ (błędy momentów osobno). Przeliczone dokładnie: (11/40)^5<(1/25)^2, (2/5)^5>(1/10)^2, a [11/40,2/5] nachodzi na poprzednie [1/200,7/25]; styk t=7/25 nie wymaga wspólnej kongruencji. Nie jest to niezależny rerun nowego skryptu ani pokrycie u>1/10.
+
+### S03 · para m=6, [1/10,1/8]
+
+Zgłoszono bezpośredni nowy przebieg na t∈[39/100,11/25]: 20 komórek, 100 testów j≤5, nowe kongruencje, 400 współczynników i reszty pochodnych 0–8 deklarowane <10⁻³³ poza osobno ujętą niepewnością momentów. Sprawdzone dokładnie: (39/100)^5<(1/10)^2, (11/25)^5>(1/8)^2 i 16(77/150)^5<(19/25)^2. Zakres odtwarza styk z poprzednim [11/40,2/5]. Nie uruchomiono tu niezależnie skryptu ani nie zweryfikowano dalszego u.
+
+### S03 · para m=6, [1/8,1/4]
+
+Raport 58/58 komórek na [43/100,23/40] w t, po 1/400, i 290/290 podpisów. Dokładne końce sprawdzone: 64·43^5<100^5 i 16·23^5>40^5; 43/100+58/400=23/40 i styk z poprzednim t≤11/25 jest przykryty. Nowa metoda: lokalne rozwinięcia z dwóch dokładnych składników i przedziałowy transport g,…,g^(5), a szereg u tylko dla inicjalizacji. Deklarowane reszty pochodnych <10⁻⁷⁰, transportu <10⁻⁶⁰. Niezależny rerun i zakres u>1/4 nadal otwarte.
+
+### S03 · para m=6, [1/4,1/2]
+
+Raport 76/76 nowych komórek i 380 testów na [57/100,19/25] w t; dokładnie 57/100+76/400=19/25, (57/100)^5<(1/4)^2 i (19/25)^5>(1/2)^2. Poprzednie pokrycie do 23/40 nachodzi na początek. Poprzednia niepewność momentów nie wystarczała; nowy przebieg deklaruje błąd <6,69·10⁻⁵² i jawny transport z g^(6)=P. Pełny niezależny rerun i u>1/2 pozostają otwarte.
+
+### S03 · para m=6 na nieograniczonym ogonie
+
+Nowy raport bierze y=πe^(4u), E=e^(−3y). Rekurencja wynika z 2t∂t=5u∂u i ∂u y=4y; delegowane sprawdzenie wielomianów rozdziela część E=0 i wszystkie wyrazy E^h, h≥1 dla j≤5, na u≥1/2, y≥23. Zgłoszony najgorszy błąd względny <2·10⁻¹⁴. Transfer F01 jest legalny dla rzędu do pięciu, bo wszystkie przednie wrońskiany są ścisłe na całej półosi od styku, a potrzebne funkcje są całkowalne po kolejnych całkowaniach. Ze zwartym atlasem kandydacko pokrywa całą półoś dla pary; to nie oznacza niezależnego odtworzenia wszystkich artefaktów ani zaliczenia S03.
+
+### S03 · manifest (6,2) dla α=5/2 i r=5
+
+Raport statycznej kontroli: 50 plików, 287 komórek dla pary, 139 dla pełnej sumy, oba ogony od u=1/2 i oba dolne świadki. Zgłoszono poprawienie dolnego świadka pełnej sumy przy u=1/50 poprzez kontrolę rzeczywistego G₁, a dla pary nowy konkretny punkt t=10⁻²⁰ na m=5. F01 jest już zweryfikowanym lematem projektu; dla tego zastosowania trzeba osobno potwierdzić odpowiedni wariant ścisły, regularność i całkowalność oraz niezależnie odtworzyć certyfikaty. Statyczny manifest nie jest takim przebiegiem. Nie zmienia statusu całego S03.
+
+### S03 · ponowne obliczenie dolnych świadków
+
+Raport ponownego wykonania dwóch świadków z nowo obliczonymi momentami oraz osobnym skryptem kontrolnym. Dla pary m=5 t=10⁻²⁰ otrzymano T_(5,5)≈−1,95924·10⁻⁵; niezależny mechanizm graniczny używa g^(8)=−P''' i dodatniego kofaktora rzędu 4. Dla pełnej sumy m=1 u=1/50 bezpośrednia osłona całki daje G₁∈(1,2155;1,2455) i B+C G₁<0. Czynnik w⁻¹⁵ jest dodatni: suma indeksów wierszy i kolumn to 20, minus pięć wspólnych czynników w. F01 wyklucza wcześniejsze poziomy przez zachowanie słabego znaku; nie jest niezbędny do rachunku samych znaków. Pozostają niezależne kontrole certyfikatów górnych.
+
+### S03 · pełna suma α=5/2, m=2, lokalny certyfikat przy zerze
+
+Zgłoszone odtworzenie rang 1–5 na [0,1/25], po naprawie przedziału momentów w teście j≤4: z 0≤ogon≤U trzeba dodać [0,U], nie sam punkt U. Poprawiony przebieg zachował dodatni margines j=2 >0,00111960. Rozwinięcie g=M₂−M₁t+a₀t²/2+a₂t⁷/42+O(t¹²), a₀>0>a₂, daje T₄(0)=0 i T₄(t)/t→−120a₀³a₂>0. Dwa zgłoszone budżety Cauchy’ego mają podane rzędy wielkości (około 1,025·10⁻³⁷ i 1,495·10⁻¹³). To jest tylko lokalny górny certyfikat pełnej sumy; pozostałe przedziały oraz para m=6 wymagają osobnego odtworzenia.
+
+### S03 · trzy środkowe przedziały pełnej sumy α=5/2
+
+Raport ponownego uruchomienia 25+38+76=139 komórek, po 5 podpisów na komórkę (695 testów), dla pełnej sumy m=2. Zgodność podpisów (+,−,−,+,+) wymaga oprócz dominacji zachowania znaków przekątnych w kongruencji względem części odniesienia. Nakładki podano w zmiennej t; przeliczenie na u=t^(5/2) nie zmienia porządku. W pierwszym teście osłona 2⁻⁸⁰ wymaga ostrzejszego ograniczenia |g|<2¹⁴ zamiast przytoczonego |g|<2²²; zgłoszono ponowne sprawdzenie wszystkich pochodnych do 8. W dwóch kopiach testowych ogony dodano jako [0,U_j]; obie ponownie przeszły. Pozostał górny odcinek u≥1/2 i niezależna kontrola górnego certyfikatu pary.
+
+### S03 · nieograniczony ogon pełnej sumy α=5/2 i wniosek o minimum
+
+Oryginalny test i oddzielny weryfikator zgłosiły pomyślny przebieg dla j≤5, m=0, u≥1/2. Normalizacja zachowuje znak; względny błąd od drugiego składnika i całego ogona n≥3 jest <10⁻¹³. Sprawdzono rekurencję używając 2t∂t=5u∂u; majoranta dla n≥3 to szereg geometryczny po n (iloraz ≤(4/3)^20e^(−7·23)<1/2 dla wszystkich użytych stopni), a teleskopowanie kolumn uwzględnia wpisy mieszane. Dwa zastosowania F01 dla t≥2^(−2/5) przenoszą ścisły znak z m=0 do m=2; odcinek styku należy do obu zakresów. Po złożeniu z [0,1/25], [1/25,1/2] i wcześniej odtworzonym dolnym świadkiem m=1, pełna suma ma minimalną wartość m=2 dla α=5/2 i r=5. Nie oznacza to zaliczenia całej pary (6,2) ani całego zadania S03. Dane obliczeniowe trzeba zachować z logami do audytu publikacyjnego.
+
+### S03 · początkowy certyfikat pary α=5/2, r=5, m=6
+
+Raport odtwarza wszystkie rzędy j≤5 dla 0≤t≤1/200, również brzeg i kierunkowe przedziały ogonów momentów. Lokalne rozwinięcie w F01 przy t=0 wymaga tylko reszty o(h^(j−1)); silniejsza O(h^j) nie została tu wykazana. Lokalny certyfikat jest bezpośredni i nie potrzebuje F01 do swego dowodu. Następny przedział zaczyna się dokładnie w t=1/200; jeszcze go nie uruchomiono w tej recenzji.
+
+### S03 · drugi certyfikat pary α=5/2, m=6
+
+Na [1/200,7/25] raportuje się 83/83 komórek, 415 znaków i niezależną kontrolę osłon oraz obu styków. Inkluzja M_panel+[-2⁻⁶⁰,2⁻⁶⁰]+[0,2⁻¹⁰⁴] mieści się w szerszych przedziałach skryptu, a osłona ogona daje 2exp(−70)/59<2⁻¹⁰⁴. Podpisy wszystkich j≤5 przeszły; następny zakres zaczyna się w 11/40<7/25. Sam jego styk nie zalicza dalszych komórek; para jako całość jeszcze nie jest zamknięta.
+
+### S03 · dwa kolejne odcinki pary α=5/2, m=6
+
+Zgłoszono ponowne wykonanie 50/50 komórek na [11/40,2/5] i 20/20 na [39/100,11/25], łącznie 350/350 znaków. Zakładka tych odcinków to [39/100,2/5]; poprzednia [11/40,7/25], następna [43/100,11/25]. Uwzględniono dodatni ogon sześciu momentów jako przedział, reszty pochodnych do 8 oraz wyznaczniki kongruencji. Nie uruchomiono w tej recenzji dwóch ostatnich zwartych odcinków ani nieskończonego ogona pary.
+
+### S03 · ostatnie dwa zwarte odcinki pary α=5/2, m=6
+
+Zgłoszono odtworzenie 58 i 76 komórek na [43/100,23/40] i [57/100,19/25], wszystkich 670 podpisów rang 1–5. Zakładka [57/100,23/40] zawiera t dla u=1/4; dokładne (303/400)^5<(1/2)^2<(19/25)^5 umieszcza styk u=1/2 wewnątrz ostatniej komórki. Z poprzednimi przedziałami daje to zwarte pokrycie od zera do styku. Sam styk nie rozstrzyga nieograniczonego ogona; minimalność 6 dla pary jeszcze niezaliczona w tym odtworzeniu.
+
+### S03 · nieograniczony ogon pary i dokładne minima (6,2)
+
+Dla u≥1/2 i y=πe^(4u)>23 niezależny raport odtwarza dokładne testy wielomianowe dla wszystkich j≤5 przy m=0. Rekurencja do k=8 zachowuje zarówno P_k(u,y), jak i 4e^(−3y)P_k(u,4y); kontrola mieszanych wyrazów przy e^(−69)<2⁻⁹⁹ daje koszt względny <10⁻¹³. Sześć kolejnych zastosowań F01 zachowuje ścisłość na półosi od t₀=2^(−2/5). Dokładne 4·303⁵<400⁵ i 4·19⁵>25⁵ potwierdzają styk wewnątrz ostatniej komórki. Razem ze zwartymi certyfikatami i dolnymi świadkami porażki pary przy m=5 i pełnej sumy przy m=1 daje to minima 6 i 2 dla α=5/2, r=5. Różnica wynosi cztery dla tego przykładu; nie jest to twierdzenie dla α=1 ani dla wszystkich rzędów. Pozostałe przykłady S03 nadal otwarte.
+
+### S03 · α=4, r=4: własny certyfikat zamiast pmiddle
+
+Raport uzyskuje ścisły znak wszystkich j≤4 dla pary przy m=0 na całym u=t⁴≥1/5. Dokładna osłona wyrazów mieszanych jest <1/90 osłony pierwszego składnika; elementarne u≤y/32 ma zapas, bo minimum πe^(4u)/u to 4πe>32. Cała półprosta pozwala trzykrotnie zastosować F01 i uzyskać m=3 od t=5^(−1/4), z oboma badanymi stykami. Źródłowy pmiddle.py nie uzyskał nowego PASS (brak python-flint). Nie zaliczono u<1/5 ani całego przykładu (3,0).
+
+### S03 · α=4, r=4: górna osłona przy zerze
+
+Raport odtwarzający certyfikat dla pary m=3 na 0≤u=t⁴≤1/5 zgłasza 134 zamknięte komórki i 536 ścisłych podpisów wszystkich j≤4 (również przy t=0). Trzy momenty liczono z symetryczną osłoną błędu paneli i jednostronną dodatnią osłoną ogona. Styk t=5^(−1/4) znajduje się ściśle w komórce [66/100,67/100], a oba certyfikaty zachowują tam ścisłości. Razem z poprzednim półnieskończonym zakresem daje pokrycie dla górnego świadka m≤3 pary; nie rozstrzyga minimalności ani wartości pełnej theta.
+
+### S03 · dokładne minimum pary przy α=4, r=4
+
+Dla P(t)=Φ₁₂(t⁴)=a₀+a₁t⁴+O(t⁸) podpisany Hankel z I²P w zerze ma wyznacznik czwartego rzędu −24a₀³a₁. Oba momenty znikają z wyznacznika przez rozwinięcie po ostatnim wierszu. Sprawdzenie wymierne przez wzór Machina i szereg wykładniczy potwierdza a₀>0, a₁>0 (a₁ ok. 8,265·10⁻⁸); błędny znak pozostaje dla małych dodatnich rozdzielonych węzłów. F01 wyklucza także m=0,1, bo z nich doszlibyśmy do m=2 zachowując znak. Dwa górne certyfikaty m=3 dają z tym dokładnie m=3 dla pary. Pełna theta w tym przykładzie nadal niezaliczona.
+
+### S03 · pełna theta przy α=4, r=4 bez całkowania na 0≤u≤1/5
+
+Parzystość Φ daje Φ(t⁴)=a₀+a₂t⁸+…, więc T₂,T₃,T₄ są dokładnie zerowe przy t=0. Sprawdzono wiodące współczynniki podpisanych determinantów: −56a₀a₂, 18816a₀a₂², −63221760a₀a₂³ przy potęgach t⁶,t¹⁰,t¹². Raport wyłącza te potęgi, a znak reszty na z=t⁸∈[0,1/25] kontroluje przedziałowym certyfikatem Bernsteina, zachowując pełny ogon n≥25 przez osobną osłonę Cauchy’ego. Dodatniość jest ścisła dla t>0, również na styku u=1/5; przy zerze wystarcza słaby warunek brzegowy. To nie jest jeszcze minimum 0 na całej półosi; pozostaje niezależna kontrola u≥1/5.
+
+### S03 · pełna theta na nieograniczonym odcinku i dokładna para (3,0)
+
+Dla α=4, r=4 i u=t⁴≥1/5 pełne podpisane wyznaczniki przy m=0 rozłożono przez dokładną rekurencję Pᵢ=(t^i f^(i))/A składnika. Osłona głównego wyznacznika w przesuniętych zmiennych u−1/5, y−699/100 ma nieujemne współczynniki; rzeczywisty punkt styku spełnia y=πe^(4/5)>699/100, ale y<7. Wielomianowe rozwinięcie mieszane n=2,3 oraz analityczna kontrola całego n≥4, z zachowaniem czynnika 5^[j(j−1)], dają łączny koszt <1/10 głównej osłony dla wszystkich j≤4. Styk jest ścisły i pokrywa się z certyfikatem przy zerze. Minimalna liczba całkowań wynosi **3 dla pary, 0 dla pełnej theta**; para używa poprzedniego ścisłego dolnego świadka przy m=2. Przykład α=4, r=4 jest zamknięty; twierdzenia dla α=1, asymptotyka oraz inne przykłady nie wynikają z niego.
+
+### S03 · mapa świadectw dla α=3/2, r=100
+
+Alfa X, równanie hundred10, deklaruje (201,120) dla I^m po podstawieniu t^(3/2), nie przed podstawieniem. Wymagane są: ujemny T_(100,119) pełnej theta przy t=7/128, górne pokrycie dla pełnej theta przy m=120, ujemny T_(100,200) pary przy t=0, górne pokrycie dla pary przy m=201. Górne pokrycia wymagają wszystkich rang j≤100 na całej półosi. Zidentyfikowano historyczne half/high.py, h100.txt, pair.py, lp3h.txt, runpair100.py, pp100.txt. Liczby zaakceptowanych komórek w starym logu nie rozliczają nieograniczonego ogona. Nie przypisano żadnemu z czterech świadectw świeżego zaliczenia; dolny pełnej jest w toku.
+
+## 19 grudnia, 09:30 CET — S03, pierwszy dolny świadek α=3/2,r=100
+
+Sprawdzano T₁₀₀,₁₁₉[pełna theta](7/128)<0. Rachunek w 200 i 320 cyfrach na środkach źródłowych przedziałów daje ujemny setny podpisany iloraz, ale bez ścisłego certyfikatu. W oddzielnej próbie z bezpośrednimi momentami i pochodnymi pierwszych 14 ilorazów rozstrzyga znak; 15. ma osłonę [−3,626884·10⁻¹⁸³, 5,592170·10⁻¹⁸³]. Zawiera zero, zatem nie dowodzi żadnego znaku tego ilorazu ani setnego. Następna próba: stała kongruencja / zmiana skali i walidacja całej reszty. Nie zaliczono dolnego świadka ani żadnego z pozostałych trzech.
+
+## 19 grudnia, 09:50 CET — S03, ścisły dolny świadek pełnej theta
+
+Dla α=3/2,r=100: T₁₀₀,₁₁₉[Φ(t^(3/2))](7/128)<−10^(−4943). Przy F01 jest to m_pełna(100)≥120. W niezależnej od archiwalnych momentów reprodukcji uzyskano 119 momentów i 80 pochodnych; użyto 32 paneli Clenshawa–Curtisa, analitycznej i kierunkowej kontroli obu rzeczywistych ogonów oraz 1200 próbek Cauchy’ego z kontrolą aliasingu dla pochodnych. Po stałej dolnotrójkątnej kongruencji walidator sprawdził całkowitoliczbowo margines każdego wiersza >399/400. Wtedy Gershgorin na wszystkich początkowych blokach po przemnożeniu wierszy przez docelowe znaki daje żądane znaki 1…99 i przeciwny znak przy 100. Sprawdzono również dolną osłonę modułu samego wyznacznika. Koordynator niezależnie uruchomił kontrolę osłon i dokładny walidator na zapisanych przedziałach. Otwarty górny świadek m=120 pełnej oraz dolny/górny pary m=200/201.
+
+## 19 grudnia, 10:10 CET — S03, dolny świadek pary
+
+Dla α=3/2,r=100,m=200,t=0: T₁₀₀,₂₀₀[Φ₁₂(t^(3/2))](0)<−10^(−22689). Podstawienie t=s² daje 199 potrzebnych momentów M₂,…,M₂₀₀, z osobnymi całkami obu składników i dwoma kierunkowymi ogonami. W 10 pierwszych panelach pierwotnie brakowało M₂₀₀, co uzupełnia niezależny rachunek tych samych paneli. Dokładna kongruencja i dominacja >999/1000 we wszystkich 100 wierszach zostały ponownie sprawdzone na zapisanych przedziałach; z F01 wynika m_para≥201. Brak górnych świadectw dla m_para=201 i m_pełna=120.
+
+## 19 grudnia, 10:30 CET — S03, początek górnego świadectwa
+
+Otwarta próba górnego świadectwa pełnej theta α=3/2,r=100,m=120: nie odebrano jeszcze kompletnego wyniku z niezależnym odtworzonym zakresem komórek. W momencie sprawdzenia rozmowa nadal generowała. Żadnego pokrycia górnego nie zaliczono; dwa dolne progi pozostają odtworzone.
+
+## 19 grudnia, 10:50 CET — S03, górny m=120 bez kompletnych danych
+
+Przebieg zgłosił początek raportu o wszystkich 100 znakach w t=0 oraz na krótkim pierwszym odcinku, ale nie ma jeszcze kompletnej odpowiedzi z końcem tego odcinka ani pliku/logu pozwalającego niezależnie sprawdzić przedziały. Wysłano prośbę o odzyskanie krótkiego, dokładnego raportu; rozmowa przyjęła prośbę i rozpoczęła generowanie. Nie zaliczono ani punktu, ani żadnej komórki.

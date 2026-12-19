@@ -1,0 +1,167 @@
+# Audyt teorii alfa · rejestr
+
+18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
+
+**Stan 18 grudnia, 18:34 CET: 17/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04 zamknięty matematycznie: rzeczywisty mianownik, pełna reszta i oba znaki dla tego samego rzędu, następnie obie strony asymptotyki. Nie jest to wynik Lean. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
+
+| Zadanie | Tor | Recenzent | Status |
+|---|---|---|---|
+| F01 · Definicja minimum | A | D | VERIFIED |
+| F02 · Normalizacja | A | D | VERIFIED |
+| F03 · Momenty i Toda | A | D | VERIFIED |
+| D01 · Rewizje | A | D | VERIFIED |
+| D02 · Brakujące źródła | A | D | IN PROGRESS |
+| D03 · Porównanie treści | A | D | VERIFIED |
+| R01 · Dokładnie jedno całkowanie | A | D | VERIFIED |
+| G01 · G05-E1 i E4 | A | D | VERIFIED |
+| G02 · G05-E2 | A | D | VERIFIED |
+| H01 · Transformata i kontur | B | E | VERIFIED |
+| H02 · Problem macierzowy | B | E | VERIFIED |
+| H03 · Znak i progi | B | E | CONDITIONAL |
+| H04 · Twierdzenie 1 | B | E | REVIEW |
+| H05 · Niezależna droga | B | E | VERIFIED |
+| A01 · Pierwsza poprawka | B | E | CONDITIONAL |
+| B01 · Druga poprawka | B | E | CONDITIONAL |
+| T01 · $0<\alpha<1/2$ | C | B | REVIEW |
+| T02 · $\alpha=1/2$ | C | B | REVIEW |
+| T03 · $1/2<\alpha<1$ | C | B | CONDITIONAL |
+| T04 · $\alpha=1$ | C | B | VERIFIED |
+| T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | CONDITIONAL |
+| T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | B | IN PROGRESS |
+| G03 · Jedna waga i sumy | C | B | CONDITIONAL |
+| G04 · Przejście krytyczne | C | B | IN PROGRESS |
+| C01 · Twierdzenia 2 i 3 | D | A | VERIFIED |
+| C02 · Twierdzenie 4 | D | A | VERIFIED |
+| C03 · Redukcja C6 | D | A | CONDITIONAL |
+| Z01 · Zaokrąglanie z CCL | D | A | VERIFIED |
+| G05 · Przyrosty i amplitudy | D | A | CONDITIONAL |
+| G06 · Zbieżność i oscylacje | D | A | CONDITIONAL |
+| N01 · Poziom $2r$ | E | C | VERIFIED |
+| N02 · Granica 2 | E | C | VERIFIED |
+| N05 · Dolny trójkąt | E | C | VERIFIED |
+| N03 · Deficyt I | E | C | VERIFIED |
+| N04 · Deficyt II | E | C | VERIFIED |
+| N06 · Pas asymptotyczny | E | C | VERIFIED |
+| S01 · Certyfikaty | E | C | VERIFIED |
+| S02 · Duże rzędy | E | C | CONDITIONAL |
+| S03 · Inne wykładniki | E | C | IN PROGRESS |
+| E01 · Zgodność redakcyjna | Koordynator | – | IN PROGRESS |
+| E02 · Odtwarzalność | Koordynator | – | IN PROGRESS |
+| E03 · Ostateczna decyzja | Koordynator | – | OPEN |
+
+## Rozdziały
+
+| Nr | Zakres | Pierwsza kontrola zależności | Decyzja |
+|---|---|---|---|
+| 1 | Rząd 5 i kongruencja | F01,F02,R01 | OPEN |
+| 2 | Podstawy i znaki | F01,F03 | OPEN |
+| 3 | Istnienie i minima | F01,H04,H05,C01,C02 | OPEN |
+| 4 | Prawa wzrostu | D02,G01,G02 | OPEN |
+| 5 | Klasyfikacja alfa | T01–T06 | OPEN |
+| 6 | Inne funkcje i przejścia | G03,G04,A01,B01 | OPEN |
+| 7 | Statystyka i oscylacje | G05,G06 | OPEN |
+| 8 | Algorytmy i zaokrąglenia | C02,C03,Z01 | OPEN |
+| 9 | Nuttall i poziom 2r | F01,N01 | OPEN |
+| 10 | Granica i deficyt | N02–N04 | OPEN |
+| 11 | Obcięcie theta | D02,S01–S03 | OPEN |
+| 12 | Mapa D(n,r) | N01,N03,N05,N06 | OPEN |
+
+18:34 CET: H04 i H05 w niezależnej recenzji. Odnaleziono archiwum tabeli 1024 (D02); świeże przeliczenie i analiza G08.T3 przed akceptacją. Część skalarna G04 oraz lokalny krok C03 nie zastępują globalnego znaku. G06 rozdziela zbiór skupienia profilu od zbioru skupienia rzeczywistych minimów.
+
+18:54 CET: 17/42. C02: przedział co najwyżej r kandydatów po niezależnym sprawdzeniu wejść, nie algorytm dokładnego minimum. G04: odrębne pokrycie zewnętrzne, model trzech okien tylko przy ograniczonych amplitudach. D02: 13 kontrolnych znaków, nie pełny przebieg tabeli 1024.
+
+19:14 CET: H05 i C02 zweryfikowane. Dla skończonej klasy i 0<α≤1 istnieje skuteczny poziom przy każdym ustalonym r. Dla wymiernych danych algorytm zwraca co najwyżej r kandydatów, niekoniecznie dokładną wartość minimum. G04: dolny świadek przy styku odtworzony w swoim zakresie; G06: dla pełnego szeregu pozostaje osłona ważonej wariacji.
+
+19:31 CET: **20/42.** D03 ukończone przez lekturę pięciu przypiętych źródeł. T02: przekazano do niezależnej oceny replikę źródłowych osłon II §4(2) i złożenie obu stron. G04: uzyskano argument górny w zakresie XLVII, do porównania z dolnym świadkiem oraz rachunkiem przejścia. G06: osobne osłony ogonów, nadal bez pełnego sklejenia konturów.
+
+19:54 CET: **20/42.** W T02 niezależnie odtworzono 91 współczynników, osłonę II §4(2) i pełny sygnał theta; pozostają I §7(8) na całym kompakcie oraz transfer osłony operatorowej do transformaty. T03: wykazano ujemny znak lokalnie przy zerze, nie asymptotykę. G06: zawężono brak do warstwy końcowej. D02: wykonano niezależny certyfikat r=23, nie pełne 1024. S01: nadal trwa końcowa część VI.
+
+20:11 CET: **21/42.** S01 zweryfikowane dla 1≤r≤81: 73 zgodne minima, trzy różnice +1 i pięć −1. Dodanie trzeciego składnika przywraca minimum pełnej sumy w każdym z ośmiu wyjątków. Nie jest to wynik asymptotyczny. H04-R sprawdzone niezależnie dla skończonej klasy 0<α<1, nie pełne (34.2). T02, T03 i G06 zachowują jawne analityczne zależności.
+
+20:34 CET: **21/42.** Niezależny przebieg przedziałowy T02 I §7(8) objął oba zakresy β. Całe T02 pozostaje w recenzji: etap (U) wymaga sprawdzenia starszych globalnych osłon konturowych. T03: (37.1) i lokalne (38.6) odtworzone przy jawnych wejściach; wciąż brak jednolitego znaku odniesienia. G06: pełny świadek wymaga osłony niskich wag po odcięciu. S02: przypadek dokładnego zera sprawdzony w modelu lokalnym, wynik dla dużych rzędów pozostaje warunkowy.
+
+20:53 CET: **21/42.** Sprawdzono kierunki oszacowań niezależnego certyfikatu T02; normowy lemat kontrakcji nadal w recenzji. T03: przeniesienie znaku i próg całkowity odtworzone przy wejściach z XXXIV i XX–XXIII. G06: uzyskano osłonę reszty odcięcia dla niskich wag, do niezależnej kontroli i złożenia z całym wyznacznikiem. S02: odtworzono wykładniczą osłonę różnicy jąder w pasie krytycznym; zliczanie wyjątków pozostaje w recenzji.
+
+21:13 CET: **21/42.** T02: koszt globalnej odwrotności odtworzony, otwarte stare rozwiązanie na ruchomych dyskach. T03: kontrola XXIII.1–2 odtworzona przy geometrii XX.2. W G06 wykluczono osłonę na pierwotnym nieruchomym konturze i skorygowano rachunek kosztu dla c₂; potrzeba jeszcze rzeczywistej deformacji. S02: odtworzono argument zliczania różnic o dwa przy jawnych wejściach; silniejsza teza nadal w recenzji.
+
+21:34 CET: **21/42.** T02: odtworzono kontrolę ruchomych dysków i odwrotności przy bazowej osłonie części III. T03: odtworzono lokalne dopasowanie Airy’ego; pozostają globalne wejścia XIX/XXI i pełne pokrycie znakiem. G06: rozdzielono osłony łączników i różnicy po odjęciu brzegu. S02: zliczanie wszystkich niezerowych różnic pozostaje warunkowe. Uruchomiono niezależne kontrole G03, A01, T04, T05 i S03.
+
+21:56 CET: **22/42.** Zamknięto T04: obie części deficytu używają tego samego jądra i minimum, a ich osłony dają współczynnik 2 przy α=1. S03: odtworzono kontrolę (4,0) w zwykłej rozmowie; (201,120) nadal ma tylko zweryfikowane źródła i historyczny log. G03: niezależnie potwierdzono kontrprzykład dwóch wykładniczych. W A01 odróżniono profil skalarny od minimum i wskazano otwarty przypadek trwałego styku. Dla T05 suma i para zachowują się inaczej przy α=3/2; asymptotyka pozostaje warunkowa. Rozpoczęto B01 i oddzielne α=2.
+
+22:13 CET: **22/42.** B01: sprawdzono znaki literalnej drogi v, ale brakuje jednostajnej osłony podwójnej całki na rosnącym odcinku u. A01: przykład trwałego remisu działa na profilu skalarnym, nie rozstrzyga (188.1). G03: rozdzielono V=0 i V>0; dokładne znaki wielokolumnowe pozostają do sprawdzenia. T05: dla α=2 potwierdzono wspólne odniesienie i lokalny rachunek, nie pełny wynik. Uruchomiono T06 dla 5/4; kontrola certyfikatów S03 w toku.
+
+22:33 CET: **22/42.** G03: zamknięto rachunek wielokolumnowy przy j≈r, nadal trzeba sprawdzić wejście momentowe. B01: odtworzono górną osłonę wysokiej drogi przy jawnych wejściach, ale nie separację dokładnych progów. A01: rozdzielono błąd aproksymacji od wkładu mieszanego. T06: zweryfikowano lokalną domenę pełnej theta i właściwy wykładnik skoku 5/2; globalny znak otwarty. S03: sprawdzono ścisły dolny świadek dla (3,0); górne certyfikaty nadal wymagają odtwarzalnego zapisu. Brak nowego pełnego zaliczenia.
+
+22:54 CET: **22/42.** G03: odtworzono przejście momentowe (49.7) i ograniczono górny problem do j<m+D₀. B01: niezależny test pozwala rozdzielać progi na rzędach z dostatecznym zapasem; nie daje dokładnych minimów. A01: doprecyzowano wybór malejących promieni i budżet znaku po przybliżeniu. T06: środkowe drogi sprawdzone przy wejściach XXXVI; pełny zewnętrzny znak blisko θ=1 nadal otwarty. S03: po przerwanym przebiegu zlecono odrębną reprodukcję górnego certyfikatu (3,0).
+
+23:14 CET: **22/42.** B01: poprawiono model odniesienia dla mieszanych pochodnych; reszta dokładnego siodła nadal wymaga dowodu. S03: zidentyfikowano odtwarzalny pakiet (3,0) i uściślono transfer między całkowaniami; oryginalny środkowy test Arb nie został uruchomiony ponownie. Dla T06 potwierdzono osłonę wysokiego pionu w odciętej domenie; otwarty pozostaje znak poza odcięciem. G03: wydzielono normę Cauchy’ego na ruchomych wyjściach. A01: jawny budżet reszty zredukowano do wariacji dwóch rzeczywistych miar.
+
+23:34 CET: **22/42.** Dla T06 odtworzono ścisły znak na dalekim ogonie i styku ze wspólnym odcięciem. B01: ilościowy budżet H3 uzyskano względem konstrukcji potencjału. G03: zaproponowano osłonę operatorową; trzeba sprawdzić połączenia konturów na właściwych skalach. A01: wariacja sprowadzona do względnej amplitudy (92.5) po zaokrągleniu. S03: odnotowano świeży przebieg dla dwóch dolnych świadków (6,2); górne certyfikaty nadal oczekują na reprodukcję. Żadnego z tych pełnych zadań nie zaliczono.
+
+23:54 CET: **22/42.** G03: lokalny styk okręgu i wyjścia sprawdzony, norma globalna otwarta. T06: małe rozmiary na całej półosi sprawdzone osobno, kontrola pośrednich nadal otwarta. B01: najbliższe części trzeba grupować, nie odrzucać; pełny wyznacznik nadal wymaga osłony. A01: względna amplituda utrzymuje się na pierścieniu wokół dobrego czasu, ale nie na całym oknie czasowym. S03: świeży raport górnego certyfikatu dla pełnej theta tylko na 0<u≤1/25, bez zaliczenia pełnej pary (6,2).
+
+19 grudnia, 00:14 CET: **22/42.** T06: reżim dodatniego skończonego δ/ε przeszedł lokalną kontrolę, przy wejściach operatorowych; do sprawdzenia δ/ε→∞. G03: rozdzielono konkretne fragmenty w skali pośredniej. B01: domknięto warunkowy rachunek mieszanego minora; pełny skok i zewnętrzna reszta pozostają otwarte. A01: wykryto i skorygowano pomylenie skali czasu w pomocniczej recenzji, nie w manuskrypcie. S03: doszedł raport certyfikatu pełnej theta do u=1/10; całe zadanie nadal otwarte.
+
+19 grudnia, 00:34 CET: **22/42.** T06: udokumentowano wejścia dla ostatniego reżimu δ/ε→∞; pozostaje niezależne połączenie z dokładną macierzą. G03: domknięto lokalny styk przy Mb. B01: pierwszy odrzucony pierścień ma zapas, nadal otwarta odległa droga i pełny skok. A01: skala czasu i zapas po zaokrągleniu uzgodnione na drodze zamrożonej; pozostaje porównanie dróg fizycznych. S03: nowy raport dla wszystkich pięciu rozmiarów na [1/10,1/4], nie dla całej półosi.
+
+19 grudnia, 00:54 CET: **22/42.** T06: złożenie operatorowe działa warunkowo; wydzielono dopasowanie pełnej transformaty przy θ=0 bez niedozwolonych pochodnych. A01: porównano dokładnie wewnętrzne funkcjonały, nie pomijając grupy końcowej. G03: sprawdzono styk przy η, poza nim norma globalna nadal otwarta. B01: prawa droga odtworzona warunkowo, pełny skok pozostaje. S03: odnotowano świeże pokrycie do u=1/2 i skorygowano dolny margines rzędu 5.
+
+19 grudnia, 01:10 CET: **22/42.** B01: wykryto naturalną granicę dla dozwolonej nieskończonej sumy, stąd pełny skok (EXT) pozostaje nieudowodniony. G03: osłony wyjść radialnych zredukowały normę do par zwartych. A01: po zachowaniu grupy końcowej otwarte są globalne łączniki. T06: przedstawiono dopasowanie przy θ=0 względem geometrii łuku. S03: nowy kandydat obejmuje u≥1/2, z osobną kontrolą transferu; nie zmieniono statusu.
+
+19 grudnia, 01:30 CET: **22/42.** B01: skrócono skok i zbudowano drogę w domenie zbieżności; nowy rzeczywisty łącznik pozostaje. A01: osłonięto pierwszy pion tylko dla skończonego początku. G03: lokalna norma dla centralnych brzegów, bez pełnego złożenia. T06: kandydat dopasowania dla θ→0, przy dokładnych parametrach i jawnych wejściach. S03: poprawiono ilościowy transfer i odróżniono go od globalnego znaku.
+
+19 grudnia, 01:50 CET: **22/42.** B01: początkowy odcinek rzeczywistej reszty ma kandydacką osłonę po zaokrągleniu; brakuje dopasowania środkowej drogi. A01: odtworzono kasowanie pionu przy X_c i J_n dla skończonej części. G03: oszacowano przeciwną parę soczewek przy końcach. T06: lokalny argument dla θ z granicą wewnątrz (0,1); pozostaje θ→1 przy δ/ε→∞. S03: świeży raport certyfikatu pary m=6 koło zera, bez zaliczenia dalszego odcinka.
+
+19 grudnia, 02:10 CET: **22/42.** B01: dokładne kasowanie przy s/16 i osłona krótkiego narożnika; całe lewe przejście otwarte. A01: skontrolowano rzeczywisty początek. G03: osłona dla O±–C pod warunkiem wspólnej interpolacji. T06: odtworzono ostatni lokalny reżim θ→1, ale potrzebne pełne złożenie macierzy. S03: zgłoszono bezpośredni przebieg pary m=6 do u=1/25, bez zatwierdzenia całej półosi.
+
+19 grudnia, 02:30 CET: **22/42.** B01: lewa karta z jądrem osłonięta dla połączonej zwycięskiej grupy przy zachowaniu jej kosztu, nie dla pełnej amplitudy. A01: warunkowa osłona podniesionego wykresu XC tylko dla skończonego początku. G03: przeciwne bloki okrąg–soczewka mają kandydacką normę O(b^(16/3)). T06: złożenie macierzy poprawne algebraicznie; brak potwierdzenia geometrii całego łuku dla granic p/q<1. S03: zgłoszono 50/50 nowych przedziałów pary m=6 do u=1/10, bez niezależnego uruchomienia.
+
+19 grudnia, 02:50 CET: **22/42.** T06: kontrola geometrii na zwartych zakresach p/q<1; reżim p/q→1 i globalny mały skok nadal otwarte. B01: własny blok pierwszej wagi przy k>k_c, warunkowo; przy k_c potrzebny ruchomy łącznik. A01: rozdzielono wejście do konturu końcowego i zachowaną masę. G03: rozliczono dalsze pary z okręgami Airy’ego. S03: zgłoszono 20/20 nowych komórek pary do u=1/8.
+
+19 grudnia, 03:10 CET: **22/42.** T06: sprawdzono mechanizm utrzymujący geometrię środka także przy p/q→1; mały skok i norma nadal do kontroli. B01: ruchome odcięcie daje zapas kwadratowy, ale dotychczasowe oszacowanie siodłowe nie jest jednostajne na progu. A01: wyjście i powrót do V_* rozliczone przy osłonie amplitudy, dalszy pion otwarty. G03: spis typów par kompletny, nie złożenie podkart. S03: zgłoszono 58 dalszych komórek dla pary do u=1/4.
+
+19 grudnia, 03:30 CET: **22/42.** G03: złożenie podkart I bez kosztu ich liczby. T06: bilans małego skoku toleruje malejące a i χ; pozostaje właściwy jednorodny problem brzegowy. B01: lokalna osłona siodłowa na zwężonej dziedzinie, brak dokładnego łącznika. A01: warunkowa osłona wysokiego pionu. S03: zgłoszono 76/76 komórek pary do u=1/2, bez niezależnej reprodukcji.
+
+19 grudnia, 03:50 CET: **22/42.** S03: zgłoszono algebraiczny certyfikat ogona pary dla u≥1/2, więc są kandydackie certyfikaty od 0 do nieskończoności; pozostaje wspólny manifest i niezależne odtworzenie. G03: osłona obu brzegów O. T06: mechanizm nieosobliwości z dokładną amplitudą odtworzony warunkowo. B01: zamknięto lokalne dopasowanie łącznika przy założeniach źródłowych. A01: pierwszy konkurencyjny blok daje zaniedbywalny pełny wkład, nie cała reszta.
+
+19 grudnia, 04:10 CET: **22/42.** G03: złożona norma geometryczna pełnego konturu O(b⁻²) przy zweryfikowanych osłonach blokowych. T06: sprawdzono niekołową konstrukcję jądra; pozostaje podpis. B01: potrzebna kontrola dwustronna i korekta normalizacji dalszych wyjść. A01: warunkowo rozliczono daleki prawy ogon, nie resztę łączników. S03: zgłoszono manifest obu pełnych pokryć i naprawione dolne świadki; niezależne odtworzenie w toku.
+
+19 grudnia, 04:30 CET: **22/42.** S03: zgłoszono ponowne obliczenie obu dolnych świadków; otwarte górne certyfikaty. T06: końcowy znak przez ciągłość fizycznego wyznacznika przy założeniu niezerowości na całej drodze. G03: arytmetyka małego skoku poprawna, potrzebna holomorfia dokładnej amplitudy. B01: osłona skończonych dalszych wyjść z pełną normalizacją, brak kontroli dwustronnej. A01: zidentyfikowano brak jednolitego ubytku na prawym łączniku.
+
+19 grudnia, 04:50 CET: 22/42. S03: odtworzenie pełnej sumy m=2 na [0,1/25] wykryło błędne włączenie ogona momentu; po poprawce lokalne testy nadal przechodzą, dalsze przedziały w kontroli. A01: stara droga traci zapas przy U_R; nowa ma skalarne tłumienie, lecz jej sklejenie pozostaje warunkowe. B01: pełna rura geometrycznie dostępna, lewa osłona nadal otwarta. T06: odtworzono osłonę jednego reżimu z jawnymi przesłankami.
+
+19 grudnia, 05:10 CET: 22/42. S03: ponowny przebieg 139 komórek na [1/25,1/2] dla pełnej sumy m=2, po doprecyzowaniu osłony Cauchy’ego; pozostał nieograniczony ogon i certyfikat pary. G03: jednolity stały wykładnik XXXI (31.3) nie przenosi się do XL; dla k=1 skala qb^(13/2) jest wystarczająca. B01: kandydacka pełna osłona (A) dla pierwszej wagi, do sprawdzenia na dokładnej macierzy, bez EXT. A01: homologia ze zgodnymi końcami, bez kontroli brakującego styku. T06: kontrola θ→0 obejmuje t=0.
+
+19 grudnia, 05:30 CET: 22/42 zadań. S03, α=5/2 i r=5: odtworzono ostatni odcinek dla pełnej sumy; wraz z wcześniejszymi odcinkami i dolnym świadkiem daje to minimum 2 w wariancie pełnym. Górny certyfikat pary m=6 jest w ponownej kontroli. B01: zlokalizowano pozostały brak na krótkim wyjściu przed κS; EXT nadal otwarte. A01: kasowanie pionów przy U_R pod warunkami, pozostaje wspólny dobór parametrów. T06: pełna ważona reszta w reżimie pośrednim osłonięta, lokalna asymptotyka nadal warunkowa.
+
+19 grudnia, 05:50 CET: 22/42. S03: dla pary α=5/2, m=6 odtworzono początek 0≤t≤1/200. B01: odtworzono krótkie wyjście (14), do sprawdzenia wspólne złożenie skończonego konturu i osobno EXT. T06: w pośrednim reżimie odtworzono osłonę amplitudy przy geometrii XXIII. A01: literalne (44.2) traci ścisłość na krytycznym C_e; sprawdzamy zastępczy mechanizm XC. G03: odtworzono połączenie (39.9)–(40.4) dla lewego końca.
+
+19 grudnia, 06:10 CET: 22/42. Odtworzono drugi odcinek certyfikatu S03 dla pary m=6 (83 komórki, 415 znaków). B01: warunkowe złożenie dla dosłownej macierzy na skończonym konturze, nie EXT. T06: osłony dla θ we wnętrzu (0,1) i δ/ε→∞ przy geometrii źródłowej. G03 i A01: lokalne złożenia przy jawnych wejściach. Bez nowych zaliczeń całych zadań.
+
+19 grudnia, 06:30 CET: 22/42. S03: odtworzono kolejne dwa odcinki dla pary m=6, łącznie 70 komórek i 350 znaków. B01: bezwzględna osłona pierwotnego ogona zwycięzcy nie wystarcza do wykazania małości perturbacji. T06: odtworzono amplitudę z ruchomym początkiem w ostatnim reżimie przy dokładnej geometrii. A01: pełny moment nie zmienia się przy zamrożeniu drogi; pozostają boki literalnej deformacji. G03: przejście do dosłownej macierzy przy danych fazowych i osłonie jądra, nie pełne (XL.1).
+
+19 grudnia, 06:50 CET: 22/42. S03: wszystkie zwarte odcinki pary m=6 odtworzone (ostatnie 134 komórki oraz dokładny styk z u≥1/2); trwa kontrola nieograniczonego odcinka. T06: wysokie piony w ostatnim reżimie osłonięte przy geometrii źródłowej; w kontroli złożenie. A01: zamknięto boki dla jednego bloku przy jawnych wejściach. B01: jawny koszt łącznika nie daje automatycznej małości. G03: ostatnie niezależne wejście analityczne do (XL.1) dotyczy λ→2, ε→e>0.
+
+19 grudnia, 07:10 CET: 22/42. W S03 zakończono niezależne odtworzenie przypadku α=5/2, r=5: minima wynoszą 6 dla dwóch składników i 2 dla pełnej sumy. Pozostałe przykłady S03 są otwarte. T06: wyczerpanie przypadków i złożenie warunkowe, do weryfikacji jednostajność znaku ogona w punkcie kotwiczącym. G03: naprawa obcięcia w XXXII przy dodatniej granicy ε, nadal warunkowa. B01: dokładne kasowanie łącznika dla pełnej wagi, nie dla samego ogona. A01: sumowanie bloków warunkowe; pozostaje kompletna podpisana dekompozycja.
+
+19 grudnia, 07:30 CET: 22/42. S03: zastępczy dokładny certyfikat dla α=4, r=4 i pary m=3 obejmuje u≥1/5, bez wznowienia źródłowego pmiddle.py; początek pozostaje w kontroli. T06: odtworzono mechanizm kotwicy dla p≤q, w weryfikacji pełna indukcja majoranty i zakres p/q. G03: poprawiono wyjście graniczne przy a=0. B01: wyodrębniono wąski pas wymagający wspólnej deformacji x,w. A01: rozkład reszty kompletny przy wejściach, pozostaje pełny rachunek minorów.
+
+19 grudnia, 07:50 CET: 22/42. S03: oba zakresy górne dla pary α=4, r=4, m=3 pokryte przez certyfikaty zastępcze; pozostają dolny świadek i pełna theta. T06: przejście Tody i stała wspólna dla p≤q sprawdzone przy dokładnych osłonach wejściowych. G03: jednostajne (30.7) także na odchylonym wyjściu; kontrola transformaty pozostaje osobna. B01: lokalny spadek dwuwymiarowy, bez homologii dalszych ramion. A01: teleskop minorów działa przy wspólnej dziedzinie holomorficznej, która pozostaje w kontroli.
+
+19 grudnia, 08:10 CET: 22/42. S03: dokładna minimalność 3 dla pary przy α=4, r=4; pozostaje pełna theta. T06: literalne wejścia analityczne i krok Tody dla ścisłego znaku ogona sprawdzone, trwa łączenie z dokładną macierzą. G03: daleki ogon transformaty na odchylonym wyjściu osłonięty, do kontroli odcinek zwarty. B01: lewe ramię z ujemnym kosztem przy dostrojeniu, bez identyfikacji szwu X=δ. A01: wspólne otoczenie U_R potwierdzone, wymaga śledzenia odjęcia członu odniesienia na K.
+
+19 grudnia, 08:30 CET: 22/42. S03: pełna theta α=4, r=4, m=0 sprawdzona od zera do u=1/5, z dokładnymi zerami na brzegu; do zamknięcia (3,0) potrzebny nieograniczony odcinek. T06: ścisła kotwica przeniesiona przez 2q całkowań do właściwej macierzy; pozostaje niezależna niezerowość poza ogonem. G03: zwarty łącznik w reżimie a=0 rozliczony przy wejściach, pozostaje ogólna kotwica XL.1. B01: szew X=δ kasuje się dokładnie jako funkcjonał. A01: pierwsza waga odjęta przed testowaniem; pozostają przeniesione pozostałe transformaty.
+
+19 grudnia, 08:50 CET: 22/42. W S03 zamknięto drugi dokładny przykład: α=4, r=4 daje 3 całkowania dla dwóch składników i 0 dla pełnej sumy. Pozostały przypadek α=3/2 i dalsze twierdzenia S03 są osobne. G03: kotwica rodziny k≥2 i małe rangi rozliczone, bez ogólnej niezerowości. T06: pełne pokrycie logiczne przy wejściach, niezależna kontrola wspólnej rury amplitudowej nadal potrzebna. B01: przy X=0 nie powstaje dodatkowy brzeg. A01: literalny podział przy X_c pozwala odjąć i rozliczyć interpolację przed dalszą deformacją.
+
+19 grudnia, 09:10 CET: 22/42. Dla S03 zlokalizowano źródłowe α=3/2, r=100 i cztery wymagane świadectwa; trwa ponowne wykonanie dolnego świadka pełnej theta. T06: skalarne dopasowanie na zakładce w ostatnim reżimie zrekonstruowane; do kontroli pierwsza kolumna przy obcięciach. G03: parametr λ∞≤1 rozbity bez luki zakresowej, jednak (21.4) dla pojedynczej wagi wciąż w kontroli. B01: prawe ramię rozliczone warunkowo do X=2, pozostaje dalszy odcinek. A01: niecentralna transformata rozliczona przy osłonach źródłowych; następna interakcja zachowanych miar.
+
+**19 grudnia, 09:30 CET: 22/42 zweryfikowanych.** S03: dla α=3/2,r=100 pierwszy dolny test daje zgodny znak numerycznie, ale pierwsze niezależne przedziały tracą znak już przy 15. ilorazie. B01: oszacowano nieograniczony ogon zwycięskiej grupy przy zachowaniu przyjętych osłon macierzy; przegrywające grupy nadal otwarte. T06: krok pierwszej kolumny rozliczony przy założeniu małego skoku i odwracalności. G03: lokalna osłona (21.4) dla ε∞>0; pozostaje narożnik ε→0 i globalne złożenie. A01: niewielki wpis mieszany nie zastępuje sumowania wszystkich minorów.
+
+**19 grudnia, 09:50 CET: 22/42 zweryfikowanych.** S03: odtworzono ścisłe ujemne świadectwo pełnej theta dla α=3/2,r=100,m=119,t=7/128; zatem minimum pełnej theta jest co najmniej 120. Trzy dalsze świadectwa potrzebne do (201,120) są nadal otwarte. A01: zsumowano mieszane minory warunkowo; otwarta redukcja rozciągłych skupień do punktów. T06: rozwiązanie jednorodne daje niesingularność skończonego modelu przy osłonach skoku; trwa spięcie z rzeczywistą pełną macierzą. G03: w narożniku osłonięto człony brzegowe. B01: oszacowano jedną przegrywającą grupę warunkowo w tej samej karcie; EXT pozostaje otwarte.
+
+**19 grudnia, 10:10 CET: 22/42 zweryfikowanych.** S03: drugi dolny świadek, dla pary przy α=3/2,r=100,m=200,t=0, przechodzi dokładną walidację na niezależnie wygenerowanych przedziałach. Do (201,120) pozostają dwa górne certyfikaty na całej półosi. T06: dokładna aktualizacja niezerowości w trudnym reżimie daje iloraz 1+o(1) przy osłonach skoku i budżecie zewnętrznym. A01: osłona redukcji skupień zależy od rzeczywistego (92.5), nie od samych mas. G03: skończona droga w narożniku sprawdzona, do osobnego rozliczenia (26.4). B01: odrzucono jedną ustaloną dodatkową grupę; pozostała niejednorodna suma EXT.
+
+**19 grudnia, 10:30 CET: 22/42 zweryfikowanych.** G03: oba nieograniczone wyjścia w narożniku mają wykładniczo małą wariację dla literalnej transformaty; brakuje zszycia z dokładnym jądrem. B01: pierwsza mała wiązka przegranych osłonięta jako suma warunkowo, pozostają inne skale i nieskończony ogon. A01: względna osłona (92.5) dla drugiego maksimum odtworzona przy wcześniejszych wejściach; kontrolowana jest ich zgodność. T06: istnieje jedna ciągła fizyczna rodzina ze stałymi p,q, pozostaje niezależna niezerowość w strefie przejściowej. S03: oba dolne progi odtworzone, brak gotowego górnego certyfikatu.
+
+**19 grudnia, 10:50 CET: 22/42 zweryfikowanych.** G03: dokładna aktualizacja w narożniku działa warunkowo; do oddzielnej kontroli jednorodny problem dla macierzy odniesienia. T06: porównywalna strefa ε~δ przeszła przy osłonach operatorowych; zostaje δ/ε→0. B01: wyznaczono miejsce pierwszej luki w kolejnej wiązce, tj. wspólną osłonę kwartową. A01: wykryto brak dopasowania przedziałów dobrego czasu w CLXXXVII/XCII; zaproponowano lokalną poprawkę przy warunkach liczności i transwersalności. S03: pojawił się początek raportu o dodatnich znakach w t=0 i na krótkim odcinku, bez dostępnych danych końcowych; poproszono o odzyskanie certyfikatu. Niczego nie zaliczono bez zapisanej osłony.

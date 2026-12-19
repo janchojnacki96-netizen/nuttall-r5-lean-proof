@@ -1,0 +1,163 @@
+# Odtwarzalność
+
+Odczytano plan, instrukcję i źródła tekstowe. Nie uruchamiano Lean, Lake, importów, CI ani programów certyfikacyjnych. Wykaz poleceń poza Lean powstanie przed odtworzeniem każdego certyfikatu. Pliki z Biblioteki nie są publikowane ani linkowane w tym repozytorium; wyniki kontroli wersji i sumy zostaną uzupełnione po identyfikacji właściwych plików.
+
+## E02 · Pierwsze odtworzenie istniejącego skryptu (18 grudnia 2026)
+
+Przypięte źródło: [check_alfa_c_228_232.js](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/check_alfa_c_228_232.js), obiekt `b410528d3f721ed57e383aeceb26bf1918e1dbdd`. Treść wykonana bez zmian, bez argumentów, w izolacie JavaScript V8 (wersja silnika niewystawiona); polecenie odtworzenia podane przez plik: `node check_alfa_c_228_232.js`.
+
+```json
+{
+  "rows": 71,
+  "signs": 138,
+  "maximum": [
+    18,
+    17,
+    16,
+    16
+  ],
+  "distinct": 607927104783,
+  "examples": 11,
+  "formal": 540,
+  "hermite": 675,
+  "mellin": {
+    "tests": 12,
+    "worst": 0.0007319743630291864
+  },
+  "local": 2420
+}
+```
+
+138 znaków i wykluczanie ułamków między końcami to obliczenia z arytmetyką całkowitą i przedziałami; wymagają odrębnej kontroli uzasadnienia osłon i redukcji do brzegu w C01. Kontrola Mellina i lokalnych siatek używa liczb zmiennoprzecinkowych i jest tylko diagnostyką. Wynik to odtworzenie tego samego skryptu, nie niezależna implementacja ani dowód asymptotyczny. E02 nadal IN PROGRESS.
+
+### N01 · odzyskano archiwum, odtworzenie obliczeń trwa
+
+Przypięte `certificates.zip` (rewizja `cc90e11642c088c7df70389228095200184a0dc6`), SHA-256 `e9122d0e922f07b3181da48825fa07596dd61f4ce44868ee516ab9bbd76a0cc3`. Sprawdzono wszystkie 105 sum wpisanych w manifeście i zgodność listy plików. Uruchomiono parser `check_archived_blocks` na `upper/fresh_replay.log`: zapisane pokrycia h≥1, h≥0, bloków dużych i czterech bloków Schura są ciągłe w zapisanym zakresie. To kontrola archiwalnych logów, nie przeliczenie nierówności. Rozpoczęto ponowne wykonanie `python -u sprawdz.py` z katalogu `upper` (Python 3.12.16, NumPy 2.3.5, mpmath 1.3.0). Skrypt sprawdza stare tabele i przelicza siedem zadań skończonych; nie uruchamia Lean. Zasięg analityczny i matematyczne założenia osłon nadal do kontroli krzyżowej.
+
+**Ponowne wykonanie zakończone:** kod wyjścia 0, 10 919 starszych komórek (459 + 1 845 + 8 615) sprawdzonych pod względem domknięcia pokrycia i zapisanych granic, siedem nowych zadań zakończonych PASS, świeży log identyczny bajt po bajcie z `upper/fresh_replay.log` (SHA-256 `aed4533e3febd16492ccfab193b1b632d1bbc1e941997563d166ecf7005398e0`). Stare komórki zostały sprawdzone z danych, nie zregenerowane. Oddzielna kontrola matematyczna osłon nadal w recenzji.
+
+### N01 · oddzielna kontrola wymierna historycznych tabel
+
+Odczytano oryginalne pliki ze sprawdzonego `certificates.zip` (SHA-256 wcześniej podane). Osobny rachunek z `fractions.Fraction` pogrupował komórki po rzędzie, uporządkował końce, sprawdził warunki: pierwszy koniec równy lewemu krańcowi, każde następne wejście równe poprzedniemu wyjściu, niezerowa długość, poprawny prawy kraniec oraz zapisany licznik normy w odpowiedniej skali poniżej 1.
+
+| Plik w historical32 | Rzędy | Domknięte pokrycie na każdy rząd | Komórki | Maksymalny zapisany licznik/skala |
+|---|---|---|---:|---:|
+| t_0_do_1_16.csv | 1–32 | [0, 1/16]; wszystkie 32 zaczynają się w 0 | 459 | 74922273 / 100000000 |
+| t_1_16_do_1_4.csv | 1–32 | [1/16, 1/4] | 1845 | 74985709 / 100000000 |
+| certyfikat_X.csv | 2–32 | [8, 76(r−1)] | 8615 | 874996571 / 1000000000 |
+
+Warunek zszycia: 8<πe; prawy koniec X przekracza próg analityczny. To weryfikuje pokrycie i **zapisane wartości**, nie ponownie wyliczone osłony normy. Rozpoczęto niezależne uruchomienie weryfikatora dla wymiernej siatki t w czystym Pythonie, bez kompilacji rozszerzenia. Nie przypisujemy mu jeszcze wyniku.
+
+### N01 · świeże odtworzenie obu tabel zmiennej t
+
+`historical32/replay_t.py` uruchomiono w czystym Pythonie z modułem mpmath, bez budowania GMP, ze sprawdzonymi asercjami. Zakończył się kodem 0 i odtworzył bajt w bajt obie tabele, **2304 komórki**, łącznie z początkiem t=0. SHA-256 odtworzone i oryginalne: `befdc5f9687b92681672006c3b6f8a953692dcfd2f5349ec70b7df09919c9161` dla [0,1/16], `7181890789920e925e43a7ac648e364d007bbcb4817979558520f068fdd944e3` dla [1/16,1/4]. Osobno uruchomiono odtwarzanie tabeli X tym samym wydaniem (`luka.py --max-rank 32 --workers 5 --csv regenerated_X.csv`); wynik nie jest jeszcze odnotowany.
+
+### N01 · świeże odtworzenie wszystkich 8615 komórek X
+
+Polecenie `python3 -u luka.py --max-rank 32 --workers 5 --csv regenerated_X.csv` zakończyło się kodem 0, bez flagi GMP i bez kompilacji. `compare.py` potwierdził pokrycie i identyczność wszystkich dokładnych krotek rzędu, końców wymiernych oraz górnej normy zaokrąglonej w górę. Sam CSV w przebiegu równoległym ma inną kolejność wierszy; nie jest identyczny bajtowo. Po sortowaniu krotek z końcami reprezentowanymi jako ułamki, oba pliki oddają SHA-256 `b01727252ca23fe27980af1bd44af5dd2e5ba747d0a4b4923464c4df02cef75c`. Bez duplikatów, zgodne pokrycie [8,76(r−1)] dla każdego r=2,…,32. Surowy SHA-256 nowego CSV: `80b8429cf5e86a591d857bd509545246f9898e7b96df109ac287911600a5cdba`; log `28764aa4e2fbcd79a25e4e09bcb417c35c09b14440392b22b9242c268f71c627`. Do analitycznego ogona wystarcza warunek X≥38L, L=2r−p, dla 2≤p≤r, ponieważ wtedy 38L≤76(r−1). Pierwszy rząd jest bezpośredni. Wszystkie 10 919 historycznych osłon zostały więc ponownie policzone, nie tylko porównane z wcześniejszymi logami.
+
+### C01 · niezależne ponowienie CLXXXIII
+
+Na źródle b14e321b874c944c2235fdbcf717af505e1e47cd, blob skryptu ec0d8242c186f4784aa7d7dedd2ec1a5801744f7, wykonano `python check_alfa_clxxx.py` bez opcji -O. Kod wyjścia 0: 8 wyznaczników gaussowskich i 15 redukcji stopnia; 2987 całych odcinków dla maksimum; 8192 odcinków dla osłony G przy 1.65≤c≤1.66, zapas >17/1000. Osłona ogona G(4)≤78F(4) wynika z Y(4)−1.66>1 i z ∫_4^∞3s²exp(−(s−4)) ds=78. Rachunek nie jest próbkowaniem i nie zastępuje analitycznego przejścia do minimum. W CCXXXII odrębna kontrola arytmetyki i znaków dała 138/138, w tym cztery poziomy końcowe.
+
+### R01 i T02 · ponowione obliczenia
+
+R01: na dfaede6d37bb019d97a223d500cbade407e0f994 odtworzono certificate/audyt_theta_W5_integer.py (blob c023d40382fdda3fb3d262b94303b3e6b57444b8) i sąsiedni w5_przedzialy.txt, uruchamiając python3 audyt_theta_W5_integer.py. Kod 0, 51/51 komórek, 255/255 ścisłych znaków, 51/51 surowych przekątnych A11 ujemnych; skrypt sprawdza oba warianty osłony ogona <10⁻³⁵ i stosunek kolejnych wyrazów <1/2. Najmniejszy raportowany margines pivota ostatniego rzędu ok. 0.00015694 w komórce 27; decyzje znakowe całkowitoliczbowe, wartość dziesiętna tylko do prezentacji.
+
+T02, 65 I §4(5): świeże uruchomienie niezależnego rachunku w skali 2⁹⁰ (256 odcinków θ, 512 odcinków u, 3 pasy η) dało kolejno dolne marginesy 0.0273177, 0.0120472, 0.0043534 przy wymaganym 0.002. To kontrola lokalna; jeszcze nie publikujemy kodu jako sprawdzonego dowodu bez osobnego sprawdzenia jego majorant analitycznych i źródłowej normalizacji. Nie odtworzono niezależnie §5(6) ani §7(8).
+
+### R01 · niezależny dolny świadek pełnej thety
+
+Arytmetyka przedziałowa w skali 2⁷⁶⁸: Machin z 200 i 80 wyrazami odpowiednich szeregów naprzemiennych, pierwsze 24 składniki, P₀(y)=2y²−3y i P_{k+1}=(1−4y)P_k+4yP_k' do k=8, obliczenie wyznacznika przez 120 permutacji z zaokrągleniem na zewnątrz. Na |z|≤1/8 można ograniczyć ogon od n=25 przez 40000e^(−625π/3)<2⁻⁹⁰⁰, gdyż każdy składnik ≤20000e^(−π n²/3) i stosunek kolejnych <1/2. Do pochodnej rzędu k dodano symetrycznie błąd 2⁻⁹⁰⁰ k! 8^k. Wynik mieści się ściśle w ujemnym przedziale [−3993243730834984210, −3993243730834984209] (sprawdzone testem całkowitoliczbowym). Rachunek nie zakłada ucięcia thety ani nie zastępuje argumentu konfluencji.
+
+- S01 (częściowy): pierwszy pakiet IV, r≤51, zgłoszono świeże odtworzenie ośmiu przebiegów: 66 dolnych świadków i 68 pokryć, 5025 zaakceptowanych komórek na 8856 prób; 134 rekordy zgodne po usunięciu czasu wykonania. V–VI i pięć przebiegów trzeciego składnika mają dopiero sprawdzenie archiwów; konieczne niezależne odtworzenie. Same nazwy materiałów nie zastępują publicznie dostępnych wersji.
+
+### D02 · tożsamość materiału wejściowego (bez przeliczenia)
+
+Regularizacja_zrodla_i_testy.zip: SHA-256 e1f55dcf5c2c8439085e20e55e68d4d6053d53ff8f1df70ebd449a6a468cbc3c. endpoint.csv ma 1024 wiersze r,m,reason,tests i zgadza się bajt w bajt z odrębną tabelą; SHA-256 f01c4e0de5c0d7005de9be5e680480495c145a81bbed38127c895e80938f8de0. Generator endpoint.py, porównanie check_all.py, analityczna redukcja endpoint.tex G08.T3, redukcje poly.tex i polysharp.tex; direct.py liczy wybrane wyznaczniki bezpośrednio, ale współdzieli generator momentów. Archiwalne, nieodtworzone parametry: 12288 bitów, N=1688, limit 512, python-flint 0.9.0, drugi przebieg 13312 bitów i N=1805. Sumy kontrolne nie zastępują publicznego dostępu ani powtórzenia obliczeń. Zamierzony test: oddzielnie G08.T3, ponowne uruchomienie generatora, rzeczywiste porównanie całego CSV; jeżeli wykonane tylko bloki, raportować wyłącznie bloki.
+
+D02, ponowienie częściowe: próba pełnego endpoint.py 1024 12288 zatrzymała się na braku python-flint. Bez Arb wykonano 13 kontroli znaków dla rzędów 3–21, zgodnych z tabelą; to nie jest odtworzenie certyfikacji przedziałowej 1–1024. Odtworzono kierunek monotoniczności G08.T3 przy G07.P2/P5, d=j−m≥1/4 i 1≤m<j; osobny argument dla m=0. Potrzebny pełny przebieg z python-flint i porównanie z wzorcem.
+
+### D02 · dodatkowa replika dyadyczna dla r=23
+
+Próba niezależna od Arb i kondensacji: Python 3.13.5, mpmath 1.3.0 jedynie do propozycji odwrotności. Polecenie `python3 verify_dyadic_r23.py`. SHA-256 skryptu 0c1a16ac7fdf49d22ea7af6fa765252814b57155036e1409f111fa505108e1bf; logu f481dcfa1eb3280eeb3d4333f385ec574475934de275618c85ae08f03c3508eb. Oryginalny `endpoint.py`: 9be8c448f19e35057cb49a062679d8ebd86ce3eb9bb6b2167d510d2caefc98ff; wymagania python-flint==0.9.0, sympy==1.14.0; publicznego przypięcia pakietu nie znaleziono na cc90e116, b14e321b ani de670c76. Nie ponawiano niezmienionej próby Arb.
+
+Wykonano 10 znaków: dodatnie T_{p,5}(0) dla nieparzystych p=7,…,23, ujemne T_{23,4}(0). Maksymalna zgłoszona norma błędu Neumanna <2^−205. Mianownik przedziałów 2^2048, momenty na [0,6] z 24 Taylorowskich odcinków oraz oddzielną osłoną ogona. Nierówność ||I−CB||+||C||||H−B||<1 zapewnia stały dodatni znak det(C H) przez prostą homotopię do I, zatem znak det(H) odczytuje się ze znaku det(C) wyliczonego dokładnym Bareissem. Do wniosku o minimum m_{φ1}(23)=5 potrzebne jeszcze przywołane G05.P1 i G08.T3 oraz dziedziczenie przez całkowanie; nie jest to świeże przeliczenie pozostałych wierszy ani publicznie samodzielny certyfikat.
+
+### S01 · zakończony przebieg V–VI
+
+Archiwum VI SHA-256 fb322a38d6bfac765422ff23705db64f9fbc9fe0bdab99be6f733a34b5a0ca4e; dołączone V a5362154a9a78fc0657436bbd1a671446d19d854775892583d55f36a97f23478. Python 3.12.16, python-flint 0.9.0, FLINT 3.6.0; asercje aktywne. Polecenia: `triple.py` bloki 0–4; V sześć zakresów dla każdego jądra; VI `certificate6.py` bloki 0–14 w trybie domyślnym `both` i osobno `zero 1`, `zero 0`. 34 zakończone uruchomienia, 55 pokryć, 15 228 komórek, 17 134 próby, zgodność wierszy niezależnie od czasu. Wliczając poprzednią replikę IV: 123 pokrycia i 20 253 zaakceptowane komórki.
+
+Korekta protokołu VI: bloki 3 i 5 wypisują identyczne `False 74 93 negative 0 /32`, dlatego naliczają 20 wierszy ujemnych, ale 19 różnych świadków; `audit.py` oczekuje 19. Porównywać klucz (jądro,p,m,s), bez deduplikacji 20 dodatnich pokryć. Wiersze obu testów `zero` są oddzielną stopką, nie głównymi świadkami minimum. Flaga `True` w `certificate6.py` oznacza parę, a w `triple.py` trzy składniki.
+
+### T02 · pełne pokrycie I §7(8) w niezależnej implementacji
+
+Oryginał: [checks/phase.py na 0b2d7fbe](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0b2d7fbec7609c367e77b9ad69b953a3d91742ff/papers/sra-linear-bound/upper-bound/checks/phase.py), blob 5b94850130442348479e8f33bf41d7817809de73. Niezależny przebieg: Python 3.13.5, mpmath.iv 1.3.0, 35 cyfr, phase_iv_checkpoint.py z argumentami kolejno „0 12000” i „1 12000” powtarzanymi do PASS. Zakres 1/4≤β≤2: 86 837 liści zaakceptowanych, głębokość 26, dolna osłona zaokrąglona w dół 0.00010000745093388. Zakres β≥2: 17 808 liści zaakceptowanych i 476 poza dziedziną, głębokość 18, osłona 0.0001040245. Granica kąta 0 ma osobną analityczną dolną osłonę >0.10. SHA-256 wykonanego skryptu: 67f7fc5ad0cd758644e0ebb71defd62170e3c5705028ea877acc22792fb8422c. Oddzielić wynik przebiegu od publicznego źródła: skrypt repliki nie jest jeszcze przypięty w repo, a w audycie trwa kontrola zaokrągleń, odtwarzania końców i porównania z oryginałem. To nie jest nowy przebieg Arb ani akceptacja całego T02.
+
+### T02 · kontrola zapisu pełnego przebiegu
+
+Odczyt kodu potwierdza konstruowanie stałych wymiernych przez mpmath.iv, brak float w ścieżce obliczeniowej, test wykluczania rho.b < 2*e.a i monotoniczne osłony na końcach E. Sprawdzono dokładne binarne końce przykładowych rekordów checkpoint. Pusta kolejka potwierdza koniec przebiegu, lecz nie stanowi niezależnego archiwum nierówności każdego liścia. Wersja checkpoint wymaga modułu phase_iv_replay; nie oznaczać jeszcze repliki jako przypiętej publicznie.
+
+- S03 / Alfa VIII / α=4, r=4: archiwum SHA-256 fc481b4fc14d987c9458245643cdc171a0ad10a39865a25043bbe103fed199cf. Po rozpakowaniu: sha256sum -c SHA256SUMS, środowisko python-flint==0.9.0, skrypty endpoint/quarter/{bounds,checkextra,pfar,pmiddle,param}.py; uruchomić bez -O. Alternatywa: endpoint/quarter/run.py (również testy spoza górnego dowodu). W powtórce odróżnić raport archiwalny od nowych logów. Podstawowa brakująca kontrola niezależna to pmiddle.py na [1/5,1] dla obu jąder i wszystkich j≤4.
+
+- S03 / Alfa IX / α=5/2, r=5: według raportu przebiegu archiwum ma SHA-256 58a20b1240c052ad12f50044ec58ea61a7206983336ccb2f69f00a6abfda0a60 i 126 wpisów manifestu. Źródła historyczne rank/{negative,mi,one,two,three,pfar,pmiddle,run}.py; rank/run.txt jest historyczny. Świeży raport podaje przedziałowe marginesy dolnych świadków, nie świeży pełny przebieg górnych certyfikatów. Przed awansem statusu potrzebny jest dostępny, przypięty kod albo samodzielny certyfikat; najbliższa powtórka dotyczy m=2 pełnej theta na 0<u≤0,04.
+
+- S03 / IX lokalny certyfikat m=2 dla pełnej theta i α=5/2: trzy skrypty reprodukcji podane w raporcie, do przypięcia lub ponownego wykonania: a25_two_moment_bounds.py, a25_two_direct_j1to4.py, a25_two_fixed_interval.py --D 180 --dps 100 (mpmath i SymPy). Kontrola arytmetyczna: 20·2¹⁸⁰·(7/10)⁴⁴¹<1,50·10⁻¹³; 12·2³⁵¹·7⁻¹⁸⁰·25⁶<1,0250·10⁻³⁷. Te rachunki sprawdzają podaną skalę reszt, nie przebieg całego certyfikatu. Zmiana λ to specjalizacja λ=2/5, nie rozszerzenie zakresu parametrów oryginału.
+
+- S03 / Alfa IX, odcinek u∈[1/25,1/10]: świeży raport używa s03_a25_m2_u004_010_selfcontained.py, sam liczy momenty i reszty; 25 komórek × 5 znaków. Skrypt do przypięcia i niezależnego odtworzenia. Nie zaliczać jako uruchomienia oryginalnego rank/two.py ani pełnej półosi.
+
+- S03 / α=5/2 / m=2 / [1/10,1/4]: raport samodzielnego przebiegu s03_a25_m2_u010_025_selfcontained.py, Python 3.13.5 z mpmath==1.3.0, SHA-256 e20e54f509105bd26963e7ece30b15cc863b8405c408cf3fd83c74a9687f87bb. Po przypięciu skryptu sprawdzić wszystkie 38 komórek i obie osłony reszty przed kongruencją; historyczny program Arb nie był uruchamiany w tej rundzie.
+
+- S03 / m=2 / [1/4,1/2]: raport świeżego przebiegu s03_a25_m2_u025_050_local.py (mpmath==1.3.0), SHA-256 afe116ea05a78c4cdb3297ec144d69b14de34235bb6ffd3c3d6a39c995105c15; segmenty 0–17, 17–34, 34–52, 52–70, 70–76 oraz s03_a25_m2_u025_050_verify_segments.py. Przed akceptacją przypiąć skrypt i osłony. Korekta dolnej osłony rzędu 5 w E_NUTTALL; sam znak nie jest podważony przez tę różnicę.
+
+- S03 / α=5/2 / para m=6 / [1/25,1/10]: zgłoszony `s03_a25_pair_m6_u004_010_direct.py` (mpmath 1.3.0), SHA-256 `35ceaff9b4b1d6354e4ed945f590a865336513620fc34a09aa48e57938b8d38f`, oraz `verify_s03_pair_m6_u004_010.py`; raport 50/50 i dodatnie marginesy nie zastępują przypięcia i niezależnego odtworzenia dokładnych plików. Dokładne wymierne pokrycie i nakładanie przedziałów sprawdzone osobno.
+
+- S03 / α=5/2 / para m=6 / [1/10,1/8]: zgłoszony pakiet `s03_pair_m6_u010_0125_certificate.zip`, skrypt `s03_a25_pair_m6_u010_0125_direct.py`, log i `verify_s03_pair_m6_u010_0125.py`. Raport 20/20 komórek i dodatnie osłony; niezależnie sprawdzono dokładną arytmetykę końców, nie pełne uruchomienie. Manifest i log do przypięcia przy reprodukcji.
+
+- S03 / para α=5/2, r=5, m=6 / [1/8,1/4]: `s03_pair_m6_u0125_025_local.py`, SHA-256 `8abc565a19b86475c2a9a7b5795aec13a586f4dbd19f9e037d5d9ed0029a41b0`, weryfikator `verify_s03_pair_m6_u0125_025.py`. Raport wykonania 58/58; niezależna weryfikacja pliku, łańcucha transportu i wykonania nieprzeprowadzona w tej kontroli.
+
+- S03 / para α=5/2 m=6 / [1/4,1/2]: zgłoszone `s03_pair_m6_u025_050_cert.py`, `s03_pair_m6_moments_hi.py` i `verify_pair_m6_u025_050.py`; SHA-256 pakietu `a4b5a0d73526a55fa1a0bf836cc935abe2de49705940a234f940af81605f5d32`. Sprawdzono arytmetykę pokrycia, nie niezależne wykonanie załączonych plików.
+
+- S03 / para α=5/2, r=5, m=6 / u≥1/2: zgłoszone `s03_pair_m6_ge_u05_exact.py` i log o tej samej nazwie bazowej; SHA-256 skryptu `b38525911301ba398aec5c021b73601d7cd5e688b71c742be0517bb5df4fa4bb`. Dokładna rekurencja pochodnych i transfer F01 zgodne; współczynniki i pełny skrypt nadal do niezależnego odtworzenia.
+
+- S03 / manifest α=5/2, r=5: raport `s03_validate_complete_manifest.py` i log statyczny: zgodność SHA-256 i rozmiarów 50 plików, 287 komórek pary i 139 pełnego jądra, oba logi ogonów i świadków. Bez ponownego uruchomienia samych certyfikatów. Następne: oddzielne potwierdzenie dolnych świadków i pełnego łańcucha osłon.
+
+- S03 / dwa dolne świadki α=5/2 r=5: zgłoszono ponowne obliczenie `s03_pair_m6_moments_hi.py`, przebieg `s03_S03_lower_witnesses.py` i kontrolę `independent_lower_recheck.py`, pakiet `S03_R_two_lower_witnesses_independent.zip`. Raport trzech wykonań i ośmiu sum plików; górne certyfikaty nie były w tym kroku uruchamiane.
+
+- S03 / pełna suma α=5/2, m=2 / [0,1/25]: raport wykonania pakietu `S03_R_full_m2_origin_audit.zip`; kluczowa korekta `a25_two_direct_j1to4_tail_corrected.py`, osobne `independent_analytic_boundary_check.py` i `verify_rank5_structure.py`; `REPRODUCE.sh`. Podano pozytywne logi po korekcie ogona momentów. Weryfikacja całej półosi ani obu górnych certyfikatów nie wynika z tego przebiegu.
+
+- S03 / pełna suma α=5/2 m=2 / [1/25,1/2]: zgłoszone `S03_R_m2_middle_complete.zip`, 3 skrypty oryginalne, 2 kopie z przedziałami ogonów, 5 logów, `independent_middle_verifier.py`, `REPRODUCE.sh`. Raport 139 komórek i 695 podpisów; ostre oszacowanie Cauchy’ego wymaga udokumentowania razem z reprodukcją. Nie dotyczy części nieskończonej.
+
+- S03 / pełna suma α=5/2, m=2 / u≥1/2: raport `S03_R_full_m2_far_audit.zip`, ponowne wykonanie `original_polytransfer.py`, niezależne `independent_far_verifier.py` i SHA256SUMS. Oba przebiegi i kontrola SHA zgłoszone jako poprawne. F01 przenosi certyfikowane znaki m=0 do m=2 od dokładnego styku; bezwzględne marginesy obliczone na zwartym przedziale nie rozciągają się na całą półoś.
+
+- S03 / para α=5/2 m=6 / start do t=1/200: zgłoszono `S03_R_pair_m6_origin_audit_20261219.zip` i `verify_origin_independent.py`. Oryginał, kopia z kierunkową osłoną ogona, niezależny weryfikator i obliczenie momentów stopnia 180 zgłoszone jako ukończone oddzielnie kodem 0. Przebieg zbiorczy przerwany limitem podczas obliczeń wysokiej dokładności; nie jest dodatkowym pełnym odtworzeniem. Kontrola SHA zgłoszona poprawna.
+
+- S03 / para α=5/2, m=6 / [1/200,7/25]: zgłoszono `python -u s03_a25_pair_m6_eta_004_direct.py --quiet-origin` (kod 0; `PASS 83 OF 83 CELLS; SIGNED J=1..5`) i niezależny `verify_next_independent.py` (PASS). Raport wymienia pakiet `S03_R_pair_m6_eta_004_audit.zip` z logami i kontrolą SHA; odnotowanie nie oznacza publikacji pliku.
+
+- S03 / para α=5/2, m=6 / [11/40,2/5] oraz [39/100,11/25]: 50 i 20 komórek w nowych przebiegach; zgłoszone dwa lokalne i wspólny `verify_both_independent.py`, z logami i SHA w `S03_R_pair_m6_two_segments_20261219.zip`. Archiwum odnotowane, nie opublikowane w PR.
+
+- S03 / para α=5/2, m=6 / ostatnie dwa zwarte odcinki: 134 komórki i zgłoszone oba uruchomienia oraz `verify_last_two_independent.py`; pakiet `S03_R_pair_m6_final_two_audit_20261219.zip` (15 plików, logi, sumy SHA), `bash REPRODUCE.sh` z mpmath 1.3.0. Rejestr nie zastępuje publikacji pakietu i nie obejmuje nieskończonego odcinka.
+
+- S03 / para α=5/2, m=6 / u≥1/2: zgłoszone ponowne wykonanie `s03_pair_m6_ge_u05_exact.py` z kodem 0 (wszystkie pięć dokładnych testów), `verify_algebra_seam.py` i kontrola SHA. Raport wymienia pakiet `S03_R_pair_m6_far_20261219.zip` z logami, weryfikatorem i `REPRODUCE.sh`. Jest to ostatni odcinek w audycie tego przykładu; wpis nie jest publikacją archiwum.
+
+- S03 / α=4, r=4 / para od u=1/5: w raporcie `verify_alpha4_pmiddle_exact.py` i oba testy niezależne odtworzone z czystego archiwum `S03_R_alpha4_pmiddle_20261219.zip`, SHA zgodne. Źródłowego `rank/pmiddle.py` nie uruchomiono z powodu braku python-flint; zamiennik wymierny sprawdza konkretną parę przy α=4, a nie historyczny test parametryczny.
+
+- S03 / α=4, r=4 / para m=3 na 0≤u≤1/5: raport zgłasza uruchomienie niezależnego `verify_pair_alpha4_near.py` (kod 0, 27,75 s, 134/134 komórek, 536/536 podpisów). Pakiet `S03_R_alpha4_near_m3_cert_20261219.zip` ma skrypt, log, kontroler logu i SHA; `bash REPRODUCE.sh` z mpmath 1.3.0. Wpis nie oznacza dołączenia ZIP do PR ani uruchomienia historycznego FLINT.
+
+- S03 / α=4, r=4 / para m=2: zgłoszony PASS `verify_lower_alpha4_pair_m2.py` (11,11 s, bez dodatkowych bibliotek), pakiet `S03_R_alpha4_pair_lower_m2_20261219.zip`. Niezależna kontrola koordynatora w wymiernej arytmetyce ze skalą 10³⁴, zaokrągleniem na zewnątrz, 50 wyrazami arctan i 160 wyrazami wykładniczej także daje a₀>0, a₁>0. Pakiet źródłowy odnotowany, nie opublikowany tutaj.
+
+- S03 / α=4, r=4 / pełna theta, m=0 na 0≤u≤1/5: zgłoszono pomyślny przebieg `verify_full_alpha4_m0_near.py` (26,93 s, kod 0) i oddzielny symboliczny test wyznaczników brzegowych. Pakiet `S03_R_alpha4_full_m0_origin_20261219.zip`: log, sumy SHA, instrukcja `bash REPRODUCE.sh` z mpmath 1.3.0 i sympy 1.14.0; nie jest opublikowany w PR. Niezależna kontrola koordynatora rozwinęła najniższe składniki determinantów przez permutacje.
+
+- S03 / α=4, r=4 / pełna theta m=0 dla u≥1/5: zgłoszony świeży i powtórny PASS z czystego archiwum `S03_R_alpha4_full_m0_far_20261219.zip`, `verify_full_alpha4_m0_far_exact.py` (SHA-256 c03de28755c04fd7daa1fbc13083788355a0db571c54dcf1ee1d6d1e26d5a09e), z sympy 1.14.0 i dokładną arytmetyką wymierną. Stare pmiddle.py/pfar.py zatrzymały się na braku python-flint; nie są oznaczone jako wykonane. Raport odnotowany, plik ZIP nie jest załączony do PR.
+
+## 19 grudnia, 09:50 CET — S03, pełna theta α=3/2,r=100,m=119
+
+Archiwum `S03_R_alpha15_r100_m119_strict_witness.zip` (20 plików; SHA256 `fb693e5a1d9918cf34c9b32240a016ecaa44bc8f70cf2792da18887774fed3b4`). W niezależnym przebiegu koordynatora sprawdzono sumy z manifestu, `python verify_analytic_bounds.py` i `python validate_exact_congruence.py` z ograniczonym odczytem zapisanych dyadycznych przedziałów, mpmath 1.3.0. Wynik `STRICT_NEGATIVE_WITNESS_PROVED`, minimalny margines po kongruencji 0,99758923416, ścisły dolny moduł 10^(−4943). `REPRODUCE.sh --full` przelicza 32 panele i 1200 próbek zamiast odczytu gotowych wejść; wariant ten uruchomiono w odrębnym katalogu. Nie dotyczy trzech pozostałych świadectw.
+
+**Pełny przebieg koordynatora:** w czystym katalogu ponownie obliczono wszystkie 32 panele i cztery segmenty Cauchy’ego, sprawdzono osłony oraz dokładną kongruencję. Proces zakończył się kodem 0 i tym samym certyfikatem; SHA256 przeliczonego Q: `0aafd7b41125b9e4f0b9984f6c855ce44ab3b30f9a1c25a1b6a714028af4a747`.
+
+## 19 grudnia, 10:10 CET — S03, para α=3/2,r=100,m=200
+
+Archiwum `S03_R_alpha15_r100_pair_m200_strict_witness.zip` (53 pliki, SHA256 `6e50c12b7cf1fb5336b1b4775cfbca40fb8b36360597711498e6d5ecd61be2a4`). Koordynator uruchomił sprawdzenie manifestu, rzeczywistego pokrycia 32 paneli, osłon analitycznych i dokładnej walidacji kongruencji na zapisanych przedziałach, z wynikiem `STRICT_NEGATIVE_PAIR_WITNESS_PROVED`. W osobnym katalogu uruchomiono niezależne przeliczenie wszystkich paneli od zera.
+
+**Pełny przebieg koordynatora:** przeliczono od zera wszystkie 32 panele, tym razem bezpośrednio do M₂₀₀ również na panelach 0–9, bez plików uzupełniających. Sprawdzono osłony analityczne, ponownie dobrano kongruencję i uzyskano `STRICT_NEGATIVE_PAIR_WITNESS_PROVED`, osłonę >999/1000 i dolny moduł 10^(−22689).

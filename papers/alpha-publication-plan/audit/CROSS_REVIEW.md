@@ -1,0 +1,118 @@
+# Recenzje krzyżowe
+
+Plan A→D, B→E, C→B, D→A, E→C (autor → recenzent). Najpierw samodzielne wyprowadzenie na podstawie źródeł, następnie porównanie z argumentem autora.
+
+## 18 grudnia · pierwsza fala przekazana do recenzji
+
+| Zadanie | Autor → recenzent | Pierwsza kontrola bez werdyktu autora | Status |
+|---|---|---|---|
+| F01 | A → D | Konfluencja, niższy rząd, całkowanie | oczekuje |
+| H01 | B → E | Kontynuacja, poziomice, piony i reszty | oczekuje |
+| T01 | C → B | Oba kierunki, zmienny składnik i reszta | oczekuje |
+| C01 | D → A | Brzeg i całkowanie, progi i dokładne minimum | oczekuje |
+| N01 | E → C | Zakres analityczny, osobno pokrycie certyfikatów | oczekuje |
+
+Dopiero po tych niezależnych wyprowadzeniach należy porównać z argumentami autorów.
+
+## Druga część recenzji pierwszej fali
+
+- F01: niezależny rachunek potwierdził znak permutacji i parzystość, z rozdzieleniem założeń ogona i brzegów; trwa porównanie.
+- C01: niezależna kontrola potwierdziła mechanizm jednego prostego zera oraz potrzebę osobnego argumentu dla CLXXXIII; trwa porównanie granic zakresów.
+- N01: niezależna kontrola potwierdziła rachunek analityczny r≥10¹¹. Przekazano świeże odtworzenie certyfikatów do kontroli zastosowań poniżej tego progu.
+- H01: niezależna kontrola wykryła H01-a; lokalny poprawiony rachunek zapisany w GAPS.md. Sprawdzany wpływ na resztę dowodu.
+- T01: oczekuje na zakończenie pierwszego wyprowadzenia recenzenta.
+
+Równolegle zlecono F02, T02, Z01 i N02. Żadna z tych pozycji ani założeń zależnych nie jest jeszcze zaakceptowana.
+
+## Zakończone porównania i kolejne kontrole
+
+- **F01 — VERIFIED.** Zgodność w obu kierunkach, włącznie z najniższym rzędem, znakiem permutacji, zlewaniem węzłów i argumentem bez dzielenia przez najwyższy wrońskian. Założenia ogona, CXLI i CXCVI są odrębne.
+- **C01 — REVIEW.** Porównanie mechanizmu prostego zera i asymptotyki progów dla ustalonego r zgodne. Nie zastępuje osobnej kontroli klasy CLXXXIII przy granicznym parametrze i dokładnego zakresu w CCXXXII.
+- **H01 — GAP (poprawka lokalna).** Recenzent potwierdza, że poprawne rozdzielenie całki Cauchy’ego nie zmienia definicji prefaktora, okresu ani formuł XIX. Sprawdzana poprawiona wersja całości dla ustalonego θ_c<1; żadnego wspólnego progu dla θ→1.
+- **T01 — REVIEW.** Ślepa kontrola wyprowadziła oba kierunki. Zlecono wskazanie dokładnej osłony odwracalności odniesienia, pokrycia przy θ→1 i ustalenie zależności od H01.
+- **F02, Z01, N02 — REVIEW.** Pierwsze samodzielne wyprowadzenia są dostępne. Dwie pierwsze ślepe recenzje przekazano; N02 oczekuje na niezależną kontrolę, szczególnie wszystkich kofaktorów i brzegowego współczynnika w przesłankach porównania.
+
+## Trzecia fala recenzji
+
+- **F02, Z01:** ślepe nowo otrzymane odtworzenia zgadzają się co do wykładnika i odpowiednio ostrego progu; przekazano porównania końcowe z rachunkiem autora. Nie przyjęto jeszcze wniosków dla rosnącego r ani aplikacji ze znanym tylko symbolem asymptotycznym.
+- **F03:** niezależna recenzja w toku. Sprawdzić, czy dywergencja granicznego momentu wymaga f(t)>0. Nie utożsamiać braku reprezentacji z brakiem wpisu macierzy.
+- **N01:** zbieżna recenzja dla r≥10¹¹; odrębna kontrola odtwarzalności w REPRODUCIBILITY.md. Samo zapisane pokrycie nie rozstrzyga poprawności każdej osłony normy.
+- **N02, N05:** przekazano ślepą recenzję dwóch oszacowań transferu (w tym brzegowego) i obu zastosowań kryterium minorów.
+- **C02:** pierwszy argument rozdziela dolne świadectwo i górne pokrycie; bez efektywnego ogona i istnienia z H05 wniosek o zakończeniu pozostaje warunkowy.
+
+## Zweryfikowane porównania
+
+- **F02 — VERIFIED:** niezależne rachunki zgadzają się co do kongruencji, eksponentu, maksymalnego stopnia jetu i przeskalowania przez pierwiastki silni przed użyciem progu 1. Wniosek ogonowy dla ustalonego r.
+- **Z01 — VERIFIED:** oba dowody podają ten sam dokładny przedział, gwarancję co najwyżej jednego i ostry przypadek graniczny. Wniosek dla rzeczywistego minimum pozostaje zależny od rzeczywistej osłony.
+- **H01 — VERIFIED po wskazanej naprawie:** obie strony porównania zgodne; odbicia, oba łączniki, zero parametru a oraz ograniczenie do ustalonego θ_c odnotowane w dzienniku B. Nie zamyka H02 ani T01.
+- **F03:** ślepa recenzja zgodna z istnieniem pojedynczego brakującego momentu przy m=2r−2 oraz z Todą bez dzielenia. Porównanie końcowe zlecono.
+- **D01:** przypięto sześć odsyłaczy podczas niezależnej kontroli źródeł; odesłanie wewnętrzne §10.1 do §6.2 skorygowano na §10.2, bez zmiany numeru twierdzenia 6.2 o ograniczeniach liniowych.
+
+## Zakończone i bieżące recenzje
+
+- **F03 — VERIFIED:** potwierdzono rząd pochodnych, obie formuły wariancyjne, hipotezę dodatniości punktowej przy dywergencji i znak Tody w trzech rzędach.
+- **D01 — VERIFIED:** sześć wcześniej ruchomych odsyłaczy jest przypiętych i niezależnie zidentyfikowanych. Nie jest to zatwierdzenie cytowanych dowodów.
+- **N01 — VERIFIED:** zgodność niezależnego dowodu analitycznego, świeże wyniki siedmiu bloków i wszystkich trzech tabel, sprawdzone zszycia oraz ścisłość w zerze.
+- **N02, N05:** ślepe odtworzenia zgodne co do kofaktorów, przesunięcia q na wszystkie duże r oraz dwóch przejść do minorów parzystych. Końcowe porównanie w toku.
+- **H02, T02:** dokładne brakujące kontrole w dziennikach B/C; bez zmiany statusu na VERIFIED.
+
+## Dalsze porównania
+
+- C01: odtworzono oba rachunki skończone; recenzent dostał końcowe porównanie dokładnego zakresu, poziomu 1 i globalnej przesłanki CXCVII. Prace nad R01 i G05 prowadzone niezależnie.
+- N03: niezależne rachunki zgodne co do naprawy argumentu na łuku oraz jednostajnej skali a i iloczynu norm. Otwarte jest przypięcie wszystkich przesłanek geometrycznych i przeniesienia znaku, nie rachunek wykładników.
+- D02: zlokalizowano kopie źródłowe zeszytu G00–G08, Alfy III, IV, VI–X oraz noty o przekątnej. Numery wersji tych kopii nie są ani publiczną rewizją Git, ani sumą kontrolną. D02 pozostaje otwarte do wskazania publicznego źródła lub pełnego samodzielnego dowodu; nie opublikowano prywatnych odsyłaczy.
+
+## Porównanie końcowe drugiej fali
+
+- **C01 — VERIFIED:** domknięte minimalność, wszystkie niższe rzędy, warunek lewego ogona, certyfikaty wymiernych klas i osobno całka CLXXXIII.
+- **H02 — VERIFIED:** niezależna geometria obu rodzin i wspólny bilans O(ρ⁻²); znak nadal osobny.
+- **N02 — VERIFIED:** zgodne dwa transfery i każdy dostatecznie duży r.
+- **N05 — VERIFIED:** oba niezależne kryteria dają n≥r; niższa osłona z pełnego testu i wyższa osłona z testu parzystego nie są sprzeczne, bo testują inne bloki. Dodatkowe porównanie w toku w zakresie n=r−1.
+- R01 przechodzi do ślepej recenzji; G05 ma kontrolę warunkową; N06 nadal ma jawne wejście N03.
+
+- **N03 — VERIFIED:** ślepa kontrola objęła również rzeczywisty punkt odniesienia, oba zewnętrzne zakresy p, ścisłość przy t=0 i końcowe zaokrąglenie; poprawka argumentu czwartego pierwiastka uzgodniona.
+- **N06 — VERIFIED:** dowód dyskretny od zweryfikowanej ścisłej wersji N03, bez N04. Zakres tylko od pewnego n.
+- N05: niezależna kontrola węższej ścieżki potwierdziła dodatkowy pojedynczy znak przy n=r−1; pełny test kolejnych bloków ma inne przesłanki.
+- R01: skontrolowano niezależnym rachunkiem także wartość dolnego świadka; ślepa recenzja pełnego dowodu jeszcze w toku.
+- H03 i N04: rozdzielone odpowiedzialności za znak punktu odniesienia, dokładną odwracalność po lewej stronie osi oraz pełny szereg perturbacji.
+- **R01 — VERIFIED:** niezależne odtworzenie zgodne co do dolnego świadka, dokładnej kongruencji, 51 komórek/255 znaków i całego ogona. Rachunek z danych powtórzony przez koordynatora, bez Lean.
+- **G01 — VERIFIED:** dwa niezależne rachunki potwierdzają E1 i E4. Dolna osłona czynnika Vandermonde’a dotyczy tylko jednego przesunięcia; właściwy jet w zerze uzyskano na górnym poziomie. Samodzielny dowód w A_FOUNDATIONS.md. G02 skierowano do ślepej recenzji.
+
+- H03: niezależne rachunki zgodne dla ścisłego rzeczywistego ogona i wspólnego C₀. Przy równości A=C₀r trzeba użyć pełnej transformaty (θ→1, ε nie dąży do zera). Przenosi się znak oryginalnego testu, a pomocnicze odniesienie tylko przy stałym indeksie. Rachunek lokalnych progów nadal do kontroli.
+- N04: dwa niezależne argumenty zgodne dla niezerowości dosłownego pierwszego składnika w pasie |a|≤Cε³. Osobna ślepa recenzja pełnej reszty i obu trafień dla jednego p nadal trwa; nie zaliczono N04.
+
+- **G02 — VERIFIED:** niezależna zgodność dla obu parzystości, pary wewnątrz pozycji i ścisłego świadka przy skoku. Samodzielny dowód w A_FOUNDATIONS.md, włącznie z poprawionym zakresem obcięcia.
+- N04: niezależnie sprawdzona pełna reszta, wyraz mieszany, możliwość uzyskania przeciwnych znaków ilorazu przy jednym p. Pozostało połączenie z ilościowym wejściem rzeczywistego modelu na całej rurce, nie tylko niezerowość.
+
+- **N04 — VERIFIED:** krzyżowa zgodność na wspólnym konturze ze smukłą soczewką, cykl (A1) i (A2) domknięty. Sprawdzono niezależnie wszystkie stopnie wyznacznika, rzeczywiste znaki dla tego samego p, (22) oraz arytmetykę §10. Bez kompilacji.
+- S01: pierwszy pakiet dla r≤51 odtworzono; szerszy zakres i trzeci składnik nadal do powtórzenia.
+
+- H04/H05: alternatywne argumenty przekazane do niezależnej recenzji. Sprawdzona kolejność osłon w przypadku wypukłym: rzeczywisty ogon, lokalna deformacja, niezerowość dysku, dopiero potem logarytm i Toda. Status (34.2) bez zmiany.
+- G04/C03: porównano skalarne gałęzie i trzy okna; potrzebny niezależny test globalnego wejścia. D02: znalezienie odtwarzalnego źródła nie jest wykonaniem certyfikacji. G06: samodzielny lemat przedziałowy sprawdzony; krańce dla rzadkich wag nadal warunkowe.
+
+- G04: dwa odczyty zgadzają się, że trzech okien używa się po osłonach amplitud; CCXXXIV odrębnie daje zewnętrzny zakres. Daleki poziom pod X_J pokazuje, dlaczego sama geometria nie wystarcza. Zlecono szczegółowy test świadka przy kompensacji. C02 ma kompletną propozycję dla przedziału r−1; skierowano ją do ślepego odtworzenia. D02 wciąż częściowy, bez pełnego uruchomienia Arb.
+
+- H05: niezależna kontrola koordynatora na przypiętych CLXXX, CC, CCI odtwarza wariant B, w tym skrajne ogony całki koncentracyjnej, stałą w nieskończoności i normalizację wyznacznika przy t=0. H05 VERIFIED w skończonej klasie.
+- C02: ślepa recenzja A zgadza się z dowodem D, również w ułamkowym przypadku osobliwego brzegu. Po domknięciu wejścia H05 przyjęto Twierdzenie 4 dokładnie dla przedziału. Dokładne zero nie jest wymagane na pierwszym skutecznym poziomie.
+
+- D03: niezależna lektura deklaracji przez koordynatora potwierdza pięć zestawień, w tym konieczność użycia późniejszej rewizji Deficytu I i dosłowne hWitness w Deficycie II. Zamknięte bez ponownej kompilacji. T02 i górny G04 przyjęte do dalszej recenzji, nie jako wynik końcowy.
+
+- T02: niezależnie zgodne 91 współczynników i wspólna osłona II §4(2); pełny sygnał theta nie zastępuje transferu operatorowego F13. Ponowna ocena dotyczy dokładnie wskazanych przesłanek, nie ponawiania wykonanych testów. T03 i G06 mają zawężone otwarte kwestie; D02 pozostaje niepełne.
+
+- S01: pełny odtworzony Arb IV–VI, ślepa recenzja Schura, ogona i plateau niezależna od odtwórcy; kontrolne znaki dla 70/71 zgodne. Rozbieżność 20/19 pochodzi z duplikatu, nie z niezgodności znaków. Przyjęto zakres do 81 i osiem przypadków trzeciego składnika, nie przejście asymptotyczne.
+
+- T02: niezależna replika obu dziedzin I §7(8) zakończona; w recenzji implementacja zaokrągleń i końców oraz osobna kontrola globalnego konturu dla (U). T03, G06 i S02 pozostają warunkowe z jawnymi wejściami opisanymi w dziennikach torów.
+
+- G06: ślepa recenzja potwierdza znaki całkowania przez części, lecz obala małość na nieruchomej drodze; do sprawdzenia połączony ruch U_± i X_c. T03: XXIII.1–2 odtworzono warunkowo przy dosłownej geometrii z XX. S02: IV §§2,8–9 odtworzono przy wejściach III; VI §§7–8 nie zastępować tym wynikiem.
+
+- 21:34 CET: G06 — obie grupy łączników i zamknięcie X_c wymagają różnych osłon; koszt c₂ na regularnej karcie potwierdzony, osłony zewnętrzne i pełne (33) pozostają. T03 — macierz Airy’ego zorientowana na fizycznych wyjściach przy jawnej geometrii. S02 — VI §§7–8 odtworzone warunkowo, wejścia V-F1–F2 i V-R1–R3 nie są zaliczone. Rozpoczęto odrębną ślepą kontrolę T04 i G03.
+
+- T04: niezależnie odtworzono zgodność N03/N04 (jądro, minimum, brzeg i podpis), a także współczynnik 2 ze ścisłego obustronnego oszacowania; oba wejścia matematyczne już przyjęto oddzielnie. W G03 niezależna recenzja daje wprost ujemny podpisany minor na stałych węzłach 1,2 dla każdego m. Nie zmienia to statusu pozostałych części G03. W A01 rozpoczęto ślepą kontrolę trwałego styku.
+
+- A01: niezależna kontrola odtwarza trwały styk skalarny przy dodatnim koszcie — nie zalicza transferu macierzowego. T05: sprawdzono w źródle kolejność z XXI §6; ponowne dostrojenie po zaokrągleniu jest konieczne. B01 i G03: nowe jawne zależności i ograniczenia zakresu zebrane w dziennikach.
+
+- G03: przeliczono koszt wyrazów wielokolumnowych w XLIX, bez założenia globalnej monotoniczności skalarnego H. B01: wysokiej osłony absolutnej nie utożsamiać z osłoną pochodnej różnicy progów. A01: oceniono prawidłowy budżet dwóch przypadków w (188.2); osłony analityczne pozostają otwarte. T06: niezależny rachunek na paraboli zastępuje zbyt silne lokalne żądanie Re Y≥1 przez wystarczające Re Y≥1/2. S03: sprawdzono dokładnie wyznacznik dolnego świadka (3,0), nie zatwierdzono górnego certyfikatu.
+
+- Lokalna kontrola G03 zwęża pas wymagający dowodu konturowego; żadnego automatycznego transferu do m−j=O(1). Niezależnie przeliczono w B01 test przewagi dwóch kandydatów i regułę różniczkowania przy stałym θ. W A01 wybór dużych q dopiero po ustaleniu promienia pozwala kontrolować skalę Ra_j; nie obejmuje modelu dysków końca. T06: oddzielono sprawdzoną geometrię środkową od znaku na całej półosi.
+
+- G03: odtworzono część skalarną i zredukowano brak do jądra na ruchomych konturach. B01: zweryfikowano czynnik 1/(1−θ) w literalnym (77.1), stary model unieważniono jako przybliżenie pochodnych do wymaganej dokładności. A01: przeliczono budżet reszty względem β² warunkowo na wariacji miar. T06: niezależnie sprawdzono sztuczkę e^σ albo v/(1+σ_+)^(1/5). S03: poprawiono iterację ze ścisłego kryterium, przez indukcję po rzędzie a nie stosowanie go do izolowanego minoru.

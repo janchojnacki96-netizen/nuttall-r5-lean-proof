@@ -1,0 +1,28 @@
+# Zależności i wersje źródeł
+
+- Baza organizacji #243: `41334ed394b0a0d96bbcae285998b12590e9ceb9`; plan publikacji v6 `ca471ca3c16e06b274e0c71e2c909273931eda22`.
+- #241: `b14e321b874c944c2235fdbcf717af505e1e47cd`; przypięte STATUS.md (`dd556075…`), AUDYT_1_8.md (`a8aa3207…`), README.md, PLAN_ABC_PO_CXCVIII.md. Notatki i wcześniejszy audyt wewnętrzny nie zastępują niezależnej akceptacji.
+- #238: `968c92cada4f54321ea7af586581c687d378d01f`. #239: zachować przypiętą rewizję porównawczą `c96d397ef026bc83e88001399d850544dbe74c41`; nie wznawiać formalizacji. #240: `0b2d7fbec7609c367e77b9ad69b953a3d91742ff`; etap 72 podlega osobnej kontroli T02.
+- D01: ponownie potwierdzone cztery obiekty Git z końcowej tabeli planu na `cc90e11642c088c7df70389228095200184a0dc6`. Nie zmieniono odsyłaczy w obu wersjach planu ani nie zatwierdzono treści dowodów.
+
+## Pierwsza kolejność z planu
+
+- N05 ← D02, N01; potrzeba znaków ścisłych i lematu o minorach. N06 ← N03, N05; nie zależy od N04.
+- H04: ścieżka źródłowa (34.2) używa H01–H03 i F01. Alternatywny dowód samego istnienia, w recenzji, używa wielomianu momentowego, lokalnego siodła, kryterium XVIII §2 (Toda), ścisłego zachowania znaku i F01; nie korzysta z macierzowych H02/H03. H05 osobno dla sum skończonych i 0<α≤1.
+- T04 ← N03, N04; N01+N02 dają osobno granicę ilorazu. T03 i T06 wymagają powtórzenia kontroli dla właściwych wykładników.
+- C02 ← H05; C03 ← G04, a Z01 można sprawdzić bez B01 przy zadanym jawnym błędzie.
+
+Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.
+
+- H01-a: po poprawce rozdzielić wartości wewnętrzne i zewnętrzne w osłonach fazy/prefaktora. H01-b: ustalone θ_c<1; H03 z θ→1 nie odziedziczy tych samych stałych bez nowego rachunku.
+
+- T02: strona konieczna i strona wystarczająca mają inne wejścia; osłona 65 I §4(5) i pozostałe ograniczenia z 65 I–II są otwarte. Nie zastępować ich certyfikatem 91 współczynników z etapu 70.
+- N05: logiczna redukcja opiera się na ścisłym (T_{p,m}(0)>0); słaby (SR_r) i nierówność dla minimum nie wystarczą. N02 nie jest przesłanką N05.
+- G01: samodzielny dowód Cauchy’ego–Bineta i F01. Nie zależy od asymptotyk H1–H3; D02 pozostaje otwarte dla pozostałych źródeł.
+
+- G02: Cauchy–Binet, G01 (osłona Vandermonde’a i transfer na węzły), F01 (zachowanie znaków). Brak zależności od H1–H3 lub numeryki.
+
+- D03 (porównanie treści, nie kompilacja): przypięcie 968c92c dotyczy etapu organizacyjnego #238. Końcowy typ Deficytu I znajduje się na 65fb4a9b652ecf5000c61cc2c27257387487e2b3, w DeficitIComplexWindowActualStoppedAssemblySecondOrder.lean; osobny most do ścisłych znaków jest w DeficitISecondOrderSignBridge.lean. Granica 2 ma odrębną końcową deklarację. W odczytanym zakresie Deficytu II typy przyjmują TempoNegativeHankelWitness. Nie uruchomiono Lean.
+
+- N04: dokładne przekształcenie pierwszej wagi i model I §§7–9, ale z promieniem i tłumieniem Tempo, perturbacja oddzielnie w d Re w>1. N03 + N04 dają dwustronną asymptotykę; N06 nadal potrzebuje tylko N03 i dyskretnego N05.
+- H04: dla ustalonego 0<α<1 zgłoszono samodzielny lemat dla małych rozmiarów p≤ηm, wystarczający do istnienia w tym zakresie po niezależnej kontroli. To nie jest osłona (34.2) ani cały zakres Tw. 1.
