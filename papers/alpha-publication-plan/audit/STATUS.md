@@ -205,3 +205,7 @@ Nie zmieniać statusu całej tezy. W S03 nadal niezależnie odtworzono [0,1/32];
 ### 2026-12-19 16:10 CET — zakresy częściowe
 
 22/42 VERIFIED. G03: wspólny dysk małych rang B≥1 oraz normalizacja osłony krzywizny. B01: argument znakowy nie różniczkuje interpolacji, lecz potrzebuje jednej odwracalnej rodziny. A01: oddzielono dalekie końce od lewego odcinka przejścia. T06: regularna faza na pełnym pionie przy regularności rzeczywistego łuku, nadal otwarte fizyczne odcięcie. S03: kolejne komórki pozostają w odtwarzaniu; pojedyncze zaliczenia nie zastępują całej półosi.
+
+### 2026-12-19 16:30 CET — S03, certyfikat do 25/256
+
+Niezależne odtworzenie pakietu przedziałowego: rzeczywiste znaki wszystkich 100 początkowych wyznaczników pełnej theta, α=3/2 i m=120, na 17 nowych domkniętych komórkach [1/32,25/256]. Po sklejeniu z poprzednimi certyfikatami pokrycie wynosi [0,25/256]. Nie jest to certyfikat całej półosi ani równanie m(100)=120. S03 nadal IN PROGRESS i licznik pozostaje 22/42.
