@@ -338,3 +338,5 @@ T06/R (19 XII, 16:50 UTC): z tej samej literalnej transformaty i tych samych t,p
 T06/R (19 XII, 17:10 UTC): odtworzono kandydata ścisłej osłony amplitudy pełnej theta na tubie: rzeczywiste odcinki dojścia, normalna zbieżność na łączniku pionowym, krzywizna Re κ≥ca i okno q^−2/5=o(a). Pozostaje wspólna dziedzina oraz wybór x_- dla poziomego i pionowego dojścia we wszystkich reżimach. Nie przenosimy bezwarunkowo (34.2).
 
 T06/R: odcinek rzeczywisty przy θ=0 zachowuje normalną zbieżność, ale końca x=0 nie wolno deformować w zespolonym otoczeniu rozgałęzienia. Skończony pion zaczyna się w x_-, wysokopionowy obrót w z_b=z(x₀); trzeba zachować cały odcinek od z_b. Nie utożsamiać dwóch konturów. Globalna implikacja (34.2) nadal w recenzji.
+
+19 XII (T06): złożenie (34.2) i klasyfikacja podciągów są warunkowe względem lematów ilościowych. Najwęższy ponowny niezależny sprawdzian to (34.5) i dopasowanie amplitudy literalnej pełnej theta na całej ruchomej tubie, także dla `p/q→1`, na tych samych parametrach co norma i `K_q`.

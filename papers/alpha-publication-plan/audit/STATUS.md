@@ -225,3 +225,5 @@ S03/R (19 XII, cykl 16:50 UTC): potwierdzone trzy dalsze komórki dla pełnej th
 S03/R (19 XII, 17:10 UTC): analitycznie zweryfikowano dodatniość wszystkich j≤100 dla pełnej theta α=3/2, m=120 na [1000,∞), niezależnie od certyfikatów przy zerze. Razem sprawdzone [0,9621/65536] i [1000,∞); otwarta pozostaje rozległa luka pośrednia, nie ma globalnego minimum. 22/42.
 
 S03/R (19 XII, 17:30 UTC): zweryfikowany jawny próg dalekiej dodatniości poprawiono z t=1000 do t=39, dla pełnej theta α=3/2, m=120 i wszystkich j≤100. Pozostaje 9621/65536<t<39; minimum niepotwierdzone. 22/42.
+
+**Kontrola 19 XII 18:50: nadal 22/42.** Dla S03 (`α=3/2,m=120`) próg ścisłej dodatniości wszystkich podpisanych minorów `j≤100` pełnej theta obniżono z `39` do `27/4`. Drugi zweryfikowany zakres pozostaje `[0,9621/65536]`; luka między nimi i minimum niezamknięte. A01, B01, G03 i T06 nie zmieniają statusu.

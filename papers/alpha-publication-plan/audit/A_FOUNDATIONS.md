@@ -333,3 +333,5 @@ G03/R (19 XII, 16:50 UTC): sklejenie dla λ→1, ε→e>0 korzysta z XXIII.2 tak
 G03/R (19 XII, 17:10 UTC): w dodatkowej gałęzi ε→0 i Δ/ε→∞ odtworzono dokładne przedłużenie Taylora i wykładniczo małą resztę w transportowanej końcówce przez n=⌊γq⌋ całkowań przez części. Do niezależnej certyfikacji pozostaje dokładny Gauss XXVI §2 i osłona ukośnych nieskończonych wyjść; pełnego XL.1 nie zaliczono.
 
 G03/R: w gałęzi λ→1, ε→0, Δ/ε→∞ niezależny zwarty rachunek Gaussa zachowuje ν=1−i/10, Re(Dν²)≥c i błąd O_log(q^−1/5). Nie jest to wynik dla nieograniczonych ukośnych wyjść XXVI §3 ani pełne XL.1.
+
+19 XII (G03 i A01): skośne wyjścia XXVI §3 po skasowaniu przy zerze dają całkowalny `exp(−c q)(v/V)^(−c q)` dla tej samej wagi i zachowują wszystkie momenty przy `n=⌊γq⌋`. Pozostaje kontrola XX.2/XXIII.2 na dokładnej macierzy odniesienia. W A01 dopasowano zewnętrzne ramiona `w` do obu krawędzi `v=±h₂` z tym samym kosztem podpisanym; globalne wstawienie `X_m,U_-` nadal nieprzyjęte.
