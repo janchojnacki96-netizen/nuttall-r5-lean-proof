@@ -42,3 +42,5 @@ Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.
 **T06/R – niezależna kontrola lewego dojścia A9.** Obszar od z₋ oraz rzeczywisty przedział od x₀ są na tej samej gałęzi, a u≥cε daje po doborze ustalonego M₀ względny koszt O(q^C exp(−c q ε)). Normalna zbieżność wynika z Re(Qexp z)≫1, więc osłona zawiera dosłowną sumę n≥2. To druga kontrola lewego dojścia; nie zastępuje pełnego (20.4), wysokich pionów ani dowodu dla fizycznego wyznacznika.
 
 **S03/R:** niezależna karta [79/64,5/4] z wagą 10 przywraca ten odcinek; [weryfikator](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f3ca5c44ee66dda5ce66e5c4e62fc4a7837ebaac/papers/alpha-publication-plan/audit/certificates/verify_s03_b60_mixed_79_64.py). Karty z kryterium 25/4 nadal niezaliczone.
+
+- S03/R: rozszerzona karta B₆₀ z wagą 10 [3943/3200,4007/3200], kod `3020042d5d02c3e4b633b574e816b6aa469635b9`, używa tej samej odtworzonej osłony Gamma co [79/64,5/4]. Pokrycie ciągłe od 3943/3200, bez zaliczania starych kart z wagą 25/4.
