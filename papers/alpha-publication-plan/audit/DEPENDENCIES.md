@@ -38,3 +38,7 @@ Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.
 **S03/R (korekta normy macierzy):** „waga 25/4” daje bramki dla funkcji i odwrotności, ale nie osłonę końcowego operatora. Patrz [jawny kontrprzykład do implikacji](S03_PHASE_FLATTENING.md#korekta-ostatni-krok-przejścia-do-macierzy-waga-254). Karty poniżej 5/4 wymagają ponownej kontroli bezwładności; nie jest to kontrprzykład dla tezy o pełnej theta.
 
 **T06/R–A9 (do recenzji):** wyprowadzono roboczą osłonę względną na skończonej drodze i koszt bezwzględnej całki Gaussa u⁻¹ᐟ² przy u≍ε. Niezależna recenzja lewego dojścia (w tym wszystkich wyrazów theta) trwa; (31.2), pełne (20.4) i aktualizacja fizycznego wyznacznika nie zostają tu uznane za zamknięte.
+
+**T06/R – niezależna kontrola lewego dojścia A9.** Obszar od z₋ oraz rzeczywisty przedział od x₀ są na tej samej gałęzi, a u≥cε daje po doborze ustalonego M₀ względny koszt O(q^C exp(−c q ε)). Normalna zbieżność wynika z Re(Qexp z)≫1, więc osłona zawiera dosłowną sumę n≥2. To druga kontrola lewego dojścia; nie zastępuje pełnego (20.4), wysokich pionów ani dowodu dla fizycznego wyznacznika.
+
+**S03/R:** niezależna karta [79/64,5/4] z wagą 10 przywraca ten odcinek; [weryfikator](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f3ca5c44ee66dda5ce66e5c4e62fc4a7837ebaac/papers/alpha-publication-plan/audit/certificates/verify_s03_b60_mixed_79_64.py). Karty z kryterium 25/4 nadal niezaliczone.
