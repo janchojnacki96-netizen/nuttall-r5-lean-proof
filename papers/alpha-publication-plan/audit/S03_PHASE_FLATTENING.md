@@ -135,3 +135,9 @@ Odtworzenie: `python3 certificates/verify_s03_signed_gamma_23_16.py`, commit `6c
 ### Próba przedłużenia od 11/8: geometria zamknięta, norma otwarta
 
 Dla t∈[11/8,23/16] osłona podpisanego B na dysku o środku 45/32 i promieniu .16 pozwala użyć promienia Cauchy’ego 14 w zmiennej z. Rouché z e^{(log X′)′(t)h}−1, przy |h|=.057, daje zweryfikowany zapas >.00316 i dokładną odwrotność |ξ|<.057. Suma przesunięć mieści się w |T−45/32|≤.14525. Na tej tubie |X″|>36313, a |L″−X″|<19364, więc L″ nie ma zer. Bezpośrednio odtworzono wymierne porównania: G<3.7 dałoby ||R||_*<.688<log 2; dotychczas nie ma pełnej osłony G. Sam podpisany model do stopnia 40 daje kandydacki koszt 3.23721, nie obejmuje ogona oraz błędu pełnej theta. Znaków poniżej 23/16 nie zaliczono na podstawie tej próby.
+
+### Domknięcie od 11/8 przy modelu Gamma stopnia 50
+
+Na poprzedniej tubie (środek 45/32, promień 581/4000) podpisany rozwój G₅₀ do stopnia 160 daje <3.237210, a osłona zewnętrzna |G₅₀|<32000 na promieniu 4/25 daje ogon <.059960. Na tym zewnętrznym dysku |B−B₅₀|<10⁻¹¹: lokalny ogon Q po stopniu 50 liczymy do Y=275 przy |Q|<700 na |w|=.4; dla dalszej części użyto osłony (1+1.003Y/725)² exp(.09Y). Cauchy na różnicy log(B/B₅₀) z marginesem 59/4000 daje poprawkę pełnego G <.000006. Wraz z poprzednią geometrią z promieniem 14 otrzymujemy |G|<3.3 i błąd macierzowy <.85. Wszystkie 100 podpisanych wyznaczników pełnej theta po 120 całkowaniach jest więc ściśle dodatnich już na **[11/8,∞)**. Niższe luki pozostają.
+
+Odtworzony skrypt `certificates/verify_s03_gamma50_11_8.py`, commit `220f595a1df8a9d9e40607f99fde03fa9b57ddcb`, SHA-256 `a1c5b0ef49cac416fdfce222345f4eda642d946f75b58f50e1091d822f8a0a40`. Korzysta z jawnych wcześniejszych lematów reprezentacji Gamma i odwrotności, nie jest samodzielnym dowodem analitycznym.
