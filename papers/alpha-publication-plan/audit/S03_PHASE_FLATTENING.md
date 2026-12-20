@@ -1,7 +1,7 @@
 # S03/R: znak pełnej theta od t=2 przez wyprostowanie fazy
 
 
-> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 deklarowane od 67/64 oparte na wadze 25/4 jest **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Niezależna osłona z wagą 10 pozostaje w mocy; oddzielne weryfikatory do t≥3943/3200 opisano na końcu. Dolny świadek dla m=119 pozostaje bez zmian. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
+> **Aktualizacja audytu (21 XII, 00:57 CET).** Poprawione karty z podpisaną macierzą i dokładnymi wagami dają ciągłe pokrycie od **9/8**. Poprzednich deklaracji poniżej 9/8 opartych na wadze 25/4 nadal nie zaliczamy. Dolny świadek 119 bez zmian; dokładne minimum 120 pozostaje otwarte.
 
 Dla α=3/2, m=120 oraz każdego t w [2,277/128] wykazujemy ścisły właściwy znak wszystkich wiodących wyznaczników rozmiarów 1–100. Jest to jeden zwarty przedział, bez siatki w t. W połączeniu z wcześniejszym certyfikatem [551/256,∞) daje to wszystkie t≥2. Nie obejmuje to całego [0,2) i nie rozstrzyga dokładnego minimum.
 
@@ -290,3 +290,12 @@ Wszystkie ścisłe znaki rozmiarów 1–100 pełnej theta (α=3/2, m=120) potwie
 Punktowe macierze w 2269/2000, 37/32 i 47/40 używają dokładnego Lagrange’a, podpisanego logarytmu mieszanego i wymiernej osłony reszty równania Eulera dla wykładnika. Poprawność obu bloków parzystości z uwzględnieniem perturbacji całej macierzy wystarcza do bezwładności wiodących prefiksów: blok nieparzysty po odjęciu dopełnienia Schura pozostaje ujemny. Sprawdzone transporty: [9/8,143/125] koszt <.402 i margines >.523; [183/160,187/160] koszt <.528 i margines >.594; [93/80,19/16] koszt <.294 i margines >.650. Nakładki mają szerokość 1/4000 i 1/160.
 
 Promień holomorficzności G= (log L″)″ wynoszący 3/25 stosujemy **tylko do rzeczywistego przesunięcia środka t**. Funkcja `gshift` domyka współczynniki stopni 0..198: dla współczynnika j powyżej ostatniego znanego k=N−1 osłona ma początek M_G·binom(N,j)(a/R_G)^(N−j)(r/R_G)^j, a iloraz kolejnych składników jest ograniczony przez (a/R_G)(N+1)/(N+1−j)<1. Następnie r=2H tylko waży **skończoną** listę. Ponieważ ξ nie ma wyrazu stałego, po podstawieniu wyrazy stopnia większego niż 198 nie wnoszą nic do ilorazu przez (Z^100,W^100). Nie potrzebujemy dostępu do G na pełnym dysku a+2H. W tym ilorazie transport to dokładne mnożenie K_t = K_c exp(R_t−R_c) generatorów, a dla monomianu p,q operator S_p K_c S_q^T. Użyte maksimum norm przesunięć przy p,q≥2 to 9702/10000; żadna osłona z wagą mniejszą niż 10 nie jest używana.
+
+
+## Domknięcie luki [19/16,3943/3200], 21 XII 00:57 CET
+
+**Ciągłe pokrycie wszystkich właściwych znaków j≤100 po 120 całkowaniach pełnej theta przy α=3/2 zaczyna się teraz od t=9/8.** Połączono poprawiony przedział [9/8,19/16], rozszerzoną kartę środka 47/40 z półpromieniem czasu 1/50 ([231/200,239/200]), nową kartę środka 97/80 z półpromieniem 1/50 ([477/400,493/400]) i uprzednio ścisły ogon od 3943/3200. Przecięcie z ogonem ma szerokość 1/3200. Nie przywracamy dawnych kart poniżej 9/8 i nie potwierdzamy jeszcze minimum 120.
+
+Na pierwszej karcie zachowano podpisane osłony macierzy ze środka 47/40 z marginesem >.650; rozszerzenie ma koszt transportu <.637. Na drugiej karcie wykonano wymierną translację wejścia z tych samych 1024 współczynników Cauchy'ego o dokładne 3/80 i zmniejszono promień referencyjny z 7/50 do 41/400. Zachowano 720 współczynników (716 dla G); ograniczenie całego ogona translacji wykorzystuje iloraz kolejnych wyrazów <1 we wszystkich potrzebnych stopniach. Środek 97/80 przeszedł kontrolę obu parzystości (margines >.746). Przy H=.084 dowiedziony promień odwrotności jest <.081746, a koszt transportu <.309. Oba przedziały są ciągłe i nie są siatką próbek w t.
+
+[Pakiet łączący](certificates/s03_signed_bridge_9_8.zip), commit `c5da9301e279a46b3f8239ce78f434aa22f8c86f`, SHA256 `457d0546c6c3cfff852b4cf8797dfbce711f7a5c46f8236886bf858ea20a1d48`. Rozpakować i uruchomić `python3 -I -B replay_bridge.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Pakiet sprawdza SHA256 starej paczki, odtwarza przesunięte jety z danych, sprawdza podpisane macierze i wszystkie ścisłe nakładki. Czyste odtworzenie przeszło z kodem 0 bez kompilacji.
