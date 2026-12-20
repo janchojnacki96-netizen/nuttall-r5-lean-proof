@@ -1,5 +1,8 @@
 # Audyt teorii alfa · rejestr
 
+
+> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 od 67/64, i wcześniejsze rozszerzenia rozpoczynające się poniżej 5/4, są **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Niezależna osłona z wagą 10 od 5/4 pozostaje w mocy, tak samo osobny dolny świadek dla m=119. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
+
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
 **Stan 18 grudnia, 18:34 CET: 17/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04 zamknięty matematycznie: rzeczywisty mianownik, pełna reszta i oba znaki dla tego samego rzędu, następnie obie strony asymptotyki. Nie jest to wynik Lean. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
@@ -354,6 +357,6 @@ S03: dla [35/32,9/8] nowa propozycja wykorzystuje kwadraturę Poissona i węższ
 
 **20 XII, 21:50 CET (22/42):** S03: ścisły certyfikat pełnej theta w karcie [69/64,35/32]; ciągłe pokrycie wszystkich 100 znaków po 120 całkowaniach zaczyna się od **69/64 = 1,078125**. [Kod i osłony](S03_PHASE_FLATTENING.md#karta-6964-3532--certyfikat-pełnego-szeregu). Nadal brak znaku na całej półosi, więc 120 nie jest ustalonym minimum. T06: sprawdzono warunkowy przypadek 0<lim δ/ε<∞; bez domknięcia niezależnych wejść macierzowych.
 
-**20 XII, 23:10 CET (22/42):** S03: pełna theta po 120 całkowaniach ma właściwe znaki dla wszystkich 100 wyznaczników od **67/64 = 1,046875** do nieskończoności. [Zweryfikowana karta](S03_PHASE_FLATTENING.md#karta-6764-6964--potwierdzona-niezależnie). Minimum 120 nadal otwarte. T06: wyodrębniono zakres 1/log q ≪ δ ≪ ε, którego nie pokrywa (36.1); pełne oszacowanie (31.2) pozostaje do audytu.
+**Poprzedni wpis (23:10 CET, wniosek znakowy wycofany):** S03: pełna theta po 120 całkowaniach ma właściwe znaki dla wszystkich 100 wyznaczników od **67/64 = 1,046875** do nieskończoności. [Zweryfikowana karta](S03_PHASE_FLATTENING.md#karta-6764-6964--potwierdzona-niezależnie). Minimum 120 nadal otwarte. T06: wyodrębniono zakres 1/log q ≪ δ ≪ ε, którego nie pokrywa (36.1); pełne oszacowanie (31.2) pozostaje do audytu.
 
 **20 XII, 22:30 CET (22/42):** S03: znaki wszystkich 100 wyznaczników dla pełnej theta po 120 całkowaniach potwierdzone ciągle od **137/128 = 1,0703125** do nieskończoności. [Certyfikat nowego przedziału](S03_PHASE_FLATTENING.md#karta-137128-6964--węższe-odtworzenie-glfft). Ścisły świadek dla 119 pozostaje, ale minimum 120 nadal wymaga wykazania znaków na całej półosi. T06: oddzielono degenerację konturu gamma od stałego zapasu konturu fizycznego przy dodatniej granicy ε; nie jest to nowe rozstrzygnięcie całej tezy.
