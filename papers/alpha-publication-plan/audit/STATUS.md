@@ -1,7 +1,7 @@
 # Audyt teorii alfa · rejestr
 
 
-> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 od 67/64, i wcześniejsze rozszerzenia rozpoczynające się poniżej 5/4, są **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Niezależna osłona z wagą 10 od 5/4 pozostaje w mocy, tak samo osobny dolny świadek dla m=119. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
+> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 od 67/64 oparte na wadze 25/4 jest **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Aktualne ciągłe pokrycie z poprawną wagą 10 zaczyna się od **79/64**; niższe karty pozostają do naprawy. Dolny świadek dla m=119 jest bez zmian. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
