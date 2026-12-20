@@ -58,3 +58,30 @@ Na wewnętrznym dysku |q|>130000, |q′|>1050000, |q″|>9000000, |a|<.033 i Re 
 Odwrócenie G_t na |u|≤1/140: względny błąd liniowy po całkowaniu po odcinku jest ≤(e^(11/140)−1)/(11/140)−1<1/20. Na brzegu mamy (3200/140)·19/20>20, więc Rouché daje |χ|<1/140 na |z|≤20. W szczególności oba przesunięcia sumują się do modułu <1/70<3/200. Dwie całki D₁ i jedna podwójna D₂ dają |log A|≤47/12250. Stąd |exp R−1|<15/4. W teście macierzowym bierzemy dodatnie wagi w_i=50+i: indywidualne maksima z zaokrąglaniem w górę są <.250889 i <.257577; oba <13/50, więc ważona osłona <39/40. Dla macierzy symetrycznej podobieństwo diagonalne i norma wierszowa ograniczają wartości własne, zatem wnioski o ścisłej określoności bloków i dopełnieniu Schura są takie same jak poprzednio. Nie jest to liniowa baza wielomianów Hermite’a z generatorem exp(−zw)B(z+w); nieokreśloność jej bloku w modelu nie jest kontrprzykładem dla tej nieliniowej kongruencji.
 
 **Wynik:** wszystkie rzędy 1–100 mają właściwe ścisłe znaki na [31/16,∞) po połączeniu z §3 i wcześniejszym ogonem. Nadal nie obejmuje to wszystkich niższych t. Odtwarzalny skrypt `certificates/verify_s03_phase_flattening_31_16.py`, commit `87ce4735d47b1ecbdf9d544a8120ef3bbf8a6536`, SHA-256 `9ad306c063be00247702bf3718f915192d01ef0370ad9081c47bff9404c12b54`; komunikat `ALL STRICT TESTS PASSED`. Stan audytu 22/42.
+
+## 5. Przedział [15/8,31/16]: cała norma zamiast ważenia bloków
+
+Zachowujemy nieliniową χ i dokładną kongruencję z §3. Tym razem przesuwamy zmienną całkowania osobno w każdym składniku, co upraszcza ścisłą kontrolę amplitudy na mniejszym t. Dla s w dysku |s−t|≤1/16 wokół t∈[15/8,31/16] niech x_n=n²X(s), λ_n=6√s x_n. W podstawieniu η=X_n(v)−x_n zdefiniujmy z=η/x_n, a_n=Log(1+z)/(4s^(3/2)), W_n=λ_n[(Log((x_n+η)/πn²)/4)^(2/3)−s]. Wówczas na rzeczywistej osi i przez analityczne przedłużenie
+```
+g(s)=Σ_{n≥1} (f_n(s)/λ_n(s)^120) A_n(s),
+A_n=E[(W_n(Y)/Y)^119 C_n(Y)],
+C_n=(1+a_n)^(-1/3)(1+z)^(1/4)(1+2η/(2x_n−3)).
+```
+Reprezentacja jest dokładna. Na dysku |X(s)|>50000, |arg X(s)|<.54, |s^(3/2)|>12/5: dla t=15/8 mamy X(t)>90000, a liniowa droga w dysku daje zmianę 4s^(3/2) najwyżej 17/32, bo |6√s|<8.5. Sektorowy argument z §4 daje Re a_n≥0 na całej półosi η (argument 1/(4s^(3/2)) powiększa kąt o mniej niż .06 radiana). Dlatego |W_n′|≤1 i |W_n/Y|≤1. Ponadto |W_n′−1|≤(1+1/(12|s^(3/2)|))r dla r=η/|x_n| z różnicy dwóch czynników i z |Log(1+z)|≤r. Całkowanie od 0 do η poprawia ten współczynnik o czynnik 2, więc |W_n/η−1|≤.52r. Analogicznie |C_n|≤(1+r)² i |C_n−1|≤1.3r(1+r)²: odjęcie iloczynu trzy razy i pochodne na odcinkach dają kolejno koszty .035r, .25r i 1.0001r, z pozostałymi czynnikami ≤(1+r)². W pierwszej ocenie korzystamy z |1+2η/(2x_n−3)|≤1+1.0001r≤(1+r)^(7/4). Stąd koszt całego integrandu dominującej wagi względem 1 jest ≤64r(1+r)² (119·.52+1.3<64). Dominacja wielomianowa daje holomorficzność wszystkich całek A_n, a integracja dokładnych momentów Gamma daje |A₁−1|<31/200. Z kolei |A_n|≤E(1+Y/50000)²<1.01, iloraz prefaktorów dla n≥2 zawiera n^(−240) oraz wykładnik exp[−(n²−1)X], z Re X>42500. Po bezwzględnym zsumowaniu całego ogona jego koszt jest <1/1000. Wniosek: |A−1|<1/6 dla A=g/(f₁/λ₁^120), na całym dysku.
+
+W L=X+471s^(3/2)+60 log s−log[(1−3/(2X))A]+const. obie składowe ostatniego logarytmu razem mają moduł <1/5, ponieważ |log A|≤1/6+(1/6)²/[2(1−1/6)] i |log(1−3/(2X))|<1/30000. To pozwala użyć Cauchy’ego z promieniem 1/32 na mniejszym dysku |s−t|≤1/32 **łącznie** dla obu składników logarytmicznych. Przy q=6√s, |X|>68000, 8.14<|q|<8.42, |q′|<2.23, |q″|<.61 na tym dysku, skrypt sprawdza granice |L′−X′|<1050, |L″−X″|<700 i |L‴−X‴|<40100. Dla H=log(L″/L′) i B=log L′ otrzymujemy |H′|<2/5, |B″|<4. Jawne przesłanki algebraiczne tych testów to X′=Xq, X″=X(q²+q′), X‴=X(q³+3qq′+q″), |q q′|=18,
+`(log (X″/X′))′=(q q′+q″−(q′)²/q)/(q²+q′)`
+i `(log X′)″=q′+q″/q−(q′/q)²`. Przejście do L wykorzystuje w mianownikach |X′|−1050 i |X″|−700, nie same |X′| i |X″|.
+
+Na osi rzeczywistej L′>0 i L″>2400² z X(t)>90000, q²=36t i q′>0. Na |h|≤3/200 iloraz |L″(t+h)/L′(t)|<12, używając |X(t+h)/X(t)|<exp(51/400)<57/50, |q|<8.5, |q′|<2.23, przy t rzeczywistym q(t)>8.21. Po podwójnym całkowaniu Taylorowskim i Rouché, 30/[(3/200)2400]+6(3/200)<1 wystarcza, by otrzymać |χ|<3/200 na promieniu 30. Oba przesunięcia pozostają w dysku wewnętrznym, bo 2·3/200<1/32.
+
+Dla u=χ(z), v=χ(w) zastosujmy dokładną tożsamość
+```
+log(1+U)=H(t+u+v)−H(t)+B(t+u+v)−B(t+u)−B(t+v)+B(t),
+∂_z∂_w R=−U,   U(0,0)=0.
+```
+Na polidysku promienia 30 wychodzi |log(1+U)|≤.0129 oraz |U|<.013. W normie współczynnikowej Σ |R_pq|10^(p+q), podwójne całkowanie Cauchy’ego daje
+`||R||_* ≤100·.013 ((3 log(3/2))²−1)<.63`.
+Odejmowane 1 odpowiada dokładnie zerowemu U(0,0). Dla pojedynczego monomianu z^p w^q po pomnożeniu przez exp(−zw), macierz współczynników z normalizacją √(i!j!) jest ważonym przesunięciem: ma co najwyżej jedno niezerowe wejście na wiersz i kolumnę, wartości w module √((r+p)!(r+q)!)/r!≤100^((p+q)/2) dla i,j<100. Submultiplikatywność normy współczynnikowej i rozwinięcie wykładnika dają zatem ||K−J||₂≤exp(||R||_*)−1<.9. Cała symetryczna macierz, wraz z blokiem mieszanym, ma właściwą bezwładność przez homotopię J+s(K−J); ta sama osłona działa dla każdego wiodącego prefiksu.
+
+**Wynik:** po połączeniu z §4 wszystkie rzędy 1–100 mają właściwy ścisły znak dla t≥15/8=1,875. Nie oznacza to jeszcze minimum 120 dla całej półosi. Lokalny skrypt `certificates/verify_s03_phase_flattening_15_8.py`, commit `3aebaf508717c54e7495eda34791f1e26dca5d1d`, SHA-256 `f9d3f76ece3cf2b35203021bf693a0a4d2ed15f78be915093893e82c6e7ae890`; dwa oczekiwane komunikaty `ALL_RATIONAL_CONSTANT_CHECKS_PASS` i `UNIFORM_OPERATOR_ERROR_LT_9_OVER_10`.
