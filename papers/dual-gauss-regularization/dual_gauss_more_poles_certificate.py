@@ -51,7 +51,7 @@ def verify_segment(x,left,right,target):
             if f.b>worst:worst=f.b
         else:
             assert depth<28,(l,h,f)
-            mid=(l+h)/2;todo.append((l,mid,depth+1));todo.append((mid,h,depth+1))
+            mid=(l+h)/2;todo.append((mid,h,depth+1));todo.append((l,mid,depth+1))
     return n,dep,worst
 old=phase3(x,R(6,5))
 assert old.a>R(8,1000)
