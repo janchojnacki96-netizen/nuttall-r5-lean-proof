@@ -1,7 +1,7 @@
 # S03/R: znak pełnej theta od t=2 przez wyprostowanie fazy
 
 
-> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 deklarowane od 67/64 oparte na wadze 25/4 jest **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Niezależna osłona z wagą 10 pozostaje w mocy; oddzielny weryfikator dla [79/64,5/4] jest opisany na końcu. Dolny świadek dla m=119 pozostaje bez zmian. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
+> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 deklarowane od 67/64 oparte na wadze 25/4 jest **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Niezależna osłona z wagą 10 pozostaje w mocy; oddzielne weryfikatory do t≥3943/3200 opisano na końcu. Dolny świadek dla m=119 pozostaje bez zmian. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
 
 Dla α=3/2, m=120 oraz każdego t w [2,277/128] wykazujemy ścisły właściwy znak wszystkich wiodących wyznaczników rozmiarów 1–100. Jest to jeden zwarty przedział, bez siatki w t. W połączeniu z wcześniejszym certyfikatem [551/256,∞) daje to wszystkie t≥2. Nie obejmuje to całego [0,2) i nie rozstrzyga dokładnego minimum.
 
@@ -262,4 +262,11 @@ Dalsza naprawa: użyć rzeczywistej normy skończonej macierzy z dokładnymi wsp
 
 Odzyskano niezależną wersję weryfikatora B₆₀ (bez wagi 25/4) dla środka 159/128, A=1/128. W tym wariancie inwersja w wadze 10 daje obraz <.066656 przy H=.067, Lipschitz <.025228, a mieszany D <1/50. Dokładne wagi przesunięć są ≤10^(p+q); wobec ||R||≤25(exp(D)−1)<25/49 wynikający błąd operatorowy jest <.7. Daje to wszystkie właściwe znaki j≤100 i przy połączeniu z dotychczasową częścią t≥5/4 pokrycie **t≥79/64**. Nie odzyskuje żadnej z kart z błędną wagą 25/4.
 
-[Kod](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f3ca5c44ee66dda5ce66e5c4e62fc4a7837ebaac/papers/alpha-publication-plan/audit/certificates/verify_s03_b60_mixed_79_64.py), SHA256 `5d57c99c7030b3c50a5e7cf6a4367ab2f636e29c2ab1cebe5b4e73f318d729ec`, uruchomienie `python3 -I -B verify_s03_b60_mixed_79_64.py`. Zapisany przebieg wszystkich etapów ma poprawne asercje; bieżące powtórzenie od zera rozpoczęto.
+[Kod](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f3ca5c44ee66dda5ce66e5c4e62fc4a7837ebaac/papers/alpha-publication-plan/audit/certificates/verify_s03_b60_mixed_79_64.py), SHA256 `5d57c99c7030b3c50a5e7cf6a4367ab2f636e29c2ab1cebe5b4e73f318d729ec`, uruchomienie `python3 -I -B verify_s03_b60_mixed_79_64.py`. Samodzielne powtórzenie od zera przeszło z kodem 0.
+
+
+## Rozszerzona karta B₆₀, waga 10
+
+Ta sama osłona Gamma na dysku promienia 3/20 o środku 159/128. Przy A=1/100, H=17/250 i wadze 10, odtworzona norma mieszana D<1/40 (uzyskano <.020515), promień obrazu <.067353<H i stała Lipschitza <.026584. W macierzy 100×100 wagi przesunięć są ≤10^(p+q). Podwójne całkowanie daje ||R||≤25(exp(D)−1)<25/39; walidacja wymierna sprawdza exp(25/39)<2. Zatem ||K−J||<1 zachowuje wszystkie ścisłe znaki na [3943/3200,4007/3200]; karta przecina potwierdzone t≥5/4. To daje ciągłe pokrycie **t≥3943/3200**. Nie oznacza dokładnego minimum 120.
+
+[Kod](certificates/verify_s03_b60_w10_3943_3200.py), commit `3020042d5d02c3e4b633b574e816b6aa469635b9`, SHA256 `d8bdec169d7942e014748687fd6a24a17c6d2963b9520402de69eabb7c891bfd`. Weryfikacja `python3 -I -B verify_s03_b60_w10_3943_3200.py` (wyłącznie biblioteka standardowa); samodzielny przebieg wszystkich etapów z kodem 0, przy utrzymanej wcześniejszej osłonie Gamma.
