@@ -26,3 +26,5 @@ Dokładne typy i zakresy zależności rozwinąć po odtworzeniu argumentów.
 
 - N04: dokładne przekształcenie pierwszej wagi i model I §§7–9, ale z promieniem i tłumieniem Tempo, perturbacja oddzielnie w d Re w>1. N03 + N04 dają dwustronną asymptotykę; N06 nadal potrzebuje tylko N03 i dyskretnego N05.
 - H04: dla ustalonego 0<α<1 zgłoszono samodzielny lemat dla małych rozmiarów p≤ηm, wystarczający do istnienia w tym zakresie po niezależnej kontroli. To nie jest osłona (34.2) ani cały zakres Tw. 1.
+
+- T06/R–A5, przypięcie `b14e321b874c944c2235fdbcf717af505e1e47cd`: w gałęzi pełnej theta α=5/4, p/q→1, δ log q→∞ i δ/ε→∞ dokładne momenty zachowują fizyczny początek x₀=0. Dla wysokiego pionu bezpośrednia osłona rzeczywistej transformaty |ℒ(a+iv)|≤C exp(qa) wraz z a=O(δ) i znormalizowaną fazą D≤−2δ log v+O(δ) daje całkowalny ogon O(q^C v^(−qδ)); V ustala się przed doborem skończonego łącznika. Na skończonej drodze koszt dojścia pochłania a/ε→∞. Przejście do niezerowości literalnego wyznacznika pozostaje zależne od geometrii XXI §2 i wejść macierzowych A1–A3. Nie jest to cały dowód (34.2); następna kontrola dotyczy ograniczonego δ/ε przy θ→1.
