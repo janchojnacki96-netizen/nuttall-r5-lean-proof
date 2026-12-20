@@ -1,7 +1,7 @@
 # Audyt teorii alfa · rejestr
 
 
-> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 od 67/64 oparte na wadze 25/4 jest **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Aktualne ciągłe pokrycie z poprawną wagą 10 zaczyna się od **79/64**; niższe karty pozostają do naprawy. Dolny świadek dla m=119 jest bez zmian. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
+> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 od 67/64 oparte na wadze 25/4 jest **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Aktualne ciągłe pokrycie z poprawną wagą 10 zaczyna się od **3943/3200 ≈ 1,23219**; niższe karty pozostają do naprawy. Dolny świadek dla m=119 jest bez zmian. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
@@ -360,3 +360,6 @@ S03: dla [35/32,9/8] nowa propozycja wykorzystuje kwadraturę Poissona i węższ
 **Poprzedni wpis (23:10 CET, wniosek znakowy wycofany):** S03: pełna theta po 120 całkowaniach ma właściwe znaki dla wszystkich 100 wyznaczników od **67/64 = 1,046875** do nieskończoności. [Zweryfikowana karta](S03_PHASE_FLATTENING.md#karta-6764-6964--potwierdzona-niezależnie). Minimum 120 nadal otwarte. T06: wyodrębniono zakres 1/log q ≪ δ ≪ ε, którego nie pokrywa (36.1); pełne oszacowanie (31.2) pozostaje do audytu.
 
 **20 XII, 22:30 CET (22/42):** S03: znaki wszystkich 100 wyznaczników dla pełnej theta po 120 całkowaniach potwierdzone ciągle od **137/128 = 1,0703125** do nieskończoności. [Certyfikat nowego przedziału](S03_PHASE_FLATTENING.md#karta-137128-6964--węższe-odtworzenie-glfft). Ścisły świadek dla 119 pozostaje, ale minimum 120 nadal wymaga wykazania znaków na całej półosi. T06: oddzielono degenerację konturu gamma od stałego zapasu konturu fizycznego przy dodatniej granicy ε; nie jest to nowe rozstrzygnięcie całej tezy.
+
+
+**S03/R, 21 XII, 00:10 CET:** certyfikat z wagą 10 rozszerza ciągłe pokrycie do t≥3943/3200. Poprzednie [79/64,5/4] odtworzono od zera (kod 0). Karty z wadą operatorową poniżej tego nowego progu nie zostały przywrócone. 22/42 bez zmian; minimum 120 nadal otwarte.
