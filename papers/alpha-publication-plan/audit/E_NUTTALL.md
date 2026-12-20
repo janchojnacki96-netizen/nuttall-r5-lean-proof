@@ -458,3 +458,19 @@ Parametry pozostają α=3/2, m=120 i 2≤t≤43/16. Schemat kongruencji i tożsa
 **Wynik:** majoranta normy wierszowej dla j=37, wraz z ogonami, jest <953/1000. Wszystkie wiodące minory dla 1≤j≤37 mają zatem właściwy ścisły znak na całym [2,43/16]. Dla 38 sama majoranta przekracza 1; to nie jest kontrprzykład. Bez zmiany pokrycia wszystkich j≤100 i bez zmiany liczby zweryfikowanych zadań (22/42).
 
 Certyfikat: commit `0ec54ab6c3257f704fb1e5500968351d4f9c65de`; SHA256 pliku `e00a72a5080da7eee1d83882cd1aead8ff37ee0620f34f2b535a0e76a73d34a3`.
+
+### S03/R — ważone bloki parzystości, bez kontroli bloku mieszanego
+
+Warunki są te same: α=3/2, pełna theta, 120 całkowań, 2≤t≤43/16. Zachowujemy dokładną skończoną kongruencję Laguerre’a–Hermite’a. Zmienia się kryterium znakowe: w symetrycznej macierzy K=J+E przestawiamy współrzędne w porządku parzyste–nieparzyste, tak że
+
+    K = [[I+E_ee, E_eo], [E_eo^T, -I+E_oo]].
+
+Dla obu ograniczeń E_ee i E_oo oddzielnie wystarczy dowolna dodatnia waga w z wagową normą wierszową <1. Jest to norma macierzy podobnej przez diag(w), więc ogranicza moduły wartości własnych. Symetria gwarantuje, że A=I+E_ee jest dodatnio określona, a D=−I+E_oo ujemnie określona. Dopełnienie Schura D−E_eo^T A^(−1)E_eo pozostaje ujemnie określone niezależnie od wielkości E_eo. Nie zerujemy w rachunku wpisów mieszanych; wystarczy, że nie potrzebują osłony. Te same własności przechodzą na wszystkie początkowe podmacierze, zatem znak wyznacznika jest (−1)^⌊j/2⌋=(−1)^{j(j−1)/2} dla każdego j w certyfikowanym zakresie.
+
+Macierz nieujemnych osłon B powstaje ze wzoru (H11′) opisanego wyżej, z dokładnym czynnikiem ν^(−k/2) ograniczonym wymiernie. W obu blokach k jest parzyste. U_ij=ceil(10²⁶ B_ij)+1 ogranicza 10²⁶|E_ij| od góry, łącznie z dwoma ogonami: rachunek sprawdza, że już nieważona osłona całej normy ogonów jest <10⁻²⁶, więc jest także osłoną pojedynczego wpisu. Iteracja całkowitoliczbowa jedynie proponuje dodatnią wagę. Końcowe nierówności U w < 10²⁶ w są sprawdzane na dokładnych ułamkach. Jeśli z kolei (U−2)w > 10²⁶ w w którymś bloku, to B ma w nim promień spektralny >1; to bariera konkretnej majoranty, nie zły znak rzeczywistego wyznacznika.
+
+Na nowym pomocniczym zakresie 0≤y≤2000 sprawdzamy od nowa stałe C_k i użyte przedziały parametrów. Osłony ogona gamma używają T=(1000/2718)^(2000−120)(2000/120)^120<10⁻⁶⁶⁰ oraz 2∑(11/10)^q+2(11/10)^p<10⁷; pochodne w zerze nie występują dla p≤118. Osłona całego szeregu n≥2 po całkowaniu przez części jest ≤64·2^p exp(−3x)<10⁻¹⁵⁰⁰. Po kongruencji i dzieleniu przez rzeczywiste F(0)>0.969, skrypt uwzględnia dodatnie skale x^{i/2}, współczynniki Hermite’a i zmianę stałej bazowej. Oddzielnie sprawdza, że łączny koszt jest mniejszy niż 10⁻²⁶; zaokrąglamy go w górę w każdym wpisie jeszcze przed ważeniem.
+
+**Wynik niezależnego odtworzenia:** j=56 przechodzi (górne osłony około 0.914270 dla parzystych i 0.966542 dla nieparzystych; porównanie z 1 jest wymierne). Pokrywa to wszystkie j≤56. Dla j=57 dolna osłona promienia spektralnego macierzy majorant bloku parzystego to około 1.020869. Nie rozstrzyga to znaku j=57. Cały przypadek j≤100 nadal otwarty, bez zmian w liczniku 22/42.
+
+Certyfikat: `certificates/verify_s03_hermite_parity56.py`, commit `5e003b5d74f5c0ecdcdad6c3ce3317849ba7d8fe`, SHA256 `17280647ba698465e32911225885a5da80f88bd1503de2781b4a4bde8831518a`. Uruchomienie Python 3 bez dodatkowych pakietów. Oczekiwane wiersze: `56 ... parity test True` i `57 ... parity test False`.
