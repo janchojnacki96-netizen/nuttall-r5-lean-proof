@@ -235,6 +235,14 @@ Kod: [verify_s03_69_64.py](https://github.com/janchojnacki96-netizen/nuttall-r5-
 
 ## Karta [137/128, 69/64] – węższe odtworzenie GL/FFT
 
-Dla pełnej theta, α=3/2, r=100, m=120, potwierdzono wszystkie j≤100 na [137/128,69/64]. Wraz z istniejącymi kartami daje to [137/128,∞). Szersza karta [67/64,69/64] nadal przechodzi niezależną kontrolę; nie zaliczamy zgłoszonego wyniku bez odtworzenia.
+Dla pełnej theta, α=3/2, r=100, m=120, potwierdzono wszystkie j≤100 na [137/128,69/64]. Wraz z istniejącymi kartami daje to [137/128,∞). Szerszą kartę [67/64,69/64] rozliczono niżej.
 
 Karta ma środek 275/256 i promień rzeczywisty 1/256. GL92 na 44 odcinkach do Y=880: błąd <6,15·10⁻³⁴, ogon Gamma <8,42·10⁻⁴¹; ogon theta <10⁻⁴³. Oba nawinięcia są zerowe i na brzegu |B|>4/5, |L″|>2700, |G|<10⁶. Przy H=.075 mieszana norma D z ogonem <.035464, dolna krzywizna lewego końca >11000. Promień obrazu <.074001, stała Lipschitza <.047661. [Kod](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/1ce69cd5d0892658861dd694cb7c7372995577d9/papers/alpha-publication-plan/audit/certificates/verify_s03_137_128.py), SHA256 `794fcc845f6c1c10602b1b5cc6a7a32c6132327bd614365adf4f822065e2594b`; wykonano wszystkie etapy na tych samych danych.
+
+## Karta [67/64, 69/64] – potwierdzona niezależnie
+
+Dla pełnej theta przy α=3/2, r=100, m=120 wszystkie właściwe znaki j≤100 są potwierdzone na tej domkniętej karcie. Z kartami sąsiednimi daje to **[67/64,∞)**; nie dowodzi minimum 120.
+
+Środek 17/16, promień rzeczywisty 1/64. GL100 na 50 odcinkach do Y=1000: błąd <4,59·10⁻⁴⁵, ogon Gamma <8,67·10⁻⁵⁵, ogon theta <10⁻⁶⁰. Oba nawinięcia są zerowe; ścisłe bramki na brzegu: |B|>1/3, |L″|>2300, |G|<7·10⁷. Osłonę odniesienia Y_ref przeprowadzono na osobnym dysku o promieniu 3/10. Norma mieszana <.046591, lewa krzywizna >10000, promień obrazu <.081772 przy H=.083, Lipschitz <.068891. Wszystkie etapy na zgodnych danych przeszły; oddzielny czysty replay pakietu trwa.
+
+[Kod](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/d4f4611bcd99af7389a1d65f9b94f0766639dbb2/papers/alpha-publication-plan/audit/certificates/verify_s03_67_64.py), SHA256 `fbdbaa41ef52993d28e165496f43849bde784a791415f9aaf6b8fb2e9769f67b`. Czysty replay poprzedniej karty [137/128,69/64] zakończył się kodem 0.
