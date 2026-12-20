@@ -131,3 +131,7 @@ Na dyskach 1/8 reszta B−B₂₅ ma moduł <10⁻⁸. Dla sektorów wystarczą 
 Z tą samą odwrotnością |ξ|<1/20 dla |z|≤16 norma reszty macierzowej jest <.277. Kongruencja z J działa dla każdego wiodącego bloku. Razem z §8 daje to **właściwe znaki wszystkich 100 wyznaczników na [23/16, ∞)**. Na niższych odcinkach nadal są luki; nie wynika z tego jeszcze, że 120 jest minimum na całej półosi.
 
 Odtworzenie: `python3 certificates/verify_s03_signed_gamma_23_16.py`, commit `6ce217fe956830a5060d76aab7a5fe4396cb698d`, SHA-256 `40a6e5ac9c39795c75465e7cdef9dd66d9624a9192ae7c1b83ea2a90903ed8a2`.
+
+### Próba przedłużenia od 11/8: geometria zamknięta, norma otwarta
+
+Dla t∈[11/8,23/16] osłona podpisanego B na dysku o środku 45/32 i promieniu .16 pozwala użyć promienia Cauchy’ego 14 w zmiennej z. Rouché z e^{(log X′)′(t)h}−1, przy |h|=.057, daje zweryfikowany zapas >.00316 i dokładną odwrotność |ξ|<.057. Suma przesunięć mieści się w |T−45/32|≤.14525. Na tej tubie |X″|>36313, a |L″−X″|<19364, więc L″ nie ma zer. Bezpośrednio odtworzono wymierne porównania: G<3.7 dałoby ||R||_*<.688<log 2; dotychczas nie ma pełnej osłony G. Sam podpisany model do stopnia 40 daje kandydacki koszt 3.23721, nie obejmuje ogona oraz błędu pełnej theta. Znaków poniżej 23/16 nie zaliczono na podstawie tej próby.
