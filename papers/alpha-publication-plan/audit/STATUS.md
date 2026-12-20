@@ -284,9 +284,11 @@ Stan 22/42. Małe rangi T06 mają osobny łańcuch argumentu i pokrycie przy prz
 
 ### 20 XII — certyfikaty S03 i otwarte zależności
 
-**22/42 VERIFIED.** Dla pełnej theta z α=3/2, po 120 całkowaniach i dla j≤100, pełne potwierdzone pokrycie prawego końca to [3/2,∞), zgodnie z [dowodem i certyfikatami](S03_PHASE_FLATTENING.md). Osobno potwierdzono [0,9621/65536], [239/480,241/480] oraz [4091/4096,4101/4096]. Świadek ujemny dla 119 całkowań daje dolną granicę 120, ale luki w pokryciu nadal nie pozwalają orzec, że 120 jest minimum.
+**22/42 VERIFIED.** Dla pełnej theta z α=3/2, po 120 całkowaniach i dla j≤100, pełne potwierdzone pokrycie prawego końca to [23/16,∞), zgodnie z [dowodem i certyfikatami](S03_PHASE_FLATTENING.md). Osobno potwierdzono [0,9621/65536], [239/480,241/480] oraz [4091/4096,4101/4096]. Świadek ujemny dla 119 całkowań daje dolną granicę 120, ale luki w pokryciu nadal nie pozwalają orzec, że 120 jest minimum.
 
-- **S03/R:** potwierdzono [3/2,13/8] przez zresumowaną całkę Gamma i ścisłą kontrolę krzywizny log L″. Otwarte pozostają luki poniżej 3/2.
+- **S03/R:** w [23/16,3/2] odtworzono G<3 dla podpisanego ilorazu, dzięki czemu prawy przedział zaczyna się już od 23/16. Na wspólnym dysku |T−45/32|≤4/25 dla próby od 11/8 rachunek podpisany daje |B−1|<.853 ([skrypt](certificates/verify_s03_signed_b_11_8.py)); nie daje to jeszcze geometrii odwrotności ani znaków dla j≤100 poniżej 23/16.
 - **T06/R (częściowe):** w przejściu d=1−p/q↓0 przy ε odseparowanym od zera sprawdzana jest degeneracja wyjścia gamma rzędu d. Próba zachowuje d·log q→∞ i zakłada jednolitą wcześniejszą geometrię konturu; nie pokrywa p=q ani całego (34.2).
 - **A01/R (warunkowe):** na jednym bloku f_- osłony fazy na czterech ścianach opierają się na wspólnej karcie lokalnej i małym ruchu siodła. Nie weryfikują całej karty ani ogólnych wielomianów.
 - **B01/R (warunkowe):** nadal potrzebny literalny łącznik dla konkurencyjnych bloków rosnących z r, z zachowaniem podpisanego kosztu.
+
+**Kontrola 20 XII, 09:10 CET:** T06: dla δ/ε→∞ i θ→1 odtworzono fizyczny początek x₀=0, wybór s₋=−h*/ε oraz stratę łącznika; wniosek macierzowy nadal korzysta z dokładnych osłon RHP. Ogólne (34.2) wymaga wspólnego rozliczenia granic przy ograniczonym δ/ε. A01: brak osobliwości na lokalnej karcie nie wystarcza do jednostajnej osłony fazy czterech ścian, sprawdzamy tylko krzywą wymaganą przez CXX. Licznik 22/42 bez zmian.
