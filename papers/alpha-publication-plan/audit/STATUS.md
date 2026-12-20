@@ -1,7 +1,7 @@
 # Audyt teorii alfa · rejestr
 
 
-> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 od 67/64 oparte na wadze 25/4 jest **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Aktualne ciągłe pokrycie z poprawną wagą 10 zaczyna się od **3943/3200 ≈ 1,23219**; niższe karty pozostają do naprawy. Dolny świadek dla m=119 jest bez zmian. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
+> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 od 67/64 oparte na wadze 25/4 jest **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Aktualne ciągłe pokrycie z poprawną wagą 10 zaczyna się od **3943/3200 ≈ 1,23219**; poniżej potwierdzono osobny przedział [9/8,19/16], nadal z luką do ciągłego ogona. Dolny świadek dla m=119 jest bez zmian. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
@@ -366,3 +366,6 @@ S03: dla [35/32,9/8] nowa propozycja wykorzystuje kwadraturę Poissona i węższ
 
 
 **21 XII, 00:30 CET:** niezależny rachunek ze ścisłą osłoną macierzy potwierdza wszystkie 100 znaków także w pojedynczym punkcie t=37/32. Ciągłe pokrycie od 3943/3200 i 22/42 bez zmian. Uzupełnienie T06 przenosi lokalną konstrukcję Airy’ego pod opisanymi przesłankami, bez domknięcia pełnej macierzy.
+
+
+**21 XII, 00:50 CET:** potwierdzono osobną ciągłą kartę **[9/8,19/16]** dla wszystkich 100 znaków po 120 całkowaniach. Ponownie wykonano pełny rachunek wymierny na zarchiwizowanych jetach. Ciągły ogon nadal zaczyna się w 3943/3200, a pomiędzy nim i nową kartą pozostała luka. 22/42; minimum 120 nadal otwarte. W T06 sprawdzono fazę na skończonym fizycznym wyjściu. Most do pełnej macierzy działa przez względną aktualizację operatorową pod odnotowanymi wejściami; kotwica znaku i połączenia zakresów podlegają odrębnej kontroli.
