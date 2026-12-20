@@ -1,5 +1,8 @@
 # S03/R: znak pełnej theta od t=2 przez wyprostowanie fazy
 
+
+> **Korekta audytu (20 XII, 23:30 CET).** Pokrycie S03 od 67/64, i wcześniejsze rozszerzenia rozpoczynające się poniżej 5/4, są **warunkowe** do czasu naprawy końcowej osłony macierzy na kartach z wagą 25/4. Niezależna osłona z wagą 10 od 5/4 pozostaje w mocy, tak samo osobny dolny świadek dla m=119. Dawne wpisy poniżej dokumentują historię obliczeń, nie aktualny status dowodu.
+
 Dla α=3/2, m=120 oraz każdego t w [2,277/128] wykazujemy ścisły właściwy znak wszystkich wiodących wyznaczników rozmiarów 1–100. Jest to jeden zwarty przedział, bez siatki w t. W połączeniu z wcześniejszym certyfikatem [551/256,∞) daje to wszystkie t≥2. Nie obejmuje to całego [0,2) i nie rozstrzyga dokładnego minimum.
 
 ## 1. Pełna theta: dokładne przedłużenie przez podstawienie
@@ -246,3 +249,11 @@ Dla pełnej theta przy α=3/2, r=100, m=120 wszystkie właściwe znaki j≤100 s
 Środek 17/16, promień rzeczywisty 1/64. GL100 na 50 odcinkach do Y=1000: błąd <4,59·10⁻⁴⁵, ogon Gamma <8,67·10⁻⁵⁵, ogon theta <10⁻⁶⁰. Oba nawinięcia są zerowe; ścisłe bramki na brzegu: |B|>1/3, |L″|>2300, |G|<7·10⁷. Osłonę odniesienia Y_ref przeprowadzono na osobnym dysku o promieniu 3/10. Norma mieszana <.046591, lewa krzywizna >10000, promień obrazu <.081772 przy H=.083, Lipschitz <.068891. Wszystkie etapy na zgodnych danych przeszły; oddzielny czysty replay pakietu trwa.
 
 [Kod](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/d4f4611bcd99af7389a1d65f9b94f0766639dbb2/papers/alpha-publication-plan/audit/certificates/verify_s03_67_64.py), SHA256 `fbdbaa41ef52993d28e165496f43849bde784a791415f9aaf6b8fb2e9769f67b`. Czysty replay poprzedniej karty [137/128,69/64] zakończył się kodem 0.
+
+## Korekta: ostatni krok przejścia do macierzy, waga 25/4
+
+Po pomnożeniu monomianu z^p w^q przez exp(−zw), wpis o indeksach (k+p,k+q) ma moduł √((k+p)!(k+q)!)/k! po normalizacji. Dla p=q=2, k=97 jest to **9702**, większe niż (25/4)^4. Warunek j!≤W^(2j) dla pojedynczych współczynników nie dominuje więc operatora po splocie z exp(−zw). Konkretny kontrprzykład do użytej implikacji: U=−z²w²/2000 ma współczynnikową normę z wagą 25/4 mniejszą niż 1, ale macierz exp(−zw)(1+U) różni się od J w pozycji (99,99) o 9702/2000>1 i odwraca jej znak. To kontrprzykład do osłony, nie do znaku pełnej theta.
+
+Prawidłowa prosta osłona z wagą 10 wynika z ograniczenia każdego czynnika rosnącej silni przez 100 (§5). Obliczone jety, kontrole holomorficzności i osłony mieszane/inwersji w wadze 25/4 pozostają użytecznymi etapami pomocniczymi; nie wystarczają do oznaczenia znaku. Dla następnej karty [65/64,67/64] radialny sup i Rouché nie dają jeszcze wymaganej normy współczynnikowej, a samo przejście do niej z wagą 25/4 również nie rozwiązuje problemu macierzowego.
+
+Dalsza naprawa: użyć rzeczywistej normy skończonej macierzy z dokładnymi współczynnikami i prawidłowymi wagami przesunięć, albo odrębnej kontroli bloków. Nie zamieniamy powyższych testów na wnioski o minimalności.
