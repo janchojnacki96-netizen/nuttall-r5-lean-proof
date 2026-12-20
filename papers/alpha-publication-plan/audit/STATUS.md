@@ -277,3 +277,7 @@ Stan 22/42. Małe rangi T06 mają osobny łańcuch argumentu i pokrycie przy prz
 ### 20 XII, 00:50 CET
 
 22/42 VERIFIED. S03: znak rzędu 3 dla pełnej theta po 120 całkowaniach niezależnie potwierdzony na całej prawej luce [2,43/16]. Nie poszerza to pokrycia wszystkich 100 rang. B01, A01 i duże rangi T06 nadal otwarte.
+
+### 20 XII, 01:10 CET
+
+22/42 VERIFIED. S03: niezależnie potwierdzono także rząd 4 na [2,43/16]. Wyższe rzędy i pełne pokrycie dla j≤100 pozostają otwarte. B01: rozliczono modelowe kasowanie rzędu β przy jednym bloku brzegu, nie cały wyznacznik.

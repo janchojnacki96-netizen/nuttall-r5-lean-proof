@@ -60,3 +60,7 @@ Dla warunkowo kontrolowanego tego samego fizycznego jądra można przenieść os
 ## 20 XII, 00:50 CET — A01/R: lewy powrót
 
 Po narożnikach warunkowo sprawdzono powrót i przełączenie przy X_m na tych samych fizycznych łańcuchach. Przy ustalonych rzeczywistych parametrach i znanej osłonie tego samego fizycznego minoru, dysk położenia bloku nie psuje ujemnej fazy, bo składnik theta pozostaje O(exp(−γT)) na lewym fragmencie. Po funkcjonale koszt ≤exp(−D_B−cR+o(R)) jest absolutny. Nie wolno go utożsamiać z błędem względem centralnego działania na innych łącznikach; pełny iloraz pozostaje otwarty.
+
+## 20 XII, 01:10 CET — A01/R: pierwszy łącznik przy U_−
+
+Przy wspólnym ścisłym zapasie geometrii dla aktualizowanej rzeczywistej rodziny i warunkowej kontroli tego samego fizycznego M° otrzymano stratę absolutną exp(−D_B−cR+o(R)). Na skośnym ramieniu liniowe przesunięcie O(|t|/T) pochłania spadek kwadratowy, ale sam (122.4) nie gwarantuje wspólnego zapasu: zmiana λ rzędu 1/T może zmienić odpowiedni parametr o stałą. Względna osłona wynika tylko po oddzielnym porównaniu centralnego działania, np. gdy Re P_B≥−o(R). Następny nieobjęty fragment to podniesienie lewego centralnego ramienia do P+H.
