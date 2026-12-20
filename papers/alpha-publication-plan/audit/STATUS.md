@@ -363,3 +363,6 @@ S03: dla [35/32,9/8] nowa propozycja wykorzystuje kwadraturę Poissona i węższ
 
 
 **S03/R, 21 XII, 00:10 CET:** certyfikat z wagą 10 rozszerza ciągłe pokrycie do t≥3943/3200. Poprzednie [79/64,5/4] odtworzono od zera (kod 0). Karty z wadą operatorową poniżej tego nowego progu nie zostały przywrócone. 22/42 bez zmian; minimum 120 nadal otwarte.
+
+
+**21 XII, 00:30 CET:** niezależny rachunek ze ścisłą osłoną macierzy potwierdza wszystkie 100 znaków także w pojedynczym punkcie t=37/32. Ciągłe pokrycie od 3943/3200 i 22/42 bez zmian. Uzupełnienie T06 przenosi lokalną konstrukcję Airy’ego pod opisanymi przesłankami, bez domknięcia pełnej macierzy.
