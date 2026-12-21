@@ -29,9 +29,9 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| D02.01 | Zlokalizować G00–G08, Alfa III, IV, VI–X i notę o przekątnej. | [Źródła i braki](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0080571f813c4a554003e5388bfc67ecd71bff1b/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L408-L410); publiczne przypięcie nadal otwarte |
-| D02.02 | Przypisać stronę i wersję do każdej tezy G, S i N zależnej od materiału. | [Źródła i braki](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0080571f813c4a554003e5388bfc67ecd71bff1b/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L408-L410); publiczne przypięcie nadal otwarte |
-| D02.03 | Wskazać brak źródła albo osobno oznaczony dowód zastępczy. Zachować brak w ocenie oryginału. | [Źródła i braki](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0080571f813c4a554003e5388bfc67ecd71bff1b/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L408-L410); publiczne przypięcie nadal otwarte |
+| D02.01 | Zlokalizować G00–G08, Alfa III, IV, VI–X i notę o przekątnej. | [Źródła i braki](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0080571f813c4a554003e5388bfc67ecd71bff1b/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L408-L410); publiczne przypięcie nadal otwarte; PARTIAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L512-L514); także Alfa V w S01, brak publicznych oryginałów |
+| D02.02 | Przypisać stronę i wersję do każdej tezy G, S i N zależnej od materiału. | [Źródła i braki](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0080571f813c4a554003e5388bfc67ecd71bff1b/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L408-L410); publiczne przypięcie nadal otwarte; PARTIAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L512-L514); odsyłacze G03 i zakres przypięcia pozostałych |
+| D02.03 | Wskazać brak źródła albo osobno oznaczony dowód zastępczy. Zachować brak w ocenie oryginału. | [Źródła i braki](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0080571f813c4a554003e5388bfc67ecd71bff1b/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L408-L410); publiczne przypięcie nadal otwarte; **VERIFIED jako klasyfikacja dokumentacyjna** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L512-L514); nie oznacza dostępności oryginałów |
 
 ### D03
 
@@ -177,9 +177,9 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| H03.01 | Po H02 rozdzielić zakresy XXI §§2–4 i XXIV §5, w tym małe rozmiary oraz $\theta\to1$. | [B 56–63](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L56-L63) |
-| H03.02 | H1. Odtworzyć pochodne progu i kolejność doboru stałych w XXI §6. | — |
-| H03.03 | H2. Przenieść znak odniesienia, zachowując właściwe parametry testu. | — |
+| H03.01 | Po H02 rozdzielić zakresy XXI §§2–4 i XXIV §5, w tym małe rozmiary oraz $\theta\to1$. | [B 56–63](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L56-L63); CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L504-L506); rozdzielono zakresy i skalę θ→1 |
+| H03.02 | H1. Odtworzyć pochodne progu i kolejność doboru stałych w XXI §6. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L504-L506); pochodne i kolejność stałych przy jawnych wejściach modelowych. |
+| H03.03 | H2. Przenieść znak odniesienia, zachowując właściwe parametry testu. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L504-L506); osobno niezerowość i ciągły transport od kotwicy przy zgodnych parametrach. |
 | H03.04 | H3. W XXII (22.5)–(22.7) sprawdzić cztery węzły dla wspólnego czasu. Odnotować osobno każde użycie H3. | — |
 
 ### H04
@@ -313,11 +313,11 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| G03.01 | Z CCIV uzyskać dokładne zero przy $\alpha=1$. W XLIX rozdzielić $V=0$ i $V>0$, w tym granicę $1/2$. | — |
-| G03.02 | Z XXVI–XXXII i LXIII–LXVI odzyskać obie strony granicy 1 dla jednej wagi w podanej klasie. | — |
-| G03.03 | Sprawdzić XXV dla wielu wag oraz porównanie przy stałej dodatniej drugiej wadze. | — |
-| G03.04 | Dla potęgi niecałkowitej odtworzyć XXXIV i oba zakresy (41.1), łącznie z równością na progu. | — |
-| G03.05 | Wykazać zły znak rzędu 2 po każdym całkowaniu sumy dwóch zwykłych funkcji wykładniczych. | — |
+| G03.01 | Z CCIV uzyskać dokładne zero przy $\alpha=1$. W XLIX rozdzielić $V=0$ i $V>0$, w tym granicę $1/2$. | REVIEW · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L500-L502); zwarty zakres, bez przenoszenia na granice oraz bez zatwierdzenia obu tez w tym wierszu. |
+| G03.02 | Z XXVI–XXXII i LXIII–LXVI odzyskać obie strony granicy 1 dla jednej wagi w podanej klasie. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L500-L502); lokalna deformacja na zwartej karcie, otwarta globalna osłona przy granicach i zgodność macierzowa. |
+| G03.03 | Sprawdzić XXV dla wielu wag oraz porównanie przy stałej dodatniej drugiej wadze. | ŹRÓDŁO · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L512-L514); XXV przypięte, osobna analiza wielu wag wciąż konieczna. |
+| G03.04 | Dla potęgi niecałkowitej odtworzyć XXXIV i oba zakresy (41.1), łącznie z równością na progu. | ŹRÓDŁO · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L512-L514); XXXIV i XLI przypięte; bez nowego werdyktu matematycznego. |
+| G03.05 | Wykazać zły znak rzędu 2 po każdym całkowaniu sumy dwóch zwykłych funkcji wykładniczych. | **VERIFIED, oryginał** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L500-L502); kontrprzykład dla zwykłej sumy e⁻ᵗ+e⁻²ᵗ na każdym poziomie m. |
 
 ### G04
 
@@ -404,7 +404,7 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 | C03.02 | Wyprowadzić oba błędy i próg (237.4) bez użycia wniosku C6. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L496-L498); oba błędy i (237.4) po (236.1); dokładna globalna droga wciąż otwarta. |
 | C03.03 | Sprawdzić zakres $p<r-L_0$ i oddzielnie lewy koniec ostatniego pasa. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L496-L498); literalna osłona obejmuje także p=r−L₀. |
 | C03.04 | Dla $p<r$ w pasie zbadać pochodne 0–5. Dla $p=r$ sprawdzić model, dwa punkty i limit czterech porównań. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ffe061a42c1640aef13ab60621541484038e6ebb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L480-L482); po (231.1)–(231.2) i warunku rozdzielenia: do czterech porównań, nie algorytm rozpoznania zera. |
-| C03.05 | Dla $K=A_0=1$ odzyskać $L_0=30$, $D=60$. Pozostawić otwarte dokładne styki C4–C5. | — |
+| C03.05 | Dla $K=A_0=1$ odzyskać $L_0=30$, $D=60$. Pozostawić otwarte dokładne styki C4–C5. | **VERIFIED w zakresie interpretacji** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L508-L510); L₀=30, D=60 nie dostarczają Q_out, Q_in ani decyzji C4–C5. |
 
 ### Z01
 
