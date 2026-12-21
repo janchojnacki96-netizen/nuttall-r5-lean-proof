@@ -1,5 +1,8 @@
 # Audyt teorii alfa · rejestr
 
+> **Zakres od 21 XII, 06:59 CET:** ★ oznacza pominięte odtwarzanie lub sprawdzanie certyfikatu obliczeniowego. Kontynuujemy audyt założeń i logicznych implikacji. Jeżeli twierdzenie potrzebuje pominiętego certyfikatu, oznaczamy tę zależność jawnie; ★ nie oznacza ani dowodu, ani kontrprzykładu. Dotychczas odtworzone wyniki pozostają w rejestrze, bez rozszerzania ich zakresu. W szczególności S03 dla pełnej theta, α=3/2, r=100: pomijamy dalsze sprawdzanie przedziałowe dla minimum 120. Pozostałe skończone certyfikaty podlegają tej samej zasadzie.
+
+
 
 > **Bieżący wynik (21 XII, 02:10 CET).** Ścisłe ciągłe pokrycie S03 od **2167/2000 = 1,0835**. Dawne karty oparte na wadliwej wadze 25/4 nadal nie są zaliczone; minimum 120 pozostaje otwarte.
 
@@ -47,7 +50,7 @@
 | N06 · Pas asymptotyczny | E | C | VERIFIED |
 | S01 · Certyfikaty | E | C | VERIFIED |
 | S02 · Duże rzędy | E | C | CONDITIONAL |
-| S03 · Inne wykładniki | E | C | IN PROGRESS |
+| S03 · Inne wykładniki | E | C | IN PROGRESS (logika); ★ certyfikat minimum 120 |
 | E01 · Zgodność redakcyjna | Koordynator | – | IN PROGRESS |
 | E02 · Odtwarzalność | Koordynator | – | IN PROGRESS |
 | E03 · Ostateczna decyzja | Koordynator | – | OPEN |
