@@ -309,3 +309,7 @@ Górny świadek: [kod](https://github.com/janchojnacki96-netizen/nuttall-r5-lean
 ### 21 XII, 20:50 CET · spójność dokumentacji
 
 R01 nadal wymaga przypięcia środowiska i kompletu dolnego świadka. Dla S03.01 historyczny wynik (4,0) odnotowano, lecz należy przypisać oddzielne źródła obu minimów, bez oznaczania całego wyniku jako obliczeniowy na podstawie samego braku wpisu. Zachowano ★ dla S03.02–04 i dotychczasowe wyniki. Niczego nie uruchomiono. [kontrola 20:50](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/d32004081e93d24d800db48b80fe76bb67283bf8/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L636-L642)
+
+### 21 XII, 21:10 CET · S03.01
+
+Dwa świadectwa dla pary (dolny m=3, górny m=4) mają ★. Pierwszy brak pakietu: publiczny przypięty kod, dane lub generator, zależności i jedna komenda; samo wcześniejsze raportowane pokrycie nie jest pakietem. Dla pełnej theta droga przez źródłowe SR₄ jest analityczna, lecz potrzebuje dokładnego odsyłacza do twierdzenia dla Φ(√t). Nie wykonano obliczeń. [kontrola 21:10](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/fdb00112796c55ebdd29aed0b87f3c81561b3601/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L644-L650)
