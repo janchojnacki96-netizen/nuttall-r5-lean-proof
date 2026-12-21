@@ -532,3 +532,23 @@ Bibliografia publicznych oryginałów G03: [CCIV](https://github.com/janchojnack
 ### 21 XII, 16:50 CET · E02
 
 Skorygowano opis trzech zależności bez powtarzania rachunków. R01: dowód transferu a status obu świadectw archiwalnych to osobne informacje. C01: twierdzenia 2–3 analityczne, liczby z przykładów oparte na archiwum ★. S03.02: zarówno górna wystarczalność pełnej theta przy 120, jak i pary przy 201 pozostaje oznaczona osobno ★; archiwalne ujemne świadectwa przy 119 i 200 dają tylko odpowiednie dolne ograniczenia, a wycinek t=0 nie domyka żadnej pełnej półosi. E02.01/E02.04 (klasyfikacja) tylko częściowo rozliczone; nie odpalano ani nie otwierano certyfikatów w tej kontroli.
+
+### 21 XII, 17:10 CET · G03.01
+
+[CCIV](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/ALFA_CCIV.md#L5-L29): dla pojedynczego g(t)=exp(−a exp t), a>0, przy α=1 wynik jest dokładny: m_g(r)=0 dla każdego r. Niezależnie [XLIX](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/ALFA_XLIX.md#L246-L257): przy V=0 i liczbie nieusuniętych kopii h=0 też otrzymujemy minimum 0 dla każdego r, a gdy h>0, dokładne h dla dostatecznie dużych r. W XLIX wielomian operatorowy R, nie wyjściowy P, wyznacza węzły; niedodatnia całkowita wartość argumentu funkcji Gamma usuwa tylko jedną kopię, nawet przy wielokrotnym pierwiastku R. Przy V>0 rozliczono próg i dolny kierunek, ale dla górnej strony potrzebna jest pełna ścisła dodatniość w małym pasie j≤m+D₀ na całej półosi. Dokładne V=1/2 nie zamyka tej luki ani nie daje samo granicy m_f(r)/r→1/2.
+
+### 21 XII, 17:10 CET · H04
+
+[XXXIV](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/ALFA_XXXIV.md#L75-L114): (34.2) ma bezwarunkowo deklarowany szeroki zakres, ale w odtworzeniu pierwsze pozostające wejście to jednostajna osłona dokładnej amplitudy (31.2) na wspólnej skończonej drodze i w otoczeniu c_V a przy a→0, aL→∞. Rozdzielono negację tezy, tożsamość momentów oraz wejście macierzowe; odtwarzając XXXV stosujemy osłonę sumacyjną (35.3), która nie zastępuje wspólnej deformacji. Końcowe przejście przy (34.2) i F01: q≥max(q₀,2r,e^(2C_f),2) daje q−C_f q/log q≥q/2≥r, a więc wszystkie znaki i m≤2q; nie wymaga (35.2). To poprawna implikacja, nie bezwarunkowa weryfikacja H04.
+
+### 21 XII, 17:10 CET · G04.02
+
+[XLI](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/ALFA_XLI.md#L34-L75), [XXIII](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/ALFA_XXIII.md#L107-L149): rozliczono dokładne rozwinięcie Fredholma do rosnącego rzędu oraz krok od kontroli pełnej miary do (47.5), także przy kompensacji. Otwarte: dla jednej dokładnej macierzy i normalizacji dostarczyć wspólnie osłonę jądra na wszystkich parach punktów miary (także z argumentem na odrzuconej drodze) i wariację pełnego dopełnienia trzech okien. Nie wolno mieszać osłony po zmienionym odcięciu CCXXXV z dokładną macierzą XLI bez równości odpowiednich danych. Status warunkowy.
+
+### 21 XII, 17:10 CET · H03.04
+
+[XXII](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/ALFA_XXII.md#L24-L114): niezależna recenzja potwierdziła, że algebra (22.5) i lokalne dodatnie wpisy z H2 dają (22.3) bez H3. H3 wchodzi dopiero przy wykluczeniu zbyt odległych niższych poziomów rzeczywistego maksymalizatora, w przejściu do (22.7); jego wejście obejmuje potrzebną dziedzinę warunkowo, lecz nie jest tu dowiedzione. Rozliczono zależność, nie wszystkie osłony fizycznego znaku.
+
+### 21 XII, 17:10 CET · E02
+
+Indeks metadanych: oddzielono pakiety z samodzielną komendą i oczekiwanym wynikiem od raportów archiwalnych oraz od niekompletnych pakietów. XLIV §6 ma wpis z kodem, zależnościami i kryterium; częściowy pakiet S03 dla t=0, 13≤j≤40 ma podane metadane wyłącznie dla tej dziedziny. Oznaczenia ★ dla obu górnych przesłanek S03.02 są już w aktualnej mapie; uwaga o brakującym oznaczeniu pary dotyczyła wcześniejszej rewizji. Nie sprawdzano skryptów ani ich nie wykonywano.
