@@ -21,7 +21,7 @@
 | D01 · Rewizje | A | D | VERIFIED |
 | D02 · Brakujące źródła | A | D | IN PROGRESS |
 | D03 · Porównanie treści | A | D | VERIFIED |
-| R01 · Dokładnie jedno całkowanie | A | D | VERIFIED |
+| R01 · Dokładnie jedno całkowanie | A | D | VERIFIED — transfer; zależność od wcześniejszych świadectw archiwalnych ★ |
 | G01 · G05-E1 i E4 | A | D | VERIFIED |
 | G02 · G05-E2 | A | D | VERIFIED |
 | H01 · Transformata i kontur | B | E | VERIFIED |
@@ -39,7 +39,7 @@
 | T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | E (niezależna recenzja końcowa) | VERIFIED; pełna theta, oba kierunki (38.1), dla każdego ustalonego α z tego wiersza |
 | G03 · Jedna waga i sumy | C | B | CONDITIONAL |
 | G04 · Przejście krytyczne | C | B | IN PROGRESS |
-| C01 · Twierdzenia 2 i 3 | D | A | VERIFIED |
+| C01 · Twierdzenia 2 i 3 | D | A | VERIFIED — twierdzenia analityczne; liczbowe przykłady odrębnie, archiwum ★ |
 | C02 · Twierdzenie 4 | D | A | VERIFIED |
 | C03 · Redukcja C6 | D | A | CONDITIONAL |
 | Z01 · Zaokrąglanie z CCL | D | A | VERIFIED |
@@ -53,7 +53,7 @@
 | N06 · Pas asymptotyczny | E | C | VERIFIED |
 | S01 · Certyfikaty | E | C | VERIFIED |
 | S02 · Duże rzędy | E | C | CONDITIONAL |
-| S03 · Inne wykładniki | E | C | IN PROGRESS (logika); ★ certyfikat minimum 120 |
+| S03 · Inne wykładniki | E | C | IN PROGRESS (logika); ★ globalne górne świadectwa: pełna theta 120 i para 201 |
 | E01 · Zgodność redakcyjna | Koordynator | – | IN PROGRESS |
 | E02 · Odtwarzalność | Koordynator | – | IN PROGRESS |
 | E03 · Ostateczna decyzja | Koordynator | – | OPEN |
@@ -444,3 +444,7 @@ Aktualizacja tej samej kontroli: **41/162 z zapisem i 22/162 z VERIFIED**, nadal
 ### 21 XII, przebieg 16:30 CET — 71/163 kroków zweryfikowanych
 
 24/42 pakiety; 71/163 kroków zweryfikowanych w swoim zakresie i 102/163 z zapisem; 0/12 rozdziałów. [Mapa](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/a62e4971b8e7d036db51f4a58609c1e73598107d/papers/alpha-publication-plan/audit/MAPA_DOWODOW.md) i [recenzje](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ea9b936faea842efbc9c6f2db091b5b90d1453df/papers/alpha-publication-plan/audit/CROSS_REVIEW.md): zweryfikowano prosty kontrprzykład G03.05, interpretację stałych C03.05 i klasyfikację bibliograficzną D02.03. Nie zatwierdzono całej geometrii G03/H03 ani efektywnego progu C6. D02 nadal nie ma wszystkich publicznych oryginałów. Uruchomiono jedną zwykłą kontynuację toru C po dwóch niezapisanych zadaniach w dawnej rozmowie, do niezależnej pracy G04; na koniec wysyłki zaobserwowano zadania A (granica λ→1), B (H03.04), C (G04), D (dokładna droga CCXXXV) i E (zgodność dokumentacji ★). S01 nie rozliczano ponownie; bez certyfikacji i kompilacji.
+
+### 21 XII, przebieg 16:50 CET — 74/163 kroków zweryfikowanych
+
+24/42 pakiety; 74/163 kroków zweryfikowanych w swoim zakresie, 108/163 z zapisem, 0/12 rozdziałów. [Mapa](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/be56c09132b001354ccf6fe51a5ea1ef9af0ef5c/papers/alpha-publication-plan/audit/MAPA_DOWODOW.md) · [recenzje](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ca31d4fbddc9a7f8628bb4280986edc288b88cd5/papers/alpha-publication-plan/audit/CROSS_REVIEW.md). Przy G03.02 rozliczono zwarty szew na λ→1, a przy C03.02 centralną drogę CCXXXV; nie rozliczono tym samym pełnej macierzy i ogona. W G04 osobno zaakceptowano trzy kroki skalarne, nie oba znaki przy remisie. S03.02: osobne ★ dla wystarczalności pary na 201 oraz pełnej theta na 120. Wysłano pięć zadań: A G03.01, B H04, C G04.02, D niezależna H03.04, E indeks odtwarzalności. Żadnych certyfikacji ani kompilacji.
