@@ -1,5 +1,47 @@
 # Odtwarzalność
 
+## E02 · Kod dla czytelnika
+
+[Plan audytu](../Plan_audytu_Alfa.md) · [Mapa dowodów](MAPA_DOWODOW.md) · [Stan zadań](STATUS.md)
+
+**Zasada od 21 grudnia 2026 r.** Audytor czyta dowód i kod. Nie kompiluje, nie uruchamia programów weryfikujących, nie generuje danych ani nie odtwarza logów. Dotyczy to też małych prób, zwiększania precyzji, dzielenia komórek, innych rozmów, CI i zadań w tle. Na wynik nie czekamy. Po przekazaniu materiałów dalszy argument sprawdzamy przy jawnie oznaczonej przesłance ★.
+
+### Co przekazać do uruchomienia
+
+1. **Warunek.** Podaj ID kroku, dokładną nierówność, zakres indeksów, przedziały z końcami, założenia o ogonie i miejsce użycia. Uzasadnij matematycznie, dlaczego taki test wystarcza. Oddziel obliczenie poglądowe od ścisłego.
+2. **Źródła i dane.** W `audit/certificates/<ID>/` umieść kompletny kod obliczeniowy poza Lean, pliki wejściowe lub ich generator i README. Dla istniejącego pakietu użyj odsyłacza do jego wersji. Podaj rewizję źródła, sumy danych, nazwy zależności i wersje kompilatora lub interpretera. Użyj ścieżek względnych. Nie wymagaj prywatnych zasobów ani ręcznej edycji kodu.
+3. **Jedna komenda dla czytelnika.** Po zainstalowaniu podanych zależności jedno polecenie z katalogu głównego repozytorium ma przygotować potrzebne pliki, w razie potrzeby skompilować program i wykonać kontrolę. Dla kodu interpretowanego wystarcza uruchomienie skryptu. Dołącz plik budowania lub skrypt startowy, jeśli potrzeba kilku poleceń. Nie podłączaj go do CI. Dla pakietu sprawdzającego gotowe dane wyraźnie opisz, które dane przyjmuje bez ponownego wyprowadzenia.
+4. **Kryterium.** Określ oczekiwany zakres i komunikat, sposób zapisu raportu oraz rozróżnienie sukcesu, wykazanej sprzeczności i braku rozstrzygnięcia. Sukces wymaga pokrycia całego deklarowanego zakresu. Brak danych, błąd programu, przerwanie i przedział obejmujący zero przy teście ścisłego znaku nie dowodzą fałszu tezy. Nie zgłaszaj w takich przypadkach sukcesu.
+5. **Kontrola z lektury.** Porównaj kod z formułą źródłową, indeksami, precyzją, zaokrągleniami, osłoną błędu i kryteriami zakończenia. Odnotuj warunki zewnętrzne. Jeśli brakuje danych albo algorytmu, opisz konkretny brak i wróć do logiki. Nie zastępuj brakujących danych przykładowym wynikiem.
+
+### Wpis przy każdym nowym pakiecie
+
+~~~text
+★ ID i warunek | konsekwencje dla wskazanych twierdzeń
+Kod i dane | rewizja źródeł | sumy danych | zakres przyjmowany z zewnątrz
+Wymagania i wersje | jedna komenda z katalogu głównego dla czytelnika
+Oczekiwany rezultat | jak rozpoznać brak rozstrzygnięcia | miejsce raportu
+Stan przygotowania | pozostałe braki | ewentualny odsyłacz do archiwum
+~~~
+
+Wpisz **KOD PRZYGOTOWANY, NIEURUCHOMIONY** po skompletowaniu źródeł i instrukcji lub **NIEKOMPLETNY** z wykazem braków. **ARCHIWUM** oznacza wyłącznie wcześniej udokumentowany przebieg na konkretnej wersji. Tych oznaczeń nie wlicza się do wyniku matematycznego. Przy niezweryfikowanej przesłance pozostaw ★, także po dostarczeniu kodu.
+
+### Przykład istniejącego pakietu dla czytelnika
+
+[S03.02](MAPA_DOWODOW.md#s03) · [Opis matematyczny](certificates/s03_origin_j13_j40/README_PL.md) · [Skrypt](certificates/s03_origin_j13_j40/RUN.sh) · [Sumy plików](certificates/s03_origin_j13_j40/SHA256SUMS) · **ARCHIWUM**
+
+Dla pełnej thety, $\alpha=3/2$, $r=100$, $m=120$, tylko $t=0$ i $13\le j\le40$, skrypt sprawdza zapisane dane i znaki 28 wyznaczników. Czytelnik mający powłokę POSIX i Python 3 z biblioteką standardową może z katalogu głównego tej gałęzi wykonać
+
+~~~sh
+sh papers/alpha-publication-plan/audit/certificates/s03_origin_j13_j40/RUN.sh
+~~~
+
+Ten wariant sprawdza osłony i obliczenia całkowitoliczbowe na gotowych danych. Nie generuje ponownie przedziałów momentów. Zakres nie obejmuje pozostałych rzędów ani żadnego $t>0$. Wystarczalność poziomu 120 na całej półosi pozostaje ★. W ramach aktualizacji planu polecenia nie uruchamiano.
+
+## Archiwum wcześniejszych prac
+
+Poniższe zapisy dotyczą stanu w chwili ich sporządzania. Dawne polecenia i zapowiedzi ponownych obliczeń dokumentują historię projektu. Nie stanowią bieżącej kolejki zadań.
+
 Odczytano plan, instrukcję i źródła tekstowe. Nie uruchamiano Lean, Lake, importów, CI ani programów certyfikacyjnych. Wykaz poleceń poza Lean powstanie przed odtworzeniem każdego certyfikatu. Pliki z Biblioteki nie są publikowane ani linkowane w tym repozytorium; wyniki kontroli wersji i sumy zostaną uzupełnione po identyfikacji właściwych plików.
 
 ## E02 · Pierwsze odtworzenie istniejącego skryptu (18 grudnia 2026)

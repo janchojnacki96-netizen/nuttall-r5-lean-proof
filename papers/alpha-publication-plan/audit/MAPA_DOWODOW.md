@@ -1,0 +1,485 @@
+# Mapa dowodów i kontroli
+
+[Plan audytu](../Plan_audytu_Alfa.md) · [Stan zadań](STATUS.md) · [Źródła i zależności](DEPENDENCIES.md) · [Recenzje](CROSS_REVIEW.md) · [Kod do samodzielnego sprawdzenia](REPRODUCIBILITY.md)
+
+**Jak korzystać z mapy.** Wybierz ID z planu. Przeczytaj pełną tezę, założenia i kryterium odbioru w odpowiednim punkcie planu oraz wskazany fragment publikacji. Odszukaj dowód w przypiętych źródłach. Idź jego śladem, odnotowując każde użycie wcześniejszego lematu. Przy nowej implikacji dodaj podpunkt, np. `H04.02a`, bez zmiany numerów pozostałych kroków. Dla kilku tez w jednym pakiecie zachowaj osobne werdykty.
+
+**Jak czytać zapisy.** Odsyłacze do planu publikacji i dzienników pokazują stan z rewizji `dc68d67` PR #243 oraz oznaczone uzupełnienia. A–E oznaczają tory. Numery w linkach wskazują wiersze dokumentu. Dziennik może zawierać próbę, błąd lub starszy wynik. Znak „—” oznacza brak osobnego przypisania na poziomie kroku. Dotychczasowe decyzje pakietów pozostają w rejestrze. W pierwszej kolejności przypisz istniejące wyprowadzenia i recenzje, sprawdzając zgodność ich zakresu z tym krokiem.
+
+**Po kontroli** dopisz w ostatniej kolumnie werdykt i link do dokładnego wyprowadzenia w dzienniku. Tam zapisz źródło z SHA, przesłanki, otrzymany wynik, porównanie z oryginałem i niezależną recenzję. Gdy wniosek jest warunkowy, wskaż konkretną zależność. Przy poprawce zachowaj także miejsce pierwotnej luki. Gdy udaje się tylko inna droga, oceń ją osobno.
+
+**★ Obliczenia zostawiamy czytelnikowi.** Przy każdym takim kroku oceń logiczną redukcję do skończonego testu, dołącz kod i jedną komendę zgodnie z E02. Bez kompilacji, uruchamiania, szukania lepszych parametrów ani oczekiwania na wynik. Zachowaj dokładny zakres wcześniejszych wyników. Wiersze opisują cele kontroli. Sam wpis w mapie nie potwierdza tezy.
+
+W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W N03 i N04 symbol $L_r$ ma odrębną definicję z planu. W S03 para liczb oznacza kolejno minimum dla dwóch składników i minimum pełnej thety.
+
+## Źródła i podstawy
+
+### D01
+
+**Wersje odniesienia** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L1-L34) · [A 69–72](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L69-L72) · [Recenzja 54](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L54)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| D01.01 | Dla sześciu odesłań ustalić dokument, wersję i obiekt Git. | — |
+| D01.02 | Zestawić brzmienie tezy z przypiętą wersją, odnotować różnice. | — |
+
+### D02
+
+**Dostępność źródeł** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L699-L722) · [A 121–124](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L121-L124) · [Archiwum 75–80](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/REPRODUCIBILITY.md#L75-L80)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| D02.01 | Zlokalizować G00–G08, Alfa III, IV, VI–X i notę o przekątnej. | — |
+| D02.02 | Przypisać stronę i wersję do każdej tezy G, S i N zależnej od materiału. | — |
+| D02.03 | Wskazać brak źródła albo osobno oznaczony dowód zastępczy. Zachować brak w ocenie oryginału. | — |
+
+### D03
+
+**Porównanie deklaracji** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L626-L631) · [A 125–136](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L125-L136) · [Recenzja 98](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L98)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| D03.01 | Porównać W5 i ograniczenie liniowe z R01 i N01. | — |
+| D03.02 | Porównać LimitTwo oraz obie części deficytu z N02–N04. | — |
+| D03.03 | Wypisać różnice kwantyfikatorów, zakresu i siły znaku, wyłącznie z lektury. | — |
+
+### F01
+
+**Kryterium minimum** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L101-L145) · [A 46–56](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L46-L56) · [Recenzja 29](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L29)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| F01.01 | Z definicji przejść od węzłów do pochodnych przez zlewanie węzłów. | — |
+| F01.02 | Sprawdzić warunki powrotu do węzłów, szczególnie zera niższych wrońskianów. | — |
+| F01.03 | Uzasadnić przejście do brzegu i zachowanie znaków po całkowaniu. | — |
+| F01.04 | Oddzielić dowód wystarczalności poziomu od świadka wykluczającego poziom niższy. | — |
+
+### F02
+
+**Kongruencja i znak w ogonie** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L46-L99) · [A 57–62](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L57-L62) · [Recenzja 45](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L45)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| F02.01 | Odtworzyć zmianę zmiennej i dodatnie czynniki w kongruencji. | — |
+| F02.02 | Rozwinąć jety do stopnia $2r-2$ i granicę $e^{-uv}$. | — |
+| F02.03 | Sprawdzić przekątną $h^i/i!$, normę błędu i znak przy ustalonym $r$. | — |
+
+### F03
+
+**Momenty, wariancja i Toda** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L101-L133) · [A 63–68](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L63-L68) · [Recenzja 53](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L53)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| F03.01 | Wyprowadzić reprezentację momentową i czynniki silniowe. | — |
+| F03.02 | Dla $m\ge3$ odzyskać oba warianty testu wariancji rzędu 2. | — |
+| F03.03 | Sprawdzić ostatni moment przy $m=2r-1$ i pierwszy brak przy $2r-2$. | — |
+| F03.04 | Wyprowadzić tożsamość Tody bez dzielenia przez możliwe zero i porównać rzędy 1–3. | — |
+
+### R01
+
+**Dokładnie $m_\Phi(5)=1$** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L34-L67) · [A 81–84](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L81-L84) · [Recenzja 78](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L78)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| R01.01 | Znak $W_5(\Phi;0)<0$, kontrola ogona i przejście do wnętrza dają dolne ograniczenie. | — |
+| R01.02 | Podstawienie $x$, kongruencja i zakres 51 przedziałów wraz ze stykami dają przesłankę górną. | — |
+| R01.03 | F01 i zgodność definicji po obu stronach dają dokładne minimum. | — |
+
+## Nuttall i mapa
+
+### N01
+
+**Poziom $2r$** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L561-L594) · [E 55–62](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L55-L62) · [Recenzja 55](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L55)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| N01.01 | Sprawdzić klasę wag, wzrost i całkowalność dla pełnej thety. | — |
+| N01.02 | Odtworzyć przesunięcia, wzór Andréiefa i przypadek Schura dla $p=r$. | — |
+| N01.03 | Porównać zakres małych rzędów z początkiem argumentu analitycznego dla dużych rzędów. | [Archiwum 33–58](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/REPRODUCIBILITY.md#L33-L58) |
+| N01.04 | Zachować $T_{p,2r}(t)>0$ dla $p\le r$, $t\ge0$, następnie użyć F01. | — |
+
+### N02
+
+**Granica ilorazu równa 2** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L600-L609) · [E 71–74](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L71-L74) · [Recenzja 69](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L69)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| N02.01 | Z LimitTwo odzyskać dolną osłonę $2-3/\sqrt{\log\log r}$ dla ilorazu. | — |
+| N02.02 | Sprawdzić zgodność minimum i dołączyć górną osłonę z N01. | — |
+| N02.03 | Przejść do granicy bez użycia N04. | — |
+
+### N03
+
+**Dolne ograniczenie deficytu** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L610-L631) · [E 83–88](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L83-L88) · [Recenzja 73](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L73)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| N03.01 | Z części I §10 wypisać próg ścisłych znaków, łącznie z $t=0$. | [E 63–66](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L63-L66) |
+| N03.02 | Sprawdzić zaokrąglenie i otrzymać $\Delta_r\ge 2r/(L_r+1+\eta)$. | — |
+| N03.03 | Do N06 przekazać osobno pełne twierdzenie o znakach i jego zakres. | — |
+
+### N04
+
+**Górne ograniczenie deficytu** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L610-L631) · [E 105–116](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L105-L116) · [Recenzja 87](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L87)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| N04.01 | Ustalić rzeczywisty kontur i niezerowość mianownika w Tempo.tex. | — |
+| N04.02 | Rozliczyć pełną resztę wyznacznika i uzyskać oba znaki dla tego samego rzędu w (22). | — |
+| N04.03 | Odtworzyć przejście do $\Delta_r\le 2r/(L_r+1-\eta)$ przy dodatnim mianowniku. | — |
+
+### N05
+
+**Ścisłość $D(n,r)>0$ przy $n\ge r$** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L724-L753) · [E 75–78](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L75-L78) · [Recenzja 70](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L70)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| N05.01 | Przypisać notę z D02 i odtworzyć blok po odwróceniu kolumn wraz z parzystością. | — |
+| N05.02 | Ustalić oba końce zakresu $m$ i potrzebne ścisłe znaki z N01, także w zerze. | — |
+| N05.03 | Prześledzić oba zastosowania lematu o minorach. | — |
+| N05.04 | Sprawdzić przekątną, $r=1$, $n=r=5$ i brakujący znak przy $n=r-1$. | — |
+
+### N06
+
+**Dodatkowy pas nad przekątną** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L754-L768) · [E 89–92](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L89-L92) · [Recenzja 74](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L74)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| N06.01 | Wziąć ścisłą wersję N03 i mechanizm N05. | — |
+| N06.02 | Dla $q=n-\lfloor(r-p)/2\rfloor$ rozliczyć obie parzystości oraz $2q\le 2n+1-r+p$. | — |
+| N06.03 | Uzasadnić próg wspólny dla $p\le r$ przy ustalonym $\delta>0$ i odtworzyć granicę pasa z §12.2. | — |
+
+## Wspólne lematy i istnienie
+
+### H01
+
+**Transformata i deformacja** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L160-L166) · [B 40–45](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L40-L45) · [Recenzja 31–47](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L31-L47)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| H01.01 | W XVIII–XIX odtworzyć obie orientacje i sprawdzić definicję prefaktora wewnątrz i na zewnątrz konturu. | [Luka 15–27](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/GAPS.md#L15-L27) |
+| H01.02 | Prześledzić pion w zerze, przesunięcie $\varepsilon^5$, łączniki i końce obcięcia. | — |
+| H01.03 | Uzasadnić zamiany sum i całek oraz spadek fazy w (19.3)–(19.7). Wskazać ograniczenie $\theta_c<1$. | — |
+
+### H02
+
+**Problem macierzowy** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L160-L166) · [B 50–55](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L50-L55) · [Recenzja 68](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L68)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| H02.01 | Z danych H01 odtworzyć skoki XX w obu kartach i granice w węzłach. | — |
+| H02.02 | Zbadać normę operatora Cauchy’ego dla $\chi\asymp a\to0$ i przesłanki XXIII. | — |
+| H02.03 | Odzyskać pierwszą kolumnę, uzasadnić odwracalność bez błędnego koła i zapisać zakres XXIV. | — |
+
+### H03
+
+**Znak i progi** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L322-L350) · [B 56–63](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L56-L63) · [Recenzja 81](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L81)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| H03.01 | Po H02 rozdzielić zakresy XXI §§2–4 i XXIV §5, w tym małe rozmiary oraz $\theta\to1$. | [B 56–63](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L56-L63) |
+| H03.02 | H1. Odtworzyć pochodne progu i kolejność doboru stałych w XXI §6. | — |
+| H03.03 | H2. Przenieść znak odniesienia, zachowując właściwe parametry testu. | — |
+| H03.04 | H3. W XXII (22.5)–(22.7) sprawdzić cztery węzły dla wspólnego czasu. Odnotować osobno każde użycie H3. | — |
+
+### H04
+
+**Twierdzenie 1 w całej podanej klasie** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L146-L176) · [B 64–69](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L64-L69) · [B 82–85](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L82-L85) · [Recenzja 90](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L90)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| H04.01 | Ustalić $F>0$, $\alpha>0$, klasę wag i potrzebne części H01–H03. | — |
+| H04.02 | Dla sum skończonych odtworzyć XXXIV.2 wraz z całym zakresem (34.2). | [Recenzja 90](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L90) |
+| H04.03 | W XXXV §1 przenieść (34.2) na szeregi z kontrolą liczności, stopni, współczynników i ogona. | — |
+| H04.04 | Dla $q\ge\max(q_0,2r,e^{2C_f},2)$ wykazać $q-C_f q/\log q\ge q/2\ge r$. | — |
+| H04.05 | Z F01 uzyskać $m_{f_\alpha}(r)\le2q$ na podstawie znaków na całej półosi. Wykazać niezależność od (35.2). | — |
+
+### H05
+
+**Druga droga zapisana dla sum skończonych** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L170-L176) · [B 72–77](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L72-L77) · [Recenzja 95](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L95)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| H05.01 | Sprawdzić hipotezy CLXXX, CC i CCI dla $0<\alpha\le1$ i ustalonego $r$. | — |
+| H05.02 | Połączyć ogon z koncentracją na odcinku zwartym i kontrolą wszystkich $p\le r$. | — |
+| H05.03 | Wprowadzić wynik do C02. Nie przenosić werdyktu na H04. | — |
+
+## Sześć zakresów twierdzenia 5
+
+### T01
+
+**Wiersz 1, $0<\alpha<1/2$** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L284-L350) · [C 37–44](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/C_ALPHA.md#L37-L44)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| T01.01 | W XLIV i LII–LIV sprawdzić istnienie dodatniego skończonego maksimum $\mathcal C(\alpha)$. | — |
+| T01.02 | Dla górnej osłony nadwyżki skontrolować wszystkie wagi i resztę pełnego wyznacznika. | — |
+| T01.03 | Dla dolnej osłony wyprowadzić rosnący indeks, zaokrąglenie i znaki przy zgodnych parametrach. | — |
+| T01.04 | Z obu osłon odzyskać współczynnik $-2\mathcal C(\alpha)/\alpha$ w skali $r/L$. | — |
+
+### T02
+
+**Wiersz 2, $\alpha=1/2$** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L284-L350) · [C 46–71](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/C_ALPHA.md#L46-L71) · [C 96–100](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/C_ALPHA.md#L96-L100) · [Recenzja 104](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L104)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| T02.01 | Rozpisać zależności etapu 72 od etapów 66–76 oraz wcześniejszych osłon i wykluczyć koło. | — |
+| T02.02 | Odtworzyć konieczność ze świadka w zerze. | — |
+| T02.03 | Odtworzyć wystarczalność z osłon 65 I–II, sprawdzić osobno globalny kontur i etap (U). | — |
+| T02.04 | W przejściu do rzędu rozliczyć $n=r-1$, czynniki 2 i 4 oraz zaokrąglenie. | — |
+| T02.05 | Uzyskać współczynnik $\sqrt2\,\pi-4$ w skali $r/(LW)$. | — |
+
+### T03
+
+**Wiersz 3, $1/2<\alpha<1$** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L284-L350) · [Recenzja 330–372](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L330-L372)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| T03.01 | Zweryfikować (35.2) z indeksem 2 i niezerowość pierwszego skoku. | [Recenzja 338–342](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L338-L342) · [Recenzja 364](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L364) |
+| T03.02 | Odtworzyć (34.2) dla tej klasy, kontrolując zmianę krzywizny i małe rozmiary. | [Recenzja 338–350](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L338-L350) |
+| T03.03 | Sprawdzić oba zakresy $\theta$ oraz (36.7)–(36.9) z pełną transformatą. | [Recenzja 344–362](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L344-L362) |
+| T03.04 | Wyprowadzić dokładne (37.1) po deformacji XXXVII. | [Recenzja 338–342](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L338-L342) · [Recenzja 364](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L364) |
+| T03.05 | Porównać amplitudy, rozliczyć resztę wszystkich rzędów i oba znaki w (38.6). | [Recenzja 366–370](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L366-L370) |
+| T03.06 | Wyprowadzić oddzielnie świadka poniżej progu i znak dla wszystkich $p\le r$ powyżej progu. | [Recenzja 372](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L372) |
+| T03.07 | Sprawdzić zaokrąglenie, odwrócić znak (38.1) i odzyskać $-2/\alpha$ w skali $r/(LW)$. | [Recenzja 372](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L372) |
+
+### T04
+
+**Wiersz 4, $\alpha=1$** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L596-L631) · [C 104–109](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/C_ALPHA.md#L104-L109)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| T04.01 | Uzgodnić jądro, minimum i indeksy w N03 i N04. | — |
+| T04.02 | Złożyć obie nierówności przy tym samym $r$ i dodatnich mianownikach. | — |
+| T04.03 | Otrzymać $\Delta_r\sim 2r/L$. Sama N02 daje słabszy wynik. | — |
+
+### T05
+
+**Wiersz 5, $\alpha>1$, $2\alpha$ całkowite** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L284-L350) · [C 110–113](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/C_ALPHA.md#L110-L113) · [C 118–123](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/C_ALPHA.md#L118-L123)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| T05.01 | Sprawdzić analityczność pełnej thety w zerze i dodatniość współczynników wiodących. | [Uzupełnienie z 21 XII](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c18200eb0e5ea8ce192c1e69d04d6b44ecf724a8/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L374-L380) |
+| T05.02 | Zweryfikować odstępy wag w XXV oraz potrzebne części H03 w XXI. | — |
+| T05.03 | Rozliczyć $\alpha=3/2$ i $\alpha=2$, rozdzielając pełną thetę i parę. | — |
+| T05.04 | Odtworzyć oba ograniczenia progu i współczynnik $(2+\pi(\alpha-1))/\alpha$ w skali $r/L$. | — |
+
+### T06
+
+**Wiersz 6, ustalone $\alpha>1$, $2\alpha$ niecałkowite** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L284-L350) · [Recenzja 284–328](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L284-L328)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| T06.01 | Zweryfikować hipotezy XXXIV dla pełnej thety, w tym ogon i małe rozmiary. | [Recenzja 292–298](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L292-L298) |
+| T06.02 | Odtworzyć (34.2), wykazać pokrycie przy przejściu do (36.1). | [Recenzja 300–318](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L300-L318) |
+| T06.03 | Sprawdzić (35.2) z indeksem 2, potęgę $2\alpha$ i niezerowy czynnik skoku. | [Recenzja 198–208](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L198-L208) · [Recenzja 318](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L318) |
+| T06.04 | Prześledzić pełną deformację XXXVI i przypadek $\theta\to1$. | [Recenzja 236–242](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L236-L242) · [Recenzja 316–324](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L316-L324) |
+| T06.05 | Sprawdzić (36.7)–(36.9) oraz hipotezy XX i XXIII dla tych samych parametrów. | [Recenzja 228–234](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L228-L234) · [Recenzja 244–248](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L244-L248) · [Recenzja 316](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L316) |
+| T06.06 | Odtworzyć dokładne momenty (37.1) po deformacji XXXVII. | [Recenzja 210–226](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L210-L226) · [Recenzja 324](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L324) |
+| T06.07 | Wyznaczyć znak skoku i właściwą parzystość dla danego $\alpha$. | [Recenzja 250–258](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L250-L258) · [Recenzja 318–320](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L318-L320) |
+| T06.08 | Odtworzyć (38.3), porównać amplitudy oraz skontrolować ogony. | [Recenzja 260–266](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L260-L266) · [Recenzja 318](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L318) |
+| T06.09 | Uzasadnić resztę pełnego wyznacznika w (38.6). | [Recenzja 260–266](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L260-L266) · [Recenzja 318](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L318) |
+| T06.10 | Wyprowadzić obie nierówności (38.7) i przenieść znak bez zmiany $p,m$. | [Recenzja 268–282](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L268-L282) · [Recenzja 324–326](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L324-L326) |
+| T06.11 | Sprawdzić zaokrąglenie, skrajny rząd i pokrycie wszystkich $p\le r$. | [Recenzja 326](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L326) |
+| T06.12 | Z (38.1) wyprowadzić $-2/\alpha$ w skali $r/(LW)$ i $-8/5$ dla $5/4$. Stałe mogą zależeć od $\alpha$. | [Recenzja 274–282](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L274-L282) · [Recenzja 326–328](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L326-L328) |
+
+## Wzrost, poprawki i statystyki
+
+### G01
+
+**G05-E1 i E4** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L228-L282) · [A 85–106](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L85-L106) · [Recenzja 79](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L79)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| G01.01 | Ustalić źródło z D02 lub wskazać osobny dowód. Wyprowadzić zbieżność i rozwinięcie wyznacznika. | [A 85–106](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L85-L106) |
+| G01.02 | Przy $m=M_r$ porównać składnik główny z resztą dla wszystkich wymaganych rzędów. | — |
+| G01.03 | Przy skoku wykazać zły znak na poziomie $M_r-1$. Uwzględnić zera i odcinki stałości. | — |
+| G01.04 | W E4 sprawdzić skrajne ilorazy i wynik $m_f(r)=2r-2$. | — |
+
+### G02
+
+**G05-E2** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L228-L282) · [A 107–120](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L107-L120) · [Recenzja 84](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L84)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| G02.01 | Dla jednego ciągu $A_n$ odtworzyć konstrukcję §§4.4–4.5 i zbieżność na zwartych zbiorach zespolonych. | — |
+| G02.02 | Wykazać dodatniość, zachowanie ogona i oba kierunki dla $2n$ oraz $2n+1$. | — |
+| G02.03 | Z $m_f(r)=A_{\lfloor r/2\rfloor}$ wyprowadzić przykłady wzrostu oraz dwa podciągi bez wspólnej granicy. | — |
+
+### G03
+
+**Granice dla jednej wagi i sum** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L352-L416) · [C 114–117](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/C_ALPHA.md#L114-L117) · [A 137–140](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L137-L140)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| G03.01 | Z CCIV uzyskać dokładne zero przy $\alpha=1$. W XLIX rozdzielić $V=0$ i $V>0$, w tym granicę $1/2$. | — |
+| G03.02 | Z XXVI–XXXII i LXIII–LXVI odzyskać obie strony granicy 1 dla jednej wagi w podanej klasie. | — |
+| G03.03 | Sprawdzić XXV dla wielu wag oraz porównanie przy stałej dodatniej drugiej wadze. | — |
+| G03.04 | Dla potęgi niecałkowitej odtworzyć XXXIV i oba zakresy (41.1), łącznie z równością na progu. | — |
+| G03.05 | Wykazać zły znak rzędu 2 po każdym całkowaniu sumy dwóch zwykłych funkcji wykładniczych. | — |
+
+### G04
+
+**Zmienne $\alpha$ blisko $1-2/\pi$** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L448-L470) · [B 78–81](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L78-L81) · [D 80–83](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L80-L83) · [Recenzja 93](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L93)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| G04.01 | Odtworzyć definicje $X_b,X_J$ i wspólny zakres dla ustalonej sumy. | — |
+| G04.02 | W XLVII uzasadnić oba ograniczenia $m=\max(X_b,X_J)+O_F(1)$, także przy remisie. | [B 78–81](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L78-L81) · [D 88–93](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L88-L93) |
+| G04.03 | Z (47.7) uzyskać jedno przecięcie oraz przesunięcie $2/(\pi W)$ w pierwszym rzędzie. | — |
+| G04.04 | Sprawdzić szerokość $O_F(\log r/r)$ i warunki przekazywane do C03 bez tezy o dokładnym skoku. | — |
+
+### G05
+
+**Przyrosty i wpływ amplitud** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L475-L500) · [D 49–56](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L49-L56)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| G05.01 | Odtworzyć (72.1)–(72.4) na obu parzystościach, kontrolę rezonansu i wyjątków. | — |
+| G05.02 | Wyprowadzić częstości przyrostów 0, 1 i 2 oraz średnią różnic z (73.1)–(73.2). | — |
+| G05.03 | Dla wielu wag sprawdzić (25.3)–(25.4), XLIII i XLVI. Osobno wskazać zastosowania H2 i H3. | — |
+
+### G06
+
+**Kryterium granicy i przykład oscylacji** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L502-L529) · [D 94–109](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L94-L109) · [Recenzja 106](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L106)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| G06.01 | Przy (134.1)–(134.2) wykazać każdą implikację (134.4) i zbadać osobno równość $C_*=B_\alpha$. | — |
+| G06.02 | Sprawdzić transfer z profilu do rzeczywistego minimum z pełną resztą (139.1). | — |
+| G06.03 | Dla $\alpha=1/4$ wyprowadzić oba końce (140.1), wszystkie wartości pośrednie i normalizację $1/(r\log r)$. | — |
+
+### A01
+
+**Pierwsza poprawka** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L418-L446) · [B 86–89](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L86-L89) · [B 94–97](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L94-L97)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| A01.01 | Przy (176.1) odtworzyć interpolację oraz kontrolę łącznych momentów i znoszenia wag. | — |
+| A01.02 | Sprawdzić trwały styk i obie nierówności dla $E_r=M_{\rm bl}(r)+o(1)$ w podanej klasie. | — |
+| A01.03 | W CCXXIV–CCXXVII rozliczyć oscylację, oba końce i dowolny punkt przedziału przy stałym początku oraz dowolnie małej sumie zmian. | — |
+
+### B01
+
+**Druga poprawka** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L418-L446) · [B 90–93](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L90-L93) · [B 98–101](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/B_ASYMPTOTICS.md#L98-L101)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| B01.01 | Rozdzielić (91.5), (190.1) i (249.1), ustalić zanik pierwszej poprawki. | — |
+| B01.02 | Uzasadnić pełną deformację CCXLVIII §2 z kosztami grup i ogonów. | — |
+| B01.03 | Przy remisie sprawdzić wybór progu CCXLIX §2. | — |
+| B01.04 | Przypisać każdemu wierszowi CCL §2 błąd i przesłanki dokładności $o(W^{-2})$. Sprawdzić ograniczenie wniosku po zaokrągleniu. | — |
+
+## Minima i algorytmy
+
+### C01
+
+**Twierdzenia 2 i 3 oraz przykłady** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L178-L224) · [D 29–33](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L29-L33) · [D 43–48](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L43-L48) · [Recenzja 67](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L67)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| C01.01 | Tw. 2. Dla danego $r,M$ uzyskać wymierne $a>0$, poziom 0 dla $p<r$ i oba ograniczenia dające $m(r)=M$. | — |
+| C01.02 | Tw. 3. Dowieść równoważności z $s_M\le a<s_{M-1}$, objąć $M=0$ i uzyskać $s_{M+1}/s_M\to e^{-2/3}$. | — |
+| C01.03 | CCXXXII. Powiązać testy z całą półosią, wykluczeniem pośrednich ułamków i skokiem przy 979026. Oddzielić dane o 67 parach i 4 znakach. | [Archiwum 5–32](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/REPRODUCIBILITY.md#L5-L32) |
+| C01.04 | CLXXXIII. Sprawdzić oba krańce dla $c_*$, dwa poziomy i ścisłość niezbędnych znaków. | [D 47](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L47) |
+
+### C02
+
+**Twierdzenie 4 w klasie wymiernej** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L191-L195) · [D 84–87](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L84-L87) · [Recenzja 96](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L96)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| C02.01 | Wypisać hipotezy o sumie skończonej i zakresie $\alpha$ z H05. | — |
+| C02.02 | Prześledzić CCII i CCIX, wykazać zakończenie i zawieranie minimum. | — |
+| C02.03 | Z $U-L\le r-1$ uzyskać najwyżej $r$ kandydatów. Odróżnić to od jednoznaczności. | — |
+
+### C03
+
+**Redukcja C6** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L545-L557) · [D 57–65](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L57-L65) · [Recenzja 91](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L91)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| C03.01 | Uzgodnić dane CCXXXIII, zakres z G04 i znany sukces przy $m+1$. | — |
+| C03.02 | Wyprowadzić oba błędy i próg (237.4) bez użycia wniosku C6. | — |
+| C03.03 | Sprawdzić zakres $p<r-L_0$ i oddzielnie lewy koniec ostatniego pasa. | — |
+| C03.04 | Dla $p<r$ w pasie zbadać pochodne 0–5. Dla $p=r$ sprawdzić model, dwa punkty i limit czterech porównań. | — |
+| C03.05 | Dla $K=A_0=1$ odzyskać $L_0=30$, $D=60$. Pozostawić otwarte dokładne styki C4–C5. | — |
+
+### Z01
+
+**Przedział z jawnego błędu** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L531-L543) · [D 39–42](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L39-L42) · [Recenzja 46](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L46)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| Z01.01 | Ze znanego $e$ wyprowadzić $x,d_e$ z CCL, zachowując znak poprawki. | — |
+| Z01.02 | Zaokrąglić dolny koniec w górę, a górny w dół. | — |
+| Z01.03 | Sprawdzić próg ścisły $e<\alpha\log r/(4r)$ i przypadek równości. Oddzielić dowód reguły od dostępności błędu. | — |
+
+## Obcięcie thety
+
+### S01
+
+**Obie kolumny dla rzędów 1–81** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L632-L663) · [E 117–122](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L117-L122) · [Recenzja 102](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L102)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| S01.01 | Uzgodnić źródła, kolejność kolumn i definicję różnicy. | — |
+| S01.02 | Sprawdzić, jak pokrycie i świadek poziom niżej rozstrzygają każde minimum dodatnie. | — |
+| S01.03 | Zestawić zakres archiwalnego wyniku z 73 zerami, trzema $+1$, pięcioma $-1$ i rolą trzeciej wagi. | — |
+
+### S02
+
+**Częstości wyjątków przy $\alpha=1$** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L665-L680) · [E 123–138](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L123-L138) · [Recenzja 108](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L108)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| S02.01 | Sprawdzić przesłanki III i IV, oddzielić wspólną asymptotykę od ograniczenia różnicy przez 2. | — |
+| S02.02 | Odtworzyć przejście do sąsiednich rzędów i czterech warunków w zerze. | — |
+| S02.03 | Z VI wyprowadzić osobno osłony $N_1(R)$ i $N_2(R)$ z §11.2. | — |
+| S02.04 | Po podzieleniu przez $R$ uzyskać gęstość zero. Zachować warunki analityczne i otwartość silnej hipotezy. | — |
+
+### S03
+
+**Cztery przykłady oraz dwa niezależne zakresy asymptotyczne** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L682-L695) · [E 139–181](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L139-L181) · [Rejestr 395–397](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/STATUS.md#L395-L397)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| S03.01 | Alfa VII. Dla $(1/2,3)$ rozliczyć parę minimów $(4,0)$ i znak różnicy. | — |
+| S03.02 | Alfa VIII. Dla $(3/2,100)$ rozdzielić $201$, wykluczenie $119$ oraz wystarczalność $120$. Ostatnia przesłanka pozostaje ★. | ★ [Rejestr 395–397](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/STATUS.md#L395-L397) |
+| S03.03 | Alfa IX. Dla $(5/2,5)$ rozliczyć $(6,2)$ i znak różnicy. | [E 157–169](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L157-L169) |
+| S03.04 | Alfa X. Dla $(4,4)$ rozliczyć $(3,0)$ i znak różnicy. | [E 145–155](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/E_NUTTALL.md#L145-L155) |
+| S03.05 | Po T03 i T06 sprawdzić oba rozwinięcia dla pary i pełnej thety oraz skalę różnicy w (38.9). Same główne wyrazy mogą się skasować. | — |
+| S03.06 | Dla całkowitych $\alpha\ge2$ sprawdzić założenia (25.4) i od którego zakresu obowiązuje wniosek. | — |
+
+## Odbiór publikacji
+
+### E01
+
+**Spójność publikacji** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L699-L722) · [Luka 3](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/GAPS.md#L3)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| E01.01 | Porównać odsyłacz §10.1 do §10.2 w tekście i PDF. | — |
+| E01.02 | Porównać sześć wierszy, wykładniki, indeksy, G05-E1a i podpisy wykresów. | — |
+| E01.03 | Odnotować osobno uchybienia redakcyjne oraz zmiany zakresu twierdzeń. | — |
+
+### E02
+
+**Kod dla czytelnika** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L710-L722) · [Archiwum 5–32](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/REPRODUCIBILITY.md#L5-L32)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| E02.01 | Powiązać każdą przesłankę liczbową z ID kroku, wersją i zakresem wejść. | — |
+| E02.02 | Dołączyć źródła, dane lub generator, zależności i jedną komendę dla czytelnika. | — |
+| E02.03 | Z lektury sprawdzić kryteria powodzenia, niepowodzenia i braku rozstrzygnięcia. Zachować ★ przy niewykonanych obliczeniach. | — |
+| E02.04 | Porównać wersje planu po korektach, opisać braki bez uruchamiania kodu. | — |
+
+### E03
+
+**Decyzja dla każdego z 12 rozdziałów** · [Plan publikacji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/Plan_publikacji_Alfa.md#L699-L722) · [Rejestr 60–75](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/STATUS.md#L60-L75)
+
+| ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
+|---|---|---|
+| E03.01 | Porównać treść każdej tezy z jej przesłankami, ścieżką i werdyktem recenzenta. | — |
+| E03.02 | Wskazać osobno zakres odtworzony, poprawiony, zależny od ★ lub innej hipotezy oraz wyłączony. | — |
+| E03.03 | Przenieść do raportu tylko udokumentowane wnioski i podać brakujący krok dla pozostałych. | — |

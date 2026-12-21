@@ -1,8 +1,9 @@
 # Audyt teorii alfa · rejestr
 
-> **Zakres od 21 XII, 06:59 CET:** ★ oznacza pominięte odtwarzanie lub sprawdzanie certyfikatu obliczeniowego. Kontynuujemy audyt założeń i logicznych implikacji. Jeżeli twierdzenie potrzebuje pominiętego certyfikatu, oznaczamy tę zależność jawnie; ★ nie oznacza ani dowodu, ani kontrprzykładu. Dotychczas odtworzone wyniki pozostają w rejestrze, bez rozszerzania ich zakresu. W szczególności S03 dla pełnej theta, α=3/2, r=100: pomijamy dalsze sprawdzanie przedziałowe dla minimum 120. Pozostałe skończone certyfikaty podlegają tej samej zasadzie.
-
-
+> **Zasady od 21 grudnia 2026 r.** [Plan](../Plan_audytu_Alfa.md) · [Mapa kroków](MAPA_DOWODOW.md) · [Przekazanie kodu E02](REPRODUCIBILITY.md)
+> Odtwarzamy wskazany dowód krok po kroku. Wynik uzyskany inną metodą zapisujemy osobno. Przy ★ przekazujemy czytelnikowi kod, dane i polecenie. Bez kompilacji, uruchamiania certyfikacji, kolejnych prób i oczekiwania. Kontynuujemy sprawdzanie logiki z jawną zależnością ★. Historyczne wyniki zachowują udokumentowany zakres. Sama gotowość kodu nie rozstrzyga tezy.
+>
+> **S03.02** · Dla pełnej thety przy $\alpha=3/2$, $r=100$ wystarczalność $m=120$ pozostaje ★. Nie wznawiamy obliczeń przedziałowych. Ta sama zasada obejmuje inne certyfikaty.
 
 > **Bieżący wynik (21 XII, 02:10 CET).** Ścisłe ciągłe pokrycie S03 od **2167/2000 = 1,0835**. Dawne karty oparte na wadliwej wadze 25/4 nadal nie są zaliczone; minimum 120 pozostaje otwarte.
 
