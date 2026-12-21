@@ -730,3 +730,11 @@ Indeks metadanych: oddzielono pakiety z samodzielną komendą i oczekiwanym wyni
 - **G03.01i:** **VERIFIED dla ustalonego P i podanych ograniczonych odchyleń.** Zachowano wielokrotne i zespolone węzły, dodatnie skalary kolumn oraz wspólny wektor W z jednostajnym błędem O_F(r^(−1/8)). Niezerowość W nie zastępuje niezerowego kofaktora (49.11) ani ujemnego podpisu.
 - **T05.03e:** **VERIFIED przy geometrii XVIII–XIX.** Amplituda na wspólnym analitycznym otoczeniu dokładnej Σ spełnia przesłanki XX.2; operator Cauchy’ego pomnożony przez błąd skoku daje o(1), więc rozwiązanie jednorodne zanika. Nie dowodzi osłony wszystkich par w (23.3) ani znaku odniesienia.
 - **E02.02b:** **VERIFIED dokumentacyjnie; wykonanie ARCHIWUM ★.** Kod, dane, zależności i źródłowy zapis wcześniejszego wykonania przypięte. Nie ustalono wersji Python i SymPy. Nie uruchamiano kodu; E02 pozostaje częściowe.
+
+### 22 XII, 00:50 CET · pięć kontroli w ustalonych zakresach
+
+- **G05.01r:** **VERIFIED jako implikacja (65.3), (70.4) i lokalizacji LXX.** Najwyżej dwa sąsiednie poziomy, pozostaje p=r, m=U−1; R_z≤exp(2C_k) jednostajnie w r. Nie zweryfikowano w tym kroku dolnej osłony (65.3) ani skrócenia okna.
+- **H03.04b:** **VERIFIED przy H2, H3 i kotwicy H03.03.** Ustalenie r−p=O(1/e_r) oraz zamiana na 1/e_p pozwalają użyć szerszego zakresu; H3 zwęża dopuszczalne m do |m−X(p)|≤2. Nie zakłada się tego ograniczenia przed użyciem H3.
+- **G03.01j:** **VERIFIED.** Po rozliczeniu górnych wierszy, wielokrotności i zer gamma każdy dominujący współczynnik jest niezerowy. Blok ograniczonej liczby kolejnych m daje co najmniej jeden wybór m* z ilościową osłoną; nie twierdzi się niezerowości dla każdego m. (49.12) osobno.
+- **T05.03f:** **VERIFIED przy XX.2.** Odległość mierzy się od głównego łuku, a przy B₁ usuwa się właściwy skok pierwszej kolumny. Obejmuje złącze, pary mieszane, przekątną, pochodne i piony; pozostają masy drugiej wagi i pełna aktualizacja (20.1).
+- **E03.09:** **VERIFIED dokumentacyjnie; rozdział OPEN.** Rozdzielono klasy i zakres G04 dla skończonej sumy. W najnowszej mapie (49.7)–(49.11) mają odrębne werdykty, pierwszy następny krok strony dolnej to (49.12). A01 i B01 zachowują niezależne otwarte osłony.
