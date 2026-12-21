@@ -212,7 +212,7 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| T01.01 | W XLIV i LII–LIV sprawdzić istnienie dodatniego skończonego maksimum $\mathcal C(\alpha)$. | — |
+| T01.01 | W XLIV i LII–LIV sprawdzić istnienie dodatniego skończonego maksimum $\mathcal C(\alpha)$. | **VERIFIED, oryginał XLI §6** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/e486e835d8c907bcc8a1524aad1db862f8206786/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L412-L414); tylko istnienie |
 | T01.02 | Dla górnej osłony nadwyżki skontrolować wszystkie wagi i resztę pełnego wyznacznika. | — |
 | T01.03 | Dla dolnej osłony wyprowadzić rosnący indeks, zaokrąglenie i znaki przy zgodnych parametrach. | — |
 | T01.04 | Z obu osłon odzyskać współczynnik $-2\mathcal C(\alpha)/\alpha$ w skali $r/L$. | — |
