@@ -107,7 +107,7 @@ Dla każdego wiersza w §5.1 dołączyć **dwa** argumenty, jeden gwarantujący 
 ## 9. Odbiór publikacji
 
 - [ ] **E01 · Zgodność redakcyjna.** W §10.1 planu w obu formatach odsyłacz do punktu 6.2 powinien prowadzić do §10.2. Sprawdzić też numerację wierszy twierdzenia 5, wykładniki, indeksy i podpisy wykresów. Powiązać nazwę G05-E1a z konstrukcją G05-E1 i wariantem E4.
-- [ ] **E02 · Odtwarzalność.** Dla każdego certyfikatu zapisać źródło, SHA, środowisko, polecenie, oczekiwany rezultat i log. Przy braku zgodnego zapisu odtworzyć obliczenia poza Lean, o ile są dostępne. Dla Lean obowiązuje wyłącznie D03. Oddzielić arytmetykę przedziałową od obliczeń poglądowych. Porównać obie wersje planu po korektach.
+- [ ] **E02 · Odtwarzalność.** Dla każdego certyfikatu zapisać źródło, SHA, środowisko, polecenie, oczekiwany rezultat i log. Jeżeli sprawdzenie wymaga uruchomienia obliczeń, oznaczyć je ★ (nieodtworzone w audycie) i odnotować zależne od niego wnioski. Korzystać z istniejących logów jedynie jako zapisu wcześniejszego przebiegu. Udostępnić kod lub polecenie do osobnego, opcjonalnego odtworzenia; nie uruchamiać go w audycie. Dla Lean obowiązuje wyłącznie D03. Oddzielić arytmetykę przedziałową od obliczeń poglądowych. Porównać obie wersje planu po korektach.
 - [ ] **E03 · Ostateczna decyzja.** Przy każdym twierdzeniu dołączyć identyfikatory przyjętych kontroli. Twierdzenia 1–4 wymagają odpowiednio F01 i H04, C01 dla obu twierdzeń o skokach i progach oraz C02 dla przedziału. Pełne twierdzenie 5 wymaga T01–T06. Dla mapy oddzielnie podać N05 i N06. Usunąć z abstraktu każdy bezwarunkowy wniosek oparty wyłącznie na otwartym zadaniu.
 
 ### Przypięte źródła do D01
