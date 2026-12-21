@@ -6,6 +6,8 @@
 
 > **Bieżący wynik (21 XII, 02:10 CET).** Ścisłe ciągłe pokrycie S03 od **2167/2000 = 1,0835**. Dawne karty oparte na wadliwej wadze 25/4 nadal nie są zaliczone; minimum 120 pozostaje otwarte.
 
+**Stan 21 XII, 11:50 CET: 23/42 zweryfikowanych.** T06 zamknięte po niezależnej recenzji dowodu dla pełnej theta. S03 (minimum 120) pozostaje ★.
+
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
 **Stan 18 grudnia, 18:34 CET: 17/42 zweryfikowanych.** N03 i N06 są zamknięte: ścisła wersja Deficytu I obejmuje t=0, a po przejściu do minorów wyznacza dodatkowy pas dodatniości nad przekątną, od pewnego n. N04 zamknięty matematycznie: rzeczywisty mianownik, pełna reszta i oba znaki dla tego samego rzędu, następnie obie strony asymptotyki. Nie jest to wynik Lean. H03 i G05 zachowują jawne otwarte przesłanki; R01 zamknięty: pełna theta dla r=5 wymaga dokładnie jednego całkowania. G01 zamknięty: dwie konstrukcje wykładnicze mają dokładne minima we wszystkich rzędach; G02 zamknięty: dowolnie duże skoki minimów na parach rzędów.
@@ -33,7 +35,7 @@
 | T03 · $1/2<\alpha<1$ | C | B | CONDITIONAL |
 | T04 · $\alpha=1$ | C | B | VERIFIED |
 | T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | CONDITIONAL |
-| T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | B |  IN PROGRESS; sprawdzone przejście (38.1), (38.7)–(38.8) dla pełnej theta przy α=5/4 |
+| T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | E (niezależna recenzja końcowa) | VERIFIED; pełna theta, oba kierunki (38.1), dla każdego ustalonego α z tego wiersza |
 | G03 · Jedna waga i sumy | C | B | CONDITIONAL |
 | G04 · Przejście krytyczne | C | B | IN PROGRESS |
 | C01 · Twierdzenia 2 i 3 | D | A | VERIFIED |
@@ -399,3 +401,7 @@ Pakiet [s03_signed_bands_2167_2000.zip](certificates/s03_signed_bands_2167_2000.
 ### 21 XII, 09:50 CET — T06: domknięcie przykładu α=5/4
 
 Sprawdzono pokrycie wszystkich rzędów, dobór całkowitych m oraz przejście do asymptotyki m_f(r)−2r ∼ (8/5) r/(log r log log r) dla pełnej theta przy α=5/4, względem skontrolowanych danych macierzowo-konturowych. Zapis rachunku: ae6abb98e8b84080e5ccb5ac0b4efa5e1a595aa0. T06 jako zadanie dla całej klasy wykładników pozostaje otwarte; nie zmieniamy liczby 22/42. Minimum 120 w S03 nadal ★.
+
+### 21 XII, 11:50 CET — T06 zaliczone (23/42)
+
+Dla pełnej theta, każdego ustalonego α>1 z 2α niecałkowitym, sprawdzono obie strony asymptotyki: m_f(r)−2r ∼ (2/α)r/(log r log log r). [Szczegóły i zależności](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/d512b9b157e3e8dcaee7086e8bb25bc0cdc61460/papers/alpha-publication-plan/audit/CROSS_REVIEW.md). Wynik dla α=5/4 jest szczególnym przypadkiem. Brak deklaracji dla 2α całkowitego, efektywnego rzędu początkowego lub pary składników. Następna odrębna kontrola: T03 (1/2<α<1), w tym zmiana znaku wkładu do krzywizny siodła. Bez Lean i bez obliczeń przedziałowych.
