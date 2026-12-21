@@ -151,3 +151,5 @@ Sprawdzono dostępność czterech plików wskazanych przez sześć linków do ma
 [Stan 42 zadań](audit/STATUS.md) · [Mapa dowodów](audit/MAPA_DOWODOW.md) · [Rewizje i zależności](audit/DEPENDENCIES.md) · [Recenzje](audit/CROSS_REVIEW.md) · [Luki i uwagi](audit/GAPS.md) · [Kod i archiwum](audit/REPRODUCIBILITY.md)
 
 Aktualizacja przebiegu 21 XII, 15:10 CET: 24/42 pakiety zweryfikowane, 76/163 kroków powiązano z materiałem (w tym 51 zweryfikowanych); 0/12 rozdziałów gotowych. D03/C02 rozpisano bez ponawiania dowodów. T01.03 w niezależnej recenzji; B01 i A01 nadal częściowo warunkowe, w T05 rozdzielono pełną theta i parę. Zob. [mapa](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0d8904f1e96ba5f84055b100fcf2d406bb80c581/papers/alpha-publication-plan/audit/MAPA_DOWODOW.md).
+
+Aktualizacja 21 XII, 15:30 CET: 24/42 pakiety, 60/163 kroków zweryfikowanych, 84/163 z zapisem, 0/12 rozdziałów. Zmapowano H01, H02 i H05 ze ścisłymi ograniczeniami zakresu. Zob. [mapa](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/4eb35b9297be831cfa1a18b9682ac0625a8f958c/papers/alpha-publication-plan/audit/MAPA_DOWODOW.md).
