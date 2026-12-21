@@ -20,8 +20,8 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| D01.01 | Dla sześciu odesłań ustalić dokument, wersję i obiekt Git. || VERIFIED · odtworzony [wykaz wersji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L69-L72) |
-| D01.02 | Zestawić brzmienie tezy z przypiętą wersją, odnotować różnice. || VERIFIED · odtworzone [porównanie brzmienia i numerów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L69-L72) |
+| D01.01 | Dla sześciu odesłań ustalić dokument, wersję i obiekt Git. | VERIFIED · odtworzony [wykaz wersji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L69-L72) |
+| D01.02 | Zestawić brzmienie tezy z przypiętą wersją, odnotować różnice. | VERIFIED · odtworzone [porównanie brzmienia i numerów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L69-L72) |
 
 ### D02
 
@@ -260,8 +260,8 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
 | T05.01 | Sprawdzić analityczność pełnej thety w zerze i dodatniość współczynników wiodących. | [Uzupełnienie z 21 XII](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c18200eb0e5ea8ce192c1e69d04d6b44ecf724a8/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L374-L380) |
-| T05.02 | Zweryfikować odstępy wag w XXV oraz potrzebne części H03 w XXI. || IN PROGRESS · [odstęp wag i tożsamość momentów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L382-L386); pełna osłona (19.1) i H03 otwarte |
-| T05.03 | Rozliczyć $\alpha=3/2$ i $\alpha=2$, rozdzielając pełną thetę i parę. || REVIEW · [rozdzielono przypadki 3/2 i 2](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L374-L380); obie ścieżki znaku pozostają otwarte |
+| T05.02 | Zweryfikować odstępy wag w XXV oraz potrzebne części H03 w XXI. | IN PROGRESS · [odstęp wag i tożsamość momentów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L382-L386); pełna osłona (19.1) i H03 otwarte |
+| T05.03 | Rozliczyć $\alpha=3/2$ i $\alpha=2$, rozdzielając pełną thetę i parę. | REVIEW · [rozdzielono przypadki 3/2 i 2](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L374-L380); obie ścieżki znaku pozostają otwarte |
 | T05.04 | Odtworzyć oba ograniczenia progu i współczynnik $(2+\pi(\alpha-1))/\alpha$ w skali $r/L$. | — |
 
 ### T06
