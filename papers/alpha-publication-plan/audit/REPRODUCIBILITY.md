@@ -285,3 +285,7 @@ Uruchom `python papers/alpha-publication-plan/audit/certificates/verify_s03_rank
 ## 20 XII, 01:10 CET — S03, rząd 4
 
 `python papers/alpha-publication-plan/audit/certificates/verify_s03_rank4.py` zwrócił kod 0 i `S03_J4_RATIONAL_PASS`. SHA256 `9d2689efcbc0bbb8607849a0815eeddab7b8a055ce7b6db09d7e3c40e6cd621b`. Jest to wykonany przez koordynatora rachunek ułamkowy z konserwatywną osłoną wspólnej masy; nie uruchomiono obcego załącznika. Weryfikator sprawdza stałe w udokumentowanych nierównościach, nie jest formalizacją Lean.
+
+### ★ XLIV §6: osobna osłona liczbowa C(1/4)
+
+[Przypięta funkcja quarter_bound](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/check_alfa_xliv_xlvi.py#L258-L314) używa osłon całkowitoliczbowych w skali 10^24, punktu 1474/1000 jako dolnego świadka i nierówności analitycznych z XLIV §6 poza zakresem siatki oraz między jej węzłami. Do samodzielnej kontroli z katalogu `papers/general-integration-regularization` tej rewizji: `python3 -B -c 'from check_alfa_xliv_xlvi import quarter_bound; quarter_bound()'`, przy dostępnych SymPy i mpmath oraz aktywnych asercjach. Oczekiwany wynik: wszystkie asercje funkcji przechodzą i pojawia się komunikat o 0.267552 < C(1/4) < 0.267553. Kod odczytano statycznie, nie wykonano. Wynik nie jest przesłanką ogólnego (44.1), a dodatnie domknięcie certyfikatu nie jest częścią audytu logicznego.
