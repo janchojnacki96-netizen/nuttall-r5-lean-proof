@@ -305,3 +305,7 @@ Górny świadek: [kod](https://github.com/janchojnacki96-netizen/nuttall-r5-lean
 ### 21 XII, 20:30 CET · decyzje dla R01 i S03.01/03/04
 
 Ścisły znak przeciwny jest matematycznym wynikiem negatywnym. Niepełna półprosta lub ogon, brak pliku, przerwanie wykonania i nieustalony znak to **nierozstrzygnięte**, nie kontrprzykład. Osobno udowodnione zero na brzegu może być dopuszczalne tam, gdzie kryterium wymaga słabego znaku (np. S03.04 dla pełnej theta przy m=0); nie zastępuje ścisłości wymaganej we wnętrzu. Górny świadek potrzebuje wszystkich właściwych rzędów, dolny tylko jednego właściwego negatywnego testu. ★ i brak pełnych publicznych pakietów pozostają bez zmian; nie wykonano obliczeń. [kontrola 20:30](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/db3a28e3a73abb4c8fc92678029444a24a3d82a6/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L628-L634)
+
+### 21 XII, 20:50 CET · spójność dokumentacji
+
+R01 nadal wymaga przypięcia środowiska i kompletu dolnego świadka. Dla S03.01 historyczny wynik (4,0) odnotowano, lecz należy przypisać oddzielne źródła obu minimów, bez oznaczania całego wyniku jako obliczeniowy na podstawie samego braku wpisu. Zachowano ★ dla S03.02–04 i dotychczasowe wyniki. Niczego nie uruchomiono. [kontrola 20:50](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/d32004081e93d24d800db48b80fe76bb67283bf8/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L636-L642)
