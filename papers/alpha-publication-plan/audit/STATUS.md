@@ -406,3 +406,7 @@ Sprawdzono pokrycie wszystkich rzędów, dobór całkowitych m oraz przejście d
 ### 21 XII, 11:50 CET — T06 zaliczone (23/42)
 
 Dla pełnej theta, każdego ustalonego α>1 z 2α niecałkowitym, sprawdzono obie strony asymptotyki: m_f(r)−2r ∼ (2/α)r/(log r log log r). [Szczegóły i zależności](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/d512b9b157e3e8dcaee7086e8bb25bc0cdc61460/papers/alpha-publication-plan/audit/CROSS_REVIEW.md). Wynik dla α=5/4 jest szczególnym przypadkiem. Brak deklaracji dla 2α całkowitego, efektywnego rzędu początkowego lub pary składników. Następna odrębna kontrola: T03 (1/2<α<1), w tym zmiana znaku wkładu do krzywizny siodła. Bez Lean i bez obliczeń przedziałowych.
+
+### 21 XII, 13:55 CET — przejście na mapę kroków
+
+Dyspozycja w rewizji 226db569: audyt źródłowej ścieżki, bez uruchamiania kodu także przy ★. Pakiety: 23/42. Mapa: 36/162 kroków ma przypisany zapis, 14/162 ma osobny werdykt VERIFIED; pozostałe dawne wyniki będą mapowane bez powtarzania. Rozdziały gotowe: 0/12. Rozmowy: pięć istnieje, 0/5 generuje; po logowaniu kolejka A D02.01–03, B B01.02–04, C T05.02–04, D A01.01, E niezależna T03.01–07. S03.02 (globalna wystarczalność 120) pozostaje ★. Niezależne kroki koordynatora trwają.
