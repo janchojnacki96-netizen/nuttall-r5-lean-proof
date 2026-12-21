@@ -408,3 +408,12 @@ Recenzja C odtworzyła z XIX, XXIV §§4–5, XXI i XXV §3 dokładny rozkład o
 #### D02.01–03 — identyfikacja źródeł, oryginały nieprzypięte publicznie
 
 Recenzja A odnalazła dokument Regularizacja (G00–G08), noty Alfa III–X i notę Nuttall_Dnr; brak publicznego przypięcia oryginałów w badanych rewizjach. G01: Regularizacja §§4.2, 4.3, 4.6, s. 8–11; G02: §§4.4–4.5, s. 9–10; istnieją samodzielne publiczne rekonstrukcje w dzienniku A, których nie utożsamiamy z oceną całego tekstu PDF. S01: Alfa IV §16 s. 44–47 (1–51), Alfa V §2 s. 4–7 (52–70; pominięta w dotychczasowym wykazie), Alfa VI §2 s. 5–7 (71–81) i §3 s. 8–9 (trzeci składnik). S03.02: Alfa X §9, s. 29–34; pozostaje ★ w zakresie globalnej wystarczalności m=120. S03.04: Alfa VIII §3, s. 10–14. N05: Nuttall_Dnr s. 1–2, blok momentów i lemat o minorach; N06: s. 3, wzory (3)–(4), ścisłe wejście z Deficytu I. Alternatywna konstrukcja dyskretna w E nie zastępuje oceny każdego kroku oryginału. D02 pozostaje otwarte w zakresie dostępności materiału czytelnikowi; bez uruchomień.
+
+#### T01.01 — potwierdzenie istnienia maksimum z XLI §6
+
+[Oryginał (41.6)–(41.8)](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/ALFA_XLI.md#L145-L170); niezależna rekonstrukcja E oraz kontrola koordynatora. Podstawienie 1−X=tanh v daje dokładnie l_X=cosh v, mianownik v oraz F_k(v) z (41.7). Przy v→0 mamy F_k(v)=P(1−k)−1+Pk(1−k)v/2+O_k(v²); przy v→∞ licznik dąży do 1 dla ustalonego 0<k<1/2. Jeśli granica w zerze jest nieujemna, dodatnie nachylenie daje punkt ściśle powyżej obu granic; w przeciwnym przypadku wystarczy dodatni punkt z dalekiego ogona. Po wycięciu obu końców maksimum istnieje na zwartym przedziale wewnętrznym i jest ściśle dodatnie. VERIFIED dla istnienia, nie dla jednoznaczności lub niedegeneracji przesuniętego maksimum LII.1 potrzebnej w dalszych krokach; nie jest to wynik o minimum m_f.
+
+#### T05.02–03 — doprecyzowanie pierwszego wejścia
+
+Recenzja C wskazała, gdzie działa poprawiona osłona XXIII.2 dla sztucznych końców: potrzebna jest dodatnia odległość od K, a nie od całej Σ. Dla q dużego i H=log q, warunkowo z jednostajnego oszacowania amplitudy w (21.4) wynika η_q=O(q^(−1/5)), h,χ≳1/H, ρ=H^(−10), d=H^(−8), a więc η_q/h=o(1), E_q/d=O(H^28/q)+o(1). To rozlicza porównanie skal operatorowych, nie zastępuje wyprowadzenia jednostajnego oszacowania skalarnego na pełnej rurze dla obu zewnętrznych transformat. Bez zmiany statusu pakietu.
+
