@@ -33,7 +33,7 @@
 | T03 · $1/2<\alpha<1$ | C | B | CONDITIONAL |
 | T04 · $\alpha=1$ | C | B | VERIFIED |
 | T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | CONDITIONAL |
-| T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | B | IN PROGRESS |
+| T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | B |  IN PROGRESS; sprawdzone przejście (38.1), (38.7)–(38.8) dla pełnej theta przy α=5/4 |
 | G03 · Jedna waga i sumy | C | B | CONDITIONAL |
 | G04 · Przejście krytyczne | C | B | IN PROGRESS |
 | C01 · Twierdzenia 2 i 3 | D | A | VERIFIED |
@@ -395,3 +395,7 @@ Pakiet: [s03_signed_bands_1093.zip](certificates/s03_signed_bands_1093.zip), SHA
 Pakiet [s03_signed_bands_2167_2000.zip](certificates/s03_signed_bands_2167_2000.zip), SHA256 `ba3ca9fcfb2f5df571670da350ab36efbd987e7515bd31a2410b1d31947adab6`. Odtworzenie: `python3 -I -B replay_1089.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Bez ponownej kwadratury ani kompilacji.
 
 **21 XII, 05:10 CET:** T06: połączono kontrolę niezerowości ze znakiem dodatniej kotwicy dla pełnej theta przy α=5/4, przez ciągłość dokładnego wyznacznika przy tych samych p,m. [Recenzja i zależności](CROSS_REVIEW.md#domknięcie-przejścia-znaku-dla-pełnej-theta-przy-k54). Wynik używa wejść XX–XXIII i niezależnej kontroli małych rozmiarów oraz ogona; szersze T06 pozostaje otwarte. S03: ciągłe pokrycie od t=1,0835 bez zmian; nie zatwierdzono niekompletnej odpowiedzi o niższym progu. Bilans 22/42.
+
+### 21 XII, 09:50 CET — T06: domknięcie przykładu α=5/4
+
+Sprawdzono pokrycie wszystkich rzędów, dobór całkowitych m oraz przejście do asymptotyki m_f(r)−2r ∼ (8/5) r/(log r log log r) dla pełnej theta przy α=5/4, względem skontrolowanych danych macierzowo-konturowych. Zapis rachunku: ae6abb98e8b84080e5ccb5ac0b4efa5e1a595aa0. T06 jako zadanie dla całej klasy wykładników pozostaje otwarte; nie zmieniamy liczby 22/42. Minimum 120 w S03 nadal ★.
