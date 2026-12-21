@@ -321,3 +321,15 @@ Wynik m=0 dla pełnej theta powołuje się na [S. Sra, v1](https://hexagonmath.o
 ### 21 XII, 21:50 CET · Sra, publiczne metadane
 
 [Przypięty katalog publikacji](https://github.com/suvrit/preprints/tree/a1ac220e7668e2ebb92a4eaba916a2ce33a7980c/preprints/csordas) zawiera artykuł, znacznik czasu i opis wersji. Nie znaleziono przypiętego kodu, danych ani jednolitej komendy dla znaków do rzędu 3. Opis znaku W₃ obejmuje część zwartą walidowaną przedziałowo oraz ogon analityczny. Nie jest potrzebna kontrola rzędu 4 ani 5 do zastosowania S03.01. Nie wykonano certyfikacji. [kontrola 21:50](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f4403220520b8c93af656042049462b3b5042a55/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L660-L666)
+
+### E02.02b / C01.03 — CXCVIII: historyczny zapis trzeciego programu ★
+
+[Źródłowy zapis wykonania](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/STATUS.md#L557-L559) i [dokładny kod](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b14e321b874c944c2235fdbcf717af505e1e47cd/papers/general-integration-regularization/check_alfa_cxcvi.py) przypięto do rewizji `b14e321b874c944c2235fdbcf717af505e1e47cd` (blob kodu `b082a7391628b3ef6b2a0ec4aafc860761b42acc`). Wejścia to jedenaście przypadków w kodzie. Potrzebne Python 3 i SymPy, z aktywnymi asercjami (bez `-O` i `-OO`); dokładne wersje historyczne nieznane.
+
+Jedna komenda dla czytelnika z katalogu głównego przypiętej rewizji po zainstalowaniu SymPy:
+
+```bash
+python3 papers/general-integration-regularization/check_alfa_cxcvi.py
+```
+
+Oczekiwane: dziesięć tożsamości symbolicznych, następnie jedenaście wierszy CXCVIII z dodatnim świadkiem na poziomie M i, gdy M>0 (w dziesięciu przypadkach), ujemnym świadkiem na M−1. Pierwszy komunikat potwierdza tylko etap tożsamości. Przejście ze świadków brzegowych na półprostą korzysta z (196.2) i (197.2), nie z samego wydruku. Audyt sprawdził treść i rekord historyczny; **nie wykonywano skryptu**. [kontrola 00:30](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/538fd6f86a1a0479cc283f3d8c6f3c06492d52fb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L726-L732).
