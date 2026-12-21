@@ -1,6 +1,6 @@
 # S03/R: znak pełnej theta od t=2 przez wyprostowanie fazy
 
-> **Bieżący wynik (21 XII, 01:35 CET).** Ścisłe ciągłe pokrycie S03 od **1107/1000 = 1,107**. Starsze karty z wadliwą wagą 25/4 nie są zaliczone; minimum 120 pozostaje otwarte.
+> **Bieżący wynik (21 XII, 01:50 CET).** Ścisłe ciągłe pokrycie S03 od **1093/1000 = 1,093**. Dawne karty oparte na wadliwej wadze 25/4 nadal nie są zaliczone; minimum 120 pozostaje otwarte.
 
 
 > **Aktualizacja audytu (21 XII, 00:57 CET).** Poprawione karty z podpisaną macierzą i dokładnymi wagami dają ciągłe pokrycie od **9/8**. Poprzednich deklaracji poniżej 9/8 opartych na wadze 25/4 nadal nie zaliczamy. Dolny świadek 119 bez zmian; dokładne minimum 120 pozostaje otwarte.
@@ -313,3 +313,9 @@ Pakiet: [s03_signed_left_279_250.zip](certificates/s03_signed_left_279_250.zip),
 **21 XII, 01:35 CET:** niezależny rachunek wymierny potwierdza wszystkie 100 znaków na [1107/1000,9/8] dla pełnej theta, α=3/2, m=120. Przy centrum 279/250 ścisłe marginesy obu bloków przekraczają 0,46, a koszt ruchu po wydzieleniu współczynnika (2,2) jest mniejszy niż 0,431 także przy osłonie 1 dla wag przesunięć. Pozostałe prążki mają p,q≥2 i pq≥6, więc norma mieszanego antyróżniczkowania kosztuje co najwyżej 100/6. Przedział przecina poprzedni ciągły ogon od 279/250. Pokrycie t≥1,107; poniżej pozostają luki, a 119 całkowań nadal nie wystarcza. 22/42. T06: niezależna kontrola kotwicy dla ustalonych p,m zapisana w CROSS_REVIEW.md bez zaliczenia całości zadania.
 
 Pakiet [s03_signed_quartic_1107.zip](certificates/s03_signed_quartic_1107.zip), SHA256 `d20f94a529ceff4d83f2f2dc42296cb8d010c12eec0812f7ad14aae4c7b0c4ba`. Odtworzenie: `python3 -I -B replay_left.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Zarchiwizowane jety, bez ponownej kwadratury i bez kompilacji.
+
+## Prążki podpisane: karta 1093/1000–1107/1000
+
+**21 XII, 01:50 CET:** na karcie [1093/1000,1107/1000] niezależnie odtworzono wszystkie 100 znaków pełnej theta (α=3/2, m=120). Centrum 11/10 ma ścisłą marżę >0,404433284; po skończonym obcięciu wysokich potęg obu odwrotności i wydzieleniu prążków (2,2), (2,3), (3,2), koszt ruchu <0,354024759. Oba podpisane bloki zachowują margines >1/20. W członie różnicowania podstawienia pozostawiono zwykłą bezpieczną normę; ostrzejsza waga dotyczy zmiany współczynników G i samej normy D. Domknięty prawy koniec jest dokładnie początkiem poprzedniego ogona. Pokrycie t≥1,093, luki niżej nadal otwarte; ścisły świadek dla 119 bez zmian. 22/42.
+
+Pakiet: [s03_signed_bands_1093.zip](certificates/s03_signed_bands_1093.zip), SHA256 `60b1b6bdc95353a15004bc7a2be97c200a1837aa8e8bf9491e68595422124d12`. Odtworzenie: `python3 -I -B replay_from_original.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Dwa odziedziczone wejścia są sprawdzane przez SHA256; bez ponownej kwadratury, Lean ani kompilacji.
