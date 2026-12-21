@@ -1,7 +1,7 @@
 # Audyt teorii alfa · rejestr
 
 
-> **Aktualizacja audytu (21 XII, 00:57 CET).** Ścisłe ciągłe pokrycie S03 zaczyna się od **9/8**. Karty poniżej 9/8 oparte na wadliwym przejściu z wagą 25/4 nie są zaliczone. Dolny świadek 119 bez zmian; minimum 120 pozostaje otwarte.
+> **Aktualizacja audytu (21 XII, 01:15 CET).** Ścisłe ciągłe pokrycie S03 zaczyna się od **279/250 = 1,116**. Starsze karty oparte na wadliwej wadze 25/4 nie są zaliczone. Dolny świadek 119 bez zmian; minimum 120 pozostaje otwarte.
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
@@ -374,3 +374,7 @@ S03: dla [35/32,9/8] nowa propozycja wykorzystuje kwadraturę Poissona i węższ
 **21 XII, 00:57 CET:** niezależnie odtworzono most z [9/8,19/16] do ciągłego ogona. Pokrycie S03 od 9/8 do nieskończoności; poniżej pozostają luki. 22/42.
 
 **21 XII, 01:10 CET:** T06/R: dla $1/\log q\ll\delta\ll\varepsilon\ll1$ na wysokich pionach potwierdzono majorantę $q^A e^{-cq\varepsilon}|v|^{-2q\delta}$ z (34.4) i XXXIV §2, z pełną sumą theta oraz wyborem najpierw $V$, potem $M_0$. Jest wystarczająca: dla $q\varepsilon/\log q\to\infty$ pochłania wielomianowy koszt jądra (23.3) i kontroluje wszystkie rzędy aktualizacji wyznacznika. Nie przenosimy do tego reżimu silniejszej osłony (31.3) z XXXI §1, gdzie obowiązują inne przesłanki. To dowód transferu niezerowości przy danych skończonego RHP, nie znaku. Kotwica przy $\varepsilon=C_0$ zachowuje $p,m$ i dodatnie przeskalowanie (31.1); sprawdzenie całej drogi do niej dla $\varepsilon\to e_*>0$ wymaga osobnej kontroli przesłanek A4/A7. S03: niezależna recenzja potwierdziła w karcie [9/8,19/16] osobną kontrolę translacji Cauchy’ego i skończonego podstawienia; nie użyto nieskończonej normy poza dyskiem. Bez zmiany zakresu i licznika 22/42.
+
+**21 XII, 01:15 CET.** Odtworzenie wymierne nowej karty [279/250,113/100] potwierdza wszystkie 100 znaków pełnej theta (α=3/2, m=120). Centrum 1123/1000: przesunięcie −23/2000 z lewych jetów wejściowych. W obu blokach podpisanych marża >0,48, koszt transportu dla szerokości 7/1000 <0,397. Karta przecina dotychczasowy ogon od 9/8, zatem nowe ciągłe pokrycie to t≥279/250=1,116. Poniższe luki nadal wykluczają wniosek o minimum 120; ścisły dolny świadek dla 119 pozostaje ważny. 22/42.
+
+Pakiet: [s03_signed_left_279_250.zip](certificates/s03_signed_left_279_250.zip), SHA256 `c4ee48b6c99b9e5cc44fb8b8afa77addd95200a6d4553b05f676473e980372d1`. Replay: `python3 -I -B replay_left.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Odtworzenie korzysta z zarchiwizowanych jetów, bez ponownej kwadratury MPC; stara waga 25/4 nie uczestniczy w tym certyfikacie.
