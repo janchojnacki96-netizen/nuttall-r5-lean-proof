@@ -38,7 +38,7 @@
 | T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | CONDITIONAL |
 | T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | E (niezależna recenzja końcowa) | VERIFIED; pełna theta, oba kierunki (38.1), dla każdego ustalonego α z tego wiersza |
 | G03 · Jedna waga i sumy | C | B | CONDITIONAL |
-| G04 · Przejście krytyczne | C | B | IN PROGRESS |
+| G04 · Przejście krytyczne | C | B | VERIFIED |
 | C01 · Twierdzenia 2 i 3 | D | A | VERIFIED — twierdzenia analityczne; liczbowe przykłady odrębnie, archiwum ★ |
 | C02 · Twierdzenie 4 | D | A | VERIFIED |
 | C03 · Redukcja C6 | D | A | CONDITIONAL |
@@ -512,3 +512,7 @@ Aktualizacja tej samej kontroli: **41/162 z zapisem i 22/162 z VERIFIED**, nadal
 ### 21 XII, przebieg 22:10 CET — 149/209 kroków zweryfikowanych
 
 24/42 pakiety; 149/209 kroków zweryfikowanych w swoim zakresie, 187/209 z zapisem, 0/12 rozdziałów. [Mapa](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/2b9ebead635fa01f389c07ca7c468407786fc397/papers/alpha-publication-plan/audit/MAPA_DOWODOW.md) · [kontrola 22:10](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/d85380ae4a52de7fcc7d63d6b69931bacba09564/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L668-L674). Złożono obie strony XLVII (47.1) przy osłonach wspólnej karty i sprawdzono (41.3). Zewnętrzny audyt wspólnej osłony trwa, a teza dotyczy ustalonej sumy skończonej. G05.01j: masy (64.6) przy startowej osłonie LXX. T05.02c: dokładne nieosobliwe odniesienie przy końcu, bez potwierdzenia znaku. E03.04: rekonstrukcja rozdziału 12 istnieje, oryginał Nuttall_Dnr nieprzypięty, ★ zachowane. Pięć zadań: A osłona startowa, B wariacja przy dolnym s, C karta G03, D kotwica T05, E gotowość rozdziału o deficycie. Nie uruchamiano obliczeń.
+
+### 21 XII, przebieg 22:30 CET — 155/214 kroków zweryfikowanych
+
+25/42 pakietów; 155/214 kroków zweryfikowanych w swoim zakresie, 192/214 z zapisem, 0/12 zamkniętych rozdziałów. [Mapa](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/476ace786d66c3bab3e868abc458547fb43cd8a7/papers/alpha-publication-plan/audit/MAPA_DOWODOW.md) · [kontrola 22:30](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/a98e68fd210e9165953b0fb79f814e29e67713c5/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L676-L683). G04 zaliczony dla ustalonej sumy skończonej: niezależnie skontrolowano osłonę na skraju zakresu s. G05.01k startowa osłona przy dokładnym progu; G03.01c tylko alternatywna lokalna droga; T05.02d transfer warunkowy; N04.02 zsynchronizowany z a–b bez zmiany stanu Lean. Pięć aktywnych zadań: A złożenie kotwicy, B złożenie H04, C oryginalna karta G03, D (21.3), E przykłady. Bez obliczeń.
