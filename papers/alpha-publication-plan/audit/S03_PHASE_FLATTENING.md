@@ -1,6 +1,6 @@
 # S03/R: znak pełnej theta od t=2 przez wyprostowanie fazy
 
-> **Bieżący wynik, 21 XII 01:15 CET:** nowy niezależny certyfikat daje ciągłe pokrycie od **279/250**. Nagłówki wcześniejszych kart są historyczne.
+> **Bieżący wynik (21 XII, 01:35 CET).** Ścisłe ciągłe pokrycie S03 od **1107/1000 = 1,107**. Starsze karty z wadliwą wagą 25/4 nie są zaliczone; minimum 120 pozostaje otwarte.
 
 
 > **Aktualizacja audytu (21 XII, 00:57 CET).** Poprawione karty z podpisaną macierzą i dokładnymi wagami dają ciągłe pokrycie od **9/8**. Poprzednich deklaracji poniżej 9/8 opartych na wadze 25/4 nadal nie zaliczamy. Dolny świadek 119 bez zmian; dokładne minimum 120 pozostaje otwarte.
@@ -307,3 +307,9 @@ Na pierwszej karcie zachowano podpisane osłony macierzy ze środka 47/40 z marg
 **21 XII, 01:15 CET.** Odtworzenie wymierne nowej karty [279/250,113/100] potwierdza wszystkie 100 znaków pełnej theta (α=3/2, m=120). Centrum 1123/1000: przesunięcie −23/2000 z lewych jetów wejściowych. W obu blokach podpisanych marża >0,48, koszt transportu dla szerokości 7/1000 <0,397. Karta przecina dotychczasowy ogon od 9/8, zatem nowe ciągłe pokrycie to t≥279/250=1,116. Poniższe luki nadal wykluczają wniosek o minimum 120; ścisły dolny świadek dla 119 pozostaje ważny. 22/42.
 
 Pakiet: [s03_signed_left_279_250.zip](certificates/s03_signed_left_279_250.zip), SHA256 `c4ee48b6c99b9e5cc44fb8b8afa77addd95200a6d4553b05f676473e980372d1`. Replay: `python3 -I -B replay_left.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Odtworzenie korzysta z zarchiwizowanych jetów, bez ponownej kwadratury MPC; stara waga 25/4 nie uczestniczy w tym certyfikacie.
+
+## Transport kwartykowy do 1107/1000
+
+**21 XII, 01:35 CET:** niezależny rachunek wymierny potwierdza wszystkie 100 znaków na [1107/1000,9/8] dla pełnej theta, α=3/2, m=120. Przy centrum 279/250 ścisłe marginesy obu bloków przekraczają 0,46, a koszt ruchu po wydzieleniu współczynnika (2,2) jest mniejszy niż 0,431 także przy osłonie 1 dla wag przesunięć. Pozostałe prążki mają p,q≥2 i pq≥6, więc norma mieszanego antyróżniczkowania kosztuje co najwyżej 100/6. Przedział przecina poprzedni ciągły ogon od 279/250. Pokrycie t≥1,107; poniżej pozostają luki, a 119 całkowań nadal nie wystarcza. 22/42. T06: niezależna kontrola kotwicy dla ustalonych p,m zapisana w CROSS_REVIEW.md bez zaliczenia całości zadania.
+
+Pakiet [s03_signed_quartic_1107.zip](certificates/s03_signed_quartic_1107.zip), SHA256 `d20f94a529ceff4d83f2f2dc42296cb8d010c12eec0812f7ad14aae4c7b0c4ba`. Odtworzenie: `python3 -I -B replay_left.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Zarchiwizowane jety, bez ponownej kwadratury i bez kompilacji.
