@@ -369,7 +369,7 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 | B01.01 | Rozdzielić (91.5), (190.1) i (249.1), ustalić zanik pierwszej poprawki. | — |
 | B01.02 | Uzasadnić pełną deformację CCXLVIII §2 z kosztami grup i ogonów. | CONDITIONAL · [recenzja oryginału](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/432867a223843531e34eb303fa86c3225baf83a2/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L440-L442); pełna TV i przypadek remisu nadal zależnościami.; [kontrola 15:10](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f632c23321beef84967a5b16b1c7dd87673ae17c/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L456-L458): uzupełnienie B-TV dla rosnącej rodziny przy wymienionych wejściach, bez podpisanego remisu |
 | B01.03 | Przy remisie sprawdzić wybór progu CCXLIX §2. | CONDITIONAL · [recenzja oryginału](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/432867a223843531e34eb303fa86c3225baf83a2/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L440-L442); pełna TV i przypadek remisu nadal zależnościami. [kontrola 15:30](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/bc82f2c4d1addabb7b2dbab52f5b68ead5819a91/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L460-L462): rozdzielenie dokładnych progów i TV podpisanego skoku warunkowo rozliczone na niezdegenerowanej karcie. |
-| B01.04 | Przypisać każdemu wierszowi CCL §2 błąd i przesłanki dokładności $o(W^{-2})$. Sprawdzić ograniczenie wniosku po zaokrągleniu. | CONDITIONAL · [recenzja oryginału](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/432867a223843531e34eb303fa86c3225baf83a2/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L440-L442); pełna TV i przypadek remisu nadal zależnościami. |
+| B01.04 | Przypisać każdemu wierszowi CCL §2 błąd i przesłanki dokładności $o(W^{-2})$. Sprawdzić ograniczenie wniosku po zaokrągleniu. | CONDITIONAL · [recenzja oryginału](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/432867a223843531e34eb303fa86c3225baf83a2/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L440-L442); pełna TV i przypadek remisu nadal zależnościami.; [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ffe061a42c1640aef13ab60621541484038e6ebb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L476-L478): CCL w zakresie właściwym każdemu wierszowi, z warunkami drugiego testu; brak gwarancji dokładnego minimum dla konkretnego r. |
 
 ## Minima i algorytmy
 
@@ -379,10 +379,10 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| C01.01 | Tw. 2. Dla danego $r,M$ uzyskać wymierne $a>0$, poziom 0 dla $p<r$ i oba ograniczenia dające $m(r)=M$. | — |
-| C01.02 | Tw. 3. Dowieść równoważności z $s_M\le a<s_{M-1}$, objąć $M=0$ i uzyskać $s_{M+1}/s_M\to e^{-2/3}$. | — |
-| C01.03 | CCXXXII. Powiązać testy z całą półosią, wykluczeniem pośrednich ułamków i skokiem przy 979026. Oddzielić dane o 67 parach i 4 znakach. | [Archiwum 5–32](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/REPRODUCIBILITY.md#L5-L32) |
-| C01.04 | CLXXXIII. Sprawdzić oba krańce dla $c_*$, dwa poziomy i ścisłość niezbędnych znaków. | [D 47](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L47) |
+| C01.01 | Tw. 2. Dla danego $r,M$ uzyskać wymierne $a>0$, poziom 0 dla $p<r$ i oba ograniczenia dające $m(r)=M$. | **VERIFIED, oryginał** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ffe061a42c1640aef13ab60621541484038e6ebb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L472-L474); oba świadki i kontrola niższych rzędów od poziomu zero. |
+| C01.02 | Tw. 3. Dowieść równoważności z $s_M\le a<s_{M-1}$, objąć $M=0$ i uzyskać $s_{M+1}/s_M\to e^{-2/3}$. | **VERIFIED, oryginał** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ffe061a42c1640aef13ab60621541484038e6ebb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L472-L474); granice przy ustalonym r i indeks M=0. |
+| C01.03 | CCXXXII. Powiązać testy z całą półosią, wykluczeniem pośrednich ułamków i skokiem przy 979026. Oddzielić dane o 67 parach i 4 znakach. | [Archiwum 5–32](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/REPRODUCIBILITY.md#L5-L32); **VERIFIED w warstwie analitycznej; ★ archiwalne dane** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ffe061a42c1640aef13ab60621541484038e6ebb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L472-L474); testy mają znaczenie globalne przez CXCVII, nie przez sam test w zerze. |
+| C01.04 | CLXXXIII. Sprawdzić oba krańce dla $c_*$, dwa poziomy i ścisłość niezbędnych znaków. | [D 47](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc68d67a93735b4fc2216177219c931618ff759a/papers/alpha-publication-plan/audit/D_MINIMA.md#L47); **VERIFIED w warstwie analitycznej; ★ archiwalne dane** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ffe061a42c1640aef13ab60621541484038e6ebb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L472-L474); nie powtarzano wyznaczania c_* i certyfikatów znaków. |
 
 ### C02
 
@@ -403,7 +403,7 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 | C03.01 | Uzgodnić dane CCXXXIII, zakres z G04 i znany sukces przy $m+1$. | — |
 | C03.02 | Wyprowadzić oba błędy i próg (237.4) bez użycia wniosku C6. | — |
 | C03.03 | Sprawdzić zakres $p<r-L_0$ i oddzielnie lewy koniec ostatniego pasa. | — |
-| C03.04 | Dla $p<r$ w pasie zbadać pochodne 0–5. Dla $p=r$ sprawdzić model, dwa punkty i limit czterech porównań. | — |
+| C03.04 | Dla $p<r$ w pasie zbadać pochodne 0–5. Dla $p=r$ sprawdzić model, dwa punkty i limit czterech porównań. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ffe061a42c1640aef13ab60621541484038e6ebb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L480-L482); po (231.1)–(231.2) i warunku rozdzielenia: do czterech porównań, nie algorytm rozpoznania zera. |
 | C03.05 | Dla $K=A_0=1$ odzyskać $L_0=30$, $D=60$. Pozostawić otwarte dokładne styki C4–C5. | — |
 
 ### Z01
