@@ -1,5 +1,7 @@
 # S03/R: znak pełnej theta od t=2 przez wyprostowanie fazy
 
+> **Bieżący wynik, 21 XII 01:15 CET:** nowy niezależny certyfikat daje ciągłe pokrycie od **279/250**. Nagłówki wcześniejszych kart są historyczne.
+
 
 > **Aktualizacja audytu (21 XII, 00:57 CET).** Poprawione karty z podpisaną macierzą i dokładnymi wagami dają ciągłe pokrycie od **9/8**. Poprzednich deklaracji poniżej 9/8 opartych na wadze 25/4 nadal nie zaliczamy. Dolny świadek 119 bez zmian; dokładne minimum 120 pozostaje otwarte.
 
@@ -299,3 +301,9 @@ Promień holomorficzności G= (log L″)″ wynoszący 3/25 stosujemy **tylko do
 Na pierwszej karcie zachowano podpisane osłony macierzy ze środka 47/40 z marginesem >.650; rozszerzenie ma koszt transportu <.637. Na drugiej karcie wykonano wymierną translację wejścia z tych samych 1024 współczynników Cauchy'ego o dokładne 3/80 i zmniejszono promień referencyjny z 7/50 do 41/400. Zachowano 720 współczynników (716 dla G); ograniczenie całego ogona translacji wykorzystuje iloraz kolejnych wyrazów <1 we wszystkich potrzebnych stopniach. Środek 97/80 przeszedł kontrolę obu parzystości (margines >.746). Przy H=.084 dowiedziony promień odwrotności jest <.081746, a koszt transportu <.309. Oba przedziały są ciągłe i nie są siatką próbek w t.
 
 [Pakiet łączący](certificates/s03_signed_bridge_9_8.zip), commit `c5da9301e279a46b3f8239ce78f434aa22f8c86f`, SHA256 `457d0546c6c3cfff852b4cf8797dfbce711f7a5c46f8236886bf858ea20a1d48`. Rozpakować i uruchomić `python3 -I -B replay_bridge.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Pakiet sprawdza SHA256 starej paczki, odtwarza przesunięte jety z danych, sprawdza podpisane macierze i wszystkie ścisłe nakładki. Czyste odtworzenie przeszło z kodem 0 bez kompilacji.
+
+## Karta 279/250–113/100: podpisany transport
+
+**21 XII, 01:15 CET.** Odtworzenie wymierne nowej karty [279/250,113/100] potwierdza wszystkie 100 znaków pełnej theta (α=3/2, m=120). Centrum 1123/1000: przesunięcie −23/2000 z lewych jetów wejściowych. W obu blokach podpisanych marża >0,48, koszt transportu dla szerokości 7/1000 <0,397. Karta przecina dotychczasowy ogon od 9/8, zatem nowe ciągłe pokrycie to t≥279/250=1,116. Poniższe luki nadal wykluczają wniosek o minimum 120; ścisły dolny świadek dla 119 pozostaje ważny. 22/42.
+
+Pakiet: [s03_signed_left_279_250.zip](certificates/s03_signed_left_279_250.zip), SHA256 `c4ee48b6c99b9e5cc44fb8b8afa77addd95200a6d4553b05f676473e980372d1`. Replay: `python3 -I -B replay_left.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Odtworzenie korzysta z zarchiwizowanych jetów, bez ponownej kwadratury MPC; stara waga 25/4 nie uczestniczy w tym certyfikacie.
