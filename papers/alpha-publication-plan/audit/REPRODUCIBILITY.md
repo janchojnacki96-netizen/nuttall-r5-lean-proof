@@ -317,3 +317,7 @@ Dwa świadectwa dla pary (dolny m=3, górny m=4) mają ★. Pierwszy brak pakiet
 ### 21 XII, 21:30 CET · S03.01, zewnętrzna przesłanka ★
 
 Wynik m=0 dla pełnej theta powołuje się na [S. Sra, v1](https://hexagonmath.org/pdf/2610.00721v1), tw. 1.1 i lemat 2.2. Transfer SR₄⇒SR₃ jest analityczny, lecz źródło używa w części zwartej rachunku przedziałowego (Assumption 1.5, dokładne operacje Python/SymPy i zaokrąglanie na zewnątrz mpmath.iv). To zewnętrzna ★; publicznie przypięte pliki i jedna komenda są sprawdzane osobno. Świadectwa pary pozostają osobnymi ★. Niczego nie uruchomiono. [kontrola 21:30](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/1c170aea2f32c90cdbb073c8686fdbc9a30a4d22/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L652-L658)
+
+### 21 XII, 21:50 CET · Sra, publiczne metadane
+
+[Przypięty katalog publikacji](https://github.com/suvrit/preprints/tree/a1ac220e7668e2ebb92a4eaba916a2ce33a7980c/preprints/csordas) zawiera artykuł, znacznik czasu i opis wersji. Nie znaleziono przypiętego kodu, danych ani jednolitej komendy dla znaków do rzędu 3. Opis znaku W₃ obejmuje część zwartą walidowaną przedziałowo oraz ogon analityczny. Nie jest potrzebna kontrola rzędu 4 ani 5 do zastosowania S03.01. Nie wykonano certyfikacji. [kontrola 21:50](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f4403220520b8c93af656042049462b3b5042a55/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L660-L666)
