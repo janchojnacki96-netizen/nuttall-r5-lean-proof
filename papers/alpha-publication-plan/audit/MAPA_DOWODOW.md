@@ -20,8 +20,8 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| D01.01 | Dla sześciu odesłań ustalić dokument, wersję i obiekt Git. | VERIFIED · odtworzony [wykaz wersji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L69-L72) |
-| D01.02 | Zestawić brzmienie tezy z przypiętą wersją, odnotować różnice. | VERIFIED · odtworzone [porównanie brzmienia i numerów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L69-L72) |
+| D01.01 | Dla sześciu odesłań ustalić dokument, wersję i obiekt Git. | VERIFIED · odtworzony [wykaz wersji](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L69-L72); [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L484-L486) |
+| D01.02 | Zestawić brzmienie tezy z przypiętą wersją, odnotować różnice. | VERIFIED · odtworzone [porównanie brzmienia i numerów](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c610edc841f99e360ab09821ffb99985ef63e664/papers/alpha-publication-plan/audit/A_FOUNDATIONS.md#L69-L72); [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L484-L486) |
 
 ### D02
 
@@ -81,9 +81,9 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| R01.01 | Znak $W_5(\Phi;0)<0$, kontrola ogona i przejście do wnętrza dają dolne ograniczenie. | — |
-| R01.02 | Podstawienie $x$, kongruencja i zakres 51 przedziałów wraz ze stykami dają przesłankę górną. | — |
-| R01.03 | F01 i zgodność definicji po obu stronach dają dokładne minimum. | — |
+| R01.01 | Znak $W_5(\Phi;0)<0$, kontrola ogona i przejście do wnętrza dają dolne ograniczenie. | **VERIFIED w warstwie analitycznej; ★ archiwalny znak** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L488-L490); niepełny samodzielny publiczny pakiet dolnego rachunku. |
+| R01.02 | Podstawienie $x$, kongruencja i zakres 51 przedziałów wraz ze stykami dają przesłankę górną. | **VERIFIED w warstwie analitycznej; ★ archiwalne znaki** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L488-L490); podstawienie i kongruencja, 51 domkniętych przedziałów ze stykami. |
+| R01.03 | F01 i zgodność definicji po obu stronach dają dokładne minimum. | **VERIFIED, wniosek z obu świadków** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L488-L490); odrębna zależność od obu archiwalnych świadectw. |
 
 ## Nuttall i mapa
 
@@ -366,7 +366,7 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| B01.01 | Rozdzielić (91.5), (190.1) i (249.1), ustalić zanik pierwszej poprawki. | — |
+| B01.01 | Rozdzielić (91.5), (190.1) i (249.1), ustalić zanik pierwszej poprawki. | **VERIFIED, zakres i implikacje** · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L492-L494); zanik c nie wynika z samego (91.5); (249.1) nadal warunkowe. |
 | B01.02 | Uzasadnić pełną deformację CCXLVIII §2 z kosztami grup i ogonów. | CONDITIONAL · [recenzja oryginału](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/432867a223843531e34eb303fa86c3225baf83a2/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L440-L442); pełna TV i przypadek remisu nadal zależnościami.; [kontrola 15:10](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/f632c23321beef84967a5b16b1c7dd87673ae17c/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L456-L458): uzupełnienie B-TV dla rosnącej rodziny przy wymienionych wejściach, bez podpisanego remisu |
 | B01.03 | Przy remisie sprawdzić wybór progu CCXLIX §2. | CONDITIONAL · [recenzja oryginału](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/432867a223843531e34eb303fa86c3225baf83a2/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L440-L442); pełna TV i przypadek remisu nadal zależnościami. [kontrola 15:30](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/bc82f2c4d1addabb7b2dbab52f5b68ead5819a91/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L460-L462): rozdzielenie dokładnych progów i TV podpisanego skoku warunkowo rozliczone na niezdegenerowanej karcie. |
 | B01.04 | Przypisać każdemu wierszowi CCL §2 błąd i przesłanki dokładności $o(W^{-2})$. Sprawdzić ograniczenie wniosku po zaokrągleniu. | CONDITIONAL · [recenzja oryginału](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/432867a223843531e34eb303fa86c3225baf83a2/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L440-L442); pełna TV i przypadek remisu nadal zależnościami.; [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ffe061a42c1640aef13ab60621541484038e6ebb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L476-L478): CCL w zakresie właściwym każdemu wierszowi, z warunkami drugiego testu; brak gwarancji dokładnego minimum dla konkretnego r. |
@@ -400,9 +400,9 @@ W T01–T06 przyjmujemy $L=\log r$, $W=\log\log r$ i deficyt $2r-m_\alpha(r)$. W
 
 | ID | Krok do odtworzenia lub sprawdzenia | Zapis kontroli |
 |---|---|---|
-| C03.01 | Uzgodnić dane CCXXXIII, zakres z G04 i znany sukces przy $m+1$. | — |
-| C03.02 | Wyprowadzić oba błędy i próg (237.4) bez użycia wniosku C6. | — |
-| C03.03 | Sprawdzić zakres $p<r-L_0$ i oddzielnie lewy koniec ostatniego pasa. | — |
+| C03.01 | Uzgodnić dane CCXXXIII, zakres z G04 i znany sukces przy $m+1$. | REVIEW · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L496-L498); zakres G04 i sukces m+1 jawnie ujęte. |
+| C03.02 | Wyprowadzić oba błędy i próg (237.4) bez użycia wniosku C6. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L496-L498); oba błędy i (237.4) po (236.1); dokładna globalna droga wciąż otwarta. |
+| C03.03 | Sprawdzić zakres $p<r-L_0$ i oddzielnie lewy koniec ostatniego pasa. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ef5d440c644d815e6f3fa34c3a417b47452a87a7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L496-L498); literalna osłona obejmuje także p=r−L₀. |
 | C03.04 | Dla $p<r$ w pasie zbadać pochodne 0–5. Dla $p=r$ sprawdzić model, dwa punkty i limit czterech porównań. | CONDITIONAL · [kontrola](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/ffe061a42c1640aef13ab60621541484038e6ebb/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L480-L482); po (231.1)–(231.2) i warunku rozdzielenia: do czterech porównań, nie algorytm rozpoznania zera. |
 | C03.05 | Dla $K=A_0=1$ odzyskać $L_0=30$, $D=60$. Pozostawić otwarte dokładne styki C4–C5. | — |
 
