@@ -2,7 +2,7 @@
 
 Projekt „Zrozumienie” · 21 grudnia 2026 · Nota do niezależnego audytu
 
-**Wynik.** W kryterium wyznacznikowym wystarczy wymagać, aby dla każdego ustalonego $n$ znaki wyznaczników od pewnego rzędu były ściśle dodatnie albo od pewnego rzędu ściśle ujemne. Próg i wybór znaku mogą zależeć od $n$. Poniżej dowodzimy równoważności tego warunku z RH. Bezwarunkowe wykazanie stabilizacji pozostaje otwarte.
+**Wynik.** W kryterium wyznacznikowym wystarczy wymagać, aby dla każdego ustalonego $n$ znaki wyznaczników od pewnego rzędu były ściśle dodatnie albo od pewnego rzędu ściśle ujemne. Próg i wybór znaku mogą zależeć od $n$. Wystarczą nawet dowolnie długie wspólne odcinki stałego ścisłego znaku dla każdej skończonej liczby początkowych kolumn. Oba warunki są równoważne RH. Bezwarunkowe wykazanie stabilizacji pozostaje otwarte.
 
 ## 1. Normalizacja i twierdzenie
 
@@ -29,8 +29,10 @@ Szereg dla $H$ jest lokalny w zerze. Współczynniki o ujemnych indeksach przyjm
 2. Dla każdych całkowitych $n,r\ge1$ mamy $D(n,r)>0$.
 3. Dla każdego $n\ge1$ istnieją $R_n\ge1$ i $\sigma_n\in\{-1,1\}$ takie, że $\sigma_nD(n,r)>0$ dla każdego całkowitego $r\ge R_n$.
 4. Dla każdego niezerowego $P\in\mathbb R[z]$ ciąg $[z^r]P(z)H(z)$ ma skończenie wiele zmian znaku po pominięciu wyrazów zerowych.
+5. **Wspólne odcinki.** Dla każdych całkowitych $m,L\ge1$ istnieją całkowite $R\ge1$ i znaki $\sigma_1,\ldots,\sigma_m\in\{-1,1\}$ takie, że
+   $\sigma_n D(n,r)>0$ dla wszystkich $1\le n\le m$ i wszystkich całkowitych $R\le r<R+L$.
 
-W punkcie 3 zera na końcowym odcinku są wykluczone. W punkcie 4 są dozwolone. Dla $n=0$ zawsze mamy $D(0,r)=\beta_0^r$.
+W punkcie 5 początek odcinka jest wspólny dla wszystkich $m$ kolumn. Znaki mogą zależeć od kolumny i wybranego odcinka. Brak wymagań poza odcinkiem. W punkcie 3 zera na końcowym odcinku są wykluczone. W punkcie 4 są dozwolone. Dla $n=0$ zawsze mamy $D(0,r)=\beta_0^r$.
 
 ## 2. Dwie reprezentacje wyznacznika
 
@@ -75,6 +77,8 @@ Istotnie, dzielimy każdy wiersz przez jego pierwszy wpis, od dołu odejmujemy w
 
 Jeśli iloraz miałby $k+1$ zmian znaku, wybieramy $k+2$ rosnących indeksów z naprzemiennymi niezerowymi wartościami. Na każdym z kolejnych rozłącznych odcinków kroków suma różnic ma znak wartości końcowej. Wybieramy po jednej różnicy tego znaku. Otrzymujemy co najmniej $k$ zmian znaku różnic, podczas gdy indukcja dopuszcza najwyżej $k-1$. Dzielenie przez $f_0$ zachowuje liczbę zmian znaku. To kończy dowód.
 
+**Wersja na odcinku skończonym.** Wystarczy, by każdy $C_p$ miał stały ścisły znak dla tych $m$, dla których wszystkie indeksy $m,\ldots,m+p-1$ mieszczą się w odcinku. Dowód działa bez zmiany, gdyż po każdym różnicowaniu odcinek skraca się o jeden krok z prawej, a (2) potrzebuje dokładnie tych indeksów. Dla odcinka o długości co najwyżej $k+1$ wniosek jest natychmiastowy.
+
 ## 4. Od kolumn do wielomianu
 
 Załóżmy 3. Dla $P(z)=\sum_{j=0}^k c_jz^j$ wybieramy $M=\max(k,1,R_1,\ldots,R_{k+1})$ i $f_j(m)=h_{m-j}$. Macierz $[h_{m+i-j}]$ jest transpozycją ostatniej macierzy w (1) dla $n=p,r=m$. Zatem
@@ -117,11 +121,59 @@ $$
 =\sum_{m\ge0} b_m(M_*+t)^m .
 $$
 
-Jest to sprzeczne z promieniem zbieżności. Dowodzi to 4 ⇒ 1 i kończy dowód twierdzenia.
+Jest to sprzeczne z promieniem zbieżności. Dowodzi to 4 ⇒ 1 i zamyka dowód równoważności punktów 1–4.
+
+### 5.1. Kryterium wspólnych odcinków
+
+Z punktu 3 wynika punkt 5. Dla ustalonego $m$ bierzemy $R=\max_{1\le n\le m}R_n$. Na odcinku zaczynającym się w $R$ możemy wtedy wybrać dowolną długość $L$.
+
+Aby wykazać 5 ⇒ 1, ponownie załóżmy, że RH jest fałszywa. Użyjemy $M_*,k,P_*,G$ z §5. Potrzebujemy informacji, jak długo współczynniki $G$ mogą unikać zmiany znaku.
+
+**Dominujące bieguny.** Na okręgu $|z|=M_*$ wszystkie bieguny $G$ są nierzeczywiste. Niech $d$ będzie największą z ich krotności, a $\alpha_1,\ldots,\alpha_q$ wszystkimi różnymi biegunami tej krotności na tym okręgu. Dla $g_r=[z^r]G(z)$ mamy
+
+$
+M_*^r r^{1-d}g_r=U_r+o(1),\qquad
+U_r=\sum_{\ell=1}^q c_\ell w_\ell^r,\qquad
+w_\ell=M_*/\alpha_\ell. \tag{3}
+$
+
+Po odjęciu wszystkich części głównych na tym okręgu pozostaje funkcja holomorficzna w większym kole. Jej współczynniki po normalizacji z (3) maleją wykładniczo. Składnik $b_\ell(1-z/\alpha_\ell)^{-d}$ wnosi współczynnik $b_\ell\binom{r+d-1}{d-1}\alpha_\ell^{-r}$, więc $c_\ell=b_\ell/(d-1)!\ne0$. Niższe potęgi biegunowe dają po normalizacji $o(1)$. Sprzężenia zapewniają rzeczywistość $U_r$. Liczby $w_\ell$ są różne, mają moduł 1 i żadna nie jest równa 1.
+
+**Oba znaki w każdym dostatecznie późnym bloku ustalonej długości.** Piszmy $C=\sum_\ell|c_\ell|$, $S=\sum_\ell|c_\ell|^2>0$. Niech $\langle u\rangle_{a,B}$ oznacza średnią $u_r$ po $a\le r<a+B$. Ze wzoru na sumę geometryczną, jednostajnie względem $a$, dostajemy
+
+$
+\begin{aligned}
+|\langle U\rangle_{a,B}|
+&\le \frac2B\sum_\ell\frac{|c_\ell|}{|1-w_\ell|},\\
+|\langle U^2\rangle_{a,B}-S|
+&\le \frac2B\sum_{\ell\ne h}
+\frac{|c_\ell c_h|}{|1-w_\ell\overline{w_h}|}.
+\end{aligned} \tag{4}
+$
+
+W drugim wierszu rozwijamy $U_r^2=|U_r|^2$. Wybieramy jedno całkowite $B$ tak duże, aby prawe strony wynosiły odpowiednio najwyżej $S/(4C)$ i $S/2$. Ponieważ $|U_r|\le C$, mamy $|U_r|\ge U_r^2/C$. Zatem dla obu znaków
+
+$
+\left\langle \frac{|U|\pm U}{2}\right\rangle_{a,B}
+\ge \frac12\left(\frac{S}{2C}-\frac{S}{4C}\right)
+=\frac{S}{8C}.
+$
+
+W każdym bloku istnieją więc wartości $U_r\ge S/(8C)$ i $U_r\le-S/(8C)$. Wybierzmy $r_0\ge1$ tak, by dla $r\ge r_0$ moduł błędu w (3) był mniejszy niż $S/(16C)$. Czynnik normalizujący jest dodatni. Każdy blok długości $B$ rozpoczynający się od $a\ge r_0$ zawiera zatem oba ścisłe znaki $g_r$.
+
+**Powrót do wyznaczników.** W punkcie 5 wybierzmy
+
+$
+m=k+1,\qquad L=(r_0-1)+(k+1)B .
+$
+
+Po odrzuceniu indeksów $r<r_0$ ze wspólnego odcinka pozostanie co najmniej $(k+1)B$ kolejnych rzędów. W pierwszych $k+1$ rozłącznych blokach długości $B$ mamy po jednej lub więcej zmianach znaku $g_r$, nawet po pominięciu zer. Z drugiej strony $g_r$ jest kombinacją $h_r,\ldots,h_{r-k}$ z §4 dla $P=P_*$. Dzięki ścisłym znakom w pierwszych $k+1$ kolumnach możemy na tym samym odcinku zastosować skończoną wersję lematu z §3. Daje ona najwyżej $k$ zmian znaku. Sprzeczność dowodzi 5 ⇒ 1 i kończy dowód twierdzenia.
 
 ## 6. Co można wskazać na mapie D(n,r)
 
 Jeżeli istnieje nierzeczywisty biegun, to wśród **pierwszych $k+1$ kolumn** co najmniej jedna przyjmuje obydwa ścisłe znaki nieskończenie często albo zawiera nieskończenie wiele dokładnych zer. Istotnie, już stabilizacja tych kolumn wystarczyłaby w §4 dla $P_*$. Wniosek nie identyfikuje konkretnej kolumny ani pierwszego ujemnego wyznacznika. Dla ciągu współczynników $P_*H$ sam §5 wymusza nieskończenie wiele zmian znaku nawet po pominięciu zer.
+
+Z §5.1 wynika więcej. Gdyby RH była fałszywa, w **każdym** bloku $(k+1)B$ kolejnych rzędów od $r_0$ wzwyż wśród pierwszych $k+1$ kolumn wystąpiłoby dokładne zero lub zmiana znaku w obrębie jednej kolumny. Kolumna, w której to nastąpi, może zależeć od bloku.
 
 W dowodzie wystarcza badanie wielomianów kasujących początkowe odcinki uporządkowanej listy dodatnich biegunów, z krotnościami i z pustym odcinkiem włącznie. Samo sprawdzenie wielomianów o ograniczonym stopniu daje informację tylko o biegunach, przed którymi i na których okręgu mieści się odpowiednio mało biegunów rzeczywistych.
 
@@ -135,4 +187,4 @@ $$
 
 Dodatniość prawej strony sama nie wymusza stabilizacji. Dla $u_r=\cos(r\pi/3)$ mamy $u_r^2-u_{r-1}u_{r+1}=3/4$, mimo nieskończenie wielu zmian znaku. Przykład dotyczy jednej nierówności i nie odtwarza całej tablicy momentów $\xi$.
 
-**Otwarte zadanie.** Wyprowadzić punkt 3 lub 4 bez założenia RH. Dowód równoważności nie dostarcza tej przesłanki. Nie wymaga obliczeń przedziałowych ani hipotez o prostocie zer lub rozdzieleniu ich modułów.
+**Otwarte zadanie.** Udowodnić jeden z warunków 3–5 bez założenia RH. Dowód równoważności nie dostarcza tej przesłanki. Nie wymaga obliczeń przedziałowych ani hipotez o prostocie zer lub rozdzieleniu ich modułów.
