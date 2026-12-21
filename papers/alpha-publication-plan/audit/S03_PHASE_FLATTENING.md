@@ -1,6 +1,6 @@
 # S03/R: znak pełnej theta od t=2 przez wyprostowanie fazy
 
-> **Bieżący wynik (21 XII, 01:50 CET).** Ścisłe ciągłe pokrycie S03 od **1093/1000 = 1,093**. Dawne karty oparte na wadliwej wadze 25/4 nadal nie są zaliczone; minimum 120 pozostaje otwarte.
+> **Bieżący wynik (21 XII, 02:10 CET).** Ścisłe ciągłe pokrycie S03 od **2167/2000 = 1,0835**. Dawne karty oparte na wadliwej wadze 25/4 nadal nie są zaliczone; minimum 120 pozostaje otwarte.
 
 
 > **Aktualizacja audytu (21 XII, 00:57 CET).** Poprawione karty z podpisaną macierzą i dokładnymi wagami dają ciągłe pokrycie od **9/8**. Poprzednich deklaracji poniżej 9/8 opartych na wadze 25/4 nadal nie zaliczamy. Dolny świadek 119 bez zmian; dokładne minimum 120 pozostaje otwarte.
@@ -319,3 +319,9 @@ Pakiet [s03_signed_quartic_1107.zip](certificates/s03_signed_quartic_1107.zip), 
 **21 XII, 01:50 CET:** na karcie [1093/1000,1107/1000] niezależnie odtworzono wszystkie 100 znaków pełnej theta (α=3/2, m=120). Centrum 11/10 ma ścisłą marżę >0,404433284; po skończonym obcięciu wysokich potęg obu odwrotności i wydzieleniu prążków (2,2), (2,3), (3,2), koszt ruchu <0,354024759. Oba podpisane bloki zachowują margines >1/20. W członie różnicowania podstawienia pozostawiono zwykłą bezpieczną normę; ostrzejsza waga dotyczy zmiany współczynników G i samej normy D. Domknięty prawy koniec jest dokładnie początkiem poprzedniego ogona. Pokrycie t≥1,093, luki niżej nadal otwarte; ścisły świadek dla 119 bez zmian. 22/42.
 
 Pakiet: [s03_signed_bands_1093.zip](certificates/s03_signed_bands_1093.zip), SHA256 `60b1b6bdc95353a15004bc7a2be97c200a1837aa8e8bf9491e68595422124d12`. Odtworzenie: `python3 -I -B replay_from_original.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Dwa odziedziczone wejścia są sprawdzane przez SHA256; bez ponownej kwadratury, Lean ani kompilacji.
+
+## Karta 2167/2000–2189/2000 — różnicowanie obciętych potęg
+
+**21 XII, 02:10 CET:** karta z centrum 543/500 i promieniem 7/1000 nie przeszła osłony perturbacji (0,4815 przy marży 0,3561); nie jest to świadek złego znaku. Niezależna karta z centrum 1089/1000 i promieniem 11/2000 przeszła na oryginalnych jetach: centralna marża >0,366, koszt całej perturbacji <0,335, ścisła pozostała marża obu bloków >31/1000. Dowód mieszanej różnicy wykorzystuje pochodną wzdłuż odcinka między dwiema odwrotnościami, z obcięciem pozostałych czynników do stopnia 98, gdy różnicowany czynnik ma stopień ≥1. Przedział [2167/2000,2189/2000] przecina poprzedni ogon na t≥1093/1000. Dla pełnej theta, α=3/2, m=120 zweryfikowano wszystkie 100 znaków od t=1,0835; niżej pozostają luki. 22/42. W T06 rozliczono gałąź λ_*∈(0,1), ε→0 pod danymi skończonego RHP, bez zatwierdzania całego zadania.
+
+Pakiet [s03_signed_bands_2167_2000.zip](certificates/s03_signed_bands_2167_2000.zip), SHA256 `ba3ca9fcfb2f5df571670da350ab36efbd987e7515bd31a2410b1d31947adab6`. Odtworzenie: `python3 -I -B replay_1089.py /ścieżka/do/s03_9_8_signed_matrix_certificate.zip`. Bez ponownej kwadratury ani kompilacji.
