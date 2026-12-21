@@ -326,3 +326,11 @@ Drugie odtworzenie złożenia w rewizji źródłowej b14e321b874c944c2235fdbcf71
 Zaokrąglenia zgodnie z XXXVIII §5: X=X_f(p_*), δ_r=r^(−1/20), m_−=floor(X−δ_r), m_+=ceil(X+δ_r). Monotoniczność w p dotyczy całego pasma: błąd O_k(e+s+1/(qs)) w (38.5) jest o(1) jednostajnie w (36.1). Największy zagrożony p_* zależy od znaku β sin(2πk), a ewentualny p_*+1 ma poprawkę dodatnią. Wybory c_−<1/k i c_+>C'_k zapewniają wspólne pokrycie z (34.2). Z m_−+1≤m_f(r)≤m_+ wynika m_f(r)=X_f(p_*)+O(1); z 0≤r−p_*≤1 i dokładnego progu dostajemy obie nierówności z planu, tj. (2r−m_f(r)) log r log log r / r → −2/k.
 
 Zaliczenie T06 jest audytem matematycznym z jawnymi, skontrolowanymi zależnościami macierzowymi i analitycznymi; dotyczy wyłącznie pełnej theta i każdego z osobna ustalonego k>1 z 2k niecałkowitym. Nie daje jednostajności w k, efektywnego rzędu początkowego, porównania z parą składników ani oceny certyfikatów S03 (★). Bez Lean, CI i nowych obliczeń przedziałowych.
+
+#### T03 — lokalny zapas siodłowy w XXXVI §4 dla 1/2<k<1
+
+W tej klasie znak części urojonej H'_L nie pomaga na górnym brzegu. Można jednak rozliczyć koszt bez założenia aL→∞. Na zwartej rurze odległej od w=0 równanie z₀=log w+log H'_L(z₀), z H'_L(z)=(1+z/L)^(1/k−1), daje z₀=log w+O_k(1/L). Pochodna prawej strony względem z₀ jest O_k(1/L), a przy w rzeczywistym rozwiązanie jest rzeczywiste. Wystarcza stąd |ψ|≤P+O_k(ε), ψ=Im z₀, P=π/2. Przez 1/L=k(1−θ)ε i rozwinięcie na tej zwartej rurze,
+Re(wH'_L(z₀)) = u(1+O_k(ε))−v(1−k)(1−θ)ψε+O_k(ε²).
+Dla |v|≤2+2η wkład ze znakiem minus ma koszt najwyżej Bε+O_k(ε²), B=(2+2η)P(1−k)<2. Najpierw wybieramy η, następnie c₂ z 2−c₂>B. Ponieważ u≥(2−c₂)ε−O_k(ε²) w odpowiednio wąskiej rurze, dostajemy Re(wH'_L(z₀))≥c_k u. To również wymusza |ψ|<P (wobec |ψ|≤P+O_k(ε)), więc e^(L+Re z₀) cos ψ ≳ qεu ≥ c_k q/(log q)² przy θ≤θ_c. Pełny szereg ma w otoczeniu siodła właściwą dziedzinę zbieżności. Ponadto na poziomej części ze |Im z| ograniczonym i Re z≥−C h₀L mamy Re H''_L=O_k(1/L), Im H''_L=O_k(1/L²) (do Re z≤L); stąd |Re(wH''_L)|≤C_k(u/L+1/L²)≤C'_k u/L.
+
+Jest to kontrola lokalnego wejścia skalarnego, nie całego (36.8) ani T03. Osobno: łącznik od pionu do poziomu ψ, pełny zakres w XXXVII §2 i globalny zakres (34.2) dla wklęsłej potęgi. Nie użyto certyfikatów.
