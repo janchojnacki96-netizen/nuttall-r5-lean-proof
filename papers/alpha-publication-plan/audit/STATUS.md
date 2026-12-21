@@ -27,7 +27,7 @@
 | H01 · Transformata i kontur | B | E | VERIFIED |
 | H02 · Problem macierzowy | B | E | VERIFIED |
 | H03 · Znak i progi | B | E | CONDITIONAL |
-| H04 · Twierdzenie 1 | B | E | REVIEW |
+| H04 · Twierdzenie 1 | B | E | VERIFIED |
 | H05 · Niezależna droga | B | E | VERIFIED |
 | A01 · Pierwsza poprawka | B | E | CONDITIONAL |
 | B01 · Druga poprawka | B | E | CONDITIONAL |
@@ -524,3 +524,7 @@ Aktualizacja tej samej kontroli: **41/162 z zapisem i 22/162 z VERIFIED**, nadal
 ### 21 XII, przebieg 23:10 CET — 167/223 kroków zweryfikowanych
 
 25/42 pakietów; 167/223 kroków zweryfikowanych w swoim zakresie, 202/223 z zapisem, 0/12 zamkniętych rozdziałów. [Mapa](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/c54f89bafffdb4468c00bb72d4934b44c5fe4b0c/papers/alpha-publication-plan/audit/MAPA_DOWODOW.md) · [kontrola 23:10](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/6cda28d448730dbecaf7fd2d14c29c2cb6f4ee11/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L693-L700). Rozliczono dokładny próg LXV, H1 i kolejność stałych, drugą kartę graniczną XLIX oraz lokalne wejście dla pełnej theta k=2. S02: dwie zgodne asymptotyki nie wystarczają do ograniczenia różnicy przez 2; wskazano pierwszą warunkową osłonę. Zlecono niezależny odbiór H04. S03.02 nadal ★.
+
+### 21 XII, przebieg 23:30 CET — 172/228 kroków zweryfikowanych
+
+26/42 pakietów; 172/228 kroków zweryfikowanych w swoim zakresie, 207/228 z zapisem, 0/12 zamkniętych rozdziałów. [Mapa](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/2396d5f2c248720d3016e24774dc56e95e008fd3/papers/alpha-publication-plan/audit/MAPA_DOWODOW.md) · [kontrola 23:30](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/134470e9d2bb1a06e7f65c7151f7bf0b9b39edc7/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L702-L708). Zamknięto H04: Tw. 1 o istnieniu minimum dla klasy XXXIV–XXXV, po niezależnej recenzji; (35.2) dotyczy osobnej strony dolnej. Złożono mały pas XLIX §3 i sprawdzono (21.4), czasową pochodną LXV oraz skończoną Γ₃ przy k=2. Pięć rozmów kontynuuje dalsze kontrole. S03.02 nadal ★.
