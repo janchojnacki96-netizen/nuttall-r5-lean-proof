@@ -313,3 +313,7 @@ R01 nadal wymaga przypięcia środowiska i kompletu dolnego świadka. Dla S03.01
 ### 21 XII, 21:10 CET · S03.01
 
 Dwa świadectwa dla pary (dolny m=3, górny m=4) mają ★. Pierwszy brak pakietu: publiczny przypięty kod, dane lub generator, zależności i jedna komenda; samo wcześniejsze raportowane pokrycie nie jest pakietem. Dla pełnej theta droga przez źródłowe SR₄ jest analityczna, lecz potrzebuje dokładnego odsyłacza do twierdzenia dla Φ(√t). Nie wykonano obliczeń. [kontrola 21:10](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/fdb00112796c55ebdd29aed0b87f3c81561b3601/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L644-L650)
+
+### 21 XII, 21:30 CET · S03.01, zewnętrzna przesłanka ★
+
+Wynik m=0 dla pełnej theta powołuje się na [S. Sra, v1](https://hexagonmath.org/pdf/2610.00721v1), tw. 1.1 i lemat 2.2. Transfer SR₄⇒SR₃ jest analityczny, lecz źródło używa w części zwartej rachunku przedziałowego (Assumption 1.5, dokładne operacje Python/SymPy i zaokrąglanie na zewnątrz mpmath.iv). To zewnętrzna ★; publicznie przypięte pliki i jedna komenda są sprawdzane osobno. Świadectwa pary pozostają osobnymi ★. Niczego nie uruchomiono. [kontrola 21:30](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/1c170aea2f32c90cdbb073c8686fdbc9a30a4d22/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L652-L658)
