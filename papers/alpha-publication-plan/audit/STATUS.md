@@ -7,7 +7,7 @@
 
 > **Bieżący wynik (21 XII, 02:10 CET).** Ścisłe ciągłe pokrycie S03 od **2167/2000 = 1,0835**. Dawne karty oparte na wadliwej wadze 25/4 nadal nie są zaliczone; minimum 120 pozostaje otwarte.
 
-**Stan 21 XII, 11:50 CET: 23/42 zweryfikowanych.** T06 zamknięte po niezależnej recenzji dowodu dla pełnej theta. S03 (minimum 120) pozostaje ★.
+**Stan 21 XII: 24/42 zweryfikowanych.** T03 i T06 zaliczone dla pełnej theta w swoich rozłącznych zakresach. S03 (minimum 120) pozostaje ★.
 
 18 grudnia 2026. Audyt matematyczny, bez Lean, CI i pisania artykułu.
 
@@ -33,7 +33,7 @@
 | B01 · Druga poprawka | B | E | CONDITIONAL |
 | T01 · $0<\alpha<1/2$ | C | B | REVIEW |
 | T02 · $\alpha=1/2$ | C | B | REVIEW |
-| T03 · $1/2<\alpha<1$ | C | B | CONDITIONAL |
+| T03 · $1/2<\alpha<1$ | C | B | VERIFIED; pełna theta, ustalone α, (38.1) i (38.7) |
 | T04 · $\alpha=1$ | C | B | VERIFIED |
 | T05 · $\alpha>1$, $2\alpha$ całkowite | C | B | CONDITIONAL |
 | T06 · $\alpha>1$, $2\alpha$ niecałkowite | C | E (niezależna recenzja końcowa) | VERIFIED; pełna theta, oba kierunki (38.1), dla każdego ustalonego α z tego wiersza |
@@ -410,3 +410,7 @@ Dla pełnej theta, każdego ustalonego α>1 z 2α niecałkowitym, sprawdzono obi
 ### 21 XII, 13:55 CET — przejście na mapę kroków
 
 Dyspozycja w rewizji 226db569: audyt źródłowej ścieżki, bez uruchamiania kodu także przy ★. Pakiety: 23/42. Mapa: 36/162 kroków ma przypisany zapis, 14/162 ma osobny werdykt VERIFIED; pozostałe dawne wyniki będą mapowane bez powtarzania. Rozdziały gotowe: 0/12. Rozmowy: pięć istnieje, 0/5 generuje; po logowaniu kolejka A D02.01–03, B B01.02–04, C T05.02–04, D A01.01, E niezależna T03.01–07. S03.02 (globalna wystarczalność 120) pozostaje ★. Niezależne kroki koordynatora trwają.
+
+### 21 XII, kontrola po wznowieniu pięciu torów
+
+**24/42 pakietów, 40/162 kroków z przypisanym zapisem, 21/162 z osobnym VERIFIED, 0/12 rozdziałów gotowych.** T03.01–07 po niezależnej recenzji, bez ★: dla każdego ustalonego 1/2<α<1 deficyt pełnej theta po przeskalowaniu ma granicę −2/α. D02: odnaleziono źródła, poprawiono zamianę Alfy VIII z X w mapie i odnotowano pominiętą Alfę V; publiczne przypięcie jeszcze otwarte. T05: oba przejścia z testu H2 rozliczone warunkowo, pierwsze niezamknięte wejścia osłon XX–XXIII. S03.02 bez nowej certyfikacji. [Szczegóły](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/0080571f813c4a554003e5388bfc67ecd71bff1b/papers/alpha-publication-plan/audit/CROSS_REVIEW.md#L388-L410)
