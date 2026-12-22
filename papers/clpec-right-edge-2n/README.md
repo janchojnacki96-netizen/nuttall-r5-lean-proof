@@ -1,8 +1,42 @@
-# CLPEC — prawy brzeg, Deficyt I i warunkowa propagacja do r ≤ 2n
+# Dodatniość D(n, r) do r = 2n i prawy brzeg CLPEC
 
-**22 XII 2026 · Nota badawcza · do niezależnego audytu.**
+**22 XII 2026 · PR #248 · projekt dowodu do niezależnego audytu**
 
-**Status:** tożsamości algebraiczne wyprowadzone poniżej; rozszerzenie obszaru dodatniości do r ≤ 2n **NIE jest udowodnione**. Nie zakładamy RH. Nie utożsamiamy dodatniości głównych minorów z dodatniością wszystkich sześciu czynników wpisu CLPEC. Cel PR: zachować redukcję problemu i dokładnie wskazać przesłanki, których jeszcze brakuje.
+[Pełny argument dla wyznacznika D(n, r)](Klin_Schura.md) obejmuje wszystkie całkowite $n\ge1$ i $1\le r\le 2n$, łącznie z granicą. Rachunek pozostawia dwa dodatkowe rzędy, do $2n+2$. Dla $n=0$ macierz jest trójkątna. W dowodzie nie zakładamy RH.
+
+![Mapa obszaru D(n, r) > 0 do r = 2n z wyróżnieniem nowego zakresu](mapa_2n.svg)
+
+Mapa dotyczy wyłącznie klina. Ciemny niebieski pokazuje [dolny trójkąt z N05](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/66525a6bb7012ca5a43a94122e648d4c9df37919/papers/alpha-publication-plan/audit/E_NUTTALL.md) i [jawny zakres sektorowy](../linear-bounds/PL/main.tex). Jasny niebieski oznacza część pokrytą w nowym projekcie poza tymi dwoma jawnymi zakresami. Na rysunku pominięto dodatkowy pas asymptotyczny bez jawnego początku i dwa rzędy zapasu. Szare pole nie ocenia wyników poza klinem.
+
+## Co się zmieniło
+
+W pierwotnej indukcji dla $r=2n$ potrzeba już $D(n-1,2n-1)$, a ponadto całej rodziny pomocniczych minorów. Nowy argument liczy znak wyznacznika bez tej indukcji. Wyraża go przez prostokątną funkcję Schura na zmiennych z iloczynu Hadamarda dla $\xi$. Dla możliwych zer poza prostą kontroluje ryzyko zmiany znaku i wielkość wkładu dodatniego na tej samej skali. Dla dowolnie dużych przesunięć przywraca niskie zera przy użyciu reguły Pieriego.
+
+| Pytanie | Stan po dodaniu argumentu Schura |
+| --- | --- |
+| Czy otrzymujemy znak $D(n,r)$ w całym klinie? | Tak w projekcie dowodu, §§1–6. Pozostaje niezależna weryfikacja. |
+| Co z $D(\lceil r/2\rceil-1,r)$ i mianownikiem na granicy? | Oba przypadki obejmuje zapas dwóch rzędów. |
+| Czy dowodzi to (10) dla wszystkich głębokości? | Dla $d=0$ otrzymujemy znak. Dla $d>0$ G01–G03 nadal dotyczą silniejszego celu CLPEC. |
+| Czy potrzebujemy progu DI* z G04? | Nowa droga do $D$ korzysta z osobnego podziału na jawne zakresy. |
+| Czy to daje RH lub monotoniczność całego drzewa? | G05 i G06 pozostają poza wnioskiem. |
+
+## Jak sprawdzić argument
+
+Pierwszeństwo w recenzji mają (7), (15)–(17) i (21)–(23) w [nocie o funkcji Schura](Klin_Schura.md). Numeracja wzorów w obu plikach jest osobna.
+
+~~~sh
+python3 papers/clpec-right-edge-2n/check_schur.py
+python3 papers/clpec-right-edge-2n/check_constants.py
+python3 papers/clpec-right-edge-2n/check_edge_identities.py
+~~~
+
+Skrypty korzystają ze standardowej biblioteki Pythona. Wykonano 11 750 sprawdzeń na skończonych przykładach, 46 kontroli liczbowych stałych i 3056 wcześniejszych testów tożsamości Karlina. Żaden z tych przebiegów sam nie uzasadnia wniosku dla nieskończenie wielu par.
+
+---
+
+## Pierwotna nota o prawym brzegu CLPEC
+
+W §§1–8 poniżej zachowujemy oddzielny, warunkowy argument dotyczący całej rodziny $X$. Rejestr luk w §7 odnosi się do tej metody. Dodatniość wszystkich sześciu minorów wpisu jest silniejsza od dodatniości $D$.
 
 ## 1. Definicje i konwencja drzewa
 
@@ -198,7 +232,7 @@ Dodatniość standardowych sześciu czynników na prawym brzegu wynika z tych sa
 
 Dla każdego konkretnego r_* DI* pokrywa ogon n≥qδ(r_*); pozostaje skończona baza między N(r_*) i qδ(r_*). Nie znamy jawnego progu DI* ani certyfikatu tej bazy. Mniejsze rzędy trzeba objąć wcześniejszymi niezależnymi wynikami lub sprawdzić osobno. Warunek (9) może zastąpić część wymagań na P w danym kroku, ale sam nie zapewnia znaków przyszłych mianowników p. Żeby go użyć zamiast pełnej osłony E, trzeba podać osobny niezmiennik dla tych mianowników.
 
-## 7. Rejestr luk — NIE UZNAWAĆ ZA TWIERDZENIA
+## 7. Rejestr luk w metodzie CLPEC
 
 - [ ] **G01 — osłona E na linii r≈2n.** Wykazać (10) lub wystarczający słabszy warunek, bez zakładania RH. W szczególności nie wolno przyjąć \(D(N(r)-1,r)>0\), jeśli wynikałoby to dopiero z docelowego rozszerzenia.
 - [ ] **G02 — względny budżet (9).** Kontrola ujemnej części na tej samej skali co \(C_a/p_a\). Sama dodatniość kotwicy lub absolutnie mały błąd nie wystarcza. Potrzebny mechanizm używający rzeczywistej funkcji theta, nie wyłącznie tożsamości determinantowych.
@@ -207,12 +241,12 @@ Dla każdego konkretnego r_* DI* pokrywa ogon n≥qδ(r_*); pozostaje skończona
 - [ ] **G05 — przekroczenie klina.** Nawet pełny dowód r≤2n nie daje RH. Dla ustalonego n i r→∞ kotwice DI przestają być dostępne. Osobno zbadać jądro dualne i względne oszacowania spektralne, bez zakładania rzeczywistości wszystkich biegunów.
 - [ ] **G06 — audyt i odtwarzalność danych theta.** Ewentualne numeryczne obserwacje o pierwszym załamaniu, monotoniczności i długościach CLPEC traktować jako hipotezy do sprawdzenia. W tym PR nie deklarujemy ich ponownej weryfikacji ani certyfikacji przedziałowej.
 
-### Zalecany porządek dalszych badań
+### Dalsze badania nad pełną rodziną minorów
 
 1. Najpierw G01/G02 na rzeczywistym jądrze, w zakresie \(n=N(r)-1\), \(0\le 2k\le2(q_\delta(r)-N(r))+O(1)\). Sprawdzić możliwość wykorzystania wielokrotnej reprezentacji momentowej, kongruencji Toeplitza i oszacowania względnej części ujemnej. Nie liczyć ponownie całego drzewa.
-2. Przy uzyskaniu (9) rozliczyć G03 przed ogłoszeniem pokrycia. Pełny dodatni E jest wystarczający, ale nie jest jedyną możliwą osłoną.
+2. Przy uzyskaniu (9) rozliczyć G03 przed zastosowaniem indukcji do $X$. Pełny dodatni E jest wystarczający, ale nie jest jedyną możliwą osłoną.
 3. Potem G04. Certyfikację oddzielić od analitycznego dowodu; przygotować odtwarzalny kod zamiast traktować długi eksperyment jako dowód.
-4. Dopiero po domknięciu klina kontynuować G05; nie zmieniać etykiety warunkowego twierdzenia bez dowodu jego wszystkich przesłanek.
+4. G05 wymaga osobnego argumentu. Twierdzenie dla całej rodziny $X$ wymaga dowodu wszystkich swoich przesłanek.
 
 ## 8. Kontrola algebraiczna i źródła
 
@@ -223,4 +257,4 @@ Plik check_edge_identities.py wykonuje deterministyczne sprawdzenia w arytmetyce
 * Projekt, [DeficitIComplexWindowActualStoppedAssemblySecondOrder.lean](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc76e193b908d82aaafc6f998927f4d00d29c5ff/Nuttall/DeficitIComplexWindowActualStoppedAssemblySecondOrder.lean) i [DeficitISecondOrderSignBridge.lean](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dc76e193b908d82aaafc6f998927f4d00d29c5ff/Nuttall/DeficitISecondOrderSignBridge.lean), rewizja przytaczana w nocie CLPEC_Nuttall §5. Nie ponawiano formalizacji.
 * Projekt, noty CLPEC_Nuttall, CLPEC_odwrocenie, CLPEC_stabilizacja i CLPEC_ograniczenie, w szczególności definicje drzewa, wcześniejszy pas DI i reprezentacje spektralne. Wyniki tych not wymagające niezależnego audytu pozostają tak oznaczone. Niniejsza nota odtwarza potrzebną algebrę i jawnie oddziela wejście DI od nowego otwartego kroku.
 
-**Podsumowanie:** zapisano ścisłe równania brzegowe i wystarczające warunki rozszerzenia. Nie uzyskano bezwarunkowego pokrycia r≤2n ani globalnej monotoniczności CLPEC.
+**Zakres pierwotnej noty.** Rekurencje są dokładne. Indukcja dla całej rodziny $X$ pozostaje warunkowa. Dla samego wyznacznika $D$ zobacz [osobny projekt dowodu](Klin_Schura.md).
