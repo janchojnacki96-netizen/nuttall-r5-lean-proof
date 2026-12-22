@@ -1,0 +1,6 @@
+S03/R — Alfa X, alpha=3/2, r=100, m=120; complete theta only.
+Source orientation: 'Alfa X' hundred10; repository janchojnacki96-netizen/nuttall-r5-lean-proof,
+commit b14e321b874c944c2235fdbcf717af505e1e47cd; audit E_NUTTALL, PR #243.
+This package is an independent computational audit of signs at t=0 for j=13..40.
+No mathematical claim is made for t>0, other j, the pair kernel or minimum m.
+No repository, Lean, CI, Work or Codex operation was used to generate these files.
