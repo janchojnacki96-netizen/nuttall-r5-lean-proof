@@ -1,0 +1,22 @@
+name: Plot integration minima to 10000
+on:
+  push:
+    branches: [research/minima-10000, main]
+    paths: ['papers/linear-bounds/plot/**', '.github/workflows/minima-plot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install matplotlib
+      - run: python3 papers/linear-bounds/plot/minima.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minima-10000
+          path: |
+            papers/linear-bounds/plot/minima.csv
+            papers/linear-bounds/plot/minima.png
