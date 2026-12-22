@@ -1,6 +1,22 @@
-# Dodatniość D(n, r) do r = 2n i prawy brzeg CLPEC
+# Dodatniość D(n, r) powyżej 2n i prawy brzeg CLPEC
 
 **22 XII 2026 · PR #248 · projekt dowodu do niezależnego audytu**
+
+## Rozszerzenie metodą Schura
+
+[Nowa nota](Schur_powyzej_2n.md) · [PDF z wykresem i tabelą](Schur_powyzej_2n.pdf) · [Wykres w SVG](Schur_mapa.svg) · [Skrypt kontrolny](Schur_kontrola.py)
+
+Projekt dowodu bez zakładania RH obejmuje $D(n,r)>0$ dla całkowitych $n\ge1$ i $1\le r\le 4{,}30n$. Dla każdego ustalonego $0<\varepsilon<1$ proponowany argument asymptotyczny obejmuje również $r\le (1-\varepsilon)n\log n$ od pewnego $n$ zależnego od $\varepsilon$. Wzory (B) i (C) oraz tabela w nocie podają szczegóły. Oba wyniki wymagają niezależnej weryfikacji.
+
+![Porównanie wcześniejszego obszaru z proponowanym rozszerzeniem do r = 4,30n](Schur_mapa.png)
+
+Jasny niebieski pokazuje proponowane rozszerzenie. Ciemny niebieski obejmuje klin z poprzedniej noty oraz wcześniejszy pas sektorowy. Kolor rozróżnia zakresy. Obie noty o metodzie Schura czekają na audyt.
+
+- Dla prostej $4{,}30n$ wystarczą §§1–3, §5 z $A=12$ i §6 nowej noty. Przejście do rosnącego $r/n$ wymaga dodatkowo §4 i wariantu $A=200$ w §5.
+- Przykład w §7 dotyczy sztucznych danych o zerach. Nie wyznacza granicy dodatniości dla funkcji Riemanna. Nadal pozostają nieobjęte punkty przy ustalonym $n$.
+- W §8 zebrano zakres testów i miejsca do audytu. Oznaczenie K odsyła do [wcześniejszej noty](Klin_Schura.md).
+
+## Poprzedni zakres do r = 2n
 
 [Pełny argument dla wyznacznika D(n, r)](Klin_Schura.md) obejmuje wszystkie całkowite $n\ge1$ i $1\le r\le 2n$, łącznie z granicą. Rachunek pozostawia dwa dodatkowe rzędy, do $2n+2$. Dla $n=0$ macierz jest trójkątna. W dowodzie nie zakładamy RH.
 
@@ -8,7 +24,7 @@
 
 Mapa dotyczy wyłącznie klina. Ciemny niebieski pokazuje [dolny trójkąt z N05](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/66525a6bb7012ca5a43a94122e648d4c9df37919/papers/alpha-publication-plan/audit/E_NUTTALL.md) i [jawny zakres sektorowy](../linear-bounds/PL/main.tex). Jasny niebieski oznacza część pokrytą w nowym projekcie poza tymi dwoma jawnymi zakresami. Na rysunku pominięto dodatkowy pas asymptotyczny bez jawnego początku i dwa rzędy zapasu. Szare pole nie ocenia wyników poza klinem.
 
-## Co się zmieniło
+## Przejście od CLPEC do funkcji Schura dla r ≤ 2n
 
 W pierwotnej indukcji dla $r=2n$ potrzeba już $D(n-1,2n-1)$, a ponadto całej rodziny pomocniczych minorów. Nowy argument liczy znak wyznacznika bez tej indukcji. Wyraża go przez prostokątną funkcję Schura na zmiennych z iloczynu Hadamarda dla $\xi$. Dla możliwych zer poza prostą kontroluje ryzyko zmiany znaku i wielkość wkładu dodatniego na tej samej skali. Dla dowolnie dużych przesunięć przywraca niskie zera przy użyciu reguły Pieriego.
 
@@ -20,17 +36,18 @@ W pierwotnej indukcji dla $r=2n$ potrzeba już $D(n-1,2n-1)$, a ponadto całej r
 | Czy potrzebujemy progu DI* z G04? | Nowa droga do $D$ korzysta z osobnego podziału na jawne zakresy. |
 | Czy to daje RH lub monotoniczność całego drzewa? | G05 i G06 pozostają poza wnioskiem. |
 
-## Jak sprawdzić argument
+## Jak sprawdzić obie noty
 
-Pierwszeństwo w recenzji mają (7), (15)–(17) i (21)–(23) w [nocie o funkcji Schura](Klin_Schura.md). Numeracja wzorów w obu plikach jest osobna.
+Dla rozszerzenia pierwszeństwo mają (12)–(14), (22)–(25) i §6, a dla rosnącego współczynnika również (15)–(21). W poprzednim argumencie należy sprawdzić (7), (15)–(17) i (21)–(23) w [nocie o funkcji Schura](Klin_Schura.md). Każda nota ma własną numerację wzorów.
 
 ~~~sh
+python3 papers/clpec-right-edge-2n/Schur_kontrola.py
 python3 papers/clpec-right-edge-2n/check_schur.py
 python3 papers/clpec-right-edge-2n/check_constants.py
 python3 papers/clpec-right-edge-2n/check_edge_identities.py
 ~~~
 
-Skrypty korzystają ze standardowej biblioteki Pythona. Wykonano 11 750 sprawdzeń na skończonych przykładach, 46 kontroli liczbowych stałych i 3056 wcześniejszych testów tożsamości Karlina. Żaden z tych przebiegów sam nie uzasadnia wniosku dla nieskończenie wielu par.
+Skrypty korzystają ze standardowej biblioteki Pythona. Skrypt dla rozszerzenia sprawdza m.in. 14 wierszy tabeli, 87 350 poziomych pasków i 48 porównań wzoru (26) z wyznacznikiem. W pozostałych skryptach wykonano 11 750 sprawdzeń na skończonych przykładach, 46 kontroli liczbowych stałych i 3056 wcześniejszych testów tożsamości Karlina. Żaden z tych przebiegów sam nie uzasadnia wniosku dla nieskończenie wielu par.
 
 ---
 

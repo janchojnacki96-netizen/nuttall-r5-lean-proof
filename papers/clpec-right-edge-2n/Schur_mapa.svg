@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="864" viewBox="0 0 1120 864" role="img" aria-labelledby="tit desc">
+<title id="tit">Dodatniość D(n, r). Od 2n do 4,30n</title>
+<desc id="desc">W poprzednim zakresie uwzględniono poziomy pas z poprzedniej mapy. Błękitne pole pokazuje rozszerzenie jednolitej granicy, w projekcie dowodu do niezależnego audytu.</desc>
+<rect width="1120" height="864" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="54" y="52" font-weight="bold" font-size="35" fill="#102f50">Dodatniość D(n, r) od 2n do 4,30n</text>
+<text x="55" y="90" font-size="21" fill="#47617a">Metoda Schura   ·   Projekt dowodu przed niezależną weryfikacją</text>
+<rect x="110" y="118" width="900" height="540" fill="#F2F6F9"/>
+<path d="M160.02993780631164 629.316168991048 L1010 142 V418 L217.56436628357 629.316168991048Z" fill="#8ACCFF"/>
+<path d="M110 629.316168991048 H217.56436628357 L1010 418 V658 H110Z" fill="#124E94"/>
+<g stroke="#6183a3" stroke-opacity=".27" stroke-width="1.5">
+<path d="M110 118 h900"/><path d="M110 208 h900"/><path d="M110 298 h900"/><path d="M110 388 h900"/><path d="M110 478 h900"/><path d="M110 568 h900"/>
+<path d="M335 118v540"/><path d="M560 118v540"/><path d="M785 118v540"/><path d="M1010 118v540"/>
+</g>
+<path d="M160.02993780631164 629.316168991048 L1010 142" stroke="#085198" stroke-width="4" fill="none"/>
+<path d="M217.56436628357 629.316168991048L1010 418" stroke="#F0F9FF" stroke-width="3.5" stroke-dasharray="11 7" fill="none"/>
+<path d="M110 118V658H1010" fill="none" stroke="#183451" stroke-width="2.5"/>
+<g fill="#294965" font-size="21" text-anchor="end">
+<text x="93" y="665">0</text><text x="93" y="575">3</text><text x="93" y="485">6</text><text x="93" y="395">9</text><text x="93" y="305">12</text><text x="93" y="215">15</text><text x="93" y="125">18</text>
+</g>
+<g fill="#294965" font-size="21" text-anchor="middle">
+<text x="110" y="690">0</text><text x="335" y="690">1</text><text x="560" y="690">2</text><text x="785" y="690">3</text><text x="1010" y="690">4</text>
+<text x="560" y="729" font-size="23">Przesunięcie n  (×10¹³)</text>
+<text transform="translate(36 388) rotate(-90)" font-size="23">Rząd r  (×10¹³)</text>
+</g>
+<g font-size="25" fill="#10395E" font-weight="bold" text-anchor="middle">
+<text transform="translate(695 302) rotate(-29.83)" fill="#074583">r = 4,30n</text>
+<text transform="translate(722 399) rotate(-22.78)">Nowy zakres</text>
+<text transform="translate(776 511) rotate(-14.93)" fill="#fff">r = 2n</text>
+</g>
+<text x="155" y="189" font-size="22" fill="#536D84">Powyżej jednolitej granicy</text>
+<text x="155" y="223" font-size="20" fill="#536D84">dla wszystkich n ≥ 1</text>
+<path d="M54 749H1066" stroke="#cedde8" stroke-width="1.5"/>
+<rect x="58" y="772" width="25" height="25" rx="4" fill="#124E94"/>
+<rect x="58" y="814" width="25" height="25" rx="4" fill="#8ACCFF" stroke="#4796d9"/>
+<g fill="#173955" font-size="20">
+<text x="100" y="792">PR #248 do r = 2n oraz wcześniejszy pas do r = 9 561 277 002 984</text>
+<text x="100" y="834">Rozszerzenie do r = 4,30n. Silniejszą granicę dla dużych n podaje tabela.</text>
+</g></g></svg>
