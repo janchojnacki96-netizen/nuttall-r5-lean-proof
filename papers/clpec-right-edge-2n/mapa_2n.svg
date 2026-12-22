@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="836" viewBox="0 0 1120 836" role="img" aria-labelledby="title desc">
+  <title id="title">Dodatniość D(n, r) dla 1 ≤ r ≤ 2n</title>
+  <desc id="desc">W obrębie klina ciemny niebieski pokazuje r ≤ n lub r ≤ 9 561 277 002 984. Jasny niebieski pokazuje pozostałą część do r = 2n, objętą projektem dowodu w PR 248, przed niezależną recenzją. Osie podano w dziesiątkach bilionów.</desc>
+  <rect width="1120" height="836" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="64" y="58" font-weight="bold" font-size="33" fill="#0b284a">Dodatniość D(n, r) do granicy r = 2n</text>
+    <text x="64" y="93" font-size="19" fill="#475e72">Mapa klina  ·  PR #248  ·  projekt dowodu do niezależnego audytu</text>
+    <rect x="110" y="110" width="900" height="520" fill="#f3f6f9"/>
+    <path d="M110 630 L1010 110 V630 Z" fill="#83c6ff"/>
+    <path d="M110 630 L217.564366284 567.851699481 H325.128732567 L1010 370 V630 Z" fill="#125399"/>
+    <path d="M335 110V630 M560 110V630 M785 110V630 M1010 110V630 M110 110H1010 M110 240H1010 M110 370H1010 M110 500H1010" fill="none" stroke="#7191af" stroke-opacity=".3" stroke-width="1.25"/>
+    <path d="M110 630 L1010 110" fill="none" stroke="#064686" stroke-width="4"/>
+    <path d="M325.128732567 567.851699481 L1010 370" fill="none" stroke="#d3eeff" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <path d="M110 110V630H1010" fill="none" stroke="#183451" stroke-width="2.5"/>
+    <g fill="#294965" font-size="19" text-anchor="end">
+      <text x="90" y="117">8</text><text x="90" y="247">6</text><text x="90" y="377">4</text>
+      <text x="90" y="507">2</text><text x="90" y="637">0</text>
+    </g>
+    <g fill="#294965" font-size="19" text-anchor="middle">
+      <text x="110" y="659">0</text><text x="335" y="659">1</text>
+      <text x="560" y="659">2</text><text x="785" y="659">3</text><text x="1010" y="659">4</text>
+      <text x="560" y="692" font-size="20">Przesunięcie n  (×10¹³)</text>
+      <text transform="translate(40 370) rotate(-90)" font-size="20">Rząd r  (×10¹³)</text>
+    </g>
+    <text x="211" y="184" font-size="22" fill="#586e82">r &gt; 2n</text>
+    <text x="211" y="215" font-size="18" fill="#586e82">poza zakresem mapy</text>
+    <g font-size="23" font-weight="bold" text-anchor="middle">
+      <text transform="translate(678 281) rotate(-30.02)" fill="#083e7b">r = 2n</text>
+      <text transform="translate(781 331) rotate(-23.43)" fill="#072f59">Rozszerzenie</text>
+      <text transform="translate(770 465) rotate(-16.11)" fill="#ffffff">r = n</text>
+      <text x="813" y="553" fill="#ffffff">D(n, r) &gt; 0</text>
+    </g>
+    <path d="M64 714H1056" stroke="#d0dce6" stroke-width="1.5"/>
+    <rect x="72" y="735" width="26" height="26" rx="4" fill="#125399"/>
+    <rect x="72" y="781" width="26" height="26" rx="4" fill="#83c6ff" stroke="#4796d9"/>
+    <text x="117" y="756" fill="#153955" font-size="19">Wcześniejsze wyniki w klinie dla r ≤ n lub r ≤ 9 561 277 002 984</text>
+    <text x="117" y="802" fill="#153955" font-size="19">Pozostała część klina do r = 2n włącznie, objęta projektem dowodu</text>
+  </g>
+</svg>
