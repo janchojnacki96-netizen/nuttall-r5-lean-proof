@@ -1,5 +1,7 @@
 # nuttall-r5-lean-proof
 
+[DNR · Jedna uszkodzona kolumna · jak wznowić analizę](papers/dnr-one-column/README.md) · [Polski PDF](papers/dnr-one-column/DNR_jedna_kolumna_test_theta.pdf) · [Kod i wyniki (ZIP)](papers/dnr-one-column/DNR_jedna_kolumna_test_theta_kontrola.zip)
+
 [Theta kernel subsets · counterexamples to the one-integration bound for arbitrary pairs · draft for review](papers/theta-subsets/README.md#kontrprzykłady) · [Polski PDF](papers/theta-subsets/Nuttall_kontrprzyklad.pdf) · [Code and certificates (ZIP)](papers/theta-subsets/Nuttall_kontrprzyklad_kod.zip)
 
 [Theta kernel subsets · orders 39 and 133 · draft for review](papers/theta-subsets/README.md) · [Polski PDF](papers/theta-subsets/Nuttall_indeksy.pdf) · [Code and certificates (ZIP)](papers/theta-subsets/Nuttall_dowolne_indeksy.zip)

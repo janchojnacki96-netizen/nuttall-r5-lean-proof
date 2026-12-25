@@ -1,0 +1,710 @@
+% XeLaTeX, dwie kompilacje
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=21mm,top=23mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref,booktabs}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{navy}{HTML}{123D70}
+\definecolor{teal}{HTML}{006964}
+\definecolor{lite}{HTML}{EDF5FA}
+\hypersetup{pdftitle={DNR. Jedna uszkodzona kolumna i test z jądra theta},colorlinks=true,urlcolor=teal,linkcolor=navy}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}\textbf{ZROZUMIENIE}\quad WYZNACZNIKI NUTTALLA}
+\fancyhead[R]{\small\sffamily\color{navy}25 grudnia 2026}
+\fancyfoot[L]{\small\sffamily\color{navy}Jedna kolumna DNR\quad $\cdot$\quad Nota matematyczna do recenzji}
+\fancyfoot[R]{\sffamily\bfseries\color{navy}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.045}
+\newcommand{\hd}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{sec\thepage}{\sffamily\Large\bfseries\color{navy}#1\par}\smallskip}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\diff}{\mathcal C}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{lite}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\usepackage{graphicx}
+\begin{document}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Tr}{\mathcal H}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Ph}{\Phi}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\fL}{\mathcal L}
+{\sffamily\LARGE\bfseries\color{navy}Jedna uszkodzona kolumna DNR\par}
+{\sffamily\color{teal}Które własności jądra theta wykluczają sztuczny model?\par}\medskip
+\boxnote{\textbf{Odpowiedź.} Pierwotny model z §18a poprzedniej noty łamie konieczną nierówność dla trzech momentów. Buduję też mocniejszy model. Ma dodatnie, parzyste jądro, wszystkie nieparzyste pochodne w zerze równe zeru, właściwy główny wyraz ogona, pełne kolumny poza jedną i w tej jednej pierwsze zero na dowolnie dużej wysokości. Przechodzi pierwszy test pochodnej ogona. Odrzuca go drugi test, już w punkcie $x=1$.}
+\par
+\sh{Wynik liczbowy z dowodem.} Dla $Q(h)=4\int_0^\infty e^u h(u)\dd u/h(0)$ drugi test wymaga $Q(h)\ge q_*$. Granice zaokrąglono na zewnątrz.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Obiekt & Przedział lub ograniczenie\\
+\midrule
+Próg $q_*$ & $(0{,}603,\ 0{,}604)$\\
+Rzeczywista theta & $(0{,}608,\ 0{,}609)$\\
+Jądro pomocnicze przed zmianą pary & $(0{,}597,\ 0{,}599)$\\
+Wybrany model po zmianie pary & $Q(h)<0{,}600$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sh{Zastrzeżenie.} Ten test rozpoznaje różnicę między jądrami także wtedy, gdy wszystkie wyznaczniki pomocniczego jądra są dodatnie. W §§13--15c wyprowadzam osobny test, w którym każda para zer poza prostą krytyczną wnosi ściśle dodatni składnik. W §15a do testu wystarcza tempo wzrostu kolumn i iloraz $\beta_1/\beta_0$. W §15b pokazuję, że każda izolowana para sprzężonych liter o nierzeczywistej wartości wymusza nieskończenie wiele zmian znaku w odpowiadającej jej kolumnie.
+\par
+\sh{Deficyt I.} W §§10--12 sprawdzam, jak zmienia się argument z projektu. Część dotycząca dużych rzędów w obszarze środkowym jest warunkowa względem metody konturowej z [D]. Wykluczenie konkretnych modeli i wzory w §§14--15c są od niej niezależne.
+\par
+\sh{Status.} Jest to argument do recenzji. Nie wykazałem sprzeczności dla każdej możliwej utraty dodatniości rzeczywistej theta. Nie zakładam RH.
+
+\hd{Jak czytać wynik na wykresie DNR}
+Ustalamy kolumnę $n$ i zwiększamy rozmiar wyznacznika $r$. Pełna kolumna ma dodatni znak na każdej wysokości. W sztucznym przypadku wszystkie kolumny poza jedną są pełne. W tej jednej mamy najpierw dodatnie wartości, potem zero i zaraz za nim minus. Zależy nam na tym, jaka własność rzeczywistej theta zabrania takiej konstrukcji.
+\par
+\sh{Pierwszy model.} Zachowujemy dokładne równanie Tody i wzory Schura. Wystarczy zażądać, by liczby wpisane na pierwszym poziomie wykresu pochodziły z całkowania jednej dodatniej funkcji. Trzy sąsiednie liczby są wtedy związane nierównością (1). Sztuczna lista z [A] ją narusza. Każdy silniejszy zbiór założeń obejmujący ten warunek również ją wyklucza.
+\par
+\sh{Model Gaussa.} Tutaj mamy już dodatnie, parzyste jądro. W [B, §§6--8] wyprowadzono dla niego znaki po $M$ całkowaniach aż do rzędów $p\le3M/4$ dla dostatecznie dużego $M$. Przy $M=2q$ obejmuje to asymptotyczny zakres znaków z Deficytu I. Mimo to całka z ogona maleje zbyt wolno. Sprzeczność pojawia się po porównaniu jej w dwóch punktach. Korzystam tu z wyniku [B] w jego własnym zakresie.
+\par
+\sh{Mocniejszy model.} Buduję nową funkcję z rzeczywistej theta i zmieniam dwa czynniki jej transformaty. Jądro jest parzyste, dodatnie, ściśle logarytmicznie wklęsłe i ma takie samo wiodące przybliżenie dla dużych argumentów jak theta. Po odpowiednim przeskalowaniu całka z ogona maleje do tej samej granicy. Dopiero wymaganie wypukłości tej całki w punkcie początkowym prowadzi w tym zestawie testów do sprzeczności. Ten argument nie wymaga przeniesienia całego Deficytu I.
+\par
+\sh{Rzeczywista theta.} Osobno sprawdzam, co stałoby się po przesunięciu dwóch jej zer przy zachowaniu wszystkich pozostałych. Na końcu pytam, ile o hipotetycznej parze można się dowiedzieć bez zaglądania do uszkodzonej kolumny. Do wzoru (20) potrzebne są tempa wzrostu wyznaczników w innych kolumnach. Sam niebieski kolor oznacza tylko znajomość znaku.
+\par
+\boxnote{Każdy kolejny model jest osobną konstrukcją. Test, który wyklucza jedno konkretne jądro, nie wyklucza automatycznie wszystkich jąder z takim samym rozmieszczeniem znaków.}
+
+\hd{1. Model z §18a odpada przy trzech momentach}
+Dla dodatniego jądra $h$ oznaczamy jak w [N]
+\[
+ \beta_j=\int_0^\infty h(u)\frac{u^{2j}}{(2j)!}\dd u,\qquad
+ D_h(n,r)=\det[\beta_{n+j-i}]_{0\le i,j<r},
+\]
+z $\beta_j=0$ dla $j<0$ oraz $D_h(n,0)=1$. Nierówność Cauchy'ego i Schwarza dla $u^{m-1}$ i $u^{m+1}$ z miarą $h(u)\dd u$ daje
+\[
+ \boxed{\quad\frac{\beta_{m-1}\beta_{m+1}}{\beta_m^2}
+ \ \ge\ \frac{(2m-1)2m}{(2m+1)(2m+2)}.\quad}                  \tag{1}
+\]
+Obie strony pozostają niezmienione przy $\beta_j\mapsto C b^j\beta_j$, $C,b>0$.
+\par
+W [A, §18a] współczynniki $a_m$ pochodzą z iloczynu $\prod_i(1+x_i z)$ dla listy
+\[
+ \underbrace{\varepsilon^{-1},\ldots,\varepsilon^{-1}}_{N-1},
+ \quad e^{\ii\theta},\ e^{-\ii\theta},\quad
+ \varepsilon/2,\ \varepsilon/4,\ \varepsilon/8,\ldots
+\]
+z $0<\varepsilon<1/2$ i $0<\theta<0{,}1$. Niech $d=N+1$, $P$ będzie iloczynem pierwszych $d$ liter i $t_k$ współczynnikiem ogona. Wyłączenie pierwszego czynnika ogona daje $t_0=1$, $t_k/t_{k-1}=\varepsilon/(2^k-1)$. Zatem
+\[
+ a_{d+k}=P t_k S_k,\quad S_k=\sum_{j=0}^d e_j(x_1^{-1},\ldots,x_d^{-1})\,t_{k+j}/t_k,
+ \quad 1\le S_k\le\exp\!\left(\frac{W}{2^{k+1}-1}\right),
+\]
+gdzie $W=\varepsilon((N-1)\varepsilon+2)$. Współczynniki $e_j$ są nieujemne przez czynnik pary. Dla górnej granicy zastępujemy litery modułami i stosujemy $1+a\le e^a$.
+\par
+Dla $m=d+k$, $k\ge1$, lewa strona (1) przy $a_m$ jest najwyżej
+\[
+ \frac{2^k-1}{2^{k+1}-1}
+ \exp\!\left(\frac{W}{2^k-1}+\frac{W}{2^{k+2}-1}\right).
+\]
+Przy $k\ge3$, $2^k-1\ge8W$ jest mniejsza od $e^{1/4}/2<0{,}65$, podczas gdy prawa strona przekracza $0{,}68$. Dla $N=15$, $\varepsilon\le0{,}01$ wystarczy $k=1$. Już przy $m=17$ dostajemy mniej niż $0{,}342$ wobec ponad $0{,}890$. Nie trzeba znać kąta dającego zero.
+
+\hd{2. Dwa testy przeskalowanej całki}
+Dla $x\ge1$, $t=\log(x)/4$ oraz $X_j=\pi j^2 e^{4u}$ przyjmujemy
+\[
+ \Phi(u)=e^u\sum_{j\ge1}X_j(2X_j-3)e^{-X_j},\qquad
+ F_h(x)=2x^{-3/2}\int_t^\infty e^u h(u)\dd u,\qquad E_h(x)=e^{\pi x}F_h(x).
+\]
+Po podstawieniu $y=e^{4u}$ wkład do $x^{3/2}F_\Phi$ jest całką z $-(a y^{3/2}e^{-ay})'$, $a=\pi j^2$. Stąd
+\[
+ E_\Phi(x)=\pi+\sum_{j\ge2}\pi j^2 e^{-\pi(j^2-1)x},
+ \qquad E_\Phi'(x)<0,\quad E_\Phi''(x)>0 .                      \tag{2}
+\]
+Pochodne dowolnego ustalonego rzędu wolno sumować bezpośrednio. W szczególności $0<E_\Phi(x)-\pi\le C e^{-3\pi x}$.
+\par
+\sh{Starszy model Gaussa.} W [B] ma on postać $h(u)=e^{-u^2/2}P(u)$ z dodatnim niemalejącym na półosi wielomianem $P$. Wtedy $e^u h(u)$ rośnie na $[0,1]$. Dla $a=\log 2/4$ przedział $[a,2a]$ zawiera co najmniej tyle masy co $[0,a]$. Zatem $F_h(2)/F_h(1)\ge2^{-5/2}>e^{-\pi}$. Narusza to pierwszy test (2). Po przeskalowaniu argumentu Gaussa iloraz $F_h(x+1)/F_h(x)$ dąży do 1 i test też zawodzi. Szczegóły są w [B, §9].
+\par
+\sh{Drugi test dla jądra parzystego.} Niech $A=\pi-3/(2x)$ i $C_h=e^{\pi x}x^{-9/4}h(t)/2$. Różniczkowanie daje $E_h'=A E_h-C_h$. Gdy $h'(0)=0$, w punkcie 1 otrzymujemy
+\[
+ E_h''(1)=\big[(\pi-3/2)^2+3/2\big]E_h(1)-(2\pi-15/4)C_h(1).
+\]
+Zatem przy $h(0)>0$
+\[
+ E_h''(1)\ge0\quad\Longleftrightarrow\quad
+ Q(h)=\frac{4\int_0^\infty e^u h(u)\dd u}{h(0)}
+ \ge q_*=\frac{2\pi-15/4}{(\pi-3/2)^2+3/2}.                    \tag{3}
+\]
+Przy $\Phi$ lewa strona (3) jest ściśle dodatnia. Dalej sprawdzimy, że przejście pierwszego testu na całej półosi nie gwarantuje drugiego nawet przy jednej uszkodzonej kolumnie.
+
+\hd{3. Jądro, które zachowuje wiodący ogon theta}
+Wprowadzamy funkcje
+\[
+ g(u)=8\pi\int_u^\infty \sinh(4v)\Phi(v)\dd v,\qquad
+ H(z)=\int_{\mathbb R}e^{zu}\Phi(u)\dd u,\qquad G(z)=\int_{\mathbb R}e^{zu}g(u)\dd u.
+\]
+Ze wzoru Poissona dla Gaussa $e^u(1+2\sum_{j\ge1}e^{-X_j})$ jest parzyste. Zastosowanie $\partial_u^2-1$ daje $16\Phi$. Jądro $\Phi$ jest więc parzyste i dodatnie, bo dla $u\ge0$ każdy jego składnik jest dodatni. Lokalna zbieżność w pasie $|\Im u|<\pi/8$ daje analityczność. Pochodna $g'=-8\pi\sinh(4u)\Phi(u)$ jest nieparzysta. Wobec tego $g$ jest parzyste, dodatnie, analityczne i szybko zanika po obu stronach.
+\par
+Dla $X=\pi e^{4u}\to\infty$ z całkowania przez części mamy
+\[
+ \frac{g(u)}{\Phi(u)}=1+\frac{9}{4X}+O(X^{-2}),\qquad
+ \left(\frac{g}{\Phi}\right)'(u)=-\frac9X+O(X^{-2}).              \tag{4}
+\]
+Istotnie wkład pierwszego składnika w $g$ to
+\[
+ 2\pi^{-1/4}\int_X^\infty y^{9/4}e^{-y}
+       \left(1-\frac3{2y}\right)\left(1-\frac{\pi^2}{y^2}\right)\dd y .
+\]
+W $\Phi$ pierwszy składnik wynosi $2\pi^{-1/4}X^{9/4}e^{-X}(1-3/(2X))$. Pozostałe wyrazy są wykładniczo mniejsze. Do rachunku pochodnej można wykonać trzy całkowania przez części i użyć wzoru na $g'$ lub podstawić $y=X+s$ i różniczkować pod całką z wagą $e^{-s}$.
+\par
+\sh{Transformata.} Przez części dostajemy
+\[
+ G(z)=\frac{4\pi}z\{H(z+4)-H(z-4)\},\qquad
+ H(z)=\frac14\,\xi\big((1+z)/2\big),                             \tag{5}
+\]
+z usuwalną osobliwością w zerze. Drugą równość otrzymuje się dla $\Re z>1$ przez podstawienie $X_j$ i sumowanie szeregu dzeta, następnie przez kontynuację. Używamy $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$. Z podwójnie wykładniczego zaniku wynika dla obu transformat na $|z|\le R$ ograniczenie $\exp(CR\log(2+R))$, co wystarcza do iloczynu Hadamarda.
+
+\hd{4. Dlaczego początkowo wszystkie kolumny są pełne}
+Wszystkie zera $H$ spełniają $|\Re z|\le1$ przez (5), iloczyn Eulera i parzystość. Nie ma zer rzeczywistych, gdyż $\Phi>0$. Grupując w iloczynie Hadamarda przeciwne zera, otrzymujemy czynniki kwadratowe. Stały czynnik wykładniczy wyznacza wartość w zerze, a część liniowa wykładnika znika przez parzystość. $H$ ma zera, bo bez nich byłaby stała.
+\par
+\sh{Przesunięcie o 4.} Dla $\Re z>0$ zachodzi $|H(z+4)|>|H(z-4)|$. W skończonych grupach zer domkniętych na odbicia porównujemy odległość $z+4$ od $\alpha+\ii\beta$ z odległością $z-4$ od $-\alpha+\ii\beta$. Różnica kwadratów to $4(4-\alpha)\Re z>0$. Normalizacje się skracają i wystarczy zachować ścisły zysk z jednej grupy. Jeśli mianownik znika, licznik nie znika. Równanie (5) i symetria pokazują, że zera $G$ leżą na osi urojonej.
+\par
+Niech $\psi(y)$ będzie ciągłym argumentem $H(4+\ii y)$ od $\psi(0)=0$. Z logarytmicznej pochodnej iloczynu
+\[
+ \psi'(y)=\Re\frac{H'}H(4+\ii y)
+ =\sum_{\alpha+\ii\beta}\frac{4-\alpha}{(4-\alpha)^2+(y-\beta)^2}>0 .
+\]
+Szereg części rzeczywistych jest zbieżny. Z (5), wzoru Stirlinga [S] i bezwzględnej zbieżności $\zeta'/\zeta$ przy części rzeczywistej $5/2$ mamy $\psi'(y)=\tfrac14\log y+O(1)$. Zatem dodatnie liczby $a_j$ z $G(\ii a_j)=0$ są wyznaczone przez $\psi(a_j)=j\pi$, $j\ge1$. Zera są proste i $a_{j+1}-a_j\to0$.
+\par
+Ponownie przez parzystość i iloczyn Hadamarda
+\[
+ \frac{G(z)}{G(0)}=\prod_{j\ge1}(1+z^2/a_j^2).
+\]
+Lewa strona ma współczynniki $\beta_j(g)/\beta_0(g)$ przy $z^{2j}$. Dualna tożsamość Jacobiego i Trudiego daje $D_g(n,r)/\beta_0(g)^r=s_{(r^n)}(a_1^{-2},a_2^{-2},\ldots)>0$ dla wszystkich $n,r$. Jest to suma dodatnich wag tablic Schura. Zbieżność zapewnia $\sum a_j^{-2}<\infty$.
+
+
+\hd{5. Malejący iloraz na całej półosi}
+Pokażemy, że $g/\Phi$ ściśle maleje na $u>0$ i ma ściśle ujemną drugą pochodną w zerze. Wystarczy rosnący dodatni iloraz
+\[
+ J(u)=-\frac{\Phi'(u)}{\sinh(4u)\Phi(u)}\qquad (u>0).
+\]
+Wprowadźmy $x=e^{4u}$, $L(x)=\log\Phi(\log(x)/4)$, $M=-3L''-xL'''$. Wtedy $J=-8x^2L'/(x^2-1)$, a znak jego pochodnej względem $x$ jest znakiem
+\[
+ T(x)=2L'-x(x^2-1)L'',\qquad T'=(x^2-1)M .
+\]
+Z $L(x)=L(1/x)$ mamy $T(1)=M(1)=0$. Zatem wystarczy $M>0$ dla $x>1$ oraz $L''(1)<0$.
+\par
+Kładziemy $c=3/(2\pi)$ i wyłączamy pierwszy składnik theta. Z dokładnością do stałej
+\[
+ L=\tfrac54\log x-\pi x+\log(x-c)+\log(1+B),\quad
+ B=\sum_{j\ge2}\left(j^4+\frac{(j^4-j^2)c}{x-c}\right)e^{-\pi(j^2-1)x}.
+\]
+Niech $u_k=(-1)^k B^{(k)}/(1+B)$. Wszystkie liczniki są dodatnie i maleją. Mamy $u_3\ge 3\pi u_2$ przez regułę iloczynu i $u_1<1/10$ z oszacowania w §6. Wobec tego
+\[
+ M=\frac5{4x^2}+\frac{x-3c}{(x-c)^3}
+     +x(u_3-3u_1u_2+2u_1^3)-3(u_2-u_1^2).
+\]
+Dwa ostatnie składniki łącznie są dodatnie. Dla $x\ge6/5$ suma dwóch pierwszych po pomnożeniu przez $4x^2(x-c)^3$ wynosi $9x^3-27cx^2+15c^2x-5c^3$. Jest dodatnia w $6/5$ i dalej rośnie, bo $x>2c$. Na $[1,6/5]$ rachunek z §6 daje $M'>1$ i $L''(1)<0$.
+\par
+Zatem $J$ rośnie od $J(0)=-4L''(1)>0$ do $8\pi$. Iloraz $g/\Phi$ jest średnią $8\pi/J(v)$ z wagą $-\Phi'(v)$ na $v>u$. Leży ściśle poniżej $8\pi/J(u)$. Równanie
+\[
+ (g/\Phi)'=\sinh(4u)\,[J(u)g/\Phi-8\pi]
+\]
+daje obie zapowiedziane nierówności, również w granicy po podzieleniu przez $u$.
+
+\hd{6. Sprawdzenie dwóch krótkich nierówności}
+\sh{Kontrola $M'$.} Skrypt \texttt{check.py} używa przedziałów o końcach całkowitych w skali $10^{22}$. Oblicza $B$ i pochodne do czwartego rzędu dla $j=2,3,4$. Dla $j\ge5$, $x\ge1$ i $0\le k\le4$ każdy pozostały wkład ma moduł najwyżej
+\[
+ 1000\, j^{12}e^{-3{,}14(j^2-1)} .
+\]
+Istotnie $c<1/2$, $(x-c)^{-1}<2$ i $\pi(j^2-1)\le4j^2$. Po wyłączeniu $j^{4+2k}$ stała z reguły iloczynu jest co najwyżej
+$4^k+\sum_{i=0}^k k!4^{k-i}(2/25)^i/(k-i)!<1000$.
+Iloraz kolejnych granic jest poniżej $1/2$, a suma poniżej $10^{-16}$. Na 200 przedziałach o długości $1/1000$ stosujemy
+\[
+\begin{aligned}
+ L'''&=\frac5{2x^3}+\frac2{(x-c)^3}-u_3+3u_1u_2-2u_1^3,\\
+ L^{(4)}&=-\frac{15}{2x^4}-\frac6{(x-c)^4}
+ +u_4-4u_1u_3-3u_2^2+12u_1^2u_2-6u_1^4 .
+\end{aligned}
+\]
+Najmniejsza dolna granica $-4L'''-xL^{(4)}$ przekracza $1{,}1437$. W zerze zmiennej $u$ sprawdzamy też $L''(1)=-5/4-(1-c)^{-2}+u_2-u_1^2<0$.
+\par
+\sh{Kontrola $Q$.} Przez Fubiniego i $y=e^v$ dostajemy $Q(g)=4I_1/I_0$, gdzie dla $a_j=\pi j^2$
+\[
+ I_i=\int_1^\infty (y-1)^i(y^8-1)\sum_{j\ge1}a_j(2a_jy^4-3)e^{-a_jy^4}\dd y .
+\]
+Wystarczą $j\le3$ i $1\le y\le2$. Poza tym zakresem $X=a_jy^4\ge50$, więc dla $i=0,1$ wyrażenie podcałkowe dla pojedynczego składnika jest najwyżej $2X^4 e^{-X}\le e^{-X/2}\le e^{-20-0{,}15(j+y)}$. Suma całek reszty jest poniżej $10^{-6}$. Przedziałowe prostokąty na $32768$ równych częściach dają
+\[
+ 0{,}5970<Q(g)<0{,}5987,\qquad 0{,}603<q_*<0{,}604 .
+\]
+Dla $\Phi$ używamy $Q(\Phi)=2F_\Phi(1)/\Phi(0)$ z (2). Po czterech wyrazach błąd w obu sumach po wyłączeniu $\pi e^{-\pi}$ jest mniejszy od $10^{-19}$.
+
+\hd{7. Zmiana tylko dwóch sąsiednich liter jądra pomocniczego}
+Niech $a=a_N$, $b=a_{N+1}$, $\rho=\sqrt{ab}$, $0<\theta<0{,}1$. Zastępujemy $a^{-2},b^{-2}$ przez $\rho^{-2} e^{\pm\ii\theta}$. Odpowiada temu mnożnik
+\[
+ R(z)=1-\frac{\kappa z^2}{(z^2+a^2)(z^2+b^2)},\qquad
+ \kappa=(b-a)^2+2ab(1-\cos\theta).
+\]
+Przy dowolnie dużym $N$ i dostatecznie małym kącie możemy uzyskać dowolnie małe $\kappa$ w takim sensie, że najpierw ustalamy tolerancję, potem wybieramy dostatecznie duże $N$, następnie mały kąt. Rzeczywiste jądro o transformacie $G(z)R(z)$ to
+\[
+ h(t)=g(t)-\kappa\,U(t),\qquad U(t)=\int_0^\infty k(v)g(t+v)\dd v,
+ \quad k(v)=\frac{b\sin(bv)-a\sin(av)}{b^2-a^2}.
+\]
+Na półosi $k$ jest splotem $\cos(av)$ i $\cos(bv)$, więc $|k(v)|\le v$. Jego transformata z wagą $e^{-zv}$ dla $\Re z>0$ to $z^2/((z^2+a^2)(z^2+b^2))$. Całka z nieparzystym przedłużeniem $k$ po całej osi jest zerem, gdyż $G(\ii a)=G(\ii b)=0$. Stąd $U(t)=U(-t)$. Jądro jest parzyste i analityczne, a tożsamość transformat zachodzi przez Fubiniego i kontynuację. Pozorne bieguny są usuwalne.
+\par
+\sh{Zachowanie znaku i ogona.} Na każdym ustalonym zwartym odcinku $U$ i dwie pierwsze pochodne są ograniczone niezależnie od $a,b$, przez całki z $v|g^{(j)}(t+v)|$. Dla dużego $t$, $X=\pi e^{4t}$ zachodzi
+\[
+ |U|/\Phi\le C/X^2,\qquad |U'|/\Phi\le C/X .
+\]
+Istotnie dla $j=0,1$ mamy $|g^{(j)}(t+v)|/\Phi(t)\le C X^j e^{-c_0 Xv}$ z (4), wzoru na $g'$ i $e^{4v}-1\ge4v$, po wchłonięciu czynnika $e^{13v}$. Całkujemy z wagą $v$. Także $|\Phi'|/\Phi=O(X)$. Zatem dla wystarczająco małego $\kappa$ jądro $h$ jest dodatnie i $h/\Phi$ maleje ściśle. Na ogonie korzystamy z (4), w pobliżu zera z parzystości i ujemnej drugiej pochodnej z §5, na pozostałym zwartym odcinku ze ścisłości w §5.
+
+\par
+\sh{Ścisła wklęsłość logarytmu.} Z §5 funkcja $(\log g)'=-8\pi\sinh(4t)/(g/\Phi)$ ma pochodną ściśle ujemną, na ogonie najwyżej $-cX$. Z różniczkowania $g'$ wyżej użyta granica dla $g^{(j)}$ działa także dla $j=2$. Stąd $|U''|/\Phi\le C$ na ogonie. Z reguły ilorazu i $|g^{(j)}|/g=O(X^j)$, $j=1,2$, wynika ograniczoność $U/g$ oraz dwóch pierwszych pochodnych na całej półosi, niezależnie od $a,b$. Poprawka $(\log(1-\kappa U/g))''$ jest więc ograniczona przez $C\kappa$ co do modułu. Dla małych $\kappa$ mamy $(\log h)''<0$.
+
+\hd{8. Pierwszy test przechodzi, drugi daje sprzeczność}
+Z §7 iloraz $F_h(x)/F_\Phi(x)$ jest średnią malejącej funkcji $h/\Phi$ na przedziale $[\log(x)/4,\infty)$ z dodatnią wagą $e^u\Phi(u)$. Jest ściśle malejący. Wobec (2)
+\[
+ E_h'(x)<0\quad(x\ge1),\qquad \lim_{x\to\infty}E_h(x)=\pi .
+\]
+Dodatniość, parzystość oraz analityczność są zachowane. Wszystkie pochodne nieparzyste w zerze znikają. Ponadto $Q(h)\to Q(g)$ przy $\kappa\to0$, jednostajnie po dopuszczalnych parach, przez oszacowania z §7. Wybieramy zapas tak mały, by $Q(h)<0{,}600$. Zatem
+\[
+ \boxed{\quad E_h''(1)<0,\qquad E_\Phi''(1)>0.\quad}              \tag{6}
+\]
+Narzucenie drugiej nierówności theta takiemu modelowi daje sprzeczność. Zaraz pokażemy, że wysokość utraty znaku można dobrać po ustaleniu tego zapasu.
+\par
+\sh{Schur i Toda.} Niech $x_i$ oznaczają litery po zmianie. Tożsamość Tody dla macierzy Toeplitza z §1 jest wielomianowa, więc obowiązuje również w punkcie, w którym wyznacznik znika,
+\[
+ D(n,r)^2-D(n,r-1)D(n,r+1)=D(n-1,r)D(n+1,r).
+\]
+Po podzieleniu $D(n,r)$ przez $\beta_0^r$ dostajemy $s_{(r^n)}(x)$, jak w §4. Rozdzielmy skończoną listę na pierwszych $n$ liter $X$ i pozostałe $Y$ w kolejności nierosnących modułów. Dla macierzy $m$ nieujemnych liczb całkowitych niech $\fL(m)$ oznacza największą sumę wpisów na drodze od lewego górnego do prawego dolnego rogu z krokami w prawo i w dół. Wzór rozgałęzienia i korespondencja RSK [R] dają
+\[
+ \frac{s_{(r^n)}(X,Y)}{(\prod_i X_i)^r}
+ =\sum_{\lambda\subseteq(r^n)}s_\lambda(X^{-1})s_\lambda(Y)
+ =\sum_{\fL(m)\le r}\prod_{i,j}(Y_j/X_i)^{m_{ij}}.               \tag{7}
+\]
+Pierwsza równość wynika z dopełnienia kształtu w prostokącie i obrotu o $180^\circ$. W drugiej pierwszy wiersz kształtu RSK ma długość $\fL(m)$. Dla nieskończonego alfabetu stosujemy granice po skończonych początkach. Zbieżność bezwzględna wynika też z oszacowań poniżej.
+
+
+\hd{9. Wszystkie kolumny oprócz jednej}
+W (7) połóżmy $v_{ij}=|Y_j/X_i|$. Gdy $n\ne N$, dla $n\ge1$ mamy zawsze $v_{ij}<1$, a para jest po jednej stronie. Czynnik przed sumą jest dodatni. Sumę z modułami wag normalizujemy do prawdopodobieństwa. Wtedy
+\[
+ \Prb(m_{ij}\ge k)\le v_{ij}^k,\qquad
+ \E m_{ij}\le v_{ij}/(1-v_{ij}).
+\]
+Istotnie odjęcie $k$ od wskazanego wpisu zachowuje dopuszczalność i jest różnowartościowe. Jeśli $n<N$, kąt jednomianu zależy od dwóch kolumn macierzy związanych z parą, jeśli $n>N$, od dwóch wierszy. Mamy $\cos x\ge1-|x|$. Iloraz sumy z fazami do sumy na modułach jest co najmniej $1-C_N\theta$, przy czym wolno przyjąć
+\[
+ C_N=2\sum_{j<N}\frac{a_j^2}{ab-a_j^2}
+       +2\sum_{j>N+1}\frac{ab}{a_j^2-ab}<\infty .
+\]
+Wystarczy $\theta<1/(2C_N)$. W granicy ucięć pozostaje przynajmniej połowa wkładu macierzy zerowej po przywróceniu dodatniego czynnika przed sumą. Kolumna $0$ jest dodatnia przez trójkątność.
+\par
+\sh{Kolumna $N$.} Wybieramy $X_N=e^{\ii\theta}/(ab)$ i $Y_1=e^{-\ii\theta}/(ab)$. Jedynym polem o ilorazie modułów 1 jest dolny lewy róg. Po jego wyzerowaniu niech $B$ będzie sumą pozostałych wpisów pierwszej kolumny i ostatniego wiersza, a $L_0$ maksymalną sumą drogi. Dopuszczalne wartości w rogu to $m=0,\ldots,r-B$ pod warunkiem $L_0\le r$. Pełny argument jednomianu z czynnikiem przed sumą to $(r-B-2m)\theta$. Suma po $m$ daje $\sin((r+1-B)\theta)/\sin\theta$.
+\par
+Na pozostałych polach bierzemy niezależne zmienne geometryczne o prawach $(1-v_{ij})v_{ij}^k$ dla $k\ge0$. Ich suma $S$ ma skończony moment wykładniczy, bo $\sum v_{ij}<\infty$ i $\sup v_{ij}<1$. Prawie na pewno tylko skończenie wiele wpisów jest niezerowych. Czynnik normalizacji $\prod(1-v_{ij})^{-1}$ jest dodatni i skończony. Dlatego znak wyznacznika w kolumnie $N$ jest dokładnie znakiem
+\[
+ U_r(\theta)=\E\,[{\bf1}_{L_0\le r}\sin((r+1-B)\theta)] .          \tag{8}
+\]
+
+\hd{9a. Pierwsze zero na zadanej wysokości}
+Dla ustalonego $N$ rozkłady z §9 są niezależne od kąta. Niech $\chi(\theta)=\E e^{-\ii B\theta}=|\chi|e^{-\ii\omega(\theta)}$ z ciągłą gałęzią od $\omega(0)=0$. Z momentu wykładniczego mamy $\omega(\theta)=(\E B)\theta+O(\theta^3)$, $|\chi|\to1$. Ponieważ $L_0\le S$, z (8) wynika
+\[
+ U_r(\theta)=|\chi(\theta)|\sin((r+1)\theta-\omega(\theta))
+                +O(e^{-c_N r}),                               \tag{9}
+\]
+jednostajnie w małym otoczeniu zera. Stałe mogą zależeć od $N$.
+\par
+Niech $m=\E B$ i $R$ będzie dostatecznie dużą liczbą całkowitą. Rozważamy dwa kąty
+\[
+ \theta_-=\frac{\pi}{R+1-m+1/2},\qquad
+ \theta_+=\frac{\pi}{R+1-m-1/2}.
+\]
+W (9) przy $r=R$ pierwszy argument to $\pi-\theta_-/2+O(\theta_-^3)$, a drugi to $\pi+\theta_+/2+O(\theta_+^3)$. Błąd wykładniczy jest mniejszy od głównego wkładu. Z ciągłości istnieje $\theta_R$ między nimi z $U_R(\theta_R)=0$. Dla tego kąta mamy
+\[
+ (R+1)\theta_R-\omega(\theta_R)=\pi+O(e^{-c_N R}).
+\]
+Ustalmy całkowite $K>m+2$. Dla $r\le R-K$ mamy $(r+1)\theta_R<\pi$ i wszystkie dopuszczalne sinusy w (8) są dodatnie. Macierz zerowa ma dodatnie prawdopodobieństwo. Dla $R-K<r<R$ argument w (9) jest mniejszy od $\pi$ o $(R-r)\theta_R+O(e^{-c_NR})$. Dla $r=R+1$ przekracza $\pi$ o $\theta_R+O(e^{-c_N R})$. Te odległości dominują błąd. Wraz z §§7--9 otrzymujemy
+\[
+ \boxed{\begin{aligned}
+ &D_h(n,r)>0 &&(n\ne N,\ r\ge1),\\
+ &D_h(N,r)>0 &&(1\le r<R),\\
+ &D_h(N,R)=0,\qquad D_h(N,R+1)<0.&
+ \end{aligned}}
+\]
+Najpierw wybieramy dowolne dostatecznie duże $N$, potem dowolne dostatecznie duże $R$ zależne od $N$. Wówczas $\theta_R$ jest też dostatecznie mały do §§7--9. Dowód daje istnienie bez efektywnych progów. Z (6) ten konkretny scenariusz pochodzi z innego jądra niż theta.
+
+\hd{10. Co rzeczywiście mówi Deficyt I}
+Niech $If(t)=\int_t^\infty f(v)\dd v$ i
+\[
+ H_{p,q}(h;t)=(-1)^{\binom p2}
+ \det[(I^{2q}h)^{(i+j)}(t)]_{0\le i,j<p}.
+\]
+W §10 tekstu [D] warunek znaków dla $\Phi$ obejmuje przy każdym ustalonym $\delta>0$ i dostatecznie dużym $q$ jednocześnie $t\ge0$ i
+\[
+ 1\le p\le q+\frac{q}{\log q-\log\log q-\log\pi+\delta}.          \tag{10}
+\]
+To wynik o wrońskianach po wielu całkowaniach. Z niego w projekcie otrzymuje się m.in. dolną granicę deficytu $2r-m(r)$. Nie ma tu warunku dla każdego $p$ przy ustalonym $q$.
+\par
+\sh{Pytanie o przeniesienie.} Dla każdego ustalonego jądra z §7 można odtworzyć podział [D] na trzy obszary. Dowody rzeczywiste podaję poniżej. W środku przyjmuję jako wejście poprawność argumentu konturowego [D, §§4--10] dla jego wskazanej klasy oszacowań czynnika wagi. W §12 sprawdzam zmianę tego czynnika. Nie używam zasady, że mała zmiana każdego elementu wystarcza do zachowania znaku rosnącego wyznacznika.
+\par
+Niech $X=\pi e^{4t}$, $G_0(t)=e^t X e^{-X}$, $Z(z)=\sum_{j\ge1}j^{-(1+z)/2}$ i oznaczmy transformatę dwustronną daszkiem przy znaku $+zt$. Dla $\Re z>5$ z (5)
+\[
+ \widehat G_0(z)=\frac{\Gamma((z+5)/4)}{4\pi^{(z+1)/4}},\qquad
+ H(z)=\tfrac12\widehat G_0(z)(z-1) Z(z).
+\]
+Korzystając z $\Gamma(s+1)=s\Gamma(s)$, dostajemy dokładnie
+\[
+ \widehat h(z)=\tfrac12 z\widehat G_0(z) V(z),
+\]
+\[
+ V(z)=R(z)\left[
+ \left(1+\frac8z+\frac{15}{z^2}\right)Z(z+4)
+ -16\pi^2\frac{z-5}{z^2(z+1)}Z(z-4)\right].                    \tag{11}
+\]
+Dla $g$ używamy $R=1$. Dla $\Phi$ w miejsce $V$ wchodzi $(1-1/z)Z(z)$. Na każdym pionie dostatecznie daleko w prawo mamy odwracanie dzięki zanikowi gammy. Własności na lewej półosi nie są w tym kroku potrzebne poza zbieżnością transformaty.
+
+\hd{10a. Rzeczywista postać zmienionej wagi}
+Z (11) mamy $V(z)=\int_0^\infty e^{-zv}\dd\nu(v)$ dla półpłaszczyzny dostatecznie daleko w prawo. Miara rzeczywista może mieć oba znaki. Jest sumą przesunięć o $s_j=(\log j)/2$ z wagami $j^{-5/2}$ i $j^{3/2}$. Przesuwane są odwrotne transformaty dwóch czynników wymiernych w (11), łącznie z $R$. Przez rozkład na ułamki proste są to atom jednostkowy w zerze dla pierwszego czynnika oraz gęstości będące skończonymi sumami wielomianów razy funkcje wykładnicze. Drugi czynnik nie daje atomu. Stąd dla pewnego $C$ zależnego od modelu
+\[
+ |\nu|([0,v])\le Ce^{Cv},\qquad
+ \dd\nu=\delta_0+f(v)\dd v\quad (0\le v<s_2),\qquad
+ |f^{(k)}(0)|\le C^{k+1}.
+\]
+W ostatnim warunku $f$ jest funkcją całkowitą z pierwszego przesunięcia. Kładziemy $P_j(u)=u^{j-1}/(j-1)!$ dla $u>0$ i zero dla $u<0$. Niech $R_j=\nu*P_j$, $L=2q-p$. Odwrócenie transformaty po $2q$ całkowaniach daje
+\[
+ 2(I^{2q}h)^{(i+j)}(t)=(-1)^i\int_0^\infty
+ R_{2q-i-1}(u)G_0^{(j)}(t+u)\dd u \quad(0\le i,j<p).
+\]
+Można to też otrzymać, przenosząc $i$ pochodnych przez części. Wyrazy brzegowe znikają, bo $2q-p$ jest duże. Po odwróceniu wierszy i użyciu tożsamości Andréiefa znak $H_{p,q}$ jest znakiem całki na $0<u_1<\cdots<u_p$ z
+\[
+ \det[R_{L+j}(u_i)]_{i=1,\ldots,p;\ j=0,\ldots,p-1}
+ \prod_{i<l}(e^{4u_l}-e^{4u_i})\prod_i e^{5u_i-Xe^{4u_i}}.      \tag{12}
+\]
+Istotnie po podzieleniu $G_0^{(j)}$ przez $G_0$ dostajemy wielomian w $e^{4u}$ o współczynniku wiodącym $(-4X)^j$. Znaki z odwrócenia wierszy, z $(-1)^i$, z tych współczynników i z definicji $H_{p,q}$ dają łącznie plus. Szacujemy teraz całkę bez używania znaków dla samej $\Phi$.
+
+
+\hd{11. Jak ograniczyć zakres całkowania w (12)}
+Niech $p\le4q/3$. Po symetryzacji całkujemy na całym dodatnim ortancie. Zamrażamy wszystkie zmienne poza jedną. Z dokładnością do stałej jej czynnik ma postać
+\[
+ (\nu*Q_0)(u)P(e^{4u})e^{5u-Xe^{4u}},
+\]
+gdzie $Q_0$ jest wielomianem stopnia najwyżej $2q$ na półosi, przedłużonym przez zero na lewo, a $P$ ma stopień co najwyżej $p$. Wynika to z rozwinięcia wyznacznika i iloczynu różnic. Pomijamy przekroje zerowe. Normalizujemy oba wielomiany jako iloczyny czynników $(x-z)/(1+|z|)$, wyłączając stałe. Z §10a moduł funkcji podcałkowej jest co najwyżej
+\[
+ \exp(Cq(1+u)-Xe^{4u}).
+\]
+Ustalmy $0<b_1<B_0<s_2$ tak małe, by $\int_0^{b_1}|f|<1/2$. Na $[0,b_1]$ każdy unormowany czynnik ma średnią logarytmu modułu ograniczoną z dołu przez $-C$, także dla $x=e^{4u}$. Dla dużych $|z|$ wystarcza nierówność trójkąta, a dla ograniczonych całkowalność $|\log|x-\Re z||$ i ograniczony jakobian. Stąd
+$\|\nu*Q_0\|_\infty\ge\|Q_0\|_\infty/2\ge e^{-Cq}$.
+\par
+Zastępując $f$ wielomianem Taylora stopnia $q$ w $Q_0+f*Q_0$ otrzymujemy wielomian stopnia najwyżej $3q+1$ z błędem najwyżej $\exp(-q\log q+Cq)$ przez §10a. Po jego normalizacji wyłączona stała ma moduł co najmniej $e^{-Cq}$, gdyż każdy unormowany czynnik jest ograniczony. Stosując do tego wielomianu razy $P(e^{4u})$ nierówność Jensena z poprzednim oszacowaniem logarytmu i odejmując błąd, mamy dolną granicę $e^{-Cq}$ dla całki z modułu bez wagi. Po jej przywróceniu dostajemy co najmniej $e^{-Cq-Xe^{4b_1}}$.
+\par
+Stąd ogon $u>B$ ma udział $o(1/q)$ w całce z modułu, gdy
+\[
+ \begin{array}{ll}
+ B=B_0,& X\ge A_0q,\\
+ B=\tfrac14\log(C_*q\log q),& X\ge\pi .
+ \end{array}
+\]
+Wystarczy wziąć $A_0,C_*$ tak duże, by $X(e^{4u}-e^{4b_1})\ge(C+3)q(1+u)$ dla $u\ge B$ z łączną stałą z obu granic. Sumując po $p$ zmiennych, poza sześcianem tracimy $o(1)$ całki z modułu. Dodatniość wewnątrz poza przekątnymi wystarczy zatem do ścisłej dodatniości całości.
+
+\hd{11a. Duże wartości argumentu}
+Wybierzmy najpierw małe $B_0$. Dla $0<u<B_0$ z §10a mamy
+\[
+ R_j(u)=\sum_{k\ge0} c_k P_{j+k}(u),\qquad
+ c_0=1,\quad c_k=f^{(k-1)}(0)\ (k>0),\quad |c_k|\le C^k,
+\]
+przyjmując $c_k=0$ dla $k<0$. Rozwińmy pierwszy wyznacznik z (12) wzorem Cauchy'ego i Bineta. Po podzieleniu przez dodatni dla rosnących dodatnich węzłów wyznacznik $\det[P_{L+j}(u_i)]$ otrzymujemy
+\[
+ \sum_{\lambda}
+ \det[c_{\lambda_i-i+j}]_{i,j=1}^p\ s_\lambda(u_1,\ldots,u_p)
+ \prod_{i=1}^p\frac{(L+p-i-1)!}{(L+p-i-1+\lambda_i)!}.          \tag{13}
+\]
+Sumujemy po podziałach $\lambda_1\ge\cdots\ge\lambda_p\ge0$. Istotnie po odwróceniu obu uporządkowań wybrane indeksy w rozwinięciu to $L+p-i+\lambda_i$. Iloraz wyznaczników jednomianów jest definicją wielomianu Schura. Wzór stosujemy najpierw z ucięciem, potem korzystamy z poniższej zbieżności.
+\par
+Dla $m=\sum\lambda_i$ każdy niezerowy iloczyn w pierwszym wyznaczniku jest co do modułu najwyżej $C^m$. Wybierając kolumny od dolnych wierszy ku górze mamy co najwyżej $\lambda_i+1$ możliwości w wierszu $i$. Dopuszczalne są tylko kolumny o indeksie co najmniej $i-\lambda_i$, a wybrane wcześniej są w tym zbiorze. Razem jest najwyżej $2^m$ iloczynów.
+\par
+Z tablic Schura $s_\lambda(u)\le(pB_0)^m$. Ilorazy silni dają najwyżej $L^{-m}$. Liczba podziałów $m\ge1$ jest najwyżej $2^m$ przez porównanie ze wszystkimi uporządkowanymi rozkładami. Wreszcie $p/L\le2$. Dlatego łączny moduł poprawek do wyrazu stałego 1 w (13) nie przekracza
+\[
+ \sum_{m\ge1}(8CB_0)^m<1
+\]
+przy dostatecznie małym $B_0$. Z §11, dobierając następnie $b_1,A_0$, mamy $H_{p,q}(h;t)>0$ dla każdego $X\ge A_0q$, $p\le4q/3$ i dostatecznie dużego $q$.
+
+
+\hd{11b. Małe rzędy na całej półosi}
+Niech $p\le q/2$, $B=\log(C_*q\log q)/4$ jak w §11. Zbadamy początkowe wrońskiany funkcji $R_L,\ldots,R_{L+p-1}$ na $(0,B)$. W pierwszych $j\le p$ kolumnach po odwróceniu ich kolejności mamy macierz pochodnych rzędów $i+l$, $0\le i,l<j$, funkcji $R_{M+1}$, gdzie
+\[
+ M=L+j-2,\qquad g_*=M-2(j-1)=2q-p-j\ge q .
+\]
+Bierzemy współczynniki przy $w^iz^l$ wyrażenia
+\[
+ M!u^{-M}(1-w)^M(1-z)^M
+ R_{M+1}\left(u+\frac{uw}{1-w}+\frac{uz}{1-z}\right)
+\]
+podzielone przez $\sqrt{\binom Mi\binom Ml}$. Chodzi o skończony wzór Taylora. Jest to kongruencja trójkątna z dodatnią przekątną i dodatnie skalowanie. Z definicji splotu nowa macierz jest równa $\int_{[0,u)}C_{v/u}\dd\nu(v)$, gdzie
+\[
+ (C_b)_{il}=\frac{[w^iz^l]\big(1-wz-b(1-w)(1-z)\big)^M}
+                    {\sqrt{\binom Mi\binom Ml}} .
+\]
+Wkład atomu w $v=u$ znika, bo $2j-2<M$. Mamy $C_0=\operatorname{diag}((-1)^i)$. Dla $0<b<1$ kładziemy $s=\sqrt{(1-b)/(1+b)}$. Wtedy $C_b=D T D$, gdzie $D_{ii}=s^{M/2-i}$, a $T$ to pierwszy blok symetrycznej potęgi rzędu $M$ macierzy ortogonalnej
+\[
+ \begin{pmatrix}\sqrt{1-b^2}&b\\ b&-\sqrt{1-b^2}\end{pmatrix}.
+\]
+W bazie znormalizowanych symetryzacji tensorów z $i$ drugimi czynnikami współczynniki potęgi formy dwuliniowej dzielimy właśnie przez powyższe pierwiastki dwumianowe. Wyłączenie $D$ po obu stronach daje zapisany wielomian. Zatem $\|T\|\le1$ i $\|C_b\|\le s^{g_*}\le e^{-g_* b}$.
+\par
+Norma poprawki do $C_0$ jest najwyżej $CB/q+Ce^{CB-q b_1/B}$ przez rozdzielenie miary w $b_1$. Dąży do zera. Włączając poprawkę ciągle otrzymujemy znak $(-1)^{\binom j2}$, a po cofnięciu odwrócenia kolumn plus. Wszystkie początkowe wrońskiany są więc dodatnie. Lemat 1 z [D] daje dodatni wyznacznik wartości w rosnących węzłach. Razem z §11 dowodzi to wymaganej dodatniości dla $X\ge\pi$.
+
+\hd{12. Gdzie potrzebujemy argumentu z Deficytu I}
+Pozostaje obszar $\pi\le X\le A_0q$ i $q/2\le p$ przy (10). W zapisie [D, §4] niech $W e^W=e^{5/4}q/(4X)$, $W>0$, $d=4q/W$, $z=dw$. Wzór (11) zmienia wyłącznie czynnik przed wykładnikiem w całce momentowej. Mnożymy go przez
+\[
+ T_q(w)=\frac{V(dw)}{(1-1/(dw))Z(dw)}.
+\]
+Faza w [D] i geometria jej konturu zostają takie same. Pion startowy można wybrać na prawo od 5. Na otoczeniu głównego łuku o szerokości ustalonej wielokrotności $\rho=(\log q)^{-3}$ w [D, §§7, 10] mamy $d\Re w\ge c q/(\log q)^3$. To samo dolne ograniczenie obowiązuje na wychodzących półprostych. Z (11) dla ustalonych $a,b,\theta$,
+\[
+ T_q(w)=1+O(1/|dw|)+O\big(\exp(-c' q/(\log q)^3)\big).
+\]
+Istotnie dotyczy to zarówno $Z(dw)$, jak i obu przesuniętych szeregów po odjęciu 1, przez zsumowanie modułów. Czynniki wymierne mają skończone rozwinięcia do wymaganej dokładności w nieskończoności.
+\par
+Na otoczeniu łuku $T_q$, jego odwrotność i gałąź logarytmu bliska zeru są analityczne i ograniczone. Pochodna logarytmu jest ograniczona z oszacowania Cauchy'ego na kole o promieniu $\rho$, stosując powyższy wzór na nieco większym otoczeniu. Na półprostych zachowujemy wielomianową granicę [D]. W czasie przesuwania konturu wystarczy analityczność w prawej półpłaszczyźnie $\Re z>5$ i zanik gammy przy ustalonych $p,q$.
+\par
+\boxnote{\textbf{Wniosek warunkowy.} Jeśli argument wykluczający zera w [D, §§4--10] działa dla wag z tymi oszacowaniami, zachowujemy bilans błędów
+\[
+ C(\log q)^{12}/q+C(\log q)^{15/2} e^{-c q/(\log q)^{11/2}}\to0 .
+\]
+Wtedy dla $h$ z §7 mamy (10) ze znakiem dodatnim przez ciągłość od $X=A_0q$. Nie przeprowadziłem ponownego audytu analizy konturowej. Samo twierdzenie o $\Phi$ nie wystarcza do takiego przeniesienia.}
+
+\hd{12a. Zakres wniosku i porządek wyboru parametrów}
+Przyjmując wejście z §12, stosujemy lemat 1 z [D]. Krótko rzecz ujmując, dzieląc funkcje przez pierwszą i różniczkując pozostałe ilorazy, dostajemy wrońskiany długości $j$ równe dawnym długości $j+1$ podzielonym przez pierwszą funkcję w potędze $j+1$. Twierdzenie Rolle'a przez indukcję wyklucza tyle różnych zer kombinacji liniowej, ile jest funkcji, chyba że jest ona trywialna. Znak wyznacznika wartości wynika ze zbliżenia węzłów i wzoru Taylora.
+\par
+Stosując ten argument najpierw do pochodnych $I^{2q}h$, potem do funkcji $I^{2q}h$ przesuniętej o kolejne węzły drugiej rodziny, dostajemy dla $p$ z (10)
+\[
+ (-1)^{\binom p2}\det[(I^{2q}h)(x_i+y_j)]_{i,j=1}^p>0
+\]
+dla dowolnych dwóch ściśle rosnących rodzin dodatnich węzłów. Niech $m_h(r)$ będzie najmniejszą liczbą całkowań dającą te nierówności w wersji nieostrej do rzędu $r$ włącznie. Dla $0<\delta<\eta$ wybór
+\[
+ q=r-\left\lceil\frac{r}{\log r-\log\log r+1-\log\pi+\eta}\right\rceil
+\]
+daje (10) z $p=r$ dla dużych $r$. Po oznaczeniu mianownika w (10) przez $D_q$ wystarczy bowiem $r-q\le r/(D_q+1)$. Różnica mianowników dąży do $\eta-\delta>0$ i wystarcza na zaokrąglenie. Zatem warunkowo
+\[
+ 2r-m_h(r)\ \ge\ \frac{2r}{\log r-\log\log r+1-\log\pi+\eta}.
+\]
+\sh{Dwa ograniczenia.} Najpierw ustalamy model z konkretnym $N,R$. Dopiero potem otrzymujemy próg dużych $q$ zależny od modelu. Nie wolno go automatycznie przyjąć za ten sam dla całej rodziny.
+\par
+Co więcej, (10) dotyczy jąder po $2q$ całkowaniach. Przy ustalonym $q$ obejmuje ograniczony zakres $p$. Nie dostarcza wprost tempa wzrostu $D(n,r)$ przy $r\to\infty$ w jednej ustalonej kolumnie $n$. W §§14--15 podam wielkość, dla której takie tempo byłoby szczególnie użyteczne. Wyniki od następnej strony nie korzystają z hipotezy o przeniesieniu metody konturowej.
+
+
+\hd{13. Gdy cała reszta widma jest dokładnie ta sama}
+Teraz zaczynamy bezpośrednio od $\Phi$, bez jądra pomocniczego. Niech $\ii a,\ii b$ będą dwoma różnymi zerami $H$ na dodatniej osi urojonej. Pozostawiamy całe pozostałe widmo i zmieniamy tylko te dwa czynniki jak w §7. Nowe jądro to
+\[
+ h_\theta(t)=\Phi(t)-\kappa U_\Phi(t),\qquad
+ U_\Phi(t)=\int_0^\infty k(v)\Phi(t+v)\dd v.
+\]
+Tożsamość transformat i parzystość wynikają jak poprzednio. Nie musimy z góry zakładać znaku $h_\theta$. Przy ustalonych $a,b$ mamy $k(v)=v+O(v^3)$ w zerze. Podstawmy $w=4Xv$, $X=\pi e^{4t}$. Wtedy
+\[
+ \frac{16X^2U_\Phi(t)}{\Phi(t)}
+ =\int_0^\infty 4X k\left(\frac{w}{4X}\right)
+ \frac{\Phi(t+w/(4X))}{\Phi(t)}\dd w\ \longrightarrow\
+ \int_0^\infty w e^{-w}\dd w=1.
+\]
+Dla ustalonego $w$ wystarczy pierwszy składnik theta i $X(e^{w/X}-1)\to w$. Do zbieżności zdominowanej służy $Cw e^{-c w}$ jak w §7.
+\par
+Iloraz $F_{U_\Phi}/F_\Phi$ jest średnią $U_\Phi/\Phi$ z wagą $e^u\Phi(u)$ na $u\ge\log(x)/4$. Z (2) część tej wagi z $e^{4u}>x+\sqrt{x}$ stanowi co najwyżej $C(1+x^{-1/2})^{3/2}e^{-\pi\sqrt x}$. Na pozostałej części $X/(\pi x)$ dąży jednostajnie do 1. Zatem $16\pi^2x^2 F_{U_\Phi}/F_\Phi\to1$. W konsekwencji
+\[
+ \boxed{\quad E_{h_\theta}(x)=\pi-\frac{\kappa}{16\pi x^2}
+                      +o(x^{-2}) .\quad}                       \tag{14}
+\]
+Symbol $o(x^{-2})$ oznacza tu błąd, który po pomnożeniu przez $x^2$ dąży do zera. Ponieważ $\kappa>0$, funkcja z (14) jest w końcu mniejsza od swojej granicy. Nie może być malejąca na całej półosi. Tymczasem rzeczywista theta z (2) jest zawsze ściśle powyżej $\pi$.
+\par
+\boxnote{Zmiana dwóch konkretnych czynników rzeczywistej theta nie przechodzi nawet pierwszego testu. To rozumowanie nie zakłada niczego o położeniu pozostałych zer. Wymaga jednak, by ich nie zmieniać.}
+
+\hd{13a. Dowolna skończona zmiana czynników}
+Niech $h$ będzie parzystym ciągłym jądrem o absolutnie zbieżnej transformacie dwustronnej dla wszystkich rzeczywistych argumentów. Narzućmy mu dokładność ogona theta
+\[
+ E_h(x)=\pi+O(e^{-3\pi x})\quad(x\to\infty).
+\]
+Przywrócenie skali przez pomnożenie jądra przez stałą dodatnią jest dozwolone. Dla $s>1$ przez części otrzymujemy
+\[
+ \int_0^\infty e^{su}h(u)\dd u
+ =\frac{F_h(1)}2+\frac{s-1}{8}\int_1^\infty x^{(s+1)/4}F_h(x)\dd x .
+\]
+Całkujemy funkcję $e^{(s-1)u}$ względem ujemnej pochodnej ogona $\int_u^\infty e^v h(v)\dd v$. Po podstawieniu $x=e^{4u}$ daje to powyższy wzór. W szczególności po odjęciu $\Phi$ pod całką pozostaje $F_h-F_\Phi=O(e^{-4\pi x})$ na $x\ge1$. Część z $u<0$ każdej transformaty jest ograniczona przy $s\to+\infty$.
+\par
+Dla
+\[
+ B(s)=\frac{(s-1)\Gamma((s+5)/4)}{8\pi^{(s+1)/4}},\qquad H(s)=B(s)Z(s),
+\]
+przedłużenie całki z oszacowania błędu do $x=0$ daje
+\[
+ |\widehat h(s)-H(s)|\le C+C B(s)4^{-(s+5)/4},\qquad
+ \frac{\widehat h(s)}{H(s)}=1+O(2^{-s/2}).
+\]
+Jeżeli zmieniliśmy tylko skończenie wiele czynników iloczynu i stałą, iloraz jest funkcją wymierną. Niezerowa funkcja wymierna ma w nieskończoności główny wyraz będący stałą razy potęgę argumentu. Stosując to do ilorazu pomniejszonego o 1, dostajemy tożsamość $\widehat h=H$. Z jednoznaczności transformaty $h=\Phi$.
+\par
+\sh{Dlaczego to ważne rozróżnienie.} Gdyby sama theta miała parę zer poza osią, to sztuczne przesunięcie tej pary na oś dałoby inne jądro. Nie mamy powodu przypisywać mu tak dokładnego ogona jak oryginałowi. Rozumowanie wstecz wymaga osobnego oszacowania. Następne dwie części wyznaczają jego dokładną skalę.
+
+
+\hd{14. Jak odczytać moduły zer z tempa wzrostu DNR}
+Piszemy każde zero funkcji $\xi$ w górnej półpłaszczyźnie jako $\tfrac12+\mu_i+\ii\gamma_i$ z $\gamma_i>0$ i zachowujemy krotności. Niech
+\[
+ t_i=2\sqrt{\gamma_i^2+\mu_i^2},\qquad
+ x_i=\frac1{4(\gamma_i-\ii\mu_i)^2},\qquad t_1\le t_2\le\cdots.
+\]
+Mamy $|x_i|=t_i^{-2}$ oraz $H(z)/H(0)=\prod_i(1+x_i z^2)$ z §4. Dla $D=D_\Phi$ zdefiniujmy
+\[
+ A_n=\limsup_{r\to\infty}
+ \left(\frac{\max(D(n,r),0)}{D(0,r)}\right)^{1/r},\quad
+ A_0=1,\qquad \W(t)=\sup_{n\ge0}t^{2n}A_n .
+\]
+Bierzemy tu górną granicę ciągu, aby definicja obejmowała również oscylacje. W żadnym miejscu nie zakładamy dodatniości wyznaczników.
+\par
+\sh{Oszacowanie z góry.} Z (7) przy każdym ustalonym $n$ mamy
+$A_n\le\prod_{i\le n}t_i^{-2}$. Istotnie ilorazy modułów mniejsze od 1 dają skończony iloczyn $\prod(1-v_{ij})^{-1}$ przez sumowalność. Pól o ilorazie 1 jest skończenie wiele, a każde wnosi najwyżej $r+1$ po wzięciu modułów i pominięciu wszystkich ograniczeń oprócz $m_{ij}\le r$. Pierwiastek stopnia $r$ usuwa taki koszt.
+\par
+\sh{Równość w przerwie.} Jeśli $t_n<t_{n+1}$, nie ma ilorazu 1. Suma w (7) dąży przez zbieżność zdominowaną do $\prod_{i,j}(1-Y_j/X_i)^{-1}>0$. Czynniki grupują się w pary sprzężone i dodatnie czynniki rzeczywiste, podobnie jak czynnik przed sumą. Wtedy $D(n,r)>0$ od pewnego $r$ i zachodzi równość dla $A_n$. Dla każdego ustalonego $t>0$ wystarczy wybrać $n$ równe liczbie indeksów $t_i<t$, co daje przerwę lub $n=0$. Stąd
+\[
+ \boxed{\quad\W(t)=\prod_i\max(1,t^2/t_i^2).\quad}               \tag{15}
+\]
+Jeżeli para o równych modułach leży na pozycjach $N,N+1$, możemy usunąć całą kolumnę $N$ z definicji $\W$. Wybrany indeks nigdy jej nie potrzebuje. W tym sensie pozostałe kolumny zawierają dokładną informację o modułach, także na wysokości pominiętej pary.
+
+\hd{14a. Porównanie z iloczynem bez kątów}
+Dla rzeczywistego $s>0$ zdefiniujmy
+\[
+ S(s)=H(0)\prod_i(1+s^2/t_i^2).
+\]
+Iloczyn zbiega przez $\sum_i t_i^{-2}<\infty$. Z (15)
+\[
+ \boxed{\quad\log\frac{S(s)}{H(0)}
+ =\int_0^\infty \frac{2s^2t}{(s^2+t^2)^2}\log\W(t)\dd t.\quad} \tag{16}
+\]
+Dla pojedynczego czynnika całkujemy od $t_i$ przez części logarytm $2\log(t/t_i)$. Pozostaje całka z $2s^2/(t(s^2+t^2))$ równa $\log(1+s^2/t_i^2)$. Sumowanie jest dozwolone przez nieujemność.
+\par
+Iloczyn $S$ odpowiada zastąpieniu wszystkich liter modułami. Dla każdej pary z $\mu>0$, $\gamma>0$ druga litera jest sprzężeniem pierwszej. Piszemy $T=4(\gamma^2+\mu^2)$, $\kappa=16\mu^2$ oraz $y=s^2$. Wtedy
+\[
+ \frac{(1+yx_i)(1+y\overline{x_i})}{(1+y/T)^2}
+       =1-\frac{\kappa y}{(y+T)^2}.
+\]
+Iloraz należy do $(0,1)$, gdyż $\gamma>0$. Zera z $\mu=0$ dają iloraz 1. Dlatego
+\[
+ \mathcal P(s)=s^2\log\frac{S(s)}{H(s)}
+  =\sum_{\mu>0,\ \gamma>0}
+     -s^2\log\!\left(1-\frac{16\mu^2s^2}{(s^2+4(\gamma^2+\mu^2))^2}\right). \tag{17}
+\]
+Każdą parę liczymy raz z krotnością. Wszystkie jej wkłady są dodatnie. Otrzymaliśmy to bez warunku o liczbie par.
+\par
+\sh{Szczególny przypadek.} Dla dokładnie jednej prostej pary w górnej półpłaszczyźnie, przy wszystkich pozostałych zerach na prostej krytycznej, otrzymujemy równanie
+\[
+ \frac{s}{\sqrt{1-\exp(-\mathcal P(s)/s^2)}}=
+       \frac{s^2+4(\gamma^2+\mu^2)}{4|\mu|}.
+\]
+Prawa strona jest liniowa względem $s^2$. Do wykorzystania tego testu trzeba znać lewą stronę z wystarczającą dokładnością. \emph{Jedna uszkodzona kolumna} opisuje znaki. Sama definicja nie narzuca z góry liczby par w widmie.
+
+\hd{15. Wkład każdej pary i brakująca granica}
+Najpierw $\gamma>1/2$. Istotnie dla $|\Re z|\le1$, $|\Im z|\le1$ mamy
+\[
+ \tfrac12\Re H(z)=\int_0^\infty
+ \cosh((\Re z)u)\cos((\Im z)u)\Phi(u)\dd u>0.
+\]
+Do $u=1$ całe wyrażenie podcałkowe jest nieujemny, a na $[0,1/10]$ pierwszy składnik daje co najmniej $0{,}9\cdot9e^{-5}$. Od 1 moduł całki jest najwyżej $e^6 F_\Phi(e^4)/2<10^{-20}$ z (2), gdyż $E_\Phi(1)<4$. Wobec $|\mu|\le1/2$ mamy więc $\kappa\le 2T$ w oznaczeniach §14a.
+\par
+Połóżmy $v=\kappa y/(y+T)^2$. Dla pojedynczego składnika (17) przy $y=s^2$ otrzymujemy
+\[
+ \frac{\dd}{\dd y}[-y\log(1-v)]
+ =-\log(1-v)+\frac{v(T-y)}{(y+T)(1-v)}
+ \ge \frac{v}{1-v}\left(\frac{2T}{y+T}-v\right)>0.
+\]
+Użyliśmy $-\log(1-v)\ge v$. Gdy $y\to\infty$, składnik rośnie do $\kappa$. Twierdzenie o zbieżności monotonicznej i $s^2\log Z(s)\to0$ dają z (17) oraz §13a, także przy nieskończonej sumie,
+\[
+ \boxed{\quad \lim_{s\to+\infty}s^2\log\frac{S(s)}{B(s)}
+               =16\sum_{\mu>0,\ \gamma>0}\mu^2.\quad}          \tag{18}
+\]
+Tu $\gamma$ i $\mu$ są współrzędnymi dla $\xi$, nie dla przeskalowanej $H$.
+\par
+\sh{Dokładne miejsce luki.} Wystarczyłoby wykazać z niezależnych oszacowań DNR na choć jednym ciągu $s\to+\infty$, że
+\[
+ s^2\left[
+ \int_0^\infty\frac{2s^2t}{(s^2+t^2)^2}\log\W(t)\dd t
+       -\log\frac{B(s)}{H(0)}\right]\le o(1).                   \tag{19}
+\]
+Wtedy każda para z $\mu\ne0$ dałaby sprzeczność. Przez (18) taki warunek jest równoważny RH. Wyprowadzenie wzoru nie dowodzi (19). Znaki na podzbiorze pól oraz oszacowanie (10) nie dostarczyły tu górnej granicy z błędem mniejszym od $1/s^2$.
+
+
+\hd{15a. Krótszy test z jednym ilorazem momentów}
+Jest też wersja bez przejścia z $s$ do nieskończoności. Z (15) przez całkowanie pojedynczych składników, a z §14 przez różniczkowanie iloczynu w zmiennej $z^2$ w zerze, dostajemy
+\[
+ \int_0^\infty\frac{2\log\W(t)}{t^3}\dd t=\sum_i\frac1{t_i^2},
+ \qquad
+ \frac{\beta_1}{\beta_0}
+ =\frac{\int_0^\infty u^2\Phi(u)\dd u}{2\int_0^\infty\Phi(u)\dd u}
+ =\sum_i x_i .
+\]
+Obie sumy są bezwzględnie zbieżne. Dla pary o tym samym $T=t_i^2$ mamy $2/T-2\Re x_i=16\mu^2/T^2$. Daje to dokładną tożsamość
+\[
+ \boxed{\quad
+ \int_0^\infty\frac{2\log\W(t)}{t^3}\dd t-\frac{\beta_1}{\beta_0}
+     =\sum_{\mu>0,\ \gamma>0}\frac{\mu^2}{(\gamma^2+\mu^2)^2}.
+ \quad}                                                        \tag{20}
+\]
+Jeżeli para zajmuje pozycje $N,N+1$, z (15) w całej lewej stronie wolno pominąć $A_N$. Gdyby na pozostałych pozycjach znajdowały się tylko zera na prostej, prawa strona składałaby się z jednego dodatniego składnika. Każda dalsza para zwiększyłaby sumę. Nie musimy znać kierunku oscylacji wyznacznika w kolumnie $N$.
+\par
+\sh{Kontrola na sztucznym modelu.} Zastosujmy ten sam rachunek do jądra $h$ z §7, z jego własnym $\W_h$ liczonym z pozostałych kolumn. Zamiast wkładu zer dzeta mamy dokładnie
+\[
+ \int_0^\infty\frac{2\log\W_h(t)}{t^3}\dd t
+       -\frac{\beta_1(h)}{\beta_0(h)}
+   =\frac{2(1-\cos\theta)}{ab}>0 .
+\]
+Dla $g$ bez zmiany pary różnica wynosi zero. Tu test wykrywa samą zmianę fazy, w przeciwieństwie do (6). Dla ustalonego $N$ wkład może być dowolnie mały, bo $\theta_R\to0$.
+\par
+\boxnote{Do wykluczenia pojedynczej pary w rzeczywistym jądrze wystarczyłoby udowodnić niezależnie, że całka z (20), liczona bez wskazanej kolumny, nie przekracza $\beta_1/\beta_0$. Dla pary rozdzielonej przez to cięcie sprzeczność byłaby ścisła. Takiej górnej granicy z samych znaków nie uzyskałem.}
+
+\hd{15b. Którą kolumnę musi uszkodzić para?}
+Załóżmy, że dwie litery $d e^{\pm\ii\theta}$, $0<\theta<\pi$, są jedynymi literami o module $d$ i zajmują miejsca $N,N+1$. Pozostałe litery też mogą być zespolone. Obie pozostałe części listy są domknięte na sprzężenie. To założenie o izolowanej parze stosujemy tylko na tej stronie.
+\par
+We wzorze (7) dla $n=N$ wybieramy $X_N=d e^{\ii\theta}$ i $Y_1=d e^{-\ii\theta}$. Oznaczmy $w_{ij}=Y_j/X_i$. Poza rogiem $(N,1)$ mamy $\sup|w_{ij}|<1$, $\sum|w_{ij}|<\infty$. Oznaczmy przez $\delta_{ij}$ wskaźnik ostatniego wiersza lub pierwszej kolumny. Używamy $B$ i $L_0$ z §9. Sumując po rogu, dostajemy dla $D=D_\Phi$
+\[
+ \frac{D(N,r)}{D(0,r)(\prod_{i\le N}|X_i|)^r}
+ =\sum_{L_0\le r}
+ \left(\prod{}' w_{ij}^{m_{ij}}\right)
+ \frac{e^{\ii(r+1)\theta}-e^{-\ii(r+1)\theta+2\ii B\theta}}
+      {2\ii\sin\theta}.
+\]
+Kreska pomija róg. W obu składnikach można usunąć ograniczenie $L_0\le r$ z błędem $O(e^{-c r})$, ponieważ suma wpisów przy wagach z modułami ma skończony moment wykładniczy jak w §9. Otrzymane iloczyny
+\[
+ C=\prod{}'(1-w_{ij})^{-1},\qquad
+ \prod{}'(1-w_{ij}e^{2\ii\theta\delta_{ij}})^{-1}=\overline C
+\]
+są niezerowe. Druga równość wynika ze sprzężenia pozostałych liter i zamiany faz obu liter pary. Zatem lewa strona wynosi
+\[
+ \frac{\Ima(Ce^{\ii(r+1)\theta})}{\sin\theta}+O(e^{-c r}).
+\]
+Średnia z pierwszych $m$ wartości licznika dąży do zera, a średnia ich kwadratów do $|C|^2/2$ przez sumowanie ciągów geometrycznych z ilorazami $e^{\ii\theta}$ i $e^{2\ii\theta}$. Ponieważ ciąg jest ograniczony, obie części, dodatnia i ujemna, muszą nieskończenie często przekraczać co do modułu pewną stałą dodatnią. Inaczej średnia modułów i kwadratów dążyłaby do zera.
+\par
+\boxnote{Każda taka para wymusza nieskończenie wiele plusów i minusów w swojej kolumnie. Zatem przy jednej uszkodzonej kolumnie możliwa jest najwyżej jedna taka para. Wniosek nie obejmuje grup więcej niż dwóch liter o tym samym module.}
+
+\hd{15c. Wartość progu dla rzeczywistej theta}
+W §15a występuje iloraz dwóch całek, który można ograniczyć niezależnie od zer. Rachunek przedziałowy w \texttt{moment\_ratio} daje
+\[
+ \boxed{\quad 0{,}00577624827885
+        <\frac{\beta_1}{\beta_0}
+        <0{,}00577624827886.\quad}
+\]
+Obliczamy całki z $\Phi(u)$ oraz $u^2\Phi(u)/2$ dla $0\le u\le1$, biorąc składniki o $1\le j\le4$. Dla $u\ge1$ obie reszty są ograniczone przez $\int_1^\infty e^u\Phi(u)\dd u=e^6 F_\Phi(e^4)/2<10^{-60}$ jak w §15. Dla $j\ge5$ na $[0,1]$ każdy wyraz jest co najwyżej $18X_j^2 e^{-X_j}$. Wartości tej granicy przy $u=0$ maleją z ilorazem poniżej $1/2$, więc suma jest co najwyżej $36\cdot79^2e^{-78}<10^{-25}$. W samym obliczeniu także dla $j\le4$, jeśli dolna granica $X_j$ jest co najmniej 64, wolno zastąpić składnik $\Phi$ przedziałem $[0,10^{-22}]$, gdyż $18\cdot64^2e^{-64}<10^{-22}$.
+\par
+\sh{Kontrola całkowania.} Na każdym z 256 równych odcinków stosujemy wielomian interpolacyjny w 16 równo odległych węzłach z końcami. Wagi są całkami wielomianów bazowych Lagrange'a, obliczonymi na liczbach wymiernych przed zaokrągleniem na zewnątrz. Sprawdzamy ich działanie na jednomianach stopni od 0 do 15.
+\par
+Dla rzeczywistego $u\in[0,1]$ i $|w-u|\le1/16$ mamy
+\[
+ |X_j(w)|\le1{,}3X_j(u),\qquad
+ \Re X_j(w)\ge 0{,}7X_j(u),\qquad
+ |e^w|<3,\qquad |w^2/2|<1 .
+\]
+Moduł pojedynczego składnika obu funkcji jest najwyżej $15X_j(u)^2e^{-0{,}7 X_j(u)}<20$. Zatem dla sumy czterech wyrazów pochodna rzędu 16 podzielona przez $16!$ jest co do modułu najwyżej $80\cdot16^{16}$ z oszacowania Cauchy'ego. Reszta interpolacji zawiera iloczyn 16 odległości od węzłów, każda jest co najwyżej $1/256$. Łączny błąd każdej całki nie przekracza $80(16/256)^{16}$ plus podane wcześniej ogony i błędy rachunku przedziałowego.
+\par
+Ta wartość wyznacza prawą stronę szukanej nierówności. Samo jej obliczenie nie daje oszacowania z góry na całkę z $\log\W$.
+
+
+\hd{16. Kontrola i źródła}
+\sh{Weryfikacja obliczeń z §§1, 5--6 i 15c.} W dołączonym archiwum są źródło dokumentu, skrypt \texttt{check.py}, wynik uruchomienia oraz krótka instrukcja. Wystarczy Python 3.10 lub nowszy bez opcji optymalizacji. Współczynniki przedziałowe są liczbami całkowitymi, operacje na końcach zaokrąglamy na zewnątrz. Do $\pi$ służy wzór Machina z 24 wyrazami naprzemiennych szeregów arctan i ograniczeniem pierwszym pominiętym wyrazem.
+\par
+Dla $0\le x<64$ obliczamy przedział dla $e^{x/1024}$ z wielomianu stopnia 10. Ogon jest mniejszy niż dwukrotność wyrazu stopnia 11 przez oszacowanie ilorazu. Po odwróceniu stosujemy 10 podniesień do kwadratu. Dla $x\ge64$ wystarcza $0\le e^{-x}\le10^{-22}$. Kontrola nie używa arytmetyki zmiennoprzecinkowej. Skrypt nie sprawdza dowodu konturowego, położeń zer ani nieskończonej tablicy DNR. Jego rola ogranicza się do jawnych nierówności liczbowych.
+\par
+\sh{Źródła projektu i literatury.} Nazwy w nawiasach kwadratowych odnoszą się do następujących tekstów.
+\begin{description}\setlength{\itemsep}{3pt}
+\item[{[A]}] Projekt Zrozumienie, \emph{Ile kolumn wykresu DNR można domknąć?}, §18a. Pierwsza konstrukcja modelu z jedną pominiętą kolumną.
+\item[{[B]}] Projekt Zrozumienie, \emph{Jak ukryć pierwszy minus w jednej kolumnie}, §§1, 6--9. Starszy model Gaussa i pierwszy test ogona.
+\item[{[D]}] Projekt Jana Chojnackiego, \href{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/b8a5e821aca448afb6df0efe987ed2c0c1dc8505/papers/deficit-asymptotics/Dowod_deficytu.tex}{\emph{Dolne ograniczenie deficytu liczby całkowań w problemie Nuttalla}}, wersja \texttt{b8a5e82}, §§1--10. Źródło podziału na trzy zakresy i hipotezy użytej w §12.
+\item[{[N]}] J. Nuttall, \href{https://publish.uwo.ca/~jnuttall/DET3.pdf}{\emph{Determinantal inequalities and the Riemann hypothesis}}, §1, (1.1)--(1.6). Normalizacja i kryterium wyznacznikowe.
+\item[{[R]}] A. Borodin, S. Péché, \href{https://arxiv.org/abs/0712.1086}{\emph{Airy kernel with two sets of parameters in directed percolation and random matrix theory}}. Interpretacja RSK dla macierzy z wagami geometrycznymi. W (7) stosujemy tożsamość wag przed normalizacją.
+\item[{[S]}] NIST, \href{https://dlmf.nist.gov/5.11}{\emph{Digital Library of Mathematical Functions}, §5.11}. Rozwinięcia funkcji gamma i jej pochodnej logarytmicznej.
+\end{description}
+\end{document}
