@@ -4,6 +4,24 @@
 **Zakres:** 8 etapów A–H, 63 zadania.  
 **Zależności:** [ogólna teoria regularizacji — PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241), [R5 — formalizacja](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean), dotychczasowe badania nad dodatniością D(n,r) i kongruencją trójkątną. Korzystanie z wyników innych gałęzi wymaga wskazania konkretnego twierdzenia, jego założeń i wersji źródłowej; plan nie przyjmuje automatycznie wyników roboczych za dowiedzione.
 
+## Lambda XIII · dwa wiersze Tody i dokładna arytmetyka theta
+
+[Test i brakująca nierówność](LAMBDA_XIII.md) · [Ograniczenie metody samych znaków](LAMBDA_XIIIb.md) · [Dowód dla wierszy DNR](LAMBDA_XIIIc.md) · [Wykres](Lambda_XIII_DNR.png) · [Kontrola](KONTROLA.md)
+
+**Bez obu twierdzeń tensorowych.** W projekcie dowodu z XIII c, przy użyciu skończonej weryfikacji Platta i Trudgiana oraz wzoru Guinand–Weila, otrzymujemy
+
+$$
+ \boxed{D(n,r)>0\quad\text{dla każdego }n\ge0,\quad 1\le r\le9\,571\,776\,972\,686.}
+$$
+
+To o 16 690 108 061 pełnych wierszy więcej niż w nocie z 25 grudnia. Zachowujemy osobno pełne kolumny do $n=12\,363\,153\,437\,128$ z VII c. Wykres pokazuje sumę tych dwóch zakresów.
+
+![Zakresy wierszy i kolumn DNR z powiększeniem nowego pasa](Lambda_XIII_DNR.png)
+
+**F9 pozostaje otwarte w wersji samodzielnej.** W XIII (1)–(4) wystarcza $S_k(u)\ge-1$ dla nieskończenie wielu $k$. Liczymy średnią wyznaczników rozmiaru dwa z trzech kolejnych momentów. Przy hipotetycznym zerze poza prostą dominująca para wnosi ujemny wyraz niezależnie od fazy. Różne maksima rozdziela odwrócona skala. W XIII §8 wykazujemy $S_k(u)>0.24$ dla $10^{36}\le k\le(9\cdot10^{24})^3$. Jest to skończony zakres indeksu testu.
+
+**Gdzie szukać dalszego dowodu.** W XIII §5 z jednego bloku pochodnych Deficytu I po kongruencji i dzieleniu trójkątnym odzyskujemy równoważny test. XIII b pokazuje na jawnym jądrze, że same znaki, parzystość i Toda dopuszczają ujemne $D(1,20)$. Potrzebujemy ilościowego porównania dla właściwej theta. Konkretne zadanie to kontrola sumy wyznaczników różnic dwóch form w XIII (15), już tylko dla $0<v_j<0.9847/(2H^2)$ przy $H=3\,000\,175\,332\,800$. Wcześniejszy argument z użyciem tensorów pozostaje osobną drogą w XII b.
+
 ## Lambda XII · suma po liczbach pierwszych i wniosek dla DNR
 
 [Próg 1 i certyfikat](LAMBDA_XII.md) · [Stała waga theta i porównanie tensorowe](LAMBDA_XIIb.md) · [Wykres sumy](Lambda_XII_suma.png) · [Zakres testów](KONTROLA.md)
@@ -255,7 +273,7 @@ przy $\lambda\ne0,-1$ i zgodnych gałęziach. Tożsamość nie daje znaku prawej
 - [ ] **Λ.F6** [P · IV](LAMBDA_IV.md) — Uwzględnić wielokrotności, remisy części rzeczywistych i degeneracje.
 - [ ] **Λ.F7** [P · IV](LAMBDA_IV.md) — Kontrolować nieskończony ogon i uzasadniać zamianę granic, pochodnych, sum oraz wyznaczników.
 - [ ] **Λ.F8** [P · IV](LAMBDA_IV.md) — Wyprowadzić ścisłe kryterium wykluczające bieguny zespolone i jego relację z RH.
-- [ ] **Λ.F9** [O · XI b](LAMBDA_XIb.md), [XII](LAMBDA_XII.md), [XII b](LAMBDA_XIIb.md) — Wariant z twierdzeniami tensorowymi jest rozpisany do recenzji. Niezależnie wykluczyć XII b (7) lub wykazać próg 1 z XII na całej osi bez zewnętrznego porównania.
+- [ ] **Λ.F9** [O · XIII (4)](LAMBDA_XIII.md), [XII](LAMBDA_XII.md), [XII b](LAMBDA_XIIb.md) — Wykazać $S_k(u)\ge-1$ na nieograniczonym ciągu indeksów albo uzyskać próg 1 z XII na całej osi bez zewnętrznego porównania.
 
 Punkt odniesienia:
 
@@ -294,7 +312,7 @@ Każdy eksperyment powinien podawać definicje, parametry, precyzję, źródło 
 - [ ] **Λ.H3** [P · IX](LAMBDA_IX.md) — Powiązać teorię z ogólną teorią deficytu i udokumentować specjalizacje.
 - [ ] **Λ.H4** [P · VIIc](LAMBDA_VIIc.md) — Wyprowadzić zweryfikowane zastosowania do dodatniości D(n,r), z dokładnymi indeksami i zakresami.
 - [x] **Λ.H5** [Z · KONTROLA](KONTROLA.md) — Przeprowadzić audyt wszystkich założeń, ze szczególną kontrolą zależności od RH.
-- [ ] **Λ.H6** [C · XI](LAMBDA_XI.md), [XI c](LAMBDA_XIc.md), [XII b](LAMBDA_XIIb.md) — Zweryfikować niezależnie przejście od pojedynczej pary do (7) i jego połączenie z zewnętrznymi twierdzeniami. Wykluczenie pary bez tych twierdzeń pozostaje otwarte.
+- [ ] **Λ.H6** [C · XIII](LAMBDA_XIII.md), [XIII b](LAMBDA_XIIIb.md), [XIII c](LAMBDA_XIIIc.md), [XII b](LAMBDA_XIIb.md) — Niezależnie skontrolować rozdzielenie maksimów, argument o znakach dla modelu i cztery etapy oszacowania kąta. Osobno sprawdzić zgodność XII b (7) z oboma twierdzeniami tensorowymi.
 - [x] **Λ.H7** [Z · PDF](Lambda_PL.pdf) — Przygotować publikację z rozdzieleniem wyników bezwarunkowych, warunkowych, kontrprzykładów i problemów otwartych.
 
 ## Stan prac i brakujący krok w wariancie samodzielnym

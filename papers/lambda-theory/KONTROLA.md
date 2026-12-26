@@ -110,3 +110,23 @@ python -B plot_lambda_XII.py
 **Zależność zewnętrzna.** [XII b §5](LAMBDA_XIIb.md) używa źródeł Lean w [openai/math, rewizja 25d68c0](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). Zestawiono treść ArithmeticBound i GainLowerBound z definicjami skali, dopuszczalności, nadmiaru i wag. W §4 wykorzystano metodę losowania reprezentantów z pracy źródłowej, z osobnym argumentem niezależności dla różnych liczb pierwszych. Wniosek dla całej siatki DNR opiera się na obu zewnętrznych twierdzeniach. [Zewnętrzny raport o weryfikacji formalnej](https://mrubinst.github.io/openai-erh-lean-check/) dotyczy oryginalnego projektu. Nie weryfikuje kroków Lambda XII ani XII b. Tutaj nie kompilowano zewnętrznego projektu Lean.
 
 **Do niezależnej kontroli.** Najważniejsze punkty to znak residuum w XII (4), współczynniki w (3) i (7) tego rozdziału, wpływ przechylenia przez $e^v$ w XII b (1) na fazę i normalizację, niezależność po losowaniu cięć na okręgu oraz spełnienie wszystkich przesłanek obu zewnętrznych twierdzeń przez tę samą rodzinę przedziałów.
+
+## Lambda XIII, XIII b i XIII c
+
+Rozdziały można czytać niezależnie od porównania tensorowego z XII b. Uruchomiono w Pythonie 3.12.16 z włączonymi asercjami. Podstawowa kontrola wymaga tylko biblioteki standardowej. Rozszerzenie numeryczne korzysta z mpmath 1.3.0, a wykres z Matplotlib 3.10.8.
+
+~~~bash
+python -B check_lambda_XIII.py
+python -B check_lambda_XIII.py --numeric
+python -B plot_lambda_XIII.py
+~~~
+
+| Kontrola | Wynik i ograniczenia |
+|---|---|
+| [XIII](LAMBDA_XIII.md) | Na ułamkach sprawdzono (6), dzielenie i kongruencję dla modelu z dwoma równymi maksimami w różnych punktach, a także stałe §8. Analityczna kontrola rozdzielenia maksimów oraz nierówności (10) jest w tekście. |
+| [XIII b](LAMBDA_XIIIb.md) | Dokładne rozwinięcie odwrotności i niezależna eliminacja w macierzy rozmiaru 20 dają tę samą ujemną wartość dla modelu. Dowód znaków na całej półosi opiera się na (2)–(5) tego rozdziału. |
+| [XIII c](LAMBDA_XIIIc.md) | Dokładnie odtworzono autokorelację całkując wielomiany. Sprawdzono cztery nierówności Bernsteina oraz koszty obcięcia i cztery etapy (6). Zapasy przekraczają kolejno 0.1117, 0.0922, 0.0843 i 0.0966. Ułamki potwierdzają oba końce zaokrąglenia progu $r=9\,571\,776\,972\,686$. |
+| [Dodatkowe testy](check_lambda_XIII.py) | Przy $a=9$, $2\le l\le8$ porównano rozwinięcie dokładnej funkcji przy $s=9.5$ z 46 momentami theta (116 węzłów Gaussa, osiem składników jądra) oraz z sumą potęg do 50 000. Największe różnice odpowiednio poniżej $3.2\cdot10^{-37}$ i $2.2\cdot10^{-30}$. Sprawdzono (15) przy wspólnym odcięciu do 50 000 i cztery kongruencje z XIII b dla $m=18,p=12,t=0,1.5,9$. Obliczenia zmiennoprzecinkowe służą wyłącznie diagnostyce. |
+| [Wykres](Lambda_XIII_DNR.png) | [Skrypt](plot_lambda_XIII.py) pokazuje pełne kolumny VII c i pełne wiersze XIII c. Nie przedstawia zakresów asymptotycznych o nieznanym początku. |
+
+**Do niezależnej kontroli.** W XIII należy sprawdzić w szczególności (7), koszt dwóch różnic i zmianę skali w (14). W XIII b istotne są zmiana wagi w (3) i jednostajność (5). W XIII c trzeba sprawdzić zachowanie znaku przy każdym przejściu między wysokościami, oszacowanie odległych zer, normalizację (4) i faktoryzację minorów z §7. Dane Platta i Trudgiana przyjmujemy ze źródła, a klasyczny wzór jawny w wersji podanej w XIII c stosujemy bez RH. Brakuje niezależnej recenzji i formalizacji tych rozdziałów w Lean.
