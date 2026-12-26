@@ -1,18 +1,43 @@
-# Kontrola pierwszej serii Lambda
+# Lambda. Sprawdzenia, zależności i granice wyników
 
-26 grudnia 2026 · [plan 63 zadań](README.md)
+26 grudnia 2026 · [plan 63 zadań](README.md) · [artykuł](Lambda_PL.pdf) · [źródło](Lambda_PL.tex)
 
-## Odtworzenie testów
+## Co sprawdzono
 
-Uruchomiono z katalogu tej noty w Pythonie 3.12.16 z SymPy 1.14.0 bez wyłączania asercji. Wszystkie sześć poleceń zakończyło się kodem 0. Skrypty używają wyłącznie danych wpisanych w kodzie i arytmetyki dokładnej. Testy skończone sprawdzają wskazane rachunki. Nie certyfikują przejść granicznych.
+Przegląd wewnętrzny obejmuje zależności od położenia zer, kontrolę głównych rachunków analitycznych i powtórzenie testów. Twierdzenia o położeniu skończonego początkowego odcinka zer są zewnętrznymi danymi. Nie przeliczaliśmy całej weryfikacji Platta i Trudgiana. Nie ma jeszcze zewnętrznej recenzji ani formalizacji części analitycznej.
+
+| Tekst | Kontrola | Granica wniosku |
+|---|---|---|
+| I–VI z IIIb | [Audyt H5](LAMBDA_H5.md) odtwarza argumenty z [wersji 579d057](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/tree/579d05758fc9b8c426e58b168a69ec789d15b744/papers/lambda-theory). | W I §4 dopisano wymóg właściwego znaku na całym odcinku. Doprecyzowano zachowanie w zerze, zakres indeksów w IIIb i argument Rolle’a w IV. |
+| VII | [Kontrola warunkowania](AUDYT_VII.md) i 941 małych przypadków z dodatkowymi ustalonymi kształtami. | Wybór odpowiedniej liczby rzeczywistych liter jest istotnym założeniem. |
+| VIIb | [Kontrola mostów Browna](AUDYT_VIIb.md) oraz osobne sprawdzenie ograniczeń liczbowych. | Wymagana kolejność końców. Zbieżność dwóch dolnych końców rozpatrujemy w granicy. |
+| VIIc | [Rachunek](LAMBDA_VIIc.md) i [test na ułamkach](check_lambda_VIIc.py). Szczegóły poniżej. | Dodatkowe źródła dla argumentu dzeta i szerokości obszaru wolnego od zer. Wielomianowy certyfikat w §3 stanowi część dowodu. |
+| VIII, IX | [Kontrola interpolacji, wzrostu na promieniach i postaci normalnej](AUDYT_VIII_IX.md). Osobno wyjaśniono, dlaczego samo $t\downarrow0$ nie wystarcza w kryterium ciągowym. | Audyt dotyczy VIII §§1–4 i IX §§1–4. Dopiski VIII §5 i IX §5 mają własne wyprowadzenia. |
+| G1–G7 | [Modele i theta](LAMBDA_G.md) oraz [jądro dualne](LAMBDA_G6.md). | Dowód dla pełnych kolumn nie potrzebuje tabeli 200 zer z G6. |
+| G8 | [Wersja, zależności, nazwy twierdzeń](LAMBDA_G8.md). | Kombinatoryka bloków i przejść między znakami. |
+
+## Kontrola progu w VIIc
+
+1. [Platt i Trudgian, twierdzenie 1](https://arxiv.org/pdf/2004.09765#page=2) podają $H=3\,000\,175\,332\,800$ i $P=12\,363\,153\,437\,138$. Wybieramy $P-10$ liter z dodatniej części danych. W VIIc (2) liczba zer do rozważanego punktu jest ściśle większa od $P-11-i$, więc jest co najmniej $P-10-i$. Krotności nie wymagają zmiany argumentu.
+2. [Bellotti i Wong, tablica 2](https://arxiv.org/pdf/2412.15470#page=23) dają w trzecim wierszu 2.89916 dla oszacowania argumentu. Używamy słabszej wartości 2.8992. Razem z ich (5.1) daje to oba kierunki VIIc (1). Osobno w starszej nierówności HSW dla VII, VIIb, VIII i G6 podstawiono 9.4925 zgodnie z [przypisem na s. 2](https://arxiv.org/pdf/2412.15470#page=2). Nadal $0.1038\cdot30+0.2573\cdot4+9.4925<14$.
+3. [Mossinghoff, Trudgian i Yang, twierdzenie 1.3](https://arxiv.org/pdf/2212.06867#page=3) dotyczy $|\gamma|\ge2$. Dla każdej bliskiej pary symetria daje ograniczenie obu odchyleń od $1/2$. Kontrola $\theta T<0.988$ dotyczy tylko $H<T\le H+50$.
+4. Sprawdzono mianowniki po porównaniu drugich momentów i współczynniki Bernsteina dla obu znaków na 250 odcinkach. Cztery pierwsze pary kosztują łącznie najwyżej 0.911, dalsze do $H+50$ mniej niż 0.074, pozostałe mniej niż 0.001. Sumujemy stosunki ujemnej masy do dodatniej przy **ustalonych pozostałych kształtach**. Po parzystości z VIIc §2 margines względem sumy modułów jest większy niż $(1-0.986)/(1+0.986)>0.007$. Obcięcia zawierają początkowe litery i pełne pary. Dodatnia dolna granica pozostaje przy przejściu do granicy.
+
+## Odtworzenie
+
+Z katalogu tej noty uruchomiono wszystkie 11 skryptów w Pythonie 3.12.16 z SymPy 1.14.0. Wszystkie zakończyły się kodem 0. Skrypty wymagają włączonych asercji. Domyślne wykonanie nie potrzebuje sieci. Dla G6 zapisano pełny [wynik dla 199 rzędów](G6_progi.txt). Poniższe polecenia w Bash odtwarzają również porównanie wyniku z tabelą.
 
 ```bash
-python check_lambda_I.py
-python check_lambda_II.py
-python check_lambda_III.py
-python check_lambda_IV.py
-python check_lambda_V.py
-python check_lambda_VI.py
+set -e
+for f in check_lambda_*.py; do
+  if [ "$f" != check_lambda_G6.py ]; then
+    python -B "$f"
+  fi
+done
+tmp=$(mktemp)
+python -B check_lambda_G6.py > "$tmp"
+diff -u G6_progi.txt "$tmp"
+rm "$tmp"
 ```
 
 | Plik | Zakres i wynik |
@@ -23,17 +48,23 @@ python check_lambda_VI.py
 | [IV](check_lambda_IV.py) | Model z remisem dla dowolnej dodatniej częstości oraz model z biegunami wielokrotnymi. Sprawdzono znaki, filtr i przejście od odwrotności do pochodnej logarytmicznej. |
 | [V](check_lambda_V.py) | Suma w majorancie dla 1–119 i 2–31, przekształcenie pochodnych dla jednomianów stopni 1–14 oraz iloczyn Tody dla dwóch modeli do rzędu 7. |
 | [VI](check_lambda_VI.py) | Cztery iloczyny skończone z parą sprzężoną. Porównanie macierzy dualnych i wyjściowych do rzędu 9. Sprawdzenie filtra na odległych odcinkach w modelach. |
+| [VII i VIII](check_lambda_VII.py) | Stałe, kontrola nierówności dla jednej litery na 498 przykładach, węzły i oszacowanie ogona w VIII. |
+| [VIIb](check_lambda_VIIb.py) | Obie wysokości i obie granice $n$, sumy błędów oraz 747 przykładów dwuliterowych. |
+| [VIIc](check_lambda_VIIc.py) | Nierówności zliczania, drugie momenty, certyfikaty w bazie Bernsteina i ogony. |
+| [G](check_lambda_G.py) | Fazy, 68 wyznaczników w modelach, osłabiona oscylacja, przedziały rzeczywiste i zespolone dla pełnej theta. |
+| [G6](check_lambda_G6.py) | Całkowite ograniczenia przedziałowe dla $K(1/50)$, progów $W_j(K)$ i $D(n,r)$. Tryb z dodatkowym argumentem porównuje dane z plikiem LMFDB. |
 
-## Zależności i zadania do audytu
+Powtórzono również bloki kodu z raportów [H5](LAMBDA_H5.md) i [VII](AUDYT_VII.md). Otrzymano odpowiednio `H5 OK` i `941`. Dwa pliki Lean 4.22.0 kompilują się bez ostrzeżeń. Dla wszystkich dziesięciu wskazanych twierdzeń raport aksjomatów zwraca jedynie `propext` oraz `Quot.sound`.
 
-1. **I i IIIb.** Sprawdzić przejście od pochodnych do minorów addytywnych oraz znaki antyprzekątnej w blokach przy zerze. W IIIb §4 trzeba sprawdzić niezerowość pomocniczego minora dla konkretnego parametru przed użyciem wyniku ogólnego. Wyjątki mogą zależeć od rzędu. Kryterium z I §7 obowiązuje bez wykluczania dodatkowych wyjątków w swoich przedziałach.
-2. **II.** Sprawdzić normalizację z [R5](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/AnalyticTargets.lean), transpozycję algebraiczną w (3) i oszacowanie wiersza operatorów. W oszacowaniu dla samej Φ trzeba używać wagi czwartej potęgi indeksu sumowania. Nie zamieniać jej na kwadrat występujący po jednym całkowaniu.
-3. **III.** Kontrolować wspólny argument przy zmianie parametru. Wersja Laxa jest formalna. Warunek małej poprawki wymaga osobnego dowodu dla rzeczywistych danych theta.
-4. **IV.** Sprawdzić zanik na ramionach konturu, szeregi w (8), gęstość wielomianów i dokładne znaczenie krotności. W (9) liczymy różne pary. G6 pozostaje otwarte, bo skończone modele nie są obliczeniami rzeczywistego jądra dualnego.
-5. **V.** Odtworzyć kompensację dwóch pochodnych przez sumę po niższych rzędach i jednostajną analizę siodła dla ilorazu liczby całkowań do Y dążącego do zera. W kroku do wspólnego dodatniego progu użyto argumentu przez sprzeczność. Do obliczeń potrzebne są jeszcze efektywne stałe.
-6. **VI.** Sprawdzić współczynnik w dualności, remisy na pierwszym okręgu i dyskretny argument o liczbie zmian znaku. Wynik liczbowy używa [twierdzenia 1 Platta i Trudgiana](https://arxiv.org/pdf/2004.09765), bez ponownego przeprowadzenia ich obliczeń. Brak ręcznie wyliczonego progu w r.
-7. **F9 i H.** Nie ma dowodu rzadkości zmian znaku w każdej kolumnie ani dodatniej półokreśloności wszystkich macierzy z IV. Nie można też przenieść progu z V na VI przez utożsamienie zmiennych. Audyt końcowy, formalizacja i publikacja pozostają otwarte.
+```bash
+lean -DwarningAsError=true Lambda.lean
+lean -DwarningAsError=true LambdaRolle.lean
+xelatex -halt-on-error Lambda_PL.tex
+xelatex -halt-on-error Lambda_PL.tex
+```
 
-## Następny test
+Artykuł liczy dziewięć stron. Do składu potrzebne są fonty Latin Modern i pakiety z preambuły. Kompilację wykonano dwukrotnie i sprawdzono układ stron.
 
-Dla parametru 1/2 wyznaczyć na dysku z V §1 jawne majoranty dwóch norm z (2) przy skończonym x. Prowadzi to do sprawdzalnej granicy dla zadanych par rzędu i liczby całkowań. Równolegle dla VI badać liczbę indeksów o niedodatnim iloczynie kolejnych wyrazów na odcinkach od R do 2R. Oszacowanie tej liczby przez funkcję rosnącą wolniej niż R dla każdego ustalonego n wystarczyłoby do punktu 2 przez sumowanie na odcinkach dwójkowych.
+## Co pozostaje nierozstrzygnięte
+
+W [VIII](LAMBDA_VIII.md) brakującym krokiem jest niezależne oszacowanie szybkości wzrostu na promieniach przy $v\downarrow0$ albo dodatniej półokreśloności w nieograniczonym wymiarze dla czasów oddzielonych od zera. W [VI](LAMBDA_VI.md) można pracować równoważnie nad rzadkością przejść przez zero w każdej kolumnie. Ani weryfikacja skończona, ani lematy formalne o konsekwencjach tej rzadkości jej nie dowodzą. W [V](LAMBDA_V.md) osobnym zagadnieniem ilościowym są efektywne stałe w oszacowaniu na spirali.

@@ -30,7 +30,7 @@ Wynika to z $G_m^{(m)}=(-1)^m\Theta(t^\alpha)$ i kolejnego całkowania szeregu p
 
 ## 2. Rozdzielenie dwóch bloków
 
-Ustalmy $r=m+1+n$, $n\ge1$. Niech $(s)_{\underline h}$ oznacza silnię opadającą. W macierzy pochodnych $G_m^{(i+j)}$ pierwszy blok indeksujemy przez $0,\ldots,m$, drugi przez $m+1,\ldots,r-1$. Pomnóżmy każdy wiersz i kolumnę z drugiego bloku o indeksie $i$ przez $t^{i-s/2}$. To kongruencja dodatnią diagonalą. W granicy $t\downarrow0$ otrzymujemy
+Przyjmujemy $0\le m\le k$ jak w twierdzeniu 1. Ustalmy $r=m+1+n$, $n\ge1$. Niech $(s)_{\underline h}$ oznacza silnię opadającą. W macierzy pochodnych $G_m^{(i+j)}$ pierwszy blok indeksujemy przez $0,\ldots,m$, drugi przez $m+1,\ldots,r-1$. Pomnóżmy każdy wiersz i kolumnę z drugiego bloku o indeksie $i$ przez $t^{i-s/2}$. To kongruencja dodatnią diagonalą. W granicy $t\downarrow0$ otrzymujemy
 
 $$
 \begin{pmatrix}

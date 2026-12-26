@@ -54,7 +54,7 @@ $$
 G_m(0)=\frac{\nu}{(m-1)!}\int_0^\infty y^{m\nu-1} f(y)\,dy.
 $$
 
-Przez $G_m(0)$ rozumiemy granicę wzdłuż krzywej. Dla $x>0$ można zmieniać krótki odcinek przy dolnym końcu w dziedzinie holomorficzności, co daje lokalne przedłużenie w $t$. Różniczkowanie daje $\partial_t^kG_m=(-1)^k G_{m-k}$ dla $k\le m$, a potem $(-1)^m\partial_t^{k-m}G_0$. Każde $G_m$, $m\ge1$, zanika na końcu nieskończonym wraz z dowolnym czynnikiem wielomianowym w $x$ dzięki warunkom momentowym. Dla $G_0$ i jego pochodnych potrzebna jest osobna kontrola punktowa, spełniona dla $\Theta$ i $e^{-x}$.
+Dla $G_0$ ciągłość w zerze wymaga dodatkowo istnienia granicy $f(0^+)$, którą ma $\Theta$. Przez $G_m(0)$ rozumiemy granicę wzdłuż krzywej. Dla $x>0$ można zmieniać krótki odcinek przy dolnym końcu w dziedzinie holomorficzności, co daje lokalne przedłużenie w $t$. Różniczkowanie daje $\partial_t^kG_m=(-1)^k G_{m-k}$ dla $k\le m$, a potem $(-1)^m\partial_t^{k-m}G_0$. Każde $G_m$, $m\ge1$, zanika na końcu nieskończonym wraz z dowolnym czynnikiem wielomianowym w $x$ dzięki warunkom momentowym. Dla $G_0$ i jego pochodnych potrzebna jest osobna kontrola punktowa, spełniona dla $\Theta$ i $e^{-x}$.
 
 W (1) wolno deformować ścieżkę w $y$ na wybranej gałęzi w obrębie homotopii względnie końców, jeśli całki po łącznikach przy nieskończoności zanikają. Dla $\Theta$ wystarczają poziome ogony w $|\Im y|\le d<\pi/8$, bo na pionowych łącznikach przy $\Re y=R$ mamy oszacowanie $C\exp(9R-c e^{4R})$ dla $c>0$ przy dużym $R$, a pozostałe czynniki mają wzrost co najwyżej wielomianowy. Przy $\lambda=\alpha>0$ podstawienie $t=x^\nu$ daje dokładnie $I^m[f((\cdot)^\alpha)](t)$ z G06. Nie potrzeba przechodzenia granicznego przez niestabilną rodzinę prostych konturów.
 
@@ -133,7 +133,7 @@ $$
 
 Przy $m\ge1$ już $j=1$ daje niezerową częstość względem $\log x$, a przy $m=0$ wystarczy $j=2$. Dobierając ciąg $\log x$ osiągamy w granicy dowolny kierunek. Tymczasem dla dostatecznie dużego $X$ koszt niezerowości wynosi zero z (2) przy $m=0$. Dla $\lambda>0$ oba koszty wynoszą zero na dostatecznie odległym ogonie. Skok kosztu sektorowego występuje zatem także w pobliżu $\lambda=1$.
 
-**Wniosek 2.** Po podzieleniu przez główny czynnik w (2) dostajemy zbieżność do 1. Dla ustalonych $r,m$ i zwartego zbioru parametrów wszystkie te ilorazy na wspólnym dostatecznie odległym ogonie leżą w $|z-1|<1/2$. Czynniki są dodatnie dla parametrów rzeczywistych. Jeśli przy rzeczywistym $\lambda_0$ wszystkie $T_{j,m}$ są ściśle dodatnie na $[a,\infty)$, $a>0$, to na całym tym przedziale znormalizowane wartości mają dodatnią część rzeczywistą w pewnym zespolonym otoczeniu $\lambda_0$. Wystarczy połączyć ogon z dodatnim minimum na zwartym fragmencie. Jeśli $m\ge 2r-2$ i zachodzi także ścisły znak w zerze, to na $[0,\infty)$ można użyć tej samej argumentacji, przyjmując w czynniku normalizującym na $[0,a]$ wartość z $a$. Ciągłość przy zerze wynika wtedy z (1) i wzorów dla pochodnych do rzędu $m$.
+**Wniosek 2.** Po podzieleniu przez główny czynnik w (2) dostajemy zbieżność do 1. Dla ustalonych $r,m$ i zwartego zbioru parametrów wszystkie te ilorazy na wspólnym dostatecznie odległym ogonie leżą w $|z-1|<1/2$. Czynniki są dodatnie dla parametrów rzeczywistych. Jeśli przy rzeczywistym $\lambda_0$ wszystkie $T_{j,m}$ są ściśle dodatnie na $[a,\infty)$, $a>0$, to na całym tym przedziale znormalizowane wartości mają dodatnią część rzeczywistą w pewnym zespolonym otoczeniu $\lambda_0$. Wystarczy połączyć ogon z dodatnim minimum na zwartym fragmencie. Jeśli $m\ge 2r-2$ i dla $\lambda_0$ zachodzi także ścisły znak na całym $[0,a]$, to na $[0,\infty)$ można użyć tej samej argumentacji, przyjmując w czynniku normalizującym na $[0,a]$ wartość z $a$. Ciągłość przy zerze wynika wtedy z (1) i wzorów dla pochodnych do rzędu $m$.
 
 Ogólniej, dla ciągłej drogi z rzeczywistymi końcami, jeśli znormalizowany wyznacznik startuje dodatnio, kończy się liczbą rzeczywistą i po drodze omija $(-\infty,0]$, to kończy się dodatnio. Przy samej niezerowości trzeba kontrolować przyrost ciągłego argumentu modulo $2\pi$. Pokazuje to przykład $f(x)=e^{-x}$, $m=0$, $j=2$, gdzie $(\gamma')^2 T_{2,0}/f^2=(1-\nu)/x$. Półokrąg $\nu=1-\delta e^{i\theta}$, $0<\delta<1$, $0\le\theta\le\pi$, omija zero, lecz zmienia znak. Samo ominięcie parametru krytycznego nie przenosi dodatniości.
 
@@ -222,7 +222,7 @@ $$
 0<-L'(x)=\int_0^x -L''(u)\,du < -xL''(x).
 $$
 
-Wynika $K(x)>2$. Granica w zerze wynosi 2, bo $L''(0)<0$. Na drugim końcu $L'\sim-4q$ i $L''\sim-16q$ z (3) dla $m=0$, więc $K\to\infty$. Wystarczają ciągłość i twierdzenie o wartości pośredniej.
+Wynika $K(x)>2$. Granica w zerze wynosi 2, bo $L''(0)<0$. Na drugim końcu $L'\sim-4q$ i $L''\sim-16q$ z asymptotyki $\Theta(z)$ przed (3) i oszacowań Cauchy’ego, więc $K\to\infty$. Wystarczają ciągłość i twierdzenie o wartości pośredniej.
 
 **Wniosek rzeczywisty.** W sensie G00
 

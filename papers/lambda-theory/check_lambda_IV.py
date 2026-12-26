@@ -1,6 +1,9 @@
 """Exact finite checks for Lambda IV. Python 3 and SymPy 1.14, no input files."""
 import sympy as sp
 
+if not __debug__:
+    raise RuntimeError("Run without -O")
+
 x, t = sp.symbols("x t", real=True)
 w = sp.Symbol("w", positive=True)
 
