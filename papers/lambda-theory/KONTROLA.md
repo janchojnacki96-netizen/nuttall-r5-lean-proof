@@ -25,11 +25,11 @@ Przegląd wewnętrzny obejmuje zależności od położenia zer, kontrolę głów
 
 ## Odtworzenie
 
-Z katalogu tej noty uruchomiono wszystkie 11 skryptów w Pythonie 3.12.16 z SymPy 1.14.0. Wszystkie zakończyły się kodem 0. Skrypty wymagają włączonych asercji. Domyślne wykonanie nie potrzebuje sieci. Dla G6 zapisano pełny [wynik dla 199 rzędów](G6_progi.txt). Poniższe polecenia w Bash odtwarzają również porównanie wyniku z tabelą.
+Z katalogu tej noty uruchomiono 11 skryptów pierwszych dwóch serii w Pythonie 3.12.16 z SymPy 1.14.0. Wszystkie zakończyły się kodem 0. Skrypty wymagają włączonych asercji. Domyślne wykonanie nie potrzebuje sieci. Dla G6 zapisano pełny [wynik dla 199 rzędów](G6_progi.txt). Poniższe polecenia w Bash odtwarzają również porównanie wyniku z tabelą.
 
 ```bash
 set -e
-for f in check_lambda_*.py; do
+for f in check_lambda_[GIV]*.py; do
   if [ "$f" != check_lambda_G6.py ]; then
     python -B "$f"
   fi
@@ -68,3 +68,7 @@ Artykuł liczy dziewięć stron. Do składu potrzebne są fonty Latin Modern i p
 ## Co pozostaje nierozstrzygnięte
 
 W [VIII](LAMBDA_VIII.md) brakującym krokiem jest niezależne oszacowanie szybkości wzrostu na promieniach przy $v\downarrow0$ albo dodatniej półokreśloności w nieograniczonym wymiarze dla czasów oddzielonych od zera. W [VI](LAMBDA_VI.md) można pracować równoważnie nad rzadkością przejść przez zero w każdej kolumnie. Ani weryfikacja skończona, ani lematy formalne o konsekwencjach tej rzadkości jej nie dowodzą. W [V](LAMBDA_V.md) osobnym zagadnieniem ilościowym są efektywne stałe w oszacowaniu na spirali.
+
+## Dodatek do Lambda X
+
+[Nowa nota](LAMBDA_X.md) powstała po audycie H5. Nie była częścią tamtego przeglądu ani formalizacji Lean. Dwunasty [skrypt](check_lambda_X.py) wymaga dodatkowo python-flint 0.9.0 i mpmath 1.3.0. Uruchomiono go osobno w Pythonie 3.12.16 poleceniem python -B check_lambda_X.py. Wynik i ograniczenia podano w X §9. Przeszedł test orientacji konturu, znaku normalizacji, wyznaczników do rozmiaru 6 i pięciu tożsamości Tody. Obliczenia dla sztucznej pary sprawdzają implementację skali, nie stanowią dowodu wzoru granicznego. Do niezależnego audytu są przede wszystkim jednostajność (6), całkowanie na pionowych bokach oraz oszacowanie ogona Hermite’a po próbkowaniu w §8.

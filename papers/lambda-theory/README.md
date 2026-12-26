@@ -4,6 +4,18 @@
 **Zakres:** 8 etapów A–H, 63 zadania.  
 **Zależności:** [ogólna teoria regularizacji — PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241), [R5 — formalizacja](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean), dotychczasowe badania nad dodatniością D(n,r) i kongruencją trójkątną. Korzystanie z wyników innych gałęzi wymaga wskazania konkretnego twierdzenia, jego założeń i wersji źródłowej; plan nie przyjmuje automatycznie wyników roboczych za dowiedzione.
 
+## Lambda X · próba domknięcia F9
+
+[Nowy rozdział](LAMBDA_X.md) · [Test kontrolny](check_lambda_X.py)
+
+Łączymy wartości brzegowe scałkowanego jądra, krzywizny Tody i funkcję $H$ z IV. Dla bloku rozmiaru $k$ przy czasie dążącym do zera istotny jest iloczyn $kt$. Dla małych $kt$ otrzymujemy dodatniość bez zakładania RH. Dla $k=\lfloor R/(2\log R)\rfloor$, $t=(\log R)^2/k$ w projekcie dowodu z X §8 zachodzi
+
+$$
+\lim_{R\to\infty}\frac{\log(1+\widetilde\epsilon)}{\log R}=8\sup_\rho|\Re\rho-1/2|.
+$$
+
+Tutaj $\widetilde\epsilon$ mierzy stratę znaku w normie z X §1 dla formy X (5). To inna wielkość niż deficyt liczby całkowań. Do wyzerowania granicy Lambda wystarczyłoby wykazać wzrost wolniejszy od każdej dodatniej potęgi $R$. Nie wyprowadzono tego z Deficytu I ani Tempa. F9 pozostaje otwarte. Ten rozdział powstał po artykule PDF i po audycie I–IX. Nie zwiększa zakresu pełnych kolumn.
+
 ## Co udało się wykazać
 
 [Artykuł po polsku, PDF](Lambda_PL.pdf) · [Źródło XeLaTeX](Lambda_PL.tex) · [Dowód najmocniejszej wersji](LAMBDA_VIIc.md) · [Testy i audyty](KONTROLA.md) · [Stan F9](LAMBDA_VIII.md)
@@ -214,7 +226,7 @@ przy $\lambda\ne0,-1$ i zgodnych gałęziach. Tożsamość nie daje znaku prawej
 - [ ] **Λ.F6** [P · IV](LAMBDA_IV.md) — Uwzględnić wielokrotności, remisy części rzeczywistych i degeneracje.
 - [ ] **Λ.F7** [P · IV](LAMBDA_IV.md) — Kontrolować nieskończony ogon i uzasadniać zamianę granic, pochodnych, sum oraz wyznaczników.
 - [ ] **Λ.F8** [P · IV](LAMBDA_IV.md) — Wyprowadzić ścisłe kryterium wykluczające bieguny zespolone i jego relację z RH.
-- [ ] **Λ.F9** [O · VIII](LAMBDA_VIII.md) — Podjąć próbę dowodu tego kryterium bez RH; jawnie oznaczyć brakujące lematy, nie zakładać postulowanego znaku.
+- [ ] **Λ.F9** [O · VIII](LAMBDA_VIII.md) i [X](LAMBDA_X.md) — Podjąć próbę dowodu tego kryterium bez RH; jawnie oznaczyć brakujące lematy, nie zakładać postulowanego znaku.
 
 Punkt odniesienia:
 
@@ -253,7 +265,7 @@ Każdy eksperyment powinien podawać definicje, parametry, precyzję, źródło 
 - [ ] **Λ.H3** [P · IX](LAMBDA_IX.md) — Powiązać teorię z ogólną teorią deficytu i udokumentować specjalizacje.
 - [ ] **Λ.H4** [P · VIIc](LAMBDA_VIIc.md) — Wyprowadzić zweryfikowane zastosowania do dodatniości D(n,r), z dokładnymi indeksami i zakresami.
 - [x] **Λ.H5** [Z · KONTROLA](KONTROLA.md) — Przeprowadzić audyt wszystkich założeń, ze szczególną kontrolą zależności od RH.
-- [ ] **Λ.H6** [C · VIII](LAMBDA_VIII.md) — Rozstrzygnąć, co można rzeczywiście wykazać w kwestii wykluczania biegunów zespolonych; próba pełnego dowodu jako cel rozszerzony.
+- [ ] **Λ.H6** [C · VIII](LAMBDA_VIII.md) i [X](LAMBDA_X.md) — Rozstrzygnąć, co można rzeczywiście wykazać w kwestii wykluczania biegunów zespolonych; próba pełnego dowodu jako cel rozszerzony.
 - [x] **Λ.H7** [Z · PDF](Lambda_PL.pdf) — Przygotować publikację z rozdzieleniem wyników bezwarunkowych, warunkowych, kontrprzykładów i problemów otwartych.
 
 ## Stan prac i brakujący krok
