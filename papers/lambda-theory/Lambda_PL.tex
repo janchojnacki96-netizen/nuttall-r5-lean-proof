@@ -1,0 +1,238 @@
+% XeLaTeX, two runs. Fonts: Latin Modern Roman and Sans.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,booktabs,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{172D42}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{pale}{HTML}{E8F4F2}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Pełne kolumny wyznaczników Nuttalla},pdfauthor={Projekt Zrozumienie}}
+\newcommand{\repo}{https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/papers/lambda-theory-plan/papers/lambda-theory/}
+\newcommand{\nota}[2]{\href{\repo#1}{#2}}
+\newcommand{\chap}[2]{\clearpage{\sffamily\bfseries\color{teal}#1\par}\vspace{2pt}{\sffamily\bfseries\fontsize{20}{23}\selectfont #2\par}\vspace{8pt}}
+\newcommand{\para}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Nmax}{12\,363\,153\,437\,037}
+\newcommand{\Ht}{3\,000\,175\,332\,800}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}ZROZUMIENIE\quad / \quad TEORIA LAMBDA}
+\fancyhead[R]{\sffamily\small 26 grudnia 2026}
+\fancyfoot[L]{\sffamily\small Wersja do recenzji\quad\textperiodcentered\quad \nota{README.md}{Materiały i kod}}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\setlength\emergencystretch{2.8em}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{28}{32}\selectfont Pełne kolumny\\wyznaczników Nuttalla\par}
+{\sffamily\large\color{teal}Funkcje Schura, mosty Browna i fazy par sprzężonych\par}
+\vspace{7pt}
+\textbf{Streszczenie.} Z ograniczenia wysokości pierwszego możliwego zera poza prostą krytyczną wyprowadzamy obszar ścisłej dodatniości obejmujący wszystkie rzędy wyznaczników. W rozwinięciu funkcji Schura kontrolujemy różnicę wykładników każdej pary sprzężonej po ustaleniu kształtów pozostałych par. Do oszacowania jej funkcji tworzącej używamy porównania dwóch grup mostów Browna. Do podstawowej wersji wystarczają dwa znane wyniki o zerach funkcji dzeta [1, 2]. Nie zakładamy hipotezy Riemanna (RH).
+\result{\textbf{Twierdzenie główne.} Niech $r\ge1$ i $n\ge0$ będą całkowite. W poniższej normalizacji
+\[
+  0\le n\le\Nmax\qquad\Longrightarrow\qquad D(n,r)>0.
+\]
+Górna granica $n$ nie zależy od $r$.}
+\para{Normalizacja.} Piszemy $q=\pi e^{4x}$ i wprowadzamy
+\[
+ \Theta(x)=e^x\sum_{k\ge1} k^2q(2k^2q-3)e^{-k^2q},
+ \qquad
+ \beta_j=\frac1{(2j)!}\int_0^\infty \Theta(x)x^{2j}\,dx \quad(j\ge0).
+\]
+Przyjmujemy $\beta_j=0$ dla $j<0$ oraz $D(n,r)=\det[\beta_{n+j-i}]_{0\le i,j<r}$. Kolumna oznacza stałe $n$. Dla $n=0$ macierz jest trójkątna z dodatnią przekątną.
+\para{Znaczenie granicy.} Platt i Trudgian [1] zbadali zera do wysokości $\Ht$. Wykorzystujemy ten zakres bez jego rozszerzania. W szczególności nie rozstrzyga RH.
+\para{Układ pracy.} Na stronach 2–5 podajemy dowód. Na stronach 6–7 wzmacniamy wynik do $12\,363\,153\,437\,128$ pełnych kolumn o dodatnim indeksie, korzystając z dwóch dalszych oszacowań i skryptu. Na stronie 8 rozdzielamy konsekwencje bezwarunkowe, warunkowe i ograniczenia metody. Ostatnia strona zawiera źródła i wskazówki do odtworzenia obliczeń.
+
+\chap{01 \quad REDUKCJA}{Od współczynników do par sprzężonych}
+Niech $\rho$ przebiega nietrywialne zera funkcji dzeta z dodatnią częścią urojoną, liczone z krotnościami. Wprowadzamy litery $z_\rho=-(\rho-1/2)^{-2}$. Z parzystości funkcji $\xi$ względem $1/2$ i iloczynu Hadamarda mamy
+\[
+ \frac{\xi(1/2+\sqrt{s})}{\xi(1/2)}
+ =\prod_\rho(1+z_\rho s)
+ =\sum_{j\ge0}\frac{4^j\beta_j}{\beta_0}s^j .
+\]
+Istotnie lewa strona jest całkowita rzędu $1/2$ przez wzór Stirlinga i równanie funkcyjne. Jej wartość w zerze wynosi 1. Mamy $\sum_\rho |z_\rho|<\infty$. Ostatnią równość daje $\xi(1/2+v)=8\int_0^\infty\Theta(x)\cosh(2vx)\,dx$. Można ją otrzymać, całkując szereg $\Theta(x)e^{2vx}$ na całej osi z podstawieniem $q=\pi e^{4x}$ dla $\Re v>1/2$ i używając parzystości $\Theta$ z tożsamości Jacobiego. Szczegóły podano w \nota{LAMBDA_VI.md}{VI, §1}. Dualny wzór Jacobiego–Trudiego [3] daje
+\[
+ 4^{nr}\beta_0^{-r} D(n,r)=s_{(r^n)}(z).
+\]
+Udowodnimy dodatniość dla dowolnej partycji $\lambda$ o długości do $n$. Najpierw pracujemy z alfabetami skończonymi. Ustalamy $n$ dodatnich liter $X=(x_i)$, dowolne dalsze dodatnie litery $Z$ i pary $y_j e^{\pm i\theta_j}$, gdzie $0<y_j<\min X$ oraz $0<\theta_j<\pi$.
+
+\para{Rozgałęzienie.} Reguła Littlewooda–Richardsona [3] dla rozłącznych alfabetów daje sumę z nieujemnymi współczynnikami. Na dwóch literach kształt ma postać $(b+d,b)$. Wartość funkcji Schura dla pary podzielona przez wartość na jej modułach wynosi
+\[
+ C_j(d)=\frac{\sin((d+1)\theta_j)}{(d+1)\sin\theta_j},\qquad |C_j(d)|\le 1 .
+\]
+To suma geometryczna po $d+1$ jednomianach z wykładnikami $b+l,b+d-l$, $0\le l\le d$. Na modułach rozkład $l$ przy ustalonym kształcie jest jednostajny.
+\para{Dwa rozkłady.} Najpierw losujemy kształty par z wagami na modułach liter. Następnie mnożymy te wagi przez $\prod_j |C_j|$ i normalizujemy, otrzymując prawo $\Prob_*$. Suma wag po przemnożeniu, przed normalizacją, wynosi $B\ge s_\lambda(X)>0$, gdyż można wziąć same puste kształty. Po uwzględnieniu znaków
+\[
+ s_\lambda(z)\ge B\left(1-2\sum_j\Prob_*(C_j<0)\right). \tag{1}
+\]
+
+\chap{02 \quad NIERÓWNOŚĆ DLA DWÓCH LITER}{Wyznacznik i mosty Browna}
+Niech $M_1,M_2$ będą wykładnikami dwóch wyróżnionych liter $y,y$ w jednomianie losowanym proporcjonalnie do jego wartości w $s_\lambda(X,Z,y,y)$, z uwzględnieniem współczynnika. Niech $q_i=y/x_i$. Wykażemy dla $v>0$ i $ye^v<\min X$, że
+\[
+ \E e^{v(M_1-M_2)}
+ \le \prod_{i=1}^n\frac{(1-q_i)^2}{(1-q_i e^v)(1-q_i e^{-v})}. \tag{2}
+\]
+Po rozwinięciu względem $Z$ dostajemy mieszaninę dla kształtów $\mu\subseteq\lambda$. Wystarczy więc $Z=\varnothing$ i dowolne takie $\mu$. Przez ciągłość wystarczą $x_1>\ldots>x_n>ye^v$. Dopisujemy do $\mu$ zera do długości $n+2$ i kładziemy
+\[
+ \alpha_i=\mu_i+n+2-i,\quad
+ b=(\log x_1,\ldots,\log x_n,\log y+v,\log y-v).
+\]
+Oba wektory są ściśle malejące. Niech $A=[e^{\alpha_i b_j}]$, zaś $A_X,A_Y$ to bloki główne pierwszych $n$ i ostatnich dwóch indeksów. Ponieważ $\alpha_{n+1}=1$, $\alpha_{n+2}=0$, wzór Weyla daje z pewnym $c>0$ niezależnym od $v$
+\[
+ P(v)=\frac{\det A}{\det A_X\det A_Y}
+ =c\,s_\mu(X,ye^v,ye^{-v})\prod_{i=1}^n (x_i-ye^v)(x_i-ye^{-v}).
+\]
+Wystarczy wykazać $P(v)\le P(0^+)$ i podzielić przez dodatnie czynniki.
+
+\para{Interpretacja.} Wybierzmy niezależne mosty Browna czasu 1 z $\alpha_i$ do $b_i$, z ruchu o wariancji $t$. Prawdopodobieństwo braku spotkań to
+\[
+ \det[p_1(\alpha_i,b_j)]\big/\prod_i p_1(\alpha_i,b_i),
+ \qquad p_t(x,z)=\frac{\exp(-(x-z)^2/(2t))}{\sqrt{2\pi t}} .
+\]
+Jest to wzór Karlina–McGregora [4]. Po wyłączeniu czynników gaussowskich z wierszy i kolumn i podzieleniu przez prawdopodobieństwa braku spotkań wewnątrz obu grup dostajemy $P(v)$. Grupy pozostają niezależne po uwarunkowaniu każdej z nich osobno.
+
+Prawo górnej grupy jest stałe. W dolnej parze środek $C_t$ i odstęp $D_t$ są niezależne przez gaussowskość i zerową kowariancję. Środek biegnie od $1/2$ do $\log y$. Warunek wewnętrzny dotyczy tylko odstępu, który jest mostem od 1 do $2v$, o wariancji ruchu $2t$, uwarunkowanym pozostaniem na dodatniej półosi.
+
+\chap{03 \quad PORÓWNANIE}{Monotoniczność i warunkowanie}
+Gęstość przejścia ruchu o wariancji $2t$ zabitego w zerze wynosi z odbicia
+\[
+ k_t(x,z)=\frac{e^{-(x-z)^2/(4t)}-e^{-(x+z)^2/(4t)}}{\sqrt{4\pi t}} .
+\]
+Dla $w=xz/(2t)>0$ mamy
+\[
+ \partial_x\partial_z\log k_t(x,z)
+ =(\coth w-w/\sinh^2w)/(2t)>0,
+\]
+gdyż $\sinh w\cosh w>w$. Przejście mostu wstecz z $D_t=z$ do $D_s=x$ dla $0<s<t$ ma gęstość $k_s(1,x)k_{t-s}(x,z)/k_t(1,z)$. Przy zwiększeniu $z$ iloraz nowej gęstości do starej rośnie względem $x$. Zatem dystrybuanta maleje, bo różnica gęstości zmienia znak najwyżej raz, z minusa na plus.
+
+Dla dwóch końców $2v'>2v>0$ sprzęgamy odstępy na skończonej siatce wstecz tymi samymi kwantylami. Większy odstęp podnosi górną trajektorię dolnej pary $C_t+D_t/2$ przy wspólnym środku. Przy wspólnej górnej grupie prawdopodobieństwo utrzymania marginesu $1/m$ między grupami nie rośnie. Bierzemy zagnieżdżone siatki dyadyczne, korzystamy z ciągłości trajektorii i następnie przechodzimy z $m$ do nieskończoności. Brak zetknięcia na zwartym przedziale oznacza dodatni minimalny odstęp. Zatem $P(v)$ nie rośnie. To kończy dowód (2).
+
+\para{Warunkowanie na pozostałych parach.} Ustalmy wszystkie kształty poza $j$ z dodatnim prawdopodobieństwem. Zanim zastosujemy czynnik $|C_j|$, prawo tej pary jest mieszaniną praw dla $s_\mu(X,Z,y_j,y_j)$, $\mu\subseteq\lambda$. Istotnie najpierw wydzielamy wszystkie inne pary. Dla ich ustalonych kształtów współczynniki przy $s_\mu$ są nieujemne przez regułę Littlewooda–Richardsona. Moduły pozostałych ilorazów sinusowych są stałe. Oszacowanie (2) działa dla każdego składnika mieszaniny.
+
+\result{Jeśli w tym prawie $\Prob(d\ge L)\le\epsilon_j<1$ i $C_j(d)\ge c>0$ dla $d<L$, to
+\[
+ \Prob_*(C_j<0\mid\text{pozostałe kształty})
+ \le\frac{\epsilon_j}{c(1-\epsilon_j)}. \tag{3}
+\]
+Licznik korzysta z $|C_j|\le1$, a mianownik z dobrego zdarzenia.}
+Nie zakładamy niezależności kształtów. W (1) podstawimy ograniczenie (3) po uśrednieniu.
+
+\chap{04 \quad STAŁE}{Zastosowanie do funkcji dzeta}
+Bierzemy $H=\Ht$, $U=H-20$. Z [1] wszystkie zera do $H$ leżą na prostej. Niech $N(t)$ zlicza z krotnościami zera o wysokościach w $(0,t]$ i $G(t)=t\log(t/(2\pi e))/(2\pi)$. Z [2] dla $3\le t\le2H+1$ mamy
+\[
+ |N(t)-G(t)|\le0.1038\log t+0.2573\log\log t+9.4925<14 .
+\]
+Zachodzi $G(U)-14>\Nmax-1$, $G'(H)<4.28$ oraz $G'(2H+1)<4.4$. Z całkowitości $N(U)$ możemy wybrać $n$ liter $x_i=\gamma_i^{-2}$ z $\gamma_i\le U$. Dla pary nierzeczywistej $T=|\rho-1/2|>H$, $y=T^{-2}$ i $\theta=2\arcsin(|\Re\rho-1/2|/T)\le1.0001/T$.
+
+Kładziemy $\Delta=T-U\ge20$, $v=\Delta/(2T)$ i $w_i=q_i/(1-q_i)^2$, gdzie $q_i=\gamma_i^2/T^2$. Mamy $q_i e^v\le(1-2v)^2e^v<1$ oraz
+\[
+ w_i\le\frac{T^2}{4(T-\gamma_i)^2},\qquad
+ \sum_i w_i\le\frac{T^2}{4}\left(\frac{4.28}{\Delta}+\frac{40}{\Delta^2}\right).
+\]
+Pierwsza nierówność wynika z $\gamma_i/(T+\gamma_i)\le1/2$. Dla drugiej całkujemy $(T-t)^{-2}$ względem $dN(t)$ do $U$. Na $(3,U]$ wkład $G'$ nie przekracza $4.28/\Delta$, a błąd przez części to najwyżej $28/\Delta^2$. Ponadto $N(3)<12$ z [2].
+
+Prawa strona (2) to $\prod_i(1-c_v w_i)^{-1}$ z $c_v=2(\cosh v-1)\le1.03v^2$ dla $v\le1/2$. Z $c_v w_i\le1.03/16$ i $-\log(1-z)\le z/(1-z)$ dostajemy
+\[
+ \log\E e^{v(M_1-M_2)}
+ \le\frac{1.03(4.28\Delta+40)}{16(1-1.03/16)}<0.433\Delta.
+\]
+Przy danym $d$ różnica jest jednostajna na $-d,-d+2,\ldots,d$. Z prawdopodobieństwem co najmniej $1/20$ wynosi co najmniej $0.9d$. Dla $L=3.13T$ stąd $\Prob(d\ge L)\le20e^{0.433\Delta-0.9vL}\le20 e^{-0.97\Delta}=\epsilon_j$. Dla $d<L$ mamy $(d+1)\theta<3.131$ i $C_j(d)\ge\sin(3.131)/3.131>1/400$.
+
+Każdy przedział $[H+k,H+k+1)$ dla całkowitych $0\le k<H$ zawiera mniej niż 40 par według $T$, gdyż $0\le T-\Im\rho<1$ i $2\cdot4.4+28<40$. Dalej w $[(k+1)H,(k+2)H)$ dla $k\ge1$ wystarcza $((k+2)H)^2$ z [2]. Sumy geometryczne dają $\sum\epsilon_j<1/50000$ (rachunek w \nota{LAMBDA_VIIb.md}{VIIb, §3}). Z (1) i (3) dostajemy $s_\lambda(z)\ge s_\lambda(X)/2>0$. Granica po skończonych alfabetach zachowuje tę dolną granicę przez absolutną zbieżność. \hfill$\square$
+
+\chap{05 \quad WZMOCNIENIE}{Jeszcze 91 pełnych kolumn}
+\result{\textbf{Wniosek.} Dla $n\le n_* = 12\,363\,153\,437\,128$ i każdego $r\ge1$ zachodzi $D(n,r)>0$. Tu korzystamy dodatkowo z oszacowania argumentu funkcji dzeta [5], obszaru wolnego od zer [6] i obliczenia wymiernego.}
+Podajemy rachunek wraz z odsyłaczami do \nota{LAMBDA_VIIc.md}{VIIc} i \nota{check_lambda_VIIc.py}{kodu}. Piszemy $P=12\,363\,153\,437\,138$, $a=4.28$. Wybieramy pierwsze $n_*=P-10$ liter z weryfikacji [1]. Dla $30\,610\,046\,000\le t\le H+50$ stosujemy [5, tw. 1.4 i tablica 2, wiersz 3]. Ze wzoru (5.1) tamże
+\[
+ |N(t)-G(t)-7/8|\le0.112\log t+0.12567\log\log t+2.8992+1/(50t).
+\]
+Przy skokach bierzemy granice jednostronne. Wobec $P-1.776<G(H)<P-1.775$ dostajemy $N(t)>G(t)-5.665$ i $N(H+s)-P<5.64+4.29s$ dla $0\le s\le50$. Dla $t=H-0.714-(i+1/2)/a$, $0\le i<n_*$, mamy $G(t)\ge G(H)-a(H-t)$ i $N(t)>P-11-i$, więc $\gamma_{n_*-i}\le t$ przez całkowitość.
+
+Porządkujemy pary z $H<T\le H+50$ według $T$. Każda daje dwa zera powyżej $H$. Dla pary $j$ mamy z [6, tw. 1.3] i $\log\gamma<29$
+\[
+ \theta T\le1.0001(1-2/(5.558691\cdot29))<0.988,
+\]
+\[
+ D=T-H+0.714\ge D_j=0.714+\max(0,(2j-5.64)/4.29).
+\]
+Tutaj $D$ bez argumentów to odległość pomocnicza.
+
+\para{Parzystość.} Przy ustalonych pozostałych kształtach oszacujemy $\E C_-\le q_j\E C_+$, gdzie $C_\pm=\max(\pm C_j,0)$ i warunkujemy przed włączeniem $|C_j|$. W prawie $\Prob_*$ prawdopodobieństwo ujemnego znaku jest wtedy najwyżej $q_j$ razy prawdopodobieństwo dodatniego przy pozostałych kształtach ustalonych. Każda konfiguracja o nieparzystej liczbie minusów ma ujemny czynnik, po którego usunięciu zostaje parzysta liczba minusów. Sumując po możliwych wyborach tego czynnika, otrzymujemy
+\[
+ \Prob_*(\text{nieparzysta})\le Q\,\Prob_*(\text{parzysta}),\qquad Q=\sum_j q_j.
+\]
+Wystarczy $Q<1$ z jednostajnym zapasem. Wtedy $s_\lambda(z)\ge B(1-Q)/(1+Q)$ dla każdego skończonego alfabetu z wybranymi literami i pełnymi parami.
+
+\chap{06 \quad KONTROLA ZNAKÓW}{Granica sumy strat}
+\begingroup\small
+\para{Pierwsze cztery pary.} Niech $Z=M_1-M_2$, $Y=((d+1)\theta)^2$. Z porównania drugich pochodnych w zerze w (2) mamy $\E Z^2\le2\sum_i w_i$. Z jednostajnego rozkładu $Z$ przy ustalonym $d$ wynika $\E(d+1)^2=1+3\E Z^2$. Korzystając z oszacowania $w_i$ na s. 5 oraz wypukłości $u^{-2}$ na odcinkach długości $1/a$ po pierwszych pięciu wyrazach, dostajemy
+\[
+ \E Y\le0.988^2\left[H^{-2}+\frac32\left(
+ \sum_{i=0}^4(D_j+(i+1/2)/a)^{-2}+\frac a{D_j+5/a}\right)\right]<M_j .
+\]
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Numer pary &$M_j$ &$c_j$ &$q_j$\\\midrule
+1 oraz 2 & 8.71&0.029&0.308\\
+3 &7.81&0.0245&0.209\\
+4 &4.95&0.0173&0.086\\\bottomrule
+\end{tabular}
+\end{center}
+Dla $f(y)=\sin(\sqrt y)/\sqrt y$, $f(0)=1$, zachodzi $t f(y)+c_j(y-M_j)\ge0$ dla $t=1,q_j$. Od 25 wystarcza $f\ge-1/5$. Na $[0,25]$ używamy dolnego wielomianu $\sum_{k=0}^9(-y)^k/(2k+1)!$ z naprzemiennej reszty szeregu. Na każdym z 250 odcinków długości $1/10$ \nota{check_lambda_VIIc.py}{skrypt} sprawdza dodatnie współczynniki w bazie Bernsteina stopnia 9 po podstawieniu tego wielomianu za $f$. Dla $f(Y)\ge0$ bierzemy $t=q_j$, poza tym $t=1$. Uśrednienie daje $\E C_-\le q_j \E C_+$, bo $C_j=f(Y)\theta/\sin\theta$.
+
+\para{Pozostałe pary do $H+50$.} Dla $j\ge5$ mamy $D\ge D_j>1.73$. Z $\cos x\ge1-x^2/2$ i $\sum w_i\le T^2 a/(4D)$ wynika $\E C_+\ge1-1.046/D$. Weźmy $v=1.25D/T$, $b=1.251/2$, $k=v/\theta$. Z (2) przez wypukłość funkcji podcałkowej i oszacowanie w środkach przedziałów
+\[
+ \log\E e^{vZ}\le aD\int_1^\infty-\log(1-b^2/u^2)\,du <1.806D .
+\]
+Dla $C_j<0$, $s=(d+1)\theta\ge\pi$, mamy z $|\sin s|\le s-\pi$ i $k(s-\pi)e^{-k(s-\pi)}\le1/e$
+\[
+ \frac{C_-}{\E(e^{vZ}\mid d)}=\frac{|\sin s|\sinh v}{\sin\theta\sinh(ks)}
+ <0.74e^{-\pi k}.
+\]
+Stąd $q_j=0.74e^{-2.15D_j}/(1-1.046/D_j)$ wystarcza. Ich suma jest mniejsza od $0.074$. Dla $T>H+50$ stosujemy s. 5 z $U=H-0.714$ i $q_j=400\epsilon_j/(1-\epsilon_j)$. Otrzymujemy sumę poniżej $0.001$. Rachunki rozwija \nota{LAMBDA_VIIc.md}{VIIc, §§4–5}. Zatem $Q<0.911+0.074+0.001=0.986$. Przechodzimy do granicy jak na s. 5. \hfill$\square$
+\endgroup
+
+\chap{07 \quad ZAKRES WNIOSKÓW}{Związek z teorią Lambda}
+\para{Wyniki bez założenia RH.} W \nota{LAMBDA_II.md}{II} rozpatrujemy wrońskiany zwykłych pochodnych funkcji $\Psi(t)=\int_t^\infty\Theta(x)\,dx$. Po zmianie trójkątnej ich znak jest równy $(-1)^{r(r-1)/2}$ przy $\pi e^{4t}\ge2r-1/2$. W \nota{LAMBDA_V.md}{V} analizujemy także funkcję $\Theta(t^\lambda)$ po kolejnych całkowaniach na spirali $t=x^{1/\lambda}$. Dla dowolnego ustalonego $0<c<1/2$ i zwartego zbioru parametrów w $\Re\lambda>0$ istnieją $\delta>0$ oraz $X$ takie, że przy $x\ge X$ równocześnie dopuszczamy
+\[
+ j\le cY,\qquad m\le\delta Y,\qquad Y=\pi e^{4x}.
+\]
+Wrońskian rzędu $j$ po $m$ całkowaniach nie znika. Stałe $\delta,X$ w tym wyniku są egzystencjalne. Twierdzenie główne na stronie 1 pochodzi z odrębnego argumentu dla $D(n,r)$.
+
+\para{Kryterium równoważne RH.} Według \nota{LAMBDA_VI.md}{VI} wystarczyłoby wykazać dla każdego $n\ge1$
+\[
+ \lim_{R\to\infty}\frac1R\#\{1\le r\le R:\ D(n,r)D(n,r+1)\le0\}=0 .
+\]
+W ustalonym wyżej zakresie licznik jest równy zeru. Przejście do wszystkich $n$ wymaga nowej kontroli. W \nota{LAMBDA_VIII.md}{VIII} rozważamy także macierze pochodnych odwrotnej transformaty Laplace’a $F'/F$, gdzie $F(s)=\xi(1/2+\sqrt{s}/2)/\xi(1/2)$. Uzyskany zakres obejmuje wymiary do $300\,000\,000\,000$ przy $t\ge10^{-11}$. To inne macierze niż w twierdzeniu głównym.
+
+\para{Wniosek warunkowy.} Gdyby na pierwszym okręgu z nierzeczywistymi literami, w porządku malejących modułów, występowała tylko jedna para i żadna litera rzeczywista, w kolumnie o indeksie równym liczbie wcześniejszych liter powiększonej o jeden dolna gęstość obu znaków byłaby większa od $1/2-1/(6\pi\cdot10^{12})$. Mowa o częstości znaków. Częstość przejść między nimi wymaga osobnego rachunku. Dowód podaje \nota{LAMBDA_VIII.md}{VIII, §4}.
+
+\para{Kontrprzykład.} Przy $f(x)=e^{-x}$ i $\nu=1/\lambda$ znormalizowany wyznacznik drugiego rzędu z \nota{LAMBDA_I.md}{I, §4} ma wartość $(1-\nu)/x$. Na drodze $\nu=1-\delta e^{i\theta}$, $0<\delta<1$, $0\le\theta\le\pi$, nie znika, choć jego wartości na końcach mają przeciwne znaki. W \nota{LAMBDA_IX.md}{IX} podano również dodatnie jądra, dla których przy ustalonej deformacji zespolonej każde dodatnie całkowanie daje zero na brzegu.
+
+\chap{08 \quad ODTWARZALNOŚĆ}{Zależności, kod i pytanie otwarte}
+\para{Założenia zewnętrzne.} W dowodzie na stronach 2–5 potrzebujemy iloczynu Hadamarda i reprezentacji całkowej $\xi$, twierdzeń [1, 2], rachunku funkcji Schura [3] i wzoru o nieprzecinających się trajektoriach [4]. Przyjmujemy wyniki skończonej weryfikacji [1] bez ponownego przeliczenia zer. Baza danych niskich zer używana w \nota{LAMBDA_G6.md}{oddzielnym teście jądra dualnego} nie jest potrzebna do twierdzenia głównego.
+
+\para{Kontrola liczb.} W katalogu \texttt{papers/lambda-theory} uruchamiamy bez opcji optymalizacji kolejno \nota{check_lambda_VII.py}{\texttt{python check\_lambda\_VII.py}} i \nota{check_lambda_VIIb.py}{\texttt{python check\_lambda\_VIIb.py}}. Kod używa ułamków, wzoru Machina i szeregu logarytmu z resztą. Dla wzmocnienia potrzebne jest także \nota{check_lambda_VIIc.py}{\texttt{python check\_lambda\_VIIc.py}}. W drugim teście sprawdzamy również 747 przypadków nierówności (2). Przykłady nie zastępują dowodu dla dowolnego rozmiaru.
+
+\para{Formalizacja.} Dwa pliki \nota{Lambda.lean}{\texttt{Lambda.lean}} i \nota{LambdaRolle.lean}{\texttt{LambdaRolle.lean}} dotyczą argumentu dyskretnego z VI. Nie obejmują części analitycznej ani dowodu z mostami. Opis założeń i wersji znajduje się w \nota{LAMBDA_G8.md}{G8}. Całość jest projektem do niezależnej recenzji.
+
+\result{\textbf{Pytanie otwarte.} Jak oszacować fazę pary, gdy zabraknie $n$ rzeczywistych liter większych od $ye^v$? Użyta interpretacja przez mosty wymaga uporządkowania końców. Bez niego z (2) nie można wyprowadzić twierdzenia dla dowolnej kolumny.}
+
+{\sffamily\bfseries\large Źródła\par}
+\small
+[1] D. Platt, T. Trudgian, \href{https://arxiv.org/pdf/2004.09765}{\emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}}, Theorem 1, s. 2, arXiv:2004.09765. \href{https://doi.org/10.1112/blms.12460}{Bull. Lond. Math. Soc. 53 (2021)}.
+
+[2] E. Hasanalizade, Q. Shen, P.-J. Wong, \href{https://arxiv.org/pdf/2107.06506}{\emph{Counting zeros of the Riemann zeta function}}, Corollary 1.2, J. Number Theory 235 (2022), 219–241. Stosujemy wartość 9.4925 zgodnie z \href{https://arxiv.org/pdf/2412.15470}{korektą Bellotti i Wonga, s. 2, przypis 1}.
+
+[3] R. P. Stanley, \emph{Enumerative Combinatorics}, vol. 2, rozdział 7, w tym dodatek S. Fomina o regule Littlewooda–Richardsona.
+
+[4] S. Karlin, J. McGregor, \emph{Coincidence probabilities}, Pacific J. Math. 9 (1959), 1141–1164. Zob. również \href{https://mccorvie.org/files/karlinmcgregor.pdf}{R. McCorvie, \emph{Aspects of the Karlin-McGregor Theorem}}.
+
+[5] C. Bellotti, P.-J. Wong, \href{https://arxiv.org/pdf/2412.15470}{\emph{Improved estimates for the argument and zero-counting function of the Riemann zeta-function}}, arXiv:2412.15470.
+
+[6] M. J. Mossinghoff, T. S. Trudgian, A. Yang, \href{https://arxiv.org/pdf/2212.06867}{\emph{Explicit zero-free regions for the Riemann zeta-function}}, arXiv:2212.06867.
+\end{document}
