@@ -130,3 +130,23 @@ python -B plot_lambda_XIII.py
 | [Wykres](Lambda_XIII_DNR.png) | [Skrypt](plot_lambda_XIII.py) pokazuje pełne kolumny VII c i pełne wiersze XIII c. Nie przedstawia zakresów asymptotycznych o nieznanym początku. |
 
 **Do niezależnej kontroli.** W XIII należy sprawdzić w szczególności (7), koszt dwóch różnic i zmianę skali w (14). W XIII b istotne są zmiana wagi w (3) i jednostajność (5). W XIII c trzeba sprawdzić zachowanie znaku przy każdym przejściu między wysokościami, oszacowanie odległych zer, normalizację (4) i faktoryzację minorów z §7. Dane Platta i Trudgiana przyjmujemy ze źródła, a klasyczny wzór jawny w wersji podanej w XIII c stosujemy bez RH. Brakuje niezależnej recenzji i formalizacji tych rozdziałów w Lean.
+
+## Lambda XIV i XIV b
+
+[Wyprowadzenie z formy (15)](LAMBDA_XIV.md) oraz [dwie fazy w wadze arytmetycznej](LAMBDA_XIVb.md) są projektami do recenzji. Z Tempa przeniesiono dobór modułu i fazy. Nie przyjęto asymptotyki deficytu jako twierdzenia o nowej macierzy.
+
+~~~bash
+python -B check_lambda_XIV.py
+python -B check_lambda_XIV_numeric.py
+python -B plot_lambda_XIV.py
+~~~
+
+Sprawdzono w Pythonie 3.12.16 z włączonymi asercjami. Wymagania dla kolejnych poleceń to odpowiednio biblioteka standardowa i [plik poprzedniego certyfikatu](check_lambda_XIII.py), mpmath 1.3.0 z tym samym plikiem oraz Matplotlib 3.10.8 z oboma certyfikatami.
+
+| Zakres | Kontrola |
+|---|---|
+| [Rachunek wymierny](check_lambda_XIV.py) | Odtworzono certyfikat XIII c. Dla XIV b sprawdzono 196 prostokątów dla obu faz i 6 odcinków dla pierwszej harmoniki. Dla obu wartości $L$ nierówności na potęgach 2, 3, 5 i 7 objęły odpowiednio 6, 5, 4 i 4 odcinki. Zapasy w (4) przekraczają 0.1797 i 0.0401. Sprawdzono zaokrąglenie $r$, ograniczenia z XIV (16), stałe §8 i długość bloku z §9. |
+| [Kontrola numeryczna](check_lambda_XIV_numeric.py) | Przy $a=10$ dla $2\le l\le7$ porównano pochodne logarytmiczne zeta z sumami do 50 000. Dla wszystkich potęg największa rozbieżność wyniosła mniej niż $5.8\cdot10^{-36}$, dla parzystych mniej niż $1.5\cdot10^{-38}$. Sprawdzono dwa różniczkowania i kongruencję. W modelu z dwiema parami o wspólnym $V=1/160$ w 320 porównaniach od $10^{20}$ wystąpiły dwa wzrosty. Rozbieżność z główną częścią XIV (17) była poniżej $4.1\cdot10^{-16}$. To test lokalnych rozwiązań blisko fazy przewidzianej w dowodzie, bez certyfikowania wszystkich punktów modelu ani zer Riemanna. |
+| [Wykres](Lambda_XIV_DNR.png) | [Skrypt](plot_lambda_XIV.py) pokazuje sumę zakresów VII c i XIV b. Prawy panel porównuje granicę wierszy z XIII c, z osią liniową. |
+
+**Granice weryfikacji.** W XIV do niezależnego audytu pozostają w szczególności wybór prawego skrajnego rozwiązania w §5, zniesienie błędów w (17) i stabilność siatki w §10. W XIV b istotne są normalizacja dwóch faz, ogon przy $7Y+0.1$, wkład gammy dla bardzo małych częstości i przedziały dla współczynników sumy po potęgach pierwszych. Nie powtarzano weryfikacji Platta i Trudgiana. Nie ma formalizacji XIV w Lean. Nie wykazano (1) ani istnienia dowolnie długich bloków bez wzrostu.

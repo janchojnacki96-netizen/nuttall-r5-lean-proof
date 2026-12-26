@@ -4,6 +4,25 @@
 **Zakres:** 8 etapów A–H, 63 zadania.  
 **Zależności:** [ogólna teoria regularizacji — PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241), [R5 — formalizacja](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean), dotychczasowe badania nad dodatniością D(n,r) i kongruencją trójkątną. Korzystanie z wyników innych gałęzi wymaga wskazania konkretnego twierdzenia, jego założeń i wersji źródłowej; plan nie przyjmuje automatycznie wyników roboczych za dowiedzione.
 
+## Lambda XIV · pierwsze wyrównanie dwóch momentów
+
+[Test i dowód kryterium](LAMBDA_XIV.md) · [Dwie fazy i pełne wiersze](LAMBDA_XIVb.md) · [Certyfikat](check_lambda_XIV.py) · [Kontrola](KONTROLA.md) · [Wykres](Lambda_XIV_DNR.png)
+
+**Wynik do recenzji bez twierdzeń tensorowych.** W XIV b dodatkowa powolna faza w wadze Guinand–Weila rozszerza zakres o 3 306 111 759 pełnych wierszy względem XIII c. Przy zachowaniu wyniku VII c mamy dwa pasy.
+
+| Co jest ustalone | Zakres dodatniości $D(n,r)$ |
+|---|---|
+| Każda kolumna $n\ge0$ | $1\le r\le9\,575\,083\,084\,445$ z XIV b |
+| Każdy rząd $r\ge1$ | $0\le n\le12\,363\,153\,437\,128$ z VII c |
+
+![Dwa pasy DNR i powiększenie zmiany względem XIII c](Lambda_XIV_DNR.png)
+
+**F9 bez zewnętrznego porównania pozostaje otwarte.** Z dwóch macierzy Grama w XIII (15) wydzielamy punkt $v_k$ na odwróconej osi, gdzie zgadzają się pierwsze momenty i spełniony jest warunek masy z XIV (7). Przy braku punktu przyjmujemy $v_k=1$. Osobne strojenie fazy i amplitudy z Tempa prowadzi do następującego kryterium.
+
+Wystarczy znaleźć dowolnie długie bloki kolejnych nierówności $v_{k+1}\le v_k$. W XIV §9 dowodzimy, że w każdym bloku 19 150 166 168 893 porównań dostatecznie daleko na ogonie występuje najwyżej jeden wzrost. Początek tego zakresu nie jest jawny. §10 pozwala użyć wyłącznie skończonych porównań wymiernych w każdym kroku, również przy wyjściu od bloku Deficytu I.
+
+Dla nowej krzywizny $J_k$ dolna granica ciągu $|J_{k+1}-J_k|$ w sensie liminf jest mniejsza od $3\cdot10^{-51}$. Do wykluczenia wszystkich par trzeba wykazać jej równość zeru. Górna granica jest analityczna. Nie jest to błąd numeryczny. Dla dawnej średniej w XIII (2) otrzymujemy w XIV §8 jawny zakres $S_k(u)>0.24$ od $10^{12}$ do $\lfloor(H^2/0.98436)^3\rfloor$ włącznie, gdzie $H=3\,000\,175\,332\,800$. Liczbowe ograniczenia korzystają ze skończonej weryfikacji Platta i Trudgiana.
+
 ## Lambda XIII · dwa wiersze Tody i dokładna arytmetyka theta
 
 [Test i brakująca nierówność](LAMBDA_XIII.md) · [Ograniczenie metody samych znaków](LAMBDA_XIIIb.md) · [Dowód dla wierszy DNR](LAMBDA_XIIIc.md) · [Wykres](Lambda_XIII_DNR.png) · [Kontrola](KONTROLA.md)
@@ -16,11 +35,9 @@ $$
 
 To o 16 690 108 061 pełnych wierszy więcej niż w nocie z 25 grudnia. Zachowujemy osobno pełne kolumny do $n=12\,363\,153\,437\,128$ z VII c. Wykres pokazuje sumę tych dwóch zakresów.
 
-![Zakresy wierszy i kolumn DNR z powiększeniem nowego pasa](Lambda_XIII_DNR.png)
-
 **F9 pozostaje otwarte w wersji samodzielnej.** W XIII (1)–(4) wystarcza $S_k(u)\ge-1$ dla nieskończenie wielu $k$. Liczymy średnią wyznaczników rozmiaru dwa z trzech kolejnych momentów. Przy hipotetycznym zerze poza prostą dominująca para wnosi ujemny wyraz niezależnie od fazy. Różne maksima rozdziela odwrócona skala. W XIII §8 wykazujemy $S_k(u)>0.24$ dla $10^{36}\le k\le(9\cdot10^{24})^3$. Jest to skończony zakres indeksu testu.
 
-**Gdzie szukać dalszego dowodu.** W XIII §5 z jednego bloku pochodnych Deficytu I po kongruencji i dzieleniu trójkątnym odzyskujemy równoważny test. XIII b pokazuje na jawnym jądrze, że same znaki, parzystość i Toda dopuszczają ujemne $D(1,20)$. Potrzebujemy ilościowego porównania dla właściwej theta. Konkretne zadanie to kontrola sumy wyznaczników różnic dwóch form w XIII (15), już tylko dla $0<v_j<0.9847/(2H^2)$ przy $H=3\,000\,175\,332\,800$. Wcześniejszy argument z użyciem tensorów pozostaje osobną drogą w XII b.
+**Punkt wyjścia XIII.** W XIII §5 z jednego bloku pochodnych Deficytu I po kongruencji i dzieleniu trójkątnym odzyskujemy równoważny test. XIII b pokazuje na jawnym jądrze, że same znaki, parzystość i Toda dopuszczają ujemne $D(1,20)$. Potrzebujemy ilościowego porównania dla właściwej theta. Konkretne zadanie to kontrola sumy wyznaczników różnic dwóch form w XIII (15), już tylko dla $0<v_j<0.9847/(2H^2)$ przy $H=3\,000\,175\,332\,800$. Wcześniejszy argument z użyciem tensorów pozostaje osobną drogą w XII b.
 
 ## Lambda XII · suma po liczbach pierwszych i wniosek dla DNR
 
@@ -273,7 +290,7 @@ przy $\lambda\ne0,-1$ i zgodnych gałęziach. Tożsamość nie daje znaku prawej
 - [ ] **Λ.F6** [P · IV](LAMBDA_IV.md) — Uwzględnić wielokrotności, remisy części rzeczywistych i degeneracje.
 - [ ] **Λ.F7** [P · IV](LAMBDA_IV.md) — Kontrolować nieskończony ogon i uzasadniać zamianę granic, pochodnych, sum oraz wyznaczników.
 - [ ] **Λ.F8** [P · IV](LAMBDA_IV.md) — Wyprowadzić ścisłe kryterium wykluczające bieguny zespolone i jego relację z RH.
-- [ ] **Λ.F9** [O · XIII (4)](LAMBDA_XIII.md), [XII](LAMBDA_XII.md), [XII b](LAMBDA_XIIb.md) — Wykazać $S_k(u)\ge-1$ na nieograniczonym ciągu indeksów albo uzyskać próg 1 z XII na całej osi bez zewnętrznego porównania.
+- [ ] **Λ.F9** [O · XIV §§9–10](LAMBDA_XIV.md), [XIII (4)](LAMBDA_XIII.md), [XII](LAMBDA_XII.md), [XII b](LAMBDA_XIIb.md) — Wykazać istnienie dowolnie długich bloków bez wzrostu w XIV albo uzyskać $S_k(u)\ge-1$ na nieograniczonym ciągu indeksów albo uzyskać próg 1 z XII na całej osi bez zewnętrznego porównania.
 
 Punkt odniesienia:
 
@@ -312,7 +329,7 @@ Każdy eksperyment powinien podawać definicje, parametry, precyzję, źródło 
 - [ ] **Λ.H3** [P · IX](LAMBDA_IX.md) — Powiązać teorię z ogólną teorią deficytu i udokumentować specjalizacje.
 - [ ] **Λ.H4** [P · VIIc](LAMBDA_VIIc.md) — Wyprowadzić zweryfikowane zastosowania do dodatniości D(n,r), z dokładnymi indeksami i zakresami.
 - [x] **Λ.H5** [Z · KONTROLA](KONTROLA.md) — Przeprowadzić audyt wszystkich założeń, ze szczególną kontrolą zależności od RH.
-- [ ] **Λ.H6** [C · XIII](LAMBDA_XIII.md), [XIII b](LAMBDA_XIIIb.md), [XIII c](LAMBDA_XIIIc.md), [XII b](LAMBDA_XIIb.md) — Niezależnie skontrolować rozdzielenie maksimów, argument o znakach dla modelu i cztery etapy oszacowania kąta. Osobno sprawdzić zgodność XII b (7) z oboma twierdzeniami tensorowymi.
+- [ ] **Λ.H6** [C · XIV](LAMBDA_XIV.md), [XIV b](LAMBDA_XIVb.md), [XIII](LAMBDA_XIII.md), [XIII b](LAMBDA_XIIIb.md), [XIII c](LAMBDA_XIIIc.md), [XII b](LAMBDA_XIIb.md) — Niezależnie skontrolować lokalizację pierwszego wyrównania, zliczanie przesunięć i certyfikat z dwiema fazami, a także rozdzielenie maksimów, argument o znakach dla modelu i cztery etapy oszacowania kąta. Osobno sprawdzić zgodność XII b (7) z oboma twierdzeniami tensorowymi.
 - [x] **Λ.H7** [Z · PDF](Lambda_PL.pdf) — Przygotować publikację z rozdzieleniem wyników bezwarunkowych, warunkowych, kontrprzykładów i problemów otwartych.
 
 ## Stan prac i brakujący krok w wariancie samodzielnym
