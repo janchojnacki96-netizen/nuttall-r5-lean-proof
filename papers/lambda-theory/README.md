@@ -4,6 +4,22 @@
 **Zakres:** 8 etapów A–H, 63 zadania.  
 **Zależności:** [ogólna teoria regularizacji — PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241), [R5 — formalizacja](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean), dotychczasowe badania nad dodatniością D(n,r) i kongruencją trójkątną. Korzystanie z wyników innych gałęzi wymaga wskazania konkretnego twierdzenia, jego założeń i wersji źródłowej; plan nie przyjmuje automatycznie wyników roboczych za dowiedzione.
 
+## Lambda XI · faza, straty i odwrócenie skali
+
+[Bloki Tody i faza](LAMBDA_XI.md) · [Test jednej funkcji](LAMBDA_XIb.md) · [Znaczenie dokładnego wzoru theta](LAMBDA_XIc.md) · [Kod](check_lambda_XI.py)
+
+**F9 pozostaje otwarte.** Oznaczamy $L=\log R$ i $U=\sqrt{kt}$. Niech $\ell_1\ge\ldots\ge\ell_k\ge0$ będą częściami ujemnymi wartości własnych formy X (5) po normalizacji z X §1. Do domknięcia wystarczy ograniczyć największą stratę $\ell_1$ przez potęgę $L$ na nieograniczonym ciągu przy $U=\alpha L$ dla jednej ustalonej stałej $\alpha>0$ z zakresu XI. Projekt dowodu daje następujące wyniki.
+
+| Droga | Co można ograniczyć bez RH |
+|---|---|
+| $U=L$ | Co najwyżej $O(k/L)$ wartości własnych ma stratę większą od $L^{11}$. |
+| $U=L/10$ | Średnia $k^{-1}\sum_j\ell_j$ jest co najwyżej $C L$. |
+| $U=L^{1/3}$ | Ta sama średnia dąży do zera, z ograniczeniem $C/L^{1/3}$. |
+
+Mechanizm strojenia fazy z Tempa zastosowany do funkcji zbudowanych z pełnej theta pozwala wyizolować każdą ustaloną parę zer poza osią rzeczywistą zmiennej $w$. Jej wpływ na najgorszy kierunek przetrwa przejście do skończonego bloku. XI (1) opisuje także kolejne wartości własne. Dlatego kontrola średniej nie wystarcza do wykluczenia pierwszej utraty znaku.
+
+W XI b obie części znakowe średniej theta są dokładnie równe. Dla $h=1/200$ są mniejsze niż $0.01$ do $u=1.5\cdot10^{23}$ z wykorzystaniem wyniku Platta i Trudgiana. Gdy pozwalamy zmieniać czas, dochodzimy do $1/u=0$ z zerowym wykładnikiem dla $h=1/200+cu$ przy $c\ge1/(4(3\cdot10^{12})^2-1)$. Pozostaje wykazać to dla dowolnie małych $c>0$. W XI b (5)–(7) jest równoważne zadanie na sumach po potęgach liczb pierwszych. W XI c zmienione jądro służy wyłącznie badaniu stabilności argumentu. Żaden z tych wyników nie dodaje pełnych kolumn DNR.
+
 ## Lambda X · próba domknięcia F9
 
 [Nowy rozdział](LAMBDA_X.md) · [Test kontrolny](check_lambda_X.py)
@@ -226,7 +242,7 @@ przy $\lambda\ne0,-1$ i zgodnych gałęziach. Tożsamość nie daje znaku prawej
 - [ ] **Λ.F6** [P · IV](LAMBDA_IV.md) — Uwzględnić wielokrotności, remisy części rzeczywistych i degeneracje.
 - [ ] **Λ.F7** [P · IV](LAMBDA_IV.md) — Kontrolować nieskończony ogon i uzasadniać zamianę granic, pochodnych, sum oraz wyznaczników.
 - [ ] **Λ.F8** [P · IV](LAMBDA_IV.md) — Wyprowadzić ścisłe kryterium wykluczające bieguny zespolone i jego relację z RH.
-- [ ] **Λ.F9** [O · VIII](LAMBDA_VIII.md) i [X](LAMBDA_X.md) — Podjąć próbę dowodu tego kryterium bez RH; jawnie oznaczyć brakujące lematy, nie zakładać postulowanego znaku.
+- [ ] **Λ.F9** [O · VIII](LAMBDA_VIII.md), [X](LAMBDA_X.md), [XI](LAMBDA_XI.md) i [XI b](LAMBDA_XIb.md) — Wyprowadzić ograniczenie maksimum albo zerowanie w XI b (9) dla dowolnie małych dodatnich nachyleń bez przyjmowania RH.
 
 Punkt odniesienia:
 
@@ -265,7 +281,7 @@ Każdy eksperyment powinien podawać definicje, parametry, precyzję, źródło 
 - [ ] **Λ.H3** [P · IX](LAMBDA_IX.md) — Powiązać teorię z ogólną teorią deficytu i udokumentować specjalizacje.
 - [ ] **Λ.H4** [P · VIIc](LAMBDA_VIIc.md) — Wyprowadzić zweryfikowane zastosowania do dodatniości D(n,r), z dokładnymi indeksami i zakresami.
 - [x] **Λ.H5** [Z · KONTROLA](KONTROLA.md) — Przeprowadzić audyt wszystkich założeń, ze szczególną kontrolą zależności od RH.
-- [ ] **Λ.H6** [C · VIII](LAMBDA_VIII.md) i [X](LAMBDA_X.md) — Rozstrzygnąć, co można rzeczywiście wykazać w kwestii wykluczania biegunów zespolonych; próba pełnego dowodu jako cel rozszerzony.
+- [ ] **Λ.H6** [C · VIII](LAMBDA_VIII.md), [X](LAMBDA_X.md), [XI](LAMBDA_XI.md) i [XI c](LAMBDA_XIc.md) — Wykluczyć nawet pojedynczą parę biegunów zespolonych. Udowodnione oszacowania zbiorcze dopuszczają taką parę.
 - [x] **Λ.H7** [Z · PDF](Lambda_PL.pdf) — Przygotować publikację z rozdzieleniem wyników bezwarunkowych, warunkowych, kontrprzykładów i problemów otwartych.
 
 ## Stan prac i brakujący krok

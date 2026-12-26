@@ -72,3 +72,23 @@ W [VIII](LAMBDA_VIII.md) brakującym krokiem jest niezależne oszacowanie szybko
 ## Dodatek do Lambda X
 
 [Nowa nota](LAMBDA_X.md) powstała po audycie H5. Nie była częścią tamtego przeglądu ani formalizacji Lean. Dwunasty [skrypt](check_lambda_X.py) wymaga dodatkowo python-flint 0.9.0 i mpmath 1.3.0. Uruchomiono go osobno w Pythonie 3.12.16 poleceniem python -B check_lambda_X.py. Wynik i ograniczenia podano w X §9. Przeszedł test orientacji konturu, znaku normalizacji, wyznaczników do rozmiaru 6 i pięciu tożsamości Tody. Obliczenia dla sztucznej pary sprawdzają implementację skali, nie stanowią dowodu wzoru granicznego. Do niezależnego audytu są przede wszystkim jednostajność (6), całkowanie na pionowych bokach oraz oszacowanie ogona Hermite’a po próbkowaniu w §8.
+
+## Dodatek do Lambda XI, XI b i XI c
+
+[Dowód dla bloków](LAMBDA_XI.md) korzysta z X (6), X (9) i rozwinięcia Hermite’a z X §8.2. Osobno wyprowadzono oszacowanie ogona, gdy względny odstęp od granicy częstotliwości maleje. Jutila i Ingham służą wyłącznie do oszacowania liczby strat i ich momentów. [Test skalarny](LAMBDA_XIb.md) wykorzystuje reprezentację Fouriera z VI i niezależnie wyprowadza wersję wzoru jawnego ze stałymi projektu. Jego §§6–7 korzystają z Platta i Trudgiana, z pierwszych zer w G6 oraz zliczania z VII. [Próba stabilności](LAMBDA_XIc.md) używa twierdzenia Conreya o dodatniej proporcji prostych zer na prostej. Zmodyfikowana transformata nie ma założonego iloczynu Eulera.
+
+~~~bash
+python -B check_lambda_XI.py
+~~~
+
+W Pythonie 3.12.16 z mpmath 1.3.0 [trzynasty skrypt](check_lambda_XI.py) sprawdza na ułamkach stałe z XI b §6, zewnętrzne dane wejściowe przyjmując jak w G6. Pozostałe testy są zmiennoprzecinkowe. Końcowy komunikat to „Lambda XI OK”. Powtórzono również poprzednich 12 skryptów, w tym porównanie wyniku G6 z zapisaną tabelą.
+
+| Sprawdzenie | Wynik lokalny |
+|---|---|
+| Parzystość szeregu i normalizacja Fouriera | Maksymalna różnica poniżej $3\cdot10^{-43}$ w próbkach. |
+| Całkowy wzór XI (4) dla pierwszego rzeczywistego zera | Własny węzeł porównany z pochodną, siedem kolejnych węzłów wygaszonych z błędem poniżej $3\cdot10^{-34}$. Sprawdzono też punkt poza osią. |
+| Suma po zerach i niezależny wzór XI b (6) | Cztery argumenty, 24 rzędne, potęgi liczb pierwszych do 8192. Maksymalna różnica dla 32 węzłów na przedział mniejsza niż $4.42\cdot10^{-30}$. |
+| Zmiana jądra w XI c | Zachowane współczynniki stopni $0,1,2,3$ w $y=z^2$. Sprawdzono położenie czterech pierwiastków wielomianu korygującego i oba znaki fazy z XI (5) na dodanej czwórce. |
+| Sztuczna macierz rozmiaru 12 | Dwie ujemne wartości własne oraz dwie zmiany znaku kolejnych minorów głównych. Kontrola XI (12) dla trzech potęg. |
+
+Weryfikacja skończona nie dowodzi twierdzeń granicznych. Nie było niezależnej recenzji ani formalizacji Lean nowych rozdziałów. Najważniejsze punkty do kontroli to jednoczesne przybliżenie w dwóch normach w XI §3, jednostajność użytych twierdzeń o gęstości zer, zamiana granic w XI b §7 i kolejność wyboru jądra względem liczby momentów w XI c.
