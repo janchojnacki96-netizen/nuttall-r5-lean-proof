@@ -92,3 +92,21 @@ W Pythonie 3.12.16 z mpmath 1.3.0 [trzynasty skrypt](check_lambda_XI.py) sprawdz
 | Sztuczna macierz rozmiaru 12 | Dwie ujemne wartości własne oraz dwie zmiany znaku kolejnych minorów głównych. Kontrola XI (12) dla trzech potęg. |
 
 Weryfikacja skończona nie dowodzi twierdzeń granicznych. Nie było niezależnej recenzji ani formalizacji Lean nowych rozdziałów. Najważniejsze punkty do kontroli to jednoczesne przybliżenie w dwóch normach w XI §3, jednostajność użytych twierdzeń o gęstości zer, zamiana granic w XI b §7 i kolejność wyboru jądra względem liczby momentów w XI c.
+
+## Lambda XII i XII b
+
+[Próg 1 w XII](LAMBDA_XII.md) opiera się na wzorze jawnym XI b. Kontrola odcinka skończonego dodatkowo korzysta z twierdzenia Platta i Trudgiana, z G6 i oszacowania liczby zer w VII. W tej serii ponownie sprawdzono 200 przedziałów wejściowych z [tabelą LMFDB](https://www.lmfdb.org/zeros/zeta/list?N=1&limit=200) i porównano wydruk G6 z zapisaną tabelą. Powtórzono również test XI.
+
+~~~bash
+python -B check_lambda_XII.py
+python -B check_lambda_XIIb.py
+python -B plot_lambda_XII.py
+~~~
+
+* [XII](check_lambda_XII.py) używa arytmetyki całkowitej i wymiernej. Sprawdza 152 węzły, 564 liczby pierwsze, współczynnik przejścia między węzłami, stałe ogonów i początkowe nierówności dla rzędnych. Największa obliczona granica górna sumy obciętej wynosi $97297336019761/10^{14}$. Wynik „Lambda XII OK”. Uzasadnienie, dlaczego wystarcza taki zakres obliczeń, jest w XII §§4–5.
+* [XII b](check_lambda_XIIb.py) korzysta z mpmath 1.3.0. Na pierwszym rzeczywistym zerze funkcji $A$ sprawdzono wzór (2) wraz z wartością usuwalną. Wartość bezwzględna wybranego mnożnika wyniosła około $3.05\cdot10^{-7}$, na następnych pięciu parach poniżej $6\cdot10^{-43}$. Sprawdzono periodyzację i obie strony (4) dla tej samej skończonej listy liczb pierwszych. W tym teście użyto $q=2$ wyłącznie do sprawdzenia tożsamości analitycznych. Wniosek tensorowy wymaga $q\ge10^6$. Wynik „Lambda XII b OK”. Ten test nie jest certyfikatem przedziałowym ani symulacją zera poza prostą.
+* [Wykres](Lambda_XII_suma.png) odtwarza [skrypt](plot_lambda_XII.py) z NumPy 2.3.5 i Matplotlib 3.10.8. Obcięcie do 500 000 jest ilustracyjne.
+
+**Zależność zewnętrzna.** [XII b §5](LAMBDA_XIIb.md) używa źródeł Lean w [openai/math, rewizja 25d68c0](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). Zestawiono treść ArithmeticBound i GainLowerBound z definicjami skali, dopuszczalności, nadmiaru i wag. W §4 wykorzystano metodę losowania reprezentantów z pracy źródłowej, z osobnym argumentem niezależności dla różnych liczb pierwszych. Wniosek dla całej siatki DNR opiera się na obu zewnętrznych twierdzeniach. [Zewnętrzny raport o weryfikacji formalnej](https://mrubinst.github.io/openai-erh-lean-check/) dotyczy oryginalnego projektu. Nie weryfikuje kroków Lambda XII ani XII b. Tutaj nie kompilowano zewnętrznego projektu Lean.
+
+**Do niezależnej kontroli.** Najważniejsze punkty to znak residuum w XII (4), współczynniki w (3) i (7) tego rozdziału, wpływ przechylenia przez $e^v$ w XII b (1) na fazę i normalizację, niezależność po losowaniu cięć na okręgu oraz spełnienie wszystkich przesłanek obu zewnętrznych twierdzeń przez tę samą rodzinę przedziałów.

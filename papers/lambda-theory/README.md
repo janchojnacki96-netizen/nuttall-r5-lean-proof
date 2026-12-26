@@ -4,11 +4,24 @@
 **Zakres:** 8 etapów A–H, 63 zadania.  
 **Zależności:** [ogólna teoria regularizacji — PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241), [R5 — formalizacja](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean), dotychczasowe badania nad dodatniością D(n,r) i kongruencją trójkątną. Korzystanie z wyników innych gałęzi wymaga wskazania konkretnego twierdzenia, jego założeń i wersji źródłowej; plan nie przyjmuje automatycznie wyników roboczych za dowiedzione.
 
+## Lambda XII · suma po liczbach pierwszych i wniosek dla DNR
+
+[Próg 1 i certyfikat](LAMBDA_XII.md) · [Stała waga theta i porównanie tensorowe](LAMBDA_XIIb.md) · [Wykres sumy](Lambda_XII_suma.png) · [Zakres testów](KONTROLA.md)
+
+**Dwa poziomy zależności.** W wersji do recenzji z wykorzystaniem zewnętrznych twierdzeń ArithmeticBound oraz GainLowerBound rozdział XII b daje dla dowolnych całkowitych $n\ge0,r\ge1$
+$$
+ D(n,r)\ge\left(\frac{\beta_0}{900^n(n!)^2}\right)^r>0,\qquad
+ \beta_0=\xi(1/2)/8.
+$$
+Nie przyjmujemy końcowego twierdzenia o zerach. Wyprowadzamy dla jednej hipotetycznej pary nadmiar liczb pierwszych z pełnej theta i dopasowujemy przedziały do wymagań wspomnianych twierdzeń. Ich część tensorowa pochodzi z [openai/math, rewizja 25d68c0](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). Szczegóły zależności i kolejność kwantyfikatorów są w XII b §5. Nie formalizowaliśmy w Lean własnego przejścia.
+
+**Wariant bez porównania tensorowego.** W XII otrzymujemy kryterium $G_{1/50}(x)<1$ na całej osi. Dla $x\le3\cdot10^{23}$ wyprowadzamy tę nierówność z wykorzystaniem skończonych danych o zerach. Samodzielne wykluczenie nadmiaru z XII b (7) dla wszystkich skal pozostaje otwarte. Zakres kolumn z VII c zachowujemy oddzielnie. Poniższe starsze statusy F9 opisują drogę bez twierdzeń tensorowych.
+
 ## Lambda XI · faza, straty i odwrócenie skali
 
 [Bloki Tody i faza](LAMBDA_XI.md) · [Test jednej funkcji](LAMBDA_XIb.md) · [Znaczenie dokładnego wzoru theta](LAMBDA_XIc.md) · [Kod](check_lambda_XI.py)
 
-**F9 pozostaje otwarte.** Oznaczamy $L=\log R$ i $U=\sqrt{kt}$. Niech $\ell_1\ge\ldots\ge\ell_k\ge0$ będą częściami ujemnymi wartości własnych formy X (5) po normalizacji z X §1. Do domknięcia wystarczy ograniczyć największą stratę $\ell_1$ przez potęgę $L$ na nieograniczonym ciągu przy $U=\alpha L$ dla jednej ustalonej stałej $\alpha>0$ z zakresu XI. Projekt dowodu daje następujące wyniki.
+**F9 bez porównania tensorowego pozostaje otwarte.** Oznaczamy $L=\log R$ i $U=\sqrt{kt}$. Niech $\ell_1\ge\ldots\ge\ell_k\ge0$ będą częściami ujemnymi wartości własnych formy X (5) po normalizacji z X §1. Do domknięcia wystarczy ograniczyć największą stratę $\ell_1$ przez potęgę $L$ na nieograniczonym ciągu przy $U=\alpha L$ dla jednej ustalonej stałej $\alpha>0$ z zakresu XI. Projekt dowodu daje następujące wyniki.
 
 | Droga | Co można ograniczyć bez RH |
 |---|---|
@@ -32,7 +45,7 @@ $$
 
 Tutaj $\widetilde\epsilon$ mierzy stratę znaku w normie z X §1 dla formy X (5). To inna wielkość niż deficyt liczby całkowań. Do wyzerowania granicy Lambda wystarczyłoby wykazać wzrost wolniejszy od każdej dodatniej potęgi $R$. Nie wyprowadzono tego z Deficytu I ani Tempa. F9 pozostaje otwarte. Ten rozdział powstał po artykule PDF i po audycie I–IX. Nie zwiększa zakresu pełnych kolumn.
 
-## Co udało się wykazać
+## Zakres uzyskany przed XII bez porównania tensorowego
 
 [Artykuł po polsku, PDF](Lambda_PL.pdf) · [Źródło XeLaTeX](Lambda_PL.tex) · [Dowód najmocniejszej wersji](LAMBDA_VIIc.md) · [Testy i audyty](KONTROLA.md) · [Stan F9](LAMBDA_VIII.md)
 
@@ -50,7 +63,7 @@ W ustalonej kolumnie $n$ nie ma żadnego ograniczenia na rząd $r$. Wynik wykorz
 | [VIIb](LAMBDA_VIIb.md) | 12 363 153 437 037 | Kontrola różnicy wykładników za pomocą nieprzecinających się mostów Browna. |
 | [VIIc](LAMBDA_VIIc.md) | 12 363 153 437 128 | Zliczenie par według wysokości, kontrola parzystości liczby ujemnych czynników i [certyfikat wielomianowy](check_lambda_VIIc.py). |
 
-**Siedem pozycji otwartych po pierwszej serii.** G6, G8, H5 i H7 wykonano w niżej opisanym zakresie. H1 i H2 mają dowody do recenzji na jawnych dziedzinach. W F9 przeprowadzono próbę i wyodrębniono brakujące oszacowanie. Sam globalny znak pozostaje otwarty.
+**Siedem pozycji otwartych po pierwszej serii.** G6, G8, H5 i H7 wykonano w niżej opisanym zakresie. H1 i H2 mają dowody do recenzji na jawnych dziedzinach. W F9 przeprowadzono próbę i wyodrębniono brakujące oszacowanie. Globalny znak bez zewnętrznego porównania tensorowego pozostaje otwarty.
 
 | Pozycja | Co jest dostępne | Ograniczenie |
 |---|---|---|
@@ -242,7 +255,7 @@ przy $\lambda\ne0,-1$ i zgodnych gałęziach. Tożsamość nie daje znaku prawej
 - [ ] **Λ.F6** [P · IV](LAMBDA_IV.md) — Uwzględnić wielokrotności, remisy części rzeczywistych i degeneracje.
 - [ ] **Λ.F7** [P · IV](LAMBDA_IV.md) — Kontrolować nieskończony ogon i uzasadniać zamianę granic, pochodnych, sum oraz wyznaczników.
 - [ ] **Λ.F8** [P · IV](LAMBDA_IV.md) — Wyprowadzić ścisłe kryterium wykluczające bieguny zespolone i jego relację z RH.
-- [ ] **Λ.F9** [O · VIII](LAMBDA_VIII.md), [X](LAMBDA_X.md), [XI](LAMBDA_XI.md) i [XI b](LAMBDA_XIb.md) — Wyprowadzić ograniczenie maksimum albo zerowanie w XI b (9) dla dowolnie małych dodatnich nachyleń bez przyjmowania RH.
+- [ ] **Λ.F9** [O · XI b](LAMBDA_XIb.md), [XII](LAMBDA_XII.md), [XII b](LAMBDA_XIIb.md) — Wariant z twierdzeniami tensorowymi jest rozpisany do recenzji. Niezależnie wykluczyć XII b (7) lub wykazać próg 1 z XII na całej osi bez zewnętrznego porównania.
 
 Punkt odniesienia:
 
@@ -281,10 +294,10 @@ Każdy eksperyment powinien podawać definicje, parametry, precyzję, źródło 
 - [ ] **Λ.H3** [P · IX](LAMBDA_IX.md) — Powiązać teorię z ogólną teorią deficytu i udokumentować specjalizacje.
 - [ ] **Λ.H4** [P · VIIc](LAMBDA_VIIc.md) — Wyprowadzić zweryfikowane zastosowania do dodatniości D(n,r), z dokładnymi indeksami i zakresami.
 - [x] **Λ.H5** [Z · KONTROLA](KONTROLA.md) — Przeprowadzić audyt wszystkich założeń, ze szczególną kontrolą zależności od RH.
-- [ ] **Λ.H6** [C · VIII](LAMBDA_VIII.md), [X](LAMBDA_X.md), [XI](LAMBDA_XI.md) i [XI c](LAMBDA_XIc.md) — Wykluczyć nawet pojedynczą parę biegunów zespolonych. Udowodnione oszacowania zbiorcze dopuszczają taką parę.
+- [ ] **Λ.H6** [C · XI](LAMBDA_XI.md), [XI c](LAMBDA_XIc.md), [XII b](LAMBDA_XIIb.md) — Zweryfikować niezależnie przejście od pojedynczej pary do (7) i jego połączenie z zewnętrznymi twierdzeniami. Wykluczenie pary bez tych twierdzeń pozostaje otwarte.
 - [x] **Λ.H7** [Z · PDF](Lambda_PL.pdf) — Przygotować publikację z rozdzieleniem wyników bezwarunkowych, warunkowych, kontrprzykładów i problemów otwartych.
 
-## Stan prac i brakujący krok
+## Stan prac i brakujący krok w wariancie samodzielnym
 
 Żeby zamknąć F9 drogą z VIII §3, wystarczyłoby znaleźć ciąg $v_j\downarrow0$ taki, że $v_j I(1/v_j)\le o(1)$. Uzyskana z samego pasa krytycznego granica górna $v+1/v$ rośnie przy $v\downarrow0$. Jedna para nierzeczywista wymusiłaby dodatnią granicę dolną. Alternatywą jest oszacowanie częstości zmian i zer w VI, twierdzenie 1, dla **każdego** ustalonego $n$. Zwiększanie tylko $r$ lub tylko czasu w VIII nie wystarczy.
 
