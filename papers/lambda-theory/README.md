@@ -1,8 +1,24 @@
 # Teoria lambda (Λ) — plan badań
 
-**Status:** plan otwarty, wersja początkowa (17 grudnia 2026).  
+**Status:** 26 grudnia 2026 · pierwsza seria dowodów do audytu · PR #242 otwarty.  
 **Zakres:** 8 etapów A–H, 63 zadania.  
-**Zależności:** [ogólna teoria regularizacji — PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241), [R5 — formalizacja](../../W5/NuttallR5.lean), dotychczasowe badania nad dodatniością D(n,r) i kongruencją trójkątną. Korzystanie z wyników innych gałęzi wymaga wskazania konkretnego twierdzenia, jego założeń i wersji źródłowej; plan nie przyjmuje automatycznie wyników roboczych za dowiedzione.
+**Zależności:** [ogólna teoria regularizacji — PR #241](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/pull/241), [R5 — formalizacja](https://github.com/janchojnacki96-netizen/nuttall-r5-lean-proof/blob/dfaede6d37bb019d97a223d500cbade407e0f994/W5/NuttallR5.lean), dotychczasowe badania nad dodatniością D(n,r) i kongruencją trójkątną. Korzystanie z wyników innych gałęzi wymaga wskazania konkretnego twierdzenia, jego założeń i wersji źródłowej; plan nie przyjmuje automatycznie wyników roboczych za dowiedzione.
+
+## Wyniki pierwszej serii
+
+| Rozdział | Co wynika z rachunku | Granica wniosku |
+|---|---|---|
+| [I. Spirala i krzywizna](LAMBDA_I.md) | Dla pełnej theta bez całkowań wyznacznik rzędu 2 ma zero na dostosowanym konturze dokładnie przy $0<\lambda<1/2$. | Dla zespolonego parametru kontrolujemy fazę po normalizacji. |
+| [II. Macierz R5 i Mellin–Barnes](LAMBDA_II.md) | Dla każdego $r$ i $Y=\pi e^{4t}$ otrzymujemy właściwy znak wrońskianu po jednym całkowaniu przy $Y\ge 2r-1/2$, a bez całkowań przy $Y\ge2r+3/2$. | Są to jawne warunki wystarczające na ogonie w zmiennej ciągłej. |
+| [III. Eliminacja, Toda i Lax](LAMBDA_III.md) | Przy wspólnym argumencie znormalizowany wyznacznik jest wielomianem w $1/\lambda$ stopnia co najwyżej $(r-1)^2$. Daje to dokładną średnią po czwórkach. | W średniej występuje istotna poprawka fazy. |
+| [IIIb. Brzeg i deficyt](LAMBDA_IIIb.md) | Poza co najwyżej przeliczalnym zbiorem dodatnich $\alpha$ zachodzi $\liminf m(r)/r\ge2$. | Nie stosować do ustalonego $\alpha$ bez sprawdzenia wyjątków. W szczególności nie do $1/2$ i $1$. |
+| [IV. Bieguny i indeks ujemny](LAMBDA_IV.md) | Dwa testy równoważne RH. Jeden używa przedziałów bez zer, drugi macierzy z pochodnych w jednym punkcie. | Otwarte pozostaje wykazanie nierówności (10) dla wszystkich stopni. |
+| [V. Rosnący rząd na spirali](LAMBDA_V.md) | Dla każdego $0<c<1/2$ na ogonie wolno wziąć jednocześnie $j\le cY$ i $m\le\delta Y$, gdzie $Y=\pi e^{4x}$, $t=x^{1/\lambda}$. | Wspólne progi zależą od $c$ i zwartego zbioru parametrów. Nie są jeszcze policzone. |
+| [VI. Kryterium wprost dla D(n,r)](LAMBDA_VI.md) | Wystarczą dowolnie długie wspólne bloki stałych ścisłych znaków w pierwszych $N$ kolumnach dla każdego $N$. Jeśli na pierwszym okręgu występuje tylko jedna nierzeczywista para punktów i brak punktów rzeczywistych, para ta wymusza dolną gęstość ujemnych wyrazów co najmniej $1/4$ w konkretnej kolumnie. | Uzyskano też dodatniość dla dostatecznie dużego $r$ w pierwszych 12 363 153 437 138 kolumnach z wykorzystaniem wyniku Platta i Trudgiana. Próg nie jest obliczony. |
+
+**Jak czytać status.** Litera **P** oznacza, że w podanym rozdziale jest projekt dowodu w określonym zakresie. **C** oznacza częściowy wynik lub test, **O** zadanie otwarte. Zaznaczenie pola oznacza zakończenie zadania po weryfikacji. Nie przeprowadzono pełnego niezależnego audytu, formalizacji Lean ani przeglądu pierwszeństwa. Nie zakładamy RH w dowodach kryteriów. Ich spełnienie pozostaje otwarte.
+
+**Zależności.** I używa definicji G00 i G06, II dosłownej normalizacji R5 i parzystości z I. III zawiera rachunek algebraiczny. IIIb korzysta z I. IV wyprowadza reprezentacje z własności funkcji dzeta. V korzysta z I i II, VI z II i IV. [Testy i kontrola zależności](KONTROLA.md) podają zakres sprawdzeń i kolejne zadania.
 
 ## Cel i kryteria sukcesu
 
@@ -17,19 +33,19 @@
 - Osobno oznaczać zmienną zespolonej kongruencji $z$, parametr transformaty $s$ i całkowity rząd macierzy $r$. Interpolacja elementu diagonalnego nie jest automatycznie przedłużeniem wymiaru macierzy.
 - Rozpatrywać jądro Nuttalla, jądro Sry, modele wykładnicze i jądro dualne oddzielnie. Weryfikować dokładną normalizację, dziedzinę i orientację każdego jądra.
 - Statusy zadań: otwarte, projekt dowodu, dowód z założeniami, zweryfikowane, sfalsyfikowane. Zadanie wolno zamknąć tylko z odsyłaczem do wyniku i spisem zależności; wynik negatywny również może zamknąć właściwie sformułowane zadanie.
-- Wszystkie poniższe zadania są początkowo otwarte. Wzory orientacyjne nie są certyfikatami nowych twierdzeń.
+- Poniżej zachowano oryginalną treść zadań z 17 grudnia. Bieżące oznaczenia dotyczą tylko zakresu uzasadnionego we wskazanym tekście.
 
 ## A — Fundamenty zespolonej teorii lambda (7)
 
 **Cel:** poprawnie zdefiniować deformację i jej rachunek na dziedzinach zespolonych.
 
-- [ ] **Λ.A1** — Ustalić dziedziny wspólnej holomorficzności $g_\lambda(t)$ dla klas badanych jąder, w tym zależność od zakresu $t$.
-- [ ] **Λ.A2** — Ustalić gałęzie logarytmu, cięcia i ewentualną monodromię; sformułować tożsamości na pokryciu logarytmicznym.
-- [ ] **Λ.A3** — Zbadać symetrię $\lambda\leftrightarrow1/\lambda$ i prawo składania deformacji; sprawdzić warunki, w których nie występuje zmiana gałęzi.
-- [ ] **Λ.A4** — Zbadać symetrię $\lambda\leftrightarrow\overline\lambda$ przy sprzężeniu argumentów oraz rzeczywistości jądra.
-- [ ] **Λ.A5** — Wyprowadzić wzory na pochodne dowolnego rzędu z użyciem operatora Eulera i macierzy trójkątnych.
-- [ ] **Λ.A6** — Zdefiniować zespolone całkowanie i regularizację: dopuszczalne kontury, zbieżność, niezależność od deformacji i człony brzegowe.
-- [ ] **Λ.A7** — Odzyskać dotychczasową teorię alfa dla $\beta=0$; zestawić założenia i wskazać wyniki, które faktycznie się przenoszą.
+- [ ] **Λ.A1** [C · I](LAMBDA_I.md) — Ustalić dziedziny wspólnej holomorficzności $g_\lambda(t)$ dla klas badanych jąder, w tym zależność od zakresu $t$.
+- [ ] **Λ.A2** [P · I](LAMBDA_I.md) — Ustalić gałęzie logarytmu, cięcia i ewentualną monodromię; sformułować tożsamości na pokryciu logarytmicznym.
+- [ ] **Λ.A3** [P · I](LAMBDA_I.md) — Zbadać symetrię $\lambda\leftrightarrow1/\lambda$ i prawo składania deformacji; sprawdzić warunki, w których nie występuje zmiana gałęzi.
+- [ ] **Λ.A4** [P · I](LAMBDA_I.md) — Zbadać symetrię $\lambda\leftrightarrow\overline\lambda$ przy sprzężeniu argumentów oraz rzeczywistości jądra.
+- [ ] **Λ.A5** [P · I](LAMBDA_I.md) — Wyprowadzić wzory na pochodne dowolnego rzędu z użyciem operatora Eulera i macierzy trójkątnych.
+- [ ] **Λ.A6** [P · I](LAMBDA_I.md) — Zdefiniować zespolone całkowanie i regularizację: dopuszczalne kontury, zbieżność, niezależność od deformacji i człony brzegowe.
+- [ ] **Λ.A7** [C · I](LAMBDA_I.md) — Odzyskać dotychczasową teorię alfa dla $\beta=0$; zestawić założenia i wskazać wyniki, które faktycznie się przenoszą.
 
 Punkt wyjścia, na dziedzinie poprawnej kompozycji, dla $E=t\,d/dt$:
 
@@ -45,14 +61,14 @@ $$
 
 **Cel:** przenieść mechanizm R5 na analizę zespoloną i dowolny ustalony rząd.
 
-- [ ] **Λ.B1** — Odtworzyć literalną macierz R5 z repozytorium i jej dokładne normalizacje, następnie przedłużyć jej elementy analitycznie.
-- [ ] **Λ.B2** — Przedłużyć macierz transformacji trójkątnej i ustalić miejsca jej odwracalności.
-- [ ] **Λ.B3** — Uogólnić kongruencję na dowolny całkowity rząd $r$.
-- [ ] **Λ.B4** — Ustalić granicę po odwróceniu nieskończoności do zera; sprawdzić współczynniki i skale.
-- [ ] **Λ.B5** — Wyznaczyć zespolone sektory zbieżności, jawne marginesy kątowe i ewentualne zjawiska Stokesa.
-- [ ] **Λ.B6** — Oszacować błąd względem macierzy diagonalnej w normie macierzowej.
-- [ ] **Λ.B7** — Wyznaczyć obszary bez zer wyznaczników z kontrolą czynników normalizacji.
-- [ ] **Λ.B8** — Zbadać jednostajność względem $r$, zależność dopuszczalnego promienia od rzędu i ograniczenia metody.
+- [ ] **Λ.B1** [P · II](LAMBDA_II.md) — Odtworzyć literalną macierz R5 z repozytorium i jej dokładne normalizacje, następnie przedłużyć jej elementy analitycznie.
+- [ ] **Λ.B2** [P · II](LAMBDA_II.md) — Przedłużyć macierz transformacji trójkątnej i ustalić miejsca jej odwracalności.
+- [ ] **Λ.B3** [P · II](LAMBDA_II.md) — Uogólnić kongruencję na dowolny całkowity rząd $r$.
+- [ ] **Λ.B4** [P · II](LAMBDA_II.md) — Ustalić granicę po odwróceniu nieskończoności do zera; sprawdzić współczynniki i skale.
+- [ ] **Λ.B5** [C · II](LAMBDA_II.md) — Wyznaczyć zespolone sektory zbieżności, jawne marginesy kątowe i ewentualne zjawiska Stokesa.
+- [ ] **Λ.B6** [P · II](LAMBDA_II.md) — Oszacować błąd względem macierzy diagonalnej w normie macierzowej.
+- [ ] **Λ.B7** [P · II](LAMBDA_II.md) — Wyznaczyć obszary bez zer wyznaczników z kontrolą czynników normalizacji.
+- [ ] **Λ.B8** [C · V](LAMBDA_V.md) — Zbadać jednostajność względem $r$, zależność dopuszczalnego promienia od rzędu i ograniczenia metody.
 
 Roboczy model graniczny, do uzgodnienia z literalną normalizacją R5:
 
@@ -80,14 +96,14 @@ jest wystarczający do odwracalności $A_r(z)$, ale sam nie wyklucza zer funkcji
 
 **Cel:** uzyskać naturalną zespoloną reprezentację całej struktury kongruencji, nie jedynie interpolację silni.
 
-- [ ] **Λ.C1** — Przedłużyć elementy przekątnej przez gamma i zbadać niejednoznaczność interpolacji indeksów.
-- [ ] **Λ.C2** — Powiązać przekątną z residuami funkcji gamma.
-- [ ] **Λ.C3** — Zbudować reprezentację całego jądra przez całki Mellina–Barnesa.
-- [ ] **Λ.C4** — Zweryfikować powiązanie literalnej kongruencji z niezupełną funkcją gamma.
-- [ ] **Λ.C5** — Udowodnić dopuszczalność deformacji konturów i zanikanie całek brzegowych.
-- [ ] **Λ.C6** — Sklasyfikować bieguny, residua, dziedziny zbieżności i poprawki asymptotyczne.
-- [ ] **Λ.C7** — Zbadać, czy przedłużenie indeksów ma naturalną, jednoznacznie scharakteryzowaną postać.
-- [ ] **Λ.C8** — Zbudować reprezentację operatorową dla dowolnego rzędu wraz z warunkami istnienia właściwych wyznaczników.
+- [ ] **Λ.C1** [P · II](LAMBDA_II.md) — Przedłużyć elementy przekątnej przez gamma i zbadać niejednoznaczność interpolacji indeksów.
+- [ ] **Λ.C2** [P · II](LAMBDA_II.md) — Powiązać przekątną z residuami funkcji gamma.
+- [ ] **Λ.C3** [P · II](LAMBDA_II.md) — Zbudować reprezentację całego jądra przez całki Mellina–Barnesa.
+- [ ] **Λ.C4** [P · II](LAMBDA_II.md) — Zweryfikować powiązanie literalnej kongruencji z niezupełną funkcją gamma.
+- [ ] **Λ.C5** [P · II](LAMBDA_II.md) — Udowodnić dopuszczalność deformacji konturów i zanikanie całek brzegowych.
+- [ ] **Λ.C6** [P · II](LAMBDA_II.md) — Sklasyfikować bieguny, residua, dziedziny zbieżności i poprawki asymptotyczne.
+- [ ] **Λ.C7** [P · II](LAMBDA_II.md) — Zbadać, czy przedłużenie indeksów ma naturalną, jednoznacznie scharakteryzowaną postać.
+- [ ] **Λ.C8** [C · II](LAMBDA_II.md) — Zbudować reprezentację operatorową dla dowolnego rzędu wraz z warunkami istnienia właściwych wyznaczników.
 
 Punkty wyjścia:
 
@@ -113,14 +129,14 @@ dla rzeczywistego $\alpha>0$ w odpowiednim pasie zbieżności. Dla zespolonego $
 
 **Cel:** oddzielić wkład deformacji od wewnętrznej struktury jądra, korzystając z odwrotności, sprzężenia oraz wcześniejszego aparatu kongruencji.
 
-- [ ] **Λ.D1** — Uogólnić symetrię odwrotności na zespolone $\lambda$ i ustalić jej właściwą dziedzinę.
-- [ ] **Λ.D2** — Wyprowadzić i sprawdzić eliminację dominującego składnika dla rzędu drugiego.
-- [ ] **Λ.D3** — Uogólnić eliminację na dowolny rząd i ustalić, jakie informacje są tracone.
-- [ ] **Λ.D4** — Połączyć tożsamości eliminacyjne z kongruencją trójkątną.
-- [ ] **Λ.D5** — Sprawdzić zgodność z faktoryzacją Laxa, wraz z osobliwościami i normalizacją.
-- [ ] **Λ.D6** — Wyprowadzić zespolony układ Tody w dziedzinach, gdzie potrzebne ilorazy i logarytmy są określone.
-- [ ] **Λ.D7** — Opracować eliminację kolejnych składników wykładniczych; ująć remisy i wielokrotności.
-- [ ] **Λ.D8** — Analizować pozostałości oscylacyjne i granice możliwości detekcji biegunów.
+- [ ] **Λ.D1** [P · III](LAMBDA_III.md) — Uogólnić symetrię odwrotności na zespolone $\lambda$ i ustalić jej właściwą dziedzinę.
+- [ ] **Λ.D2** [P · III](LAMBDA_III.md) — Wyprowadzić i sprawdzić eliminację dominującego składnika dla rzędu drugiego.
+- [ ] **Λ.D3** [P · III](LAMBDA_III.md) — Uogólnić eliminację na dowolny rząd i ustalić, jakie informacje są tracone.
+- [ ] **Λ.D4** [P · III](LAMBDA_III.md) — Połączyć tożsamości eliminacyjne z kongruencją trójkątną.
+- [ ] **Λ.D5** [P · III](LAMBDA_III.md) — Sprawdzić zgodność z faktoryzacją Laxa, wraz z osobliwościami i normalizacją.
+- [ ] **Λ.D6** [P · III](LAMBDA_III.md) — Wyprowadzić zespolony układ Tody w dziedzinach, gdzie potrzebne ilorazy i logarytmy są określone.
+- [ ] **Λ.D7** [P · III](LAMBDA_III.md) — Opracować eliminację kolejnych składników wykładniczych; ująć remisy i wielokrotności.
+- [ ] **Λ.D8** [P · III](LAMBDA_III.md) — Analizować pozostałości oscylacyjne i granice możliwości detekcji biegunów.
 
 Badana orbita parametrów:
 
@@ -143,14 +159,14 @@ przy $\lambda\ne0,-1$ i zgodnych gałęziach. Tożsamość nie daje znaku prawej
 
 **Cel:** znaleźć właściwy zespolony odpowiednik teorii deficytu.
 
-- [ ] **Λ.E1** — Zdefiniować kontrolę niezerowości wyznaczników, fazy i ewentualnie sektora wartości; odróżnić ją od regularności znakowej.
-- [ ] **Λ.E2** — Rozszerzyć operatory całkowania na ustalone kontury zespolone.
-- [ ] **Λ.E3** — Kontrolować pochodne, całkowania i warunki brzegowe dla dowolnego rzędu.
-- [ ] **Λ.E4** — Zdefiniować i zbadać koszt regularizacji zależny od $\lambda$, rzędu i dziedziny. Nie zakładać automatycznej ciągłości całkowitoliczbowego minimum.
-- [ ] **Λ.E5** — Zbadać krytyczny przypadek $\lambda=1$ i rozróżnić utratę dominującej asymptotyki od rzeczywistej osobliwości analitycznej.
-- [ ] **Λ.E6** — Zbadać prostą $\lambda=1+i\beta$; kontrolować spirale, wzrost i kontury.
-- [ ] **Λ.E7** — Zbadać, czy zespolona deformacja konturu pozwala ominąć przeszkodę asymptotyczną przy $\lambda=1$; ustalić ewentualne twierdzenie o niemożliwości.
-- [ ] **Λ.E8** — Wyprowadzić warunki, przy których można przenieść wynik na oś rzeczywistą ze znakiem, nie tylko niezerowością.
+- [ ] **Λ.E1** [P · I](LAMBDA_I.md) — Zdefiniować kontrolę niezerowości wyznaczników, fazy i ewentualnie sektora wartości; odróżnić ją od regularności znakowej.
+- [ ] **Λ.E2** [P · I](LAMBDA_I.md) — Rozszerzyć operatory całkowania na ustalone kontury zespolone.
+- [ ] **Λ.E3** [P · V](LAMBDA_V.md) — Kontrolować pochodne, całkowania i warunki brzegowe dla dowolnego rzędu.
+- [ ] **Λ.E4** [P · I](LAMBDA_I.md) — Zdefiniować i zbadać koszt regularizacji zależny od $\lambda$, rzędu i dziedziny. Nie zakładać automatycznej ciągłości całkowitoliczbowego minimum.
+- [ ] **Λ.E5** [C · I](LAMBDA_I.md) — Zbadać krytyczny przypadek $\lambda=1$ i rozróżnić utratę dominującej asymptotyki od rzeczywistej osobliwości analitycznej.
+- [ ] **Λ.E6** [C · I](LAMBDA_I.md) — Zbadać prostą $\lambda=1+i\beta$; kontrolować spirale, wzrost i kontury.
+- [ ] **Λ.E7** [C · I](LAMBDA_I.md) — Zbadać, czy zespolona deformacja konturu pozwala ominąć przeszkodę asymptotyczną przy $\lambda=1$; ustalić ewentualne twierdzenie o niemożliwości.
+- [ ] **Λ.E8** [P · I](LAMBDA_I.md) — Wyprowadzić warunki, przy których można przenieść wynik na oś rzeczywistą ze znakiem, nie tylko niezerowością.
 
 **Kryterium zakończenia E:** precyzyjnie zdefiniowany koszt, jego dziedzina, twierdzenia o stabilności i ograniczenia; brak automatycznego wnioskowania o dodatniości z holomorficzności.
 
@@ -158,15 +174,15 @@ przy $\lambda\ne0,-1$ i zgodnych gałęziach. Tożsamość nie daje znaku prawej
 
 **Cel:** zbudować ścisły pomost między kongruencją a położeniem biegunów odwrotności funkcji związanej z $\xi$.
 
-- [ ] **Λ.F1** — Ustalić definicję, normalizację i zespoloną dziedzinę analityczności rzeczywistego jądra dualnego.
-- [ ] **Λ.F2** — Wyprowadzić rygorystyczną reprezentację przez bieguny, residua i reszty konturowe bez RH.
-- [ ] **Λ.F3** — Ustalić kongruencję dla składników wykładniczych i wykładniczo-wielomianowych.
-- [ ] **Λ.F4** — Eliminować dominujące bieguny rzeczywiste przy jawnym oddzieleniu klastrów.
-- [ ] **Λ.F5** — Opracować mechanizm wykrywania hipotetycznych biegunów zespolonych; uwzględnić konkurencyjne składniki.
-- [ ] **Λ.F6** — Uwzględnić wielokrotności, remisy części rzeczywistych i degeneracje.
-- [ ] **Λ.F7** — Kontrolować nieskończony ogon i uzasadniać zamianę granic, pochodnych, sum oraz wyznaczników.
-- [ ] **Λ.F8** — Wyprowadzić ścisłe kryterium wykluczające bieguny zespolone i jego relację z RH.
-- [ ] **Λ.F9** — Podjąć próbę dowodu tego kryterium bez RH; jawnie oznaczyć brakujące lematy, nie zakładać postulowanego znaku.
+- [ ] **Λ.F1** [P · IV](LAMBDA_IV.md) — Ustalić definicję, normalizację i zespoloną dziedzinę analityczności rzeczywistego jądra dualnego.
+- [ ] **Λ.F2** [P · IV](LAMBDA_IV.md) — Wyprowadzić rygorystyczną reprezentację przez bieguny, residua i reszty konturowe bez RH.
+- [ ] **Λ.F3** [P · IV](LAMBDA_IV.md) — Ustalić kongruencję dla składników wykładniczych i wykładniczo-wielomianowych.
+- [ ] **Λ.F4** [P · IV](LAMBDA_IV.md) — Eliminować dominujące bieguny rzeczywiste przy jawnym oddzieleniu klastrów.
+- [ ] **Λ.F5** [P · IV](LAMBDA_IV.md) — Opracować mechanizm wykrywania hipotetycznych biegunów zespolonych; uwzględnić konkurencyjne składniki.
+- [ ] **Λ.F6** [P · IV](LAMBDA_IV.md) — Uwzględnić wielokrotności, remisy części rzeczywistych i degeneracje.
+- [ ] **Λ.F7** [P · IV](LAMBDA_IV.md) — Kontrolować nieskończony ogon i uzasadniać zamianę granic, pochodnych, sum oraz wyznaczników.
+- [ ] **Λ.F8** [P · IV](LAMBDA_IV.md) — Wyprowadzić ścisłe kryterium wykluczające bieguny zespolone i jego relację z RH.
+- [ ] **Λ.F9** [O · VI](LAMBDA_VI.md) — Podjąć próbę dowodu tego kryterium bez RH; jawnie oznaczyć brakujące lematy, nie zakładać postulowanego znaku.
 
 Punkt odniesienia:
 
@@ -187,43 +203,41 @@ Nie jest to nowy dowód RH ani wynik z samej kongruencji. Udowodnienie globalneg
 
 **Cel:** testować każdy mechanizm przed uznaniem go za twierdzenie.
 
-- [ ] **Λ.G1** — Modele z pojedynczym składnikiem wykładniczym.
-- [ ] **Λ.G2** — Modele z wieloma biegunami rzeczywistymi.
-- [ ] **Λ.G3** — Modele z nierzeczywistymi biegunami, również wielokrotnymi, z bardzo małym wkładem oscylacyjnym.
-- [ ] **Λ.G4** — Mapy zer i faz wyznaczników w płaszczyźnie $\lambda$ z rozróżnieniem domen poprawności.
-- [ ] **Λ.G5** — Obliczenia dla literalnego jądra Nuttalla.
-- [ ] **Λ.G6** — Obliczenia dla literalnego jądra dualnego bez zakładania pełnej rzeczywistości biegunów.
-- [ ] **Λ.G7** — Certyfikacja przedziałowa i zespolona, jawne błędy obcięcia oraz arytmetyki.
-- [ ] **Λ.G8** — Formalizacja kluczowych lematów w Lean i niezależna weryfikacja zależności.
+- [ ] **Λ.G1** [C · I](LAMBDA_I.md) — Modele z pojedynczym składnikiem wykładniczym.
+- [ ] **Λ.G2** [C · III](LAMBDA_III.md) — Modele z wieloma biegunami rzeczywistymi.
+- [ ] **Λ.G3** [C · IV](LAMBDA_IV.md) — Modele z nierzeczywistymi biegunami, również wielokrotnymi, z bardzo małym wkładem oscylacyjnym.
+- [ ] **Λ.G4** [C · I](LAMBDA_I.md) — Mapy zer i faz wyznaczników w płaszczyźnie $\lambda$ z rozróżnieniem domen poprawności.
+- [ ] **Λ.G5** [C · II](LAMBDA_II.md) — Obliczenia dla literalnego jądra Nuttalla.
+- [ ] **Λ.G6** **O** — Obliczenia dla literalnego jądra dualnego bez zakładania pełnej rzeczywistości biegunów.
+- [ ] **Λ.G7** [C · I](LAMBDA_I.md) — Certyfikacja przedziałowa i zespolona, jawne błędy obcięcia oraz arytmetyki.
+- [ ] **Λ.G8** **O** — Formalizacja kluczowych lematów w Lean i niezależna weryfikacja zależności.
 
 Każdy eksperyment powinien podawać definicje, parametry, precyzję, źródło danych, kod odtwarzający wynik i zakres ważności. Wynik numeryczny nie jest globalnym dowodem. Obszary udowodnione, warunkowe i jedynie testowane rozróżniać na wykresach.
 
 ## H — Domknięcie i zastosowania (7)
 
-- [ ] **Λ.H1** — Domknąć ogólną zespoloną teorię kongruencji.
-- [ ] **Λ.H2** — Domknąć ogólną teorię lambda.
-- [ ] **Λ.H3** — Powiązać teorię z ogólną teorią deficytu i udokumentować specjalizacje.
-- [ ] **Λ.H4** — Wyprowadzić zweryfikowane zastosowania do dodatniości D(n,r), z dokładnymi indeksami i zakresami.
-- [ ] **Λ.H5** — Przeprowadzić audyt wszystkich założeń, ze szczególną kontrolą zależności od RH.
-- [ ] **Λ.H6** — Rozstrzygnąć, co można rzeczywiście wykazać w kwestii wykluczania biegunów zespolonych; próba pełnego dowodu jako cel rozszerzony.
-- [ ] **Λ.H7** — Przygotować publikację z rozdzieleniem wyników bezwarunkowych, warunkowych, kontrprzykładów i problemów otwartych.
+- [ ] **Λ.H1** **O** — Domknąć ogólną zespoloną teorię kongruencji.
+- [ ] **Λ.H2** **O** — Domknąć ogólną teorię lambda.
+- [ ] **Λ.H3** [C · IIIb](LAMBDA_IIIb.md) — Powiązać teorię z ogólną teorią deficytu i udokumentować specjalizacje.
+- [ ] **Λ.H4** [C · VI](LAMBDA_VI.md) — Wyprowadzić zweryfikowane zastosowania do dodatniości D(n,r), z dokładnymi indeksami i zakresami.
+- [ ] **Λ.H5** **O** — Przeprowadzić audyt wszystkich założeń, ze szczególną kontrolą zależności od RH.
+- [ ] **Λ.H6** [C · VI](LAMBDA_VI.md) — Rozstrzygnąć, co można rzeczywiście wykazać w kwestii wykluczania biegunów zespolonych; próba pełnego dowodu jako cel rozszerzony.
+- [ ] **Λ.H7** **O** — Przygotować publikację z rozdzieleniem wyników bezwarunkowych, warunkowych, kontrprzykładów i problemów otwartych.
 
 ## Kolejność i stan prac
 
-Priorytet początkowy: **A → B → C → F**. Tory D, E oraz G rozwijać w miarę potrzeb, nie odkładając kontrprzykładów do końca. Tor H podsumowuje rezultaty. W pierwszej kolejności A1–A2 i B1 (literalna macierz), następnie A5, A3–A4 i C1–C3. Wczesne modele G1–G3 mogą ujawnić przeszkody jeszcze przed rozbudową teorii.
+**Teraz.** Najpierw niezależnie odtworzyć §§3–4 w II oraz lemat i siodło w V. Następnie uzyskać efektywne stałe w V dla $\lambda=1/2$ i porównać z progami teorii alfa. Dla DNR pierwszeństwo ma kontrola liczby zmian znaku w VI, twierdzenie 1. Do zamknięcia F9 potrzebna jest kontrola wszystkich kolumn.
 
-| Etap | Zakres | Zadania | Zweryfikowane |
-| --- | --- | ---: | ---: |
-| A | Fundamenty | 7 | 0 |
-| B | Kongruencja | 8 | 0 |
-| C | Gamma i Mellin–Barnes | 8 | 0 |
-| D | Symetryczna eliminacja | 8 | 0 |
-| E | Regularizacja zespolona | 8 | 0 |
-| F | Jądro dualne | 9 | 0 |
-| G | Numeryka i certyfikacja | 8 | 0 |
-| H | Domknięcie | 7 | 0 |
-| **Razem** | | **63** | **0** |
-
-Proponowana organizacja kolejnych prac: pliki LAMBDA_I.md, LAMBDA_II.md itd.; w każdym identyfikatory zadań, dokładna treść twierdzeń, założenia, dowody, kontrprzykłady, odsyłacze i następne kroki. Aktualizować checklistę i tabelę dopiero po uzyskaniu odpowiedniego świadectwa.
+| Etap | Zadań | P | C | O | Zweryfikowane |
+|---|---:|---:|---:|---:|---:|
+| A | 7 | 5 | 2 | 0 | 0 |
+| B | 8 | 6 | 2 | 0 | 0 |
+| C | 8 | 7 | 1 | 0 | 0 |
+| D | 8 | 8 | 0 | 0 | 0 |
+| E | 8 | 5 | 3 | 0 | 0 |
+| F | 9 | 8 | 0 | 1 | 0 |
+| G | 8 | 0 | 6 | 2 | 0 |
+| H | 7 | 0 | 3 | 4 | 0 |
+| **Razem** | **63** | **39** | **17** | **7** | **0** |
 
 **Warunek końcowy projektu podstawowego:** zweryfikowane, niesprzeczne definicje, dowody lub precyzyjne wyniki negatywne w zadaniach podstawowych, audyt oraz gotowy materiał publikacyjny. Brak dowodu RH nie unieważnia projektu podstawowego. Cel rozszerzony można uznać za osiągnięty wyłącznie po pełnym bezwarunkowym dowodzie kryterium wykluczającego nierzeczywiste bieguny i audycie jego implikacji.
